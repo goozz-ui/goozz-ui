@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D achievements: the game's badges, how many are unlocked and their points, a filter, and the details of the badge picked.",
   card: {
     what: "The kit's achievements board in depth: a grid of badges, the unlocked and the locked ones with their progress, and the details of the one picked.",
-    props: "achievements, selectedId, onSelect, filter, onFilterChange, hideHeader, labels",
+    props: "achievements, selectedId, onSelect, filter, onFilterChange, showHeader, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -31,10 +31,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialAchievements } from "@goozz-
     { name: "onSelect", type: "(achievement | null) => void", default: "", description: "Called with the badge pressed, or null when it is pressed again." },
     { name: "filter / defaultFilter", type: '"all" | "unlocked" | "locked"', default: '"all"', description: "The filter: controlled, or uncontrolled." },
     { name: "onFilterChange", type: "(filter) => void", default: "", description: "Called when a filter is picked." },
-    { name: "hideHeader", type: "boolean", default: "false", description: "Hide the count, the points and the filter." },
+    { name: "showHeader", type: "boolean", default: "true", description: "Show the count, the points and the filter. Off hides them." },
     { name: "labels", type: "Partial<AchievementsLabels>", default: "the 2D strings", description: "Overrides any built-in string: grid, unlocked, points, all, filters, hidden name and description, unlockedOn, locked, progress, empty, pts, hint." },
     { name: "id / material", type: "string / \"plastic\" | \"glass\"", default: "auto / inherits", description: "Stable id for SpatialA11yMirror; plastic or Liquid Glass." },
     { name: "position / rotation / scale / box / lift", type: "", default: "", description: "Placement, as every Spatial piece: in metres, or centred on a box of a board in design px." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The board is 360 design px wide, three badges to a row; the badge is 104 px and the medal 40 px: layout choices of the kit's demo. The badge's rule (min-height 128, padding 12 and 10, the 7px progress bar at 78% of its width) is not carried to the pixel.",

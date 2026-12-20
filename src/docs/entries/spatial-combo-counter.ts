@@ -34,7 +34,7 @@ import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@goozz-ui/ui
     { name: "count", type: "number", default: "", description: "The combo count." },
     { name: "changedAt", type: "number", default: "", description: "Clock time in seconds the count last changed. Given, the pop is the picture's; not given, it is noticed live." },
     { name: "label", type: "string", default: '"COMBO"', description: "The word before the count." },
-    { name: "tone", type: "BadgeVariant | (count) => BadgeVariant", default: "primary from 3, else secondary", description: "Badge colour: a variant, or a function of the count." },
+    { name: "tone", type: "BadgeVariant | \"danger\" | (count) => BadgeVariant | \"danger\"", default: "primary from 3, else secondary", description: "Badge colour: a variant, or a function of the count. \"danger\" is the preferred spelling of destructive." },
     { name: "showZero", type: "boolean", default: "false", description: "Whether to show the badge at 0. By default it draws nothing." },
     { name: "live", type: "boolean", default: "false", description: "Announce each change to the mirror as a status. Live use only." },
     { name: "box / lift", type: "SpatialBox / number", default: "", description: "Where the badge stands in the frame around it (design px), and how far it stands off the face under it." },

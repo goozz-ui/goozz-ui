@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
     { id: "skill-charge-demo", description: "Replay runs the charge: the iris opens, the bar fills to 100% and the panel closes." },
     { id: "skill-charge-scrub", title: "Scrub with a GoozzFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
   ],
-  usage: `import { SkillCharge } from "@/components/ui/skill-charge"\nimport { CharacterPortrait } from "@/components/ui/character-portrait"\n\n<div className="relative aspect-video overflow-hidden">\n  <SkillCharge\n    at={0.1}\n    from={0.5}\n    to={2.3}\n    until={3.4}\n    name={["SUN", "BLAZE!!"]}\n    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}\n  />\n</div>`,
+  usage: `import { SkillCharge } from "@/components/ui/skill-charge"\nimport { CharacterPortrait } from "@/components/ui/character-portrait"\n\n<div className="relative aspect-video overflow-hidden">\n  <SkillCharge\n    at={0.1}\n    from={0.5}\n    to={2.3}\n    until={3.4}\n    name={["SUN", "BLAZE!!"]}\n    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}\n  />\n</div>`,
   props: [
     { name: "name", type: "string | readonly string[]", default: "", description: "One line, or several. The first line is the DisplayText primary tone, the rest the reward tone." },
     { name: "portrait", type: "ReactNode", default: "", description: "Usually a CharacterPortrait with framed and size=\"100%\"." },
