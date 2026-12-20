@@ -1,6 +1,6 @@
 // Copies the non-JS assets into packages/goozz-ui/dist and checks the package layout.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,3 +43,20 @@ for (const f of readdirSync(join(dist, "paper")).filter((f) => f.endsWith(".js")
 }
 if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @goozz-ui/ui/paper)");
 console.log("package assets ready in packages/goozz-ui/dist");
+
+// tsc preserves source aliases. Consumers resolve from the published declaration tree.
+const declarations = join(dist, "types");
+for (const file of readdirSync(declarations, { recursive: true })) {
+  if (!file.endsWith(".d.ts")) continue;
+  const path = join(declarations, file);
+  const prefix = relative(dirname(path), declarations).split(sep).join("/") || ".";
+  const source = readFileSync(path, "utf8");
+  const output = source.replace(/((?:from\s+|import\s*\(?\s*)["'])@\//g, "$1" + prefix + "/")
+    .replaceAll('"../tokens/tokens.json"', '"' + prefix + '/../tokens.json"');
+  if (output !== source) writeFileSync(path, output);
+}
+
+// Resolve side-effect style imports in strict consumers without ambient Vite types.
+for (const file of ["styles.css", "goozz.css", "fonts.css", "paper.css"]) {
+  writeFileSync(join(dist, file + ".d.ts"), "export {};\n");
+}

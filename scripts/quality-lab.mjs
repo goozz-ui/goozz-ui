@@ -109,11 +109,20 @@ try {
   await action("Add account").click();
   assert.match(await active.getByRole("alert").innerText(),/already exists/);
   assert.equal(await active.locator("tbody tr").count(),4);
-  await active.locator("summary").click();
+  await active.locator("summary").filter({hasText:"Advanced filters"}).click();
   await active.getByLabel("Filter by Owner").selectOption("Mai");
   await active.getByLabel("Minimum Seats").fill("2");
   assert.match(await active.locator("tbody").innerText(),/No records/);
+  await action("Save filters").click();
   await action("Clear filters").click();
+  await action("Mai · All · ≥ 2").click();
+  assert.match(await active.locator("tbody").innerText(),/No records/);
+  await action("Clear filters").click();
+  await action("Edit Atlas Works").click();
+  await active.getByLabel("Seats for Atlas Works").fill("7");
+  await action("Update Atlas Works").click();
+  await action("Group by Owner").click();
+  assert.match(await active.getByRole("list",{name:"Totals by Owner"}).innerText(),/Mai · 1 record · 7 seats/);
   await active.getByRole("checkbox",{name:"Select row",exact:true}).first().click();
   await action("Renew").click();
   assert.match(await active.locator("tbody").innerText(),/Renewed/);
@@ -178,6 +187,10 @@ try {
   }
   writeFileSync(folder+"/motion.json",JSON.stringify(timings,null,2));
   await motion.getByLabel("Reduce motion").check();
+  await press("Order details");
+  await motion.getByText("3 items · Ready for pickup").waitFor();
+  await press("Order details");
+  await motion.getByText("3 items · Ready for pickup").waitFor({state:"detached"});
   await press("Replay");
   assert.equal(await entries.last().evaluate(el=>getComputedStyle(el).animationDelay),"0s");
   await press("Reverse");

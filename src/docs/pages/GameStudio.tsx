@@ -65,6 +65,7 @@ export default function App(){
         <Button asChild variant="outline" key={file}><a download={file} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}><NavIcon name="Download"/>{file}</a></Button>)}</Inline>
       <p>Install @goozz-ui/ui in a React TypeScript project and use App.tsx as your entry component. Replace the sample actions with your game state. Downloads include the preset, not round progress.</p>
       <details><summary>Integrate {preset.game}</summary>
+        <p>Pause to save or load one slot per game in this browser. Pass a storage adapter with getItem and setItem to GameStarter for custom persistence. Saves include the round, team and cooldown.</p>
         <p>Save App.tsx in src. Run the install command and mount the default App, or use the named GameStarter with the downloaded game.json. The callback receives the initial round and each update. Keep purchases and rewards on your server.</p>
         <CodeBlock title="Terminal" code="npm install @goozz-ui/ui"/>
         <CodeBlock title="Game.tsx" code={`import { GameStarter, type GamePreset } from "./App"

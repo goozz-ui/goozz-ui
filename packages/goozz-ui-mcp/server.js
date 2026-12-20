@@ -43,8 +43,11 @@ const findGuide = (name) => {
 
 const server = new McpServer({ name: "goozz-ui", title: "Goozz UI", version: pkg.version });
 
-const md = (uri, name, title, description, body) =>
+const pages = [];
+const md = (uri, name, title, description, body) => {
+  pages.push({ uri, path: uri.replace("goozz-ui://", "resources/goozz-ui/"), title });
   server.registerResource(name, uri, { title, description, mimeType: "text/markdown" }, async (u) => ({ contents: [{ uri: u.href, mimeType: "text/markdown", text: body }] }));
+};
 
 md("goozz-ui://overview.md", "overview", "Goozz UI overview", "What Goozz UI is, the component list and where the docs live.", data.overview);
 md("goozz-ui://install.md", "install", "Install Goozz UI", "npm package and shadcn CLI install steps.", data.install);
@@ -57,6 +60,16 @@ for (const g of data.guides ?? []) {
 for (const c of data.components) {
   md(`goozz-ui://components/${c.slug}.md`, `component-${c.slug}`, c.title, c.description, c.markdown);
 }
+
+const index = JSON.stringify({
+  schemaVersion: 1, uiVersion: data.uiVersion, mcpVersion: pkg.version,
+  peers: data.peers, spatialPeers: setup(data, true).peers,
+  resources: [...pages, { uri: "goozz-ui://tokens.json", path: "resources/goozz-ui/tokens.json", title: "Design tokens" }],
+}, null, 2);
+server.registerResource("index", "goozz-ui://index.json", {
+  title: "Goozz UI resource index", description: "Offline versions, dependencies, MCP URIs and single-server mcpfs paths.",
+  mimeType: "application/json",
+}, async u => ({ contents: [{ uri: u.href, mimeType: "application/json", text: index }] }));
 
 server.registerTool("list_components", {
   title: "List components",
@@ -267,7 +280,7 @@ server.registerTool("get_install_command", {
       const names = [...symbols].filter(k => ((helper(k) ?? byExport.get(k.toLowerCase()))?.subpath ?? "") === subpath);
       if (names.length) imports.push('import { ' + names.join(", ") + ' } from "@goozz-ui/ui' + subpath + '";');
     }
-    return result({ ...config, install: "npm install @goozz-ui/ui " + Object.keys(config.peers).join(" "), imports });
+    return result({ ...config, install: ["npm", "install", "@goozz-ui/ui", ...Object.keys(config.peers).filter(k => !k.startsWith("react"))].join(" "), imports });
   }
   const found = components.map(findComponent);
   const missing = components.filter((_, i) => !found[i]);

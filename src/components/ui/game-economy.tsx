@@ -42,7 +42,10 @@ export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:Trad
     {bags.map((bag,index)=><fieldset key={index}><legend>{index?"Chest":"Bag"}</legend><div className="gz-game-actions">
       {bag.map((item,j)=>{
         const slot:Slot=[index===0?0:1,j];
-        return <ItemSlot key={j} item={item} aria-label={(index?"Chest":"Bag")+" "+(j+1)+" "+(item?.name??"Empty")} selected={source?.[0]===index&&source[1]===j}
+        const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
+        const label = [index ? "Chest" : "Bag", j+1, item?.name ?? "Empty", corner,
+          item?.quantity === 1 ? undefined : item?.quantity].filter(value=>value !== "" && value != null).join(" ");
+        return <ItemSlot key={j} item={item} aria-label={label} selected={source?.[0]===index&&source[1]===j}
           data-bag={index} data-cell={j} style={{touchAction:"none",width:56,height:56}}
           onClick={e=>{if(!e.detail||!dragged.current)select(slot)}} onPointerDown={e=>{dragged.current=false;if(item&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}}
           onPointerUp={e=>{

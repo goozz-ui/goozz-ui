@@ -338,3 +338,18 @@ to the parent of keyed siblings and change orderKey on reorder.
 MotionPresence waits for its wrapper's exit animation before removing
 children. For staggered entry use gz-motion-stagger on the parent and
 set --gz-index on each child, starting at zero. The delay caps at step 8.
+
+## Compatibility and CLI
+
+Use matching React and React DOM 18.2+ or 19.x for 2D. Spatial requires React 19, Fiber 9 and XR 6. In the Next App Router, place interactive components in a client module and import styles once in the root layout.
+
+Run these from a React project. Use the package manager that owns the lockfile.
+
+```sh
+npx @goozz-ui/ui init --dry-run
+npx @goozz-ui/ui doctor
+npx @goozz-ui/ui add button input --dry-run
+npx @goozz-ui/ui upgrade --dry-run
+```
+
+Remove `--dry-run` to install or copy files. Use `init --spatial` to include the optional 3D dependencies. Commit local changes before adding registry files. The upgrade command updates the UI dependency and leaves copied components untouched.

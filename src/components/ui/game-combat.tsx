@@ -27,7 +27,7 @@ export function AbilityBar({abilities,onUse}:{abilities:{id:string;label:string;
 export function DamageNumber({amount,critical=false}:{amount:number;critical?:boolean}){
   return <strong className="gz-damage" data-critical={critical||undefined}>{critical?"Critical ":""}{amount>0?"+":""}{amount}</strong>
 }
-export function CombatLog({events}:{events:string[]}){return <ol role="log" aria-label="Combat log">{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
+export function CombatLog({events}:{events:string[]}){return <ol aria-live="polite" aria-relevant="additions" aria-label="Combat log">{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
 export function Crosshair({size=32}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><circle cx={16} cy={16} r={9}/><path d="M16 0v11m0 10v11M0 16h11m10 0h11"/></svg>}
 export function AmmoCounter({value,max,reloading,onReload}:Meter & {reloading?:boolean;onReload:()=>void}){
   return <Button disabled={reloading||value>=max} onClick={onReload}>{value}/{max} · {reloading?"Reloading":"Reload"}</Button>

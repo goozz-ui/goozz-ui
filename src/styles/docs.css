@@ -5,8 +5,8 @@
    TYPE Goozz Sans Text for everything, Goozz Sans Display for headings of 24px and up; Goozz Paper under the Paper material
    LAYOUT shadcn docs: sticky header; sidebar 220px | article up to 760px | "On this page" 200px; phone: one column, sidebar as a sheet */
 
-.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--gz-surface); color: var(--gz-text); }
-.skip-link:focus { left: 8px; }
+.skip-link { position: absolute; inset-inline-start: -999px; top: 8px; z-index: 100; padding: 8px 12px; border-radius: 8px; background: var(--gz-surface); color: var(--gz-text); }
+.skip-link:focus { inset-inline-start: 8px; }
 .site-shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--gz-page); }
 .site-container { width: 100%; max-width: var(--gz-layout-max); margin: 0 auto; padding-left: max(var(--gz-layout-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gz-layout-gutter), env(safe-area-inset-right, 0px)); }
 

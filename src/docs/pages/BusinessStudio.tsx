@@ -1,3 +1,4 @@
+import access from "../../../examples/business/Access.tsx?raw";
 import { useState } from "react";
 import { Button, Inline, Label, Stack } from "@/index";
 import { BusinessWorkspace, type Settings, type Template } from "../examples/business";
@@ -40,8 +41,10 @@ export default function App() {
     </div>)}
     <Inline>
       <Button asChild><a download="App.tsx" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(code)}><NavIcon name="Download"/>Export React</a></Button>
+      <Button asChild variant="outline"><a download="Access.tsx" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(access)}><NavIcon name="Download"/>Sign-in and onboarding</a></Button>
       <Button asChild variant="outline"><a download="business.json" href={"data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(settings,null,2))}><NavIcon name="Download"/>Export settings</a></Button>
     </Inline>
     <p>Install <code>@goozz-ui/ui</code> in a React TypeScript project and use the downloaded App.tsx as the entry component. Connect your own storage before using real records.</p>
+    <p>Access.tsx uses React Hook Form and Zod. Install <code>react-hook-form @hookform/resolvers zod</code>. Supply your own submit handler and remount with a new key for each step. Verify sign-in on the server before showing onboarding.</p>
   </Stack>;
 }

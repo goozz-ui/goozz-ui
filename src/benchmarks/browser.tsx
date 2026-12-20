@@ -1,3 +1,4 @@
+import { DataTable } from "@/components/ui/data-table";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
@@ -53,7 +54,27 @@ export async function measure(host: HTMLElement) {
       frames.push(round(now - previous));
       previous = now;
     }
-    return { rows, frames, fps: round(60000 / (previous - start)), longFrames: frames.filter(v => v > 25).length };
+    const grids = [];
+    // Large fixtures are opt-in so mobile visitors can run the standard suite.
+    if (new URLSearchParams(location.search).get("grids") === "1") {
+      for (const count of [1000, 10000, 100000]) {
+        const data = Array.from({ length: count }, (_, id) => ({ id, name: "Order " + id }));
+        const begin = performance.now();
+        flushSync(() => root.render(<DataTable key={count} label="Orders" data={data}
+          columns={[{accessorKey:"id"}, {accessorKey:"name"}]} virtualRowHeight={52}
+          maxHeight={520} pageSizes={[count, 20]} />));
+        const viewport = host.querySelector<HTMLElement>(".gz-dt__scroll")!;
+        viewport.scrollTop = viewport.scrollHeight;
+        const mounted = performance.now();
+        for (let i = 0; i < 60 && !viewport.querySelector('[aria-rowindex="'+(count+1)+'"]'); i++) await frame();
+        if (!viewport.querySelector('[aria-rowindex="'+(count+1)+'"]')) throw new Error("End of grid unreachable");
+        grids.push({ count, mountMs: round(mounted-begin), scrollMs: round(performance.now()-mounted),
+          rendered: viewport.querySelectorAll("tbody tr").length });
+        flushSync(() => root.render(null));
+        await frame();
+      }
+    }
+    return { grids, rows, frames, fps: round(60000 / (previous - start)), longFrames: frames.filter(v => v > 25).length };
   } finally {
     root.unmount();
     host.removeAttribute("data-material");

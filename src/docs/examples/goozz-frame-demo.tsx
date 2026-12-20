@@ -13,7 +13,7 @@ function Moment() {
   return (
     <div className="flex flex-col items-center gap-3">
       <div style={{ scale: String(pop(t, 1.7, 0.45)) }}>
-        <DisplayText size="lg" tone="reward">
+        <DisplayText style={{ fontSize: "min(3.5rem, 12vw)" }} size="lg" tone="reward">
           LEVEL UP!
         </DisplayText>
       </div>

@@ -397,6 +397,8 @@ const columns: ColumnDef<Plot>[] = [
       { name: "urlKey", type: "string", description: "Mirror search, sort, filters, page and size in the query string under this prefix." },
       { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message." },
       { name: "pageSizes", type: "number[]", default: "[10, 20, 50]", description: "Choices in Rows per page; the first is the default." },
+      { name: "resizable", type: "boolean", default: "false", description: "Show keyboard-accessible column width controls and a reset action. Set size and minSize on each column to fit its contents." },
+      { name: "virtualRowHeight", type: "number", description: "Window a large page of fixed-height, read-only rows. Use 52px or more for default cells and numeric maxHeight. Avoid focusable content and wrapping. Selection and clickable rows disable windowing. Keep small page sizes available for assistive technology." },
       { name: "maxHeight", type: "number | string", default: "560", description: "Height of the scrolling body; the header sticks inside it." },
     ],
     notes: [

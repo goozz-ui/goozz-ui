@@ -65,10 +65,10 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./goozz.css": "./dist/goozz.css",
-    "./paper.css": "./dist/paper.css",
-    "./fonts.css": "./dist/fonts.css",
+    "./styles.css": { "types": "./dist/styles.css.d.ts", "default": "./dist/styles.css" },
+    "./goozz.css": { "types": "./dist/goozz.css.d.ts", "default": "./dist/goozz.css" },
+    "./paper.css": { "types": "./dist/paper.css.d.ts", "default": "./dist/paper.css" },
+    "./fonts.css": { "types": "./dist/fonts.css.d.ts", "default": "./dist/fonts.css" },
     "./atelier/index.html": "./dist/atelier/index.html",
     "./tokens.json": "./dist/tokens.json",
     "./utils": {
@@ -97,7 +97,9 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": { "goozz": "./goozz.mjs" },
   "files": [
+    "goozz.mjs",
     "dist",
     "README.md",
     "LICENSE"

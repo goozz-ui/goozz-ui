@@ -4660,6 +4660,28 @@
   .gz-game-demo .gz-gameshell[data-game-skin="sci-fi"] .gz-game-scene { background:repeating-linear-gradient(0deg,#103043 0 22px,#164a58 22px 23px);color:#ebffff; }
 }
 
+@media (forced-colors: active) {
+  .gz-button, .gz-input, .gz-select, .gz-badge {
+    border: 1px solid ButtonText !important;
+    box-shadow: none !important;
+    color: ButtonText !important;
+    background: ButtonFace !important;
+  }
+  .gz-button:is(:disabled, [aria-disabled="true"]) {
+    color: GrayText !important;
+    border-color: GrayText !important;
+  }
+  .gz-button[aria-pressed="true"], .gz-button:focus-visible, .gz-input:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
+  }
+  .gz-craft__ready, .gz-perks__level, .gz-shop__badge, .gz-shop__discount,
+  .gz-shop__deal > span, .gz-shop__bonus, .gz-ranks__you, .gz-calendar__day[data-outside] {
+    color: CanvasText !important;
+    background: Canvas !important;
+  }
+}
+
 /* ==========================================================================
    Goozz UI: Liquid Glass material, after Apple's guidance:
    - Glass is a functional layer that floats over content: buttons, toggles,

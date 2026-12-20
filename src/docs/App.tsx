@@ -115,7 +115,7 @@ function ProductHeader({path}: {path:string}) {
     }}>
       <Link to="/" className="site-logo"><img src={withBase("/logo.svg")} alt="" width={32} height={32}/>Goozz</Link>
       <a className="site-version" href={NPM_URL} title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
-      <button className="kit-toggle" ref={toggle} aria-label={open?"Close menu":"Open menu"} aria-controls="kit-links" aria-expanded={open} onClick={()=>setOpen(!open)}>
+      <button className="kit-toggle" ref={toggle} aria-label={open?"Close menu":"Open menu"} aria-controls="kit-links" aria-expanded={open} onClick={event=>{event.currentTarget.focus();setOpen(!open)}}>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d={open?"M5 5L19 19M19 5L5 19":"M3 6H21M3 12H21M3 18H21"} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
       </button>
       <div id="kit-links" data-open={open}>

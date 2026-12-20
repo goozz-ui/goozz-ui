@@ -46,9 +46,9 @@ export function Matchmaking({elapsed,onCancel}:{elapsed:number;onCancel:()=>void
 export function FriendsList({friends,onInvite}:{friends:GamePlayer[];onInvite:(id:string)=>void}){
   return <ul>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button disabled={p.online===false} onClick={()=>onInvite(p.id)}>Invite {p.name}</Button></li>)}</ul>
 }
-export function KillFeed({events}:{events:{actor:string;target:string}[]}){return <ol aria-label="Eliminations" role="log">{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
+export function KillFeed({events}:{events:{actor:string;target:string}[]}){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions">{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
 export function GameChat({messages,onSend}:{messages:{name:string;text:string}[];onSend:(message:string)=>void}){
-  return <section className="gz-card"><ol role="log" aria-label="Chat">{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
+  return <section className="gz-card"><ol aria-live="polite" aria-relevant="additions" aria-label="Chat">{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
     <form className="gz-game-actions" onSubmit={e=>{
       e.preventDefault();const text=String(new FormData(e.currentTarget).get("message")).trim();
       if(text){onSend(text);e.currentTarget.reset()}

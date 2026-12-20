@@ -16,7 +16,7 @@
 - [x] Publish responsive layout examples, token documentation and container tests in the repo.
 - [x] Support asChild, scoped feedback preferences and Studio theme exports.
 - [ ] Audit keyboard, focus, disabled and reduced-motion behavior across all components.
-- [ ] Extend theme editing beyond the current color, radius and spacing controls.
+- [x] Extend theme editing beyond the current color, radius and spacing controls.
 
 ## P1
 
@@ -142,3 +142,42 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [x] Ship eight interactive starter scenes with local state. The media export expects a user-provided video at the documented path.
 - [x] Add mobile and desktop previews, XR emulator coverage, keyboard and gamepad assertions, package and registry builds, documentation and marketing.
 - [ ] Confirm microphone permissions and speech results on supported devices. Record hardware and browser versions with all physical results.
+
+## Stable release checklist (0.31 → 1.0)
+
+### P0 distribution and compatibility
+- [x] Resolve declaration aliases and JSON paths. Validate all exports and isolated npm tarballs.
+- [x] Run strict React 18 and 19 consumers, Vite tree shaking, Next App Router SSR and hydration.
+- [x] Snapshot 364 declaration files and package exports. Add deprecation and migration guidance to CHANGELOG.md.
+- [ ] Freeze props, variants, refs, composition, controlled behavior and events after per-component review.
+- [x] Verify MCP metadata, registry, tokens, install recipes and every resource over stdio in CI.
+- [x] Verify the offline MCPFS index, projected paths, seven read-only tools and every resource over stdio.
+- [ ] Run scripts/mcpfs-check.sh with mcpfs-fusefs, Linux FUSE 3 and /dev/fuse. Verify real mount and unmount.
+- [x] Run scripts/component-audit.mjs on 161 component demos at 390px with reduced motion. Repair Game log semantics and item names.
+- [x] Exercise mobile navigation, Escape focus, product links and overflow at four widths on WebKit, Chromium and Firefox.
+- [ ] Test keyboard, focus restoration, disabled, invalid, loading, readonly, reduced motion and screen reader behavior.
+- [x] Audit all 161 demo pages in 320px RTL with forced colors, including horizontal overflow.
+- [ ] Check zoom, long translations, touch targets and accessible Game and XR fallbacks.
+- [ ] Compare materials across Chromium, Firefox and WebKit at 320px through desktop. Include product pages.
+- [ ] Publish changelog, compatibility matrix, migration, rollback plan and validate an RC independently.
+
+### P1 product and tooling
+- [x] Ship typed React Hook Form and Zod sign-in and onboarding examples for a host authentication adapter.
+- [ ] Finish per-component anatomy and state docs, RTL and localization checks.
+- [x] Theme typography, elevation, density and motion controls with CSS, JSON and TS export.
+- [x] Window fixed-height read-only tables. Add column widths, grouped totals, saved filters and inline editing to existing pinning and bulk actions.
+- [ ] Validate resize controls with assistive technology. Exercise grouped rows and saved views beyond the in-memory filter presets.
+- [x] Business command palette, dashboard, auth, onboarding, enterprise forms and density templates.
+- [x] Provide game input adapters, starter saves and load errors, audio preferences and HUD profiling.
+- [ ] Verify real haptics and controller mappings on physical devices.
+- [x] Add SpatialStage frame samples and a context-loss fallback to adaptive scenes and batched boards.
+- [ ] Verify disposal and context restoration under repeated GPU resets.
+- [ ] Physical XR hand tracking, controllers, placement, occlusion and tracking recovery.
+- [x] Add a downloadable shared transition to Motion Studio with interruption and reduced-motion handling.
+- [ ] Establish per-profile timing budgets across devices.
+- [x] Benchmark bundle, rendering, latency, frame time, memory, SSR, accessibility and version history in docs.
+- [x] Benchmark 1k, 10k and 100k grids and enforce a 22-row DOM budget.
+- [ ] Establish comparable HUD, particle and GPU regression thresholds.
+- [x] Ship CLI init, add, doctor and upgrade. Check doctor and dry-run commands from packed installs.
+- [x] Exercise init, upgrade and doctor against npm latest (0.30.0) in isolated npm, pnpm and Yarn projects.
+- [ ] Verify registry writes with add in an independent consuming app. Complete API references and troubleshooting.

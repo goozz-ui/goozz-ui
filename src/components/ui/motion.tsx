@@ -21,15 +21,16 @@ export function MotionPresence({show, children}: {show:boolean; children:React.R
   const ref = React.useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   React.useLayoutEffect(() => {
+    ref.current?.toggleAttribute("inert", !show);
     if (show || reduced) { setMounted(show); return; }
-    const animations = ref.current?.getAnimations?.() ?? [];
+    const animations = (ref.current?.getAnimations?.() ?? []).filter(a => a.effect?.getComputedTiming().iterations !== Infinity);
     if (!animations.length) { setMounted(false); return; }
     let active = true;
     Promise.allSettled(animations.map(a=>a.finished)).then(()=>{ if(active) setMounted(false); });
     return () => { active=false; };
   }, [show,reduced]);
   if (!show && (!mounted || reduced)) return null;
-  return <div ref={ref} inert={!show} className={show?"gz-motion-enter":"gz-motion-exit"}>{children}</div>;
+  return <div ref={ref} className={show?"gz-motion-enter":"gz-motion-exit"}>{children}</div>;
 }
 
 /** Animate keyed siblings from their previous positions, without changing DOM order. */

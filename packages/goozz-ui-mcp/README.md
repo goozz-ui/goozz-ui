@@ -74,10 +74,13 @@ Claude Desktop, Cursor, VS Code and other clients (`mcpServers` / `servers` conf
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only filesystem. Mount Goozz UI next to your project:
 
 ```bash
+# Linux with FUSE 3, terminal 1
 npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 
+# Terminal 2, after the mount is ready
+cat /tmp/goozz/resources/goozz-ui/index.json
 ls /tmp/goozz/resources/goozz-ui/components        # button.md, quest-log.md, …
 ls /tmp/goozz/resources/goozz-ui/guides            # materials.md, game-ui.md, …
 cat /tmp/goozz/resources/goozz-ui/components/sheet.md
@@ -95,3 +98,9 @@ With other servers: `mcpfs-fusefs mount /tmp/mcp --server goozz stdio:// --comma
 ## License
 
 MIT
+
+### Offline compatibility checks
+
+Read `goozz-ui://index.json` before generating code. Compare `uiVersion` with the installed UI package. Use `peers` for 2D and `spatialPeers` for Spatial. Each resource has a URI and a path relative to a single-server mount. Remount after upgrading to refresh discovery.
+
+In a source checkout, install the server dependencies and run `node --test tests/mcp.test.mjs` for stdio coverage. On Linux with FUSE 3 and mcpfs-fusefs, run `bash scripts/mcpfs-check.sh` to read every indexed file, invoke tools and unmount.

@@ -1,24 +1,28 @@
 import pkg from "../../packages/goozz-ui/package.json" with {type:"json"};
 import { preview } from "vite";
 import assert from "node:assert/strict";
-import { chromium } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { existsSync } from "node:fs";
 
 const server = await preview({preview:{host:"127.0.0.1",port:4569,strictPort:true},logLevel:"error"});
-const browser = await chromium.launch();
+const engine = process.env.GOOZZ_BROWSER ?? "chromium";
+const browser = await ({ chromium, firefox, webkit })[engine].launch();
 try {
   const page = await browser.newPage({ reducedMotion:"reduce" });
   const toggle=page.locator(".kit-toggle");
   const errors = [];
-  page.on("pageerror",error=>errors.push(error.message));
+  page.on("pageerror",error=>errors.push(page.url()+" "+error.message));
   await page.route("https://**/*",route=>route.abort());
   const base="http://127.0.0.1:4569";
   for(const width of [390,1280,768,320]) {
     await page.setViewportSize({width,height:900});
     for(const path of ["/","/core-ui/","/game-kit/","/3d-kit/","/business/","/showcase/","/playground/"]) {
-      await page.goto(base+path,{waitUntil:"load"});
+      await page.goto(base+path,{waitUntil:"networkidle"});
       await page.locator(".kit-header").waitFor({timeout:4000});
       await page.evaluate(()=>document.fonts.ready);
+      if (process.env.GOOZZ_SHOTS && [320,1280].includes(width)) {
+        await page.screenshot({ path: `quality-output/${engine}/${width}-${path.split("/")[1] || "home"}.png`, animations:"disabled" });
+      }
       assert.equal(await page.locator("main h1").count(),1,path);
       assert.equal(await page.locator(".kit-header a").count(),9,path);
       assert.equal(await page.locator(".kit-header .site-version").textContent(),"v"+pkg.version);
@@ -38,7 +42,6 @@ try {
         assert.ok(existsSync("dist"+href+"/index.html"),href);
       }
       if(path==="/business/"){
-        await page.waitForLoadState("networkidle");
         await page.getByRole("button",{name:"Q1",exact:true}).click();
         assert.equal(await page.locator(".business-report output").textContent(),"$57,000");
         await page.locator('input[name="name"]').fill("Atlas");

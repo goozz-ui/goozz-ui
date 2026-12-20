@@ -17,6 +17,10 @@ const serverMeta = JSON.parse(readFileSync(join(mcpDir, "server.json"), "utf8"))
 const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
 const hasSdk = existsSync(join(mcpDir, "node_modules/@modelcontextprotocol/sdk/package.json"));
 
+if (process.env.REQUIRE_MCP_STDIO === "1") {
+  assert.ok(hasSdk, "Install server dependencies in packages/goozz-ui-mcp for stdio verification");
+}
+
 const IDENT = /^[A-Za-z_$][\w$]*$/;
 
 test("MCP data.json exports are valid identifiers and not truncated", () => {
@@ -83,7 +87,10 @@ test("MCP data.json matches registry.json and has no stale URLs", () => {
 test("offline MCP runtime and component metadata ship with the package", async () => {
   const runtime = await import("../packages/goozz-ui-mcp/runtime.js");
   for (const file of ["runtime.js", "creative.js", "data.json"]) assert.ok(mcpPkg.files.includes(file));
-  assert.equal(data.uiVersion, JSON.parse(readFileSync(join(root, "packages/goozz-ui/package.json"))).version);
+  const ui = JSON.parse(readFileSync(join(root, "packages/goozz-ui/package.json")));
+  assert.equal(data.uiVersion, ui.version);
+  assert.deepEqual(data.peers, ui.peerDependencies);
+  assert.deepEqual(data.tokens, JSON.parse(readFileSync(join(root, "src/tokens/tokens.json"))));
   assert.ok(data.components.every(c => Array.isArray(c.props) && typeof c.usage === "string"));
   assert.ok(data.components.find(c => c.slug === "goozz-frame").requiredByExport.GoozzFrame.includes("time"));
   assert.ok(data.components.find(c => c.slug === "spatial-button").requiredByExport.SpatialButton.includes("label"));
@@ -204,7 +211,27 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
     await call("validate_scene", { scene: { payload: "a".repeat(131073) } }, true);
 
     const resources = (await rpc("resources/list")).result.resources;
-    assert.equal(resources.length, 4 + data.guides.length + data.components.length);
+    assert.equal(resources.length, 5 + data.guides.length + data.components.length);
+    const manifest = JSON.parse((await rpc("resources/read", { uri: "goozz-ui://index.json" })).result.contents[0].text);
+    assert.equal(manifest.uiVersion, data.uiVersion);
+    assert.equal(manifest.mcpVersion, mcpPkg.version);
+    assert.deepEqual(manifest.peers, data.peers);
+    const spatialSetup = await call("get_install_command", { components: ["SpatialButton"], method: "npm", detail });
+    assert.deepEqual(manifest.spatialPeers, spatialSetup.peers);
+    assert.equal(spatialSetup.peers.react, "^19.0.0");
+    assert.equal(spatialSetup.peers["react-dom"], "^19.0.0");
+    assert.ok(!spatialSetup.install.includes(" react "));
+    const uris = resources.map(r => r.uri).filter(uri => uri !== "goozz-ui://index.json");
+    assert.deepEqual(manifest.resources.map(r => r.uri).sort(), uris.sort());
+    assert.equal(new Set(manifest.resources.map(r => r.path.toLowerCase())).size, uris.length);
+    for (const { uri, path } of manifest.resources) {
+      assert.match(path, /^resources\/goozz-ui\/(?:components\/|guides\/)?[a-z0-9-]+\.(md|json)$/);
+      assert.equal(path, uri.replace("goozz-ui://", "resources/goozz-ui/"));
+      const [item] = (await rpc("resources/read", { uri })).result.contents;
+      assert.equal(item.uri, uri);
+      assert.ok(item.text.trim(), uri);
+      assert.equal(item.mimeType, uri.endsWith(".json") ? "application/json" : "text/markdown");
+    }
     const tokensRes = await rpc("resources/read", { uri: "goozz-ui://tokens.json" });
     assert.ok(JSON.parse(tokensRes.result.contents[0].text).palettes.village);
     const missingRes = await rpc("resources/read", { uri: "goozz-ui://components/nope.md" });

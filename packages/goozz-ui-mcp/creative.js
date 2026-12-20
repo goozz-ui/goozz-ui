@@ -29,7 +29,7 @@ export function setup(data, world) {
   const deps = Object.entries(data.peers).filter(([k]) => world || k.startsWith("react"));
   return {
     ui: data.uiVersion,
-    peers: Object.fromEntries(deps),
+    peers: { ...Object.fromEntries(deps), ...(world && { react: "^19.0.0", "react-dom": "^19.0.0" }) },
     css: ["@goozz-ui/ui/fonts.css", "@goozz-ui/ui/styles.css"],
     ...(world && { layout: "React 19 for Fiber 9. SpatialProvider wraps Canvas and its DOM sibling SpatialA11yMirror. SpatialStage manages its own setup." }),
   };

@@ -94,7 +94,7 @@ out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
-const components = ["components.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
+const components = ["components.css", "forced-colors.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
 writeFileSync(join(root, "public/r/goozz.css"), `${css}\n${components}`);
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));

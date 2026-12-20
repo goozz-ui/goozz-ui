@@ -80,7 +80,8 @@ export function play(game:GamePreset["game"],r:Round,i:number):Round {
   return {planted,bolts,guards,wear,rival,hp:Math.max(0,Math.min(100,hp)),energy:Math.min(5,energy),score,level,items,note};
 }
 
-export function GameStarter({preset,onAnchor,onRoundChange}:{preset:GamePreset;onAnchor?:(anchor:string)=>void;onRoundChange?:(round:Readonly<Round>)=>void}){
+export type GameStorage = Pick<Storage, "getItem" | "setItem">;
+export function GameStarter({preset,onAnchor,onRoundChange,storage}:{storage?:GameStorage;preset:GamePreset;onAnchor?:(anchor:string)=>void;onRoundChange?:(round:Readonly<Round>)=>void}){
   const {game}=preset;
   const [round,set]=React.useState(initial);
   const listener=React.useRef(onRoundChange);
@@ -92,6 +93,32 @@ export function GameStarter({preset,onAnchor,onRoundChange}:{preset:GamePreset;o
   const [cooldown,wait]=React.useState(0);
   const [fx,show]=React.useState<{id:number;effect:GameEffect;label:string}>();
   const root=React.useRef<HTMLDivElement>(null);
+  const [message, announce] = React.useState("");
+  const slot = "goozz:v1:" + game;
+  function save() {
+    try {
+      (storage ?? window.localStorage).setItem(slot, JSON.stringify({ round, team, cooldown }));
+      announce("Game saved");
+    } catch { announce("Storage unavailable"); }
+  }
+  function load() {
+    try {
+      const raw = (storage ?? window.localStorage).getItem(slot);
+      if (!raw) return announce("No saved game");
+      const value = JSON.parse(raw);
+      const valid = Object.entries(initial).every(([key, sample]) => {
+        const field = value?.round?.[key];
+        return typeof sample === "number" ? Number.isSafeInteger(field) && field >= 0 : typeof field === typeof sample;
+      });
+      if (!valid || value.round.hp > 100 || !["Red","Blue"].includes(value.team) ||
+          !Number.isInteger(value.cooldown) || value.cooldown < 0 || value.cooldown > 3000) {
+        return announce("Invalid saved game");
+      }
+      set(value.round); choose(value.team); wait(value.cooldown); show(undefined);
+      announce("Game loaded");
+    } catch { announce("Could not read saved game"); }
+  }
+  React.useEffect(()=>announce(""),[paused,game]);
   const finished=round.hp===0||round.score>=15;
   const running=!paused&&!finished;
   React.useEffect(()=>{
@@ -170,7 +197,11 @@ export function GameStarter({preset,onAnchor,onRoundChange}:{preset:GamePreset;o
         </GameShellHud>
         <GameShellOverlay open={paused||finished} title={finished?"Result":"Paused"} onOpenChange={open=>{if(!open&&finished){set(initial);wait(0);show(undefined)}pause(open)}}>
           {finished?<ResultSummary title={round.hp?"Victory":"Game over"} stats={{Score:round.score}} onContinue={()=>{set(initial);wait(0);show(undefined)}}/>:
-          <Button onClick={()=>pause(false)}>Resume</Button>}
+          <><div className="gz-game-actions">
+            <Button onClick={()=>pause(false)}>Resume</Button>
+            <Button variant="outline" onClick={save}>Save</Button>
+            <Button variant="outline" onClick={load}>Load</Button>
+          </div><output>{message}</output></>}
         </GameShellOverlay>
       </GameShell>
       {game==="Team Arena"&&!cinema&&<div role="group" aria-label="Choose team" className="gz-game-actions">

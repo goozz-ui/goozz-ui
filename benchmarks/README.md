@@ -40,3 +40,13 @@ scene timing and a physical headset for immersive frame pacing.
 `quality-output/motion.json` and checks stagger, exit, reordering,
 number updates and reduced motion. Compare measurements on the same
 hardware and refresh rate.
+
+### Server rendering and Business tables
+
+Run `pnpm benchmark` to time 100 server-rendered buttons. The report records the median of seven runs after one warm-up. This figure excludes network and browser hydration.
+
+Open `/docs/benchmarks/?grids=1` on a desktop for large tables. The test mounts 1,000, 10,000 and 100,000 records, jumps to the final row and records the time until it appears. CI checks that the final record is reachable and the body stays within 22 DOM rows. All records remain in memory. Use server-side paging for data sets that exceed the device's memory budget.
+
+### Component accessibility
+
+After building docs, run `node scripts/component-audit.mjs` for the mobile Chromium sweep and add `--rtl` for a 320px right-to-left viewport with forced colors. Results are written under `quality-output/`. These tests inspect rendered demo stages. Keyboard paths, assistive technology and physical devices need separate verification.

@@ -34,6 +34,9 @@ export default function Studio() {
   const [reduced,setReduced] = useState(false);
   const [sound,setSound] = useState(false);
   const [haptics,setHaptics] = useState(false);
+  const [fontSize, setFontSize] = useState(16);
+  const [lift, setLift] = useState<number>();
+  const [duration, setDuration] = useState(220);
   const [radius,setRadius] = useState(12);
   const [gap,setGap] = useState(16);
   const [accent,setAccent] = useState<string>();
@@ -47,7 +50,20 @@ export default function Studio() {
     return v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4;
   });
   const light = .2126*r+.7152*g+.0722*b;
-  const vars = {"--gz-primary":primary,"--gz-primary-text":light>.179?"#000000":"#ffffff","--gz-radius-md":radius+"px","--gz-space-4":gap+"px"};
+  const vars = {
+    ...(fontSize === 16 ? {} : {
+    "--gz-font-size-md": fontSize+"px",
+    "--gz-font-size-sm": (fontSize-2)+"px",
+    "--gz-font-size-lg": (fontSize+4)+"px",
+    }),
+    ...(lift === undefined ? {} : {
+      "--gz-depth-lift": lift+"px",
+      "--gz-depth-lift-hover": (lift ? lift+2 : 0)+"px",
+      "--gz-depth-lift-sm": Math.max(0,lift-2)+"px",
+      "--gz-depth-press": Math.min(1,lift)+"px",
+    }),
+    ...(duration === 220 && !reduced ? {} : Object.fromEntries(["base","layout","enter"].map(key=>["--gz-motion-"+key,(reduced?1:duration)+"ms"]))),
+    "--gz-primary":primary,"--gz-primary-text":light>.179?"#000000":"#ffffff","--gz-radius-md":radius+"px","--gz-space-4":gap+"px"};
   const config = { palette,material,density:compact?"compact" as const:"comfortable" as const,motion:reduced?"reduced" as const:"system" as const,sound,haptics,gamepad:true };
   const css = ".my-theme {\n"+Object.entries(vars).map(([k,v])=>"  "+k+": "+v+";").join("\n")+"\n}";
   function insert(kind:Kind,at=blocks.length) {
@@ -121,8 +137,16 @@ ${blocks.map(({kind,text:label}) => { const text=label.trim() || kind; return ki
         return <Tag key={i}>{text}</Tag>;
       })}<output>{tasks?items.join(" · "):unit+": "+items.length}</output></form></Stack>
     </GoozzProvider>
+    <h2 className="doc-h2">Typography, elevation and motion</h2>
+    <Grid>
+      <label>Body type · {fontSize}px<input type="range" min="14" max="22" value={fontSize} onChange={e=>setFontSize(+e.target.value)} /></label>
+      <label>Elevation<select value={lift ?? ""} onChange={e=>setLift(e.target.value === "" ? undefined : +e.target.value)}>
+        <option value="">Material default</option>{[0,3,5,7,9].map(n=><option value={n} key={n}>{n}px</option>)}
+      </select></label>
+      <label>Transition · {reduced ? 1 : duration}ms<input type="range" disabled={reduced} min="80" max="500" step="20" value={duration} onChange={e=>setDuration(+e.target.value)} /></label>
+    </Grid>
     <h2 className="doc-h2">Export</h2>
-    <Inline gap={4}>{download("App.tsx",code)}{download("theme.css",css)}{download("theme.json",JSON.stringify({...config,vars},null,2))}</Inline>
+    <Inline gap={4}>{download("App.tsx",code)}{download("theme.css",css)}{download("theme.ts","export const theme = "+JSON.stringify({...config,vars},null,2)+" as const;\n")}{download("theme.json",JSON.stringify({...config,vars},null,2))}</Inline>
     <CodeBlock code={code} title="App.tsx" maxHeight={360}/>
     <CodeBlock code={css} title="theme.css"/>
     <Link to="/docs/motion#studio">Open Motion Studio</Link>

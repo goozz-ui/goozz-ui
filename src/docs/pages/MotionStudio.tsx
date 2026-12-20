@@ -1,3 +1,5 @@
+import { SharedMotion } from "../examples/shared-motion";
+import sample from "../examples/shared-motion.tsx?raw";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { GoozzProvider, Inline, Stack } from "@/components/ui/layout";
@@ -79,13 +81,14 @@ export function MotionStudio() {
       </Inline>
       <GoozzProvider motionProfile={profile} material={profile==="business"?"business":"plastic"} motion={reduced?"reduced":"system"} style={vars as CSSProperties}>
         <Preview reverse={reverse} show={show} run={run}/>
+        <SharedMotion/>
       </GoozzProvider>
       <Inline>
         <Button disabled={reduced} onClick={measure}>Measure frames</Button>
         <output>{reduced?"Reduced motion active":report}</output>
       </Inline>
       <p>Ten warm-up frames estimate your display interval. The next 60 sample entry and reorder. Missed frames are estimates from browser callbacks. This measures a DOM preview, including for the spatial profile.</p>
-      <Inline>{[["motion.css",css],["motion.json",JSON.stringify({profile,values},null,2)]].map(([file,text])=>
+      <Inline>{[["SharedMotion.tsx",sample.replace("@/components/ui/button","@goozz-ui/ui/button").replace("@/components/ui/motion","@goozz-ui/ui/motion")],["motion.css",css],["motion.json",JSON.stringify({profile,values},null,2)]].map(([file,text])=>
         <Button key={file} variant="outline" asChild><a download={file} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}><NavIcon name="Download"/>{file}</a></Button>)}</Inline>
       <CodeBlock title="motion.css" code={css}/>
     </Stack>
