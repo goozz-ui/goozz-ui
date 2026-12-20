@@ -53,6 +53,6 @@ Next step
 
 ## Ready to build with Core UI?
 
-[Design a theme](https://www.goozz.io/docs/studio/)[Explore the showcase](https://www.goozz.io/showcase/)
+[Explore palettes](https://www.goozz.io/docs/palettes/)[Explore the showcase](https://www.goozz.io/showcase/)
 
 Docs: https://www.goozz.io/core-ui/
