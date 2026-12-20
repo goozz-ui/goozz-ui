@@ -2,9 +2,9 @@
 
 Built with Goozz UI
 
-Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code. Complete games, apps and films live in [Made with Goozz](https://www.goozz.io/play/); interactive scenes live in the [Playground](https://www.goozz.io/playground/).
+Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code. Complete games, apps and films live in [Made with Goozz](https://www.goozz.io/play/).
 
-[Open Made with Goozz](https://www.goozz.io/play/)[Open the Playground](https://www.goozz.io/playground/)
+[Open Made with Goozz](https://www.goozz.io/play/)[Read the docs](https://www.goozz.io/docs/)
 
 Playable demos
 
@@ -43,13 +43,6 @@ The collections and engine guides behind the games and apps.
    How the kit's tokens and class names map to Unity UI Toolkit (USS), so a Unity game can wear the same look.
    
    [Read the guide →](https://www.goozz.io/docs/unity/)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/pages/Unity.tsx)
-- ### Playground
-   
-   Every demo in one place
-   
-   The hub of every playable game, 3D / VR / AR scene, game screen and illustration, each with live source and a fullscreen toggle.
-   
-   [Open the Playground →](https://www.goozz.io/playground/)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/pages/Playground.tsx)
 
 ## Look and feel
 

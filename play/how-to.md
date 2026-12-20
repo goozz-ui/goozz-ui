@@ -188,7 +188,6 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 - [Spatial (3D / VR / AR)](https://www.goozz.io/docs/spatial/) The kit on React Three Fiber and WebXR.
 - [Tokens](https://www.goozz.io/docs/tokens/) Radius, depth, spacing, type and motion as --gz-* variables.
 - [Motion](https://www.goozz.io/docs/motion/) Springy motion and how reduced motion is honoured.
-- [Playground](https://www.goozz.io/playground/) Every demo and screen block in the hub, with live source and fullscreen.
 
 [Back to the store](https://www.goozz.io/play/)
 
