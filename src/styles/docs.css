@@ -21,6 +21,8 @@
 .site-header__inner { display: flex; align-items: center; gap: 8px; max-width: var(--gz-layout-max); height: 60px; margin: 0 auto; padding-left: max(var(--gz-layout-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gz-layout-gutter), env(safe-area-inset-right, 0px)); }
 .site-version { margin: 0 12px 0 -4px; padding: 2px 8px; border: 2px solid var(--gz-outline-soft, var(--gz-outline)); border-radius: 999px; color: var(--gz-text-muted); font-size: 12px; line-height: 1.4; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .site-version:hover { color: var(--gz-text); border-color: var(--gz-outline); }
+/* the same badge inside a sentence */
+.site-version.site-version--inline { display: inline-block; margin: 0 2px; vertical-align: 0.1em; color: var(--gz-text-muted); text-decoration: none; }
 .site-logo { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; margin-right: 12px; color: var(--gz-text); text-decoration: none; font-size: 18px; white-space: nowrap; }
 /* Top navigation: four small menus (Docs, Components, Theming, Fonts) and the Playground link, each with its icon.
    A menu is a disclosure of links on the kit's menu board (.gz-menu), so all three materials skin it. */
@@ -127,7 +129,7 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 /* prose lists only: never style lists inside component previews */
 .doc-article :where(ol, ul):not(.doc-stage *) { max-width: 68ch; padding-left: 1.3em; }
 .doc-article li:not(.doc-stage *) { margin: 6px 0; }
-.doc-article a:not(.gz-button):not(.doc-pager__card):not(.doc-mdbar__btn):not(.doc-material__jumpcard) { color: var(--gz-text); text-decoration: underline; text-decoration-color: var(--gz-primary); text-underline-offset: 3px; }
+.doc-article a:not(.gz-button):not(.doc-pager__card):not(.doc-mdbar__btn):not(.doc-material__jumpcard):not(.site-version) { color: var(--gz-text); text-decoration: underline; text-decoration-color: var(--gz-primary); text-underline-offset: 3px; }
 .doc-inline { padding: 1px 6px; border-radius: var(--gz-radius-sm); background: var(--gz-surface-sunken); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
 .doc-note { padding: 12px 16px; border: 2px dashed var(--gz-outline-soft); border-radius: var(--gz-radius-md); color: var(--gz-text-muted); }
 
@@ -306,7 +308,7 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 /* ---------- footer ---------- */
 .site-footer { margin-top: auto; border-top: 2px solid color-mix(in srgb, var(--gz-outline) 25%, transparent); }
 .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: var(--gz-layout-max); margin: 0 auto; padding: 24px max(5vw, 16px); color: var(--gz-text-muted); font-size: 14px; }
-.site-footer a { color: var(--gz-text); text-decoration: underline; text-decoration-color: var(--gz-primary); text-underline-offset: 3px; }
+.site-footer a:not(.site-version) { color: var(--gz-text); text-decoration: underline; text-decoration-color: var(--gz-primary); text-underline-offset: 3px; }
 
 @media (max-width: 1180px) {
   .doc-layout { grid-template-columns: 220px minmax(0, 1fr); }

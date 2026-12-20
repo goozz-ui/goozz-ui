@@ -8,13 +8,14 @@ import { Switch } from "@/components/ui/switch";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
+import { Version } from "../site/Version";
 
 export function Introduction() {
   return (
     <article>
       <h1 className="doc-h1">Introduction</h1>
       <p className="doc-lead">
-        Goozz UI 1.0 brings tactile controls to web apps, games, simulations and immersive scenes.
+        Goozz UI <Version inline /> brings tactile controls to web apps, games, simulations and immersive scenes.
         Choose from {components.length} React components across core UI, Game Kit, simulation controls
         and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the
         zero-config shadcn GitHub Registry.

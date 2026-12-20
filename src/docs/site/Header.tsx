@@ -10,9 +10,10 @@ import { setFont, setMaterial, setPalette, useFont, useMaterial, usePalette } fr
 const PaletteMenu = lazy(() => import("./PaletteMenu"));
 const MaterialMenu = lazy(() => import("./MaterialMenu"));
 const FontMenu = lazy(() => import("./FontMenu"));
-import { NPM_URL, SITE, VERSION } from "../content";
+import { SITE } from "../content";
 import { Link, withBase } from "./router";
 import { SiteNav } from "./SiteNav";
+import { Version } from "./Version";
 
 export function GitHubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -42,7 +43,7 @@ export function Header({ onSearch, menuOpen, onMenu, menuButton }: {
           <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
           <span>{SITE.name}</span>
         </Link>
-        <a className="site-version" href={NPM_URL} rel="noopener" title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
+        <Version />
         <SiteNav />
         <div className="site-header__end">
           <button type="button" className="site-search" onClick={onSearch} aria-label="Search documentation">
