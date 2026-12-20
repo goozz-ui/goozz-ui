@@ -80,6 +80,188 @@ export function play(game:GamePreset["game"],r:Round,i:number):Round {
   return {planted,bolts,guards,wear,rival,hp:Math.max(0,Math.min(100,hp)),energy:Math.min(5,energy),score,level,items,note};
 }
 
+function GameSceneArt({game,round,team,fx,onTap}:{game:GamePreset["game"];round:Round;team:string;fx?:{id:number;effect:GameEffect;label:string};onTap:()=>void}){
+  const pct=Math.min(100,Math.round((round.score/15)*100));
+  const hit=fx?.effect==="health-loss"||fx?.effect==="critical";
+  const pop=fx?.effect==="coin"||fx?.effect==="loot"||fx?.effect==="level"||fx?.effect==="combo";
+  const wrap:React.CSSProperties={position:"absolute",inset:0,width:"100%",height:"100%",cursor:"pointer"};
+  const svgProps={viewBox:"0 0 640 320",preserveAspectRatio:"xMidYMid slice",style:{display:"block",width:"100%",height:"100%"},"aria-hidden":true as const};
+  return <div style={wrap} onClick={onTap}>
+    {game==="Cozy Farm"&&<svg {...svgProps}>
+      <defs>
+        <linearGradient id="gz-cf-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#7cc8f5"/><stop offset="100%" stopColor="#dff5e1"/></linearGradient>
+        <linearGradient id="gz-cf-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#85c86b"/><stop offset="100%" stopColor="#4f9443"/></linearGradient>
+      </defs>
+      <rect width="640" height="320" fill="url(#gz-cf-sky)"/>
+      <circle cx="552" cy="48" r="28" fill="#ffd966" stroke="#c88a1e" strokeWidth="3"/>
+      <g fill="#fff" opacity="0.88"><ellipse cx="220" cy="46" rx="42" ry="15"/><ellipse cx="250" cy="40" rx="28" ry="13"/><ellipse cx="425" cy="60" rx="34" ry="12"/></g>
+      <path d="M0 132 Q170 86 350 128 T640 116 L640 320 L0 320 Z" fill="url(#gz-cf-hill)"/>
+      <g transform="translate(476 62)">
+        <polygon points="0,34 44,4 88,34" fill="#b43c2c" stroke="#4a2518" strokeWidth="3"/>
+        <rect x="10" y="34" width="68" height="48" rx="4" fill="#d3543d" stroke="#4a2518" strokeWidth="3"/>
+        <rect x="33" y="48" width="22" height="34" fill="#6f3b22" stroke="#4a2518" strokeWidth="2.5"/>
+        <path d="M33 48 L55 82 M55 48 L33 82" stroke="#f7e7c8" strokeWidth="2"/>
+      </g>
+      {[0,1,2,3,4,5].map(i=>{
+        const x=72+(i%3)*124,y=138+Math.floor(i/3)*48;
+        return <g key={i} transform={`translate(${x} ${y})`}>
+          <rect width="104" height="34" rx="10" fill="#8b5a34" stroke="#4a2e18" strokeWidth="3"/>
+          <rect x="8" y="7" width="88" height="20" rx="6" fill="#6d4323"/>
+          {round.planted&&[20,46,72].map(cx=><g key={cx}>
+            <path d={`M${cx} 22 Q${cx-6} 6 ${cx-10} 0 M${cx} 22 Q${cx+6} 6 ${cx+10} 0 M${cx} 22 L${cx} -6`} stroke="#e8b838" strokeWidth="3.5" fill="none" strokeLinecap="round"/>
+            <circle cx={cx} cy="-7" r="4" fill="#ffe173"/>
+          </g>)}
+        </g>;
+      })}
+      {Array.from({length:Math.min(5,round.items)},(_,i)=><g key={i} transform={`translate(${474+i*24} 166)`}>
+        <rect width="20" height="20" rx="4" fill="#e6b042" stroke="#5b3a17" strokeWidth="2.5"/>
+        <circle cx="10" cy="6" r="5" fill="#ffd966"/>
+      </g>)}
+      <rect x="472" y="202" width="124" height="12" rx="6" fill="#4a2e18" opacity="0.35"/>
+      <rect x="472" y="202" width={Math.max(8,pct*1.24)} height="12" rx="6" fill="#f3b72f"/>
+    </svg>}
+
+    {game==="Fantasy RPG"&&<svg {...svgProps}>
+      <defs>
+        <linearGradient id="gz-rpg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1b1538"/><stop offset="60%" stopColor="#35245d"/><stop offset="100%" stopColor="#211834"/></linearGradient>
+        <radialGradient id="gz-rpg-glow" cx="50%" cy="42%" r="48%"><stop offset="0%" stopColor="#a855f7" stopOpacity="0.48"/><stop offset="100%" stopColor="#a855f7" stopOpacity="0"/></radialGradient>
+      </defs>
+      <rect width="640" height="320" fill="url(#gz-rpg-bg)"/>
+      <circle cx="320" cy="130" r="145" fill="url(#gz-rpg-glow)"/>
+      <path d="M0 194 L640 194 L640 320 L0 320 Z" fill="#2a2142"/>
+      <ellipse cx="185" cy="204" rx="64" ry="14" fill="#130d24" opacity="0.6"/>
+      <ellipse cx="455" cy="204" rx="74" ry="16" fill="#130d24" opacity="0.6"/>
+      <g transform="translate(140 94)">
+        <rect x="26" y="42" width="38" height="54" rx="10" fill="#4f79c8" stroke="#15102a" strokeWidth="3"/>
+        <circle cx="45" cy="26" r="20" fill="#d8e3f8" stroke="#15102a" strokeWidth="3"/>
+        <rect x="33" y="20" width="24" height="8" rx="3" fill="#202a46"/>
+        <path d={`M66 62 L${108+round.level*6} ${20-Math.min(14,round.level*2)}`} stroke={round.level>=3?"#fbbf24":round.level===2?"#34d399":"#cbd5e1"} strokeWidth="8" strokeLinecap="round"/>
+        <circle cx={108+round.level*6} cy={20-Math.min(14,round.level*2)} r={5+Math.min(5,round.level)} fill="#fef08a" opacity="0.85"/>
+      </g>
+      <g transform={`translate(${hit?398:408} 82)`}>
+        <path d="M12 114 Q6 36 52 24 Q98 36 92 114 Z" fill={pop?"#c084fc":"#7c3aed"} stroke="#180d2e" strokeWidth="3.5"/>
+        <circle cx="36" cy="64" r="7" fill="#fef08a"/><circle cx="68" cy="64" r="7" fill="#fef08a"/>
+        <path d="M36 86 Q52 78 68 86" stroke="#180d2e" strokeWidth="3.5" fill="none" strokeLinecap="round"/>
+        <polygon points="52,2 62,26 42,26" fill="#38bdf8" stroke="#180d2e" strokeWidth="2.5"/>
+      </g>
+      {pop&&<path d="M250 96 Q330 56 402 120" stroke="#fde047" strokeWidth="6" fill="none" strokeLinecap="round"/>}
+      {Array.from({length:Math.min(6,round.items)},(_,i)=><polygon key={i} points="0,-10 8,0 0,10 -8,0" transform={`translate(${110+i*24} 222)`} fill="#38bdf8" stroke="#0f172a" strokeWidth="2"/>)}
+    </svg>}
+
+    {game==="Dungeon Crawler"&&<svg {...svgProps}>
+      <rect width="640" height="320" fill="#181622"/>
+      {[0,1,2,3,4].map(i=><rect key={i} x={i*132} y="0" width="128" height="196" fill="#232030" stroke="#12101a" strokeWidth="3"/>)}
+      <path d="M204 198 L204 82 A116 116 0 0 1 436 82 L436 198 Z" fill="#100e18" stroke="#3c3650" strokeWidth="6"/>
+      <rect x="0" y="198" width="640" height="122" fill="#2b2739"/>
+      {[120,520].map(tx=><g key={tx} transform={`translate(${tx} 86)`}>
+        <rect x="-5" y="12" width="10" height="34" rx="3" fill="#6b4423"/>
+        <path d="M0 -14 Q14 2 0 18 Q-14 2 0 -14 Z" fill="#f97316"/>
+        <circle cx="0" cy="4" r="6" fill="#fde047"/>
+      </g>)}
+      <g transform="translate(268 74)">
+        <rect x="14" y="26" width="76" height="84" rx="14" fill="#475569" stroke="#0f172a" strokeWidth="3.5"/>
+        <rect x="28" y="48" width="48" height="16" rx="6" fill="#0f172a"/>
+        <circle cx="42" cy="56" r="5" fill="#ef4444"/><circle cx="62" cy="56" r="5" fill="#ef4444"/>
+        <rect x="16" y="6" width="72" height="10" rx="5" fill="#0f172a"/>
+        <rect x="16" y="6" width={Math.max(4,72*(Math.max(0,15-round.score)/15))} height="10" rx="5" fill="#ef4444"/>
+      </g>
+      {pop&&<path d="M135 178 Q220 100 308 124" stroke="#38bdf8" strokeWidth="6" fill="none" strokeLinecap="round"/>}
+      {Array.from({length:Math.min(5,round.items)},(_,i)=><g key={i} transform={`translate(${90+i*26} 184)`}>
+        <rect x="5" y="0" width="8" height="6" fill="#cbd5e1"/><circle cx="9" cy="14" r="9" fill="#ec4899" stroke="#1e1b4b" strokeWidth="2"/>
+      </g>)}
+    </svg>}
+
+    {game==="Card Battler"&&<svg {...svgProps}>
+      <defs>
+        <radialGradient id="gz-cb-felt" cx="50%" cy="42%" r="65%"><stop offset="0%" stopColor="#1e6f5c"/><stop offset="100%" stopColor="#103d34"/></radialGradient>
+      </defs>
+      <rect width="640" height="320" fill="#3b2416"/>
+      <rect x="18" y="14" width="604" height="292" rx="22" fill="url(#gz-cb-felt)" stroke="#7c4d2b" strokeWidth="5"/>
+      <ellipse cx="320" cy="130" rx="205" ry="76" fill="none" stroke="#34d399" strokeOpacity="0.22" strokeWidth="3" strokeDasharray="10 8"/>
+      <g transform="translate(274 26)">
+        <circle cx="46" cy="30" r="24" fill="#312e81" stroke="#c4b5fd" strokeWidth="3"/>
+        <circle cx="38" cy="28" r="3.5" fill="#fde047"/><circle cx="54" cy="28" r="3.5" fill="#fde047"/>
+      </g>
+      <g transform="translate(476 120)">
+        {Array.from({length:5},(_,i)=><circle key={i} cx={i*22} cy="0" r="8" fill={i<round.energy?"#38bdf8":"#1e293b"} stroke="#e0f2fe" strokeWidth="2"/>)}
+      </g>
+      {Array.from({length:Math.min(4,round.items)},(_,i)=><g key={i} transform={`translate(${74+i*28} 108)`}>
+        <path d="M10 0 L20 5 L18 18 L10 24 L2 18 L0 5 Z" fill="#60a5fa" stroke="#eff6ff" strokeWidth="2"/>
+      </g>)}
+    </svg>}
+
+    {game==="Team Arena"&&<svg {...svgProps}>
+      <rect width="640" height="320" fill="#1e4d35"/>
+      <rect x="24" y="16" width="592" height="288" rx="18" fill="#256345" stroke="#bbf7d0" strokeOpacity="0.45" strokeWidth="3"/>
+      <line x1="320" y1="16" x2="320" y2="304" stroke="#bbf7d0" strokeOpacity="0.4" strokeWidth="3"/>
+      <circle cx="320" cy="126" r="52" fill="none" stroke="#bbf7d0" strokeOpacity="0.4" strokeWidth="3"/>
+      <rect x="24" y="68" width="58" height="116" rx="10" fill="#2563eb" opacity="0.55"/>
+      <rect x="558" y="68" width="58" height="116" rx="10" fill="#dc2626" opacity="0.55"/>
+      <circle cx="165" cy="126" r="18" fill={team==="Blue"?"#3b82f6":"#ef4444"} stroke="#fff" strokeWidth="3"/>
+      <circle cx="475" cy="126" r="18" fill={team==="Blue"?"#ef4444":"#3b82f6"} stroke="#fff" strokeWidth="3"/>
+      {Array.from({length:Math.min(4,round.items)},(_,i)=><g key={i} transform={`translate(${280+i*24} 38)`}>
+        <line x1="0" y1="0" x2="0" y2="28" stroke="#fff" strokeWidth="3"/>
+        <polygon points="0,2 18,9 0,16" fill="#fbbf24"/>
+      </g>)}
+      <rect x="160" y="196" width="320" height="12" rx="6" fill="#0f172a" opacity="0.55"/>
+      <rect x="160" y="196" width={Math.max(12,320*(round.score+1)/(round.score+round.rival+2))} height="12" rx="6" fill={team==="Blue"?"#3b82f6":"#ef4444"}/>
+    </svg>}
+
+    {game==="Racing"&&<svg {...svgProps}>
+      <defs>
+        <linearGradient id="gz-rc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e3a8a"/><stop offset="100%" stopColor="#60a5fa"/></linearGradient>
+      </defs>
+      <rect width="640" height="110" fill="url(#gz-rc-sky)"/>
+      <rect y="110" width="640" height="210" fill="#3a7d44"/>
+      <polygon points="240,110 400,110 595,320 45,320" fill="#334155"/>
+      <polygon points="240,110 254,110 78,320 45,320" fill="#ef4444"/>
+      <polygon points="386,110 400,110 595,320 562,320" fill="#ef4444"/>
+      <line x1="320" y1="116" x2="320" y2="316" stroke="#f8fafc" strokeWidth="5" strokeDasharray="22 18"/>
+      {round.items>100&&<g transform="translate(476 36)">
+        <polygon points="32,0 64,54 0,54" fill="#fbbf24" stroke="#7f1d1d" strokeWidth="4"/>
+        <text x="32" y="42" textAnchor="middle" fontSize="22" fontWeight="800" fill="#7f1d1d">!</text>
+      </g>}
+      <g transform={`translate(${264+Math.min(24,round.items/8)} 106)`}>
+        <rect x="8" y="20" width="96" height="36" rx="14" fill="#dc2626" stroke="#1e293b" strokeWidth="3.5"/>
+        <rect x="26" y="8" width="60" height="22" rx="10" fill="#93c5fd" stroke="#1e293b" strokeWidth="3"/>
+        <rect x="0" y="24" width="14" height="28" rx="4" fill="#0f172a"/><rect x="98" y="24" width="14" height="28" rx="4" fill="#0f172a"/>
+      </g>
+    </svg>}
+
+    {game==="Survival"&&<svg {...svgProps}>
+      <rect width="640" height="320" fill="#172a2a"/>
+      <circle cx="536" cy="48" r="22" fill="#fef3c7" opacity="0.9"/>
+      {[44,112,482,548,602].map((x,i)=><polygon key={i} points={`${x},192 ${x+28},94 ${x+56},192`} fill="#1f4d3f"/>)}
+      <rect y="188" width="640" height="132" fill="#28463a"/>
+      <g transform="translate(290 144)">
+        <ellipse cx="30" cy="44" rx="54" ry="16" fill="#f97316" opacity="0.24"/>
+        <path d="M30 0 Q52 24 30 46 Q8 24 30 0 Z" fill="#f97316"/>
+        <path d="M30 14 Q42 28 30 42 Q18 28 30 14 Z" fill="#fde047"/>
+        <rect x="6" y="40" width="48" height="8" rx="4" fill="#78350f"/>
+      </g>
+      {round.level>=2&&<polygon points="108,198 162,120 216,198" fill="#d97706" stroke="#451a03" strokeWidth="3"/>}
+      {Array.from({length:4},(_,i)=><rect key={i} x={470+i*28} y="168" width="22" height="12" rx="4" fill={i<round.wear?"#34d399":"#475569"} stroke="#0f172a" strokeWidth="2"/>)}
+    </svg>}
+
+    {game==="Idle Tycoon"&&<svg {...svgProps}>
+      <defs>
+        <linearGradient id="gz-ty-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1e293b"/><stop offset="100%" stopColor="#334155"/></linearGradient>
+      </defs>
+      <rect width="640" height="320" fill="url(#gz-ty-sky)"/>
+      <rect y="198" width="640" height="122" fill="#475569"/>
+      {Array.from({length:Math.min(6,1+round.level)},(_,i)=>{
+        const h=72+i*16,x=88+i*78;
+        return <g key={i}>
+          <rect x={x} y={202-h} width="58" height={h} rx="6" fill={i%2?"#0ea5e9":"#f59e0b"} stroke="#0f172a" strokeWidth="3"/>
+          <rect x={x+12} y={216-h} width="12" height="12" rx="2" fill="#fef08a"/>
+          <rect x={x+34} y={216-h} width="12" height="12" rx="2" fill="#fef08a"/>
+        </g>;
+      })}
+      {Array.from({length:Math.min(6,round.items)},(_,i)=><circle key={i} cx={556-(i%3)*20} cy={188-Math.floor(i/3)*18} r="10" fill="#fbbf24" stroke="#78350f" strokeWidth="2.5"/>)}
+    </svg>}
+  </div>;
+}
+
 export type GameStorage = Pick<Storage, "getItem" | "setItem">;
 export function GameStarter({preset,onAnchor,onRoundChange,storage}:{storage?:GameStorage;preset:GamePreset;onAnchor?:(anchor:string)=>void;onRoundChange?:(round:Readonly<Round>)=>void}){
   const {game}=preset;
@@ -157,6 +339,13 @@ export function GameStarter({preset,onAnchor,onRoundChange,storage}:{storage?:Ga
     Survival:"Supplies "+round.items+" · Tool "+round.wear+"/4",
     "Idle Tycoon":round.items+" coins · "+round.level+"/s",
   };
+  const hudCard:React.CSSProperties={
+    position:"relative",zIndex:1,display:"grid",gap:4,justifyItems:"center",
+    padding:"8px 14px",maxWidth:"min(100%, 480px)",fontSize:13.5,
+    background:"color-mix(in srgb, var(--gz-surface) 92%, transparent)",
+    color:"var(--gz-text)",border:"2px solid var(--gz-outline)",
+    borderRadius:"var(--gz-game-radius, 14px)",boxShadow:"0 8px 24px #0004",
+  };
   return <GoozzProvider motionProfile="game" sound={preset.sound} motion={preset.reduced?"reduced":"system"}>
     <div ref={root} tabIndex={0} className="gz-game-demo" aria-label={game+" game"} role="group"
       style={{"--gz-game-health":preset.color,"--gz-rarity-epic":preset.color,fontFamily:preset.font} as React.CSSProperties}>
@@ -169,18 +358,23 @@ export function GameStarter({preset,onAnchor,onRoundChange,storage}:{storage?:Ga
         }}>Fullscreen</Button>
       </div>
       <GameShell layout="fill" skin={preset.skin} hudScale={preset.scale} cinematic={cinema}>
-        <GameShellStage className="gz-game-scene">
-          <strong>{game}</strong>
-          <div>{stats[game]}</div>
-          {game==="Card Battler"&&<div aria-label="Hand" role="group" className="gz-game-actions">
-            {Array.from({length:round.bolts+round.guards},(_,i)=><span className="gz-game-panel" key={i}>{i<round.bolts?"Bolt":"Guard"} · 2</span>)}
-          </div>}
-          <div>Score {round.score} / 15</div>
-          {game==="Survival"&&<ResourceBar label="Hunger reserve" resource="stamina" value={round.hp} max={100}/>}
-          {game==="Dungeon Crawler"&&<BossBar label="Guardian" value={Math.max(0,15-round.score)} max={15} phases={3}/>}
-          {["Dungeon Crawler","Card Battler"].includes(game)&&<ResourceBar value={round.energy} max={5}/>}
-          {cooldown>0&&<Cooldown remaining={cooldown} total={500}/>}
-          <div role="status">{fx?<GameFX key={fx.id} effect={fx.effect} combo={round.level} haptics={preset.haptics} lowPower={preset.lowPower}>{fx.label}</GameFX>:round.note}</div>
+        <GameShellStage className="gz-game-scene" style={{position:"relative",overflow:"hidden",alignContent:"end",padding:"10px 12px"}}>
+          <GameSceneArt game={game} round={round} team={team} fx={fx} onTap={()=>act(game==="Cozy Farm"&&round.planted?1:0)}/>
+          <div style={hudCard}>
+            <div style={{display:"flex",flexWrap:"wrap",alignItems:"baseline",justifyContent:"center",gap:"4px 12px"}}>
+              <strong style={{fontSize:"clamp(15px, 2.2cqw, 19px)"}}>{game}</strong>
+              <div style={{fontWeight:700,fontVariantNumeric:"tabular-nums"}}>Score {round.score} / 15</div>
+            </div>
+            <div>{stats[game]}</div>
+            {game==="Card Battler"&&<div aria-label="Hand" role="group" className="gz-game-actions">
+              {Array.from({length:round.bolts+round.guards},(_,i)=><span className="gz-game-panel" key={i}>{i<round.bolts?"Bolt":"Guard"} · 2</span>)}
+            </div>}
+            {game==="Survival"&&<ResourceBar label="Hunger reserve" resource="stamina" value={round.hp} max={100}/>}
+            {game==="Dungeon Crawler"&&<BossBar label="Guardian" value={Math.max(0,15-round.score)} max={15} phases={3}/>}
+            {["Dungeon Crawler","Card Battler"].includes(game)&&<ResourceBar value={round.energy} max={5}/>}
+            {cooldown>0&&<Cooldown remaining={cooldown} total={500}/>}
+            <div role="status">{fx?<GameFX key={fx.id} effect={fx.effect} combo={round.level} haptics={preset.haptics} lowPower={preset.lowPower}>{fx.label}</GameFX>:round.note}</div>
+          </div>
         </GameShellStage>
         <GameShellHud position={preset.anchor as React.ComponentProps<typeof GameShellHud>["position"]}>
           <div className="gz-game-panel" style={{touchAction:onAnchor?"none":"auto",cursor:onAnchor?"grab":"auto"}}
