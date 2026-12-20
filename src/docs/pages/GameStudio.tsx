@@ -35,50 +35,75 @@ export default function App(){
 }`;
   const css=`.gz-game-demo { --gz-game-health: ${preset.color}; --gz-rarity-epic: ${preset.color}; font-family: ${preset.font}; }
 .gz-game-demo .gz-gameshell { --gz-hud-scale: ${preset.scale}; }`;
-  const select:CSSProperties={display:"block",width:"100%",padding:8,minHeight:44,color:"var(--gz-text)",background:"var(--gz-surface)",borderRadius:10,border:"2px solid var(--gz-outline)"};
   return <section id="game-studio" aria-label="Game Studio">
-    <h2 className="home-h2"><NavIcon name="Gamepad2" size={32}/> Game Studio</h2>
+    <div className="home-section__head">
+      <p className="home-kit__eyebrow">Interactive HUD builder</p>
+      <h2 className="home-h2 game-studio__title"><NavIcon name="Gamepad2" size={28}/>Game Studio</h2>
+      <p className="home-p">Reach 15 points before your health runs out. Click the scene or actions to play, switch starters, and drag the health panel to snap it to any anchor.</p>
+    </div>
     <Stack>
-      <p>Reach 15 points before your health runs out. Changing starter resets the round. Drag the health panel to snap it into place or pick an anchor.</p>
       <Inline>{(Object.keys(games) as GamePreset["game"][]).map((game,i)=>
-        <Button key={game} variant={preset.game===game?"default":"outline"} aria-pressed={preset.game===game} onClick={()=>change({game,skin:skins[i%skins.length] as GamePreset["skin"]})}>{game}</Button>)}</Inline>
-      <p aria-live="polite">{instructions[preset.game]}</p>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,160px),1fr))",gap:12}}>
-        <label>Skin<select style={select} value={preset.skin} onChange={e=>change({skin:e.target.value as GamePreset["skin"]})}>{skins.map(s=><option key={s}>{s}</option>)}</select></label>
-        <label>HUD anchor<select style={select} value={preset.anchor} onChange={e=>change({anchor:e.target.value})}>{anchors.map(s=><option key={s}>{s}</option>)}</select></label>
-        <label>Viewport<select style={select} value={width} onChange={e=>size(e.target.value)}><option value="100%">Desktop</option><option value="360px">Phone</option><option value="740px">Landscape</option></select></label>
-        <label>Typeface<select style={select} value={preset.font} onChange={e=>change({font:e.target.value})}><option value="var(--gz-font-family)">Default</option><option value="monospace">Mono</option><option value="serif">Serif</option></select></label>
-        <label>Health and epic color<input type="color" style={select} value={preset.color} onChange={e=>change({color:e.target.value})}/></label>
-        <label>HUD scale · {preset.scale}<input style={{width:"100%",minHeight:44}} type="range" min=".75" max="1.25" step=".05" value={preset.scale} onChange={e=>change({scale:+e.target.value})}/></label>
+        <Button key={game} size="sm" variant={preset.game===game?"default":"outline"} aria-pressed={preset.game===game} onClick={()=>change({game,skin:skins[i%skins.length] as GamePreset["skin"]})}>{game}</Button>)}</Inline>
+      <p className="game-studio__note" aria-live="polite">{instructions[preset.game]}</p>
+
+      <div className="studio-stage-card__bar">
+        <h3 className="studio-panel__title">Playable starter · {preset.game}</h3>
+        <div className="studio-meta-pills">
+          <span>{preset.skin}</span>
+          <span>{preset.anchor}</span>
+          <span>{width==="100%"?"Desktop":width==="360px"?"Phone":"Landscape"}</span>
+        </div>
       </div>
-      <Inline>{(["sound","haptics","reduced","lowPower"] as const).map((key,i)=>
-        <label key={key}><input type="checkbox" checked={preset[key]} onChange={e=>change({[key]:e.target.checked})}/> {["Sound","Haptics","Reduce motion","Low power"][i]}</label>)}
-        <Button variant="outline" onClick={()=>reset(seed+1)}>Restart</Button></Inline>
       <div style={{width,maxWidth:"100%",marginInline:"auto","--gz-preview-height":width==="740px"?"290px":width==="360px"?"465px":"360px"} as CSSProperties}>
         <GameStarter key={preset.game+seed} preset={preset} onAnchor={anchor=>change({anchor})}/>
       </div>
+
+      <div className="studio-panel">
+        <h3 className="studio-panel__title">HUD &amp; stage controls</h3>
+        <div className="studio-controls-grid">
+          <label className="studio-field">Skin<select value={preset.skin} onChange={e=>change({skin:e.target.value as GamePreset["skin"]})}>{skins.map(s=><option key={s}>{s}</option>)}</select></label>
+          <label className="studio-field">HUD anchor<select value={preset.anchor} onChange={e=>change({anchor:e.target.value})}>{anchors.map(s=><option key={s}>{s}</option>)}</select></label>
+          <label className="studio-field">Viewport<select value={width} onChange={e=>size(e.target.value)}><option value="100%">Desktop</option><option value="360px">Phone</option><option value="740px">Landscape</option></select></label>
+          <label className="studio-field">Typeface<select value={preset.font} onChange={e=>change({font:e.target.value})}><option value="var(--gz-font-family)">Default</option><option value="monospace">Mono</option><option value="serif">Serif</option></select></label>
+          <label className="studio-field">Health and epic color<span className="studio-color-wrap"><input type="color" value={preset.color} onChange={e=>change({color:e.target.value})}/><span className="studio-color-hex">{preset.color}</span></span></label>
+          <label className="studio-field">HUD scale · {preset.scale}<input type="range" min=".75" max="1.25" step=".05" value={preset.scale} onChange={e=>change({scale:+e.target.value})}/></label>
+        </div>
+        <div className="game-studio__toolbar">
+          <div className="studio-toggles">
+            {(["sound","haptics","reduced","lowPower"] as const).map((key,i)=>
+              <label key={key} className="studio-toggle" data-checked={preset[key]||undefined}><input type="checkbox" checked={preset[key]} onChange={e=>change({[key]:e.target.checked})}/>{["Sound","Haptics","Reduce motion","Low power"][i]}</label>)}
+          </div>
+          <Button size="sm" variant="outline" onClick={()=>reset(seed+1)}>Restart</Button>
+        </div>
+      </div>
+
       <details><summary>Keyboard and controller</summary>
         <p>Focus the play area. Use left, up and right for the three actions, or <KeyHint code={preset.keys.primary}/>, <KeyHint code={preset.keys.confirm}/> and <KeyHint code={preset.keys.secondary}/>. On Xbox use <ControllerHint layout="xbox" action="primary"/>, A and RT. Back pauses. Focus a mapping and press a new key to rebind it.</p>
         <InputMapper keys={preset.keys} onKeysChange={keys=>change({keys})}/>
       </details>
-      <Inline>{[["App.tsx",code],["game.css",css],["game.json",JSON.stringify(preset,null,2)]].map(([file,text])=>
-        <Button asChild variant="outline" key={file}><a download={file} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}><NavIcon name="Download"/>{file}</a></Button>)}</Inline>
-      <p>Install @goozz-ui/ui in a React TypeScript project and use App.tsx as your entry component. Replace the sample actions with your game state. Downloads include the preset, not round progress.</p>
-      <details><summary>Integrate {preset.game}</summary>
-        <p>Pause to save or load one slot per game in this browser. Pass a storage adapter with getItem and setItem to GameStarter for custom persistence. Saves include the round, team and cooldown.</p>
-        <p>Save App.tsx in src. Run the install command and mount the default App, or use the named GameStarter with the downloaded game.json. The callback receives the initial round and each update. Keep purchases and rewards on your server.</p>
-        <CodeBlock title="Terminal" code="npm install @goozz-ui/ui"/>
-        <CodeBlock title="Game.tsx" code={`import { GameStarter, type GamePreset } from "./App"
+
+      <div className="studio-panel">
+        <h3 className="studio-panel__title">Export &amp; install</h3>
+        <div className="studio-downloads">{[["App.tsx",code],["game.css",css],["game.json",JSON.stringify(preset,null,2)]].map(([file,text])=>
+          <Button asChild size="sm" variant="outline" key={file}><a download={file} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}><NavIcon name="Download"/>{file}</a></Button>)}</div>
+        <p className="business-studio__hint">Install @goozz-ui/ui in a React TypeScript project and use App.tsx as your entry component. Replace the sample actions with your game state. Downloads include the preset, not round progress.</p>
+        <details><summary>Integrate {preset.game}</summary>
+          <p>Pause to save or load one slot per game in this browser. Pass a storage adapter with getItem and setItem to GameStarter for custom persistence. Saves include the round, team and cooldown.</p>
+          <p>Save App.tsx in src. Run the install command and mount the default App, or use the named GameStarter with the downloaded game.json. The callback receives the initial round and each update. Keep purchases and rewards on your server.</p>
+          <CodeBlock title="Terminal" code="npm install @goozz-ui/ui"/>
+          <CodeBlock title="Game.tsx" code={`import { GameStarter, type GamePreset } from "./App"
 import preset from "./game.json"
 
 export function Game() {
   return <GameStarter preset={preset as GamePreset}
     onRoundChange={round => console.log("${preset.game}", round.score, round.hp)} />
 }`}/>
-      </details>
-      <details><summary>Starter source</summary><CodeBlock code={code} title="App.tsx" maxHeight={360}/></details>
-      <label>Registry module<select style={select} value={kind} onChange={e=>moduleName(e.target.value)}>{["game-input","game-combat","game-flow","game-economy","game-shell"].map(k=><option key={k}>{k}</option>)}</select></label>
-      <CodeBlock code={"npx shadcn@latest add https://www.goozz.io/r/"+kind+".json"} title="Terminal"/>
+        </details>
+        <details><summary>Starter source</summary><CodeBlock code={code} title="App.tsx" maxHeight={360}/></details>
+        <label className="studio-field">Registry module<select value={kind} onChange={e=>moduleName(e.target.value)}>{["game-input","game-combat","game-flow","game-economy","game-shell"].map(k=><option key={k}>{k}</option>)}</select></label>
+        <CodeBlock code={"npx shadcn@latest add https://www.goozz.io/r/"+kind+".json"} title="Terminal"/>
+      </div>
+
       <GameLab/>
       <details><summary>Physical device checks</summary>
         <ol>
@@ -88,7 +113,7 @@ export function Game() {
         </ol>
         <p>Record device, browser version, input method and observed result for each run. Browser emulation cannot confirm physical feedback.</p>
       </details>
-      <Link to="/docs/game-ui">Game Kit reference →</Link>
+      <div className="home-use__links"><Link to="/docs/game-ui">Game Kit reference →</Link></div>
     </Stack>
   </section>;
 }
@@ -116,11 +141,13 @@ function GameLab(){
     id=requestAnimationFrame(sample);
     return ()=>cancelAnimationFrame(id);
   },[run]);
-  return <section aria-label="Game Quality Lab">
-    <h3>Game Quality Lab</h3>
-    <p>Mount 1,000 inventory slots and 100 damage numbers for 60 frames. Keep this tab visible. Timing excludes initial mount. Heap change is approximate and includes other page activity.</p>
-    <Button disabled={!!run} onClick={()=>{show("Sampling…");start({before:heap()})}}>Run game benchmark</Button>
-    <output style={{display:"block"}}>{report}</output>
+  return <section className="studio-panel" aria-label="Game Quality Lab">
+    <h3 className="studio-panel__title">Game Quality Lab</h3>
+    <p className="business-studio__hint">Mount 1,000 inventory slots and 100 damage numbers for 60 frames. Keep this tab visible. Timing excludes initial mount. Heap change is approximate and includes other page activity.</p>
+    <div className="studio-downloads">
+      <Button size="sm" disabled={!!run} onClick={()=>{show("Sampling…");start({before:heap()})}}>Run game benchmark</Button>
+      <output className="studio-output">{report||"Idle — click to sample 60 frames"}</output>
+    </div>
     {run&&<div inert>
       <div style={{display:"grid",gridTemplateColumns:"repeat(10,1fr)",fontSize:12}}>
         {Array.from({length:100},(_,i)=><span key={i} className="gz-game-fx" data-effect="damage"><DamageNumber amount={-i-1}/></span>)}
