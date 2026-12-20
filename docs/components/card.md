@@ -12,6 +12,13 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/card`
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| children | `ReactNode` | – | Compose CardHeader, CardContent and CardFooter inside Card. |
+| className | `string` | – | Adjust spacing and width on the outer container. |
+
 ### Example
 
 ```tsx

@@ -1,6 +1,10 @@
-# Playground
+# Play with Goozz
 
-14 live previews 2D Games · 3D / VR / AR Spatial · Fullscreen ready
+Build a theme, play a game or step inside a 3D scene. Open a demo to see how it works.
+
+[**Goozz Studio →**: Compose and export React UI](https://www.goozz.io/docs/studio/)[**Tiny Farm →**: Grow a crop and earn coins](https://www.goozz.io/demos/tiny-farm/)[**Pump Station →**: Try desktop 3D, VR or AR](https://www.goozz.io/demos/pump-station/)
+
+14 live previews 2D · 3D · VR · AR
 
 Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place. Every preview includes live source code, Replay and a Fullscreen toggle.
 
@@ -115,6 +119,12 @@ The kit’s illustrated village, 1600 by 900, painted once for each material. It
 - [![The village scene illustration in the paper material](https://www.goozz.io/art/paper/village-scene.webp)paper](https://www.goozz.io/art/paper/village-scene.webp)
 
 ## Interactive Sandboxes
+
+**Goozz Studio** Builder
+
+Start from a template, edit the theme and export React code.
+
+Try it →
 
 **GameShell (LIFO Layers)** Shell
 

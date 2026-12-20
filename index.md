@@ -1,14 +1,14 @@
 # Goozz UI
 
-Playful 2D, 3D, VR & AR components for React and shadcn/ui.
+Cozy 2D, 3D, VR & AR components for React and shadcn/ui.
 
-Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
-- What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.30.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.24 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 15 guide pages, 12 store items on 3 shelves.
+- What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.31.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.25 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -18,13 +18,14 @@ Facts:
 
 - [Docs (introduction)](https://www.goozz.io/docs.md), [installation](https://www.goozz.io/docs/installation.md), [components](https://www.goozz.io/llms.txt) (every component, with its exports, in llms.txt) and [llms-full.txt](https://www.goozz.io/llms-full.txt) (every component with usage, props, an example and source).
 - [Goozz Play](https://www.goozz.io/play.md): the store of finished games, apps and films made with the kit.
-- [Playground](https://www.goozz.io/playground.md) and [Library showcase](https://www.goozz.io/showcase.md).
+- [Core UI](https://www.goozz.io/core-ui.md), [Game Kit](https://www.goozz.io/game-kit.md), [3D Kit](https://www.goozz.io/3d-kit.md) and [Goozz For Business](https://www.goozz.io/business.md).
+- [Play with Goozz](https://www.goozz.io/playground.md) and [Library showcase](https://www.goozz.io/showcase.md).
 
 ## Questions
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 154 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 161 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 

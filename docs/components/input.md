@@ -14,6 +14,15 @@ import { Input } from "@/components/ui/input"
 <Input placeholder="Name your village…" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `string` | – | Choose a native input type such as email. |
+| value / defaultValue | `string or number` | – | Control the current value or set an initial value. |
+| onChange | `ChangeEventHandler<HTMLInputElement>` | – | Read the new text from currentTarget.value. |
+| readOnly / disabled | `boolean` | – | Read-only fields remain focusable. Disabled fields are omitted from form submission. |
+
 Set aria-invalid="true" for errors and always pair it with text; colour alone is never the only signal.
 
 ### Example
@@ -32,9 +41,9 @@ export default function InputDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return <input type={type} data-slot="input" className={cn("gz-input", className)} {...props} />;
-}
+const Input = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<"input">>(function Input({ className, type, ...props }, ref) {
+  return <input ref={ref} type={type} data-slot="input" className={cn("gz-input", className)} {...props} />;
+});
 
 export { Input };
 ```

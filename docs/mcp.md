@@ -22,13 +22,18 @@ mcp config:
 
 ## mcpfs
 
+Read `goozz-ui://index.json` to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.
+
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only folder, so agents and scripts can use `ls`, `cat` and `grep` on the docs, and run tools as commands. Use `tools/search_docs` for full-text search; the mount's own `search` only matches file names and descriptions.
 
 ```bash
+# Linux with FUSE 3, terminal 1
 npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 
+# Terminal 2, after the mount is ready
+cat /tmp/goozz/resources/goozz-ui/index.json
 ls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …
 ls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …
 cat /tmp/goozz/resources/goozz-ui/components/sheet.md
@@ -49,7 +54,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, fundamentals, studio, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ## Tools

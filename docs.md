@@ -1,6 +1,6 @@
 # Introduction
 
-Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 154 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI 1.0 brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ## What you get
 
@@ -24,6 +24,6 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
 - The class names map one-to-one to [Unity UI Toolkit (USS)](https://www.goozz.io/docs/unity/), for games that share the look across web and native engines.
 
-Goozz UI is open source under the MIT license: use it in any project, commercial or not.
+Goozz UI is MIT-licensed and can be used in commercial projects. The package includes Atelier, a standalone example of how to explain a physical interaction in context. It runs locally without an AI account.
 
 Docs: https://www.goozz.io/docs/

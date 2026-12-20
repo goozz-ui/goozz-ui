@@ -201,7 +201,7 @@ function SpatialKnob({
   onValueCommit,
   min = 0,
   max = 100,
-  step = 1,
+  step: requestedStep = 1,
   ticks = 11,
   unit,
   formatValue,
@@ -219,6 +219,7 @@ function SpatialKnob({
   box,
   lift = 0,
 }: SpatialKnobProps) {
+  const step = Number.isFinite(requestedStep) && requestedStep > 0 ? requestedStep : 1;
   const controlId = id ?? `spatial-knob-${React.useId()}`;
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
@@ -232,7 +233,8 @@ function SpatialKnob({
   const measure = useSpatialMeasure();
 
   // The value, as the 2D knob holds it: snapped onto a step of its range, controlled or not.
-  const [current, set] = useSpatialValue(value, knobSnapped(defaultValue ?? min, min, max, step), onValueChange);
+  const [raw, set] = useSpatialValue(value, defaultValue ?? min, onValueChange);
+  const current = knobSnapped(raw, min, max, step);
   const name = ariaLabel ?? (typeof label === "string" && label ? label : "Rotary knob");
 
   // One design px in metres: the whole knob is laid out with it.

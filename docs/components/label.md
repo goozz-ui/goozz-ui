@@ -14,6 +14,13 @@ import { Label } from "@/components/ui/label"
 <Label htmlFor="name">Village name</Label>
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| htmlFor | `string` | – | Match the id of the control to move focus when clicked. |
+| children | `ReactNode` | – | Provide visible text that describes the field. |
+
 ### Example
 
 ```tsx

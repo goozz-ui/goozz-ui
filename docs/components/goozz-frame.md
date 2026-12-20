@@ -58,13 +58,13 @@ function Moment() {
   return (
     <div className="flex flex-col items-center gap-3">
       <div style={{ scale: String(pop(t, 1.7, 0.45)) }}>
-        <DisplayText size="lg" tone="reward">
+        <DisplayText style={{ fontSize: "min(3.5rem, 12vw)" }} size="lg" tone="reward">
           LEVEL UP!
         </DisplayText>
       </div>
       <div className="flex w-full max-w-xs items-center gap-2">
         <Badge variant="reward">Power</Badge>
-        <Progress value={Math.round(power * 100)} tone="reward" />
+        <Progress aria-label="Power" value={Math.round(power * 100)} tone="reward" />
       </div>
       <Badge variant={t >= 1.7 ? "success" : "outline"}>t = {t.toFixed(2)} s</Badge>
     </div>

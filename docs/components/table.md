@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/table`
 import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| children | `ReactNode` | – | Group TableRow elements under TableHeader and TableBody. |
+| aria-label | `string` | – | Name the table when there is no TableCaption. |
+| className | `string` | – | Style the table element. |
+
 For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head.
 
 ### Example
@@ -69,7 +77,7 @@ import { ArrowUpGlyph } from "./glyphs";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div data-slot="table-container" className="gz-table-wrap">
+    <div data-slot="table-container" tabIndex={0} className="gz-table-wrap">
       <table data-slot="table" className={cn("gz-table", className)} {...props} />
     </div>
   );

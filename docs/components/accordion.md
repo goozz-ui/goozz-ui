@@ -12,6 +12,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/accordion`
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `single or multiple` | – | Choose how many items can expand. |
+| value / defaultValue | `string or string[]` | – | Match AccordionItem values. Multiple mode uses an array. |
+| collapsible | `boolean` | – | Allow the final open item to close in single mode. |
+| onValueChange | `(value) => void` | – | Store the expanded item keys. |
+
 ### Example
 
 ```tsx

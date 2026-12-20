@@ -2,7 +2,53 @@
 
 @goozz-ui/ui/spatial three.js r159+ · React Three Fiber v9 · WebXR Plastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial brings controls into WebGL, VR and AR through `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+
+[Open Spatial Studio](https://www.goozz.io/3d-kit/#spatial-studio) to edit a live scene, inspect frame percentiles or download React source. Geometry load isolates instancing cost. Measure interactive controls separately.
+
+Spatial layout:
+
+```tsx
+import { SpatialGrid, SpatialButton } from "@goozz-ui/ui/spatial"
+
+// Inside a Canvas with SpatialProvider. Steps measure center-to-center spacing.
+<SpatialGrid columns={2} unit="px" stepX={160} stepY={64} arc={24}>
+  <SpatialButton label="Back" onPress={goBack} />
+  <SpatialButton label="Next" onPress={goNext} />
+</SpatialGrid>
+```
+
+Use SpatialStack for a column, SpatialInline for a row and SpatialFlex for wrapping within a width in metres. Grid accepts m, px or deg. For degrees set distance in metres. Arc bends each row up to 120 degrees.
+
+## Choose a rendering budget
+
+Keep SpatialButton for individually lit, raised controls. Use SpatialButtonBoard for a flat, fixed grid of short labels. It shares a single texture and keeps a separate keyboard target for each action. Keep ids unique and use at most 32 columns and 64 rows. For large lists use SpatialScroller and SpatialList.
+
+Dense controls:
+
+```tsx
+import { SpatialButtonBoard } from "@goozz-ui/ui/spatial"
+
+<SpatialButtonBoard columns={2} width={1.4}
+  actions={[{id:"prev",label:"Back"},{id:"next",label:"Next"}]}
+  onAction={id=>console.log(id)} />
+```
+
+Compare both modes under Geometry load in Spatial Studio. Record the device, DPR and material alongside frame percentiles. On desktop use a demand canvas for static scenes and invalidate on changes. Keep a continuous frame loop for tracking, animation, video and immersive sessions.
+
+## Immersive controls
+
+Pass onPerformance to SpatialStage for the average frame interval over 60 frames, the last draw call and triangle counts, and pixel ratio. A lost WebGL context shows the fallback until the browser restores it.
+
+SpatialStage accepts arScale, arYaw in degrees, posture and snapTurn in 30 degree increments. Enable environment to request session anchors, estimated lighting and GPU depth for occlusion. Permissions and runtime support vary. Placement falls back to a fixed position when anchors are unavailable. Anchors end with the session.
+
+Use tracked hand or controller rays, grab and touch pointers with the XR runtime. Enable dwellMs only on deliberate hover targets. Keep a confirmation step for destructive actions. SpatialVoiceInput starts dictation on a press and sends text to onTranscript for review. The browser may process speech remotely. Always provide a keyboard fallback.
+
+Use [the toolbar and keyboard](https://www.goozz.io/docs/components/spatial-floating-toolbar/) for commands and [the dashboard](https://www.goozz.io/docs/components/spatial-dashboard/) for panels, timelines and loading indicators. SpatialModelViewer takes a glTF URL. Wrap it with Suspense and an error boundary. Pass a video element to SpatialVideoPanel and enable panorama for equirectangular footage.
+
+## Light a control panel
+
+Start with a broad light above the panel and a softer light behind it. Tilt the view until the rounded edge catches a highlight. Satin plastic spreads the light across the face, while the polished side wall draws a narrower line. For glass, check the label against both bright and dark objects behind the panel. Test a press at arm’s length before scaling the whole assembly.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -459,6 +505,18 @@ The kit's order board in depth: tilted paper notes on pins, each with a countdow
 The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.
 
 `entries`, `currentPlayerId`, `periods`, `period`, `onPeriodChange`, `formatScore`, `loading`, `hasMore`, `onLoadMore`, `onSelect`, `podium`, `title`
+
+**SpatialFloatingToolbar** 3D / XR
+
+Toolbar, radial menu, keyboard, party and combat controls.
+
+`actions`, `onAction`, `width`
+
+**SpatialDashboard** 3D / XR
+
+Compare metrics in world space and step through observations.
+
+`items`, `columns`
 
 ### Props & camera
 

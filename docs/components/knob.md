@@ -105,6 +105,7 @@ export default function Demo() {
 ### Source (components/ui/knob.tsx)
 
 ```tsx
+import { knobSnapped } from "@/spatial/control-state";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useOptionalSelection } from "./selection-core";
@@ -143,13 +144,6 @@ export type KnobProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultV
 const START_DEG = -135;
 const SWEEP_DEG = 270;
 
-function clampSnap(val: number, min: number, max: number, step: number): number {
-  const clamped = Math.min(max, Math.max(min, val));
-  const snapped = Math.round((clamped - min) / step) * step + min;
-  const decimals = String(step).includes(".") ? String(step).split(".")[1].length : 0;
-  return Number(Math.min(max, Math.max(min, snapped)).toFixed(decimals));
-}
-
 function polar(cx: number, cy: number, r: number, deg: number) {
   const rad = ((deg - 90) * Math.PI) / 180;
   return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
@@ -169,7 +163,7 @@ function Knob({
   defaultValue,
   min = 0,
   max = 100,
-  step = 1,
+  step: requestedStep = 1,
   ticks = 11,
   label,
   unit,
@@ -188,12 +182,13 @@ function Knob({
   "aria-label": ariaLabel,
   ...props
 }: KnobProps) {
+  const step = Number.isFinite(requestedStep) && requestedStep > 0 ? requestedStep : 1;
   const sel = useOptionalSelection();
   const sfx = useOptionalGoozzSound();
   const lastTick = React.useRef(0);
   const isSelected = selectedProp ?? (entityId ? sel?.isSelected(entityId) : false);
-  const [inner, setInner] = React.useState<number>(() => clampSnap(defaultValue ?? min, min, max, step));
-  const value = controlledValue !== undefined ? clampSnap(controlledValue, min, max, step) : inner;
+  const [inner, setInner] = React.useState<number>(() => knobSnapped(defaultValue ?? min, min, max, step));
+  const value = knobSnapped(controlledValue ?? inner, min, max, step);
   const valueRef = React.useRef(value);
   valueRef.current = value;
 
@@ -204,7 +199,7 @@ function Knob({
 
   const commit = React.useCallback(
     (next: number, isFinal: boolean) => {
-      const snapped = clampSnap(next, min, max, step);
+      const snapped = knobSnapped(next, min, max, step);
       if (snapped !== valueRef.current) {
         if (controlledValue === undefined) setInner(snapped);
         if (sound && sfx) {

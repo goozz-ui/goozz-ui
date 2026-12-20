@@ -14,6 +14,18 @@ import { Slider } from "@/components/ui/slider"
 <Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `number[]` | – | Provide one number per thumb. |
+| min / max / step | `number` | – | Bound and quantize values. |
+| onValueChange | `(values: number[]) => void` | – | Preview values while dragging. |
+| onValueCommit | `(values: number[]) => void` | – | Persist the final selection. |
+| pending | `boolean` | – | Block dragging during an update. |
+| error | `boolean or string` | – | Mark invalid values. |
+| sound | `boolean` | – | Enable ticks inside the sound provider. |
+
 ### Example
 
 ```tsx

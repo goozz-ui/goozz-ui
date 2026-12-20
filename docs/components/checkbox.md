@@ -14,6 +14,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 <Checkbox defaultChecked />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| checked / defaultChecked | `boolean or indeterminate` | – | Use indeterminate for partially selected groups. |
+| onCheckedChange | `(state) => void` | – | Handle both boolean and mixed states. |
+| disabled | `boolean` | – | Prevent keyboard and pointer changes. |
+
 ### Example
 
 ```tsx

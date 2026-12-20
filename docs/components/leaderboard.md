@@ -264,11 +264,11 @@ function Leaderboard<T = unknown>({
         data-mine={mine || undefined}
         data-pinned={opts?.pin || undefined}
         data-interactive={onSelect ? "" : undefined}
-        aria-label={onSelect ? text(e) : undefined}
+        aria-description={onSelect && labelsProp?.row ? text(e) : undefined}
         className="gz-ranks__row"
         {...pressProps(e)}
       >
-        <span className="gz-ranks__rank" aria-hidden={!!onSelect}>{e.rank}</span>
+        <span className="gz-ranks__rank">{e.rank}</span>
         <Face entry={e} />
         <span className="gz-ranks__who">
           <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
@@ -308,8 +308,8 @@ function Leaderboard<T = unknown>({
               const mine = e.id === meId;
               return (
                 <li key={e.id} className="gz-ranks__spot" data-place={e.rank <= 3 ? e.rank : undefined} data-mine={mine || undefined} value={e.rank}>
-                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-label={onSelect ? text(e) : undefined} {...pressProps(e)}>
-                    <span className="gz-ranks__crown" aria-hidden>{e.rank}</span>
+                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-description={onSelect && labelsProp?.row ? text(e) : undefined} {...pressProps(e)}>
+                    <span className="gz-ranks__crown">{e.rank}</span>
                     <Face entry={e} />
                     <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
                     {e.subtitle != null && <span className="gz-ranks__sub">{e.subtitle}</span>}

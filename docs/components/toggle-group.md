@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/toggle-group`
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `single or multiple` | – | Choose exclusive or independent selection. |
+| value / defaultValue | `string or string[]` | – | Use an array in multiple mode. |
+| onValueChange | `(value) => void` | – | Handle an empty selection when toggled off. |
+
 ### Example
 
 ```tsx

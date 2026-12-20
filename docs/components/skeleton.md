@@ -14,6 +14,13 @@ import { Skeleton } from "@/components/ui/skeleton"
 <Skeleton className="h-5 w-40" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| className | `string` | – | Match the dimensions of the loaded content. |
+| style | `CSSProperties` | – | Specify a dynamic width or height. Announce loading on the parent. |
+
 ### Example
 
 ```tsx

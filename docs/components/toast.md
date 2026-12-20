@@ -18,6 +18,14 @@ import { toast } from "sonner"
 toast.success("Rice harvested", { description: "+120 coins" })
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| position | `ToasterProps[position]` | – | Place the notification stack. Defaults to top-center. |
+| duration | `number` | – | Set the default display time in milliseconds. |
+| visibleToasts | `number` | – | Limit the number of visible notifications. |
+
 ### Example
 
 ```tsx

@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/popover`
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| open / defaultOpen | `boolean` | – | Control or initialize the panel. |
+| onOpenChange | `(open: boolean) => void` | – | Synchronize visibility on dismissal. |
+| modal | `boolean` | – | Choose whether interaction stays inside the panel. |
+
 ### Example
 
 ```tsx

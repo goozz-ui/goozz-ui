@@ -128,6 +128,7 @@ export default function Demo() {
 ### Source (components/ui/dialogue-box.tsx)
 
 ```tsx
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
@@ -192,18 +193,6 @@ const DEFAULT_LABELS: DialogueBoxLabels = { box: "Conversation", next: "Next", s
 const TONES = ["success", "info", "reward", "primary", "danger"];
 
 /** True when the player asks for less motion. Re-read when the setting changes. */
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const on = () => setReduced(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
-}
 
 /** Reveals `text` at `speed` characters per second. Returns the shown and hidden parts, and `finish()`. */
 function useTypewriter(text: string, speed: number, key: string) {

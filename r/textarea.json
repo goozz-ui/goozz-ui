@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "src/components/ui/textarea.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return <textarea data-slot=\"textarea\" className={cn(\"gz-input\", className)} {...props} />;\n}\n\nexport { Textarea };\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<\"textarea\">>(function Textarea({ className, ...props }, ref) {\n  return <textarea ref={ref} data-slot=\"textarea\" className={cn(\"gz-input\", className)} {...props} />;\n});\n\nexport { Textarea };\n",
       "type": "registry:ui"
     }
   ],

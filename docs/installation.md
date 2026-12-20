@@ -141,9 +141,22 @@ Then copy component files from each page's **Manual** tab. They need `radix-ui`,
 
 styles/goozz.css: the full file is published at https://www.goozz.io/r/goozz.css
 
+## Goozz CLI
+
+From a React project with a package.json, run init to install the latest UI package. Add --spatial on React 19 for the optional 3D dependencies. Use doctor to check the installation. The add command copies registry source through shadcn. Review your changes before upgrading.
+
+Terminal:
+
+```bash
+npx @goozz-ui/ui init
+npx @goozz-ui/ui doctor
+npx @goozz-ui/ui add button input --dry-run
+npx @goozz-ui/ui upgrade --dry-run
+```
+
 ## 3D, VR & AR: Goozz Spatial
 
-Goozz Spatial ships inside `@goozz-ui/ui` under the `@goozz-ui/ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
+Goozz Spatial ships inside `@goozz-ui/ui` under the `@goozz-ui/ui/spatial` subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. Use React and React DOM 19 for Spatial. It works with three.js r159+ through React Three Fiber v9 and `@react-three/xr` v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
 
 Terminal:
 

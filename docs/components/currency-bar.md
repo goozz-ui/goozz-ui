@@ -84,6 +84,7 @@ export default function Demo() {
 ### Source (components/ui/currency-bar.tsx)
 
 ```tsx
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { DEFAULT_CURRENCIES, formatAmount, type Currency, type Wallet } from "./economy-core";
@@ -151,18 +152,6 @@ type CurrencyBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   labels?: Partial<CurrencyBarLabels>;
 };
 
-function useReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-  React.useEffect(() => {
-    const m = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!m) return;
-    const sync = () => setReduced(m.matches);
-    sync();
-    m.addEventListener("change", sync);
-    return () => m.removeEventListener("change", sync);
-  }, []);
-  return reduced;
-}
 
 /** Eases the shown number toward `target`; jumps straight there when `instant`. */
 function useCountTo(target: number, instant: boolean, duration = 650) {

@@ -1,10 +1,30 @@
 # Goozz Game Kit
 
-Game Kit 25 2D components · 3 full screens · 3D / VR / AR Spatial ready
+Game Kit 38 component guides · 3 full screens · 3D / VR / AR Spatial ready
 
 Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
+[Open Game Studio and export a playable starter →](https://www.goozz.io/game-kit/#game-studio)
+
 ## Browse the kit
+
+### Game systems
+
+Game controls
+
+Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+
+Combat HUD
+
+Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX.
+
+Game flow and multiplayer
+
+Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results.
+
+Trading and season rewards
+
+Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.
 
 ### Items
 
@@ -178,31 +198,44 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open`, `onOpenChange`, `onStageFocus` |
-| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items`, `onItemsChange(next`, `change)` |
-| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item`, `compareTo`, `actions` |
-| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character`, `onEquipmentSelect` |
-| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries`, `onOpenChange` |
-| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card`, `onSelect`, `owned` |
-| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet`, `onAdd`, `highlight` |
-| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items`, `wallet`, `onBuy` |
-| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item`, `wallet`, `onConfirm` |
-| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks`, `onConfirm`, `onReroll` |
-| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes`, `ranks`, `onRanksChange`, `points` |
-| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs`, `onExpire` |
-| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes`, `have`, `onCraft` |
-| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders`, `have`, `onDeliver` |
-| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries`, `currentPlayerId`, `onSelect` |
-| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line`, `onAdvance`, `onChoose` |
-| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards`, `onClaim` |
-| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items`, `settings`, `values`, `onAction` |
-| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles`, `tool`, `onTileAction` |
-| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt`, `endsAt`, `onComplete` |
-| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes`, `day`, `season`, `weather` |
-| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests`, `onClaim`, `onTrack` |
-| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements`, `onSelect` |
-| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days`, `claimedDays`, `onClaim` |
-| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers`, `regions`, `player`, `onMarkerSelect` |
+| [Game controls](https://www.goozz.io/docs/components/game-input/) | Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement. | `onDirection` |
+| [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `effect`, `combo`, `lowPower`, `haptics`, `value` |
+| [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `onChange` |
+| [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `season`, `rewards`, `onClaim`, `durability`, `bags` |
+| [Inventory](https://www.goozz.io/docs/components/inventory/) | A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled. | `items / defaultItems`, `onItemsChange`, `slots`, `lockedFrom`, `columns / slotSize`, `selected / defaultSelected / onSelect` |
+| [Item Info](https://www.goozz.io/docs/components/item-info/) | The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel. | `item`, `compareTo`, `actions`, `variant`, `formatValue`, `renderStats / children` |
+| [Item Card](https://www.goozz.io/docs/components/item-card/) | Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder. | `card`, `size`, `onSelect / selected / disabled`, `flipped / defaultFlipped / onFlippedChange / flipOnClick`, `back`, `tilt` |
+| [Gallery](https://www.goozz.io/docs/components/gallery/) | A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next. | `entries`, `groups / search`, `showProgress / progressLabel`, `cardSize`, `cardHeight / artScale`, `lockedName / openLocked` |
+| [Character Info](https://www.goozz.io/docs/components/character-info/) | A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list. | `character`, `variant`, `onEquipmentSelect / selectedEquipment`, `bars[].tone`, `attributes[].bonus`, `actions / children / renderPortrait` |
+| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | A "Level up! Pick one" screen: a few perk cards pop in, the player chooses one and confirms. Rarity colours the card edge, upgrades show "Lv 2 → 3" or "New", and the game can offer rerolls and a skip. Cards are a row on wide containers and a vertical list on narrow ones. Controlled or uncontrolled, with radiogroup keyboard support. | `perks`, `value / defaultValue / onValueChange`, `onConfirm / confirmLabel`, `title / subtitle`, `rerolls / onReroll`, `onSkip / skipLabel` |
+| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed. | `nodes`, `requires / requiresAny`, `maxRank / cost`, `kind`, `rankText`, `branches / legend` |
+| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times. | `buffs`, `onExpire`, `onSelect`, `max`, `size`, `orientation` |
+| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status. | `quests`, `rewards (in a quest)`, `currencies`, `selectedId / defaultSelectedId / onSelect`, `filter / defaultFilter / onFilterChange`, `onClaim` |
+| [Achievements](https://www.goozz.io/docs/components/achievements/) | A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge. | `achievements`, `onSelect`, `selectedId / defaultSelectedId`, `filter / defaultFilter / onFilterChange`, `rarities`, `hideHeader` |
+| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim. | `days`, `claimedDays`, `currentDay`, `streak`, `canClaim`, `nextClaimAt` |
+| [Game Map](https://www.goozz.io/docs/components/game-map/) | A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state. | `mapWidth / mapHeight`, `background`, `markers`, `regions`, `paths / player / waypoint / kinds`, `GameMap: height` |
+| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots. | `tiles`, `columns`, `tileSize`, `tool`, `onTileAction`, `onTilesAction` |
+| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar. | `startedAt`, `endsAt`, `variant`, `size`, `paused`, `label` |
+| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it. | `minutes`, `day`, `weekday`, `season`, `weather`, `year` |
+| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration. On a phone it gives the screen to the game: a compact one-row HUD, one "⋯" pause menu for everything secondary, and a thumb-zone action bar. | `layout`, `topLeftInset`, `GameShellViewport width`, `mobileBreakpoint`, `onStageFocus`, `onLayersChange` |
+| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9. | `line`, `speed`, `onAdvance`, `onChoose`, `onSkip`, `position` |
+| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2". | `open / onOpenChange`, `variant`, `title / subtitle`, `level`, `hero`, `rewards` |
+| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first. | `open / onOpenChange`, `title / description`, `items`, `onAction`, `settings`, `values / onValueChange` |
+| [Game Moments](https://www.goozz.io/docs/components/game-moments/) | Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live. | `at`, `scale`, `changedAt`, `useMoment({ at?`, `rest? })`, `useChangedAt`, `momentStyle` |
+| [Cut-in](https://www.goozz.io/docs/components/cut-in/) | A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out. | `title`, `badges`, `portrait`, `tone`, `side`, `y` |
+| [Skill charge](https://www.goozz.io/docs/components/skill-charge/) | A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill. | `name`, `portrait`, `at`, `from`, `to`, `until` |
+| [Victory banner](https://www.goozz.io/docs/components/victory-banner/) | A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen. | `VictoryBanner: text`, `VictoryBanner: at`, `VictoryBanner: stagger`, `VictoryBanner: confetti`, `VictoryBanner: children`, `VictoryBanner: scale` |
+| [Combo counter](https://www.goozz.io/docs/components/combo-counter/) | A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier. | `count`, `changedAt`, `label`, `tone`, `showZero`, `live` |
+| [Scoreboard](https://www.goozz.io/docs/components/scoreboard/) | A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally. | `home`, `away`, `separator`, `live`, `className / style` |
+| [Character Portrait](https://www.goozz.io/docs/components/character-portrait/) | A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards. | `mood`, `topper`, `skin`, `hair`, `topperColor`, `framed` |
+| [Speed Lines](https://www.goozz.io/docs/components/speed-lines/) | Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly. | `kind`, `count`, `speed`, `color`, `at`, `className / style` |
+| [Screen Flash](https://www.goozz.io/docs/components/screen-flash/) | A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks. | `at`, `width`, `peak`, `tone`, `className / style` |
+| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it. | `wallet`, `currencies`, `show`, `onAdd / addable`, `caps`, `highlight / onHighlightEnd` |
+| [Shop](https://www.goozz.io/docs/components/shop/) | An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event. | `items`, `wallet`, `currencies`, `categories`, `category / defaultCategory / onCategoryChange`, `allLabel` |
+| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given. | `open / defaultOpen / onOpenChange`, `item`, `wallet / currencies`, `maxQuantity / quantity / defaultQuantity / onQuantityChange`, `onConfirm`, `status / error` |
+| [Crafting](https://www.goozz.io/docs/components/crafting/) | A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones. | `recipes`, `have`, `categories`, `search`, `selectedId / defaultSelectedId / onSelectedChange`, `onCraft` |
+| [Order Board](https://www.goozz.io/docs/components/order-board/) | A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders. | `orders`, `have`, `currencies`, `onDeliver`, `onDiscard`, `refreshAt / onRefresh` |
+| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in. | `entries`, `currentPlayerId`, `currentPlayer`, `periods / period / defaultPeriod / onPeriodChange`, `formatScore`, `loading / skeletonRows` |
 
 ## Install
 
@@ -227,7 +260,36 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+```
+
+## Game tokens
+
+Scope overrides to a shell. Rarity runs from common through legendary. Resource, element, status and team colors inherit the palette. Keep labels visible when color changes. Feedback duration uses the active motion profile.
+
+game.css:
+
+```css
+.battle {
+  --gz-rarity-epic: #9359cf;
+  --gz-game-health: var(--gz-success);
+  --gz-game-mana: var(--gz-info);
+  --gz-game-stamina: var(--gz-reward);
+  --gz-game-shield: var(--gz-secondary);
+  --gz-game-damage: var(--gz-danger-ink);
+  --gz-game-cooldown: var(--gz-primary);
+  --gz-game-fire: var(--gz-danger);
+  --gz-game-water: var(--gz-info);
+  --gz-game-buff: var(--gz-success);
+  --gz-game-debuff: var(--gz-danger);
+  --gz-game-ally: var(--gz-info);
+  --gz-game-enemy: var(--gz-danger);
+  --gz-hud-gap: 6px;
+  --gz-hud-scale: .9;
+  --gz-game-feedback: 180ms;
+  --gz-game-flight-x: 32px;
+  --gz-game-flight-y: -48px;
+}
 ```
 
 ## Data in, events out

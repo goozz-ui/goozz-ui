@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/tooltip`
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| delayDuration | `number` | – | Delay opening in milliseconds. TooltipProvider defaults to 120. |
+| open / defaultOpen | `boolean` | – | Control or initialize Tooltip visibility. |
+| onOpenChange | `(open: boolean) => void` | – | Respond to hover, focus or dismissal. |
+
 ### Example
 
 ```tsx

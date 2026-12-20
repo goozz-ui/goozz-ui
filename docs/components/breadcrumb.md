@@ -12,6 +12,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/breadcrumb`
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| aria-label | `string` | – | Name the breadcrumb navigation. |
+| BreadcrumbLink.href | `string` | – | Set the destination of an ancestor. |
+| BreadcrumbLink.asChild | `boolean` | – | Delegate navigation to a router link. |
+| BreadcrumbPage.children | `ReactNode` | – | Label the current location. |
+
 ### Example
 
 ```tsx

@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/radio-group`
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Choose a RadioGroupItem by value. |
+| onValueChange | `(value: string) => void` | – | Handle selection by mouse or keyboard. |
+| orientation | `horizontal or vertical` | – | Match arrow navigation to the visual layout. |
+
 ### Example
 
 ```tsx

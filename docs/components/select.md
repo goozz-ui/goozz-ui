@@ -12,6 +12,16 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/select`
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Match the value of a SelectItem. |
+| onValueChange | `(value: string) => void` | – | Receive the selected item value. |
+| open / defaultOpen | `boolean` | – | Control or initialize the list. |
+| onOpenChange | `(open: boolean) => void` | – | Handle opening and dismissal. |
+| disabled | `boolean` | – | Disable selection. |
+
 ### Example
 
 ```tsx

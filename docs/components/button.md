@@ -87,10 +87,16 @@ type ButtonProps = React.ComponentProps<"button"> &
     sound?: boolean;
   };
 
-function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }: ButtonProps) {
+function blockActivation(event: React.SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
   const Comp = asChild ? Slot.Root : "button";
   const sfx = useOptionalGoozzSound();
   const busy = loading || pending;
+  const blocked = disabled || busy;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
@@ -101,7 +107,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
     onKeyDown?.(e);
   };
   return (
-    <Comp
+    <Comp ref={ref}
       data-slot="button"
       data-loading={busy || undefined}
       data-pending={busy || undefined}
@@ -109,13 +115,26 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
       aria-busy={busy || undefined}
       aria-invalid={hasError || undefined}
       title={typeof error === "string" ? error : props.title}
-      disabled={disabled || busy}
+      disabled={blocked}
       onPointerDown={handlePointerDown}
       onKeyDown={handleKeyDown}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
+      {...(asChild && blocked && {
+        "aria-disabled": true,
+        tabIndex: -1,
+        onClickCapture: blockActivation,
+        onAuxClickCapture: blockActivation,
+        onKeyDownCapture: (event: React.KeyboardEvent) => {
+          if (event.key === "Enter" || event.key === " ") blockActivation(event);
+        },
+      })}
     >
-      {asChild ? children : (
+      {asChild ? (
+        blocked && React.isValidElement<React.ComponentProps<"a">>(children) && children.type === "a"
+          ? React.cloneElement(children, { href: undefined, role: children.props.role ?? "link", tabIndex: -1 })
+          : children
+      ) : (
         <>
           {busy && <span className="gz-spinner" aria-hidden />}
           {children}
@@ -123,7 +142,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
       )}
     </Comp>
   );
-}
+});
 
 export { Button, buttonVariants };
 ```

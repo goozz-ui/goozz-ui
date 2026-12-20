@@ -2,6 +2,10 @@
 
 One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://www.goozz.io/docs/palettes/).
 
+## Layout fundamentals
+
+Start with a [Container](https://www.goozz.io/docs/components/layout/) at the page boundary. Use Inline for related actions, Stack for sections and Grid for repeated cards. A gap of 2 uses 8px, 4 uses 16px and 6 uses 24px on the default scale. Grid responds to its parent width, so a narrow panel works on a wide screen too.
+
 ## Radius
 
 | Variable | Value | Note |
@@ -24,6 +28,7 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
+| `--gz-depth-overlay` | `10px` | raised wall of a modal dialog |
 | `--gz-depth-lift` | `7px` | height of a raised block: its solid side wall |
 | `--gz-depth-lift-hover` | `9px` |  |
 | `--gz-depth-lift-sm` | `5px` |  |
@@ -35,8 +40,8 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 |---|---|---|
 | `--gz-shadow-rim` | `inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24)` | sculpted rim light and soft top dome highlight |
 | `--gz-shadow-bevel` | `inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14)` | sculpted lower lip curvature |
-| `--gz-shadow-well` | `inset 0 3px 0 rgb(0 0 0 / 0.16), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)` | carved sunken wells: inputs, tracks, slots |
-| `--gz-shadow-plastic` | `linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)` | satin soft-plastic dome overlay, layered over the face colour |
+| `--gz-shadow-well` | `inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)` | carved sunken wells: inputs, tracks, slots |
+| `--gz-shadow-plastic` | `linear-gradient(166deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.14) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)` | satin soft-plastic dome overlay, layered over the face colour |
 | `--gz-shadow-specular` | `linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%)` | soft tapered specular glint, top left |
 
 ## Space
@@ -52,6 +57,14 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 | `--gz-space-8` | `32px` |  |
 | `--gz-space-10` | `40px` |  |
 | `--gz-space-12` | `48px` |  |
+
+## Layout
+
+| Variable | Value | Note |
+|---|---|---|
+| `--gz-layout-max` | `1400px` | maximum outer width of a page container |
+| `--gz-layout-gutter` | `clamp(var(--gz-space-4), 5vw, var(--gz-space-12))` | fluid page padding before safe-area insets |
+| `--gz-layout-column` | `16rem` | preferred minimum width of an auto-fit grid column |
 
 ## Size
 
@@ -88,6 +101,19 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
+| `--gz-motion-enter` | `220ms` |  |
+| `--gz-motion-exit` | `140ms` |  |
+| `--gz-motion-layout` | `220ms` |  |
+| `--gz-motion-stagger` | `40ms` |  |
+| `--gz-motion-press` | `80ms` |  |
+| `--gz-motion-hover` | `140ms` |  |
+| `--gz-motion-stripes` | `900ms` |  |
+| `--gz-motion-sweep` | `1400ms` |  |
+| `--gz-motion-pending` | `700ms` |  |
+| `--gz-motion-pulse` | `1100ms` |  |
+| `--gz-motion-accent` | `520ms` |  |
+| `--gz-motion-idle` | `2400ms` |  |
+| `--gz-motion-spin` | `800ms` |  |
 | `--gz-motion-instant` | `80ms` |  |
 | `--gz-motion-fast` | `140ms` | hover, press |
 | `--gz-motion-base` | `220ms` | toggles, tabs, tooltips |

@@ -12,6 +12,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialog`
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| open / defaultOpen | `boolean` | – | Control or initialize Dialog visibility. |
+| onOpenChange | `(open: boolean) => void` | – | Handle trigger activation and dismissal. |
+| modal | `boolean` | – | Keep focus inside the dialog while open. |
+| children | `ReactNode` | – | Pair DialogTrigger with DialogContent and give it a DialogTitle. |
+
 ### Example
 
 ```tsx

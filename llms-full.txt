@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 154 chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
-- What it is: Goozz UI is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.30.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.24 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 154 components (44 core UI and simulation, 34 Game Kit, 76 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 15 guide pages, 12 store items on 3 shelves.
+- What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.31.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.25 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face, a solid wall and a soft shadow — 154 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI 1.0 brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -149,9 +149,252 @@ Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scene
 - **Goozz Spatial** lives at `@goozz-ui/ui/spatial` on React Three Fiber and WebXR, sharing the exact same design tokens, version and callbacks across Desktop 3D, VR and AR.
 - The class names map one-to-one to [Unity UI Toolkit (USS)](https://www.goozz.io/docs/unity/), for games that share the look across web and native engines.
 
-Goozz UI is open source under the MIT license: use it in any project, commercial or not.
+Goozz UI is MIT-licensed and can be used in commercial projects. The package includes Atelier, a standalone example of how to explain a physical interaction in context. It runs locally without an AI account.
 
 Docs: https://www.goozz.io/docs/
+
+## Fundamentals
+
+Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare the samples.
+
+### Colour
+
+Pair each fill with its text role. For ordinary copy use --gz-text on --gz-surface. Explore the [palettes](https://www.goozz.io/docs/palettes/).
+
+primarysecondarysuccessinforewarddanger
+
+### Typography
+
+Use the text family for body copy and the display family for titles. Keep paragraphs at sm or larger.
+
+xl · Greenhouselg · Greenhousemd · Greenhousesm · Greenhouse
+
+### Spacing
+
+Start with 2 between related controls, 4 between cards and 6 between sections. Gap numbers select spacing tokens.
+
+14px
+
+28px
+
+312px
+
+416px
+
+520px
+
+624px
+
+832px
+
+1040px
+
+1248px
+
+### Radius
+
+Use md for controls, lg for cards and xl for dialogs. Reserve full for pills and circular controls.
+
+smmdlgxlfull
+
+### Elevation
+
+Use the depth scale for a solid edge. Keep the shadow on the surface below it. Materials can change how depth is drawn.
+
+presslift-smliftlift-hover
+
+### Motion
+
+Press and hold to compare rest and active states. Use fast for hover, base for state changes and slow for larger transitions. Tune profiles and export presets in [Motion Studio](https://www.goozz.io/docs/motion/#studio).
+
+### 2D layout
+
+Center a page with Container. Stack sections vertically, wrap actions in Inline and let Grid fit columns to the available width.
+
+[Layout examples and API](https://www.goozz.io/docs/components/layout/)[All design tokens](https://www.goozz.io/docs/tokens/)
+
+Docs: https://www.goozz.io/docs/fundamentals/
+
+## Goozz Studio
+
+Choose a starter, tune the theme and export a working React component. Each starter keeps its edits until you reload.
+
+### Templates
+
+### Theme builder
+
+PaletteMaterialPrimary · #B04A2CRadius · 12pxSpacing · 16pxPreview width
+
+Compact Reduce motion Sound Haptics
+
+### Compose
+
+Click a control to append it or drag it onto a row. Use the arrows to change the order.
+
+Badge
+
+Card
+
+Button
+
+### Live preview
+
+### Typography, elevation and motion
+
+Body type · 16pxElevationTransition · 220ms
+
+### Export
+
+[App.tsx](data:text/plain;charset=utf-8,import%20%7B%20useState%2C%20type%20CSSProperties%20%7D%20from%20%22react%22%3B%0Aimport%20%7B%20GoozzProvider%2C%20Stack%2C%20Button%2C%20Card%2C%20Badge%2C%20Input%20%7D%20from%20%22%40goozz-ui%2Fui%22%3B%0Aimport%20%22%40goozz-ui%2Fui%2Fstyles.css%22%3B%0Aimport%20%22%40goozz-ui%2Fui%2Fpaper.css%22%3B%0A%0Aexport%20default%20function%20App()%20%7B%0A%20%20const%20%5Bitems%2C%20setItems%5D%20%3D%20useState%3Cstring%5B%5D%3E(%5B%5D)%3B%0A%20%20function%20add(form%3A%20HTMLFormElement)%20%7B%0A%20%20%20%20const%20entry%20%3D%20%221%22%3B%0A%20%20%20%20if%20(entry)%20setItems(%5B...items%2C%20entry%5D)%3B%0A%20%20%20%20form.reset()%3B%0A%20%20%7D%0A%20%20return%20%3CGoozzProvider%20%7B...%7B%22palette%22%3A%22village%22%2C%22material%22%3A%22plastic%22%2C%22density%22%3A%22comfortable%22%2C%22motion%22%3A%22system%22%2C%22sound%22%3Afalse%2C%22haptics%22%3Afalse%2C%22gamepad%22%3Atrue%7D%20as%20const%7D%20style%3D%7B%7B%22--gz-primary%22%3A%22%23B04A2C%22%2C%22--gz-primary-text%22%3A%22%23ffffff%22%2C%22--gz-radius-md%22%3A%2212px%22%2C%22--gz-space-4%22%3A%2216px%22%7D%20as%20CSSProperties%7D%3E%0A%20%20%20%20%3CStack%20asChild%3E%3Cform%20onSubmit%3D%7Bevent%20%3D%3E%20%7B%20event.preventDefault()%3B%20add(event.currentTarget)%3B%20%7D%7D%3E%0A%20%20%20%20%20%20%3CBadge%3E%7B%22Spring%20market%22%7D%3C%2FBadge%3E%0A%20%20%20%20%20%20%3CCard%3E%7B%22Carrot%20seeds%20%C2%B7%2020%20coins%22%7D%3C%2FCard%3E%0A%20%20%20%20%20%20%3CButton%20type%3D%22submit%22%3E%7B%22Add%20to%20basket%22%7D%3C%2FButton%3E%0A%20%20%20%20%20%20%3Coutput%3EBasket%3A%20%7Bitems.length%7D%3C%2Foutput%3E%0A%20%20%20%20%3C%2Fform%3E%3C%2FStack%3E%0A%20%20%3C%2FGoozzProvider%3E%3B%0A%7D)[theme.css](data:text/plain;charset=utf-8,.my-theme%20%7B%0A%20%20--gz-primary%3A%20%23B04A2C%3B%0A%20%20--gz-primary-text%3A%20%23ffffff%3B%0A%20%20--gz-radius-md%3A%2012px%3B%0A%20%20--gz-space-4%3A%2016px%3B%0A%7D)[theme.ts](data:text/plain;charset=utf-8,export%20const%20theme%20%3D%20%7B%0A%20%20%22palette%22%3A%20%22village%22%2C%0A%20%20%22material%22%3A%20%22plastic%22%2C%0A%20%20%22density%22%3A%20%22comfortable%22%2C%0A%20%20%22motion%22%3A%20%22system%22%2C%0A%20%20%22sound%22%3A%20false%2C%0A%20%20%22haptics%22%3A%20false%2C%0A%20%20%22gamepad%22%3A%20true%2C%0A%20%20%22vars%22%3A%20%7B%0A%20%20%20%20%22--gz-primary%22%3A%20%22%23B04A2C%22%2C%0A%20%20%20%20%22--gz-primary-text%22%3A%20%22%23ffffff%22%2C%0A%20%20%20%20%22--gz-radius-md%22%3A%20%2212px%22%2C%0A%20%20%20%20%22--gz-space-4%22%3A%20%2216px%22%0A%20%20%7D%0A%7D%20as%20const%3B%0A)[theme.json](data:text/plain;charset=utf-8,%7B%0A%20%20%22palette%22%3A%20%22village%22%2C%0A%20%20%22material%22%3A%20%22plastic%22%2C%0A%20%20%22density%22%3A%20%22comfortable%22%2C%0A%20%20%22motion%22%3A%20%22system%22%2C%0A%20%20%22sound%22%3A%20false%2C%0A%20%20%22haptics%22%3A%20false%2C%0A%20%20%22gamepad%22%3A%20true%2C%0A%20%20%22vars%22%3A%20%7B%0A%20%20%20%20%22--gz-primary%22%3A%20%22%23B04A2C%22%2C%0A%20%20%20%20%22--gz-primary-text%22%3A%20%22%23ffffff%22%2C%0A%20%20%20%20%22--gz-radius-md%22%3A%20%2212px%22%2C%0A%20%20%20%20%22--gz-space-4%22%3A%20%2216px%22%0A%20%20%7D%0A%7D)
+
+App.tsx:
+
+```tsx
+import { useState, type CSSProperties } from "react";
+import { GoozzProvider, Stack, Button, Card, Badge, Input } from "@goozz-ui/ui";
+import "@goozz-ui/ui/styles.css";
+import "@goozz-ui/ui/paper.css";
+
+export default function App() {
+  const [items, setItems] = useState<string[]>([]);
+  function add(form: HTMLFormElement) {
+    const entry = "1";
+    if (entry) setItems([...items, entry]);
+    form.reset();
+  }
+  return <GoozzProvider {...{"palette":"village","material":"plastic","density":"comfortable","motion":"system","sound":false,"haptics":false,"gamepad":true} as const} style={{"--gz-primary":"#B04A2C","--gz-primary-text":"#ffffff","--gz-radius-md":"12px","--gz-space-4":"16px"} as CSSProperties}>
+    <Stack asChild><form onSubmit={event => { event.preventDefault(); add(event.currentTarget); }}>
+      <Badge>{"Spring market"}</Badge>
+      <Card>{"Carrot seeds · 20 coins"}</Card>
+      <Button type="submit">{"Add to basket"}</Button>
+      <output>Basket: {items.length}</output>
+    </form></Stack>
+  </GoozzProvider>;
+}
+```
+
+theme.css:
+
+```css
+.my-theme {
+  --gz-primary: #B04A2C;
+  --gz-primary-text: #ffffff;
+  --gz-radius-md: 12px;
+  --gz-space-4: 16px;
+}
+```
+
+[Open Motion Studio](https://www.goozz.io/docs/motion/#studio)
+
+Docs: https://www.goozz.io/docs/studio/
+
+## Benchmarks
+
+Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test. [Measure motion by profile](https://www.goozz.io/docs/motion/#studio).
+
+### Rendering on v0.31.0
+
+Ready
+
+**500 buttons · median mount time**
+
+**All component timings**
+
+| Control | Material | Count | Mount ms | Resize ms |
+|---|---|---|---|---|
+| Button | plastic | 100 | 2.8 | 0.1 |
+| Button | plastic | 500 | 13.2 | 0.2 |
+| Button | plastic | 1000 | 26.5 | 0.5 |
+| Card | plastic | 100 | 1.9 | 0 |
+| Card | plastic | 500 | 8.5 | 0.2 |
+| Card | plastic | 1000 | 17.9 | 0.4 |
+| Input | plastic | 100 | 2.2 | 0.1 |
+| Input | plastic | 500 | 10.8 | 0.3 |
+| Input | plastic | 1000 | 29 | 0.7 |
+| Button | glass | 100 | 2.7 | 0.1 |
+| Button | glass | 500 | 12.6 | 0.3 |
+| Button | glass | 1000 | 24.4 | 0.5 |
+| Card | glass | 100 | 1.8 | 0.1 |
+| Card | glass | 500 | 8.5 | 0.2 |
+| Card | glass | 1000 | 17.3 | 0.5 |
+| Input | glass | 100 | 2.2 | 0 |
+| Input | glass | 500 | 11.7 | 0.3 |
+| Input | glass | 1000 | 25.3 | 0.6 |
+| Button | paper | 100 | 2.7 | 0 |
+| Button | paper | 500 | 12.3 | 0.3 |
+| Button | paper | 1000 | 27.3 | 0.7 |
+| Card | paper | 100 | 1.8 | 0.1 |
+| Card | paper | 500 | 8.7 | 0.3 |
+| Card | paper | 1000 | 16.5 | 0.4 |
+| Input | paper | 100 | 2.7 | 0.1 |
+| Input | paper | 500 | 13.3 | 0.3 |
+| Input | paper | 1000 | 28.8 | 0.6 |
+| Button | business | 100 | 2.9 | 0.1 |
+| Button | business | 500 | 13.5 | 0.2 |
+| Button | business | 1000 | 27.5 | 0.5 |
+| Card | business | 100 | 2.1 | 0.1 |
+| Card | business | 500 | 10 | 0.3 |
+| Card | business | 1000 | 21 | 0.4 |
+| Input | business | 100 | 2.6 | 0 |
+| Input | business | 500 | 12.9 | 0.2 |
+| Input | business | 1000 | 27.1 | 0.5 |
+
+### Business grids
+
+On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory. The scroll measurement ends when the final row enters the DOM.
+
+1000 records · 7.3 ms mount · 29.8 ms scroll · 21 DOM rows
+
+10000 records · 17.1 ms mount · 18.5 ms scroll · 21 DOM rows
+
+100000 records · 172.2 ms mount · 17.6 ms scroll · 21 DOM rows
+
+### Release history
+
+[Download JSON](https://www.goozz.io/benchmarks/0.31.0.json) · 2026-12-20
+
+[Download JSON](https://www.goozz.io/benchmarks/0.30.0.json) · 2026-12-20
+
+gumpbox-dev · darwin · arm64 · Apple M3 Max (Virtual) · Chromium 161.0.8219.4 · 1280×900 headless
+
+| Bytes | Minified | Gzip | Brotli |
+|---|---|---|---|
+| Button | 48470 | 13101 | 11165 |
+| Card | 41437 | 10507 | 9039 |
+| Input | 41463 | 10518 | 9030 |
+| Knob | 46835 | 12560 | 10757 |
+| All | 852453 | 221564 | 176402 |
+| Styles | 411734 | 61404 | 47780 |
+
+#### Interaction to next animation callback
+
+Hover · 17.2 ms
+
+Click · 15.6 ms
+
+Input · 9.7 ms
+
+Drag · 11.4 ms
+
+Retained heap change after forced GC · 365032 bytes. A single change cannot establish a leak.
+
+Keyboard activation · passed · 0 axe violations in the test controls.
+
+Server render · 1.21 ms for 100 buttons, median of seven warm runs.
+
+WebGL · 57 draw calls · 44340 triangles · 55 ms per frame
+
+### Method
+
+After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px. This excludes paint. Paper uses its CSS skin. Frame intervals above 25 ms are a proxy for missed frames at 60 Hz.
+
+Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only. Headless WebGL is not a headset measurement.
+
+#### Interaction samples
+
+30Speed
+
+Docs: https://www.goozz.io/docs/benchmarks/
 
 ## Palettes
 
@@ -519,7 +762,7 @@ Docs: https://www.goozz.io/docs/palettes/
 
 ## Materials
 
-Four materials, one set of components: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
+Choose a finish for your web app: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
 
 [**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
 
@@ -851,7 +1094,52 @@ Docs: https://www.goozz.io/docs/materials/
 
 ## Motion
 
-Short, springy and physical, like soft toys. Durations stay between 80 and 360 ms. Everything stops under `prefers-reduced-motion`.
+Core, game, spatial and business profiles tune feedback, entry, exit, layout and stagger. Respect `prefers-reduced-motion`.
+
+### Motion Studio
+
+press · 80 mshover · 140 msenter · 220 msexit · 140 mslayout · 220 msstagger · 40 ms
+
+Reduce motion
+
+- **Orders · 64**: Overview Reports Activity
+
+**Order #128**
+
+Ten warm-up frames estimate your display interval. The next 60 sample entry and reorder. Missed frames are estimates from browser callbacks. This measures a DOM preview, including for the spatial profile.
+
+[SharedMotion.tsx](data:text/plain;charset=utf-8,%22use%20client%22%3B%0Aimport%20%7B%20useId%2C%20useRef%2C%20useState%2C%20useEffect%20%7D%20from%20%22react%22%3B%0Aimport%20%7B%20flushSync%20%7D%20from%20%22react-dom%22%3B%0Aimport%20%7B%20Button%20%7D%20from%20%22%40goozz-ui%2Fui%2Fbutton%22%3B%0Aimport%20%7B%20useReducedMotion%20%7D%20from%20%22%40goozz-ui%2Fui%2Fmotion%22%3B%0A%0Aexport%20function%20SharedMotion()%20%7B%0A%20%20const%20%5Bexpanded%2C%20setExpanded%5D%20%3D%20useState(false)%3B%0A%20%20const%20reduced%20%3D%20useReducedMotion()%3B%0A%20%20const%20name%20%3D%20%22order-%22%20%2B%20useId().replace(%2F%5B%5Ea-zA-Z0-9_-%5D%2Fg%2C%20%22%22)%3B%0A%20%20const%20active%20%3D%20useRef%3CViewTransition%20%7C%20null%3E(null)%3B%0A%20%20useEffect(()%20%3D%3E%20%7B%0A%20%20%20%20if%20(reduced)%20active.current%3F.skipTransition()%3B%0A%20%20%20%20return%20()%20%3D%3E%20active.current%3F.skipTransition()%3B%0A%20%20%7D%2C%20%5Breduced%5D)%3B%0A%20%20function%20change()%20%7B%0A%20%20%20%20const%20commit%20%3D%20()%20%3D%3E%20setExpanded(value%20%3D%3E%20!value)%3B%0A%20%20%20%20active.current%3F.skipTransition()%3B%0A%20%20%20%20if%20(reduced%20%7C%7C%20!document.startViewTransition)%20return%20commit()%3B%0A%20%20%20%20const%20transition%20%3D%20document.startViewTransition(()%20%3D%3E%20flushSync(commit))%3B%0A%20%20%20%20active.current%20%3D%20transition%3B%0A%20%20%20%20void%20transition.finished.finally(()%20%3D%3E%20%7B%0A%20%20%20%20%20%20if%20(active.current%20%3D%3D%3D%20transition)%20active.current%20%3D%20null%3B%0A%20%20%20%20%7D)%3B%0A%20%20%7D%0A%20%20return%20%3Csection%3E%0A%20%20%20%20%3CButton%20onClick%3D%7Bchange%7D%20aria-expanded%3D%7Bexpanded%7D%20aria-controls%3D%7Bname%7D%3EOrder%20details%3C%2FButton%3E%0A%20%20%20%20%3Cdiv%20id%3D%7Bname%7D%20style%3D%7B%7BmarginBlock%3A16%7D%7D%3E%0A%20%20%20%20%20%20%3Cstrong%20className%3D%22gz-badge%22%20style%3D%7B%7BviewTransitionName%3Aname%2C%20display%3A%22inline-flex%22%2C%0A%20%20%20%20%20%20%20%20fontSize%3Aexpanded%3F%221.5em%22%3A%221em%22%7D%7D%3EOrder%20%23128%3C%2Fstrong%3E%0A%20%20%20%20%20%20%7Bexpanded%20%26%26%20%3Cp%3E3%20items%20%C2%B7%20Ready%20for%20pickup%3C%2Fp%3E%7D%0A%20%20%20%20%3C%2Fdiv%3E%0A%20%20%3C%2Fsection%3E%3B%0A%7D%0A)[motion.css](data:text/plain;charset=utf-8,%5Bdata-motion-profile%3D%22core%22%5D%20%7B%0A%20%20--gz-motion-press%3A%2080ms%3B%0A%20%20--gz-motion-hover%3A%20140ms%3B%0A%20%20--gz-motion-enter%3A%20220ms%3B%0A%20%20--gz-motion-exit%3A%20140ms%3B%0A%20%20--gz-motion-layout%3A%20220ms%3B%0A%20%20--gz-motion-stagger%3A%2040ms%3B%0A%7D)[motion.json](data:text/plain;charset=utf-8,%7B%0A%20%20%22profile%22%3A%20%22core%22%2C%0A%20%20%22values%22%3A%20%7B%0A%20%20%20%20%22press%22%3A%2080%2C%0A%20%20%20%20%22hover%22%3A%20140%2C%0A%20%20%20%20%22enter%22%3A%20220%2C%0A%20%20%20%20%22exit%22%3A%20140%2C%0A%20%20%20%20%22layout%22%3A%20220%2C%0A%20%20%20%20%22stagger%22%3A%2040%0A%20%20%7D%0A%7D)
+
+motion.css:
+
+```css
+[data-motion-profile="core"] {
+  --gz-motion-press: 80ms;
+  --gz-motion-hover: 140ms;
+  --gz-motion-enter: 220ms;
+  --gz-motion-exit: 140ms;
+  --gz-motion-layout: 220ms;
+  --gz-motion-stagger: 40ms;
+}
+```
+
+### Apply a preset
+
+Load the exported stylesheet after the kit. Choose the same profile on GoozzProvider. For Spatial scenes set data-motion-profile on the document root before mounting the canvas. GameShell and Business select their defaults automatically.
+
+```tsx
+import { GoozzProvider, MotionPresence, MotionNumber } from "@goozz-ui/ui";
+import "@goozz-ui/ui/styles.css";
+import "./motion.css";
+
+<GoozzProvider motionProfile="business">
+  <MotionPresence show={open}>
+    <MotionNumber value={orders} format={n => String(Math.round(n))} />
+  </MotionPresence>
+</GoozzProvider>
+```
+
+Attach the ref from `useMotionLayout(orderKey)` to the parent of keyed rows. Change orderKey when their order changes. Use `gz-motion-stagger` with a zero-based `--gz-index` on each child. Delays cap at eight steps. Use `motion="reduced"` for a local override.
 
 ### Utilities
 
@@ -891,6 +1179,19 @@ Add a class to any element. Click a tile to replay it.
 
 | Token | Value | Use |
 |---|---|---|
+| `--gz-motion-enter` | `220ms` |  |
+| `--gz-motion-exit` | `140ms` |  |
+| `--gz-motion-layout` | `220ms` |  |
+| `--gz-motion-stagger` | `40ms` |  |
+| `--gz-motion-press` | `80ms` |  |
+| `--gz-motion-hover` | `140ms` |  |
+| `--gz-motion-stripes` | `900ms` |  |
+| `--gz-motion-sweep` | `1400ms` |  |
+| `--gz-motion-pending` | `700ms` |  |
+| `--gz-motion-pulse` | `1100ms` |  |
+| `--gz-motion-accent` | `520ms` |  |
+| `--gz-motion-idle` | `2400ms` |  |
+| `--gz-motion-spin` | `800ms` |  |
 | `--gz-motion-instant` | `80ms` |  |
 | `--gz-motion-fast` | `140ms` | hover, press |
 | `--gz-motion-base` | `220ms` | toggles, tabs, tooltips |
@@ -912,6 +1213,10 @@ Docs: https://www.goozz.io/docs/motion/
 ## Tokens
 
 One JSON file, `tokens.json`, is the source. A script writes the CSS variables; the same file can feed other platforms. Colour roles are listed on [Palettes](https://www.goozz.io/docs/palettes/).
+
+### Layout fundamentals
+
+Start with a [Container](https://www.goozz.io/docs/components/layout/) at the page boundary. Use Inline for related actions, Stack for sections and Grid for repeated cards. A gap of 2 uses 8px, 4 uses 16px and 6 uses 24px on the default scale. Grid responds to its parent width, so a narrow panel works on a wide screen too.
 
 ### Radius
 
@@ -935,6 +1240,7 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
+| `--gz-depth-overlay` | `10px` | raised wall of a modal dialog |
 | `--gz-depth-lift` | `7px` | height of a raised block: its solid side wall |
 | `--gz-depth-lift-hover` | `9px` |  |
 | `--gz-depth-lift-sm` | `5px` |  |
@@ -946,8 +1252,8 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 |---|---|---|
 | `--gz-shadow-rim` | `inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24)` | sculpted rim light and soft top dome highlight |
 | `--gz-shadow-bevel` | `inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14)` | sculpted lower lip curvature |
-| `--gz-shadow-well` | `inset 0 3px 0 rgb(0 0 0 / 0.16), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)` | carved sunken wells: inputs, tracks, slots |
-| `--gz-shadow-plastic` | `linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)` | satin soft-plastic dome overlay, layered over the face colour |
+| `--gz-shadow-well` | `inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)` | carved sunken wells: inputs, tracks, slots |
+| `--gz-shadow-plastic` | `linear-gradient(166deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.14) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)` | satin soft-plastic dome overlay, layered over the face colour |
 | `--gz-shadow-specular` | `linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%)` | soft tapered specular glint, top left |
 
 ### Space
@@ -963,6 +1269,14 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 | `--gz-space-8` | `32px` |  |
 | `--gz-space-10` | `40px` |  |
 | `--gz-space-12` | `48px` |  |
+
+### Layout
+
+| Variable | Value | Note |
+|---|---|---|
+| `--gz-layout-max` | `1400px` | maximum outer width of a page container |
+| `--gz-layout-gutter` | `clamp(var(--gz-space-4), 5vw, var(--gz-space-12))` | fluid page padding before safe-area insets |
+| `--gz-layout-column` | `16rem` | preferred minimum width of an auto-fit grid column |
 
 ### Size
 
@@ -999,6 +1313,19 @@ One JSON file, `tokens.json`, is the source. A script writes the CSS variables; 
 
 | Variable | Value | Note |
 |---|---|---|
+| `--gz-motion-enter` | `220ms` |  |
+| `--gz-motion-exit` | `140ms` |  |
+| `--gz-motion-layout` | `220ms` |  |
+| `--gz-motion-stagger` | `40ms` |  |
+| `--gz-motion-press` | `80ms` |  |
+| `--gz-motion-hover` | `140ms` |  |
+| `--gz-motion-stripes` | `900ms` |  |
+| `--gz-motion-sweep` | `1400ms` |  |
+| `--gz-motion-pending` | `700ms` |  |
+| `--gz-motion-pulse` | `1100ms` |  |
+| `--gz-motion-accent` | `520ms` |  |
+| `--gz-motion-idle` | `2400ms` |  |
+| `--gz-motion-spin` | `800ms` |  |
 | `--gz-motion-instant` | `80ms` |  |
 | `--gz-motion-fast` | `140ms` | hover, press |
 | `--gz-motion-base` | `220ms` | toggles, tabs, tooltips |
@@ -1414,7 +1741,53 @@ Docs: https://www.goozz.io/docs/sound/
 
 @goozz-ui/ui/spatial three.js r159+ · React Three Fiber v9 · WebXR Plastic & Liquid Glass
 
-3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial brings controls into WebGL, VR and AR through `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+
+[Open Spatial Studio](https://www.goozz.io/3d-kit/#spatial-studio) to edit a live scene, inspect frame percentiles or download React source. Geometry load isolates instancing cost. Measure interactive controls separately.
+
+Spatial layout:
+
+```tsx
+import { SpatialGrid, SpatialButton } from "@goozz-ui/ui/spatial"
+
+// Inside a Canvas with SpatialProvider. Steps measure center-to-center spacing.
+<SpatialGrid columns={2} unit="px" stepX={160} stepY={64} arc={24}>
+  <SpatialButton label="Back" onPress={goBack} />
+  <SpatialButton label="Next" onPress={goNext} />
+</SpatialGrid>
+```
+
+Use SpatialStack for a column, SpatialInline for a row and SpatialFlex for wrapping within a width in metres. Grid accepts m, px or deg. For degrees set distance in metres. Arc bends each row up to 120 degrees.
+
+### Choose a rendering budget
+
+Keep SpatialButton for individually lit, raised controls. Use SpatialButtonBoard for a flat, fixed grid of short labels. It shares a single texture and keeps a separate keyboard target for each action. Keep ids unique and use at most 32 columns and 64 rows. For large lists use SpatialScroller and SpatialList.
+
+Dense controls:
+
+```tsx
+import { SpatialButtonBoard } from "@goozz-ui/ui/spatial"
+
+<SpatialButtonBoard columns={2} width={1.4}
+  actions={[{id:"prev",label:"Back"},{id:"next",label:"Next"}]}
+  onAction={id=>console.log(id)} />
+```
+
+Compare both modes under Geometry load in Spatial Studio. Record the device, DPR and material alongside frame percentiles. On desktop use a demand canvas for static scenes and invalidate on changes. Keep a continuous frame loop for tracking, animation, video and immersive sessions.
+
+### Immersive controls
+
+Pass onPerformance to SpatialStage for the average frame interval over 60 frames, the last draw call and triangle counts, and pixel ratio. A lost WebGL context shows the fallback until the browser restores it.
+
+SpatialStage accepts arScale, arYaw in degrees, posture and snapTurn in 30 degree increments. Enable environment to request session anchors, estimated lighting and GPU depth for occlusion. Permissions and runtime support vary. Placement falls back to a fixed position when anchors are unavailable. Anchors end with the session.
+
+Use tracked hand or controller rays, grab and touch pointers with the XR runtime. Enable dwellMs only on deliberate hover targets. Keep a confirmation step for destructive actions. SpatialVoiceInput starts dictation on a press and sends text to onTranscript for review. The browser may process speech remotely. Always provide a keyboard fallback.
+
+Use [the toolbar and keyboard](https://www.goozz.io/docs/components/spatial-floating-toolbar/) for commands and [the dashboard](https://www.goozz.io/docs/components/spatial-dashboard/) for panels, timelines and loading indicators. SpatialModelViewer takes a glTF URL. Wrap it with Suspense and an error boundary. Pass a video element to SpatialVideoPanel and enable panorama for equirectangular footage.
+
+### Light a control panel
+
+Start with a broad light above the panel and a softer light behind it. Tilt the view until the rounded edge catches a highlight. Satin plastic spreads the light across the face, while the polished side wall draws a narrower line. For glass, check the label against both bright and dark objects behind the panel. Test a press at arm’s length before scaling the whole assembly.
 
 **Works with three.js.** Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and `@react-three/xr` v6. The controls are real meshes in your scene: they share its camera, lights and depth, so you can add them to an existing R3F project without changing how it renders.
 
@@ -1872,6 +2245,18 @@ The kit's ranking in depth: a podium for the first three, rows with each place's
 
 `entries`, `currentPlayerId`, `periods`, `period`, `onPeriodChange`, `formatScore`, `loading`, `hasMore`, `onLoadMore`, `onSelect`, `podium`, `title`
 
+**SpatialFloatingToolbar** 3D / XR
+
+Toolbar, radial menu, keyboard, party and combat controls.
+
+`actions`, `onAction`, `width`
+
+**SpatialDashboard** 3D / XR
+
+Compare metrics in world space and step through observations.
+
+`items`, `columns`
+
 #### Props & camera
 
 **SpatialTree** 3D / XR
@@ -1952,11 +2337,31 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Game Kit 25 2D components · 3 full screens · 3D / VR / AR Spatial ready
+Game Kit 38 component guides · 3 full screens · 3D / VR / AR Spatial ready
 
 Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
+[Open Game Studio and export a playable starter →](https://www.goozz.io/game-kit/#game-studio)
+
 ### Browse the kit
+
+#### Game systems
+
+Game controls
+
+Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+
+Combat HUD
+
+Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX.
+
+Game flow and multiplayer
+
+Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results.
+
+Trading and season rewards
+
+Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.
 
 #### Items
 
@@ -2130,31 +2535,44 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return. | `open`, `onOpenChange`, `onStageFocus` |
-| [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort. | `items`, `onItemsChange(next`, `change)` |
-| [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons. | `item`, `compareTo`, `actions` |
-| [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots. | `character`, `onEquipmentSelect` |
-| [Gallery](https://www.goozz.io/docs/components/gallery/) | Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous. | `entries`, `onOpenChange` |
-| [Item Card](https://www.goozz.io/docs/components/item-card/) | Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder. | `card`, `onSelect`, `owned` |
-| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a "not enough" shake. | `wallet`, `onAdd`, `highlight` |
-| [Shop](https://www.goozz.io/docs/components/shop/) | In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs. | `items`, `wallet`, `onBuy` |
-| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges. | `item`, `wallet`, `onConfirm` |
-| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one of a few perks on level-up, with rarity, reroll, skip and confirm. | `perks`, `onConfirm`, `onReroll` |
-| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel. | `nodes`, `ranks`, `onRanksChange`, `points` |
-| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active buffs and debuffs with countdown rings, stacks and tooltips. | `buffs`, `onExpire` |
-| [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue. | `recipes`, `have`, `onCraft` |
-| [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered. | `orders`, `have`, `onDeliver` |
-| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rows, rank changes, period tabs and the current player pinned. | `entries`, `currentPlayerId`, `onSelect` |
-| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | NPC conversation: typewriter text, speaker plate and portrait, numbered choices. | `line`, `onAdvance`, `onChoose` |
-| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2. | `rewards`, `onClaim` |
-| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | Pause menu with a settings screen built from data: sliders, switches, selects, segmented. | `items`, `settings`, `values`, `onAction` |
-| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard. | `tiles`, `tool`, `onTileAction` |
-| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up. | `startedAt`, `endsAt`, `onComplete` |
-| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar. | `minutes`, `day`, `season`, `weather` |
-| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker. | `quests`, `onClaim`, `onTrack` |
-| [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast. | `achievements`, `onSelect` |
-| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog. | `days`, `claimedDays`, `onClaim` |
-| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows. | `markers`, `regions`, `player`, `onMarkerSelect` |
+| [Game controls](https://www.goozz.io/docs/components/game-input/) | Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement. | `onDirection` |
+| [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `effect`, `combo`, `lowPower`, `haptics`, `value` |
+| [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `onChange` |
+| [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `season`, `rewards`, `onClaim`, `durability`, `bags` |
+| [Inventory](https://www.goozz.io/docs/components/inventory/) | A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled. | `items / defaultItems`, `onItemsChange`, `slots`, `lockedFrom`, `columns / slotSize`, `selected / defaultSelected / onSelect` |
+| [Item Info](https://www.goozz.io/docs/components/item-info/) | The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel. | `item`, `compareTo`, `actions`, `variant`, `formatValue`, `renderStats / children` |
+| [Item Card](https://www.goozz.io/docs/components/item-card/) | Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder. | `card`, `size`, `onSelect / selected / disabled`, `flipped / defaultFlipped / onFlippedChange / flipOnClick`, `back`, `tilt` |
+| [Gallery](https://www.goozz.io/docs/components/gallery/) | A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next. | `entries`, `groups / search`, `showProgress / progressLabel`, `cardSize`, `cardHeight / artScale`, `lockedName / openLocked` |
+| [Character Info](https://www.goozz.io/docs/components/character-info/) | A character sheet: portrait with level, name and title, XP, bars for health, energy or mood, status chips, attributes with gear bonuses and equipment slots. A compact variant fits a HUD or party list. | `character`, `variant`, `onEquipmentSelect / selectedEquipment`, `bars[].tone`, `attributes[].bonus`, `actions / children / renderPortrait` |
+| [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | A "Level up! Pick one" screen: a few perk cards pop in, the player chooses one and confirms. Rarity colours the card edge, upgrades show "Lv 2 → 3" or "New", and the game can offer rerolls and a skip. Cards are a row on wide containers and a vertical list on narrow ones. Controlled or uncontrolled, with radiogroup keyboard support. | `perks`, `value / defaultValue / onValueChange`, `onConfirm / confirmLabel`, `title / subtitle`, `rerolls / onReroll`, `onSkip / skipLabel` |
+| [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | A talent tree: skills on a grid, lines for prerequisites, points to spend. Nodes show their state at a glance (locked with a padlock, available with a soft glow, learned in the branch colour, maxed with a gold ring), multi-rank nodes show "2/3", and picking a node opens its details in a side panel (a bottom sheet on phones). Your game owns the ranks and the point balance; the tree tells you what changed. Big trees scale to the box and can be dragged and zoomed. | `nodes`, `requires / requiresAny`, `maxRank / cost`, `kind`, `rankText`, `branches / legend` |
+| [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Active effects on the HUD. Each buff or debuff is a round icon with a countdown ring, a short time label ("4:32", "2h"), a stacks badge and a tooltip with the name, description, source and time left. Debuffs use the danger colour, and under 10 seconds an icon gently blinks. Timers use absolute end times. | `buffs`, `onExpire`, `onSelect`, `max`, `size`, `orientation` |
+| [Quest Log](https://www.goozz.io/docs/components/quest-log/) | A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status. | `quests`, `rewards (in a quest)`, `currencies`, `selectedId / defaultSelectedId / onSelect`, `filter / defaultFilter / onFilterChange`, `onClaim` |
+| [Achievements](https://www.goozz.io/docs/components/achievements/) | A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge. | `achievements`, `onSelect`, `selectedId / defaultSelectedId`, `filter / defaultFilter / onFilterChange`, `rarities`, `hideHeader` |
+| [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim. | `days`, `claimedDays`, `currentDay`, `streak`, `canClaim`, `nextClaimAt` |
+| [Game Map](https://www.goozz.io/docs/components/game-map/) | A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state. | `mapWidth / mapHeight`, `background`, `markers`, `regions`, `paths / player / waypoint / kinds`, `GameMap: height` |
+| [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots. | `tiles`, `columns`, `tileSize`, `tool`, `onTileAction`, `onTilesAction` |
+| [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar. | `startedAt`, `endsAt`, `variant`, `size`, `paused`, `label` |
+| [Day Clock](https://www.goozz.io/docs/components/day-clock/) | In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it. | `minutes`, `day`, `weekday`, `season`, `weather`, `year` |
+| [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration. On a phone it gives the screen to the game: a compact one-row HUD, one "⋯" pause menu for everything secondary, and a thumb-zone action bar. | `layout`, `topLeftInset`, `GameShellViewport width`, `mobileBreakpoint`, `onStageFocus`, `onLayersChange` |
+| [Dialogue Box](https://www.goozz.io/docs/components/dialogue-box/) | An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9. | `line`, `speed`, `onAdvance`, `onChoose`, `onSkip`, `position` |
+| [Reward Reveal](https://www.goozz.io/docs/components/reward-reveal/) | A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2". | `open / onOpenChange`, `variant`, `title / subtitle`, `level`, `hero`, `rewards` |
+| [Game Menu](https://www.goozz.io/docs/components/game-menu/) | The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first. | `open / onOpenChange`, `title / description`, `items`, `onAction`, `settings`, `values / onValueChange` |
+| [Game Moments](https://www.goozz.io/docs/components/game-moments/) | Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live. | `at`, `scale`, `changedAt`, `useMoment({ at?`, `rest? })`, `useChangedAt`, `momentStyle` |
+| [Cut-in](https://www.goozz.io/docs/components/cut-in/) | A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out. | `title`, `badges`, `portrait`, `tone`, `side`, `y` |
+| [Skill charge](https://www.goozz.io/docs/components/skill-charge/) | A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill. | `name`, `portrait`, `at`, `from`, `to`, `until` |
+| [Victory banner](https://www.goozz.io/docs/components/victory-banner/) | A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen. | `VictoryBanner: text`, `VictoryBanner: at`, `VictoryBanner: stagger`, `VictoryBanner: confetti`, `VictoryBanner: children`, `VictoryBanner: scale` |
+| [Combo counter](https://www.goozz.io/docs/components/combo-counter/) | A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier. | `count`, `changedAt`, `label`, `tone`, `showZero`, `live` |
+| [Scoreboard](https://www.goozz.io/docs/components/scoreboard/) | A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally. | `home`, `away`, `separator`, `live`, `className / style` |
+| [Character Portrait](https://www.goozz.io/docs/components/character-portrait/) | A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards. | `mood`, `topper`, `skin`, `hair`, `topperColor`, `framed` |
+| [Speed Lines](https://www.goozz.io/docs/components/speed-lines/) | Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly. | `kind`, `count`, `speed`, `color`, `at`, `className / style` |
+| [Screen Flash](https://www.goozz.io/docs/components/screen-flash/) | A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks. | `at`, `width`, `peak`, `tone`, `className / style` |
+| [Currency Bar](https://www.goozz.io/docs/components/currency-bar/) | The HUD wallet: one chip per currency with its icon and amount. When an amount changes it counts up or down and a small "+120" or "−60" floats off the chip. Chips can show a cap with a fill bar (energy), a "+" button, a clickable state, and a shake with a red face for "not enough coins". Screen readers hear one polite message per change, not every frame. The game owns the wallet; this only draws it. | `wallet`, `currencies`, `show`, `onAdd / addable`, `caps`, `highlight / onHighlightEnd` |
+| [Shop](https://www.goozz.io/docs/components/shop/) | An in-game store grid: category tabs, a featured deal row with countdowns, discounts, low stock, sold-out and owned states, a wallet check that greys out what the player cannot afford, and currency packs for real money. It only draws the shop. Your game keeps the wallet and the stock, and charges the player from the `onBuy` event. | `items`, `wallet`, `currencies`, `categories`, `category / defaultCategory / onCategoryChange`, `allLabel` |
+| [Purchase Dialog](https://www.goozz.io/docs/components/purchase-dialog/) | The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given. | `open / defaultOpen / onOpenChange`, `item`, `wallet / currencies`, `maxQuantity / quantity / defaultQuantity / onQuantityChange`, `onConfirm`, `status / error` |
+| [Crafting](https://www.goozz.io/docs/components/crafting/) | A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones. | `recipes`, `have`, `categories`, `search`, `selectedId / defaultSelectedId / onSelectedChange`, `onCraft` |
+| [Order Board](https://www.goozz.io/docs/components/order-board/) | A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders. | `orders`, `have`, `currencies`, `onDeliver`, `onDiscard`, `refreshAt / onRefresh` |
+| [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in. | `entries`, `currentPlayerId`, `currentPlayer`, `periods / period / defaultPeriod / onPeriodChange`, `formatScore`, `loading / skeletonRows` |
 
 ### Install
 
@@ -2179,7 +2597,36 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+```
+
+### Game tokens
+
+Scope overrides to a shell. Rarity runs from common through legendary. Resource, element, status and team colors inherit the palette. Keep labels visible when color changes. Feedback duration uses the active motion profile.
+
+game.css:
+
+```css
+.battle {
+  --gz-rarity-epic: #9359cf;
+  --gz-game-health: var(--gz-success);
+  --gz-game-mana: var(--gz-info);
+  --gz-game-stamina: var(--gz-reward);
+  --gz-game-shield: var(--gz-secondary);
+  --gz-game-damage: var(--gz-danger-ink);
+  --gz-game-cooldown: var(--gz-primary);
+  --gz-game-fire: var(--gz-danger);
+  --gz-game-water: var(--gz-info);
+  --gz-game-buff: var(--gz-success);
+  --gz-game-debuff: var(--gz-danger);
+  --gz-game-ally: var(--gz-info);
+  --gz-game-enemy: var(--gz-danger);
+  --gz-hud-gap: 6px;
+  --gz-hud-scale: .9;
+  --gz-game-feedback: 180ms;
+  --gz-game-flight-x: 32px;
+  --gz-game-flight-y: -48px;
+}
 ```
 
 ### Data in, events out
@@ -2338,13 +2785,18 @@ mcp config:
 
 ### mcpfs
 
+Read `goozz-ui://index.json` to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.
+
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only folder, so agents and scripts can use `ls`, `cat` and `grep` on the docs, and run tools as commands. Use `tools/search_docs` for full-text search; the mount's own `search` only matches file names and descriptions.
 
 ```bash
+# Linux with FUSE 3, terminal 1
 npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 
+# Terminal 2, after the mount is ready
+cat /tmp/goozz/resources/goozz-ui/index.json
 ls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …
 ls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …
 cat /tmp/goozz/resources/goozz-ui/components/sheet.md
@@ -2365,7 +2817,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, fundamentals, studio, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ### Tools
@@ -5500,7 +5952,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a chunky, toy-like 3D look — a plastic face, a solid side wall and a soft contact shadow that sinks when pressed. It ships 154 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 161 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -5623,10 +6075,16 @@ type ButtonProps = React.ComponentProps<"button"> &
     sound?: boolean;
   };
 
-function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }: ButtonProps) {
+function blockActivation(event: React.SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
   const Comp = asChild ? Slot.Root : "button";
   const sfx = useOptionalGoozzSound();
   const busy = loading || pending;
+  const blocked = disabled || busy;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
@@ -5637,7 +6095,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
     onKeyDown?.(e);
   };
   return (
-    <Comp
+    <Comp ref={ref}
       data-slot="button"
       data-loading={busy || undefined}
       data-pending={busy || undefined}
@@ -5645,13 +6103,26 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
       aria-busy={busy || undefined}
       aria-invalid={hasError || undefined}
       title={typeof error === "string" ? error : props.title}
-      disabled={disabled || busy}
+      disabled={blocked}
       onPointerDown={handlePointerDown}
       onKeyDown={handleKeyDown}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
+      {...(asChild && blocked && {
+        "aria-disabled": true,
+        tabIndex: -1,
+        onClickCapture: blockActivation,
+        onAuxClickCapture: blockActivation,
+        onKeyDownCapture: (event: React.KeyboardEvent) => {
+          if (event.key === "Enter" || event.key === " ") blockActivation(event);
+        },
+      })}
     >
-      {asChild ? children : (
+      {asChild ? (
+        blocked && React.isValidElement<React.ComponentProps<"a">>(children) && children.type === "a"
+          ? React.cloneElement(children, { href: undefined, role: children.props.role ?? "link", tabIndex: -1 })
+          : children
+      ) : (
         <>
           {busy && <span className="gz-spinner" aria-hidden />}
           {children}
@@ -5659,7 +6130,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
       )}
     </Comp>
   );
-}
+});
 
 export { Button, buttonVariants };
 ```
@@ -5680,6 +6151,15 @@ import { Input } from "@/components/ui/input"
 <Input placeholder="Name your village…" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `string` | – | Choose a native input type such as email. |
+| value / defaultValue | `string or number` | – | Control the current value or set an initial value. |
+| onChange | `ChangeEventHandler<HTMLInputElement>` | – | Read the new text from currentTarget.value. |
+| readOnly / disabled | `boolean` | – | Read-only fields remain focusable. Disabled fields are omitted from form submission. |
+
 Set aria-invalid="true" for errors and always pair it with text; colour alone is never the only signal.
 
 ### Example
@@ -5698,9 +6178,9 @@ export default function InputDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
-  return <input type={type} data-slot="input" className={cn("gz-input", className)} {...props} />;
-}
+const Input = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<"input">>(function Input({ className, type, ...props }, ref) {
+  return <input ref={ref} type={type} data-slot="input" className={cn("gz-input", className)} {...props} />;
+});
 
 export { Input };
 ```
@@ -5720,6 +6200,15 @@ import { Textarea } from "@/components/ui/textarea"
 
 <Textarea placeholder="Write a note…" />
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| rows | `number` | – | Set the initial number of visible lines. |
+| value / defaultValue | `string` | – | Use one state model for the lifetime of the field. |
+| onChange | `ChangeEventHandler<HTMLTextAreaElement>` | – | Update controlled text on every edit. |
+| aria-invalid | `boolean` | – | Link the error message with aria-describedby. |
 
 ### Example
 
@@ -5743,9 +6232,9 @@ export default function TextareaDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
-  return <textarea data-slot="textarea" className={cn("gz-input", className)} {...props} />;
-}
+const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<"textarea">>(function Textarea({ className, ...props }, ref) {
+  return <textarea ref={ref} data-slot="textarea" className={cn("gz-input", className)} {...props} />;
+});
 
 export { Textarea };
 ```
@@ -5765,6 +6254,13 @@ import { Label } from "@/components/ui/label"
 
 <Label htmlFor="name">Village name</Label>
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| htmlFor | `string` | – | Match the id of the control to move focus when clicked. |
+| children | `ReactNode` | – | Provide visible text that describes the field. |
 
 ### Example
 
@@ -5810,6 +6306,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 
 <Checkbox defaultChecked />
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| checked / defaultChecked | `boolean or indeterminate` | – | Use indeterminate for partially selected groups. |
+| onCheckedChange | `(state) => void` | – | Handle both boolean and mixed states. |
+| disabled | `boolean` | – | Prevent keyboard and pointer changes. |
 
 ### Example
 
@@ -5864,6 +6368,16 @@ import { Switch } from "@/components/ui/switch"
 
 <Switch defaultChecked />
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| checked / defaultChecked | `boolean` | – | Set the current or initial switch state. |
+| onCheckedChange | `(checked: boolean) => void` | – | Persist the next state. |
+| pending | `boolean` | – | Block interaction during an update. |
+| error | `boolean or string` | – | Mark a failed update. |
+| sound | `boolean` | – | Enable feedback inside the sound provider. |
 
 ### Example
 
@@ -5943,6 +6457,18 @@ import { Slider } from "@/components/ui/slider"
 
 <Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `number[]` | – | Provide one number per thumb. |
+| min / max / step | `number` | – | Bound and quantize values. |
+| onValueChange | `(values: number[]) => void` | – | Preview values while dragging. |
+| onValueCommit | `(values: number[]) => void` | – | Persist the final selection. |
+| pending | `boolean` | – | Block dragging during an update. |
+| error | `boolean or string` | – | Mark invalid values. |
+| sound | `boolean` | – | Enable ticks inside the sound provider. |
 
 ### Example
 
@@ -6048,6 +6574,137 @@ function Slider({
 }
 
 export { Slider };
+```
+
+## Layout
+
+Use Container for page gutters, Stack for vertical spacing, Inline for wrapping rows and Grid for columns that fit the available width.
+
+Docs: https://www.goozz.io/docs/components/layout/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/layout`
+
+### Usage
+
+```tsx
+import { Container, Grid, Inline, Stack } from "@goozz-ui/ui"
+
+<Container>
+  <Stack gap={6}>
+    <Inline><strong>Greenhouse</strong><span>3 beds</span></Inline>
+    <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 2, md: 4 }}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
+  </Stack>
+</Container>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| columns | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 12 or { base, md?, lg? }` | – | Grid uses auto-fit by default. Both columns and gap accept responsive values. Wrap them in Container or GoozzProvider. The nearest wrapper supplies md at 40rem and lg at 64rem. |
+| asChild | `boolean` | – | Apply Container, Grid, Stack or Inline to a single child such as a nav or section. |
+| GoozzProvider | `palette, material, density, motion, sound, haptics, gamepad` | – | Scope a palette and material. Choose compact or comfortable density, system or reduced CSS motion. Enable sound, vibration on supported devices or D-pad navigation and A activation after focusing a control. |
+| gap | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 8 \| 10 \| 12` | – | Spacing token number. Stack and Grid default to 4, Inline to 2. Zero removes the gap. |
+| Container | `div` | – | Centered with safe-area padding. Override --gz-layout-max and --gz-layout-gutter to fit your page. |
+| Grid | `div` | – | Auto-fit columns start at --gz-layout-column (16rem) and shrink to fit narrow parents. Set gridTemplateColumns in style for a fixed layout. |
+
+### Example
+
+```tsx
+import { Container, Grid, Inline, Stack } from "@/components/ui/layout";
+import { Card, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+
+export default function LayoutDemo() {
+  return (
+    <Container>
+      <Stack asChild><section>
+        <Inline>
+          <strong>Greenhouse</strong>
+          <Badge>3 beds</Badge>
+        </Inline>
+        <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 3, md: 4 }}>
+          {["Mint", "Basil", "Thyme"].map((plant, index) => (
+            <Card key={plant} className="p-4">
+              <Stack gap={2}>
+                <CardTitle>{plant}</CardTitle>
+                <span>{[72, 58, 41][index]}% moisture</span>
+              </Stack>
+            </Card>
+          ))}
+        </Grid>
+      </section></Stack>
+    </Container>
+  );
+}
+```
+
+### Source (components/ui/layout.tsx)
+
+```tsx
+import { useGameInput } from "./game-input";
+import * as React from "react";
+import { ReducedMotionContext, type MotionProfile } from "./motion";
+import { Slot } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { GoozzSoundProvider } from "./sound";
+
+type Box = React.ComponentPropsWithoutRef<"div"> & { asChild?: boolean };
+export type LayoutGap = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12;
+type Responsive<T> = T | { base: T; md?: T; lg?: T };
+type Flow = Box & { gap?: Responsive<LayoutGap> };
+type Columns = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 12;
+
+export const Container = React.forwardRef<HTMLDivElement, Box>(function Container({ asChild, className, ...props }, ref) {
+  const Tag = asChild ? Slot.Root : "div";
+  return <Tag ref={ref} data-slot="container" className={cn("gz-container", className)} {...props} />;
+});
+
+function responsive(name: string, value: Responsive<number> | undefined, format: (n: number) => string) {
+  if (value === undefined) return;
+  const { base, md = base, lg = md } = typeof value === "number" ? { base: value } : value;
+  return { ["--"+name]: format(base), ["--"+name+"-md"]: format(md), ["--"+name+"-lg"]: format(lg) };
+}
+
+function layout(name: string) {
+  return React.forwardRef<HTMLDivElement, Flow>(function Layout({ asChild, gap, className, style, ...props }, ref) {
+    const Tag = asChild ? Slot.Root : "div";
+    const vars = responsive("gz-gap", gap, n => n ? "var(--gz-space-"+n+")" : "0px");
+    return <Tag ref={ref} data-slot={name} className={cn("gz-"+name, className)} style={{...vars,...style}} {...props} />;
+  });
+}
+const GridBox = layout("grid");
+export const Grid = React.forwardRef<HTMLDivElement, Flow & { columns?: Responsive<Columns> }>(function Grid({columns,style,...props},ref) {
+  const vars = responsive("gz-cols",columns,n => "repeat("+n+",minmax(0,1fr))");
+  return <GridBox ref={ref} style={{...vars,...style}} {...props} />;
+});
+export const Stack = layout("stack");
+export const Inline = layout("inline");
+
+export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  material?: "plastic" | "glass" | "paper" | "business";
+  density?: "compact" | "comfortable";
+  motionProfile?: MotionProfile;
+  motion?: "system" | "reduced";
+  sound?: boolean;
+  haptics?: boolean;
+  gamepad?: boolean;
+};
+
+export function GoozzProvider({ palette, material, density, motion, motionProfile, sound, haptics, gamepad, children, onClick, ...props }: GoozzProviderProps) {
+  const reduced = React.useContext(ReducedMotionContext) || motion === "reduced";
+  const root = React.useRef<HTMLDivElement>(null);
+  useGameInput(root, !!gamepad);
+  return <div {...props} ref={root} data-slot="goozz-provider" data-palette={palette} data-material={material}
+    data-density={density} data-motion-profile={motionProfile} data-motion={reduced?"reduced":motion} onClick={event => {
+      onClick?.(event);
+      const control = (event.target as Element).closest("button:enabled,a[href],[role=switch]");
+      if (haptics && control && !control.closest("[aria-disabled=true]") && !event.defaultPrevented) navigator.vibrate?.(10);
+    }}>
+    <ReducedMotionContext.Provider value={reduced}>{sound === undefined ? children : <GoozzSoundProvider muted={!sound}>{children}</GoozzSoundProvider>}</ReducedMotionContext.Provider>
+  </div>;
+}
 ```
 
 ## App Shell
@@ -6972,6 +7629,13 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/card`
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| children | `ReactNode` | – | Compose CardHeader, CardContent and CardFooter inside Card. |
+| className | `string` | – | Adjust spacing and width on the outer container. |
+
 ### Example
 
 ```tsx
@@ -7052,6 +7716,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/tabs`
 ```tsx
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Pair each TabsTrigger with TabsContent using the same value. |
+| onValueChange | `(value: string) => void` | – | Respond when the active panel changes. |
+| activationMode | `automatic or manual` | – | Choose manual activation for expensive panels. |
 
 ### Example
 
@@ -7249,7 +7921,7 @@ import { DisplayText } from "@/components/ui/display-text";
 export default function DisplayTextDemo() {
   return (
     <div className="flex flex-col items-center gap-3 py-4">
-      <DisplayText size="xl" tone="reward">LEVEL UP!</DisplayText>
+      <DisplayText size="xl" style={{ fontSize: "min(5rem, 15vw)" }} tone="reward">LEVEL UP!</DisplayText>
       <DisplayText size="md">Harvest Festival</DisplayText>
     </div>
   );
@@ -7357,13 +8029,13 @@ function Moment() {
   return (
     <div className="flex flex-col items-center gap-3">
       <div style={{ scale: String(pop(t, 1.7, 0.45)) }}>
-        <DisplayText size="lg" tone="reward">
+        <DisplayText style={{ fontSize: "min(3.5rem, 12vw)" }} size="lg" tone="reward">
           LEVEL UP!
         </DisplayText>
       </div>
       <div className="flex w-full max-w-xs items-center gap-2">
         <Badge variant="reward">Power</Badge>
-        <Progress value={Math.round(power * 100)} tone="reward" />
+        <Progress aria-label="Power" value={Math.round(power * 100)} tone="reward" />
       </div>
       <Badge variant={t >= 1.7 ? "success" : "outline"}>t = {t.toFixed(2)} s</Badge>
     </div>
@@ -7621,6 +8293,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/tooltip`
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| delayDuration | `number` | – | Delay opening in milliseconds. TooltipProvider defaults to 120. |
+| open / defaultOpen | `boolean` | – | Control or initialize Tooltip visibility. |
+| onOpenChange | `(open: boolean) => void` | – | Respond to hover, focus or dismissal. |
+
 ### Example
 
 ```tsx
@@ -7686,6 +8366,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/dialog`
 ```tsx
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| open / defaultOpen | `boolean` | – | Control or initialize Dialog visibility. |
+| onOpenChange | `(open: boolean) => void` | – | Handle trigger activation and dismissal. |
+| modal | `boolean` | – | Keep focus inside the dialog while open. |
+| children | `ReactNode` | – | Pair DialogTrigger with DialogContent and give it a DialogTitle. |
 
 ### Example
 
@@ -7814,6 +8503,14 @@ import { toast } from "sonner"
 toast.success("Rice harvested", { description: "+120 coins" })
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| position | `ToasterProps[position]` | – | Place the notification stack. Defaults to top-center. |
+| duration | `number` | – | Set the default display time in milliseconds. |
+| visibleToasts | `number` | – | Limit the number of visible notifications. |
+
 ### Example
 
 ```tsx
@@ -7884,6 +8581,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/table`
 import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| children | `ReactNode` | – | Group TableRow elements under TableHeader and TableBody. |
+| aria-label | `string` | – | Name the table when there is no TableCaption. |
+| className | `string` | – | Style the table element. |
+
 For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head.
 
 ### Example
@@ -7941,7 +8646,7 @@ import { ArrowUpGlyph } from "./glyphs";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div data-slot="table-container" className="gz-table-wrap">
+    <div data-slot="table-container" tabIndex={0} className="gz-table-wrap">
       <table data-slot="table" className={cn("gz-table", className)} {...props} />
     </div>
   );
@@ -8031,6 +8736,8 @@ const columns: ColumnDef<Plot>[] = [
 | urlKey | `string` | – | Mirror search, sort, filters, page and size in the query string under this prefix. |
 | status | `"ready" \| "loading" \| "error"` | `"ready"` | With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message. |
 | pageSizes | `number[]` | `[10, 20, 50]` | Choices in Rows per page; the first is the default. |
+| resizable | `boolean` | `false` | Show keyboard-accessible column width controls and a reset action. Set size and minSize on each column to fit its contents. |
+| virtualRowHeight | `number` | – | Window a large page of fixed-height, read-only rows. Use 52px or more for default cells and numeric maxHeight. Avoid focusable content and wrapping. Selection and clickable rows disable windowing. Keep small page sizes available for assistive technology. |
 | maxHeight | `number \| string` | `560` | Height of the scrolling body; the header sticks inside it. |
 
 Table rules this component follows: full width; ID or name frozen left and actions frozen right, only the middle scrolls (on narrow screens only the first left column stays frozen); sticky header; 12 px grey sentence-case headers with no band and no zebra rows; every column sorts, with the arrow on the active column only; search plus one faceted filter per fixed-value column, Reset and the row count; numbers and dates right-aligned; a row opens its detail screen, which has a breadcrumb back; sort and filters live in the URL; every action is an icon button with a tooltip and an accessible name; loading, empty and error states keep the frame.
@@ -8168,6 +8875,7 @@ export default function DataTableDemo() {
 ### Source (components/ui/data-table.tsx)
 
 ```tsx
+import { useMotionLayout } from "./motion";
 import * as React from "react";
 import {
   type Column,
@@ -8262,6 +8970,10 @@ type DataTableProps<T> = {
   toolbarEnd?: React.ReactNode;
   /** Height of the scrolling body; the header sticks inside it. */
   maxHeight?: number | string;
+  /** Opt in to windowing fixed-height, read-only rows. Requires numeric maxHeight. */
+  virtualRowHeight?: number;
+  /** Allow keyboard and pointer adjustment of column widths. */
+  resizable?: boolean;
   className?: string;
 };
 
@@ -8432,6 +9144,8 @@ export function DataTable<T>({
   empty,
   toolbarEnd,
   maxHeight = 560,
+  virtualRowHeight,
+  resizable = false,
   className,
 }: DataTableProps<T>) {
   const fromUrl = React.useMemo(() => readUrl(urlKey), [urlKey]);
@@ -8542,6 +9256,21 @@ export function DataTable<T>({
     );
 
   const rows = table.getRowModel().rows;
+  const [offset, setOffset] = React.useState(0);
+  const height = virtualRowHeight && Number.isFinite(virtualRowHeight) && virtualRowHeight >= 44
+    && typeof maxHeight === "number" && maxHeight > 0 && !onRowClick && !enableSelection
+    ? virtualRowHeight : 0;
+  React.useLayoutEffect(() => {
+    if (height && scrollRef.current) scrollRef.current.scrollTop = 0;
+    setOffset(0);
+  }, [height, pagination.pageIndex, pagination.pageSize, sorting, globalFilter, columnFilters]);
+  const limit = height ? Math.ceil(Number(maxHeight) / height) + 10 : rows.length;
+  const start = height ? Math.max(0, Math.min(rows.length - limit, offset - 5)) : 0;
+  const visible = height ? rows.slice(start, start + limit) : rows;
+  const layout = useMotionLayout<HTMLTableSectionElement>(height ? "virtual" : JSON.stringify(rows.map(row=>row.id)));
+  const spacer = (count: number) => count > 0 && (
+    <tr aria-hidden="true"><td colSpan={visibleColumns} style={{height: count * height, padding: 0, border: 0}} /></tr>
+  );
 
   const body = () => {
     if (status === "loading") {
@@ -8587,9 +9316,11 @@ export function DataTable<T>({
         </tr>
       );
     }
-    return rows.map((row: Row<T>) => (
+    return <>{spacer(start)}{visible.map((row: Row<T>, index) => (
       <tr
         key={row.id}
+        aria-rowindex={height ? start + index + 2 : undefined}
+        style={height ? {height} : undefined}
         className={cn("gz-table__row", onRowClick && "is-clickable")}
         data-state={row.getIsSelected() ? "selected" : undefined}
         tabIndex={onRowClick ? 0 : undefined}
@@ -8597,12 +9328,12 @@ export function DataTable<T>({
         onKeyDown={onRowClick ? (e) => e.key === "Enter" && e.target === e.currentTarget && onRowClick(row.original) : undefined}
       >
         {row.getVisibleCells().map((cell) => (
-          <td key={cell.id} className={cn("gz-table__cell", pinClass(cell.column))} style={pinStyle(cell.column)}>
+          <td key={cell.id} className={cn("gz-table__cell", pinClass(cell.column))} style={{...pinStyle(cell.column), ...(height ? {height} : {}), ...(resizable && {overflow:"hidden",textOverflow:"ellipsis"})}}>
             {flexRender(cell.column.columnDef.cell, cell.getContext())}
           </td>
         ))}
       </tr>
-    ));
+    ))}{spacer(rows.length - start - visible.length)}</>;
   };
 
   const { pageIndex, pageSize } = table.getState().pagination;
@@ -8651,6 +9382,23 @@ export function DataTable<T>({
           </DropdownMenu>
         </div>
 
+        {resizable && <details>
+          <summary style={{cursor:"pointer",lineHeight:"44px"}}>Column widths</summary>
+          {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
+            const min = Math.max(1, c.columnDef.minSize ?? 20);
+            const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
+            return <label key={c.id} style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
+              {meta(c).title ?? c.id}
+              <input type="range" min={min} max={max} value={c.getSize()} style={{minHeight:44}}
+                aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                  const size=e.currentTarget.valueAsNumber;
+                  table.setColumnSizing(current=>({...current,[c.id]:size}));
+                }}/>
+              {c.getSize()} px
+            </label>;
+          })}
+          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
+        </details>}
         <div className="gz-dt__board">
           {selected.length > 0 && bulkActions && (
             <div className="gz-dt__select-bar" role="region" aria-label="Selected rows">
@@ -8659,8 +9407,9 @@ export function DataTable<T>({
               <IconAction label="Clear selection" className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
             </div>
           )}
-          <div ref={scrollRef} className="gz-dt__scroll" style={{ maxHeight }}>
-            <table className="gz-table gz-table--data" aria-label={label} aria-busy={status === "loading" || undefined}>
+          <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
+            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize()} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
+              {resizable && <colgroup>{table.getVisibleLeafColumns().map(c=><col key={c.id} style={{width:c.getSize()}}/>)}</colgroup>}
               <thead className="gz-table__header">
                 {table.getHeaderGroups().map((hg) => (
                   <tr key={hg.id}>
@@ -8677,7 +9426,7 @@ export function DataTable<T>({
                   </tr>
                 ))}
               </thead>
-              <tbody className="gz-table__body">{body()}</tbody>
+              <tbody ref={layout} className="gz-table__body">{body()}</tbody>
             </table>
           </div>
         </div>
@@ -9084,6 +9833,16 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/select`
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Match the value of a SelectItem. |
+| onValueChange | `(value: string) => void` | – | Receive the selected item value. |
+| open / defaultOpen | `boolean` | – | Control or initialize the list. |
+| onOpenChange | `(open: boolean) => void` | – | Handle opening and dismissal. |
+| disabled | `boolean` | – | Disable selection. |
+
 ### Example
 
 ```tsx
@@ -9443,6 +10202,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/popover`
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| open / defaultOpen | `boolean` | – | Control or initialize the panel. |
+| onOpenChange | `(open: boolean) => void` | – | Synchronize visibility on dismissal. |
+| modal | `boolean` | – | Choose whether interaction stays inside the panel. |
+
 ### Example
 
 ```tsx
@@ -9519,6 +10286,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/accordion`
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `single or multiple` | – | Choose how many items can expand. |
+| value / defaultValue | `string or string[]` | – | Match AccordionItem values. Multiple mode uses an array. |
+| collapsible | `boolean` | – | Allow the final open item to close in single mode. |
+| onValueChange | `(value) => void` | – | Store the expanded item keys. |
+
 ### Example
 
 ```tsx
@@ -9593,6 +10369,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/radio-group`
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Choose a RadioGroupItem by value. |
+| onValueChange | `(value: string) => void` | – | Handle selection by mouse or keyboard. |
+| orientation | `horizontal or vertical` | – | Match arrow navigation to the visual layout. |
+
 ### Example
 
 ```tsx
@@ -9646,6 +10430,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/toggle-group`
 ```tsx
 import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| type | `single or multiple` | – | Choose exclusive or independent selection. |
+| value / defaultValue | `string or string[]` | – | Use an array in multiple mode. |
+| onValueChange | `(value) => void` | – | Handle an empty selection when toggled off. |
 
 ### Example
 
@@ -9774,6 +10566,13 @@ import { Skeleton } from "@/components/ui/skeleton"
 <Skeleton className="h-5 w-40" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| className | `string` | – | Match the dimensions of the loaded content. |
+| style | `CSSProperties` | – | Specify a dynamic width or height. Announce loading on the parent. |
+
 ### Example
 
 ```tsx
@@ -9818,6 +10617,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/pagination`
 ```tsx
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination"
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| aria-label | `string` | – | Distinguish multiple navigation regions. |
+| PaginationLink.href | `string` | – | Link to a page that works without client navigation. |
+| PaginationLink.isActive | `boolean` | – | Identify the current page. |
 
 ### Example
 
@@ -9922,6 +10729,15 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/breadcrumb`
 ```tsx
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 ```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| aria-label | `string` | – | Name the breadcrumb navigation. |
+| BreadcrumbLink.href | `string` | – | Set the destination of an ancestor. |
+| BreadcrumbLink.asChild | `boolean` | – | Delegate navigation to a router link. |
+| BreadcrumbPage.children | `ReactNode` | – | Label the current location. |
 
 ### Example
 
@@ -10102,6 +10918,13 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/separator`
 import { Separator } from "@/components/ui/separator"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| orientation | `horizontal or vertical` | – | Choose the divider axis. |
+| decorative | `boolean` | – | Defaults to true. Set false for a meaningful semantic boundary. |
+
 ### Example
 
 ```tsx
@@ -10111,7 +10934,7 @@ export default function SeparatorDemo() {
   return (
     <div className="w-full max-w-sm">
       <div className="grid gap-1">
-        <h4 className="m-0 text-base font-normal">Cloudvale</h4>
+        <h3 className="m-0 text-base font-normal">Cloudvale</h3>
         <p className="m-0 text-sm text-text-muted">A village in the clouds, population 12.</p>
       </div>
       <Separator className="my-4" />
@@ -10500,7 +11323,7 @@ function Inventory({
           {visible.length === 0 && <div className="gz-inventory__empty">{emptyText}</div>}
           {visible.map(({ item, index }, pos) => {
             const locked = isLocked(index);
-            const labelText = locked ? `Slot ${index + 1}, locked` : item ? `Slot ${index + 1}: ${item.name}${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}` : `Slot ${index + 1}, empty`;
+            const labelText = locked ? `Slot ${index + 1}, locked` : item ? `Slot ${index + 1}${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}: ${item.name}${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}` : `Slot ${index + 1}, empty`;
             const slot = (
               <ItemSlot
                 key={index}
@@ -10821,7 +11644,7 @@ function CharacterInfo({
   const titleId = React.useId();
   return (
     <TooltipProvider delayDuration={250}>
-      <section data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("gz-character", className)} {...props}>
+      <section role="group" data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("gz-character", className)} {...props}>
         <div className="gz-character__top">
           <div className="gz-character__portrait" data-rarity={c.rarity}>
             {renderPortrait ? renderPortrait(c) : <GameIcon icon={c.portrait} alt="" />}
@@ -10871,7 +11694,7 @@ function CharacterInfo({
                   placeholder={slot.placeholder}
                   rarities={rarities}
                   selected={selectedEquipment === slot.id}
-                  aria-label={`${slot.label}: ${slot.item ? slot.item.name : "empty"}`}
+                  aria-label={`${slot.label}: ${slot.item ? slot.item.name : "empty"}${slot.item?.corner != null && typeof slot.item.corner !== "object" ? ` ${slot.item.corner}` : ""}`}
                   onClick={() => onEquipmentSelect?.(slot)}
                 />
               );
@@ -11113,7 +11936,7 @@ function Gallery<T = unknown>({
                 data-locked={isLocked || undefined}
                 data-rarity={e.rarity}
                 style={rarityStyle(isLocked ? undefined : e.rarity, rarities)}
-                aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : plain(e)}
+                aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : e.label}
                 aria-disabled={!openable(e) || undefined}
                 onFocus={() => setFocus(pos)}
                 onClick={() => openable(e) && setOpen(e.id)}
@@ -11221,6 +12044,7 @@ export default function ItemCardDemo() {
 ### Source (components/ui/item-card.tsx)
 
 ```tsx
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
@@ -11309,17 +12133,6 @@ type ItemCardProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
 
 const plain = (c: CardData<unknown>) => c.label ?? (typeof c.name === "string" ? c.name : c.id);
 
-function useReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-  React.useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(m.matches);
-    const on = () => setReduced(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return reduced;
-}
 
 /** One collectible card. */
 function ItemCard<T = unknown>({
@@ -11379,7 +12192,7 @@ function ItemCard<T = unknown>({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       {...(interactive
-        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": a11y,
+        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": !owned || flipped || card.label ? a11y : undefined,
             onClick: activate, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } } }
         : { role: "img", "aria-label": a11y })}
       {...props}
@@ -12732,6 +13545,7 @@ export default function Demo() {
 ### Source (components/ui/currency-bar.tsx)
 
 ```tsx
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { DEFAULT_CURRENCIES, formatAmount, type Currency, type Wallet } from "./economy-core";
@@ -12799,18 +13613,6 @@ type CurrencyBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   labels?: Partial<CurrencyBarLabels>;
 };
 
-function useReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-  React.useEffect(() => {
-    const m = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!m) return;
-    const sync = () => setReduced(m.matches);
-    sync();
-    m.addEventListener("change", sync);
-    return () => m.removeEventListener("change", sync);
-  }, []);
-  return reduced;
-}
 
 /** Eases the shown number toward `target`; jumps straight there when `instant`. */
 function useCountTo(target: number, instant: boolean, duration = 650) {
@@ -14693,7 +15495,7 @@ function BuffBar<T = unknown>({
           const fraction = left == null ? 1 : left / Math.max(1, total);
           const urgent = left != null && left < 10000;
           const name = plainName(b);
-          const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : L.permanent}`;
+          const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: compactTime(left) }) : L.permanent}`;
           const Tag = onSelect ? "button" : "span";
           return (
             <div role="listitem" key={b.id} className="gz-buffs__slot">
@@ -15627,7 +16429,7 @@ function SkillTree<T = unknown>({
                       data-learnable={st.learnable.ok || undefined}
                       data-rank={st.rank}
                       data-branch={n.branch}
-                      aria-label={`${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`}
+                      aria-label={`${st.maxRank > 1 && st.status !== "locked" ? `${st.rank}/${st.maxRank} ` : ""}${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`}
                       aria-pressed={st.selected}
                       tabIndex={n.id === tabId ? 0 : -1}
                       className="gz-skill__node"
@@ -15642,7 +16444,7 @@ function SkillTree<T = unknown>({
                           {renderNode ? renderNode(n, st) : n.icon != null ? <GameIcon icon={n.icon} alt="" /> : <StarIcon />}
                         </span>
                       </span>
-                      {st.maxRank > 1 && st.status !== "locked" && <span className="gz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}</span>}
+                      {st.maxRank > 1 && st.status !== "locked" && <span className="gz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}{" "}</span>}
                       {st.status === "locked" && <span className="gz-skill__lock" aria-hidden><LockIcon /></span>}
                       <span className="gz-skill__name" aria-hidden>{n.name}</span>
                     </button>
@@ -16740,11 +17542,11 @@ function Leaderboard<T = unknown>({
         data-mine={mine || undefined}
         data-pinned={opts?.pin || undefined}
         data-interactive={onSelect ? "" : undefined}
-        aria-label={onSelect ? text(e) : undefined}
+        aria-description={onSelect && labelsProp?.row ? text(e) : undefined}
         className="gz-ranks__row"
         {...pressProps(e)}
       >
-        <span className="gz-ranks__rank" aria-hidden={!!onSelect}>{e.rank}</span>
+        <span className="gz-ranks__rank">{e.rank}</span>
         <Face entry={e} />
         <span className="gz-ranks__who">
           <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
@@ -16784,8 +17586,8 @@ function Leaderboard<T = unknown>({
               const mine = e.id === meId;
               return (
                 <li key={e.id} className="gz-ranks__spot" data-place={e.rank <= 3 ? e.rank : undefined} data-mine={mine || undefined} value={e.rank}>
-                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-label={onSelect ? text(e) : undefined} {...pressProps(e)}>
-                    <span className="gz-ranks__crown" aria-hidden>{e.rank}</span>
+                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-description={onSelect && labelsProp?.row ? text(e) : undefined} {...pressProps(e)}>
+                    <span className="gz-ranks__crown">{e.rank}</span>
                     <Face entry={e} />
                     <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>
                     {e.subtitle != null && <span className="gz-ranks__sub">{e.subtitle}</span>}
@@ -16955,6 +17757,7 @@ export default function Demo() {
 ### Source (components/ui/dialogue-box.tsx)
 
 ```tsx
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
@@ -17019,18 +17822,6 @@ const DEFAULT_LABELS: DialogueBoxLabels = { box: "Conversation", next: "Next", s
 const TONES = ["success", "info", "reward", "primary", "danger"];
 
 /** True when the player asks for less motion. Re-read when the setting changes. */
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  React.useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const on = () => setReduced(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return reduced;
-}
 
 /** Reveals `text` at `speed` characters per second. Returns the shown and hidden parts, and `finish()`. */
 function useTypewriter(text: string, speed: number, key: string) {
@@ -18323,6 +19114,9 @@ function useViewportMobile(breakpoint: number): boolean {
 
 export type GameShellProps = React.ComponentProps<"div"> & {
   /** Breakpoint in px below which panels switch from docked side drawers to touch-friendly bottom sheets. */
+  skin?: "cozy" | "fantasy" | "arcade" | "sci-fi" | "dark" | "pixel" | "minimal";
+  cinematic?: boolean;
+  hudScale?: number;
   mobileBreakpoint?: number;
   /**
    * Layout height mode: "container" fills parent (min-height 520px), "viewport" fills 100dvh, "fill" takes exactly its
@@ -18346,7 +19140,7 @@ export type GameShellProps = React.ComponentProps<"div"> & {
 function GameShell({
   className,
   children,
-  mobileBreakpoint = 768,
+  mobileBreakpoint = 768, skin, cinematic, hudScale,
   layout = "container",
   topLeftInset,
   onStageFocus,
@@ -18537,12 +19331,14 @@ function GameShell({
       <div
         ref={shellRef}
         data-slot="game-shell"
+        data-game-skin={skin}
+        data-cinematic={cinematic || undefined}
         data-layout={layout}
         data-mobile={isMobile || undefined}
         data-layer-count={layers.length}
         data-inset-tl={insetPx > 0 || undefined}
         className={cn("gz-gameshell", layout === "viewport" && "gz-gameshell--viewport", layout === "fill" && "gz-gameshell--fill", className)}
-        style={insetPx > 0 ? ({ ...style, "--gz-gameshell-inset-tl": `${insetPx}px` } as React.CSSProperties) : style}
+        style={{...style,...(insetPx>0?{"--gz-gameshell-inset-tl":insetPx+"px"}:{}),...(hudScale?{"--gz-hud-scale":Math.min(1.5,Math.max(.75,hudScale))}:{})} as React.CSSProperties}
         {...props}
       >
         {children}
@@ -18576,7 +19372,7 @@ function GameShellStage({ className, label, children, ...props }: GameShellStage
   );
 }
 
-export type GameShellHudPosition = "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right" | "full";
+export type GameShellHudPosition = "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center-left" | "center-right" | "center" | "top-center" | "bottom-center" | "full";
 
 export type GameShellHudProps = React.ComponentProps<"div"> & {
   position?: GameShellHudPosition;
@@ -19146,6 +19942,555 @@ export {
   useGameShellMobile,
 };
 export type { ShellLayer, ShellLayerKind };
+```
+
+## Trading and season rewards
+
+Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.
+
+Docs: https://www.goozz.io/docs/components/game-economy/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-economy`
+
+### Usage
+
+```tsx
+import { TradingPanel } from "@/components/ui/game-economy"
+
+<TradingPanel bags={[[null],[null]]} onChange={bags => console.log(bags)} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| season | `string` | – | Accessible label for the current BattlePass reward list. |
+| rewards | `{name:string; level:number; claimed:boolean}[]` | – | Use one entry per level and update claimed after confirmation. |
+| onClaim | `(level:number) => void` | – | Request the reward for an unlocked level. |
+| durability | `number` | – | Remaining equipment durability from 0 to 100. |
+| bags | `TradeBags` | – | Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server. |
+
+Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { BattlePass, ItemUpgrade, LootTable, TradingPanel, type TradeBags } from "@/components/ui/game-economy";
+
+export default function Demo(){
+  const [bags,set]=useState<TradeBags>([[{id:"a",name:"Mint",quantity:8,maxStack:10,corner:"M"},null],[null,null]]);
+  const [level,upgrade]=useState(1);
+  const [claimed,claim]=useState(false);
+  const blade=(n:number)=>({id:String(n),name:"Blade +"+n,stats:[{label:"Attack",value:n*2,amount:n*2}]});
+  return <div className="gz-stack">
+    <TradingPanel bags={bags} onChange={set}/>
+    <ItemUpgrade item={blade(level)} next={blade(level+1)} durability={90} onUpgrade={()=>upgrade(level+1)}/>
+    <LootTable entries={[{name:"Mint",weight:8},{name:"Blade",weight:2}]}/>
+    <BattlePass level={level} rewards={[{name:"Spring chest",level:2,claimed}]} onClaim={()=>claim(true)}/>
+  </div>
+}
+```
+
+### Source (components/ui/game-economy.tsx)
+
+```tsx
+import * as React from "react";
+import { Button } from "./button";
+import { ItemSlot, StatBar, type GameItem } from "./game-core";
+import { ItemInfo } from "./item-info";
+
+export type TradeBags=[(GameItem|null)[],(GameItem|null)[]];
+type Slot=[0|1,number];
+
+/** Moving to an occupied slot only merges compatible stacks. No partial transfer on overflow. */
+export function transferStack(bags:TradeBags,from:Slot,to:Slot,quantity:number,splitId:string):TradeBags {
+  const [a,i]=from,[b,j]=to;
+  const item=bags[a][i], target=bags[b][j];
+  if(!item || (a===b&&i===j) || !Number.isInteger(j)||j<0||j>=bags[b].length || !Number.isSafeInteger(quantity)||quantity<1)return bags;
+  const count=item.quantity??1;
+  if(quantity>count || !Number.isSafeInteger(count))return bags;
+  if(target && ((target.stackKey??target.name)!==(item.stackKey??item.name) || quantity+(target.quantity??1)>(target.maxStack??1)))return bags;
+  if(!target&&quantity<count&&(!splitId||bags.flat().some(it=>it?.id===splitId)))return bags;
+  const next:TradeBags=[bags[0].slice(),bags[1].slice()];
+  next[a][i]=count===quantity?null:{...item,quantity:count-quantity};
+  next[b][j]=target?{...target,quantity:(target.quantity??1)+quantity}:{...item,id:quantity===count?item.id:splitId,quantity};
+  return next;
+}
+
+export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:TradeBags)=>void}){
+  const [source,pick]=React.useState<Slot|null>(null);
+  const [count,set]=React.useState(1);
+  const [message,announce]=React.useState("");
+  const dragged=React.useRef(false);
+  const panel=React.useRef<HTMLDivElement>(null);
+  function select(to:Slot){
+    if(!source){
+      const item=bags[to[0]][to[1]];
+      if(item){pick(to);set(item.quantity??1);announce("Choose quantity and destination")}
+      return;
+    }
+    if(source[0]===to[0]&&source[1]===to[1]){pick(null);announce("");return}
+    const next=transferStack(bags,source,to,count,crypto.randomUUID());
+    if(next===bags){announce("Choose a compatible slot with enough space.");return}
+    onChange(next);pick(null);announce("Moved "+count);
+  }
+  return <div ref={panel} className="gz-card">
+    {bags.map((bag,index)=><fieldset key={index}><legend>{index?"Chest":"Bag"}</legend><div className="gz-game-actions">
+      {bag.map((item,j)=>{
+        const slot:Slot=[index===0?0:1,j];
+        const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
+        const label = [index ? "Chest" : "Bag", j+1, item?.name ?? "Empty", corner,
+          item?.quantity === 1 ? undefined : item?.quantity].filter(value=>value !== "" && value != null).join(" ");
+        return <ItemSlot key={j} item={item} aria-label={label} selected={source?.[0]===index&&source[1]===j}
+          data-bag={index} data-cell={j} style={{touchAction:"none",width:56,height:56}}
+          onClick={e=>{if(!e.detail||!dragged.current)select(slot)}} onPointerDown={e=>{dragged.current=false;if(item&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}}
+          onPointerUp={e=>{
+            if(!item||!e.currentTarget.hasPointerCapture(e.pointerId))return;
+            const el=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>("[data-bag]");
+            if(!el||el===e.currentTarget||!panel.current?.contains(el))return;
+            dragged.current=true;
+            const next=transferStack(bags,slot,[el.dataset.bag==="0"?0:1,Number(el.dataset.cell)],item.quantity??1,item.id);
+            if(next!==bags){onChange(next);pick(null);announce("Moved "+item.name)}
+            else announce("Choose a compatible slot with enough space.");
+          }}/>;
+      })}
+    </div></fieldset>)}
+    {source&&<label>Quantity <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
+    <span role="status">{message}</span>
+  </div>
+}
+export function ItemUpgrade({item,next,durability,onUpgrade,disabled}:{item:GameItem;next:GameItem;durability:number;onUpgrade:()=>void;disabled?:boolean}){
+  return <div className="gz-card"><ItemInfo item={next} compareTo={item}/><StatBar label="Durability" value={durability} max={100}/>
+    <Button disabled={disabled} onClick={onUpgrade}>Upgrade {item.name}</Button></div>
+}
+export function LootTable({entries}:{entries:{name:string;weight:number}[]}){
+  const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
+  return <ul>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
+}
+export function BattlePass({level,rewards,onClaim,season="Season rewards"}:{season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void}){
+  return <ol aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">Level {r.level} · {r.name}
+    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?"Claimed":level<r.level?"Locked":"Claim"}</Button></li>)}</ol>
+}
+```
+
+## Game flow and multiplayer
+
+Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results.
+
+Docs: https://www.goozz.io/docs/components/game-flow/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-flow`
+
+### Usage
+
+```tsx
+import { ReadyCheck } from "@/components/ui/game-flow"
+
+<ReadyCheck ready={false} onChange={ready => console.log(ready)} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| onChange | `(ready: boolean) => void` | – | All events are local. Supply authenticated actions, remote state, matchmaking, persistence and message moderation in your application. |
+
+All events are local. Supply authenticated actions, remote state, matchmaking, persistence and message moderation in your application.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { GameChat, PlayerLobby, ReadyCheck, TeamSelector, MatchResult } from "@/components/ui/game-flow";
+
+export default function Demo(){
+  const [ready,set]=useState(false);
+  const [team,choose]=useState("blue");
+  const [done,finish]=useState(false);
+  const [messages,send]=useState([{name:"Sam",text:"Ready?"}]);
+  if(done)return <MatchResult won stats={{Team:team,Score:12}} onContinue={()=>{finish(false);set(false)}}/>;
+  return <div className="gz-stack">
+    <TeamSelector options={[{id:"blue",label:"Blue"},{id:"red",label:"Red"}]} selected={team} onChoose={choose}/>
+    <PlayerLobby players={[{id:"1",name:"You",ready},{id:"2",name:"Sam",ready:true,ping:32}]} onStart={()=>finish(true)}/>
+    <ReadyCheck ready={ready} onChange={set}/>
+    <GameChat messages={messages} onSend={text=>send([...messages,{name:"You",text}])}/>
+  </div>
+}
+```
+
+### Source (components/ui/game-flow.tsx)
+
+```tsx
+import { Button } from "./button";
+import { StatBar,formatDuration } from "./game-core";
+import { Input } from "./input";
+
+type Choice={id:string;label:string;disabled?:boolean;detail?:string};
+type Options={options:Choice[];onChoose:(id:string)=>void;selected?:string};
+function Choices({title,options,onChoose,selected}:{title:string}&Options){
+  return <div className="gz-game-actions" role="group" aria-label={title}>{options.map(o=>
+    <Button key={o.id} disabled={o.disabled} aria-pressed={selected===undefined?undefined:selected===o.id} onClick={()=>onChoose(o.id)}>{o.label}{o.detail&&" · "+o.detail}</Button>)}</div>
+}
+export function MainMenu(props:Options){return <Choices title="Main menu" {...props}/>}
+export function LevelSelect(props:Options){return <Choices title="Choose level" {...props}/>}
+export function CharacterSelect(props:Options){return <Choices title="Choose character" {...props}/>}
+export function TeamSelector(props:Options){return <Choices title="Choose team" {...props}/>}
+export function SplashScreen({title,onStart}:{title:string;onStart:()=>void}){return <section className="gz-card"><h2>{title}</h2><Button onClick={onStart}>Start</Button></section>}
+export function LoadingScreen({progress,label="Loading"}:{progress:number;label?:string}){return <StatBar label={label} value={Math.min(100,Math.max(0,progress))} max={100} valueText={Math.round(progress)+"%"}/>}
+export function SaveSlot({label,savedAt,onSave,onLoad}:{label:string;savedAt?:string;onSave:()=>void;onLoad:()=>void}){
+  return <div className="gz-game-actions">{label} · {savedAt??"Empty"}<Button onClick={onSave}>Save</Button><Button disabled={!savedAt} onClick={onLoad}>Load</Button></div>
+}
+export function TutorialOverlay({steps,index,onStep,onFinish}:{steps:string[];index:number;onStep:(index:number)=>void;onFinish:()=>void}){
+  return <aside className="gz-card" aria-label="Tutorial"><p aria-live="polite">{steps[index]}</p>
+    <div className="gz-game-actions"><Button disabled={!index} onClick={()=>onStep(index-1)}>Back</Button>
+    {index<steps.length-1?<Button onClick={()=>onStep(index+1)}>Next</Button>:null}<Button onClick={onFinish}>{index===steps.length-1?"Finish":"Skip"}</Button></div></aside>
+}
+type Summary={stats:Record<string,number|string>;onContinue:()=>void};
+export function ResultSummary({title,stats,onContinue}:Summary & {title:string}){
+  return <section className="gz-card"><h2>{title}</h2><dl>{Object.entries(stats).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><Button onClick={onContinue}>Continue</Button></section>
+}
+export function GameOver(props:Summary){return <ResultSummary title="Game over" {...props}/>}
+export function LevelComplete(props:Summary){return <ResultSummary title="Level complete" {...props}/>}
+export function MatchResult({won,...props}:Summary&{won:boolean}){return <ResultSummary title={won?"Victory":"Defeat"} {...props}/>}
+export function SettingsPanel({values,onChange}:{values:Record<string,boolean|number>;onChange:(key:string,value:boolean|number)=>void}){
+  return <fieldset className="gz-card"><legend>Settings</legend>{Object.entries(values).map(([k,v])=><label key={k}>{k} {typeof v==="boolean"?<input type="checkbox" checked={v} onChange={e=>onChange(k,e.target.checked)}/>:<input type="range" min={0} max={100} value={v} onChange={e=>onChange(k,e.target.valueAsNumber)}/>}</label>)}</fieldset>
+}
+export type GamePlayer={id:string;name:string;ready?:boolean;ping?:number;online?:boolean};
+export function PingIndicator({ms}:{ms:number}){return <span className="gz-badge" data-lag={ms>150||undefined}>{ms} ms</span>}
+export function PlayerCard({player}:{player:GamePlayer}){
+  return <div className="gz-game-actions"><strong>{player.name}</strong>{player.online===false?"Offline":player.ready?"Ready":"Waiting"}{player.ping!=null&&<PingIndicator ms={player.ping}/>}</div>
+}
+export function PartyPanel({players}:{players:GamePlayer[]}){return <ul aria-label="Party">{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}</ul>}
+export function ReadyCheck({ready,onChange}:{ready:boolean;onChange:(ready:boolean)=>void}){return <Button aria-pressed={ready} onClick={()=>onChange(!ready)}>{ready?"Unready":"Ready up"}</Button>}
+export function PlayerLobby({players,onStart}:{players:GamePlayer[];onStart:()=>void}){
+  return <section className="gz-card"><PartyPanel players={players}/><Button disabled={!players.length||players.some(p=>!p.ready||p.online===false)} onClick={onStart}>Start match</Button></section>
+}
+export function Matchmaking({elapsed,onCancel}:{elapsed:number;onCancel:()=>void}){return <div className="gz-game-actions">Searching · {formatDuration(elapsed)}<Button onClick={onCancel}>Cancel</Button></div>}
+export function FriendsList({friends,onInvite}:{friends:GamePlayer[];onInvite:(id:string)=>void}){
+  return <ul>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button disabled={p.online===false} onClick={()=>onInvite(p.id)}>Invite {p.name}</Button></li>)}</ul>
+}
+export function KillFeed({events}:{events:{actor:string;target:string}[]}){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions">{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
+export function GameChat({messages,onSend}:{messages:{name:string;text:string}[];onSend:(message:string)=>void}){
+  return <section className="gz-card"><ol aria-live="polite" aria-relevant="additions" aria-label="Chat">{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
+    <form className="gz-game-actions" onSubmit={e=>{
+      e.preventDefault();const text=String(new FormData(e.currentTarget).get("message")).trim();
+      if(text){onSend(text);e.currentTarget.reset()}
+    }}><Input aria-label="Message" name="message" maxLength={300} required/><Button type="submit">Send</Button></form></section>
+}
+```
+
+## Combat HUD
+
+Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX.
+
+Docs: https://www.goozz.io/docs/components/game-combat/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-combat`
+
+### Usage
+
+```tsx
+import { HealthBar } from "@/components/ui/game-combat"
+
+<HealthBar value={65} max={100} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| effect | `GameEffect` | – | Use damage, hit, health-loss, critical, flash, shake, xp, coin, loot, level, combo or rarity. Give each game event a unique React key. |
+| combo | `number` | – | Combo text grows to a maximum of 1.5em. |
+| lowPower | `boolean` | – | Suppress decorative animation and vibration but keep text and audio. |
+| haptics | `boolean` | – | Opt into one short vibration on supported devices. |
+| value | `number` | – | Pass remaining and total cooldown time in milliseconds. Key GameFX by event ID. Haptics are opt-in. Low power mode suppresses decorative motion. |
+
+Pass remaining and total cooldown time in milliseconds. Key GameFX by event ID. Haptics are opt-in. Low power mode suppresses decorative motion.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { AbilityBar, BossBar, CombatLog, DamageNumber, GameFX, HealthBar, ShieldBar } from "@/components/ui/game-combat";
+export default function Demo(){
+  const [hp,set]=useState(100);
+  const [log,record]=useState<string[]>([]);
+  return <div className="gz-stack">
+    <BossBar label="Forest guardian" value={hp} max={100} phases={3}/>
+    <HealthBar value={80} max={100}/><ShieldBar value={25} max={50}/>
+    <AbilityBar abilities={[{id:"hit",label:"Strike",disabled:hp===0},{id:"reset",label:"Reset"}]} onUse={action=>{
+      set(action==="hit"?Math.max(0,hp-20):100);
+      record(action==="hit"?[...log,"Strike −20"]:[]);
+    }}/>
+    {log.length>0&&<GameFX key={log.length} effect="critical"><DamageNumber amount={-20} critical/></GameFX>}
+    <CombatLog events={log}/>
+  </div>
+}
+```
+
+### Source (components/ui/game-combat.tsx)
+
+```tsx
+import * as React from "react";
+import { StatBar, formatDuration } from "./game-core";
+import { Button } from "./button";
+import { useOptionalGoozzSound } from "./sound";
+import { useReducedMotion } from "./motion";
+
+type Meter={value:number;max:number;label?:string};
+export function ResourceBar({value,max,label="Mana",resource="mana"}:Meter & {resource?:"health"|"mana"|"stamina"|"shield"|"cooldown"}){
+  return <StatBar value={Math.max(0,Math.min(max,value))} max={Math.max(1,max)} label={label} tone={"var(--gz-game-"+resource+")"}/>;
+}
+export function HealthBar(props:Meter){
+  return <div className="gz-health" style={{"--gz-damage-trail": Math.max(0,Math.min(100,100*props.value/Math.max(1,props.max)))+"%"} as React.CSSProperties}><ResourceBar label="Health" {...props} resource="health"/></div>
+}
+export function ShieldBar(props:Meter){return <ResourceBar label="Shield" {...props} resource="shield"/>}
+export function BossBar({phases=1,...props}:Meter & {phases?:number}){
+  const phase=Math.min(phases,Math.max(1,Math.floor((1-props.value/Math.max(1,props.max))*phases)+1));
+  return <HealthBar {...props} label={(props.label??"Boss")+" · Phase "+phase+"/"+phases}/>
+}
+export function TargetFrame({name,...health}:Meter & {name:string}){return <div className="gz-card"><strong>{name}</strong><HealthBar {...health}/></div>}
+export function Cooldown({remaining,total}:{remaining:number;total:number}){
+  return <ResourceBar label={remaining>0?formatDuration(remaining):"Ready"} value={total-remaining} max={total} resource="cooldown"/>
+}
+export function AbilityBar({abilities,onUse}:{abilities:{id:string;label:string;remaining?:number;disabled?:boolean}[];onUse:(id:string)=>void}){
+  return <div className="gz-game-actions">{abilities.map(a=><Button key={a.id} disabled={a.disabled||(a.remaining??0)>0} onClick={()=>onUse(a.id)}>
+    {a.label}{a.remaining && a.remaining>0?" "+Math.ceil(a.remaining/1000)+"s":""}</Button>)}</div>
+}
+export function DamageNumber({amount,critical=false}:{amount:number;critical?:boolean}){
+  return <strong className="gz-damage" data-critical={critical||undefined}>{critical?"Critical ":""}{amount>0?"+":""}{amount}</strong>
+}
+export function CombatLog({events}:{events:string[]}){return <ol aria-live="polite" aria-relevant="additions" aria-label="Combat log">{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
+export function Crosshair({size=32}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><circle cx={16} cy={16} r={9}/><path d="M16 0v11m0 10v11M0 16h11m10 0h11"/></svg>}
+export function AmmoCounter({value,max,reloading,onReload}:Meter & {reloading?:boolean;onReload:()=>void}){
+  return <Button disabled={reloading||value>=max} onClick={onReload}>{value}/{max} · {reloading?"Reloading":"Reload"}</Button>
+}
+export function RespawnTimer({remaining,onRespawn}:{remaining:number;onRespawn:()=>void}){
+  return <Button disabled={remaining>0} onClick={onRespawn}>{remaining>0?"Respawn in "+formatDuration(remaining):"Respawn"}</Button>
+}
+
+export type GameEffect="damage"|"health-loss"|"hit"|"critical"|"flash"|"shake"|"xp"|"coin"|"loot"|"level"|"combo"|"rarity";
+export function GameFX({effect,children,haptics=false,lowPower=false,combo=1}:{
+  effect:GameEffect;children:React.ReactNode;combo?:number;haptics?:boolean;lowPower?:boolean;
+}){
+  const sound=useOptionalGoozzSound();
+  const reduced=useReducedMotion();
+  const played=React.useRef<GameEffect|null>(null);
+  React.useEffect(()=>{
+    if(played.current===effect)return;
+    played.current=effect;
+    sound?.play(["damage","health-loss","hit","flash","critical","shake"].includes(effect)?"error":"success");
+    if(haptics&&!reduced&&!lowPower)navigator.vibrate?.(effect==="critical"?30:12);
+  },[effect,haptics,reduced,sound,lowPower]);
+  return <span key={effect} style={effect==="combo"&&!lowPower&&!reduced?{fontSize:Math.min(1.5,1+.05*Math.max(0,combo-1))+"em"}:undefined} className="gz-game-fx" data-effect={lowPower||reduced?"still":effect}>{children}</span>
+}
+```
+
+## Game controls
+
+Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+
+Docs: https://www.goozz.io/docs/components/game-input/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-input`
+
+### Usage
+
+```tsx
+import { DPad } from "@/components/ui/game-input"
+
+<DPad onDirection={direction => console.log(direction)} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| onDirection | `(direction: GameDirection) => void` | – | Use useGameInput with a focusable root and a controlled key map. Remapping swaps duplicate bindings. InputMapper reserves Escape for back. |
+
+Use useGameInput with a focusable root and a controlled key map. Remapping swaps duplicate bindings. InputMapper reserves Escape for back.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { ActionButton, ControllerHint, DPad, VirtualJoystick, InputMapper, defaultGameKeys } from "@/components/ui/game-input";
+
+export default function Demo(){
+  const [value,set]=useState("Drag the stick, hold or swipe the button");
+  const [keys,remap]=useState(defaultGameKeys);
+  return <div className="gz-stack">
+    <output>{value}</output>
+    <div className="gz-game-actions">
+      <VirtualJoystick onMove={(x,y)=>set(x.toFixed(1)+", "+y.toFixed(1))}/>
+      <DPad onDirection={set}/>
+      <ActionButton onAction={()=>set("Tap")} onHold={()=>set("Hold")} onSwipe={d=>set("Swipe "+d)}>Action</ActionButton>
+    </div>
+    <p>Confirm · <ControllerHint action="confirm" layout="playstation"/> / <ControllerHint action="confirm" layout="xbox"/></p>
+    <InputMapper keys={keys} onChange={remap}/>
+  </div>
+}
+```
+
+### Source (components/ui/game-input.tsx)
+
+```tsx
+import * as React from "react";
+import { Button } from "./button";
+
+export type GameDirection = "up"|"down"|"left"|"right";
+export type GameAction = GameDirection|"confirm"|"back"|"primary"|"secondary";
+export const defaultGameKeys: Record<GameAction,string> = {
+  up:"KeyW",down:"KeyS",left:"KeyA",right:"KeyD",confirm:"Enter",back:"Escape",primary:"KeyQ",secondary:"KeyE",
+};
+const directions:GameDirection[]=["up","down","left","right"];
+const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+const padButtons: Record<GameAction,number>={up:12,down:13,left:14,right:15,confirm:0,back:1,primary:6,secondary:7};
+
+export function ControllerHint({action,layout="generic"}:{action:GameAction;layout?:"xbox"|"playstation"|"generic"}){
+  const labels={xbox:["A","B","LT","RT"],playstation:["×","○","L2","R2"],generic:["0","1","6","7"]};
+  return <kbd aria-label={action}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
+}
+export function KeyHint({code}:{code:string}){return <kbd>{code.replace(/^(Key|Digit)/,"")}</kbd>}
+
+export function InputMapper({keys,onChange}:{keys:Record<GameAction,string>;onChange:(next:Record<GameAction,string>)=>void}){
+  return <div className="gz-game-actions">{(Object.keys(keys) as GameAction[]).map(action=>
+    <Button key={action} variant="outline" onKeyDown={e=>{
+      if(!e.code || e.repeat || arrows.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
+      e.preventDefault();e.stopPropagation();
+      const other=(Object.keys(keys) as GameAction[]).find(k=>keys[k]===e.code);
+      onChange({...keys,...(other?{[other]:keys[action]}:{}),[action]:e.code});
+    }}>{action} <KeyHint code={keys[action]}/></Button>)}</div>;
+}
+
+export function moveGameFocus(root:HTMLElement,dir:GameDirection){
+  const active=document.activeElement;
+  if(active?.matches("[data-inv-index]")){
+    const event=new KeyboardEvent("keydown",{key:arrows[directions.indexOf(dir)],bubbles:true,cancelable:true});
+    if(!active.dispatchEvent(event))return;
+  }
+  // The spatial mirror is intentionally offscreen, so navigate in its tab order.
+  const mirror=active?.closest('[data-slot="spatial-a11y-mirror"]');
+  if(mirror&&active){
+    const key=arrows[directions.indexOf(dir)];
+    if(!active.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true,cancelable:true})))return;
+    const scope=active.closest('[role="dialog"]')??mirror;
+    const items=Array.from(scope.querySelectorAll<HTMLElement>("[data-spatial-mirror]"))
+      .filter(el=>el.tabIndex>=0&&!el.matches(":disabled")&&!el.closest("[inert],[aria-disabled=true],[hidden]"));
+    const next=items.indexOf(active as HTMLElement)+(dir==="left"||dir==="up"?-1:1);
+    items[next]?.focus({preventScroll:true});
+    return;
+  }
+  const origin=active?.getBoundingClientRect();
+  const controls=Array.from(root.querySelectorAll<HTMLElement>("button:enabled,a[href],input:enabled,select:enabled,[tabindex='0']"))
+    .filter(el=>el!==active && el.tabIndex>=0 && !el.closest("[inert],[aria-disabled=true]") && el.getClientRects().length && getComputedStyle(el).visibility==="visible");
+  let next:HTMLElement|undefined, best=Infinity;
+  if(origin && active!==root) for(const el of controls){
+    const rect=el.getBoundingClientRect();
+    const dx=rect.x+rect.width/2-origin.x-origin.width/2,dy=rect.y+rect.height/2-origin.y-origin.height/2;
+    const forward={up:-dy,down:dy,left:-dx,right:dx}[dir];
+    if(forward<=1)continue;
+    const score=forward+3*Math.abs(dir==="up"||dir==="down"?dx:dy);
+    if(score<best){best=score;next=el;}
+  }
+  (next??(active===root?controls[0]:undefined))?.focus();
+}
+
+export function useGameInput(root:React.RefObject<HTMLElement|null>, enabled:boolean, onAction?:(a:GameAction)=>void, keys=defaultGameKeys){
+  const handler=React.useRef(onAction);
+  React.useLayoutEffect(()=>{handler.current=onAction},[onAction]);
+  React.useEffect(()=>{
+    const node=root.current;
+    if(!node || !enabled)return;
+    const host=node;
+    function dispatch(action:GameAction){
+      const dialog=document.activeElement?.closest<HTMLElement>('[role="dialog"]');
+      if(dialog&&host.contains(dialog)){
+        if(action==="back")dialog.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+        else if(action==="confirm")(document.activeElement as HTMLElement)?.click();
+        else if(action!=="primary"&&action!=="secondary")moveGameFocus(dialog,action);
+        return;
+      }
+      if(handler.current){handler.current(action);return;}
+      if(action==="confirm") (document.activeElement as HTMLElement)?.click();
+      else if(action==="back") document.activeElement?.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+      else if(action!=="primary"&&action!=="secondary")moveGameFocus(host,action);
+    }
+    function key(e:KeyboardEvent){
+      if(!handler.current||(e.key==="Escape"&&(e.target as Element).closest('[role="dialog"]'))||e.repeat||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||(e.target as Element).closest("input,textarea,select,[contenteditable=true]"))return;
+      const action=e.key==="Escape"?"back":arrows.includes(e.key)?directions[arrows.indexOf(e.key)]:(Object.keys(keys) as GameAction[]).find(a=>keys[a]===e.code);
+      if(!action || (["Enter","Space"].includes(e.code) && (e.target as Element).closest("button,a"))) return;
+      e.preventDefault();dispatch(action);
+    }
+    let frame=0,last=new Set<GameAction>();
+    function poll(){
+      const pad=document.hasFocus()&&host.contains(document.activeElement)?navigator.getGamepads?.().find(Boolean):null;
+      const pressed=new Set<GameAction>();
+      if(pad){
+        for(const a of Object.keys(padButtons) as GameAction[])if(pad.buttons[padButtons[a]]?.pressed)pressed.add(a);
+        const [x=0,y=0]=pad.axes??[];
+        if(Math.max(Math.abs(x),Math.abs(y))>.55)pressed.add(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
+      }
+      if(pressed.has("back")){
+        if(!last.has("back"))dispatch("back");
+      }else for(const action of pressed)if(!last.has(action))dispatch(action);
+      last=pressed;frame=requestAnimationFrame(poll);
+    }
+    node.addEventListener("keydown",key);
+    if(typeof navigator.getGamepads==="function")poll();
+    return ()=>{node.removeEventListener("keydown",key);cancelAnimationFrame(frame)};
+  },[enabled,root,keys]);
+}
+
+export function DPad({onDirection}:{onDirection:(d:GameDirection)=>void}){
+  return <div className="gz-dpad">{directions.map((d,i)=><Button key={d} aria-label={d} style={{gridArea:["1/2","3/2","2/1","2/3"][i]}} onClick={()=>onDirection(d)}>{["↑","↓","←","→"][i]}</Button>)}</div>
+}
+
+export function VirtualJoystick({onMove}:{onMove:(x:number,y:number)=>void}){
+  const [point,set]=React.useState([0,0]);
+  function update(x:number,y:number){
+    const length=Math.max(1,Math.hypot(x,y));
+    set([x/length,y/length]);onMove(x/length,y/length);
+  }
+  function move(e:React.PointerEvent<HTMLButtonElement>){
+    const r=e.currentTarget.getBoundingClientRect();
+    update((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+  }
+  return <button className="gz-joystick" aria-label="Move with arrow keys or drag" type="button"
+    onPointerDown={e=>{if(e.isPrimary){e.currentTarget.setPointerCapture(e.pointerId);move(e)}}}
+    onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))move(e)}}
+    onLostPointerCapture={()=>update(0,0)} onBlur={()=>update(0,0)}
+    onKeyDown={e=>{const i=arrows.indexOf(e.key);if(i>=0){e.preventDefault();update([0,0,-1,1][i],[-1,1,0,0][i])}}}
+    onKeyUp={e=>{if(arrows.includes(e.key))update(0,0)}}>
+    <span style={{translate:point.map(n=>n*85+"%").join(" ")}}/>
+  </button>
+}
+
+export function ActionButton({children,onAction,onHold,onSwipe,disabled}:{
+  children:React.ReactNode; onAction:()=>void;onHold?:()=>void;onSwipe?:(d:GameDirection)=>void;disabled?:boolean;
+}){
+  const start=React.useRef<[number,number] | null>(null);
+  const consumed=React.useRef(false);
+  const timer=React.useRef<number|undefined>(undefined);
+  function cancel(){start.current=null;window.clearTimeout(timer.current)}
+  React.useEffect(()=>{
+    window.addEventListener("blur",cancel);
+    return ()=>{cancel();window.removeEventListener("blur",cancel)};
+  },[disabled]);
+  return <Button disabled={disabled} style={{touchAction:onSwipe?"none":"manipulation"}} onPointerDown={e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    consumed.current=false;start.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId);
+    if(onHold)timer.current=window.setTimeout(()=>{consumed.current=true;onHold()},500);
+  }} onPointerMove={e=>{
+    if(!e.isPrimary||!start.current||!onSwipe||consumed.current)return;
+    const x=e.clientX-start.current[0],y=e.clientY-start.current[1];
+    if(Math.max(Math.abs(x),Math.abs(y))<32)return;
+    window.clearTimeout(timer.current);consumed.current=true;
+    onSwipe(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
+  }} onPointerCancel={cancel} onLostPointerCapture={cancel}
+    onClick={e=>{if(!e.detail||!consumed.current)onAction()}}>{children}</Button>
+}
 ```
 
 ## Plot Grid
@@ -20677,21 +22022,8 @@ import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
 
 export type MomentProps = { at?: number; scale?: number };
 
-/** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
-export function useReducedMotion(): boolean {
-  // Hydrate the server snapshot first so visibility and inert attributes reconcile.
-  return React.useSyncExternalStore(subscribeMotion, readMotion, () => false);
-}
-
-function readMotion() {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-}
-
-function subscribeMotion(onChange: () => void) {
-  const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  mq?.addEventListener("change", onChange);
-  return () => mq?.removeEventListener("change", onChange);
-}
+import { useReducedMotion } from "./motion";
+export { useReducedMotion } from "./motion";
 
 /**
  * The clock for one moment. `at` is the clock time in seconds at which the moment starts; the default 0 means the
@@ -22449,7 +23781,7 @@ function QuestLog<T = unknown>({
     <div
       ref={rootRef}
       data-slot="quest-log"
-      role="region"
+      role="group"
       aria-label={L.log}
       className={cn("gz-quests", className)}
       style={{ "--q-h": typeof height === "number" ? `${height}px` : height, ...style } as React.CSSProperties}
@@ -23141,7 +24473,7 @@ function DailyReward<T = unknown>({
             <>
               <span className="gz-daily__day">{d.label ?? fill(L.day, { day: d.day })}</span>
               {rewardNode(d)}
-              <span className="gz-daily__foot" aria-hidden>
+              <span className="gz-daily__foot" aria-hidden={!claimable}>
                 {isClaimed ? <span className="gz-daily__done"><CheckGlyph /></span> : claimable ? <span className="gz-daily__pill">{L.claim}</span> : missed ? <span className="gz-daily__miss">{L.missed}</span> : null}
               </span>
             </>
@@ -23150,7 +24482,7 @@ function DailyReward<T = unknown>({
           return (
             <li key={d.day} className="gz-daily__cell" data-big={big || undefined}>
               {claimable ? (
-                <button type="button" className="gz-daily__tile" data-state={state} data-big={big || undefined} aria-label={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
+                <button type="button" className="gz-daily__tile" data-state={state} data-big={big || undefined} aria-description={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
                   {inner}
                 </button>
               ) : (
@@ -23289,6 +24621,7 @@ export default function Demo() {
 ### Source (components/ui/knob.tsx)
 
 ```tsx
+import { knobSnapped } from "@/spatial/control-state";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useOptionalSelection } from "./selection-core";
@@ -23327,13 +24660,6 @@ export type KnobProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultV
 const START_DEG = -135;
 const SWEEP_DEG = 270;
 
-function clampSnap(val: number, min: number, max: number, step: number): number {
-  const clamped = Math.min(max, Math.max(min, val));
-  const snapped = Math.round((clamped - min) / step) * step + min;
-  const decimals = String(step).includes(".") ? String(step).split(".")[1].length : 0;
-  return Number(Math.min(max, Math.max(min, snapped)).toFixed(decimals));
-}
-
 function polar(cx: number, cy: number, r: number, deg: number) {
   const rad = ((deg - 90) * Math.PI) / 180;
   return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
@@ -23353,7 +24679,7 @@ function Knob({
   defaultValue,
   min = 0,
   max = 100,
-  step = 1,
+  step: requestedStep = 1,
   ticks = 11,
   label,
   unit,
@@ -23372,12 +24698,13 @@ function Knob({
   "aria-label": ariaLabel,
   ...props
 }: KnobProps) {
+  const step = Number.isFinite(requestedStep) && requestedStep > 0 ? requestedStep : 1;
   const sel = useOptionalSelection();
   const sfx = useOptionalGoozzSound();
   const lastTick = React.useRef(0);
   const isSelected = selectedProp ?? (entityId ? sel?.isSelected(entityId) : false);
-  const [inner, setInner] = React.useState<number>(() => clampSnap(defaultValue ?? min, min, max, step));
-  const value = controlledValue !== undefined ? clampSnap(controlledValue, min, max, step) : inner;
+  const [inner, setInner] = React.useState<number>(() => knobSnapped(defaultValue ?? min, min, max, step));
+  const value = knobSnapped(controlledValue ?? inner, min, max, step);
   const valueRef = React.useRef(value);
   valueRef.current = value;
 
@@ -23388,7 +24715,7 @@ function Knob({
 
   const commit = React.useCallback(
     (next: number, isFinal: boolean) => {
-      const snapped = clampSnap(next, min, max, step);
+      const snapped = knobSnapped(next, min, max, step);
       if (snapped !== valueRef.current) {
         if (controlledValue === undefined) setInner(snapped);
         if (sound && sfx) {
@@ -24371,10 +25698,10 @@ function TimeSeriesChart({
       {(title != null || series.length > 0) && (
         <div className="gz-chart__head">
           <div className="gz-chart__titles">
-            {title != null && <h4 className="gz-chart__title">{title}</h4>}
+            {title != null && <h3 className="gz-chart__title">{title}</h3>}
             {pending && <span className="gz-spinner gz-chart__spinner" aria-hidden />}
           </div>
-          <div className="gz-chart__legend" role="list">
+          <div className="gz-chart__legend" role="group">
             {series.map((s, idx) => {
               const tone = s.tone ?? TONES[idx % TONES.length];
               const isSelected = activeSelected === s.id;
@@ -24383,7 +25710,7 @@ function TimeSeriesChart({
                 <button
                   key={s.id}
                   type="button"
-                  role="listitem"
+                  aria-pressed={isSelected}
                   data-selected={isSelected || undefined}
                   className={cn("gz-chart__pill", `gz-chart__tone--${tone}`)}
                   onClick={() => handleSelect(s.id)}
@@ -25231,7 +26558,7 @@ function Stage({ cam, tilt = 1, className, style, children, ...props }: StagePro
   const t = tiltOf(cam, tilt);
   return (
     <ParallaxContext.Provider value={cam}>
-      <div data-slot="parallax-scene" className={cn("gz-parallax", className)} style={style} {...props}>
+      <div data-slot="parallax-scene" role="group" className={cn("gz-parallax", className)} style={style} {...props}>
         <div className="gz-parallax__stage">
           <div className="gz-parallax__tilt" style={{ rotate: `1 0 0 ${t.rx.toFixed(3)}deg`, scale: t.cover.toFixed(4) }}>
             <div className="gz-parallax__tilt" style={{ rotate: `0 1 0 ${t.ry.toFixed(3)}deg` }}>
@@ -25407,7 +26734,7 @@ function Stage({ cam, tilt = 1, className, style, children, ...props }: StagePro
   const t = tiltOf(cam, tilt);
   return (
     <ParallaxContext.Provider value={cam}>
-      <div data-slot="parallax-scene" className={cn("gz-parallax", className)} style={style} {...props}>
+      <div data-slot="parallax-scene" role="group" className={cn("gz-parallax", className)} style={style} {...props}>
         <div className="gz-parallax__stage">
           <div className="gz-parallax__tilt" style={{ rotate: `1 0 0 ${t.rx.toFixed(3)}deg`, scale: t.cover.toFixed(4) }}>
             <div className="gz-parallax__tilt" style={{ rotate: `0 1 0 ${t.ry.toFixed(3)}deg` }}>
@@ -25674,6 +27001,8 @@ import {
 | travel | `number` | `lift - press` | How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it. |
 | pending | `boolean` | `false` | Holds the cap half-depressed, shows the kit's .gz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses. |
 | disabled | `boolean` | `false` | Flattens the face with a dashed outline and disables pointer, VR ray and keyboard activation. |
+| dwellMs | `number` | – | Opt in to a single action after uninterrupted hover, including a gaze ray. Minimum 350 ms. Leave off for destructive actions. |
+| haptics | `boolean` | `false` | Request a short pulse when an XR input source exposes an actuator. Suppressed under reduced motion. |
 | sound | `boolean` | `true` | Plays GoozzSound press and release cues when wrapped in GoozzSoundProvider. |
 | onPress | `() => void` | – | Called on release inside the hit area (mouse, touch, VR controller ray or keyboard Enter/Space on SpatialA11yMirror). |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
@@ -25801,6 +27130,7 @@ export default function SpatialButtonDemo() {
 ### Source (spatial/components/spatial-button.tsx)
 
 ```tsx
+import { spatialDefaults } from "../stage-layout";
 import * as React from "react";
 import * as THREE from "three";
 import { BUTTON, type ButtonSize } from "../button-state";
@@ -25856,6 +27186,10 @@ export type SpatialButtonProps = {
   disabled?: boolean;
   pending?: boolean;
   sound?: boolean;
+  /** Activate once after uninterrupted hover. Off by default. */
+  dwellMs?:number;
+  /** XR controller feedback, when supported. */
+  haptics?:boolean;
   /** The page the user is on, when the button is one of a pager's: the mirror says aria-current="page", as the 2D link does. */
   current?: boolean;
   onPress?: () => void;
@@ -25904,7 +27238,7 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
   return (
     // The ring turns about its own centre, the way 2D spins, clockwise (gz-spin).
     <group position={frame.place(box)}>
-      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin var(--gz-motion-spin) linear infinite" unit={px(1)}>
         <mesh renderOrder={order + 3}>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -25967,17 +27301,18 @@ function SpatialButton({
   rotation = [0, 0, 0],
   scale = 1,
   width = 0.42,
-  height = 0.18,
+  height = spatialDefaults.target,
   travel,
   disabled = false,
   pending = false,
-  sound = true,
+  sound = true, dwellMs, haptics=false,
   current,
   onPress,
 }: SpatialButtonProps) {
-  const controlId = id ?? `spatial-btn-${React.useId()}`;
+  const autoId=React.useId();
+  const controlId=id??`spatial-btn-${autoId}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
-  const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress });
+  const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress, dwellMs, haptics });
   // The label's shade is thrown in plastic alone, and not by a disabled button.
   const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");
   // On a board the button is as big and as far along as its box says, in design px of the board.
@@ -30398,7 +31733,7 @@ function SpatialKnob({
   onValueCommit,
   min = 0,
   max = 100,
-  step = 1,
+  step: requestedStep = 1,
   ticks = 11,
   unit,
   formatValue,
@@ -30416,6 +31751,7 @@ function SpatialKnob({
   box,
   lift = 0,
 }: SpatialKnobProps) {
+  const step = Number.isFinite(requestedStep) && requestedStep > 0 ? requestedStep : 1;
   const controlId = id ?? `spatial-knob-${React.useId()}`;
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
@@ -30429,7 +31765,8 @@ function SpatialKnob({
   const measure = useSpatialMeasure();
 
   // The value, as the 2D knob holds it: snapped onto a step of its range, controlled or not.
-  const [current, set] = useSpatialValue(value, knobSnapped(defaultValue ?? min, min, max, step), onValueChange);
+  const [raw, set] = useSpatialValue(value, defaultValue ?? min, onValueChange);
+  const current = knobSnapped(raw, min, max, step);
   const name = ariaLabel ?? (typeof label === "string" && label ? label : "Rotary knob");
 
   // One design px in metres: the whole knob is laid out with it.
@@ -31049,7 +32386,7 @@ function ChartSpinner({ box, material }: { box: SpatialBox; material: GoozzSpati
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
-      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin var(--gz-motion-spin) linear infinite" unit={px(1)}>
         <mesh>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -58903,6 +60240,361 @@ function SkeletonAt({ box }: { box: SpatialBox }) {
 export { SpatialLeaderboard };
 ```
 
+## Spatial Floating Toolbar
+
+Use the same actions in SpatialFloatingToolbar, SpatialRadialMenu or SpatialCombatHUD. SpatialVirtualKeyboard accepts text and number layouts. SpatialPartyPanel displays presence supplied by your app. SpatialCommandPalette pages through three matches at a time. SpatialWristMenu requires tracked hand joints. Provide a toolbar fallback when hands are unavailable.
+
+Docs: https://www.goozz.io/docs/components/spatial-floating-toolbar/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-floating-toolbar`
+
+### Usage
+
+```tsx
+import { SpatialFloatingToolbar } from "@goozz-ui/ui/spatial"
+
+<SpatialFloatingToolbar actions={[{id:"map",label:"Map"}]} onAction={id=>console.log(id)}/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| actions | `SpatialAction[]` | – | Unique id, label and optional disabled flag for each button. |
+| onAction | `(id:string)=>void` | – | Receives the selected action id. |
+| width | `number` | – | Width in metres before the next action wraps. |
+
+### Example
+
+```tsx
+import {useState} from "react";
+import {SpatialButton,SpatialScroller,SpatialCurvedPanel,SpatialCommandPalette,SpatialFloatingToolbar,SpatialRadialMenu,SpatialVirtualKeyboard,SpatialCombatHUD,SpatialPartyPanel} from "@/spatial";
+import {SpatialDemoFrame} from "../spatial/demo-stage";
+
+export default function Demo(){
+  const [offset,scroll]=useState(0);
+  const [mode,set]=useState("Toolbar");
+  const [value,write]=useState("");
+  const [hp,update]=useState(80);
+  const props={actions:["Strike","Heal","Reset"].map(label=>({id:label,label})),onAction:(id:string)=>update(h=>id==="Reset"?80:Math.max(0,Math.min(100,h+(id==="Heal"?10:-10))))};
+  return <SpatialDemoFrame camera={{position:[0,0,2.8],fov:40}} target={[0,0,0]} status={mode==="Scroll"?"Offset "+Math.round(offset):mode==="Numpad"?value:"Health "+hp}
+    controls={<label>Layout <select value={mode} onChange={e=>set(e.target.value)}>{["Toolbar","Radial","Search","Scroll","HUD","Numpad","Party"].map(m=><option key={m}>{m}</option>)}</select></label>}>
+    <ambientLight intensity={1.4}/><directionalLight position={[2,4,3]} intensity={2}/>
+    {mode==="Scroll"?<SpatialCurvedPanel arc={36} stepX={.78}>
+      {[0,1,2].map(col=><SpatialScroller key={col} width={180} height={160} onScroll={scroll}>
+        {Array.from({length:10},(_,row)=><SpatialButton key={row} label={"Item "+col+"."+row} box={{x:4,y:row*52,width:156,height:44}} onPress={()=>update(row*10)}/>)}
+      </SpatialScroller>)}
+    </SpatialCurvedPanel>:mode==="Search"?<SpatialCommandPalette {...props}/>:mode==="Toolbar"?<SpatialFloatingToolbar {...props}/>:mode==="Radial"?<SpatialRadialMenu {...props}/>:mode==="HUD"?<SpatialCombatHUD {...props} health={hp} max={100}/>:mode==="Numpad"?<SpatialVirtualKeyboard layout="number" value={value} onChange={write}/>:<SpatialPartyPanel members={[{id:"1",name:"Mint",online:true},{id:"2",name:"Leaf",online:false}]}/>}
+  </SpatialDemoFrame>
+}
+```
+
+### Source (spatial/components/spatial-floating-toolbar.tsx)
+
+```tsx
+import { useState, useEffect, useRef } from "react";
+import { SpatialInput } from "./spatial-input";
+import { SpatialTrackedHUD } from "../tracked-hud";
+import { SpatialButton } from "./spatial-button";
+import { SpatialBadge } from "./spatial-badge";
+import { SpatialProgress } from "./spatial-progress";
+import { SpatialFlex,SpatialGrid,SpatialStack } from "../stage-layout-react";
+
+export type SpatialAction={id:string;label:string;disabled?:boolean};
+export type SpatialActionsProps={actions:SpatialAction[];onAction:(id:string)=>void};
+function buttons({actions,onAction}:SpatialActionsProps,width=.5){
+  return actions.map(a=><SpatialButton key={a.id} width={width} label={a.label} disabled={a.disabled} onPress={()=>onAction(a.id)}/>);
+}
+
+function SpatialFloatingToolbar({width=1.8,...props}:SpatialActionsProps&{width?:number}){
+  return <SpatialFlex width={width} stepX={.56}>{buttons(props)}</SpatialFlex>;
+}
+
+function SpatialRadialMenu({radius=.65,...props}:SpatialActionsProps&{radius?:number}){
+  const items=buttons(props);
+  const r=Math.max(radius,items.length>1?.29/Math.sin(Math.PI/items.length):0);
+  return <group>{items.map((item,i)=>{
+    const angle=i*Math.PI*2/items.length;
+    return <group key={item.key??i} position={[r*Math.sin(angle),r*Math.cos(angle),0]}>{item}</group>;
+  })}</group>
+}
+
+function SpatialVirtualKeyboard({onChange,value,layout="text",onSubmit}:{value:string;onChange:(next:string)=>void;layout?:"text"|"number";onSubmit?:(value:string)=>void}){
+  const numeric=layout==="number";
+  const keys=numeric?[..."1234567890"]:[..."QWERTYUIOPASDFGHJKLZXCVBNM","Space"];
+  const actions=[...keys,"Delete",...(onSubmit?["Enter"]:[])].map(label=>({id:label,label,disabled:label==="Delete"&&!value}));
+  return <SpatialGrid columns={numeric?3:10} stepX={.28} stepY={.22}>
+    {buttons({actions,onAction:key=>{
+      if(key==="Enter")onSubmit?.(value);
+      else if(key==="Delete")onChange(Array.from(value).slice(0,-1).join(""));
+      else onChange(value+(key==="Space"?" ":key));
+    }},.25)}
+  </SpatialGrid>;
+}
+
+export function SpatialAbilityBar({actions,onAction}:SpatialActionsProps){
+  return <SpatialFloatingToolbar actions={actions} onAction={onAction}/>;
+}
+export function SpatialDamageNumber({amount,critical=false}:{amount:number;critical?:boolean}){
+  return <SpatialBadge label={(critical?"Critical ":"")+"−"+Math.abs(amount)} bounce={critical}/>;
+}
+function SpatialCombatHUD({health,max,actions,onAction,damage}:{health:number;max:number;damage?:number}&SpatialActionsProps){
+  return <SpatialStack>
+    <SpatialProgress label="Health" value={health} max={max} width={1.3}/>
+    {damage!==undefined&&<SpatialDamageNumber amount={damage}/>}
+    <SpatialAbilityBar actions={actions} onAction={onAction}/>
+  </SpatialStack>;
+}
+
+function SpatialPartyPanel({members}:{members:{id:string;name:string;online:boolean}[]}){
+  return <SpatialStack stepY={.16}>{members.map(m=><SpatialBadge key={m.id} label={m.name+" · "+(m.online?"Online":"Away")}/>)}</SpatialStack>;
+}
+
+function SpatialWristMenu({hand="left",...props}:SpatialActionsProps&{hand?:"left"|"right"}){
+  return <SpatialTrackedHUD mount={hand==="left"?"left-wrist":"right-wrist"} offset={[0,.04,0]} scale={.13}>
+    <group rotation-x={-Math.PI/2}><SpatialFloatingToolbar {...props}/></group>
+  </SpatialTrackedHUD>
+}
+
+export { SpatialFloatingToolbar, SpatialCommandPalette, SpatialWristMenu, SpatialRadialMenu, SpatialVirtualKeyboard, SpatialCombatHUD, SpatialPartyPanel };
+
+function SpatialCommandPalette({actions,onAction}:{actions:SpatialAction[];onAction:(id:string)=>void}){
+  const [query,set]=useState("");
+  const [page,go]=useState(0);
+  const matches=actions.filter(a=>a.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const start=Math.min(page,Math.max(0,Math.ceil(matches.length/3)-1))*3;
+  return <SpatialStack stepY={.32}>
+    <SpatialInput label="Search commands" placeholder="Search commands" value={query} onValueChange={q=>{set(q);go(0)}}/>
+    {matches.length?<SpatialFloatingToolbar actions={matches.slice(start,start+3)} onAction={onAction}/>:<SpatialBadge label="No match"/>}
+    {matches.length>3&&<SpatialFloatingToolbar actions={[{id:"prev",label:"Previous",disabled:!start},{id:"next",label:"Next",disabled:start+3>=matches.length}]} onAction={id=>go(start/3+(id==="next"?1:-1))}/>}
+  </SpatialStack>
+}
+
+type Recognizer={
+  lang:string; start:()=>void; abort:()=>void;
+  onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;
+  onend:(()=>void)|null; onerror:(()=>void)|null;
+};
+type SpeechWindow=Window&{SpeechRecognition?:new()=>Recognizer;webkitSpeechRecognition?:new()=>Recognizer};
+
+/** Opt-in dictation. The host reviews the transcript before applying any command. */
+export function SpatialVoiceInput({lang="en-US",onTranscript}:{lang?:string;onTranscript:(value:string)=>void}){
+  const ref=useRef<Recognizer|null>(null);
+  const [status,set]=useState("Dictate");
+  function cancel(){
+    const r=ref.current;
+    if(!r)return;
+    ref.current=null;
+    r.onend=r.onerror=r.onresult=null;
+    r.abort();
+  }
+  useEffect(()=>cancel,[]);
+  function listen(){
+    if(ref.current){cancel();set("Dictate");return}
+    const w=window as SpeechWindow;
+    const Speech=w.SpeechRecognition??w.webkitSpeechRecognition;
+    if(!Speech){set("Use keyboard");return}
+    try{
+      const r=new Speech();
+      r.lang=lang;
+      ref.current=r;
+      r.onresult=e=>{
+        const text=e.results[0]?.[0]?.transcript;
+        if(text&&ref.current===r)onTranscript(text);
+      };
+      r.onend=()=>{if(ref.current===r){ref.current=null;set("Dictate")}};
+      r.onerror=()=>{if(ref.current===r){ref.current=null;set("Retry voice")}};
+      r.start();set("Cancel voice");
+    }catch{cancel();set("Retry voice")}
+  }
+  return <SpatialButton width={.72} label={status} onPress={listen}/>;
+}
+```
+
+## Spatial Dashboard
+
+Pass a title and metrics per panel. Use SpatialTimeline to select the observation and SpatialProgressOrb to visualize a percentage. SpatialWindowManager controls resizing and closing panels through onChange. SpatialRemoteCursor takes world coordinates from your collaboration layer.
+
+Docs: https://www.goozz.io/docs/components/spatial-dashboard/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dashboard`
+
+### Usage
+
+```tsx
+import { SpatialDashboard } from "@goozz-ui/ui/spatial"
+
+<SpatialDashboard items={[{id:"pump",title:"Pump",metrics:[{label:"Pressure",value:"20 psi"}]}]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| items | `SpatialDashboardItem[]` | – | Stable ids, titles and labeled metrics. |
+| columns | `number` | – | Panels per row. |
+
+### Example
+
+```tsx
+import {useState} from "react";
+import {SpatialDashboard,SpatialTimeline} from "@/spatial";
+import {SpatialDemoFrame} from "../spatial/demo-stage";
+export default function Demo(){
+  const [index,set]=useState(0);
+  const labels=["Morning","Noon","Evening"];
+  return <SpatialDemoFrame camera={{position:[0,0,3],fov:42}} target={[0,0,0]} status={labels[index]}>
+    <ambientLight intensity={1.4}/><directionalLight position={[2,4,3]} intensity={2}/>
+    <group position={[0,.26,0]}>
+      <SpatialDashboard items={["North","South"].map((title,i)=>({id:title,title,metrics:[{label:"Flow",value:(24+index*(i?4:-2))+" L/s"},{label:"Load",value:(54+index*(i?5:-3))+"%"}]}))}/>
+    </group>
+    <group position={[0,-.61,0]}><SpatialTimeline labels={labels} index={index} onChange={set}/></group>
+  </SpatialDemoFrame>
+}
+```
+
+### Source (spatial/components/spatial-dashboard.tsx)
+
+```tsx
+import {SpatialModel} from "../world-render";
+import {RingSurface,OrbSurface,CursorSurface,SpatialVideoPanel} from "../dashboard-parts";
+import {useState, type ReactNode} from "react";
+import {SpatialPanel,type SpatialPanelMetric} from "./spatial-panel";
+import {SpatialSlider} from "./spatial-slider";
+import {SpatialButton} from "./spatial-button";
+import {SpatialLabel} from "./spatial-label";
+import {SpatialBadge} from "./spatial-badge";
+import {SpatialGrid,SpatialStack,SpatialInline} from "../stage-layout-react";
+import {SpatialImage} from "../image";
+import {SpatialGrab} from "../world-input";
+import type {WorldPoint} from "../world-state";
+
+export type SpatialDashboardItem={id:string;title:string;metrics:SpatialPanelMetric[]};
+function SpatialDashboard({items,columns=2}:{items:SpatialDashboardItem[];columns?:number}){
+  return <SpatialGrid columns={columns} stepX={1.34} stepY={1.1}>
+    {items.map(item=><SpatialPanel key={item.id} title={item.title} size={[1.25,1]} metrics={item.metrics}/>)}
+  </SpatialGrid>;
+}
+function SpatialTimeline({labels,index,onChange}:{labels:string[];index:number;onChange:(n:number)=>void}){
+  if(!labels.length)return null;
+  return <SpatialStack>
+    <SpatialBadge label={labels[index]??"Choose a time"}/>
+    {labels.length>1&&<SpatialSlider label="Timeline" min={0} max={labels.length-1} step={1} value={index} onValueChange={onChange}/>}
+  </SpatialStack>;
+}
+
+function SpatialProgressOrb({value,label}:{value:number;label:string}){
+  const share=Math.max(0,Math.min(1,value/100));
+  return <group>
+    <OrbSurface share={share}/>
+    <SpatialBadge position={[0,-.24,0]} label={label+" "+Math.round(100*share)+"%"}/>
+  </group>
+}
+
+export type SpatialWindowState={id:string;title:string;position:WorldPoint;scale:number;content:ReactNode;minimized?:boolean};
+function SpatialResizablePanel({item,onChange,onClose,active=true,onFocus}:{active?:boolean;onFocus?:()=>void;item:SpatialWindowState;onChange:(next:SpatialWindowState)=>void;onClose:()=>void}){
+  return <group onPointerDown={onFocus}>
+    <SpatialGrab position={item.position} planeAxis="xy" snap={.025} limit={3} onMove={position=>onChange({...item,position})}>
+      <group position={[0,.68*item.scale,.06]} scale={item.scale}>
+        <SpatialBadge label={(active?"● ":"")+item.title+" · Drag"}/>
+      </group>
+    </SpatialGrab>
+    <group position={item.position} scale={item.scale}>
+    <group position-z={active?.08:0}>
+    <SpatialPanel title={item.title} size={[1.55,1.1]}>
+      <group position={[0,-.05,.06]}>{item.content}</group>
+    </SpatialPanel>
+    <group position={[0,-.73,.06]}>
+      <SpatialInline stepX={.49}>
+        <SpatialButton label="Minimize" onPress={()=>onChange({...item,minimized:true})}/>
+        <SpatialButton label="Smaller" disabled={item.scale<=.5} onPress={()=>onChange({...item,scale:Math.max(.5,item.scale-.1)})}/>
+        <SpatialButton label="Larger" disabled={item.scale>=2} onPress={()=>onChange({...item,scale:Math.min(2,item.scale+.1)})}/>
+        <SpatialButton label="Close" onPress={onClose}/>
+      </SpatialInline>
+    </group>
+    </group>
+    </group>
+  </group>
+}
+
+function SpatialWindowManager({items,onChange}:{items:SpatialWindowState[];onChange:(items:SpatialWindowState[])=>void}){
+  const [focus,setFocus]=useState("");
+  const shown=items.filter(w=>!w.minimized);
+  const active=shown.some(w=>w.id===focus)?focus:shown.at(-1)?.id;
+  const replace=(next:SpatialWindowState)=>{
+    setFocus(next.id);
+    onChange(items.map(w=>w.id===next.id?next:w));
+  };
+  return <group>
+    {shown.map(item=><SpatialResizablePanel key={item.id} item={item} active={active===item.id}
+      onFocus={()=>setFocus(item.id)} onChange={replace}
+      onClose={()=>onChange(items.filter(it=>it.id!==item.id))}/>)}
+    <group position={[0,-1,.2]}>
+      <SpatialInline>{items.map(w=><SpatialButton key={w.id} label={w.title} current={active===w.id}
+        onPress={()=>replace({...w,minimized:false})}/>)}</SpatialInline>
+    </group>
+  </group>
+}
+
+function SpatialRemoteCursor({position,name,color}:{position:WorldPoint;name:string;color:string}){
+  return <group position={position}>
+    <CursorSurface color={color}/>
+    <SpatialLabel text={name} position={[0,.16,0]} facing="camera" occlusion="hide"/>
+  </group>
+}
+
+function SpatialImageGallery({images}:{images:{src:string;label:string}[]}){
+  const [page,set]=useState(0);
+  if(!images.length)return null;
+  const i=page%images.length;
+  return <group>
+    <SpatialImage src={images[i].src} size={{width:300,height:160}} fit="contain"/>
+    <SpatialBadge label={images[i].label} position={[0,.41,0]}/>
+    <group position={[0,-.48,0]}>
+      <SpatialInline>
+        <SpatialButton label="Previous" onPress={()=>set((i+images.length-1)%images.length)}/>
+        <SpatialButton label="Next" onPress={()=>set((i+1)%images.length)}/>
+      </SpatialInline>
+    </group>
+  </group>
+}
+
+function SpatialSnapZone({position,onMove,children,step=.1,limit=1}:{position:WorldPoint;onMove:(next:WorldPoint)=>void;children:ReactNode;step?:number;limit?:number}){
+  return <SpatialGrab snap={step} limit={limit} position={position} onMove={onMove}>{children}</SpatialGrab>;
+}
+
+export { SpatialDashboard, SpatialTimeline, SpatialProgressOrb, SpatialResizablePanel, SpatialWindowManager, SpatialRemoteCursor, SpatialImageGallery, SpatialSnapZone, SpatialVideoPanel };
+
+export function SpatialLoadingRing({value,label}:{value:number;label:string}){
+  const share=Math.max(0,Math.min(100,value))/100;
+  return <group><RingSurface value={share}/><SpatialBadge position={[0,-.24,0]} label={label+" "+Math.round(share*100)+"%"}/></group>
+}
+
+export function SpatialTransformGizmo({position,onMove,step=.1}:{position:WorldPoint;onMove:(p:WorldPoint)=>void;step?:number}){
+  return <SpatialGrid columns={2} stepX={.48}>
+    {["X","Y","Z"].flatMap((axis,i)=>[-1,1].map(sign=>
+      <SpatialButton key={axis+sign} label={axis+(sign>0?" +":" −")} onPress={()=>{
+        const next:WorldPoint=[...position];
+        next[i]+=step*sign;
+        onMove(next);
+      }}/>))}
+  </SpatialGrid>
+}
+
+export function SpatialModelViewer({src,scale=1}:{src:string;scale?:number}){
+  const [yaw,rotate]=useState(0);
+  const [zoom,resize]=useState(1);
+  return <group>
+    <group rotation-y={yaw} scale={zoom*scale}><SpatialModel src={src}/></group>
+    <group position={[0,-.6,.2]}><SpatialInline>
+      <SpatialButton label="Rotate" onPress={()=>rotate(v=>v+Math.PI/6)}/>
+      <SpatialButton label="Zoom" onPress={()=>resize(v=>v>=2?.5:v+.25)}/>
+      <SpatialButton label="Reset" onPress={()=>{rotate(0);resize(1)}}/>
+    </SpatialInline></group>
+  </group>
+}
+```
+
 ## Spatial Tree
 
 A snug tree as a kit piece: a short trunk under a round crown, with a smaller lobe on one side. The leaves mix the palette's success and bright success, so the tree reads in every palette and in Lantern; the trunk is the soft outline colour. With sway above 0 the crown rocks gently as a function of t, so in a video the same frame draws the same breeze; with sway 0 the tree is still and reads no clock.
@@ -59347,7 +61039,7 @@ import { useGoozzSpatialTheme } from "../theme";
 import type { WorldPoint } from "../world-state";
 import * as React from "react";
 import * as THREE from "three";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { SpatialProvider, SpatialA11yMirror } from "../input";
 import { XR, useGoozzXR } from "../xr";
 import { SpatialSessionContext } from "../layer";
@@ -59357,7 +61049,7 @@ import { WorldArt, SpatialGround, type WorldPreset } from "../world-art";
 import {
   SpatialGrab,
   SpatialBillboard,
-  WorldHit,
+  WorldHit, WorldLight,
   WorldOrigin,
 } from "../world-input";
 import {
@@ -59454,28 +61146,79 @@ function SpatialDiorama({
   return <SpatialWorld preset={preset} {...props} />;
 }
 
+function StageMonitor({ report, setLost }: {
+  report: SpatialStageProps["onPerformance"];
+  setLost: (lost: boolean) => void;
+}) {
+  const gl = useThree(s => s.gl);
+  const invalidate = useThree(s => s.invalidate);
+  const suspended = React.useRef(false);
+  const stats = React.useRef({ frames: 0, elapsed: 0 });
+  React.useEffect(() => {
+    const canvas = gl.domElement;
+    const lost = (event: Event) => {
+      event.preventDefault();
+      suspended.current = true;
+      setLost(true);
+    };
+    const restored = () => {
+      stats.current = { frames: 0, elapsed: 0 };
+      suspended.current = false;
+      setLost(false);
+      invalidate();
+    };
+    canvas.addEventListener("webglcontextlost", lost);
+    canvas.addEventListener("webglcontextrestored", restored);
+    return () => {
+      canvas.removeEventListener("webglcontextlost", lost);
+      canvas.removeEventListener("webglcontextrestored", restored);
+    };
+  }, [gl, invalidate, setLost]);
+  useFrame((_, dt) => {
+    if (!report || dt <= 0 || document.hidden || suspended.current) return;
+    const sample = stats.current;
+    sample.elapsed += dt;
+    if (++sample.frames < 60) return;
+    report({ frameMs: sample.elapsed * 1000 / sample.frames, calls: gl.info.render.calls,
+      triangles: gl.info.render.triangles, dpr: gl.getPixelRatio() });
+    stats.current = { frames: 0, elapsed: 0 };
+  });
+  return null;
+}
+
 export type SpatialStageProps = {
+  /** Mean frame interval over 60 frames and renderer counters from the last frame. */
+  onPerformance?: (sample: {frameMs:number; calls:number; triangles:number; dpr:number}) => void;
   mode?: "auto" | "desktop" | "vr" | "ar";
   children: React.ReactNode;
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
   teleport?: boolean;
+  /** VR yaw in discrete degrees. The host maps controller buttons to changes. */
+  snapTurn?: number;
+  posture?: "seated"|"standing";
+  arScale?: number;
+  /** Opt into optional anchor, estimated lighting and GPU depth capabilities. */
+  environment?:boolean;
+  arYaw?: number;
   profileBase?: string;
 };
 function SpatialStage({
   mode = "auto",
   height = 480,
   children,
-  teleport = false,
+  environment=false, teleport = false, snapTurn=0, posture="standing", arScale=.16, arYaw=0,
   profileBase,
+  onPerformance,
   fallback = "WebGL is unavailable.",
 }: SpatialStageProps) {
-  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase);
+  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase,environment);
   const session = xrState.sessionMode;
   const ar = session === "immersive-ar",
     vr = session === "immersive-vr";
   const root = React.useRef<THREE.Group>(null);
   const [reset, setReset] = React.useState(0);
+  const [lost, setLost] = React.useState(false);
   const [ready, setReady] = React.useState(false);
   React.useEffect(() => setReady(true), []);
   return (
@@ -59489,15 +61232,18 @@ function SpatialStage({
             camera={{ position: [2, 3, 5], fov: 42 }}
             fallback={fallback}
           >
+            <StageMonitor report={onPerformance} setLost={setLost} />
             <XR store={store}>
               <SpatialSessionContext.Provider value={ar || vr}>
-                {vr && <WorldOrigin reset={reset} teleport={teleport} />}
-                {ar && <WorldHit root={root} reset={reset} />}
+                {vr && <WorldOrigin reset={reset} teleport={teleport} yaw={snapTurn} />}
+                {ar && <WorldHit root={root} reset={reset} anchorEnabled={environment} />}
+                {ar&&environment&&<WorldLight/>}
                 <group
                   ref={root}
                   visible={!ar}
-                  position={[0, vr ? 0.75 : 0, 0]}
-                  scale={ar ? 0.16 : vr ? 0.65 : 1}
+                  position={[0, vr ? (posture==="seated"?.45:.75) : 0, 0]}
+                  rotation-y={ar?arYaw*Math.PI/180:0}
+                  scale={ar ? Math.max(.01,Math.min(2,arScale)) : vr ? 0.65 : 1}
                 >
                   {children}
                 </group>
@@ -59506,6 +61252,7 @@ function SpatialStage({
           </Canvas>
         )}
       </div>
+      {lost && <div role="status">{fallback}</div>}
       <SpatialA11yMirror />
       {ar || vr ? (
         <>

@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/pagination`
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| aria-label | `string` | – | Distinguish multiple navigation regions. |
+| PaginationLink.href | `string` | – | Link to a page that works without client navigation. |
+| PaginationLink.isActive | `boolean` | – | Identify the current page. |
+
 ### Example
 
 ```tsx

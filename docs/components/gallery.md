@@ -215,7 +215,7 @@ function Gallery<T = unknown>({
                 data-locked={isLocked || undefined}
                 data-rarity={e.rarity}
                 style={rarityStyle(isLocked ? undefined : e.rarity, rarities)}
-                aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : plain(e)}
+                aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : e.label}
                 aria-disabled={!openable(e) || undefined}
                 onFocus={() => setFocus(pos)}
                 onClick={() => openable(e) && setOpen(e.id)}

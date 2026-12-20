@@ -1,8 +1,14 @@
 # Library showcase
 
-The parts of Goozz UI that games and apps are made from: the Game Kit, Spatial, materials and palettes, fonts, icons, sound and the tools for AI agents, each with its docs page and its source. The complete games, apps and films made with them are in the [Made with Goozz store](https://www.goozz.io/play/); every demo, 3D scene, game screen and illustration is in the [Playground](https://www.goozz.io/playground/).
+Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code. The complete games, apps and films made with them are in the [Made with Goozz store](https://www.goozz.io/play/); every demo, 3D scene, game screen and illustration is in the [Playground](https://www.goozz.io/playground/).
 
 [Open Made with Goozz](https://www.goozz.io/play/) [Open the Playground](https://www.goozz.io/playground/)
+
+[**Tiny Farm →**: Manage a growing village](https://www.goozz.io/demos/tiny-farm/)[**Honeyhill →**: Race a kart through the hills](https://www.goozz.io/demos/honeyhill/)[**Pump Station →**: Run a 3D control room](https://www.goozz.io/demos/pump-station/)
+
+## Watch Goozz in motion
+
+[**Launch film**: 37 seconds](https://www.goozz.io/play/launch-film/)[**Paper in motion**: 40 seconds](https://www.goozz.io/play/paper-film/)[**Animated short**: Made with Goozz](https://www.goozz.io/play/aegon-film/)
 
 ## Kits and engines
 
@@ -10,16 +16,16 @@ The collections and engine guides behind the games and apps.
 
 - ### Game Kit
    
-   34 game components
+   38 game components
    
-   34 components made for games, from inventory and item cards to shops, quests and victory banners.
+   38 components made for games, from inventory and item cards to shops, quests and victory banners.
    
    [See the Game Kit](https://www.goozz.io/docs/game-ui/)[Source `src/components/ui`](https://github.com/goozz-ui/goozz-ui/tree/main/src/components/ui)
 - ### Goozz Spatial
    
-   76 controls in 3D
+   78 controls in 3D
    
-   The kit as real meshes for 3D, VR and AR: 76 spatial twins of the 2D components.
+   The kit as real meshes for 3D, VR and AR: 78 spatial twins of the 2D components.
    
    [Explore Spatial](https://www.goozz.io/docs/spatial/)[Source `src/spatial`](https://github.com/goozz-ui/goozz-ui/tree/main/src/spatial)
 - ### Unity UI Toolkit

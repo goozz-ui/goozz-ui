@@ -14,6 +14,15 @@ import { Textarea } from "@/components/ui/textarea"
 <Textarea placeholder="Write a note…" />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| rows | `number` | – | Set the initial number of visible lines. |
+| value / defaultValue | `string` | – | Use one state model for the lifetime of the field. |
+| onChange | `ChangeEventHandler<HTMLTextAreaElement>` | – | Update controlled text on every edit. |
+| aria-invalid | `boolean` | – | Link the error message with aria-describedby. |
+
 ### Example
 
 ```tsx
@@ -36,9 +45,9 @@ export default function TextareaDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
-  return <textarea data-slot="textarea" className={cn("gz-input", className)} {...props} />;
-}
+const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<"textarea">>(function Textarea({ className, ...props }, ref) {
+  return <textarea ref={ref} data-slot="textarea" className={cn("gz-input", className)} {...props} />;
+});
 
 export { Textarea };
 ```

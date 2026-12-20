@@ -875,7 +875,7 @@ function SkillTree<T = unknown>({
                       data-learnable={st.learnable.ok || undefined}
                       data-rank={st.rank}
                       data-branch={n.branch}
-                      aria-label={`${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`}
+                      aria-label={`${st.maxRank > 1 && st.status !== "locked" ? `${st.rank}/${st.maxRank} ` : ""}${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`}
                       aria-pressed={st.selected}
                       tabIndex={n.id === tabId ? 0 : -1}
                       className="gz-skill__node"
@@ -890,7 +890,7 @@ function SkillTree<T = unknown>({
                           {renderNode ? renderNode(n, st) : n.icon != null ? <GameIcon icon={n.icon} alt="" /> : <StarIcon />}
                         </span>
                       </span>
-                      {st.maxRank > 1 && st.status !== "locked" && <span className="gz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}</span>}
+                      {st.maxRank > 1 && st.status !== "locked" && <span className="gz-skill__badge" aria-hidden>{st.rank}/{st.maxRank}{" "}</span>}
                       {st.status === "locked" && <span className="gz-skill__lock" aria-hidden><LockIcon /></span>}
                       <span className="gz-skill__name" aria-hidden>{n.name}</span>
                     </button>

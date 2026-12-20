@@ -14,6 +14,16 @@ import { Switch } from "@/components/ui/switch"
 <Switch defaultChecked />
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| checked / defaultChecked | `boolean` | – | Set the current or initial switch state. |
+| onCheckedChange | `(checked: boolean) => void` | – | Persist the next state. |
+| pending | `boolean` | – | Block interaction during an update. |
+| error | `boolean or string` | – | Mark a failed update. |
+| sound | `boolean` | – | Enable feedback inside the sound provider. |
+
 ### Example
 
 ```tsx

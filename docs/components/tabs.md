@@ -12,6 +12,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/tabs`
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 ```
 
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | Pair each TabsTrigger with TabsContent using the same value. |
+| onValueChange | `(value: string) => void` | – | Respond when the active panel changes. |
+| activationMode | `automatic or manual` | – | Choose manual activation for expensive panels. |
+
 ### Example
 
 ```tsx
