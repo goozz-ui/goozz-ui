@@ -37,12 +37,12 @@ export type SpatialProgressProps = {
   max?: number;
   /** --fill of .gz-progress__fill. */
   tone?: ProgressTone;
-  /** Small is 14px tall, in a thin border (.gz-progress--sm). */
-  size?: "default" | "sm";
+  /** Small is 14px tall, in a thin border (.gz-progress--sm). "md" is "default". */
+  size?: "default" | "md" | "sm";
   /** The fill crosses the tube over and over while something is in flight (.gz-progress[data-pending]). Sets aria-busy on the DOM mirror. */
   pending?: boolean;
-  /** Marks the bar invalid (.gz-progress[data-error]): a --gz-danger border with a flush 3px ring at 24%, and a danger fill. */
-  error?: boolean;
+  /** Marks the bar invalid (.gz-progress[data-error]): a --gz-danger border with a flush 3px ring at 24%, and a danger fill. A string counts as true: the bar has no text for it. */
+  error?: boolean | string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
@@ -58,6 +58,8 @@ export type SpatialProgressProps = {
   box?: SpatialBox;
   /** How far the bar stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
+  /** The bar's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /**
@@ -82,26 +84,28 @@ function SpatialProgress({
   width,
   box,
   lift = 0,
+  ref,
 }: SpatialProgressProps) {
+  const sz = size === "md" ? "default" : size;
   const controlId = id ?? `spatial-progress-${React.useId()}`;
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
   const order = React.useContext(SpatialOrderContext);
-  const state = progressState(value, max, pending, error, tone);
+  const state = progressState(value, max, pending, Boolean(error), tone);
 
   React.useEffect(() => {
     if (!registerMirror || !unregisterMirror) return;
-    registerMirror({ id: controlId, kind: "progress", label, value: state.now, min: 0, max, pending, invalid: error });
+    registerMirror({ id: controlId, kind: "progress", label, value: state.now, min: 0, max, pending, invalid: Boolean(error) });
     return () => unregisterMirror(controlId);
   }, [controlId, label, state.now, max, pending, error, registerMirror, unregisterMirror]);
 
   // On a board the bar is as long and as far along as its box says, in design px of the board; how tall it is, is its own.
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const each = px(1);
-  const tall = size === "sm" ? PROGRESS.smallHeight : PROGRESS.height;
-  const border = size === "sm" ? tokens.border.thin : tokens.border.thick;
+  const tall = sz === "sm" ? PROGRESS.smallHeight : PROGRESS.height;
+  const border = sz === "sm" ? tokens.border.thin : tokens.border.thick;
   const trackWidth = placed.size ? placed.size[0] : (width ?? px(PROGRESS.width));
   const trackHeight = px(tall);
   // What the tube holds inside its border, where the fill is laid out: the fill is as wide as all of it, or 45% while pending.
@@ -152,7 +156,7 @@ function SpatialProgress({
   React.useEffect(() => () => disposeGpu(body), [body]);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: label }}>
       <SpatialSurface
         size={[trackWidth, trackHeight]}
         tone="sunken"
@@ -165,7 +169,7 @@ function SpatialProgress({
         border={border}
         band={0}
         animate={false}
-        invalid={error}
+        invalid={Boolean(error)}
         invalidAlpha={PROGRESS.errorAlpha}
       />
       {fill.width > 0 && (

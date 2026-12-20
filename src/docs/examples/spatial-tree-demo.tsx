@@ -26,10 +26,10 @@ export default function SpatialTreeDemo() {
     >
       <PropStage />
       {GROVE.map(({ x, tone, scale }) => (
-        <SpatialTree key={x} position={[x, 0, -2]} tone={tone} scale={scale} sway={breeze ? 0.03 : 0} />
+        <SpatialTree key={x} position={[x, 0, -2]} variant={tone} scale={scale} sway={breeze ? 0.03 : 0} />
       ))}
-      <SpatialTree position={[-1, 0, 2]} tone={1} scale={0.6} />
-      <SpatialTree position={[1.4, 0, 2.4]} tone={2} scale={0.5} />
+      <SpatialTree position={[-1, 0, 2]} variant={1} scale={0.6} />
+      <SpatialTree position={[1.4, 0, 2.4]} variant={2} scale={0.5} />
     </SpatialDemoFrame>
   );
 }

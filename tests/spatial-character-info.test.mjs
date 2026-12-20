@@ -426,7 +426,7 @@ test("the sheet is the rules composed: painted from their words, built from the 
   assert.ok(spatial.includes("useSpatialControl({"), "a slot takes the pointer, the keyboard and the mirror");
   assert.ok(spatial.includes("onEquipmentSelect?.(data)"), "a press hands the slot back");
   assert.ok(spatial.includes('registerMirror({ id: controlId, kind: "panel", label: character.name })'), "the sheet is a named board on the mirror");
-  assert.ok(progress.includes('kind: "progress", label, value: state.now, min: 0, max, pending, invalid: error'), "a bar registers its value and range");
+  assert.ok(progress.includes('kind: "progress", label, value: state.now, min: 0, max, pending, invalid: Boolean(error)'), "a bar registers its value and range");
   // The level chip: its two layers are painted inside its rounded edge, as a 2D background is, and its planes
   // stand a gap apart — the chip over the portrait's face and art, its label over the chip's own face. The dome
   // painted to the corners of the square face showed as a light square round the chip; on one plane with the

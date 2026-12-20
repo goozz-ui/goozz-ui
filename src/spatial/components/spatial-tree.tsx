@@ -3,6 +3,7 @@
 // reads no clock and stands still; with sway it rocks as a function of time (t, else the nearest SpatialClock, else the
 // live clock), so a frame of a video draws the same tree. Not on the a11y mirror (decorative), plastic only.
 import * as React from "react";
+import type * as THREE from "three";
 import { useGoozzSpatialColors } from "../theme";
 import { SpatialLitMaterial, SpatialUnlitMaterial } from "../materials";
 import { treePaint } from "../prop-look";
@@ -14,21 +15,23 @@ export type SpatialTreeProps = {
   position?: [number, number, number];
   /** Multiplies the whole tree (a tree is 2.9 tall at scale 1). */
   scale?: number;
-  /** Which of three greens: 0, 1 or 2 (any integer; it wraps). */
-  tone?: number;
+  /** Which of three greens: 0, 1 or 2. */
+  variant?: 0 | 1 | 2;
   /** How far the crown rocks, in radians (0.03 is a breeze). 0 is a still tree. */
   sway?: number;
   /** The soft contact shadow on the ground. Default true. */
   shadow?: boolean;
+  /** The tree's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
-function SpatialTree({ t, position = [0, 0, 0], scale = 1, tone = 0, sway = 0, shadow = true }: SpatialTreeProps) {
+function SpatialTree({ t, position = [0, 0, 0], scale = 1, variant = 0, sway = 0, shadow = true, ref }: SpatialTreeProps) {
   const colors = useGoozzSpatialColors();
-  const paint = React.useMemo(() => treePaint(colors, tone), [colors, tone]);
+  const paint = React.useMemo(() => treePaint(colors, variant), [colors, variant]);
   const time = useSpatialTime(t, { active: sway > 0 });
   const rock = sway > 0 ? Math.sin(time * 1.3 + position[0] * 0.7) * sway : 0;
   return (
-    <group position={position} scale={scale}>
+    <group ref={ref} position={position} scale={scale}>
       <group rotation={[0, 0, rock]}>
         <mesh position={[0, 0.7, 0]} castShadow>
           <cylinderGeometry args={[0.16, 0.22, 1.4, 10]} />

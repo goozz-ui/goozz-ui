@@ -64,7 +64,7 @@ export default function GroveDemo() {
       <PropStage radius={6} />
       <SpatialClock time={time}>
         {GROVE.map(([x, z], i) => (
-          <SpatialTree key={i} position={[x, 0, z]} scale={0.3} tone={i} sway={breeze ? 0.04 : 0} />
+          <SpatialTree key={i} position={[x, 0, z]} scale={0.3} variant={(i % 3) as 0 | 1 | 2} sway={breeze ? 0.04 : 0} />
         ))}
         <SpatialLabel text="Grove" subtitle={`t = ${time.toFixed(1)} s`} position={[0, 1.15, -0.5]} />
         <SpatialCameraPath keys={KEYS} shakes={SHAKES} portrait={portrait ? true : "auto"} enabled={ride} />

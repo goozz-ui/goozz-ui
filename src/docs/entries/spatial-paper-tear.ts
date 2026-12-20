@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D paper tear: a sheet that rips away along a ragged edge to reveal the scene behind it.",
   card: {
     what: "A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.",
-    props: "at, duration, progress, t, direction, seed, size, position",
+    props: "at, duration, progress, t, direction, seed, dimensions, position",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -23,7 +23,7 @@ import { SpatialClock, SpatialPaperTear } from "@goozz-ui/ui/spatial"
 <Canvas>
   <SpatialClock time={t}>
     <NextScene />
-    <SpatialPaperTear at={1} duration={0.6} direction="down" position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+    <SpatialPaperTear at={1} duration={0.6} direction="down" position={[0, 0, 0.7]} dimensions={[1.6, 0.9]} />
   </SpatialClock>
 </Canvas>`,
   props: [
@@ -33,10 +33,11 @@ import { SpatialClock, SpatialPaperTear } from "@goozz-ui/ui/spatial"
     { name: "t", type: "number", default: "", description: "Time in seconds. Left out, it is the nearest SpatialClock, else the live clock." },
     { name: "direction", type: '"right" | "left" | "down" | "up"', default: '"right"', description: "The way the tear travels." },
     { name: "seed", type: "number", default: "5", description: "Another seed is another ragged line." },
-    { name: "size", type: "[number, number]", default: "[1.6, 0.9]", description: "The sheet in metres, width then height." },
+    { name: "dimensions", type: "[number, number]", default: "[1.6, 0.9]", description: "The sheet in metres, width then height." },
     { name: "position", type: "[number, number, number]", default: "", description: "Where the centre of the sheet stands. Put it in front of what it covers." },
     { name: "material", type: '"plastic" | "glass"', default: "inherited", description: "Override the surface material." },
     { name: "id", type: "string", default: "", description: "The name of the group in the scene." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The sheet is one painted plane, repainted as the edge travels; once the tear is over it renders nothing.",

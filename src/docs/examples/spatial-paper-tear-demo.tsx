@@ -70,7 +70,7 @@ export default function SpatialPaperTearDemo() {
         <SpatialParallax camera={{ x: 500, y: 500, z: 1 }}>
           <VillageLayers />
         </SpatialParallax>
-        <SpatialPaperTear at={0.6} duration={0.6} direction={direction} position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+        <SpatialPaperTear at={0.6} duration={0.6} direction={direction} position={[0, 0, 0.7]} dimensions={[1.6, 0.9]} />
       </SpatialClock>
     </SpatialDemoFrame>
   );

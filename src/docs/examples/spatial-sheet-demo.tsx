@@ -29,7 +29,7 @@ function OptionRow({ id, text, at, checked, onChange }: { id: string; text: stri
   if (!frame) return null;
   return (
     <>
-      <SpatialCheckbox id={id} label={text} checked={checked} onCheckedChange={onChange} size={CHECK_SIDE * frame.px} position={frame.place({ x: 0, y: at, width: CHECK_SIDE, height: CHECK_SIDE })} />
+      <SpatialCheckbox id={id} label={text} checked={checked} onCheckedChange={onChange} side={CHECK_SIDE * frame.px} position={frame.place({ x: 0, y: at, width: CHECK_SIDE, height: CHECK_SIDE })} />
       <SpatialText variant="small" box={{ x: CHECK_SIDE + tokens.space["2"], y: at + CHECK_SIDE / 2 }}>
         {text}
       </SpatialText>
