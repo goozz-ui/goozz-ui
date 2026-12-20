@@ -12,6 +12,11 @@ import { auditAgentFiles, auditSourceDocs, factsMarkdown, lastModified, robotsTx
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
+const samples = join(root, "benchmarks/results");
+mkdirSync(join(dist, "benchmarks"), { recursive: true });
+for (const file of readdirSync(samples).filter(name => name.endsWith(".json"))) {
+  writeFileSync(join(dist, "benchmarks", file), readFileSync(join(samples, file)));
+}
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playerRoutes, playerIdOf, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
@@ -52,6 +57,7 @@ const fontPreload = readdirSync(join(dist, "assets"))
 // ---- modulepreload: the JS chunks a route needs, from the build manifest, so they download in parallel
 const pageFile = {
   "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx",
+  "/docs/benchmarks": "src/docs/pages/Benchmarks.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
 };

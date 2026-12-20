@@ -17,6 +17,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/benchmarks",
+      "title": "Benchmarks",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/palettes",
       "title": "Palettes",
       "group": "Getting started"

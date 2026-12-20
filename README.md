@@ -257,3 +257,9 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 ## License
 
 [MIT](LICENSE). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Benchmarks
+
+[Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v0.30.0 data](benchmarks/results/0.30.0.json)
+
+The v0.30.0 production consumer build measured 12,919 bytes gzip for Button, 212,243 bytes for the full JS entry and 58,650 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.

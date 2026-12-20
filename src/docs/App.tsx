@@ -13,6 +13,7 @@ const Installation = lazy(() => import("./pages/Installation").then((m) => ({ de
 const Palettes = lazy(() => import("./pages/Palettes").then((m) => ({ default: m.Palettes })));
 const Motion = lazy(() => import("./pages/Motion").then((m) => ({ default: m.Motion })));
 const Materials = lazy(() => import("./pages/Materials").then((m) => ({ default: m.Materials })));
+const Benchmarks = lazy(() => import("./pages/Benchmarks"));
 const Tokens = lazy(() => import("./pages/Tokens").then((m) => ({ default: m.Tokens })));
 const Sound = lazy(() => import("./pages/Sound").then((m) => ({ default: m.Sound })));
 const Spatial = lazy(() => import("./pages/Spatial").then((m) => ({ default: m.Spatial })));
@@ -60,6 +61,7 @@ function DocContent({ path }: { path: string }) {
     case "/docs/palettes": return <Palettes onPick={setPalette} />;
     case "/docs/motion": return <Motion />;
     case "/docs/materials": return <Materials />;
+    case "/docs/benchmarks": return <Benchmarks />;
     case "/docs/tokens": return <Tokens />;
     case "/docs/sound": return <Sound />;
     case "/docs/spatial": return <Spatial />;
