@@ -11,7 +11,7 @@ export const doc: ComponentDoc = {
   props: [
     { name: "buffs", type: "Buff<T>[]", default: "", description: "{ id, name, label?, icon?, description?, kind?, stacks?, endsAt?, duration?, source?, data? }. No endsAt means permanent. `icon` is a React node or an image URL." },
     { name: "onExpire", type: "(buff) => void", default: "", description: "Called once when a timer reaches 0. Remove the buff from `buffs`; until then it is hidden." },
-    { name: "onSelect", type: "(buff) => void", default: "", description: "Makes the icons buttons." },
+    { name: "onActivate", type: "(buff) => void", default: "", description: "Makes the icons buttons." },
     { name: "max", type: "number", default: "all", description: "Icons shown; the rest go into a \"+n\" chip with a tooltip list." },
     { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "40, 52 or 64 px icons." },
     { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "Direction of the row." },

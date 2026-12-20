@@ -21,7 +21,7 @@ export default function Demo() {
       sort={(a, b) => cost(a) - cost(b)}
       columns={3}
       onBuy={(item) => toast.success(`Acheté : ${item.label ?? String(item.name)}`)}
-      onSelect={(item) => toast(`Détails : ${item.label ?? String(item.name)}`)}
+      onActivate={(item) => toast(`Détails : ${item.label ?? String(item.name)}`)}
       labels={{ buy: "Acheter", soldOut: "Épuisé", owned: "Possédé", all: "Tout", left: (n) => `${n} restants`, endsIn: (t) => `Fin dans ${t}`, notEnough: "solde insuffisant" }}
       renderItem={(item, state) => (
         <>

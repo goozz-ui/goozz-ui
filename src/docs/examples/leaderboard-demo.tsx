@@ -33,7 +33,7 @@ export default function Demo() {
         loading={loading}
         hasMore={count < 32}
         onLoadMore={() => setCount((c) => c + 6)}
-        onSelect={(e) => setPicked(`${e.name}, rank ${e.rank}`)}
+        onActivate={(e) => setPicked(`${e.name}, rank ${e.rank}`)}
         maxHeight={520}
         formatScore={(n) => `${new Intl.NumberFormat("en").format(n)} pts`}
       />

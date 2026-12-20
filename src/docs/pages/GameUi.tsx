@@ -186,7 +186,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
       </p>
       <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@goozz-ui/ui"
 
-<Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
+<Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onActivate={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
 
 <PurchaseDialog

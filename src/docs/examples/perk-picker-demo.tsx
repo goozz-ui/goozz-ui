@@ -14,7 +14,7 @@ export default function Demo() {
       rerolls={rerolls}
       onReroll={() => { setRerolls((r) => r - 1); setPerks(draw(3, perks.map((p) => p.id))); }}
       onSkip={() => toast("Skipped, +50 coins")}
-      skipLabel="Skip, +50 coins"
+      labels={{ skip: "Skip, +50 coins" }}
       onConfirm={(perk) => { toast.success(`Picked ${typeof perk.name === "string" ? perk.name : perk.id}`); setPerks(draw(3)); setRerolls(2); }}
     />
   );

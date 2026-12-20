@@ -4,8 +4,9 @@
 // with under ten seconds left blinks, a permanent one has a dashed ring; resting the pointer on a chip (or the keyboard
 // on it) opens a tag with its name, what it does, where it is from and the time left, and the chips past `max` are one
 // "+3" chip with a tag that lists them. The bar is a list on the mirror, each chip an item with a button (when the app
-// gives `onSelect`) or a picture. The face, the ring and the pills are in buff-bar-parts.tsx.
+// gives `onActivate`) or a picture. The face, the ring and the pills are in buff-bar-parts.tsx.
 import * as React from "react";
+import type { Group } from "three";
 import {
   BUFF_ANIMATION,
   BUFF_LABELS,
@@ -43,12 +44,14 @@ export type SpatialBuff<T = unknown> = BuffInput & { icon?: React.ReactNode; dat
 export type SpatialBuffBarProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
   /** The active effects. Remove expired ones in `onExpire`. */
   buffs: SpatialBuff<T>[];
   /** Called once when a buff's timer reaches 0. The app removes it from `buffs`; until then it is hidden. */
   onExpire?: (buff: SpatialBuff<T>) => void;
   /** Makes the chips buttons. Called with the buff pressed, or activated from the mirror. */
-  onSelect?: (buff: SpatialBuff<T>) => void;
+  onActivate?: (buff: SpatialBuff<T>) => void;
   /** Most chips shown; the rest go into a "+3" chip with a tag that lists them. Default all. */
   max?: number;
   /** Chip size: sm 40px, md 52px, lg 64px. Default "md". */
@@ -86,7 +89,7 @@ type ItemProps = {
   total: number;
   side: number;
   labels: BuffBarLabels;
-  onSelect?: (buff: SpatialBuff) => void;
+  onActivate?: (buff: SpatialBuff) => void;
   at: [number, number, number];
   /** The buff's plain name: what a pointer proof finds the chip by (its spoken label changes with the time left). */
   label?: string;
@@ -109,8 +112,8 @@ function Chip({ rows, urgent, at, children, open }: { rows: ReturnType<typeof bu
 }
 
 function ButtonItem(props: ItemProps & { face: React.ComponentProps<typeof BuffFace>; rows: ReturnType<typeof buffTip>; spoken: string }) {
-  const { barId, buff, onSelect, face, rows, spoken, at } = props;
-  const { state, pointerHandlers } = useSpatialControl({ id: `${barId}-${buff.id}`, label: spoken, onPress: () => onSelect?.(buff) });
+  const { barId, buff, onActivate, face, rows, spoken, at } = props;
+  const { state, pointerHandlers } = useSpatialControl({ id: `${barId}-${buff.id}`, label: spoken, onPress: () => onActivate?.(buff) });
   const open = useTipOpen(state.phase === "hovered", state.focused);
   const phase = state.phase === "hovered" ? "hovered" : state.phase === "pressed" ? "pressed" : "rest";
   return (
@@ -141,7 +144,7 @@ function PictureItem(props: ItemProps & { face: React.ComponentProps<typeof Buff
 
 /** One effect: a list item holding a button or a picture, with its tag. */
 function BuffItem(props: ItemProps) {
-  const { barId, buff, now, total, side, labels, onSelect, material } = props;
+  const { barId, buff, now, total, side, labels, onActivate, material } = props;
   const { tokens } = useGoozzSpatialTheme(material);
   const item = useSpatialGroup(`${barId}-${buff.id}-item`, "", "listitem");
   const view = buffNow(buff, now, total);
@@ -158,7 +161,7 @@ function BuffItem(props: ItemProps) {
     material,
   };
   const rows = buffTip(buff, view.left, labels, tokens.font.weightRegular);
-  return <SpatialGroupContext.Provider value={item}>{onSelect ? <ButtonItem {...props} label={plainName(buff)} face={face} rows={rows} spoken={spoken} /> : <PictureItem {...props} face={face} rows={rows} spoken={spoken} />}</SpatialGroupContext.Provider>;
+  return <SpatialGroupContext.Provider value={item}>{onActivate ? <ButtonItem {...props} label={plainName(buff)} face={face} rows={rows} spoken={spoken} /> : <PictureItem {...props} face={face} rows={rows} spoken={spoken} />}</SpatialGroupContext.Provider>;
 }
 
 /** The "+3" chip and the tag that lists what it holds. */
@@ -183,9 +186,10 @@ function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barI
  */
 function SpatialBuffBar<T = unknown>({
   id,
+  ref,
   buffs,
   onExpire,
-  onSelect,
+  onActivate,
   max,
   size = "md",
   orientation = "horizontal",
@@ -238,10 +242,10 @@ function SpatialBuffBar<T = unknown>({
   };
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={barId}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={barId}>
       <SpatialGroupContext.Provider value={list}>
         {shown.map((b, i) => (
-          <BuffItem key={b.id} barId={barId} buff={b as SpatialBuff} now={now} total={totals.current.get(buffKey(b)) ?? 1} side={places.side} labels={labels} onSelect={onSelect as ((buff: SpatialBuff) => void) | undefined} at={centre(i)} material={material} />
+          <BuffItem key={b.id} barId={barId} buff={b as SpatialBuff} now={now} total={totals.current.get(buffKey(b)) ?? 1} side={places.side} labels={labels} onActivate={onActivate as ((buff: SpatialBuff) => void) | undefined} at={centre(i)} material={material} />
         ))}
         {hidden.length > 0 && <OverflowItem barId={barId} hidden={hidden as SpatialBuff[]} now={now} side={places.side} labels={labels} at={centre(shown.length)} material={material} />}
       </SpatialGroupContext.Provider>
