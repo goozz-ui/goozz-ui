@@ -30,7 +30,7 @@ values come later, and check the existing screens afterwards.
 More components: `npx shadcn@latest add goozz-ui/goozz-ui/<name>` (for example `game-shell`, `inventory`,
 `knob`, `gauge`, `sound`, `sonner`, `tooltip`, `spatial-button`). `get_install_command` of the MCP server builds it.
 
-## Path B: npm package (React 18 or 19, Tailwind optional)
+## Path B: npm package (React 19, Tailwind optional)
 
 Install `@goozz-ui/ui`, then in the root entry file (Vite `src/main.tsx`, Next.js App Router `app/layout.tsx`,
 Pages Router `pages/_app.tsx`, Remix / React Router `app/root.tsx`):

@@ -9,7 +9,7 @@ export type InstallPath = { id: string; who: string; how: string; docs: { to: st
 /** The install paths, as short commands. `ns` is the registry namespace (REGISTRY_NAMESPACE of content.ts). */
 export const installPaths = (ns: string): InstallPath[] => [
   { id: "agent", who: "Any project, with an AI coding agent", how: "Paste the one-prompt setup below. The agent reads llms.txt, picks a path and installs.", docs: { to: "/docs/installation#agent-prompt", label: "Agent prompt" } },
-  { id: "npm", who: "React 18 or 19 (Vite, Next.js, Remix), no Tailwind needed", how: "npm install @goozz-ui/ui", docs: { to: "/docs/installation#npm", label: "npm package" } },
+  { id: "npm", who: "React 19 (Vite, Next.js, Remix), no Tailwind needed", how: "npm install @goozz-ui/ui", docs: { to: "/docs/installation#npm", label: "npm package" } },
   { id: "shadcn", who: "A shadcn/ui project with Tailwind CSS v4", how: `npx shadcn@latest add ${ns}/goozz-theme ${ns}/button`, docs: { to: "/docs/installation#shadcn", label: "shadcn registry" } },
   { id: "css", who: "Vue, Svelte, plain HTML", how: `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />`, docs: { to: "/docs/installation#css", label: "CSS only" } },
   { id: "icons", who: "Icons only, or moving off lucide-react", how: "npm install @goozz-ui/icons", docs: { to: "/docs/icons", label: "Goozz Icons" } },

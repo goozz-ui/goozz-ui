@@ -87,7 +87,7 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
 
 2. Pick exactly one path and say which and why. If React is older than 18, stop and tell the user.
    - A. shadcn registry: components.json exists AND Tailwind CSS v4 is used. The source is copied into the repo.
-   - B. npm package: React 18 or 19, every other React case (no Tailwind, Tailwind v3, or no components.json).
+   - B. npm package: React 19, every other React case (no Tailwind, Tailwind v3, or no components.json).
    - C. CSS only: no React (Vue, Svelte, plain HTML, server templates). Goozz Spatial (3D / VR / AR) needs React, so use A or B for it.
 
 3. Install. Never overwrite a file that differs from the registry or package version: do not pass --overwrite or answer yes to an overwrite prompt. On a conflict, stop and ask.

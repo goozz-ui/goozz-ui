@@ -87,7 +87,7 @@ export function factsMarkdown(f) {
 - What it is: ${f.what}
 - Packages: ${f.packages.map((p) => `${pkg(p)} (${p.role})`).join("; ")}. Current versions, read from each package.json at build time.
 - Size: ${plural(f.components, "component")} (${f.core} core UI and simulation, ${f.gameKit} Game Kit, ${f.spatial} Goozz Spatial for 3D / VR / AR), ${plural(f.icons, "icon")}, ${plural(f.palettes.length, "palette")} (${f.palettes.join(", ")}), ${plural(f.materials.length, "material")} (${f.materials.join(", ")}), ${plural(f.guides, "guide page")}, ${plural(f.storeItems, "store item")} on ${plural(f.shelves, "shelf", "shelves")}.
-- Requires: React 18 or 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers \`three\` (r159+), \`@react-three/fiber\` v9 and \`@react-three/xr\` v6.
+- Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers \`three\` (r159+), \`@react-three/fiber\` v9 and \`@react-three/xr\` v6.
 - Install: \`npm install @goozz-ui/ui\`, then import \`@goozz-ui/ui/fonts.css\` and \`@goozz-ui/ui/styles.css\` once; the shadcn registry and CSS-only paths are in the [installation guide](${f.site}/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
 - Key links: [docs](${f.site}/docs.md), [llms-full.txt](${f.site}/llms-full.txt), [store](${f.site}${f.playBase}.md) (and its [catalog.json](${f.site}${f.playBase}/catalog.json)), [registry](${f.site}/r/registry.json), [source](${f.repo}).`;

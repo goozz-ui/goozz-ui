@@ -41,6 +41,5 @@ jobs:
       - run: pnpm build:package
       - run: node scripts/api-snapshot.mjs
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
-      - run: node scripts/consumer-check.mjs 18 --controls
       - run: node scripts/consumer-check.mjs 19 --controls --next
       - run: node scripts/mcp-package-check.mjs

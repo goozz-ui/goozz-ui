@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "../content";
 
 export const doc: ComponentDoc = {
-  slug: "purchase-dialog", title: "Purchase Dialog", file: "purchase-dialog", extraFiles: ["economy-core", "game-core", "dialog", "glyphs", "button"], dependencies: ["radix-ui", "class-variance-authority"],
+  slug: "purchase-dialog", title: "Purchase Dialog", file: "purchase-dialog", extraFiles: ["economy-core", "game-core", "dialog", "glyphs", "button", "lib/controllable"], dependencies: ["radix-ui", "class-variance-authority"],
   description: "The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and \"Balance 1,250 → 1,130\" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says \"Need 70 more Coins\" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.",
   examples: [
     { id: "purchase-dialog-demo", description: "Five items: a cheap lantern, a teapot you cannot afford (it shows Get more), a seed bundle with a stepper, a real-money gem pack, and a free gift. `onConfirm` returns a Promise that resolves after 800 ms and the CurrencyBar updates." },

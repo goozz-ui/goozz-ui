@@ -27,7 +27,6 @@ run("pnpm contrast");
 run("pnpm test");
 run("pnpm build:package"); // builds @goozz-ui/icons first (pnpm build:icons), then the kit
 run("node scripts/api-snapshot.mjs");
-run("node scripts/consumer-check.mjs 18");
 run("node scripts/consumer-check.mjs 19");
 run("pnpm build"); // also refreshes packages/goozz-ui-mcp/data.json
 run("node scripts/mcp-package-check.mjs");
