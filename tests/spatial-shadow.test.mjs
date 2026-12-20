@@ -346,7 +346,7 @@ test("what the recipe gives is what the 2D rules list, piece by piece", () => {
   };
   assert.deepEqual(listed(".gz-button"), ["rim", "bevel"]);
   assert.deepEqual(listed('.gz-button[data-force="active"]'), ["well"]);
-  assert.ok(!/\binset/.test(rule(components, '.gz-button:disabled:not([data-loading="true"]):not([data-pending="true"])')), ".gz-button:disabled has no inset shadow");
+  assert.ok(!/\binset/.test(rule(components, '.gz-button:disabled:not([data-pending="true"])')), ".gz-button:disabled has no inset shadow");
   assert.deepEqual(listed(".gz-input"), ["well"]);
   assert.deepEqual(listed(".gz-switch"), ["well"]);
   assert.deepEqual(listed(".gz-slider__track"), ["well"]);

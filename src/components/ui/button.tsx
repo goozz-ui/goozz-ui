@@ -8,6 +8,7 @@ const buttonVariants = cva("gz-button", {
   variants: {
     variant: {
       default: "gz-button--primary",
+      primary: "gz-button--primary",
       secondary: "gz-button--secondary",
       success: "gz-button--success",
       reward: "gz-button--reward",
@@ -17,6 +18,7 @@ const buttonVariants = cva("gz-button", {
     },
     size: {
       default: "",
+      md: "",
       sm: "gz-button--sm",
       lg: "gz-button--lg",
       icon: "gz-button--icon",
@@ -30,8 +32,6 @@ type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     /** Shows a spinner and blocks clicks while true. */
-    loading?: boolean;
-    /** Alias for `loading` (shared across simulation/game controls). */
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
@@ -44,10 +44,10 @@ function blockActivation(event: React.SyntheticEvent) {
   event.stopPropagation();
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
   const Comp = asChild ? Slot.Root : "button";
   const sfx = useOptionalGoozzSound();
-  const busy = loading || pending;
+  const busy = pending;
   const blocked = disabled || busy;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -61,7 +61,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   return (
     <Comp ref={ref}
       data-slot="button"
-      data-loading={busy || undefined}
       data-pending={busy || undefined}
       data-error={hasError || undefined}
       aria-busy={busy || undefined}
@@ -97,3 +96,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 });
 
 export { Button, buttonVariants };
+export type { ButtonProps };

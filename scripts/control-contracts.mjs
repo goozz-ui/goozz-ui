@@ -21,7 +21,7 @@ export async function controls(root) {
         <Textarea aria-label="Notes" defaultValue="Original" ref={note} />
         <Input aria-label="Locked" readOnly value="Fixed" />
         <Button ref={button} onClick={()=>field.current.focus()}>Edit</Button>
-        <Button loading onClick={()=>set("blocked")}>Loading</Button>
+        <Button pending onClick={()=>set("blocked")}>Loading</Button>
         <Button asChild disabled><a href="#bad">Disabled</a></Button>
         <Dialog>
           <DialogTrigger asChild><Button>Details</Button></DialogTrigger>

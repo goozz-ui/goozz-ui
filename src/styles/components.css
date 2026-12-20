@@ -162,8 +162,8 @@
   /* disabled: the same shape, switched off. It sinks toward the surface it sits on: the face is mostly the sunken surface with a
      trace of its variant, the text is muted, the glow and the wall's contrast are gone. Quieter than any enabled neighbour on a
      light or a dark palette (dimming the variant face alone left a bright reward face on Lantern louder than an enabled outline). */
-  .gz-button:disabled:not([data-loading="true"]):not([data-pending="true"]),
-  .gz-button[aria-disabled="true"]:not([data-loading="true"]):not([data-pending="true"]) {
+  .gz-button:disabled:not([data-pending="true"]),
+  .gz-button[aria-disabled="true"]:not([data-pending="true"]) {
     --glow: transparent;
     --lift: var(--gz-depth-lift-sm);
     border-color: color-mix(in srgb, var(--gz-outline) 40%, var(--gz-surface-sunken));
@@ -174,8 +174,7 @@
     cursor: not-allowed;
     box-shadow: 0 var(--lift) 0 color-mix(in srgb, var(--gz-outline) 30%, var(--gz-surface-sunken));
   }
-  .gz-button:disabled:not([data-loading="true"]):not([data-pending="true"])::before { display: none; }
-  .gz-button[data-loading="true"],
+  .gz-button:disabled:not([data-pending="true"])::before { display: none; }
   .gz-button[data-pending="true"] {
     --lift: calc(var(--gz-depth-lift) - var(--gz-feedback-pending-drop));
     translate: 0 var(--gz-feedback-pending-drop);
@@ -212,7 +211,7 @@
   .gz-button--ghost[data-force="active"] { background: color-mix(in srgb, var(--gz-secondary) 75%, transparent); translate: 0 1px; scale: 1; box-shadow: var(--gz-shadow-well); }
   .gz-button--ghost:disabled,
   .gz-button.gz-button--ghost[aria-disabled="true"],
-  .gz-button.gz-button--ghost:disabled:not([data-loading="true"]):not([data-pending="true"]) { background: transparent; border-color: transparent; box-shadow: none; filter: none; }
+  .gz-button.gz-button--ghost:disabled:not([data-pending="true"]) { background: transparent; border-color: transparent; box-shadow: none; filter: none; }
 
   .gz-button--sm { --lift: var(--gz-depth-lift-sm); min-height: var(--gz-size-control-sm); margin-bottom: calc(var(--gz-depth-lift-sm) + 3px); padding: 0 var(--gz-space-3); font-size: var(--gz-font-size-sm); border-radius: var(--gz-radius-sm); }
   .gz-button--sm:hover:not(:disabled) { --lift: calc(var(--gz-depth-lift-sm) + 2px); }
@@ -303,6 +302,8 @@
   }
   .gz-checkbox svg { width: 18px; height: 18px; animation: gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce); }
   .gz-checkbox:disabled { opacity: 0.55; cursor: not-allowed; }
+  .gz-checkbox[data-pending="true"] { opacity: 1; cursor: progress; filter: saturate(0.85); }
+  .gz-checkbox[data-error="true"] { border-color: var(--gz-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent); animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1; }
 
   /* ---------- Card ---------- */
   .gz-card {
@@ -1055,6 +1056,8 @@
     cursor: pointer;
   }
   .gz-radio:disabled { opacity: 0.55; cursor: not-allowed; }
+  .gz-radio[data-pending="true"] { opacity: 1; cursor: progress; filter: saturate(0.85); }
+  .gz-radio[data-error="true"] { border-color: var(--gz-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent); animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1; }
   .gz-radio__dot {
     display: block;
     width: 16px;
@@ -1094,6 +1097,8 @@
   .gz-toggle:hover { translate: 0 -3px; box-shadow: var(--gz-shadow-rim), 0 5px 0 var(--gz-outline); }
   .gz-toggle[data-state="on"] { background: var(--gz-shadow-plastic), var(--gz-reward); color: var(--gz-reward-text); box-shadow: var(--gz-shadow-well), 0 1px 0 var(--gz-outline); translate: 0 1px; }
   .gz-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+  .gz-toggle[data-pending="true"] { opacity: 1; cursor: progress; filter: saturate(0.85); }
+  .gz-toggle[data-error="true"] { border-color: var(--gz-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent); animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1; }
   .gz-toggle svg, .gz-toggle img { width: 20px; height: 20px; object-fit: contain; }
 
   /* ---------- Accordion: stacked boards, the open one unfolds ---------- */

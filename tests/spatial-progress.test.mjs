@@ -150,9 +150,9 @@ test("the value fills the bar as the 2D component fills it", () => {
     "const pct = Math.min(100, Math.max(0, ((value ?? 0) / max) * 100));",
     "data-complete={!pending && pct >= 100 ? true : undefined}",
     "data-pending={pending || undefined}",
-    "data-error={error || undefined}",
+    "data-error={hasError || undefined}",
     "aria-busy={pending || undefined}",
-    "aria-invalid={error || undefined}",
+    "aria-invalid={hasError || undefined}",
     "value={pending ? null : value == null ? value : Math.min(max, Math.max(0, value))}",
     "style={pending ? undefined : { transform: `translateX(-${100 - pct}%)` }}",
   ]) {

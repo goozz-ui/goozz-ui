@@ -2,11 +2,11 @@ import * as React from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
-function Avatar({ className, size = "default", ...props }: React.ComponentProps<typeof AvatarPrimitive.Root> & { size?: "sm" | "default" | "lg" }) {
+function Avatar({ className, size = "default", ...props }: React.ComponentProps<typeof AvatarPrimitive.Root> & { size?: "sm" | "md" | "default" | "lg" }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
-      className={cn("gz-avatar", size !== "default" && `gz-avatar--${size}`, className)}
+      className={cn("gz-avatar", size !== "default" && size !== "md" && `gz-avatar--${size}`, className)}
       {...props}
     />
   );
