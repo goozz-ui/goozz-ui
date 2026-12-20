@@ -45,10 +45,12 @@ export default function Products({ path }: { path: string }) {
         </section>
 
         <section id="try" className="home-section kit-try-section">
-          <div className="home-section__head">
-            <p className="home-kit__eyebrow">{business ? "Interactive workspace" : "Live demo"}</p>
-            <h2 className="home-h2">{business ? "Business Studio" : product.demo}</h2>
-          </div>
+          {business && (
+            <div className="home-section__head">
+              <p className="home-kit__eyebrow">Interactive workspace</p>
+              <h2 className="home-h2">Business Studio</h2>
+            </div>
+          )}
           <div className="home-uses">
             {business ? <BusinessStudio /> : path === "/core-ui" ? <UseApp /> : path === "/game-kit" ? <UseGame /> : <><Use3d /><UseXr /></>}
           </div>

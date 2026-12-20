@@ -20,7 +20,10 @@ export function GameUi() {
       <h1 className="doc-h1">Goozz Game Kit</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">Game Kit</Badge>
-        <Badge variant="outline">{reference.length} component guides · {blocks.length} full screens · {PLAYABLE_GAMES.length} playable games · 3D / VR / AR Spatial ready</Badge>
+        <Badge variant="outline">{reference.length} component guides</Badge>
+        <Badge variant="outline">{blocks.length} full screens</Badge>
+        <Badge variant="outline">{PLAYABLE_GAMES.length} playable games</Badge>
+        <Badge variant="outline">3D / VR / AR Spatial</Badge>
       </div>
       <p className="doc-lead">
         Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives.

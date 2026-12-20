@@ -12,7 +12,7 @@ export const doc: ComponentDoc = {
   "examples": [
     {
       "id": "game-input-demo",
-      "description": "Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement."
+      "description": "Drag the virtual joystick, press the D-pad, tap/hold/swipe Action, or click any key binding to remap it."
     }
   ],
   "usage": "import { DPad } from \"@/components/ui/game-input\"\n\n<DPad onDirection={direction => console.log(direction)} />",

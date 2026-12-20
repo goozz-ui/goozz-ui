@@ -15,7 +15,7 @@ export const doc: ComponentDoc = {
   "examples": [
     {
       "id": "game-combat-demo",
-      "description": "Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX."
+      "description": "Try boss phases, vitals, ammo reload, cooldowns, critical floating damage, combat log and KO respawn."
     }
   ],
   "usage": "import { HealthBar } from \"@/components/ui/game-combat\"\n\n<HealthBar value={65} max={100} />",
