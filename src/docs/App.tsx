@@ -12,6 +12,7 @@ const Products = lazy(() => import("./pages/Products"));
 const Home = lazy(() => import("./pages/Home").then((m) => ({ default: m.Home })));
 const Introduction = lazy(() => import("./pages/Introduction").then((m) => ({ default: m.Introduction })));
 const Installation = lazy(() => import("./pages/Installation").then((m) => ({ default: m.Installation })));
+const Migration = lazy(() => import("./pages/Migration").then((m) => ({ default: m.Migration })));
 const Palettes = lazy(() => import("./pages/Palettes").then((m) => ({ default: m.Palettes })));
 const Motion = lazy(() => import("./pages/Motion").then((m) => ({ default: m.Motion })));
 const Materials = lazy(() => import("./pages/Materials").then((m) => ({ default: m.Materials })));
@@ -62,6 +63,7 @@ function DocContent({ path }: { path: string }) {
   switch (path) {
     case "/docs": return <Introduction />;
     case "/docs/installation": return <Installation />;
+    case "/docs/migration": return <Migration />;
     case "/docs/palettes": return <Palettes onPick={setPalette} />;
     case "/docs/motion": return <Motion />;
     case "/docs/materials": return <Materials />;

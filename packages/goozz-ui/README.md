@@ -345,7 +345,7 @@ set --gz-index on each child, starting at zero. The delay caps at step 8.
 
 ## Compatibility and CLI
 
-Use matching React and React DOM 19. Spatial also needs Fiber 9 and XR 6. Upgrading from 0.31: 0.32 renames props with no aliases, see the [migration table](https://github.com/goozz-ui/goozz-ui/blob/main/CHANGELOG.md). In the Next App Router, place interactive components in a client module and import styles once in the root layout.
+Use matching React and React DOM 19. Spatial also needs Fiber 9 and XR 6. Upgrading from an older version: see the [migration guide](https://www.goozz.io/docs/migration) (0.32 renames props with no aliases; 0.33 moves DataTable to TanStack Table 9). In the Next App Router, place interactive components in a client module and import styles once in the root layout.
 
 Run these from a React project. Use the package manager that owns the lockfile.
 
