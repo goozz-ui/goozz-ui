@@ -8,7 +8,7 @@ export default function GalleryCharacters() {
     <Gallery<Character>
       className="w-full"
       title="Villagers"
-      progressLabel="Met"
+      labels={{ progress: "Met" }}
       entries={FRIENDS}
       cardSize={120}
       renderDetail={(e) => e.data ? <CharacterInfo character={e.data} variant="compact" style={{ width: "100%", maxWidth: "none", margin: 0 }} /> : null}

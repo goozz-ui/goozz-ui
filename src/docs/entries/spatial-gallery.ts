@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D collection book: the shared game board with the head's found/total bar and the bag's own tools row over a grid of cards that scrolls, filters and opens into a dialog viewer that steps prev and next.",
   card: {
     what: "The kit's collection book in depth: the shared board, the found/total bar, the bag's tools over the grid of cards, and the dialog viewer that steps through what opens.",
-    props: "entries, groups, search, showProgress, cardSize, cardHeight, artScale, lockedName, openLocked, openId, onOpenChange",
+    props: "entries, groups, search, showProgress, cardSize, cardHeight, artScale, lockedName, openLocked, openId, onOpenIdChange",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -32,13 +32,13 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui
       search
       title="Collection"
       openId={openId}
-      onOpenChange={(id) => setOpenId(id)}
+      onOpenIdChange={(id) => setOpenId(id)}
     />
   </Canvas>
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
-    { name: "entries", type: "SpatialGalleryEntry[]", default: "", description: "The collection, in the order the grid and the viewer step through it. An entry carries name (and label for the search and the labels), icon (one <svg>) or image (a URL, contained in the art box), rarity, group (a tab's id), unlocked (false shows the silhouette and hides the caption and the badge), caption, description, badge, and data, handed back in onOpenChange." },
+    { name: "entries", type: "SpatialGalleryEntry[]", default: "", description: "The collection, in the order the grid and the viewer step through it. An entry carries name (and label for the search and the labels), icon (one <svg>) or image (a URL, contained in the art box), rarity, group (a tab's id), unlocked (false shows the silhouette and hides the caption and the badge), caption, description, badge, and data, handed back in onOpenIdChange." },
     { name: "groups, allLabel", type: "{ id, label }[], string", default: "", description: "Tabs to filter the grid by, an \"All\" one before them — the 2D GalleryGroup and allLabel. The tabs are the bag's own row: .gz-inventory__tab in its tray, the chosen one the dome of the kit." },
     { name: "search", type: "boolean | string", default: "", description: "The search field of the kit's own SpatialInput (true gives the 2D placeholder, \"Search…\"). It looks in the found entries' plain names, trimmed and caseless, as the 2D query does — a locked entry is never found by it." },
     { name: "showProgress, progressLabel", type: "boolean, string", default: "true, \"Found\"", description: "The found/total bar of the head (.gz-gallery__progress): its label in the muted ink and the track of .gz-statbar filling in --gz-reward to found over total, on the rule's own slow bounce. On the mirror it is the meter it is, under the 2D aria-label's words (\"3 of 8 found\")." },
@@ -46,13 +46,14 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui
     { name: "cardHeight", type: "number", default: "the tallest of the row", description: "A fixed card height in design px (--card-h); by default every row stands as tall as its tallest card, as grid-auto-rows: 1fr evens them." },
     { name: "artScale", type: "number", default: "0.74", description: "The art as a share of the card's inner width (--art), a square." },
     { name: "lockedName, openLocked", type: "string, boolean", default: "\"???\", false", description: "The name shown for locked entries, and whether the silhouettes open at all (their label then says \"Not found yet\" without \", locked\"). A locked card's art stands dark in brightness(0) — for an image, with its 28% of itself in the one filter the canvas takes." },
-    { name: "openId, defaultOpenId, onOpenChange", type: "string | null, string | null, (id, entry) => void", default: "uncontrolled", description: "The entry the viewer shows (controlled; null closes it), and what opening a card or stepping prev and next lands on — the id and the entry, as the 2D onOpenChange is." },
+    { name: "openId, defaultOpenId, onOpenIdChange", type: "string | null, string | null, (id, entry) => void", default: "uncontrolled", description: "The entry the viewer shows (controlled; null closes it), and what opening a card or stepping prev and next lands on — the id and the entry, as the 2D onOpenIdChange is." },
     { name: "emptyText", type: "string", default: '"Nothing here yet"', description: "The muted line where the grid would stand, when a filter or an empty collection leaves nothing — the rule .gz-inventory__empty says." },
     { name: "title, label", type: "string, string", default: "", description: "The board's title in the head at its own size, and the accessible name of the board (the title, or \"Gallery\")." },
     { name: "height", type: "number", default: "all the rows", description: "Height of the grid's window in design px, when the board is given one shorter than its rows: the rows scroll and the scrollbar stands at the window's inner edge, outside the rule's padding." },
     { name: "width", type: "number", default: "four columns of --card", description: "Width of the board in design px; the columns fill what it gives them." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the raised board and cards on their outline walls. Liquid Glass: the board is the glass board the rule makes of it, the unlocked cards the glass face on the rim and the float, the tools and the track frosted as glass.css says." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the board stands, turned and sized." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The board's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The grid is a list (PLAYBOOK section 4): a SpatialList of rows of cards in a SpatialScroller on the board, from the first row, whatever the length — the cellar's twenty-eight jars cost what their window shows. The window is the grid's own, inside the rule's --gz-space-4 of padding, and the scrollbar stands at the window's inner edge. By default the window is as tall as the rows and never scrolls, as the 2D board grows with its content; the `height` prop is the board given a shorter window. A filter or a search re-lays the rows, as the 2D visible does.",

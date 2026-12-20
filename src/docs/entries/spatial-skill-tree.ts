@@ -46,7 +46,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@goozz-ui/
     { name: "level", type: "number", default: "undefined", description: "The player's level, for requiresLevel." },
     { name: "allowRefund", type: "boolean", default: "false", description: "Shows Refund in the details, blocked while another learned node needs the node." },
     { name: "onReset", type: "() => void | boolean", default: "", description: "Shows Reset all (disabled with nothing learned). Returning false keeps the ranks." },
-    { name: "selected / defaultSelected", type: "string | null", default: "null", description: "The chosen node. selected is controlled." },
+    { name: "selectedId / defaultSelectedId", type: "string | null", default: "null", description: "The chosen node. selectedId is controlled." },
     { name: "onSelect", type: "(node | null) => void", default: "", description: "Called when the chosen node changes; null when the details close." },
     { name: "cellSize", type: "number", default: "88", description: "Design px between grid cells at zoom 1." },
     { name: "height", type: "number", default: "480", description: "Height of the stage, in design px." },
@@ -60,6 +60,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@goozz-ui/
     { name: "id", type: "string", default: "auto", description: "Stable id for SpatialA11yMirror." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass." },
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Carried: the grid and the node kinds (round, rounded and diamond faces, drawn with the rule's proportions), the lines lit by their prerequisite (a dashed line for requiresAny is not drawn dashed yet), the rank badge, the learnable and maxed rings, the rank rules and reachability of skill-tree-state.ts (the 2D functions, word for word), Learn and Rank up with their cost, Refund, Reset all, the points, the branches, the details (name, meta, rank, what it does, now and next, cost, what it needs), and the keys of the nodes: the arrows walk, Enter learns, Escape drops the choice.",

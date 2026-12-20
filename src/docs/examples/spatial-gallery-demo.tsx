@@ -150,7 +150,7 @@ export default function SpatialGalleryDemo() {
           openLocked={openLocked}
           openId={openId}
           viewerDistance={viewerDistance}
-          onOpenChange={(id) => {
+          onOpenIdChange={(id) => {
             setOpenId(id);
             setLog(id ? `Opened ${entries.find((entry) => entry.id === id)?.name ?? id}.` : "Closed the viewer.");
           }}
