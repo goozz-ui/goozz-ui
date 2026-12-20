@@ -17,6 +17,16 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/fundamentals",
+      "title": "Fundamentals",
+      "group": "Getting started"
+    },
+    {
+      "path": "/docs/studio",
+      "title": "Goozz Studio",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/benchmarks",
       "title": "Benchmarks",
       "group": "Getting started"
@@ -87,13 +97,33 @@
       "group": "Fonts"
     },
     {
+      "path": "/core-ui",
+      "title": "Core UI",
+      "group": "Playground"
+    },
+    {
+      "path": "/game-kit",
+      "title": "Game Kit",
+      "group": "Playground"
+    },
+    {
+      "path": "/3d-kit",
+      "title": "3D Kit",
+      "group": "Playground"
+    },
+    {
+      "path": "/business",
+      "title": "Goozz For Business",
+      "group": "Playground"
+    },
+    {
       "path": "/showcase",
       "title": "Library showcase",
       "group": "Playground"
     },
     {
       "path": "/playground",
-      "title": "Playground",
+      "title": "Play with Goozz",
       "group": "Playground"
     },
     {
@@ -129,6 +159,11 @@
     {
       "path": "/docs/components/slider",
       "title": "Slider",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/layout",
+      "title": "Layout",
       "group": "Components"
     },
     {
@@ -364,6 +399,26 @@
     {
       "path": "/docs/components/game-shell",
       "title": "Game Shell",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-economy",
+      "title": "Trading and season rewards",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-flow",
+      "title": "Game flow and multiplayer",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-combat",
+      "title": "Combat HUD",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-input",
+      "title": "Game controls",
       "group": "Components"
     },
     {
@@ -839,6 +894,16 @@
     {
       "path": "/docs/components/spatial-leaderboard",
       "title": "Spatial Leaderboard",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-floating-toolbar",
+      "title": "Spatial Floating Toolbar",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-dashboard",
+      "title": "Spatial Dashboard",
       "group": "Components"
     },
     {

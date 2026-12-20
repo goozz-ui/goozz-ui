@@ -1,3 +1,4 @@
+import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
@@ -86,17 +87,6 @@ type ItemCardProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
 
 const plain = (c: CardData<unknown>) => c.label ?? (typeof c.name === "string" ? c.name : c.id);
 
-function useReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-  React.useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(m.matches);
-    const on = () => setReduced(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return reduced;
-}
 
 /** One collectible card. */
 function ItemCard<T = unknown>({
@@ -156,7 +146,7 @@ function ItemCard<T = unknown>({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       {...(interactive
-        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": a11y,
+        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": !owned || flipped || card.label ? a11y : undefined,
             onClick: activate, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } } }
         : { role: "img", "aria-label": a11y })}
       {...props}

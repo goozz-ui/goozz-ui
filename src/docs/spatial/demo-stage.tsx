@@ -436,10 +436,10 @@ export function GoozzConsole() {
   return (
     <>
       <color attach="background" args={[colors.page]} />
-      <ambientLight intensity={0.78} />
+      <ambientLight intensity={0.54} />
       <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
-      <directionalLight position={[2.8, 4.2, 3.6]} intensity={1.15} castShadow />
-      <directionalLight position={[-2.4, 2.0, -2.0]} intensity={0.42} />
+      <directionalLight position={[2.8, 4.2, 3.6]} color="#fff1dd" intensity={1.42} castShadow />
+      <directionalLight position={[-2.4, 2.0, -2.0]} color="#d8eaff" intensity={0.68} />
       <mesh position={[0, 0.25, -0.06]} receiveShadow castShadow>
         <boxGeometry args={[2.15, 0.92, 0.14]} />
         <meshStandardMaterial color={colors.surface} roughness={0.55} />

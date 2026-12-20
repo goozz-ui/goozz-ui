@@ -6,21 +6,8 @@ import { useGoozzTime, useIsGoozzFrame } from "@/components/ui/goozz-frame";
 
 export type MomentProps = { at?: number; scale?: number };
 
-/** Reads `(prefers-reduced-motion: reduce)`, live. For a moment that must show something else (a fade) when motion is reduced. */
-export function useReducedMotion(): boolean {
-  // Hydrate the server snapshot first so visibility and inert attributes reconcile.
-  return React.useSyncExternalStore(subscribeMotion, readMotion, () => false);
-}
-
-function readMotion() {
-  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-}
-
-function subscribeMotion(onChange: () => void) {
-  const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  mq?.addEventListener("change", onChange);
-  return () => mq?.removeEventListener("change", onChange);
-}
+import { useReducedMotion } from "./motion";
+export { useReducedMotion } from "./motion";
 
 /**
  * The clock for one moment. `at` is the clock time in seconds at which the moment starts; the default 0 means the

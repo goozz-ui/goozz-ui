@@ -1,3 +1,4 @@
+import { NavIcon } from "../site/nav-icons";
 // The docs home: hero, materials (switched live), uses (app, game, 3D, AR/VR), Goozz Icons, install, proof, FAQ.
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,7 +10,8 @@ import { CommunityQuest } from "../site/CommunityQuest";
 import { faq } from "./home/faq";
 import { Hero } from "./home/Hero";
 import { IconsSection } from "./home/IconsSection";
-import { MaterialsSection } from "./home/MaterialsSection";
+import { products } from "../content";
+import { Link, withBase } from "../site/router";
 import { UsesSection } from "./home/UseSections";
 
 export { faq };
@@ -19,7 +21,7 @@ export function Home() {
     <TooltipProvider>
       <div className="home">
         <Hero />
-        <MaterialsSection />
+        <ProductShelf />
         <UsesSection />
         <IconsSection />
 
@@ -47,4 +49,14 @@ export function Home() {
       </div>
     </TooltipProvider>
   );
+}
+
+export function ProductShelf() {
+  return <nav className="kit-shelf kit-products" aria-label="Explore products">
+    {products.map(p => <Link key={p.path} to={p.path}>
+      {p.cover ? <img src={withBase(p.cover)} alt="" /> : <div className="kit-type" aria-hidden="true">Aa 0123</div>}
+      <strong><NavIcon name={p.icon} size={24}/> {p.title} →</strong>
+      <span>{p.focus}</span>
+    </Link>)}
+  </nav>;
 }

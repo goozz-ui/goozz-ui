@@ -317,7 +317,7 @@ test("a field is the .gz-input of the kit: its padding, its border, its height, 
   declares(components, ".gz-input:focus", "outline: none;", "border-color: var(--gz-text);", "background: var(--gz-surface-top);", "box-shadow: var(--gz-shadow-well);", "caret-color: var(--gz-text);");
   declares(components, ".gz-input::selection", "background: color-mix(in srgb, var(--gz-reward) 45%, transparent);");
   declares(components, ".gz-input::placeholder", "color: color-mix(in srgb, var(--gz-text-muted) 82%, var(--gz-surface));");
-  declares(components, ".gz-input[aria-invalid=\"true\"]", "border-color: var(--gz-danger);", "0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);", "animation: gz-shake 360ms var(--gz-motion-ease-out) 1;");
+  declares(components, ".gz-input[aria-invalid=\"true\"]", "border-color: var(--gz-danger);", "0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);", "animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;");
   declares(components, ".gz-input:disabled", "background: var(--gz-surface-sunken);", "color: var(--gz-text-muted);", "border-style: dashed;");
   declares(components, "textarea.gz-input", "min-height: 96px;");
   // The shares the rules keep, and the tokens they are written with, are the ones the field paints with.

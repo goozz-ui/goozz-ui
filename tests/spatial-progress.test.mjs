@@ -56,14 +56,14 @@ test("the numbers are the ones .gz-progress is drawn with, in plastic and under 
     "border-radius: inherit",
     "box-shadow: 2px 0 0 var(--gz-outline)",
     "transition: transform var(--gz-motion-slow) var(--gz-motion-ease-bounce)",
-    "animation: gz-stripes 900ms linear infinite",
+    "animation: gz-stripes var(--gz-motion-stripes) linear infinite",
   );
   plastic.declares(".gz-progress--success .gz-progress__fill", "--fill: var(--gz-success-bright)");
   plastic.declares(".gz-progress--primary .gz-progress__fill", "--fill: var(--gz-primary)");
   plastic.declares(".gz-progress--danger .gz-progress__fill", "--fill: var(--gz-danger)");
   plastic.declares(".gz-progress--sm", "height: 14px", "border-width: var(--gz-border-thin)");
-  plastic.declares(".gz-progress[data-complete=\"true\"] .gz-progress__fill", "animation: gz-stripes 900ms linear infinite, gz-glint 1.4s ease-in-out infinite");
-  plastic.declares(".gz-progress[data-pending=\"true\"] .gz-progress__fill", "width: 45%", "animation: gz-stripes 700ms linear infinite, gz-indeterminate 1.4s var(--gz-motion-ease-out) infinite");
+  plastic.declares(".gz-progress[data-complete=\"true\"] .gz-progress__fill", "animation: gz-stripes var(--gz-motion-stripes) linear infinite, gz-glint var(--gz-motion-sweep) ease-in-out infinite");
+  plastic.declares(".gz-progress[data-pending=\"true\"] .gz-progress__fill", "width: 45%", "animation: gz-stripes var(--gz-motion-pending) linear infinite, gz-indeterminate var(--gz-motion-sweep) var(--gz-motion-ease-out) infinite");
   plastic.declares(
     ".gz-progress[data-error=\"true\"]",
     "border-color: var(--gz-danger)",

@@ -9,6 +9,7 @@ import { SPATIAL_TOKEN_DEFAULTS, type SpatialTokens } from "./tokens";
 
 /** The @keyframes of components.css; a name glass.css defines again is kept for each material apart. */
 export const KIT_KEYFRAMES: Record<string, string | { plastic: string; glass: string }> = {
+  "gz-game-flight": "@keyframes gz-game-flight { to { translate:var(--gz-game-flight-x,24px) var(--gz-game-flight-y,-32px);opacity:0; } }",
   "gz-ach-pop": "@keyframes gz-ach-pop { 0% { opacity: 0; scale: 0.2; rotate: -40deg; } 55% { opacity: 1; scale: 1.28; rotate: 12deg; } 78% { scale: 0.94; rotate: -4deg; } 100% { scale: 1; rotate: 0deg; } }",
   "gz-bob": "@keyframes gz-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }",
   "gz-bounce-in": "@keyframes gz-bounce-in { 0% { opacity: 0; scale: 0.7; } 55% { opacity: 1; scale: 1.05; } 75% { scale: 0.98; } 100% { scale: 1; } }",

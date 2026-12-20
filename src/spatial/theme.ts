@@ -146,7 +146,7 @@ function observe() {
   const obs = new MutationObserver(refresh);
   obs.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["data-palette", "data-theme", "data-material", "data-font", "style", "class"],
+    attributeFilter: ["data-motion-profile", "data-palette", "data-theme", "data-material", "data-font", "style", "class"],
   });
   const mqls =
     typeof window !== "undefined" && window.matchMedia

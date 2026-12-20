@@ -193,7 +193,7 @@ export function Materials() {
   return (
     <article>
       <h1 className="doc-h1">Materials</h1>
-      <p className="doc-lead">Four materials, one set of components: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.</p>
+      <p className="doc-lead">Choose a finish for your web app: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.</p>
 
       <nav className="doc-material__jump" aria-label="Materials">
         {PANELS.map((p) => (

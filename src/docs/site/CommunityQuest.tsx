@@ -84,7 +84,7 @@ function StatTile({ icon, label, value, children }: { icon: string; label: strin
 function invite() {
   const done = () => toast.success("Link copied", { description: "Thanks for bringing a friend to the village!" });
   if (navigator.share) {
-    navigator.share({ title: "Goozz UI", text: "Chunky, toy-like React components you can press, in 2D, 3D, VR and AR.", url: SITE_URL }).catch(() => {});
+    navigator.share({ title: "Goozz UI", text: "Tactile React components you can press, in 2D, 3D, VR and AR.", url: SITE_URL }).catch(() => {});
     return;
   }
   navigator.clipboard?.writeText(SITE_URL).then(done, () => toast.error("Could not copy the link"));

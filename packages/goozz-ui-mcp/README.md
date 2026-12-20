@@ -15,7 +15,7 @@ component docs, install commands, design tokens and palettes, offline and matche
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, studio, benchmarks, fundamentals, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example, source |
 
 **Tools**
@@ -74,10 +74,13 @@ Claude Desktop, Cursor, VS Code and other clients (`mcpServers` / `servers` conf
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only filesystem. Mount Goozz UI next to your project:
 
 ```bash
+# Linux with FUSE 3, terminal 1
 npm install -g @goozz-ui/mcp
 mkdir -p /tmp/goozz
 mcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp
 
+# Terminal 2, after the mount is ready
+cat /tmp/goozz/resources/goozz-ui/index.json
 ls /tmp/goozz/resources/goozz-ui/components        # button.md, quest-log.md, …
 ls /tmp/goozz/resources/goozz-ui/guides            # materials.md, game-ui.md, …
 cat /tmp/goozz/resources/goozz-ui/components/sheet.md
@@ -95,3 +98,9 @@ With other servers: `mcpfs-fusefs mount /tmp/mcp --server goozz stdio:// --comma
 ## License
 
 MIT
+
+### Offline compatibility checks
+
+Read `goozz-ui://index.json` before generating code. Compare `uiVersion` with the installed UI package. Use `peers` for 2D and `spatialPeers` for Spatial. Each entry lists the URI, MIME type, UTF-8 byte count and relative path for a single-server mount. The tools array lists read-only commands under tools/. Remount after upgrading to refresh discovery.
+
+Run `node scripts/mcp-package-check.mjs` to verify the npm archive in an isolated project. In a source checkout, install the server dependencies and run `node --test tests/mcp.test.mjs` for stdio coverage. On Linux with FUSE 3 and mcpfs-fusefs, run `bash scripts/mcpfs-check.sh` to read every indexed file, invoke tools and unmount.

@@ -57,7 +57,7 @@ function Stage({ cam, tilt = 1, className, style, children, ...props }: StagePro
   const t = tiltOf(cam, tilt);
   return (
     <ParallaxContext.Provider value={cam}>
-      <div data-slot="parallax-scene" className={cn("gz-parallax", className)} style={style} {...props}>
+      <div data-slot="parallax-scene" role="group" className={cn("gz-parallax", className)} style={style} {...props}>
         <div className="gz-parallax__stage">
           <div className="gz-parallax__tilt" style={{ rotate: `1 0 0 ${t.rx.toFixed(3)}deg`, scale: t.cover.toFixed(4) }}>
             <div className="gz-parallax__tilt" style={{ rotate: `0 1 0 ${t.ry.toFixed(3)}deg` }}>

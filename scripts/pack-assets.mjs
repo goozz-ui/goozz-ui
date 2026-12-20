@@ -1,6 +1,6 @@
 // Copies the non-JS assets into packages/goozz-ui/dist and checks the package layout.
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,7 +26,11 @@ writeFileSync(join(dist, "fonts.css"), `/* Goozz Sans (SIL OFL 1.1, fonts/OFL-Go
 ${fontFamilies.flatMap(([family, file]) => fontStyles.map(([n, w, it]) => `@font-face { font-family: "${family}"; src: url("./fonts/${file}-${n}.woff2") format("woff2"); font-weight: ${w}; font-style: ${it ? "italic" : "normal"}; font-display: swap; }`)).join("\n")}
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
-for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "goozz.css", "fonts.css", "fonts/GoozzSansText-Regular.woff2", "fonts/GoozzSansDisplay-Regular.woff2", "fonts/GoozzPaper-Regular.woff2", "fonts/GoozzSansText-Italic.woff2", "fonts/GoozzSansDisplay-BoldItalic.woff2", "fonts/GoozzPaper-Italic.woff2", "fonts/OFL.txt", "fonts/OFL-GoozzSans.txt", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
+copyFileSync(join(root, "node_modules/three/LICENSE"), join(dist, "atelier/THREE-LICENSE.txt"));
+copyFileSync(join(root, "LICENSE"), join(dist, "atelier/LICENSE"));
+copyFileSync(join(root, "examples/atelier/textures/README.md"), join(dist, "atelier/ASSETS.md"));
+copyFileSync(join(root, "src/fonts/OFL-GoozzSans.txt"), join(dist, "atelier/OFL-GoozzSans.txt"));
+for (const f of ["atelier/index.html", "index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "goozz.css", "fonts.css", "fonts/GoozzSansText-Regular.woff2", "fonts/GoozzSansDisplay-Regular.woff2", "fonts/GoozzPaper-Regular.woff2", "fonts/GoozzSansText-Italic.woff2", "fonts/GoozzSansDisplay-BoldItalic.woff2", "fonts/GoozzPaper-Italic.woff2", "fonts/OFL.txt", "fonts/OFL-GoozzSans.txt", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
   if (!existsSync(join(dist, f))) throw new Error(`missing dist/${f}`);
 }
 const rootEntry = readFileSync(join(dist, "index.js"), "utf8");
@@ -39,3 +43,20 @@ for (const f of readdirSync(join(dist, "paper")).filter((f) => f.endsWith(".js")
 }
 if (rootEntry.includes("./paper/")) throw new Error("dist/index.js must not import ./paper/ (paper is its own entry: @goozz-ui/ui/paper)");
 console.log("package assets ready in packages/goozz-ui/dist");
+
+// tsc preserves source aliases. Consumers resolve from the published declaration tree.
+const declarations = join(dist, "types");
+for (const file of readdirSync(declarations, { recursive: true })) {
+  if (!file.endsWith(".d.ts")) continue;
+  const path = join(declarations, file);
+  const prefix = relative(dirname(path), declarations).split(sep).join("/") || ".";
+  const source = readFileSync(path, "utf8");
+  const output = source.replace(/((?:from\s+|import\s*\(?\s*)["'])@\//g, "$1" + prefix + "/")
+    .replaceAll('"../tokens/tokens.json"', '"' + prefix + '/../tokens.json"');
+  if (output !== source) writeFileSync(path, output);
+}
+
+// Resolve side-effect style imports in strict consumers without ambient Vite types.
+for (const file of ["styles.css", "goozz.css", "fonts.css", "paper.css"]) {
+  writeFileSync(join(dist, file + ".d.ts"), "export {};\n");
+}

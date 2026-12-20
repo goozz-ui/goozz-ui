@@ -18,10 +18,22 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm benchmark
         env:
           BENCH_MACHINE: GitHub Actions
+      - run: node scripts/component-audit.mjs
+      - run: node scripts/component-audit.mjs --rtl
+      - run: pnpm quality
+        env:
+          GOOZZ_SHOTS: "1"
+      - run: GOOZZ_BROWSER=firefox GOOZZ_SHOTS=1 node tests/integration/marketing.browser.mjs
+      - run: GOOZZ_BROWSER=webkit GOOZZ_SHOTS=1 node tests/integration/marketing.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-lab
+          path: quality-output/
       - uses: actions/upload-artifact@v4
         if: always()
         with:

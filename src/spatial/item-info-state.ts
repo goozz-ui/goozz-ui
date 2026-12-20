@@ -178,7 +178,7 @@ export const ITEMINFO_RARITY_CHIP = {
  */
 export const ITEMINFO_DELTA = {
   ink: "var(--gz-danger-ink)",
-  good: "var(--gz-success-text-on-surface, var(--gz-success))",
+  good: "color-mix(in srgb, var(--gz-success) 35%, var(--gz-text))",
 } as const;
 
 /** The five rarities of game-core's DEFAULT_RARITIES, as the sheet defines their colours at its root. */

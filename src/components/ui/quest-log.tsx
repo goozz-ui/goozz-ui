@@ -312,7 +312,7 @@ function QuestLog<T = unknown>({
     <div
       ref={rootRef}
       data-slot="quest-log"
-      role="region"
+      role="group"
       aria-label={L.log}
       className={cn("gz-quests", className)}
       style={{ "--q-h": typeof height === "number" ? `${height}px` : height, ...style } as React.CSSProperties}

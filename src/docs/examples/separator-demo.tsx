@@ -4,7 +4,7 @@ export default function SeparatorDemo() {
   return (
     <div className="w-full max-w-sm">
       <div className="grid gap-1">
-        <h4 className="m-0 text-base font-normal">Cloudvale</h4>
+        <h3 className="m-0 text-base font-normal">Cloudvale</h3>
         <p className="m-0 text-sm text-text-muted">A village in the clouds, population 12.</p>
       </div>
       <Separator className="my-4" />

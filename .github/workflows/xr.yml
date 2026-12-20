@@ -27,7 +27,15 @@ jobs:
   xr:
     name: Emulated VR and AR
     runs-on: ubuntu-latest
-    # Part 2 enters VR and AR on every Spatial page (65); that took over 15 minutes on the runner, so 15 cancelled every run.
+    # Four shards keep each run well under the timeout. One page at a time did NOT remove the random
+    # "session did not start" misses on the Linux SwiftShader runner (run 50590420049); those pages pass in the VM.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      XR_JOBS: "1"
+      XR_SHARD: "${{ matrix.shard }}/4"
     timeout-minutes: 40
     continue-on-error: true
     steps:
@@ -39,14 +47,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # The repo does not depend on Playwright (scripts/make-og.mjs and screenshots.mjs use a global one). A runner has
-      # no browser, so this job installs one and exposes it through NODE_PATH.
-      - run: npm install -g playwright@1.63.0
-      - run: playwright install --with-deps chromium
-      - run: NODE_PATH="$(npm root -g)" pnpm xr
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm xr
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: xr-shots
+          name: xr-shots-${{ matrix.shard }}
           path: xr-shots/
           if-no-files-found: ignore

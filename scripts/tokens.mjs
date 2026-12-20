@@ -57,6 +57,7 @@ export function renderSpatialTokens(tokens) {
     "// palette and theme pack applies. These values are the fallback for SSR and for runtimes that cannot read CSS.",
     "// Dependency-free on purpose: the PR workflow runs the tests without node_modules.",
     "",
+    `export const SPATIAL_STAGE_DEFAULTS = ${JSON.stringify(tokens.spatial)} as const;`,
     'export type SpatialScheme = "light" | "dark";',
     "",
     "/** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--gz-surface-top -> surfaceTop). */",

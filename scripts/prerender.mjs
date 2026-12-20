@@ -57,6 +57,10 @@ const fontPreload = readdirSync(join(dist, "assets"))
 // ---- modulepreload: the JS chunks a route needs, from the build manifest, so they download in parallel
 const pageFile = {
   "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx",
+  "/docs/fundamentals": "src/docs/pages/Fundamentals.tsx",
+  "/business": "src/docs/pages/Products.tsx", "/core-ui": "src/docs/pages/Products.tsx", "/game-kit": "src/docs/pages/Products.tsx", "/3d-kit": "src/docs/pages/Products.tsx",
+  "/showcase": "src/docs/pages/Showcase.tsx", "/playground": "src/docs/pages/Playground.tsx",
+  "/docs/studio": "src/docs/pages/Studio.tsx",
   "/docs/benchmarks": "src/docs/pages/Benchmarks.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
@@ -108,7 +112,7 @@ const coreCount = COMPONENT_SECTIONS.flatMap(([, slugs]) => slugs).length;
 if (coreCount + GAME_COMPONENTS.length + SPATIAL_COMPONENTS.length !== components.length) throw new Error(`${coreCount} core + ${GAME_COMPONENTS.length} Game Kit + ${SPATIAL_COMPONENTS.length} Spatial is not ${components.length} components: a component is in no section (or in two)`);
 const guidePages = pages.filter((p) => p.group === "Getting started" || p.group === "Fonts");
 const facts = {
-  what: `${SITE.name} is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.`,
+  what: `${SITE.name} is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.`,
   packages, site: SITE.url, repo: SITE.repo, playBase: PLAY_BASE,
   components: components.length, core: coreCount, gameKit: GAME_COMPONENTS.length, spatial: SPATIAL_COMPONENTS.length, icons: ICON_COUNT,
   palettes: [...AGENT_PALETTES], materials: AGENT_MATERIALS.map((m) => MATERIAL_LABELS[m]), guides: guidePages.length,
@@ -238,6 +242,7 @@ for (const p of pages) {
     ...(game ? [{ name: "Game kit", path: "/docs/game-ui" }] : []),
     ...(spatial ? [{ name: "Spatial (3D / VR / AR)", path: "/docs/spatial" }] : []),
   ];
+  if (p.group === "Playground") crumbs.length = 0;
   if (p.group === "Fonts" && p.path !== "/docs/fonts") crumbs.push({ name: "Fonts", path: "/docs/fonts" });
   if (p.group === "Components" && !spatial) crumbs.push({ name: "Components", path: "/docs/components/button" });
   if (p.path !== "/docs") crumbs.push({ name: p.title, path: p.path });
@@ -506,7 +511,8 @@ ${factsMarkdown(facts)}
 
 - [Docs (introduction)](${mdUrl("/docs")}), [installation](${mdUrl("/docs/installation")}), [components](${SITE.url}/llms.txt) (every component, with its exports, in llms.txt) and [llms-full.txt](${SITE.url}/llms-full.txt) (every component with usage, props, an example and source).
 - [Goozz Play](${SITE.url}${PLAY_BASE}.md): the store of finished games, apps and films made with the kit.
-- [Playground](${mdUrl("/playground")}) and [Library showcase](${mdUrl("/showcase")}).
+- [Core UI](${mdUrl("/core-ui")}), [Game Kit](${mdUrl("/game-kit")}), [3D Kit](${mdUrl("/3d-kit")}) and [Goozz For Business](${mdUrl("/business")}).
+- [Play with Goozz](${mdUrl("/playground")}) and [Library showcase](${mdUrl("/showcase")}).
 
 ## Questions
 
@@ -527,7 +533,7 @@ const others = pages.filter((p) => p.group === "Playground" || p.group === "Demo
 const item = (p) => `- [${p.title}](${mdUrl(p.path)}): ${p.description}`;
 const llms = `# ${SITE.name}
 
-> ${SITE.name} is an open-source (MIT) React UI kit: ${facts.components} chunky, toy-like components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, ${facts.icons} matching icons, ${facts.palettes.length} palettes and ${facts.materials.length} materials. Install with npm, the shadcn GitHub Registry or plain CSS.
+> ${SITE.name} is an open-source (MIT) React UI kit: ${facts.components} tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, ${facts.icons} matching icons, ${facts.palettes.length} palettes and ${facts.materials.length} materials. Install with npm, the shadcn GitHub Registry or plain CSS.
 
 ${factsMarkdown(facts)}
 

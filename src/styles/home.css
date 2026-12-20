@@ -1,3 +1,13 @@
+.home-preview {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px) 36px;
+  border-radius: var(--gz-radius-xl);
+  background: radial-gradient(ellipse at 25% 0%, var(--gz-surface-top), transparent 75%), var(--gz-surface-sunken);
+  box-shadow: var(--gz-shadow-well);
+}
+.home-preview__switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+.home-title { text-wrap: balance; }
+
 /* The docs home: materials stage and the use blocks. Only --gz-* variables and kit classes. */
 .home-section { margin: 0 0 72px; }
 .home-section__head { max-width: 760px; margin-bottom: 24px; }

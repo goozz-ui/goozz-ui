@@ -8,6 +8,8 @@ export * from "./components/ui/breadcrumb";
 export * from "./components/ui/button";
 export * from "./components/ui/calendar";
 export * from "./components/ui/card";
+export * from "./components/ui/layout";
+export { MotionPresence, MotionNumber, useMotionLayout, type MotionProfile } from "./components/ui/motion";
 export * from "./components/ui/app-shell";
 export * from "./components/ui/command-palette";
 export * from "./components/ui/dashboard";
@@ -96,3 +98,7 @@ export {
   seeded, tearEdge, tearEdgeAt, tearOutgoing, tearClipPath, tearProgress, tearFade,
   type Cam, type CamState, type CamKey, type CamKick, type CamEase, type LayerView, type HandheldOptions, type CamFrameOptions, type TearDirection, type TearOptions,
 } from "./lib/camera";
+export * from "./components/ui/game-input";
+export * from "./components/ui/game-combat";
+export * from "./components/ui/game-economy";
+export * from "./components/ui/game-flow";

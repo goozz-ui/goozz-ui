@@ -143,7 +143,7 @@ test("the stylesheet is wired: index.css imports it after glass, the package shi
   // lib.css feeds the npm styles.css: Paper ships apart, opt-in
   assert.ok(!read("../src/lib.css").includes("paper.css"), "lib.css must not import paper.css (dist/paper.css is opt-in)");
   assert.match(read("../scripts/pack-assets.mjs"), /paper\.css/, "pack-assets.mjs must ship dist/paper.css");
-  assert.equal(JSON.parse(read("../packages/goozz-ui/package.json")).exports["./paper.css"], "./dist/paper.css");
+  assert.equal(JSON.parse(read("../packages/goozz-ui/package.json")).exports["./paper.css"].default, "./dist/paper.css");
   const build = read("../scripts/build-tokens.mjs");
   assert.match(build, /paper\.css/, "build-tokens.mjs must concatenate paper.css into goozz.css");
   assert.doesNotMatch(build, /paper-tex/, "build-tokens.mjs must not copy crayon tiles any more");

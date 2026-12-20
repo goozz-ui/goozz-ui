@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { Button } from "../packages/goozz-ui/dist/components/ui/button.js";
 import { build, preview } from "vite";
 import { chromium } from "playwright";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
@@ -10,6 +13,16 @@ import assert from "node:assert/strict";
 const json = path => JSON.parse(readFileSync(path,"utf8"));
 const version = json("packages/goozz-ui/package.json").version;
 const sizes = {};
+const controls = Array.from({length:100}, (_,key)=>createElement(Button,{key},"Order "+key));
+const ssrSamples = [];
+for (let i=0; i<8; i++) {
+  const start = performance.now();
+  const html = renderToString(controls);
+  const elapsed = performance.now()-start;
+  assert.equal(html.match(/<button\b/g)?.length,100);
+  if (i) ssrSamples.push(elapsed);
+}
+const ssr100Ms = Number(ssrSamples.sort((a,b)=>a-b)[3].toFixed(2));
 function record(name, bytes) {
   sizes[name] = [bytes.length, gzipSync(bytes).length, brotliCompressSync(bytes).length];
 }
@@ -33,7 +46,7 @@ try {
   browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
   const page = await browser.newPage({viewport:{width:1280,height:900}});
   await page.route("**/*", r=>r.request().url().startsWith("http://127.0.0.1:4497/") ? r.continue():r.abort());
-  await page.goto(base+"benchmarks/?palette=village&material=plastic",{waitUntil:"networkidle"});
+  await page.goto(base+"benchmarks/?palette=village&material=plastic&grids=1",{waitUntil:"networkidle"});
   const cdp = await page.context().newCDPSession(page);
   async function heap(){
     await cdp.send("HeapProfiler.collectGarbage");
@@ -104,11 +117,13 @@ try {
     return calls?{calls:Math.round(calls/30),triangles:Math.round(triangles/30),frameMs:+((end-start)/30).toFixed(2)}:null;
   });
   const environment=[process.env.BENCH_MACHINE || "Local",platform(),arch(),cpus()[0].model,"Chromium "+browser.version(),"1280×900 headless"].join(" · ");
-  const result={version,date:new Date().toISOString(),environment,sizes,...timing,latency,heapDelta,keyboard,violations:violations.length,spatial};
+  const result={version,date:new Date().toISOString(),environment,sizes,ssr100Ms,...timing,latency,heapDelta,keyboard,violations:violations.length,spatial};
   console.log({environment,spatial,heapDelta});
   const folder="benchmarks/results";
   const previous=readdirSync(folder).filter(f=>f.endsWith(".json")).map(f=>json(folder+"/"+f)).sort((a,b)=>b.date.localeCompare(a.date))[0];
   writeFileSync("benchmarks/latest.json",JSON.stringify(result,null,2)+"\n");
+  assert.deepEqual(timing.grids.map(g=>g.count), [1000,10000,100000]);
+  for (const grid of timing.grids) assert.ok(grid.rendered <= 22, "Grid DOM window exceeded");
   assert.ok(keyboard && !violations.length,"Accessibility regression");
   assert.ok(sizes.Button[1]<sizes.All[1],"Tree shaking failed");
   for(const [name,limit] of Object.entries(json("benchmarks/budgets.json"))){

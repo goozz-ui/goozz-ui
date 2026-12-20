@@ -29,7 +29,7 @@ export function setup(data, world) {
   const deps = Object.entries(data.peers).filter(([k]) => world || k.startsWith("react"));
   return {
     ui: data.uiVersion,
-    peers: Object.fromEntries(deps),
+    peers: { ...Object.fromEntries(deps), ...(world && { react: "^19.0.0", "react-dom": "^19.0.0" }) },
     css: ["@goozz-ui/ui/fonts.css", "@goozz-ui/ui/styles.css"],
     ...(world && { layout: "React 19 for Fiber 9. SpatialProvider wraps Canvas and its DOM sibling SpatialA11yMirror. SpatialStage manages its own setup." }),
   };
@@ -62,7 +62,7 @@ export function describe(data, c, args) {
     info.install = "npx shadcn@latest add " + data.namespace + "/" + c.file;
   }
   if (prop) {
-    const item = props.find(p => p.name === prop);
+    const item = props.find(p => p.name === prop) ?? props.find(p => p.name.split(/\s+\/\s+/).includes(prop));
     if (!item) return result({ error: "Unknown prop", uri: info.uri, alternatives: props.slice(0, 3).map(p => p.name) }, true);
     info.prop = item;
   } else if (detail === "reference" || fields.includes("props") || cursor !== undefined) {

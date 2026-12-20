@@ -169,7 +169,7 @@ function ChartSpinner({ box, material }: { box: SpatialBox; material: GoozzSpati
   if (!frame) return null;
   return (
     <group position={frame.place(box)}>
-      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin var(--gz-motion-spin) linear infinite" unit={px(1)}>
         <mesh>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />

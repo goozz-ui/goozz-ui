@@ -98,10 +98,16 @@ export function Installation() {
         <CodeBlock title="styles/goozz.css" code={css ?? "/* Loading… */"} maxHeight={480} />
       </details>
 
+      <h2 className="doc-h2" id="cli">Goozz CLI</h2>
+      <p>From a React project with a package.json, run init to install the latest UI package. Add --spatial on React 19 for the optional 3D dependencies. Use doctor to check the installation. The add command copies registry source through shadcn. Review your changes before upgrading.</p>
+      <CodeBlock title="Terminal" code={`npx @goozz-ui/ui init
+npx @goozz-ui/ui doctor
+npx @goozz-ui/ui add button input --dry-run
+npx @goozz-ui/ui upgrade --dry-run`}/>
       <h2 className="doc-h2" id="spatial">3D, VR &amp; AR: Goozz Spatial</h2>
       <p className="doc-p">
         Goozz Spatial ships inside <code className="doc-inline">@goozz-ui/ui</code> under the{" "}
-        <code className="doc-inline">@goozz-ui/ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. It works with three.js r159+ through React Three Fiber v9 and <code className="doc-inline">@react-three/xr</code> v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
+        <code className="doc-inline">@goozz-ui/ui/spatial</code> subpath — sharing the exact system version while keeping 2D apps completely free of Three.js. Use React and React DOM 19 for Spatial. It works with three.js r159+ through React Three Fiber v9 and <code className="doc-inline">@react-three/xr</code> v6. Install the optional peer dependencies alongside Goozz UI (or copy the source via the GitHub Registry command above):
       </p>
       <CodeBlock
         title="Terminal"

@@ -23,13 +23,13 @@ test("the 2D dialog and sheet paint the band the kit paints: the gradient throug
 });
 
 test("the frame, the light and the shade of a board are the 2D insets, and a dialog's drop is its 10px outline", () => {
-  plastic.declares(".gz-dialog", "box-shadow: inset 0 0 0 4px var(--gz-outline-soft), inset 0 8px 0 4px rgb(255 255 255 / 0.3), inset 0 -8px 0 4px rgb(0 0 0 / 0.14), 0 10px 0 var(--gz-outline), 0 28px 42px -10px var(--gz-contact), 0 8px 16px -6px color-mix(in srgb, var(--gz-contact) 60%, transparent)");
+  plastic.declares(".gz-dialog", "box-shadow: inset 0 0 0 4px var(--gz-outline-soft), inset 0 8px 0 4px rgb(255 255 255 / 0.3), inset 0 -8px 0 4px rgb(0 0 0 / 0.14), 0 var(--gz-depth-overlay) 0 var(--gz-outline), 0 28px 42px -10px var(--gz-contact), 0 8px 16px -6px color-mix(in srgb, var(--gz-contact) 60%, transparent)");
   plastic.declares(".gz-sheet", "box-shadow: inset 0 0 0 4px var(--gz-outline-soft), 0 0 30px -6px var(--gz-contact)");
   const surface = source("../src/spatial/surface.tsx");
   assert.ok(surface.includes("const DIALOG_EDGE = { inset: 4, depth: 8, light: 0.3, shade: 0.14 } as const;"), "the light and the shade inside a dialog: 4px, 8px deep, 0.3 and 0.14");
   assert.ok(surface.includes("const BOARD_FRAME = 4;"), "the outline-soft frame of a board is 4px");
   assert.ok(surface.includes('paintInsetFrame(ctx, padding, corner, { x: 0, y: 0, spread: BOARD_FRAME, color: colors.outlineSoft, alpha: 1 }, k);'), "the frame is painted in --gz-outline-soft");
-  assert.equal(LAYER_LOOK.dialog.depth, 10, "0 10px 0 var(--gz-outline): the dialog stands 10px on its outline");
+  assert.equal(LAYER_LOOK.dialog.depth, 10, "0 var(--gz-depth-overlay) 0 var(--gz-outline): the dialog stands 10px on its outline");
   assert.equal(LAYER_LOOK.sheet.depth, "frame", "a sheet casts no solid drop: its depth is the frame");
 });
 

@@ -10,6 +10,7 @@ type Result = Timing & {
   sizes: Record<string, number[]>;
   latency: Record<string, number>;
   heapDelta: number; spatial: {calls:number; triangles:number; frameMs:number} | null;
+  ssr100Ms?: number;
   violations: number; keyboard: boolean;
 };
 const history = Object.values(import.meta.glob<Result>("../../../benchmarks/results/*.json", { eager: true, import: "default" }))
@@ -35,7 +36,7 @@ export default function Benchmarks() {
   }
   return <article>
     <h1 className="doc-h1">Benchmarks</h1>
-    <p className="doc-lead">Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test.</p>
+    <p className="doc-lead">Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test. <a href="/docs/motion/#studio">Measure motion by profile</a>.</p>
     <h2 className="doc-h2">Rendering on {local ? "this device" : result ? "v" + result.version : "your device"}</h2>
     <div style={{display:"flex", flexWrap:"wrap", alignItems:"center", gap:"var(--gz-space-3)", marginBlock:"var(--gz-space-4)"}}>
     <Button id="bench-run" disabled={state === "Running"} onClick={run}>Run on this device</Button>{" "}
@@ -57,6 +58,9 @@ export default function Benchmarks() {
         <tbody>{timing.rows.map(r => <tr key={r.material+r.component+r.count}><td>{r.component}</td><td>{r.material}</td><td>{r.count}</td><td>{median(r.mounts)}</td><td>{median(r.layouts)}</td></tr>)}</tbody>
       </table></div></details>
     </>}
+    <h2 className="doc-h2">Business grids</h2>
+    <p>On a desktop, <a href="?grids=1">enable large grids</a> and run the test. Each table holds up to 100,000 records in memory. The scroll measurement ends when the final row enters the DOM.</p>
+    {timing?.grids?.map(g => <p key={g.count}>{g.count} records · {g.mountMs} ms mount · {g.scrollMs} ms scroll · {g.rendered} DOM rows</p>)}
     <h2 className="doc-h2">Release history</h2>
     {history.map((r,i) => <p key={r.version}><button className="gz-button" aria-pressed={i===index} onClick={()=>{setIndex(i);setLocal(undefined);}}>v{r.version}</button>{" "}
       <a download={r.version+".json"} href={"/benchmarks/"+r.version+".json"}>Download JSON</a> · {r.date.slice(0,10)}</p>)}
@@ -68,6 +72,7 @@ export default function Benchmarks() {
       {Object.entries(result.latency).map(([k,v])=><p key={k}>{k} · {v} ms</p>)}
       <p>Retained heap change after forced GC · {result.heapDelta} bytes. A single change cannot establish a leak.</p>
       <p>Keyboard activation · {result.keyboard ? "passed" : "failed"} · {result.violations} axe violations in the test controls.</p>
+      {result.ssr100Ms != null && <p>Server render · {result.ssr100Ms} ms for 100 buttons, median of seven warm runs.</p>}
       <p>{result.spatial ? "WebGL · "+result.spatial.calls+" draw calls · "+result.spatial.triangles+" triangles · "+result.spatial.frameMs+" ms per frame" : "WebGL measurement unavailable"}</p>
     </>}
     <h2 className="doc-h2">Method</h2>

@@ -56,7 +56,7 @@ function CharacterInfo({
   const titleId = React.useId();
   return (
     <TooltipProvider delayDuration={250}>
-      <section data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("gz-character", className)} {...props}>
+      <section role="group" data-slot="character-info" data-variant={variant} aria-labelledby={titleId} className={cn("gz-character", className)} {...props}>
         <div className="gz-character__top">
           <div className="gz-character__portrait" data-rarity={c.rarity}>
             {renderPortrait ? renderPortrait(c) : <GameIcon icon={c.portrait} alt="" />}
@@ -106,7 +106,7 @@ function CharacterInfo({
                   placeholder={slot.placeholder}
                   rarities={rarities}
                   selected={selectedEquipment === slot.id}
-                  aria-label={`${slot.label}: ${slot.item ? slot.item.name : "empty"}`}
+                  aria-label={`${slot.label}: ${slot.item ? slot.item.name : "empty"}${slot.item?.corner != null && typeof slot.item.corner !== "object" ? ` ${slot.item.corner}` : ""}`}
                   onClick={() => onEquipmentSelect?.(slot)}
                 />
               );

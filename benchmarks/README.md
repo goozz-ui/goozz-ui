@@ -16,3 +16,37 @@ Install the locked dependencies with `pnpm install --frozen-lockfile` and Chromi
 The CI job archives every run. It fails on an accessibility violation, broken Button tree shaking, an absolute gzip limit in budgets.json or growth above 15% from the newest published sample. Timings remain informational across different hardware.
 
 Review latest.json on the reference machine, then copy it into results/ using the package version as the filename. Keep previous versions, update the README summary and rebuild the docs. The dashboard reads all published JSON files at build time. Compare only like environments and workloads.
+
+### Studio quality checks
+
+After `pnpm build` and `pnpm build:package`, run `pnpm quality` with
+Playwright Chromium installed. Inspect the screenshots in `quality-output/`.
+Only matching OS, architecture and Chromium versions enforce pixel hashes.
+Review changes before updating references with `pnpm quality --record`.
+On GitHub Actions a missing reference fails the check. Other local environments run the interaction, accessibility and export checks
+and emit images for review.
+
+### Motion profiles
+
+Open [Motion Studio](https://www.goozz.io/docs/motion/#studio) in a visible
+tab. Measure frames estimates the refresh interval from ten warm-up
+intervals, then samples 60 intervals during entry and reordering.
+Each gap contributes max(0, round(gap / baseline) - 1) missed frames.
+These numbers describe requestAnimationFrame callbacks on this device.
+The spatial preset here uses DOM elements. Use the WebGL benchmark for
+scene timing and a physical headset for immersive frame pacing.
+
+`pnpm quality` writes results for the four profiles to
+`quality-output/motion.json` and checks stagger, exit, reordering,
+number updates and reduced motion. Compare measurements on the same
+hardware and refresh rate.
+
+### Server rendering and Business tables
+
+Run `pnpm benchmark` to time 100 server-rendered buttons. The report records the median of seven runs after one warm-up. This figure excludes network and browser hydration.
+
+Open `/docs/benchmarks/?grids=1` on a desktop for large tables. The test mounts 1,000, 10,000 and 100,000 records, jumps to the final row and records the time until it appears. CI checks that the final record is reachable and the body stays within 22 DOM rows. All records remain in memory. Use server-side paging for data sets that exceed the device's memory budget.
+
+### Component accessibility
+
+After building docs, run `node scripts/component-audit.mjs` for the mobile Chromium sweep and add `--rtl` for a 320px right-to-left viewport with forced colors. Results are written under `quality-output/`. These tests inspect rendered demo stages. Keyboard paths, assistive technology and physical devices need separate verification.

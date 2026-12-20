@@ -333,7 +333,7 @@ function motionOf(el: Element, cs: CSSStyleDeclaration, pageDefault: PaperMotion
   const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   return resolveMotionMode({
     canDraw: can().draw,
-    reduced,
+    reduced: reduced || !!el.closest('[data-motion="reduced"]'),
     kitScale: kitMotionScale(cs.getPropertyValue("--gz-motion-base")),
     attr: el.closest("[data-pp-motion]")?.getAttribute("data-pp-motion"),
     cssVar: cs.getPropertyValue("--pp-motion").trim(),

@@ -54,6 +54,8 @@ import {
     { name: "travel", type: "number", default: "lift - press", description: "How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it." },
     { name: "pending", type: "boolean", default: "false", description: "Holds the cap half-depressed, shows the kit's .gz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses." },
     { name: "disabled", type: "boolean", default: "false", description: "Flattens the face with a dashed outline and disables pointer, VR ray and keyboard activation." },
+    { name: "dwellMs", type: "number", description: "Opt in to a single action after uninterrupted hover, including a gaze ray. Minimum 350 ms. Leave off for destructive actions." },
+    { name: "haptics", type: "boolean", default: "false", description: "Request a short pulse when an XR input source exposes an actuator. Suppressed under reduced motion." },
     { name: "sound", type: "boolean", default: "true", description: "Plays GoozzSound press and release cues when wrapped in GoozzSoundProvider." },
     { name: "onPress", type: "() => void", default: "", description: "Called on release inside the hit area (mouse, touch, VR controller ray or keyboard Enter/Space on SpatialA11yMirror)." },
     { name: "id", type: "string", default: "auto", description: "Stable control id for SpatialA11yMirror focus sync." },

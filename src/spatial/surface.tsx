@@ -829,7 +829,7 @@ function SpatialSurface({
   const scaleY = useSpatialTween(look.feedback.scaleY, durationMs, tokens.motion.easeBounce);
   const brightness = useSpatialTween(look.feedback.brightness, durationMs, tokens.motion.easeOut);
   // gz-pulse-soft, read from its rule and timed on the frame loop; reduced motion holds the thumb still.
-  const beating = useSpatialLoop(kitAnimation("gz-pulse-soft 1.1s ease-in-out infinite", { tokens }), undefined, pulse);
+  const beating = useSpatialLoop(kitAnimation("gz-pulse-soft var(--gz-motion-pulse) ease-in-out infinite", { tokens }), undefined, pulse);
 
   const movingRef = React.useRef<THREE.Group>(null);
   const footRef = React.useRef<THREE.Mesh>(null);

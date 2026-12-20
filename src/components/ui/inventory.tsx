@@ -272,7 +272,7 @@ function Inventory({
           {visible.length === 0 && <div className="gz-inventory__empty">{emptyText}</div>}
           {visible.map(({ item, index }, pos) => {
             const locked = isLocked(index);
-            const labelText = locked ? `Slot ${index + 1}, locked` : item ? `Slot ${index + 1}: ${item.name}${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}` : `Slot ${index + 1}, empty`;
+            const labelText = locked ? `Slot ${index + 1}, locked` : item ? `Slot ${index + 1}${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}: ${item.name}${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}` : `Slot ${index + 1}, empty`;
             const slot = (
               <ItemSlot
                 key={index}

@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { NavIcon } from "../../site/nav-icons";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { components, NPM_URL, VERSION } from "../../content";
+import { StageLoading } from "../../site/StageLoading";
+import { components, example, NPM_URL, VERSION } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link, withBase } from "../../site/router";
 import { ICON_COUNT } from "./icon-count";
@@ -46,30 +48,47 @@ function HeroVideo() {
   );
 }
 
+const PumpStation = example("demo-pump-station").Component;
+
 export function Hero() {
+  const [badgeReady,setBadgeReady] = useState(false);
+  const badge = useRef<HTMLAnchorElement>(null);
+  function checkBadge() {
+    const images = badge.current?.querySelectorAll("img");
+    setBadgeReady(!!images?.length && Array.from(images).every(img=>img.naturalWidth>0));
+  }
+  useEffect(checkBadge, []);
+  const [spatial, setSpatial] = useState(false);
   const ready = readyMaterials().map((m) => m.name).join(" & ");
   return (
     <section className="home-hero">
       <div className="home-hero__copy">
-        <Link to="/docs/materials" className="home-pill">
-          <Badge variant="primary">New</Badge> Paper is here: every component, drawn in coloured pencil →
+        <Link to="/3d-kit" className="home-pill">
+          <Badge variant="primary"><NavIcon name="Globe" size={16}/>3D Kit</Badge> Explore Spatial UI →
         </Link>
-        <h1 className="home-title">Goozz UI you can press — in 2D,{" "}3D, VR{" "}&amp;{" "}AR.</h1>
+        <h1 className="home-title">Goozz UI for apps, games and 3D.</h1>
         <p className="home-lead">
-          Chunky, toy-like React components for shadcn/ui, web apps, games and spatial worlds. Every button, card, gauge and 3D control has a face,
-          a wall and a satisfying press, in {MATERIALS.length} materials.
+          From a settings panel to a village HUD, build with four kits that share one design system.
+          Choose from {MATERIALS.length} materials on the web and bring tactile controls into VR and AR.
         </p>
         <div className="home-cta">
-          <Button asChild size="lg"><Link to="/docs/installation">Get started</Link></Button>
-          <Button asChild size="lg" variant="outline"><a href="#install-with-ai">Install with AI</a></Button>
+          <Button asChild size="lg"><Link to="/playground"><NavIcon name="Play"/>Play with Goozz</Link></Button>
+          <Button asChild size="lg" variant="outline"><a href="#install-with-ai"><NavIcon name="Sparkles"/>Install with AI</a></Button>
         </div>
         <p className="home-meta"><a href={NPM_URL} rel="noopener">v{VERSION}</a> · Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · <Link to="/docs/icons">{ICON_COUNT} icons</Link> · 3D / VR / AR</p>
-        <a className="home-ph" href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank" rel="noopener noreferrer" aria-label="Goozz UI on Product Hunt">
-          <img className="home-ph__light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width={250} height={54} loading="lazy" />
-          <img className="home-ph__dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=dark" alt="" width={250} height={54} loading="lazy" />
+        <a ref={badge} data-ready={badgeReady} className="home-ph" href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank" rel="noopener noreferrer" aria-label="Goozz UI on Product Hunt">
+          {!badgeReady && <span className="ph-fallback"><b>P</b>Goozz UI on Product Hunt</span>}
+          <img className="home-ph__light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width={250} height={54} onLoad={checkBadge} />
+          <img className="home-ph__dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=dark" alt="" width={250} height={54} onLoad={checkBadge} />
         </a>
       </div>
-      <HeroVideo />
+      <div className="home-preview">
+        <div className="home-preview__switch" role="group" aria-label="Preview">
+          <Button size="sm" variant={spatial ? "outline" : "default"} aria-pressed={!spatial} onClick={() => setSpatial(false)}><NavIcon name="Play" size={16}/>Paper film</Button>
+          <Button size="sm" variant={spatial ? "default" : "outline"} aria-pressed={spatial} onClick={() => setSpatial(true)}><NavIcon name="Globe" size={16}/>Try 3D</Button>
+        </div>
+        {spatial ? <Suspense fallback={<StageLoading />}><PumpStation /></Suspense> : <HeroVideo />}
+      </div>
     </section>
   );
 }

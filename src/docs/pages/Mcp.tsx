@@ -38,13 +38,14 @@ export function Mcp() {
       <CodeBlock title="mcp config" code={`{\n  "mcpServers": {\n    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }\n  }\n}`} />
 
       <h2 className="doc-h2">mcpfs</h2>
+      <p>Read <code>goozz-ui://index.json</code> to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.</p>
       <p className="doc-p">
         <a href="https://github.com/openai/mcpfs" rel="noopener">mcpfs</a> mounts MCP servers as a read-only folder, so agents and
         scripts can use <code className="doc-inline">ls</code>, <code className="doc-inline">cat</code> and{" "}
         <code className="doc-inline">grep</code> on the docs, and run tools as commands. Use <code className="doc-inline">tools/search_docs</code> for full-text search;
         the mount's own <code className="doc-inline">search</code> only matches file names and descriptions.
       </p>
-      <CodeBlock code={`npm install -g @goozz-ui/mcp\nmkdir -p /tmp/goozz\nmcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp\n\nls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …\nls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …\ncat /tmp/goozz/resources/goozz-ui/components/sheet.md\n\n/tmp/goozz/tools/search_docs --query 'farming game plots' --limit 3   # full-text\n/tmp/goozz/tools/get_guide --name materials\n/tmp/goozz/tools/get_install_command --components '["button","sheet"]' --method npm\n/tmp/goozz/search quest   # mcpfs: file names and descriptions only\n\nfusermount3 -u -- /tmp/goozz`} />
+      <CodeBlock code={`# Linux with FUSE 3, terminal 1\nnpm install -g @goozz-ui/mcp\nmkdir -p /tmp/goozz\nmcpfs-fusefs mount stdio:// /tmp/goozz -- goozz-ui-mcp\n\n# Terminal 2, after the mount is ready\ncat /tmp/goozz/resources/goozz-ui/index.json\nls /tmp/goozz/resources/goozz-ui/components   # button.md, quest-log.md, …\nls /tmp/goozz/resources/goozz-ui/guides       # materials.md, game-ui.md, …\ncat /tmp/goozz/resources/goozz-ui/components/sheet.md\n\n/tmp/goozz/tools/search_docs --query 'farming game plots' --limit 3   # full-text\n/tmp/goozz/tools/get_guide --name materials\n/tmp/goozz/tools/get_install_command --components '["button","sheet"]' --method npm\n/tmp/goozz/search quest   # mcpfs: file names and descriptions only\n\nfusermount3 -u -- /tmp/goozz`} />
 
       <h2 className="doc-h2">Resources</h2>
       <div className="doc-table-wrap">

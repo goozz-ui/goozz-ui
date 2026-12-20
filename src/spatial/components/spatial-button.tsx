@@ -1,3 +1,4 @@
+import { spatialDefaults } from "../stage-layout";
 import * as React from "react";
 import * as THREE from "three";
 import { BUTTON, type ButtonSize } from "../button-state";
@@ -53,6 +54,10 @@ export type SpatialButtonProps = {
   disabled?: boolean;
   pending?: boolean;
   sound?: boolean;
+  /** Activate once after uninterrupted hover. Off by default. */
+  dwellMs?:number;
+  /** XR controller feedback, when supported. */
+  haptics?:boolean;
   /** The page the user is on, when the button is one of a pager's: the mirror says aria-current="page", as the 2D link does. */
   current?: boolean;
   onPress?: () => void;
@@ -101,7 +106,7 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
   return (
     // The ring turns about its own centre, the way 2D spins, clockwise (gz-spin).
     <group position={frame.place(box)}>
-      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin var(--gz-motion-spin) linear infinite" unit={px(1)}>
         <mesh renderOrder={order + 3}>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />
@@ -164,17 +169,18 @@ function SpatialButton({
   rotation = [0, 0, 0],
   scale = 1,
   width = 0.42,
-  height = 0.18,
+  height = spatialDefaults.target,
   travel,
   disabled = false,
   pending = false,
-  sound = true,
+  sound = true, dwellMs, haptics=false,
   current,
   onPress,
 }: SpatialButtonProps) {
-  const controlId = id ?? `spatial-btn-${React.useId()}`;
+  const autoId=React.useId();
+  const controlId=id??`spatial-btn-${autoId}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
-  const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress });
+  const { state, pointerHandlers } = useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress, dwellMs, haptics });
   // The label's shade is thrown in plastic alone, and not by a disabled button.
   const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");
   // On a board the button is as big and as far along as its box says, in design px of the board.

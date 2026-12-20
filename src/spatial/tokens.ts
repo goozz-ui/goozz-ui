@@ -3,6 +3,7 @@
 // palette and theme pack applies. These values are the fallback for SSR and for runtimes that cannot read CSS.
 // Dependency-free on purpose: the PR workflow runs the tests without node_modules.
 
+export const SPATIAL_STAGE_DEFAULTS = {"distance":2,"depth":0.02,"scale":1,"target":0.18,"label":0.06,"light":1.4,"roughness":0.65,"maxArc":120,"dwellMs":800,"dpr":{"economy":1,"balanced":1.5,"high":2}} as const;
 export type SpatialScheme = "light" | "dark";
 
 /** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--gz-surface-top -> surfaceTop). */
@@ -125,6 +126,7 @@ export type SpatialTokens = {
     readonly frame: number;
   };
   readonly depth: {
+    readonly overlay: number;
     readonly lift: number;
     readonly liftHover: number;
     readonly liftSm: number;
@@ -147,6 +149,11 @@ export type SpatialTokens = {
     readonly "8": number;
     readonly "10": number;
     readonly "12": number;
+  };
+  readonly layout: {
+    readonly max: number;
+    readonly gutter: string;
+    readonly column: string;
   };
   readonly size: {
     readonly touch: number;
@@ -174,6 +181,19 @@ export type SpatialTokens = {
     readonly lineHeightTight: number;
   };
   readonly motion: {
+    readonly enter: number;
+    readonly exit: number;
+    readonly layout: number;
+    readonly stagger: number;
+    readonly press: number;
+    readonly hover: number;
+    readonly stripes: number;
+    readonly sweep: number;
+    readonly pending: number;
+    readonly pulse: number;
+    readonly accent: number;
+    readonly idle: number;
+    readonly spin: number;
     readonly instant: number;
     readonly fast: number;
     readonly base: number;
@@ -233,6 +253,7 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     frame: 5,
   },
   depth: {
+    overlay: 10,
     lift: 7,
     liftHover: 9,
     liftSm: 5,
@@ -241,8 +262,8 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
   shadow: {
     rim: "inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24)",
     bevel: "inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14)",
-    well: "inset 0 3px 0 rgb(0 0 0 / 0.16), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)",
-    plastic: "linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)",
+    well: "inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)",
+    plastic: "linear-gradient(166deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.14) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)",
     specular: "linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%)",
   },
   space: {
@@ -255,6 +276,11 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     "8": 32,
     "10": 40,
     "12": 48,
+  },
+  layout: {
+    max: 1400,
+    gutter: "clamp(var(--gz-space-4), 5vw, var(--gz-space-12))",
+    column: "16rem",
   },
   size: {
     touch: 44,
@@ -282,6 +308,19 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     lineHeightTight: 1.2,
   },
   motion: {
+    enter: 220,
+    exit: 140,
+    layout: 220,
+    stagger: 40,
+    press: 80,
+    hover: 140,
+    stripes: 900,
+    sweep: 1400,
+    pending: 700,
+    pulse: 1100,
+    accent: 520,
+    idle: 2400,
+    spin: 800,
     instant: 80,
     fast: 140,
     base: 220,
@@ -338,6 +377,7 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["border-thin", "px"],
   ["border-thick", "px"],
   ["border-frame", "px"],
+  ["depth-overlay", "px"],
   ["depth-lift", "px"],
   ["depth-lift-hover", "px"],
   ["depth-lift-sm", "px"],
@@ -356,6 +396,9 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["space-8", "px"],
   ["space-10", "px"],
   ["space-12", "px"],
+  ["layout-max", "px"],
+  ["layout-gutter", "raw"],
+  ["layout-column", "raw"],
   ["size-touch", "px"],
   ["size-control-sm", "px"],
   ["size-control-md", "px"],
@@ -377,6 +420,19 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["font-line-height", "number"],
   ["font-line-height-heading", "number"],
   ["font-line-height-tight", "number"],
+  ["motion-enter", "ms"],
+  ["motion-exit", "ms"],
+  ["motion-layout", "ms"],
+  ["motion-stagger", "ms"],
+  ["motion-press", "ms"],
+  ["motion-hover", "ms"],
+  ["motion-stripes", "ms"],
+  ["motion-sweep", "ms"],
+  ["motion-pending", "ms"],
+  ["motion-pulse", "ms"],
+  ["motion-accent", "ms"],
+  ["motion-idle", "ms"],
+  ["motion-spin", "ms"],
   ["motion-instant", "ms"],
   ["motion-fast", "ms"],
   ["motion-base", "ms"],

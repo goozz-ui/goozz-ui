@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from "./material";
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -25,8 +26,16 @@ export type GoozzXRHandle = {
 };
 
 /** Creates a reusable WebXR store + session helpers for Desktop 3D, VR ray and AR placement. */
-export function useGoozzXR(profileBase?: string): GoozzXRHandle {
-  const store = React.useMemo(() => profileBase ? createXRStore({ emulate: false, baseAssetPath: profileBase, controller: { model: false } }) : createXRStore({ emulate: false }), [profileBase]);
+export function useGoozzXR(profileBase?: string, environment=false): GoozzXRHandle {
+  const store=React.useMemo(()=> !profileBase && !environment ? createXRStore({ emulate: false }) : createXRStore({
+    emulate: false,
+    ...(profileBase?{baseAssetPath:profileBase,controller:{model:false}}:{}),
+    ...(environment?{customSessionInit:{
+      requiredFeatures:["local-floor"],
+      optionalFeatures:["hit-test","anchors","hand-tracking","light-estimation","depth-sensing"],
+      depthSensing:{usagePreference:["gpu-optimized"],dataFormatPreference:["float32","luminance-alpha"]},
+    } as XRSessionInit}:{}),
+  }),[profileBase,environment]);
   const [xrState, setXrState] = React.useState<GoozzXRSessionState>({
     supportedVR: false,
     supportedAR: false,
@@ -208,7 +217,7 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
   const ringRef = React.useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
-    if (ringRef.current && ar.status === "preview") {
+    if (ringRef.current && ar.status === "preview" && !prefersReducedMotion()) {
       const s = 1 + Math.sin(clock.elapsedTime * 3) * 0.04;
       ringRef.current.scale.set(s, s, 1);
     }

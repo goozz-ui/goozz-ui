@@ -60,11 +60,13 @@ pnpm install
 pnpm dev        # docs at http://localhost:5173/
 pnpm build      # tokens, registry, type check, static site with prerendered pages in dist/
 pnpm contrast   # WCAG AA check for every palette
-pnpm test       # unit tests (dependency-free: no node_modules needed) and the PR template checks
+pnpm test       # unit, integration, icon and PR template tests
 pnpm spatial:collect  # after a change under src/spatial: the index, the registry and the READMEs
 pnpm build:package  # the npm package in packages/goozz-ui/dist
 pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs page (see PLAYBOOK section 16)
 ```
+
+For browser checks, run `pnpm exec playwright install chromium` once. After the docs build, start `pnpm exec vite preview --port 4322 --strictPort`. In a second terminal run `node tests/integration/layout.browser.mjs` and `pnpm a11y`. The layout checks cover narrow containers, spacing and the Fundamentals guide across all palettes.
 
 Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-icons` or `packages/goozz-ui-mcp`, with its `server.json`, if it changed), commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm (`@goozz-ui/icons` first, as `@goozz-ui/ui` depends on it) and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 

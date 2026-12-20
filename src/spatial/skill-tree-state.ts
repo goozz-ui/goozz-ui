@@ -435,6 +435,6 @@ export function canPanAxes(bounds: { treeWidth: number; treeHeight: number; boxW
 }
 
 /** The label a node's control is named by on the mirror, as the 2D node's aria-label is. */
-export function nodeLabel(name: string, rank: number, maxRank: number, _status: SkillNodeStatus, statusWord: string): string {
-  return `${name}, rank ${rank} of ${maxRank}, ${statusWord.toLowerCase()}`;
+export function nodeLabel(name: string, rank: number, maxRank: number, status: SkillNodeStatus, statusWord: string): string {
+  return `${maxRank > 1 && status !== "locked" ? `${rank}/${maxRank} ` : ""}${name}, rank ${rank} of ${maxRank}, ${statusWord.toLowerCase()}`;
 }

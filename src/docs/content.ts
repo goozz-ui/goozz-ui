@@ -16,6 +16,10 @@ import { doc as leaderboardDoc } from "./entries/leaderboard";
 import { doc as dialogue_boxDoc } from "./entries/dialogue-box";
 import { doc as reward_revealDoc } from "./entries/reward-reveal";
 import { doc as game_menuDoc } from "./entries/game-menu";
+import { doc as game_inputDoc } from "./entries/game-input";
+import { doc as game_combatDoc } from "./entries/game-combat";
+import { doc as game_flowDoc } from "./entries/game-flow";
+import { doc as game_economyDoc } from "./entries/game-economy";
 import { doc as game_shellDoc } from "./entries/game-shell";
 import { doc as plot_gridDoc } from "./entries/plot-grid";
 import { doc as growth_timerDoc } from "./entries/growth-timer";
@@ -135,6 +139,12 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "input", title: "Input", file: "input", dependencies: [],
+    props: [
+      { name: "type", type: "string", description: "Choose a native input type such as email." },
+      { name: "value / defaultValue", type: "string or number", description: "Control the current value or set an initial value." },
+      { name: "onChange", type: "ChangeEventHandler<HTMLInputElement>", description: "Read the new text from currentTarget.value." },
+      { name: "readOnly / disabled", type: "boolean", description: "Read-only fields remain focusable. Disabled fields are omitted from form submission." },
+    ],
     description: "A text field carved into the surface: the opposite of a button, it sinks in.",
     examples: [
       { id: "input-demo" },
@@ -146,33 +156,85 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "textarea", title: "Textarea", file: "textarea", dependencies: [],
+    props: [
+      { name: "rows", type: "number", description: "Set the initial number of visible lines." },
+      { name: "value / defaultValue", type: "string", description: "Use one state model for the lifetime of the field." },
+      { name: "onChange", type: "ChangeEventHandler<HTMLTextAreaElement>", description: "Update controlled text on every edit." },
+      { name: "aria-invalid", type: "boolean", description: "Link the error message with aria-describedby." },
+    ],
     description: "Multi-line version of Input with the same sunken well.",
     examples: [{ id: "textarea-demo" }],
     usage: `import { Textarea } from "@/components/ui/textarea"\n\n<Textarea placeholder="Write a note…" />`,
   },
   {
     slug: "label", title: "Label", file: "label", dependencies: ["radix-ui"],
+    props: [
+      { name: "htmlFor", type: "string", description: "Match the id of the control to move focus when clicked." },
+      { name: "children", type: "ReactNode", description: "Provide visible text that describes the field." },
+    ],
     description: "Accessible label that also lays out an inline control and its text.",
     examples: [{ id: "label-demo" }],
     usage: `import { Label } from "@/components/ui/label"\n\n<Label htmlFor="name">Village name</Label>`,
   },
   {
     slug: "checkbox", title: "Checkbox", file: "checkbox", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "checked / defaultChecked", type: "boolean or indeterminate", description: "Use indeterminate for partially selected groups." },
+      { name: "onCheckedChange", type: "(state) => void", description: "Handle both boolean and mixed states." },
+      { name: "disabled", type: "boolean", description: "Prevent keyboard and pointer changes." },
+    ],
     description: "Ticks with a little jelly wobble and a stamped check mark.",
     examples: [{ id: "checkbox-demo" }],
     usage: `import { Checkbox } from "@/components/ui/checkbox"\n\n<Checkbox defaultChecked />`,
   },
   {
     slug: "switch", title: "Switch", file: "switch", dependencies: ["radix-ui"],
+    props: [
+      { name: "checked / defaultChecked", type: "boolean", description: "Set the current or initial switch state." },
+      { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Persist the next state." },
+      { name: "pending", type: "boolean", description: "Block interaction during an update." },
+      { name: "error", type: "boolean or string", description: "Mark a failed update." },
+      { name: "sound", type: "boolean", description: "Enable feedback inside the sound provider." },
+    ],
     description: "A marble that rolls along a sunken groove and squashes as it lands.",
     examples: [{ id: "switch-demo" }],
     usage: `import { Switch } from "@/components/ui/switch"\n\n<Switch defaultChecked />`,
   },
   {
     slug: "slider", title: "Slider", file: "slider", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "number[]", description: "Provide one number per thumb." },
+      { name: "min / max / step", type: "number", description: "Bound and quantize values." },
+      { name: "onValueChange", type: "(values: number[]) => void", description: "Preview values while dragging." },
+      { name: "onValueCommit", type: "(values: number[]) => void", description: "Persist the final selection." },
+      { name: "pending", type: "boolean", description: "Block dragging during an update." },
+      { name: "error", type: "boolean or string", description: "Mark invalid values." },
+      { name: "sound", type: "boolean", description: "Enable ticks inside the sound provider." },
+    ],
     description: "Groove and marble thumbs. Supports one value or a range.",
     examples: [{ id: "slider-demo" }, { id: "slider-range", title: "Range and disabled" }],
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
+  },
+  {
+    slug: "layout", title: "Layout", file: "layout", dependencies: ["radix-ui"], extraFiles: ["sound", "lib/sound-engine", "lib/lotus-drops"],
+    description: "Use Container for page gutters, Stack for vertical spacing, Inline for wrapping rows and Grid for columns that fit the available width.",
+    examples: [{ id: "layout-demo", description: "Resize the preview to see the beds wrap. The grid fits its parent, including inside a sidebar." }],
+    usage: `import { Container, Grid, Inline, Stack } from "@goozz-ui/ui"
+
+<Container>
+  <Stack gap={6}>
+    <Inline><strong>Greenhouse</strong><span>3 beds</span></Inline>
+    <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 2, md: 4 }}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
+  </Stack>
+</Container>`,
+    props: [
+      { name: "columns", type: "1 | 2 | 3 | 4 | 5 | 6 | 8 | 12 or { base, md?, lg? }", description: "Grid uses auto-fit by default. Both columns and gap accept responsive values. Wrap them in Container or GoozzProvider. The nearest wrapper supplies md at 40rem and lg at 64rem." },
+      { name: "asChild", type: "boolean", description: "Apply Container, Grid, Stack or Inline to a single child such as a nav or section." },
+      { name: "GoozzProvider", type: "palette, material, density, motion, sound, haptics, gamepad", description: "Scope a palette and material. Choose compact or comfortable density, system or reduced CSS motion. Enable sound, vibration on supported devices or D-pad navigation and A activation after focusing a control." },
+      { name: "gap", type: "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12", description: "Spacing token number. Stack and Grid default to 4, Inline to 2. Zero removes the gap." },
+      { name: "Container", type: "div", description: "Centered with safe-area padding. Override --gz-layout-max and --gz-layout-gutter to fit your page." },
+      { name: "Grid", type: "div", description: "Auto-fit columns start at --gz-layout-column (16rem) and shrink to fit narrow parents. Set gridTemplateColumns in style for a fixed layout." },
+    ],
   },
   {
     slug: "app-shell", title: "App Shell", file: "app-shell", dependencies: [],
@@ -234,6 +296,10 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "card", title: "Card", file: "card", dependencies: [],
+    props: [
+      { name: "children", type: "ReactNode", description: "Compose CardHeader, CardContent and CardFooter inside Card." },
+      { name: "className", type: "string", description: "Adjust spacing and width on the outer container." },
+    ],
     description: "A thick paper board with a wall and a soft contact shadow.",
     examples: [
       { id: "card-demo" },
@@ -243,6 +309,11 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "tabs", title: "Tabs", file: "tabs", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Pair each TabsTrigger with TabsContent using the same value." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Respond when the active panel changes." },
+      { name: "activationMode", type: "automatic or manual", description: "Choose manual activation for expensive panels." },
+    ],
     description: "A sunken tray with one raised tile that slides, with a bounce, to the active tab.",
     examples: [{ id: "tabs-demo" }, { id: "tabs-icons", title: "With icons", description: "On phones the icon stacks above the label and tabs share the width." }],
     usage: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"`,
@@ -313,24 +384,45 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "tooltip", title: "Tooltip", file: "tooltip", dependencies: ["radix-ui"],
+    props: [
+      { name: "delayDuration", type: "number", description: "Delay opening in milliseconds. TooltipProvider defaults to 120." },
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize Tooltip visibility." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Respond to hover, focus or dismissal." },
+    ],
     description: "A little hanging tag that swings into place.",
     examples: [{ id: "tooltip-demo" }],
     usage: `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"`,
   },
   {
     slug: "dialog", title: "Dialog", file: "dialog", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize Dialog visibility." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Handle trigger activation and dismissal." },
+      { name: "modal", type: "boolean", description: "Keep focus inside the dialog while open." },
+      { name: "children", type: "ReactNode", description: "Pair DialogTrigger with DialogContent and give it a DialogTitle." },
+    ],
     description: "A framed board that bounces in over a warm dimmed backdrop, and drops away on close.",
     examples: [{ id: "dialog-demo" }, { id: "dialog-confirm", title: "Confirm a destructive action" }],
     usage: `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"`,
   },
   {
     slug: "toast", title: "Toast", file: "sonner", extraFiles: ["glyphs"], dependencies: ["sonner"],
+    props: [
+      { name: "position", type: "ToasterProps[position]", description: "Place the notification stack. Defaults to top-center." },
+      { name: "duration", type: "number", description: "Set the default display time in milliseconds." },
+      { name: "visibleToasts", type: "number", description: "Limit the number of visible notifications." },
+    ],
     description: "Sonner, unstyled, wearing the kit's skin. Pops in; warnings use a rain cloud, never red.",
     examples: [{ id: "toast-demo" }, { id: "toast-static", title: "Static", description: "The same skin as plain markup, with icons from the [icons gallery](/docs/icons)." }],
     usage: `import { Toaster } from "@/components/ui/sonner"\nimport { toast } from "sonner"\n\n// once, near the root\n<Toaster />\n\ntoast.success("Rice harvested", { description: "+120 coins" })`,
   },
   {
     slug: "table", title: "Table", file: "table", extraFiles: ["glyphs"], dependencies: [],
+    props: [
+      { name: "children", type: "ReactNode", description: "Group TableRow elements under TableHeader and TableBody." },
+      { name: "aria-label", type: "string", description: "Name the table when there is no TableCaption." },
+      { name: "className", type: "string", description: "Style the table element." },
+    ],
     description: "A plain, semantic table on a board: grey sentence-case headers, no header band, no zebra rows, numbers right-aligned.",
     examples: [{ id: "table-demo" }],
     usage: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"`,
@@ -372,6 +464,8 @@ const columns: ColumnDef<Plot>[] = [
       { name: "urlKey", type: "string", description: "Mirror search, sort, filters, page and size in the query string under this prefix." },
       { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message." },
       { name: "pageSizes", type: "number[]", default: "[10, 20, 50]", description: "Choices in Rows per page; the first is the default." },
+      { name: "resizable", type: "boolean", default: "false", description: "Show keyboard-accessible column width controls and a reset action. Set size and minSize on each column to fit its contents." },
+      { name: "virtualRowHeight", type: "number", description: "Window a large page of fixed-height, read-only rows. Use 52px or more for default cells and numeric maxHeight. Avoid focusable content and wrapping. Selection and clickable rows disable windowing. Keep small page sizes available for assistive technology." },
       { name: "maxHeight", type: "number | string", default: "560", description: "Height of the scrolling body; the header sticks inside it." },
     ],
     notes: [
@@ -408,6 +502,13 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "select", title: "Select", file: "select", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Match the value of a SelectItem." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Receive the selected item value." },
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize the list." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Handle opening and dismissal." },
+      { name: "disabled", type: "boolean", description: "Disable selection." },
+    ],
     description: "A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.",
     examples: [{ id: "select-demo" }],
     usage: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"`,
@@ -428,24 +529,45 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "popover", title: "Popover", file: "popover", dependencies: ["radix-ui"],
+    props: [
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize the panel." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Synchronize visibility on dismissal." },
+      { name: "modal", type: "boolean", description: "Choose whether interaction stays inside the panel." },
+    ],
     description: "A small board that pops out of its trigger.",
     examples: [{ id: "popover-demo" }],
     usage: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"`,
   },
   {
     slug: "accordion", title: "Accordion", file: "accordion", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "type", type: "single or multiple", description: "Choose how many items can expand." },
+      { name: "value / defaultValue", type: "string or string[]", description: "Match AccordionItem values. Multiple mode uses an array." },
+      { name: "collapsible", type: "boolean", description: "Allow the final open item to close in single mode." },
+      { name: "onValueChange", type: "(value) => void", description: "Store the expanded item keys." },
+    ],
     description: "Stacked boards; the open one unfolds and its chevron flips with a bounce.",
     examples: [{ id: "accordion-demo" }],
     usage: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"`,
   },
   {
     slug: "radio-group", title: "Radio Group", file: "radio-group", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Choose a RadioGroupItem by value." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Handle selection by mouse or keyboard." },
+      { name: "orientation", type: "horizontal or vertical", description: "Match arrow navigation to the visual layout." },
+    ],
     description: "Marbles dropped into sunken cups. Works as plain rows or as choice cards.",
     examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.gz-radio-card`." }],
     usage: `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
   },
   {
     slug: "toggle-group", title: "Toggle Group", file: "toggle-group", dependencies: ["radix-ui"],
+    props: [
+      { name: "type", type: "single or multiple", description: "Choose exclusive or independent selection." },
+      { name: "value / defaultValue", type: "string or string[]", description: "Use an array in multiple mode." },
+      { name: "onValueChange", type: "(value) => void", description: "Handle an empty selection when toggled off." },
+    ],
     description: "A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.",
     examples: [{ id: "toggle-group-demo" }],
     usage: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
@@ -459,24 +581,43 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "skeleton", title: "Skeleton", file: "skeleton", dependencies: [],
+    props: [
+      { name: "className", type: "string", description: "Match the dimensions of the loaded content." },
+      { name: "style", type: "CSSProperties", description: "Specify a dynamic width or height. Announce loading on the parent." },
+    ],
     description: "Sunken clay placeholders with a slow sheen. Size them like the real content so nothing jumps.",
     examples: [{ id: "skeleton-demo" }],
     usage: `import { Skeleton } from "@/components/ui/skeleton"\n\n<Skeleton className="h-5 w-40" />`,
   },
   {
     slug: "pagination", title: "Pagination", file: "pagination", extraFiles: ["glyphs"], dependencies: [],
+    props: [
+      { name: "aria-label", type: "string", description: "Distinguish multiple navigation regions." },
+      { name: "PaginationLink.href", type: "string", description: "Link to a page that works without client navigation." },
+      { name: "PaginationLink.isActive", type: "boolean", description: "Identify the current page." },
+    ],
     description: "Page links as small blocks; the current page is the raised primary one.",
     examples: [{ id: "pagination-demo" }],
     usage: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination"`,
   },
   {
     slug: "breadcrumb", title: "Breadcrumb", file: "breadcrumb", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "aria-label", type: "string", description: "Name the breadcrumb navigation." },
+      { name: "BreadcrumbLink.href", type: "string", description: "Set the destination of an ancestor." },
+      { name: "BreadcrumbLink.asChild", type: "boolean", description: "Delegate navigation to a router link." },
+      { name: "BreadcrumbPage.children", type: "ReactNode", description: "Label the current location." },
+    ],
     description: "Where you are, and the way back. Used on detail screens opened from a table.",
     examples: [{ id: "data-table-demo", title: "In context", description: "Open any row to see the breadcrumb." }],
     usage: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"`,
   },
   {
     slug: "separator", title: "Separator", file: "separator", dependencies: ["radix-ui"],
+    props: [
+      { name: "orientation", type: "horizontal or vertical", description: "Choose the divider axis." },
+      { name: "decorative", type: "boolean", description: "Defaults to true. Set false for a meaningful semantic boundary." },
+    ],
     description: "A carved groove between groups, horizontal or vertical.",
     examples: [{ id: "separator-demo" }],
     usage: `import { Separator } from "@/components/ui/separator"`,
@@ -622,7 +763,7 @@ const columns: ColumnDef<Plot>[] = [
   },
   currency_barDoc, purchase_dialogDoc, shopDoc, perk_pickerDoc, buff_barDoc, skill_treeDoc,
   craftingDoc, order_boardDoc, leaderboardDoc,
-  dialogue_boxDoc, reward_revealDoc, game_menuDoc, game_shellDoc,
+  dialogue_boxDoc, reward_revealDoc, game_menuDoc, game_shellDoc, game_economyDoc, game_flowDoc, game_combatDoc, game_inputDoc,
   plot_gridDoc, growth_timerDoc, day_clockDoc,
   game_momentsDoc, speed_linesDoc, screen_flashDoc, character_portraitDoc, cut_inDoc, combo_counterDoc, scoreboardDoc, skill_chargeDoc, victory_bannerDoc,
   quest_logDoc, achievementsDoc, daily_rewardDoc,
@@ -658,11 +799,11 @@ export const SITE = {
   name: "Goozz UI",
   url: "https://www.goozz.io",
   repo: "https://github.com/goozz-ui/goozz-ui",
-  tagline: "Playful 2D, 3D, VR & AR components for React and shadcn/ui",
+  tagline: "Cozy 2D, 3D, VR & AR components for React and shadcn/ui",
   /** The meta description of the home page: short enough for a search snippet. `description` below is the long form (JSON-LD, the package page). */
-  summary: `${components.length} chunky, toy-like React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
+  summary: `${components.length} tactile React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
   description:
-    `Goozz UI is an open-source (MIT) UI kit of ${components.length} chunky, toy-like React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
 /** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
@@ -673,9 +814,30 @@ const gs = (slug: string, title: string, description: string): Page => ({
   slug, title, description, group: "Getting started", path: slug === "introduction" ? "/docs" : `/docs/${slug}`,
 });
 
+export const products = [
+  { icon: "Grid3x3", slug: "core-ui", path: "/core-ui", title: "Core UI", focus: "React components & themes",
+    description: "Build an app from a single button to a complete workspace. Give forms, tables and menus a shared palette, material and rhythm.",
+    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Paper material", demo: "Try a settings panel and a sortable table.",
+    docs: "/docs/installation", next: "/docs/studio", action: "Design a theme" },
+  { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
+    description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
+    cover: "/play/art/tiny-farm-hero@2x.webp", alt: "Tiny Farm game artwork", demo: "Explore the village HUD.",
+    docs: "/docs/game-ui", next: "/demos/tiny-farm", action: "Play Tiny Farm" },
+  { icon: "Globe", slug: "3d-kit", path: "/3d-kit", title: "3D Kit", focus: "Spatial UI · AR & VR",
+    description: "Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller or AR tabletop, then export React code for desktop or WebXR.",
+    cover: "/play/art/pump-station-hero@2x.webp", alt: "Pump Station controls in a 3D scene", demo: "Operate the Pump Station.",
+    docs: "/docs/spatial", next: "/docs/installation#spatial", action: "Install Spatial" },
+  { icon: "LayoutDashboard", slug: "business", path: "/business", title: "Goozz For Business", focus: "Goozz Sans + Business",
+    description: "Build an operations dashboard with compact controls, aligned numbers and searchable customer records. Goozz Sans keeps labels and figures readable in dense views.",
+    cover: "", alt: "", demo: "Manage customer accounts.",
+    docs: "/docs/materials", next: "/docs/fonts/goozz-sans", action: "Get Goozz Sans" },
+];
+
 export const pages: Page[] = [
   gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
+  gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
+  gs("studio", "Goozz Studio", "Build a theme, arrange controls and export a React starter, CSS and JSON."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
   gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
   gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
@@ -689,8 +851,9 @@ export const pages: Page[] = [
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
   { slug: "fonts", path: "/docs/fonts", title: "Fonts", group: "Fonts", description: `The Goozz font kit: ${FONT_FAMILIES.map((f) => f.name).join(", ")}. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.` },
   ...FONT_FAMILIES.map((f) => ({ slug: f.slug, path: `/docs/fonts/${f.slug}`, title: f.name, group: "Fonts" as const, description: f.description })),
+  ...products.map(p => ({ ...p, group: "Playground" as const })),
   { slug: "showcase", path: "/showcase", title: "Library showcase", group: "Playground", description: "The parts of Goozz UI that games and apps are made from: Game Kit, Spatial, materials, palettes, fonts, icons, sound, the Playground, Unity and the AI agent tools, each with its docs page and source. Finished games, apps and films are in the Made with Goozz store." },
-  { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
+  { slug: "playground", path: "/playground", title: "Play with Goozz", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
   ...blocks.map((b) => ({ slug: b.slug, title: b.title, group: "Blocks" as const, description: b.description, path: `/blocks/${b.slug}` })),
@@ -701,7 +864,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Forms", ["button", "input", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "toggle-group", "calendar"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
-  ["Layout", ["card", "tabs", "accordion", "separator"]],
+  ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
@@ -711,6 +874,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
 export const GAME_SECTIONS: [string, string[]][] = [
+  ["Game systems", ["game-input", "game-combat", "game-flow", "game-economy"]],
   ["Items", ["inventory", "item-info", "item-card", "gallery"]],
   ["Characters and progression", ["character-info", "perk-picker", "skill-tree", "buff-bar"]],
   ["Quests and goals", ["quest-log", "achievements", "daily-reward"]],
@@ -730,7 +894,7 @@ export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 export type NavGroup = { title: string; sections: { title?: string; paths: string[] }[] };
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
-  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/benchmarks", "/docs/mcp"] }] },
+  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/fundamentals", "/docs/studio", "/docs/benchmarks", "/docs/mcp"] }] },
   { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {

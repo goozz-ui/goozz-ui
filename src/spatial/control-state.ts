@@ -15,10 +15,10 @@ export type SpatialControlState = {
 
 export type SpatialControlEvent =
   | { type: "pointerEnter" }
-  | { type: "pointerLeave" }
+  | { type: "pointerLeave"; pointerId?: number }
   | { type: "pointerDown"; pointerId?: number }
   | { type: "pointerUp"; pointerId?: number }
-  | { type: "pointerCancel" }
+  | { type: "pointerCancel"; pointerId?: number }
   | { type: "focus" }
   | { type: "blur" }
   | { type: "keyActivate" }
@@ -52,6 +52,11 @@ export function reduceSpatialControl(
   }
 
   const blocked = state.disabled || state.pending;
+  if (state.phase === "pressed" && (event.type === "pointerDown" ||
+      ((event.type === "pointerLeave" || event.type === "pointerCancel") &&
+       event.pointerId !== undefined && event.pointerId !== state.activePointerId))) {
+    return { state, action: "none" };
+  }
 
   switch (event.type) {
     case "focus":
@@ -108,6 +113,13 @@ function decimalPlaces(n: number): number {
 /** A slider value rounded to what its step can write, so a step of 0.1 lands on 0.3 and not on 0.30000000000000004. */
 function snap(value: number, min: number, step: number): number {
   return Number(value.toFixed(Math.min(15, Math.max(decimalPlaces(min), decimalPlaces(step)))));
+}
+
+/** The DOM and Spatial knobs use the same grid anchored at min. */
+export function knobSnapped(value: number, min: number, max: number, step: number): number {
+  const size = Number.isFinite(step) && step > 0 ? step : 1;
+  const ticks = Math.round((clamp(value, min, max) - min) / size);
+  return clamp(snap(min + ticks * size, min, size), min, max);
 }
 
 /** Where a value sits on its track: 0 at min, 1 at max. */

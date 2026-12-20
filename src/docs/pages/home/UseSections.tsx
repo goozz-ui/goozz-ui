@@ -1,3 +1,4 @@
+import { NavIcon } from "../../site/nav-icons";
 import { Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
 import { toast } from "sonner";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -42,12 +43,12 @@ function MiniTable() {
   return <DataTable label="Plots preview" columns={columns} data={plots} pin={{ left: ["id"] }} facets={[{ column: "status", title: "Status" }]} pageSizes={[5, 10]} initialSort={[{ id: "yield", desc: true }]} maxHeight={320} />;
 }
 
-function UseApp() {
+export function UseApp() {
   return (
     <UseBlock
       id="web-app" eyebrow="Web application" title="Dashboards and tools people enjoy using."
       text="Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and Radix: keyboard, screen readers and every palette included."
-      action={<Button asChild><Link to="/docs/components/button">Browse components</Link></Button>}
+      action={<Button asChild><Link to="/docs/components/button"><NavIcon name="Grid3x3"/>Browse components</Link></Button>}
     >
       <div className="home-use__stack">
         <Card>
@@ -65,12 +66,12 @@ function UseApp() {
 const Village = example("block-village-hud").Component;
 const KIT_LINKS: [string, string][] = [["inventory", "Inventory"], ["shop", "Shop"], ["skill-tree", "Skill tree"], ["game-map", "World map"], ["quest-log", "Quest log"], ["crafting", "Crafting"]];
 
-function UseGame() {
+export function UseGame() {
   return (
     <UseBlock
       id="web-game" eyebrow="Web game" flip flush title="The UI of your game, already built."
       text={<>{GAME_COMPONENTS.length} game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.</>}
-      action={<Button asChild variant="reward"><Link to="/docs/game-ui">Build game UI</Link></Button>}
+      action={<Button asChild variant="reward"><Link to="/docs/game-ui"><NavIcon name="Gamepad2"/>Build game UI</Link></Button>}
       more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<Link to="/demos/tiny-farm">Play Tiny Farm</Link></p>}
     >
       <Suspense fallback={<StageLoading />}><Village /></Suspense>
@@ -92,12 +93,12 @@ function LazyStage({ Stage, label }: { Stage: ComponentType; label: string }) {
   );
 }
 
-function Use3d() {
+export function Use3d() {
   return (
     <UseBlock
-      id="web-3d" eyebrow="3D" title="Controls you can press inside a 3D scene."
+      id="web-3d" eyebrow="3D" title="Turn a 3D surface into a working panel."
       text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.</>}
-      action={<Button asChild variant="reward"><Link to="/demos/pump-station">Open the Pump Station</Link></Button>}
+      action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Activity"/>Open the Pump Station</Link></Button>}
       more={<p className="home-use__links"><Link to="/docs/spatial">Goozz Spatial docs</Link><Link to="/docs/installation#spatial">Install Spatial</Link></p>}
     >
       <LazyStage Stage={PumpStation} label="Start the 3D demo" />
@@ -128,12 +129,12 @@ function XrRow({ name, mode, text }: { name: string; mode: "immersive-vr" | "imm
   );
 }
 
-function UseXr() {
+export function UseXr() {
   return (
     <UseBlock
       id="web-xr" eyebrow="AR / VR" flip title="The same controls, in a headset or on a table."
       text="One input model drives Desktop 3D, VR controller rays and AR placement, with keyboard and screen reader mirrors. This panel asks your browser what it can do."
-      action={<Button asChild variant="reward"><Link to="/demos/pump-station">Try VR and AR modes</Link></Button>}
+      action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Globe"/>Try VR and AR modes</Link></Button>}
     >
       <ul className="home-xr" aria-label="WebXR support on this device">
         <XrRow name="VR" mode="immersive-vr" text="Point at a control with the controller ray." />

@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and four materials (Plastic, Liquid Glass, Paper, Business). <!-- spatial:count:start -->154<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 68 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Cozy 2D, 3D, VR & AR components for React.** Tactile controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and four materials (Plastic, Liquid Glass, Paper, Business). <!-- spatial:count:start -->161<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 70 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -226,6 +226,29 @@ body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-
 
 **Prefer to own the code?** Copy the components directly from the zero-config shadcn GitHub Registry (`goozz-ui/goozz-ui/<item>`) instead: see [Installation](https://www.goozz.io/docs/installation/).
 
+## Fundamentals and 2D layout
+
+Import the stylesheet once as shown in Install. These four components work without Tailwind.
+
+```tsx
+import { Container, Grid, Inline, Stack } from "@goozz-ui/ui"
+
+export function Greenhouse() {
+  return (
+    <Container>
+      <Stack gap={6}>
+        <Inline gap={2}><strong>Greenhouse</strong><span>3 beds</span></Inline>
+        <Grid gap={3}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
+      </Stack>
+    </Container>
+  )
+}
+```
+
+Container centers content and accounts for safe areas. Grid fits columns to its parent. Override `--gz-layout-max`, `--gz-layout-gutter` and `--gz-layout-column` on a section to adjust those defaults. Stack flows vertically and Inline wraps. A gap of 3 selects `--gz-space-3` (12px by default). Zero removes the gap.
+
+See [Fundamentals](https://www.goozz.io/docs/fundamentals/) for colour roles, typography, spacing, radius, elevation and motion, and the [Layout API](https://www.goozz.io/docs/components/layout/) for examples.
+
 ## Palettes
 
 ```html
@@ -245,3 +268,88 @@ Components are client components (`"use client"`), so they work in the Next.js A
 ## License
 
 MIT. The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1 (`dist/fonts/OFL-GoozzSans.txt`, `dist/fonts/OFL.txt`).
+
+## Atelier
+
+The package includes the Atelier lamp and time garden. To run the full example with Sierra Water, use `pnpm exec vite examples/atelier` from the repository root and open `/?world=sierra`. Resolve its entry with `require.resolve("@goozz-ui/ui/atelier/index.html")` in Node. Copy the containing directory including its assets and notices to your static site and serve it over HTTP. Loading the standard UI entry does not start the demo or load its Three.js runtime. No AI account is required.
+
+### Responsive layout
+
+Wrap a Grid in Container or GoozzProvider. Columns and gap accept a number
+or an object with base, md (40rem) and lg (64rem) measured against the
+nearest layout container. Missing values inherit the previous size.
+Container, Stack, Inline and Grid support asChild with a single child.
+
+```tsx
+<Container>
+  <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 2, md: 4 }}>
+    {cards}
+  </Grid>
+</Container>
+```
+
+GoozzProvider scopes palette, material, density, motion and sound.
+Enable haptics or gamepad explicitly. Focus a control inside the provider
+before using the D-pad to move and A to activate. Browser support varies.
+Try the [Studio](https://www.goozz.io/docs/studio/) to export a React starter and theme.
+
+### Goozz For Business
+
+Open [Business Studio](https://www.goozz.io/business/#try) to configure
+CRM, Analytics, Admin or Operations. Pick a palette, page size and row
+density. Export React downloads a self-contained App.tsx for a React
+TypeScript project with @goozz-ui/ui installed. Export settings saves
+the preset as JSON. Neither download contains your form entries.
+
+The starters use local sample data. Changes survive switching templates
+until reload or a confirmed reset. Bulk status changes apply to selected
+records in the filtered dataset. Reopen returns records to pending.
+Adding a record resets search, sorting and filters to show the new row.
+The table state control simulates loading, empty and error responses.
+Retry restores the ready view. Analytics shows example revenue by quarter
+and month, independently of the reporting schedule.
+
+Connect real data, permissions and persistence in your application.
+The sample Admin and Operations actions only update the preview.
+
+### Motion
+
+Use [Motion Studio](https://www.goozz.io/docs/motion/#studio) to tune
+press, hover, enter, exit, layout and stagger timings in milliseconds.
+Load the downloaded CSS after styles.css and set the matching
+`motionProfile` on GoozzProvider. The JSON file stores the profile name
+and its values. GameShell defaults to game and the Business material
+selects business. For a spatial scene set data-motion-profile="spatial"
+on the document root so the frame loop reads the active CSS tokens.
+
+```tsx
+import { GoozzProvider, MotionNumber, MotionPresence } from "@goozz-ui/ui";
+
+<GoozzProvider motionProfile="business">
+  <MotionPresence show={open}>
+    <MotionNumber value={total} format={n => Math.round(n).toLocaleString()} />
+  </MotionPresence>
+</GoozzProvider>
+```
+
+Use motion="reduced" locally or the operating system preference.
+The useReducedMotion hook observes both. Attach useMotionLayout(orderKey)
+to the parent of keyed siblings and change orderKey on reorder.
+MotionPresence waits for its wrapper's exit animation before removing
+children. For staggered entry use gz-motion-stagger on the parent and
+set --gz-index on each child, starting at zero. The delay caps at step 8.
+
+## Compatibility and CLI
+
+Use matching React and React DOM 18.2+ or 19.x for 2D. Spatial requires React 19, Fiber 9 and XR 6. In the Next App Router, place interactive components in a client module and import styles once in the root layout.
+
+Run these from a React project. Use the package manager that owns the lockfile.
+
+```sh
+npx @goozz-ui/ui init --dry-run
+npx @goozz-ui/ui doctor
+npx @goozz-ui/ui add button input --dry-run
+npx @goozz-ui/ui upgrade --dry-run
+```
+
+Remove `--dry-run` to install or copy files. Use `init --spatial` to include the optional 3D dependencies. Commit local changes before adding registry files. The upgrade command updates the UI dependency and leaves copied components untouched.

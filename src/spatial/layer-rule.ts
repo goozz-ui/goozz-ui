@@ -2,6 +2,7 @@
 // stands, how it comes in and how it is dismissed. Pure data: SpatialLayer reads it, and the tests hold it
 // against components.css and glass.css, so the 3D board keeps the numbers of the 2D one.
 // Dependency-free: the PR workflow runs the tests without node_modules.
+import { SPATIAL_TOKEN_DEFAULTS } from "./tokens";
 import type { SpatialLayerSide, SpatialLayerView, LayerMargin, SpatialLayerAlign } from "./layer-layout";
 import type { SpatialLayerRole } from "./input";
 
@@ -26,7 +27,7 @@ export const LAYER_LOOK: Record<SpatialLayerKind, { finish: "popover" | "dialog"
   popover: { finish: "popover", depth: 6, shade: "popover" },
   menu: { finish: "popover", depth: 6, shade: "popover" },
   // .gz-dialog: box-shadow: ..., 0 10px 0 var(--gz-outline), 0 28px 42px -10px var(--gz-contact), ...
-  dialog: { finish: "dialog", depth: 10, shade: "dialog" },
+  dialog: { finish: "dialog", depth: SPATIAL_TOKEN_DEFAULTS.depth.overlay, shade: "dialog" },
   // .gz-sheet: box-shadow: inset 0 0 0 4px var(--gz-outline-soft), 0 0 30px -6px var(--gz-contact)
   sheet: { finish: "sheet", depth: "frame", shade: "sheet" },
   // .gz-toast: box-shadow: var(--gz-shadow-rim), inset 0 -4px 0 rgb(0 0 0 / 0.07), 0 6px 0 var(--gz-outline), ...

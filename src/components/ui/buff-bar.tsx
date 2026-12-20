@@ -212,7 +212,7 @@ function BuffBar<T = unknown>({
           const fraction = left == null ? 1 : left / Math.max(1, total);
           const urgent = left != null && left < 10000;
           const name = plainName(b);
-          const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: formatDuration(left, "short") }) : L.permanent}`;
+          const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: compactTime(left) }) : L.permanent}`;
           const Tag = onSelect ? "button" : "span";
           return (
             <div role="listitem" key={b.id} className="gz-buffs__slot">

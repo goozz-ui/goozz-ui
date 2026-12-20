@@ -1,3 +1,4 @@
+import { useMotionLayout } from "./motion";
 import * as React from "react";
 import {
   type Column,
@@ -92,6 +93,10 @@ type DataTableProps<T> = {
   toolbarEnd?: React.ReactNode;
   /** Height of the scrolling body; the header sticks inside it. */
   maxHeight?: number | string;
+  /** Opt in to windowing fixed-height, read-only rows. Requires numeric maxHeight. */
+  virtualRowHeight?: number;
+  /** Allow keyboard and pointer adjustment of column widths. */
+  resizable?: boolean;
   className?: string;
 };
 
@@ -262,6 +267,8 @@ export function DataTable<T>({
   empty,
   toolbarEnd,
   maxHeight = 560,
+  virtualRowHeight,
+  resizable = false,
   className,
 }: DataTableProps<T>) {
   const fromUrl = React.useMemo(() => readUrl(urlKey), [urlKey]);
@@ -372,6 +379,21 @@ export function DataTable<T>({
     );
 
   const rows = table.getRowModel().rows;
+  const [offset, setOffset] = React.useState(0);
+  const height = virtualRowHeight && Number.isFinite(virtualRowHeight) && virtualRowHeight >= 44
+    && typeof maxHeight === "number" && maxHeight > 0 && !onRowClick && !enableSelection
+    ? virtualRowHeight : 0;
+  React.useLayoutEffect(() => {
+    if (height && scrollRef.current) scrollRef.current.scrollTop = 0;
+    setOffset(0);
+  }, [height, pagination.pageIndex, pagination.pageSize, sorting, globalFilter, columnFilters]);
+  const limit = height ? Math.ceil(Number(maxHeight) / height) + 10 : rows.length;
+  const start = height ? Math.max(0, Math.min(rows.length - limit, offset - 5)) : 0;
+  const visible = height ? rows.slice(start, start + limit) : rows;
+  const layout = useMotionLayout<HTMLTableSectionElement>(height ? "virtual" : JSON.stringify(rows.map(row=>row.id)));
+  const spacer = (count: number) => count > 0 && (
+    <tr aria-hidden="true"><td colSpan={visibleColumns} style={{height: count * height, padding: 0, border: 0}} /></tr>
+  );
 
   const body = () => {
     if (status === "loading") {
@@ -417,9 +439,11 @@ export function DataTable<T>({
         </tr>
       );
     }
-    return rows.map((row: Row<T>) => (
+    return <>{spacer(start)}{visible.map((row: Row<T>, index) => (
       <tr
         key={row.id}
+        aria-rowindex={height ? start + index + 2 : undefined}
+        style={height ? {height} : undefined}
         className={cn("gz-table__row", onRowClick && "is-clickable")}
         data-state={row.getIsSelected() ? "selected" : undefined}
         tabIndex={onRowClick ? 0 : undefined}
@@ -427,12 +451,12 @@ export function DataTable<T>({
         onKeyDown={onRowClick ? (e) => e.key === "Enter" && e.target === e.currentTarget && onRowClick(row.original) : undefined}
       >
         {row.getVisibleCells().map((cell) => (
-          <td key={cell.id} className={cn("gz-table__cell", pinClass(cell.column))} style={pinStyle(cell.column)}>
+          <td key={cell.id} className={cn("gz-table__cell", pinClass(cell.column))} style={{...pinStyle(cell.column), ...(height ? {height} : {}), ...(resizable && {overflow:"hidden",textOverflow:"ellipsis"})}}>
             {flexRender(cell.column.columnDef.cell, cell.getContext())}
           </td>
         ))}
       </tr>
-    ));
+    ))}{spacer(rows.length - start - visible.length)}</>;
   };
 
   const { pageIndex, pageSize } = table.getState().pagination;
@@ -481,6 +505,23 @@ export function DataTable<T>({
           </DropdownMenu>
         </div>
 
+        {resizable && <details>
+          <summary style={{cursor:"pointer",lineHeight:"44px"}}>Column widths</summary>
+          {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
+            const min = Math.max(1, c.columnDef.minSize ?? 20);
+            const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
+            return <label key={c.id} style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
+              {meta(c).title ?? c.id}
+              <input type="range" min={min} max={max} value={c.getSize()} style={{minHeight:44}}
+                aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                  const size=e.currentTarget.valueAsNumber;
+                  table.setColumnSizing(current=>({...current,[c.id]:size}));
+                }}/>
+              {c.getSize()} px
+            </label>;
+          })}
+          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
+        </details>}
         <div className="gz-dt__board">
           {selected.length > 0 && bulkActions && (
             <div className="gz-dt__select-bar" role="region" aria-label="Selected rows">
@@ -489,8 +530,9 @@ export function DataTable<T>({
               <IconAction label="Clear selection" className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
             </div>
           )}
-          <div ref={scrollRef} className="gz-dt__scroll" style={{ maxHeight }}>
-            <table className="gz-table gz-table--data" aria-label={label} aria-busy={status === "loading" || undefined}>
+          <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
+            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize()} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
+              {resizable && <colgroup>{table.getVisibleLeafColumns().map(c=><col key={c.id} style={{width:c.getSize()}}/>)}</colgroup>}
               <thead className="gz-table__header">
                 {table.getHeaderGroups().map((hg) => (
                   <tr key={hg.id}>
@@ -507,7 +549,7 @@ export function DataTable<T>({
                   </tr>
                 ))}
               </thead>
-              <tbody className="gz-table__body">{body()}</tbody>
+              <tbody ref={layout} className="gz-table__body">{body()}</tbody>
             </table>
           </div>
         </div>

@@ -33,10 +33,10 @@ test("token parsers accept the unit they name and fall back otherwise", () => {
 
 test("parseLinearGradient reads the dome and specular gradients the kit ships as tokens", () => {
   const dome = parseLinearGradient(SPATIAL_TOKEN_DEFAULTS.shadow.plastic);
-  assert.equal(dome.angle, 180);
+  assert.equal(dome.angle, 166);
   assert.deepEqual(dome.stops, [
-    { at: 0, color: "rgb(255 255 255 / 0.4)" },
-    { at: 0.32, color: "rgb(255 255 255 / 0.12)" },
+    { at: 0, color: "rgb(255 255 255 / 0.36)" },
+    { at: 0.32, color: "rgb(255 255 255 / 0.14)" },
     { at: 0.56, color: "rgb(255 255 255 / 0.02)" },
     { at: 1, color: "rgb(0 0 0 / 0.11)" },
   ]);

@@ -31,6 +31,15 @@ for (const [group, entries] of Object.entries(tokens.base)) {
 }
 out.push("  --radius: var(--gz-radius-md);", "}", "");
 
+for (const [name, profile] of Object.entries(tokens.motionProfiles)) {
+  const scope = name === "game" ? ':where([data-slot="game-shell"]),' : name === "business" ? ':where([data-material="business"]),' : "";
+  out.push(scope + `[data-motion-profile="${name}"] {`);
+  for (const [role, ms] of Object.entries(profile)) out.push(decl("motion-"+role, ms+"ms"));
+  for (const [duration, role] of Object.entries({ instant:"press", fast:"hover", base:"layout", slow:"enter" }))
+    out.push(decl("motion-"+duration, "var(--gz-motion-"+role+")"));
+  out.push("}", "");
+}
+
 const names = Object.keys(tokens.palettes);
 const dark = names.find((n) => tokens.palettes[n].scheme === "dark");
 out.push(`/* default palette: ${names[0]} */`, `:root {`, palette(tokens.palettes[names[0]]), "}", "");
@@ -85,7 +94,7 @@ out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
-const components = ["components.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
+const components = ["components.css", "forced-colors.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
 writeFileSync(join(root, "public/r/goozz.css"), `${css}\n${components}`);
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));

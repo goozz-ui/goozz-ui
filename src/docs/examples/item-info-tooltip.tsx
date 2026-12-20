@@ -10,7 +10,7 @@ export default function ItemInfoTooltip() {
       <div className="flex flex-wrap gap-2">
         {row.map((item) => (
           <ItemTooltip key={item.id} item={item} side="top" formatValue={(v) => `${v} coins`}>
-            <ItemSlot item={item} aria-label={item.name} />
+            <ItemSlot item={item} aria-label={item.quantity && item.quantity > 1 ? `${item.name} ×${item.quantity}` : item.name} />
           </ItemTooltip>
         ))}
       </div>

@@ -4,10 +4,8 @@
 // Needs the built site (pnpm build or vite build). With no argument it serves dist with vite preview on PAPER_PORT (default 4442)
 // and stops it; pass a base URL (http://localhost:4441) to use a server you already run.   node scripts/check-paper-pixels.mjs [baseUrl]
 // Env: PAPER_PALETTES=lantern,village  PAPER_PAGES=docs/materials/,docs/components/card/  PAPER_MIN=4.5  PAPER_P=5
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-let chromium;
-try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
+import { chromium } from "playwright";
+
 
 let server = null, base = process.argv[2];
 if (!base) {
