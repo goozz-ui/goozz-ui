@@ -847,7 +847,7 @@ export const products = [
   { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
     description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
     cover: "/play/art/tiny-farm-hero@2x.webp", alt: "Tiny Farm game artwork", demo: "Explore the village HUD.",
-    docs: "/docs/game-ui", next: "/demos/tiny-farm", action: "Play Tiny Farm" },
+    docs: "/docs/game-ui", next: "/play/", action: "Play all games" },
   { icon: "Globe", slug: "3d-kit", path: "/3d-kit", title: "3D Kit", focus: "Spatial UI · AR & VR",
     description: "Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller or AR tabletop, then export React code for desktop or WebXR.",
     cover: "/play/art/pump-station-hero@2x.webp", alt: "Pump Station controls in a 3D scene", demo: "Operate the Pump Station.",

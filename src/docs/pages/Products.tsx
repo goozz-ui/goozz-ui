@@ -2,6 +2,9 @@ import { lazy, Suspense, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { products } from "../content";
+import { capsuleArt, SIZES } from "../../play/art";
+import { playHref } from "../../play/config";
+import { ITEMS } from "../../play/data/source";
 import { Revenue } from "../examples/business";
 import { CodeBlock } from "../site/CodeBlock";
 import { NavIcon } from "../site/nav-icons";
@@ -13,6 +16,7 @@ import { MaterialsSection } from "./home/MaterialsSection";
 import { UseApp, UseGame, Use3d, UseXr } from "./home/UseSections";
 
 const SpatialStudio = lazy(() => import("./SpatialStudio"));
+const PLAYABLE_GAMES = ITEMS.filter((i) => i.category === "games");
 
 export default function Products({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
@@ -50,6 +54,38 @@ export default function Products({ path }: { path: string }) {
           </div>
         </section>
 
+        {path === "/game-kit" && (
+          <section className="home-section">
+            <div className="home-section__head">
+              <p className="home-kit__eyebrow">Made with Game Kit</p>
+              <h2 className="home-h2">Play all {PLAYABLE_GAMES.length} games</h2>
+              <p className="home-p">Every game below is built with Goozz Game Kit and runs right in your browser on <a href={playHref("/")}>goozz.io/play</a>.</p>
+            </div>
+            <nav aria-label="Playable games" className="kit-shelf kit-products">
+              {PLAYABLE_GAMES.map((g) => {
+                const art = capsuleArt(g.id);
+                return (
+                  <a key={g.id} href={playHref("/" + g.id)} className="kit-card">
+                    {art && (
+                      <div className="kit-card__media">
+                        <img src={art.src} srcSet={art.srcSet} sizes={SIZES.tile} alt="" loading="lazy" />
+                      </div>
+                    )}
+                    <div className="kit-card__body">
+                      <strong className="kit-card__title">
+                        <span className="kit-card__icon"><NavIcon name={g.art.icon} size={18} /></span>
+                        {g.title}
+                        <span className="kit-card__arrow" aria-hidden="true">→</span>
+                      </strong>
+                      <span className="kit-card__focus">{g.tagline}</span>
+                    </div>
+                  </a>
+                );
+              })}
+            </nav>
+          </section>
+        )}
+
         {path === "/3d-kit" && (
           <section id="spatial-studio" className="home-section kit-panel">
             <div className="home-section__head">
@@ -75,7 +111,7 @@ export default function Products({ path }: { path: string }) {
 import "@goozz-ui/ui/styles.css";
 import "@goozz-ui/ui/fonts.css";
 
-<GoozzProvider material="business" data-font="sans" palette="river">
+<GoozzProvider material="business" data-font="sans" palette="village">
   {/* Your workspace */}
 </GoozzProvider>`}
             />

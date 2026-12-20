@@ -140,24 +140,28 @@
 }
 
 .kit-art--business {
-  background: linear-gradient(140deg, #0d2236, #163750);
-  color: #eaf6fb;
+  background:
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--gz-primary) 14%, transparent), transparent 65%),
+    radial-gradient(circle, color-mix(in srgb, var(--gz-outline) 14%, transparent) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    var(--gz-surface-sunken);
+  color: var(--gz-text);
 }
 .kit-art__dash {
   display: grid;
   gap: 8px;
   width: min(100%, 230px);
   padding: 12px 14px;
-  border: 1px solid rgb(186 230 253 / 0.25);
+  border: 1.5px solid color-mix(in srgb, var(--gz-outline) 32%, transparent);
   border-radius: 10px;
-  background: rgb(9 24 38 / 0.78);
+  background: var(--gz-surface);
+  box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--gz-outline) 35%, transparent);
   font-variant-numeric: tabular-nums;
 }
-.kit-art__dash-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 11px; color: #9ec5db; }
-.kit-art__dash-head b { font-size: 20px; font-weight: 700; color: #f0f9ff; font-family: "Goozz Sans Display", sans-serif; }
+.kit-art__dash-head { display: flex; align-items: baseline; justify-content: space-between; font-size: 11px; color: var(--gz-text-muted); }
+.kit-art__dash-head b { font-size: 20px; font-weight: 700; color: var(--gz-text); font-family: "Goozz Sans Display", sans-serif; }
 .kit-art__bars { display: grid; gap: 5px; }
-.kit-art__bars i { display: block; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #34d399); }
-.kit-art__dash-foot { display: flex; justify-content: space-between; font-size: 10px; color: #8ab4cc; padding-top: 2px; border-top: 1px solid rgb(186 230 253 / 0.14); }
+.kit-art__bars i { display: block; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--gz-primary), var(--gz-success)); }
+.kit-art__dash-foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--gz-text-muted); padding-top: 4px; border-top: 1px solid color-mix(in srgb, var(--gz-outline) 16%, transparent); }
 
 /* Product pages (/core-ui, /game-kit, /3d-kit, /business) */
 .kit-eyebrow-pill {
