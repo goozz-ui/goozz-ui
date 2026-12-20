@@ -590,21 +590,23 @@ export function DataTable<T extends RowData>({
           </DropdownMenu>
         </div>
 
-        {resizable && <details>
-          <summary style={{cursor:"pointer",lineHeight:"44px"}}>Column widths</summary>
-          {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
-            const min = Math.max(1, c.columnDef.minSize ?? 20);
-            const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
-            return <label key={c.id} style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
-              {meta(c).title ?? c.id}
-              <input type="range" min={min} max={max} value={c.getSize()} style={{minHeight:44}}
-                aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
-                  const size=e.currentTarget.valueAsNumber;
-                  table.setColumnSizing(current=>({...current,[c.id]:size}));
-                }}/>
-              {c.getSize()} px
-            </label>;
-          })}
+        {resizable && <details className="gz-dt__widths">
+          <summary>Column widths</summary>
+          <div className="gz-dt__widths-grid">
+            {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
+              const min = Math.max(1, c.columnDef.minSize ?? 20);
+              const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
+              return <label key={c.id} className="gz-dt__width-item">
+                <span>{meta(c).title ?? c.id}</span>
+                <span className="gz-dt__width-val">{c.getSize()} px</span>
+                <input type="range" min={min} max={max} value={c.getSize()}
+                  aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                    const size=e.currentTarget.valueAsNumber;
+                    table.setColumnSizing(current=>({...current,[c.id]:size}));
+                  }}/>
+              </label>;
+            })}
+          </div>
           <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
         </details>}
         <div className="gz-dt__board">
@@ -616,7 +618,7 @@ export function DataTable<T extends RowData>({
             </div>
           )}
           <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
-            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize()} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
+            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize(), minWidth:"100%"} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
               {resizable && <colgroup>{table.getVisibleLeafColumns().map(c=><col key={c.id} style={{width:c.getSize()}}/>)}</colgroup>}
               <thead className="gz-table__header">
                 {table.getHeaderGroups().map((hg) => (
