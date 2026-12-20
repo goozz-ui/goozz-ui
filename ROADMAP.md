@@ -25,10 +25,19 @@
 - [ ] Verify gamepad navigation and haptics on physical devices.
 - [ ] Test AR placement and VR input on physical devices.
 - [ ] Expand visual regression coverage to product pages and additional browsers.
-- [ ] Evaluate Business workflows for bulk editing, validation and empty states.
+- [x] Evaluate Business workflows for bulk editing, validation and empty states.
 
 ## Release
 
 - [ ] Review benchmark changes and CI for the final 0.31.0 commit.
 - [ ] Merge, publish packages and verify deployed docs when approved.
 - [ ] Review public API stability and migration notes before tagging 1.0.
+
+## Goozz For Business
+
+- [x] P0. Reveal new records, reject duplicate identifiers, validate fields and confirm reset.
+- [x] P0. Use Goozz Sans, tabular figures and responsive summary rows with larger mobile controls.
+- [x] P1. Show quarterly revenue with monthly breakdowns and sample sources.
+- [x] P1. Combine filters, reversible bulk updates, empty state, loading and retry.
+- [x] P1. Provide CRM, Analytics, Admin and Operations starters in Business Studio.
+- [x] P1. Export React and settings. Keep user-entered records out of downloads.

@@ -87,6 +87,70 @@ try {
     const exportText=await studio.locator("a[download='App.tsx']").evaluate(a=>decodeURIComponent(a.href.split(",").slice(1).join(",")));
     writeFileSync(file,exportText);
   }
+  await page.goto("http://127.0.0.1:4597/business/",{waitUntil:"networkidle"});
+  await page.addScriptTag({path:axe});
+  const business=page.locator(".business-studio");
+  const active=business.locator('[data-slot="goozz-provider"]:visible');
+  const action=name=>business.getByRole("button",{name,exact:true});
+  await page.locator(".business-report").getByRole("button",{name:"Apr"}).click();
+  assert.match(await page.locator(".business-report").innerText(),/Subscriptions \$12k · Services \$6k/);
+  const search=active.getByRole("textbox",{name:"Search Customer accounts"});
+  await search.fill("Juniper");
+  const company=active.locator('input[name="name"]');
+  const owner=active.locator('input[name="owner"]');
+  await company.fill("Atlas Works");
+  await owner.fill("Mai");
+  await action("Add account").click();
+  assert.equal(await search.inputValue(),"");
+  assert.match(await active.locator("tbody").innerText(),/Atlas Works/);
+  await company.fill(" atlas   WORKS ");
+  await owner.fill("An");
+  await action("Add account").click();
+  assert.match(await active.getByRole("alert").innerText(),/already exists/);
+  assert.equal(await active.locator("tbody tr").count(),4);
+  await active.locator("summary").click();
+  await active.getByLabel("Filter by Owner").selectOption("Mai");
+  await active.getByLabel("Minimum Seats").fill("2");
+  assert.match(await active.locator("tbody").innerText(),/No records/);
+  await action("Clear filters").click();
+  await active.getByRole("checkbox",{name:"Select row",exact:true}).first().click();
+  await action("Renew").click();
+  assert.match(await active.locator("tbody").innerText(),/Renewed/);
+  const state=active.getByLabel("Table state");
+  await state.selectOption("loading");
+  assert.equal(await active.locator("table").getAttribute("aria-busy"),"true");
+  await state.selectOption("empty");
+  assert.match(await active.locator("tbody").innerText(),/No records/);
+  await state.selectOption("error");
+  await action("Retry").click();
+  await business.getByRole("combobox",{name:"Palette"}).selectOption("lantern");
+  await business.getByRole("combobox",{name:"Page size"}).selectOption("5");
+  for(const template of ["Analytics","Admin","Operations","CRM"]){
+    await action(template).click();
+    if(template==="Analytics"){
+      for(const expected of [16,24]){
+        await business.getByRole("checkbox",{name:"Compact rows"}).setChecked(expected===16);
+        const gaps=await active.evaluate(el=>{
+          const outer=el.getBoundingClientRect();
+          const [first,second]=Array.from(el.querySelector(":scope > .gz-stack").children,child=>child.getBoundingClientRect());
+          return [first.left-outer.left,outer.right-first.right,first.top-outer.top,second.top-first.bottom,outer.bottom-second.bottom].map(Math.round);
+        });
+        assert.deepEqual(gaps,Array(5).fill(expected));
+      }
+    }
+    const download=business.locator("a[download='App.tsx']");
+    const code=await download.evaluate(a=>decodeURIComponent(a.href.split(",")[1]));
+    assert.ok(code.includes('"template":"'+template+'"') && code.includes('"pageSize":5'));
+    assert.ok(!code.includes("Atlas Works") && !code.includes("@/index"));
+    writeFileSync(resolve(folder,"Business"+template+".tsx"),code);
+    await business.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).filter(a=>a instanceof CSSTransition).map(a=>a.finished.catch(()=>{}))));
+    const problems=await page.evaluate(async()=> (await axe.run(".business-studio")).violations.map(v=>[v.id,v.nodes[0].target]));
+    assert.deepEqual(problems,[]);
+  }
+  assert.match(await active.locator("tbody").innerText(),/Atlas Works/);
+  page.once("dialog",dialog=>dialog.accept());
+  await action("Reset sample").click();
+  assert.equal(await active.locator("tbody tr").count(),3);
   assert.deepEqual(errors,[]);
   const config={compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"bundler",jsx:"react-jsx",noEmit:true,skipLibCheck:true,strict:true,paths:{"@goozz-ui/ui":["../packages/goozz-ui/dist/types/index.d.ts"],"@goozz-ui/ui/*":["../packages/goozz-ui/dist/*"]}},include:["*.tsx","styles.d.ts"]};
   writeFileSync(folder+"/styles.d.ts",'declare module "*.css";');

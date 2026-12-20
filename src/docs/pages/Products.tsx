@@ -1,7 +1,6 @@
 import { NavIcon } from "../site/nav-icons";
-import { useState } from "react";
-import { Chart } from "@/components/ui/dashboard";
-import { BusinessDemo } from "../examples/business";
+import { Revenue } from "../examples/business";
+import { BusinessStudio } from "./BusinessStudio";
 import { CodeBlock } from "../site/CodeBlock";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,20 +9,6 @@ import { Link, withBase } from "../site/router";
 import { MaterialsSection } from "./home/MaterialsSection";
 import { IconsSection } from "./home/IconsSection";
 import { UseApp, UseGame, Use3d, UseXr } from "./home/UseSections";
-
-function Revenue() {
-  const [quarter,setQuarter] = useState(0);
-  const data = quarter ? [14,19,24] : [18,26,32];
-  const months = quarter ? ["Jan","Feb","Mar"] : ["Apr","May","Jun"];
-  return <section className="business-report" aria-label="Sample revenue">
-    <div className="home-cta">
-      {["Q2","Q1"].map((q,i)=><Button key={q} size="sm" variant={quarter===i?"default":"outline"} aria-pressed={quarter===i} onClick={()=>setQuarter(i)}>{q}</Button>)}
-    </div>
-    <p>Revenue · sample data</p>
-    <output className="home-h2">${data.reduce((sum,n)=>sum+n,0)},000</output>
-    <Chart label="Monthly revenue" data={months.map((label,i)=>({label,value:data[i]}))} formatValue={n=>"$"+n+"k"}/>
-  </section>;
-}
 
 export default function Products({path}: {path:string}) {
   const product = products.find(p=>p.path===path)!;
@@ -43,9 +28,9 @@ export default function Products({path}: {path:string}) {
         {business ? <Revenue/> : <img className="kit-cover" src={withBase(product.cover)} alt={product.alt} />}
       </section>
       <section id="try" className="home-section">
-        <h2 className="home-h2">{product.demo}</h2>
+        <h2 className="home-h2">{business?"Business Studio":product.demo}</h2>
         <div className="home-uses">
-          {business ? <BusinessDemo/> : path==="/core-ui" ? <UseApp /> : path==="/game-kit" ? <UseGame /> : <><Use3d /><UseXr /></>}
+          {business ? <BusinessStudio/> : path==="/core-ui" ? <UseApp /> : path==="/game-kit" ? <UseGame /> : <><Use3d /><UseXr /></>}
         </div>
       </section>
       {business && <section className="home-section">

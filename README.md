@@ -266,4 +266,4 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 [Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v0.31.0 data](benchmarks/results/0.31.0.json)
 
-The v0.31.0 production consumer build measured 13,101 bytes gzip for Button, 213,528 bytes for the full JS entry and 59,141 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.
+The v0.31.0 production consumer build measured 13,101 bytes gzip for Button, 213,528 bytes for the full JS entry and 59,330 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.

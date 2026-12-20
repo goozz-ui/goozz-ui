@@ -292,3 +292,22 @@ GoozzProvider scopes palette, material, density, motion and sound.
 Enable haptics or gamepad explicitly. Focus a control inside the provider
 before using the D-pad to move and A to activate. Browser support varies.
 Try the [Studio](https://www.goozz.io/docs/studio/) to export a React starter and theme.
+
+### Goozz For Business
+
+Open [Business Studio](https://www.goozz.io/business/#try) to configure
+CRM, Analytics, Admin or Operations. Pick a palette, page size and row
+density. Export React downloads a self-contained App.tsx for a React
+TypeScript project with @goozz-ui/ui installed. Export settings saves
+the preset as JSON. Neither download contains your form entries.
+
+The starters use local sample data. Changes survive switching templates
+until reload or a confirmed reset. Bulk status changes apply to selected
+records in the filtered dataset. Reopen returns records to pending.
+Adding a record resets search, sorting and filters to show the new row.
+The table state control simulates loading, empty and error responses.
+Retry restores the ready view. Analytics shows example revenue by quarter
+and month, independently of the reporting schedule.
+
+Connect real data, permissions and persistence in your application.
+The sample Admin and Operations actions only update the preview.

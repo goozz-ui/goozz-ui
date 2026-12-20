@@ -693,3 +693,10 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 @media(max-width:760px) {
   .home:has(.home-preview) .home-ph { grid-row:4; justify-self:center; }
 }
+.business-studio select { padding:6px 10px; min-height:44px; border:1px solid currentColor; border-radius:6px; background:var(--gz-surface); color:var(--gz-text); }
+.business-studio [hidden] { display:none; }
+.business-studio > .gz-inline label { min-height:44px; }
+@media(pointer:coarse),(max-width:600px) {
+  .kit-page .doc-code__copy,.business-studio .gz-button,.business-report .gz-button { min-height:44px; }
+  .business-studio select { font-size:16px; }
+}

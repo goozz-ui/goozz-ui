@@ -93,6 +93,8 @@
     .gz-button--sm { min-height: 32px; padding-inline: 10px; font-size: 13px; }
     .gz-button--lg { min-height: 44px; padding-inline: 18px; font-size: 16px; }
     .gz-button { border-color: transparent; min-width: 36px; }
+    /* Pressed variants change text and surface together. Avoid low-contrast intermediate frames. */
+    .gz-button[aria-pressed] { transition-property: border-color, filter; }
     .gz-button--outline, .gz-badge.gz-badge--outline { border-color: var(--gz-business-line); }
     .gz-button--icon { width: 36px; padding: 0; }
     .gz-button--icon.gz-button--sm { width: 32px; min-width: 32px; min-height: 32px; }
@@ -326,6 +328,20 @@
     :is(.gz-status, .gz-gauge, .gz-chart__pill)[data-selected="true"], .gz-knob[data-selected="true"] .gz-knob__dial {
       border-color: var(--gz-business-edge);
       box-shadow: inset 0 0 0 1px var(--gz-text);
+    }
+    .gz-table, .gz-metric-card, output { font-variant-numeric: tabular-nums; }
+    .gz-dt__select-bar { flex-wrap: wrap; padding-block: 8px; }
+    .gz-dt__select-bar > div { min-width: 0; }
+    :scope[data-density="compact"] .gz-table--data .gz-table__cell { height: 34px; padding-block: 4px; }
+    .gz-business-summary .gz-table { table-layout: fixed; width: 100%; }
+    .gz-business-summary .gz-table :is(th,td):nth-child(n+3),
+    .gz-business-summary .gz-dt__toolbar .gz-dt__action { display: none; }
+    .gz-business-summary .gz-table__cell { white-space: normal; overflow-wrap: anywhere; }
+    .gz-business-summary .gz-dt__state { flex-wrap: wrap; white-space: normal; padding-inline: 4px; }
+    .gz-business-summary .gz-dt__pager-controls { max-width: 100%; }
+    @media (pointer: coarse), (max-width: 600px) {
+      .gz-table__sort, .gz-dt__pop-item { min-height: 44px; }
+      :scope[data-density="compact"] .gz-table--data .gz-table__cell { height: 44px; }
     }
     @media (pointer: coarse) {
       :is(.gz-button, .gz-input, .gz-textarea, .gz-select, .gz-dt__facet) { min-height: 44px; }

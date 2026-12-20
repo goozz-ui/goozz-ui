@@ -46,6 +46,12 @@ try {
         await page.getByRole("button",{name:"Add account"}).click();
         assert.match(await page.locator("#try").innerText(),/Added Atlas/);
         assert.match(await page.locator("#try input").first().evaluate(el=>getComputedStyle(el).fontFamily),/Goozz Sans/);
+        if(width<=390){
+          const board=page.locator("#try .gz-dt__scroll");
+          assert.ok(await board.evaluate(el=>el.scrollWidth<=el.clientWidth));
+          assert.ok(await board.locator(".gz-table__sort").first().evaluate(el=>el.offsetHeight>=44));
+          assert.match(await board.locator("tbody").innerText(),/Minh · 1 seat/);
+        }
       }
       await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
       if(width===390 || width===1280) await page.screenshot({path:"quality-output/marketing/"+(path.split("/")[1]||"home")+width+".png"});
