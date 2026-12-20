@@ -74,7 +74,7 @@ export function Hero() {
           Choose from {MATERIALS.length} materials on the web and bring tactile controls into VR and AR.
         </p>
         <div className="home-cta">
-          <Button asChild size="lg"><Link to="/playground"><NavIcon name="Play" />Play with Goozz</Link></Button>
+          <Button asChild size="lg"><Link to="/play"><NavIcon name="Play" />Play with Goozz</Link></Button>
           <Button asChild size="lg" variant="outline"><a href="#install-with-ai"><NavIcon name="Sparkles" />Install with AI</a></Button>
         </div>
         <div className="home-meta home-meta--chips" aria-label="Library facts">

@@ -26,29 +26,17 @@ test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typ
   for (const f of FONT_FAMILIES) assert.ok(items.some((e) => e.id === f.slug && e.play.to === `/docs/fonts/${f.slug}`), f.slug);
 });
 
-test("everything removed from the store is in the Playground (/playground, /demos/*, /blocks/*), and the showcase points there", () => {
-  const playground = read("src/docs/pages/Playground.tsx");
-  // the page lists every demo and every block of content.ts, linking each route
-  assert.match(playground, /spatialDemos\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
-  assert.match(playground, /motionDemos\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
-  assert.match(playground, /gameDemos\.filter\(\(d\) => d\.slug !== "parallax"\)\.map\(\(d\) =>[\s\S]*?to=\{`\/demos\/\$\{d\.slug\}`\}/);
-  assert.match(playground, /blocks\.map\(\(b\) =>[\s\S]*?to=\{`\/blocks\/\$\{b\.slug\}`\}/);
+test("demo and block routes stay wired in App.tsx and Showcase links to the store", () => {
   const slugs = (list) => list.map((x) => x.slug);
   for (const slug of ["parallax", "spatial-parallax", "pump-station"]) assert.ok(slugs(demos).includes(slug), `${slug} is a demo`);
   for (const slug of ["village-shop", "character-screen", "village-hud"]) assert.ok(slugs(blocks).includes(slug), `${slug} is a block`);
-  // the three groups of demos on the page cover every demo exactly once
   const spatialSet = [...spatialDemos];
   const motion = demos.filter((d) => d.slug === "parallax").map((d) => d.slug);
   const games = demos.filter((d) => !spatialSet.includes(d.slug) && d.slug !== "parallax").map((d) => d.slug);
   assert.deepEqual([...spatialSet, ...motion, ...games].sort(), slugs(demos).sort());
-  // the village-scene illustration, in all three materials
-  assert.match(playground, /village-scene\.webp/);
   for (const m of ["plastic", "glass", "paper"]) assert.ok(existsSync(new URL(`public/art/${m}/village-scene.webp`, root)), `${m} village scene`);
-  assert.match(playground, /id="illustrations"/);
-  // the docs routes exist for each
   assert.match(read("src/docs/App.tsx"), /\/demos\/\$\{d\.slug\}|demos\.some/);
-  assert.match(read("src/docs/pages/Showcase.tsx"), /to="\/playground"/);
-  assert.match(read("src/docs/pages/Showcase.tsx"), /Playground/);
+  assert.match(read("src/docs/pages/Showcase.tsx"), /Made with Goozz/);
 });
 
 test("every item is complete, unique, in a known shelf, and the shelves are the owner's list", () => {
@@ -74,7 +62,7 @@ test("every item is complete, unique, in a known shelf, and the shelves are the 
 
 test("the store sells only complete products (games, apps, films); the library pieces go to the docs showcase", () => {
   assert.equal(store.length, 12);
-  assert.deepEqual(library.map((e) => e.id).sort(), ["agent-prompt", "game-kit", "goozz-paper", "goozz-sans", "icons", "materials", "mcp", "palettes", "playground", "skills", "sound", "spatial", "unity"]);
+  assert.deepEqual(library.map((e) => e.id).sort(), ["agent-prompt", "game-kit", "goozz-paper", "goozz-sans", "icons", "materials", "mcp", "palettes", "skills", "sound", "spatial", "unity"]);
   for (const g of LIBRARY_GROUPS) assert.ok(library.some((e) => e.category === g.id), g.id);
   assert.equal(store.length + library.length, items.length);
 });

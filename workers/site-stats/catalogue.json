@@ -122,11 +122,6 @@
       "group": "Playground"
     },
     {
-      "path": "/playground",
-      "title": "Play with Goozz",
-      "group": "Playground"
-    },
-    {
       "path": "/docs/components/button",
       "title": "Button",
       "group": "Components"

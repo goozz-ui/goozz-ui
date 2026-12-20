@@ -31,11 +31,11 @@ export function Showcase() {
         <p className="home-kit__eyebrow kit-eyebrow-pill"><NavIcon name="Sparkles" size={16} /> Built with Goozz UI</p>
         <p className="home-lead">
           Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code.
-          Complete games, apps and films live in <a href={STORE}>Made with Goozz</a>; interactive scenes live in the <Link to="/playground">Playground</Link>.
+          Complete games, apps and films live in <a href={STORE}>Made with Goozz</a>.
         </p>
         <div className="home-cta">
           <Button asChild size="lg" variant="reward"><a href={STORE}><NavIcon name="Sparkles" />Open Made with Goozz</a></Button>
-          <Button asChild size="lg" variant="outline"><Link to="/playground"><NavIcon name="Play" />Open the Playground</Link></Button>
+          <Button asChild size="lg" variant="outline"><Link to="/docs"><NavIcon name="FileText" />Read the docs</Link></Button>
         </div>
       </section>
 

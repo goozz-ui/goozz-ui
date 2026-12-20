@@ -16,7 +16,7 @@ try {
   const base="http://127.0.0.1:4569";
   for(const width of [390,1280,768,320]) {
     await page.setViewportSize({width,height:900});
-    for(const path of ["/","/core-ui/","/game-kit/","/3d-kit/","/business/","/showcase/","/playground/"]) {
+    for(const path of ["/","/core-ui/","/game-kit/","/3d-kit/","/business/","/showcase/"]) {
       await page.goto(base+path,{waitUntil:"networkidle"});
       await page.locator(".kit-header").waitFor({timeout:4000});
       await page.evaluate(()=>document.fonts.ready);

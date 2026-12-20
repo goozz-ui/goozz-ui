@@ -59,7 +59,7 @@ const pageFile = {
   "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx", "/docs/migration": "src/docs/pages/Migration.tsx",
   "/docs/fundamentals": "src/docs/pages/Fundamentals.tsx",
   "/business": "src/docs/pages/Products.tsx", "/core-ui": "src/docs/pages/Products.tsx", "/game-kit": "src/docs/pages/Products.tsx", "/3d-kit": "src/docs/pages/Products.tsx",
-  "/showcase": "src/docs/pages/Showcase.tsx", "/playground": "src/docs/pages/Playground.tsx",
+  "/showcase": "src/docs/pages/Showcase.tsx",
   "/docs/benchmarks": "src/docs/pages/Benchmarks.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
@@ -237,7 +237,7 @@ for (const p of pages) {
   const game = p.group === "Blocks" || (p.group === "Components" && GAME_COMPONENTS.includes(p.slug));
   const spatial = p.group === "Components" && SPATIAL_COMPONENTS.includes(p.slug);
   const crumbs = [
-    { name: p.group === "Demos" ? "Playground" : "Docs", path: p.group === "Demos" ? "/playground" : "/docs" },
+    { name: p.group === "Demos" ? "Play" : "Docs", path: p.group === "Demos" ? "/play" : "/docs" },
     ...(game ? [{ name: "Game kit", path: "/docs/game-ui" }] : []),
     ...(spatial ? [{ name: "Spatial (3D / VR / AR)", path: "/docs/spatial" }] : []),
   ];
@@ -511,7 +511,7 @@ ${factsMarkdown(facts)}
 - [Docs (introduction)](${mdUrl("/docs")}), [installation](${mdUrl("/docs/installation")}), [components](${SITE.url}/llms.txt) (every component, with its exports, in llms.txt) and [llms-full.txt](${SITE.url}/llms-full.txt) (every component with usage, props, an example and source).
 - [Goozz Play](${SITE.url}${PLAY_BASE}.md): the store of finished games, apps and films made with the kit.
 - [Core UI](${mdUrl("/core-ui")}), [Game Kit](${mdUrl("/game-kit")}), [3D Kit](${mdUrl("/3d-kit")}) and [Goozz For Business](${mdUrl("/business")}).
-- [Play with Goozz](${mdUrl("/playground")}) and [Library showcase](${mdUrl("/showcase")}).
+- [Library showcase](${mdUrl("/showcase")}).
 
 ## Questions
 
