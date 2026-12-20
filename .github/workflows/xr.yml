@@ -27,7 +27,14 @@ jobs:
   xr:
     name: Emulated VR and AR
     runs-on: ubuntu-latest
-    # Part 2 enters VR and AR on every Spatial page (65); that took over 15 minutes on the runner, so 15 cancelled every run.
+    # Keep one SwiftShader scene per runner to avoid CPU contention during screenshots.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      XR_JOBS: "1"
+      XR_SHARD: "${{ matrix.shard }}/4"
     timeout-minutes: 40
     continue-on-error: true
     steps:
@@ -44,6 +51,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: xr-shots
+          name: xr-shots-${{ matrix.shard }}
           path: xr-shots/
           if-no-files-found: ignore

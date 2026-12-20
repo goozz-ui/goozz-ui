@@ -8,6 +8,7 @@
 // XR_MATERIAL=plastic (default) | glass | paper: the material the pages start in (data-material on <html>); when set, it
 // is also in the screenshot file names.
 // XR_NATIVE_XR=1 keeps Chromium's own navigator.xr (no runtime behind it) in part 2 instead of removing it.
+// XR_SHARD=1/4 selects the first of four disjoint groups after XR_ONLY filtering.
 // XR_JOBS (default 4, or 1 with XR_MATERIAL=paper) pages in parallel; XR_ONLY=slug,slug limits part 2; XR_ALL_SHOTS=1 saves a screenshot per page and mode.
 // Usage: pnpm build && pnpm xr [outDir]      (never builds: it needs dist/)
 // Exit: 0 passed, 1 an assertion failed, 2 dist/ is missing. Uses the pre-installed Playwright/Chromium.
@@ -93,7 +94,14 @@ function stagePages() {
   pages.sort((a, b) => a.name.localeCompare(b.name));
   pages.push({ name: "pump-station", path: "/demos/pump-station/", stage: '[data-slot="game-shell-stage"]' });
   const only = process.env.XR_ONLY?.split(",").filter(Boolean);
-  return only ? pages.filter((p) => only.includes(p.name)) : pages;
+  const selected = only ? pages.filter((p) => only.includes(p.name)) : pages;
+  const shard = process.env.XR_SHARD;
+  if (!shard) return selected;
+  const [index, total] = shard.split("/").map(Number);
+  if (!/^[1-9]\d*\/[1-9]\d*$/.test(shard) || index > total || total > selected.length) {
+    throw new Error("Invalid XR_SHARD " + shard);
+  }
+  return selected.filter((_, i) => i % total === index - 1);
 }
 
 /** Whether a screenshot of the stage is blank, decoded in the page (no image library). */
