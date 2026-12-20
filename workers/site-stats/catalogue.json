@@ -897,6 +897,16 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-floating-toolbar",
+      "title": "Spatial Floating Toolbar",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-dashboard",
+      "title": "Spatial Dashboard",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-tree",
       "title": "Spatial Tree",
       "group": "Components"

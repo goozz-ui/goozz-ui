@@ -122,8 +122,9 @@ export function SpatialBillboard({
 
 export function WorldOrigin({
   reset,
-  teleport,
+  teleport, yaw=0,
 }: {
+  yaw?:number;
   reset: number;
   teleport: boolean;
 }) {
@@ -132,7 +133,7 @@ export function WorldOrigin({
   React.useEffect(() => setFeet([0, 0, 3]), [reset]);
   return (
     <>
-      <XROrigin position={feet} />
+      <XROrigin position={feet} rotation={[0,Math.round(yaw/30)*Math.PI/6,0]} />
       {teleport &&
         [-1, 0, 1].map((x) => (
           <mesh

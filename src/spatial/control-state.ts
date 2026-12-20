@@ -15,10 +15,10 @@ export type SpatialControlState = {
 
 export type SpatialControlEvent =
   | { type: "pointerEnter" }
-  | { type: "pointerLeave" }
+  | { type: "pointerLeave"; pointerId?: number }
   | { type: "pointerDown"; pointerId?: number }
   | { type: "pointerUp"; pointerId?: number }
-  | { type: "pointerCancel" }
+  | { type: "pointerCancel"; pointerId?: number }
   | { type: "focus" }
   | { type: "blur" }
   | { type: "keyActivate" }
@@ -52,6 +52,11 @@ export function reduceSpatialControl(
   }
 
   const blocked = state.disabled || state.pending;
+  if (state.phase === "pressed" && (event.type === "pointerDown" ||
+      ((event.type === "pointerLeave" || event.type === "pointerCancel") &&
+       event.pointerId !== undefined && event.pointerId !== state.activePointerId))) {
+    return { state, action: "none" };
+  }
 
   switch (event.type) {
     case "focus":

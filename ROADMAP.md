@@ -106,3 +106,38 @@ Track implementation separately from verification. A checked component means its
 Run `pnpm quality` after building the library and docs. Game checks use Playwright, simulated input and a 2D/Spatial build fixture. Verify all nine anchors at four viewport sizes. Compare screenshots when a matching platform and browser baseline exists.
 
 For the outstanding hardware run, follow **Physical device checks** in Game Studio. Record the device model, browser, input method and result here. Keep simulated vibration calls separate from a confirmed physical pulse.
+
+## 3D Kit upgrade · 0.31.x
+
+### Shipped in the upgrade branch
+- [x] SpatialGrid, Stack, Inline, Flex, Container, SafeArea and CurvedPanel with spatialLength, physical spacing and angle tests. Reuse SpatialDock, SpatialAnchor and SpatialScroller.
+- [x] Add spatialDefaults and frame percentiles. Exercise 10, 50, 100 and 500 instanced boxes with shared geometry and adaptive or fixed DPR.
+- [x] Protect captured presses against a second pointer. Respect reduced motion on the AR reticle.
+- [x] Add SpatialStage AR yaw and scale, VR posture and 30-degree snap turn inputs. Expose head, wrist and world HUD mounts.
+- [x] Toolbar, radial menu, command search, wrist menu, text and numeric keyboard, party and combat panels.
+- [x] Dashboard, timeline, progress orb, resizable windows, remote cursor, image gallery, video surface with panorama option, snap zone.
+- [x] Load Spatial Studio on demand at /3d-kit. Export desktop TSX, scene settings and tokens for eight scene sketches. Inspect metrics at runtime.
+- [x] Add component guides, registry entries and Playwright checks for studio sizing and generated TypeScript. Run node scripts/spatial-studio-check.mjs after package and site builds.
+
+- [x] Add button, badge and progress objects to Spatial Studio. Edit labels, position and scale per object. Include widgets in TSX and JSON.
+- [x] Add a separate interactive button load sweep. SPATIAL_STRESS=1 enables the larger runs. Mirror round-trip includes browser automation overhead.
+
+### P0
+- [ ] Profile 10/50/100/500 interactive controls separately from boxes, resource lifecycle, draw calls, triangles, texture memory, input latency and P50/P95/P99 pacing. Establish device budgets.
+- [ ] Reuse geometry, materials and textures. Add instancing, adaptive DPR, demand rendering, LOD, culling and low power presets.
+- [ ] Connect spatialDefaults to canonical theme token generation and individual controls.
+- [ ] Verify scroll clipping and keyboard navigation inside nested curved layouts.
+- [ ] Mouse, touch, keyboard, gamepad, controller ray, pinch, grab, poke, gaze, dwell, haptics, multi-pointer arbitration and focus mirror.
+- [ ] AR hit testing, placement preview, rotate, scale, reposition, reset, mobile fallback, optional anchors, lighting estimation and occlusion.
+- [ ] VR wrist, head and world HUD, near/far controls, teleport, snap turn, seated/standing, recenter and reduced motion.
+- [ ] Validate motion, optics, pacing, tracking and haptics on physical devices.
+
+### P1
+- [ ] Connect window management to drag, focus order, dock and minimize. Test command search and wrist placement.
+- [ ] GrabHandle, TransformGizmo, SnapZone, TeleportTarget, VirtualKeyboard, Numpad and VoiceInput.
+- [ ] SpatialToast, Tooltip, LoadingRing, ProgressOrb, SpatialChart, DataTable, Timeline and Dashboard.
+- [ ] ModelViewer, VideoPanel, ImageGallery, Panorama, Avatar, Presence, RemoteCursor and Nameplate.
+- [ ] SpatialCombatHUD, AbilityBar, DamageNumber and PartyPanel.
+- [ ] Verify XR exports separately from desktop. Extend the object palette to complex controls.
+- [ ] Playable Spatial Desktop, AR Product Viewer, VR Control Room, Spatial Game HUD, Virtual Gallery, Spatial Business, AR Tabletop and Immersive Media.
+- [ ] Quality Lab with mobile, desktop, XR emulator, accessibility, palette and material snapshots, package, registry, starter builds, docs and marketing.

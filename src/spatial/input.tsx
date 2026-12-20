@@ -818,7 +818,7 @@ export function useSpatialControl({
       onPointerOut: (e: { stopPropagation: () => void; pointerId?: number }) => {
         e.stopPropagation();
         if (stateRef.current.phase === "pressed" && e.pointerId !== undefined) releasePress?.(e.pointerId);
-        dispatch({ type: "pointerLeave" });
+        dispatch({ type: "pointerLeave", pointerId:e.pointerId });
         if (typeof document !== "undefined") document.body.style.cursor = "";
       },
       onPointerDown: (e: { stopPropagation: () => void; pointerId?: number; point?: { x: number; y: number; z: number }; object?: object; nativeEvent?: unknown }) => {
@@ -826,8 +826,9 @@ export function useSpatialControl({
         // An open floating layer hears of the press, and whether it was on anything inside it or on its own trigger;
         // what sits around the control hears of the pointer from here: a window that is dragged from the control,
         // which can end this press as a cancelled one.
+        if(stateRef.current.phase==="pressed"||disabled||pending)return;
         voice.down(e);
-        if (e.pointerId !== undefined) holdPress?.(e.pointerId, () => dispatch({ type: "pointerCancel" }));
+        if (e.pointerId !== undefined) holdPress?.(e.pointerId, () => dispatch({ type: "pointerCancel",pointerId:e.pointerId }));
         dispatch({ type: "pointerDown", pointerId: e.pointerId });
       },
       onPointerMove: (e: { pointerId?: number; point?: { x: number; y: number; z: number }; object?: object; nativeEvent?: unknown }) => voice.move(e),
@@ -844,7 +845,7 @@ export function useSpatialControl({
           releasePress?.(e.pointerId);
           voice.cancel(e.pointerId);
         }
-        dispatch({ type: "pointerCancel" });
+        dispatch({ type: "pointerCancel",pointerId:e.pointerId });
       },
     }),
     [dispatch, disabled, pending, voice, holdPress, releasePress],

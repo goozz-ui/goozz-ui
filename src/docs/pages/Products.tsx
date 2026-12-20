@@ -11,7 +11,10 @@ import { MaterialsSection } from "./home/MaterialsSection";
 import { IconsSection } from "./home/IconsSection";
 import { UseApp, UseGame, Use3d, UseXr } from "./home/UseSections";
 
+import { lazy, Suspense, useState } from "react";
+const SpatialStudio=lazy(()=>import("./SpatialStudio"));
 export default function Products({path}: {path:string}) {
+  const [open,setOpen]=useState(false);
   const product = products.find(p=>p.path===path)!;
   const business = path==="/business";
   return <TooltipProvider>
@@ -35,6 +38,11 @@ export default function Products({path}: {path:string}) {
         </div>
       </section>
       {path==="/game-kit" && <GameStudio/>}
+      {path==="/3d-kit" && <section id="spatial-studio" className="home-section">
+        <h2 className="home-h2">Spatial Studio</h2>
+        <Button onClick={()=>setOpen(!open)} aria-expanded={open}>{open?"Close studio":"Open Spatial Studio"}</Button>
+        {open&&<Suspense fallback={<p>Loading 3D controls…</p>}><SpatialStudio/></Suspense>}
+      </section>}
       {business && <section className="home-section">
         <h2 className="home-h2">Use the Business preset</h2>
         <p className="home-p">Load the styles and fonts once. Apply this preset to one workspace to keep the rest of your app unchanged.</p>

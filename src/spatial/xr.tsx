@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from "./material";
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -208,7 +209,7 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
   const ringRef = React.useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
-    if (ringRef.current && ar.status === "preview") {
+    if (ringRef.current && ar.status === "preview" && !prefersReducedMotion()) {
       const s = 1 + Math.sin(clock.elapsedTime * 3) * 0.04;
       ringRef.current.scale.set(s, s, 1);
     }

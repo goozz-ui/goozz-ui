@@ -117,13 +117,18 @@ export type SpatialStageProps = {
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
   teleport?: boolean;
+  /** VR yaw in discrete degrees. The host maps controller buttons to changes. */
+  snapTurn?: number;
+  posture?: "seated"|"standing";
+  arScale?: number;
+  arYaw?: number;
   profileBase?: string;
 };
 function SpatialStage({
   mode = "auto",
   height = 480,
   children,
-  teleport = false,
+  teleport = false, snapTurn=0, posture="standing", arScale=.16, arYaw=0,
   profileBase,
   fallback = "WebGL is unavailable.",
 }: SpatialStageProps) {
@@ -148,13 +153,14 @@ function SpatialStage({
           >
             <XR store={store}>
               <SpatialSessionContext.Provider value={ar || vr}>
-                {vr && <WorldOrigin reset={reset} teleport={teleport} />}
+                {vr && <WorldOrigin reset={reset} teleport={teleport} yaw={snapTurn} />}
                 {ar && <WorldHit root={root} reset={reset} />}
                 <group
                   ref={root}
                   visible={!ar}
-                  position={[0, vr ? 0.75 : 0, 0]}
-                  scale={ar ? 0.16 : vr ? 0.65 : 1}
+                  position={[0, vr ? (posture==="seated"?.45:.75) : 0, 0]}
+                  rotation-y={ar?arYaw*Math.PI/180:0}
+                  scale={ar ? Math.max(.01,Math.min(2,arScale)) : vr ? 0.65 : 1}
                 >
                   {children}
                 </group>

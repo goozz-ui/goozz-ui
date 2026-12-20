@@ -2725,6 +2725,26 @@
           "path": "src/spatial/world-effects.tsx",
           "type": "registry:file",
           "target": "spatial/world-effects.tsx"
+        },
+        {
+          "path": "src/spatial/stage-layout-react.tsx",
+          "type": "registry:file",
+          "target": "spatial/stage-layout-react.tsx"
+        },
+        {
+          "path": "src/spatial/stage-layout.ts",
+          "type": "registry:file",
+          "target": "spatial/stage-layout.ts"
+        },
+        {
+          "path": "src/spatial/tracked-hud.tsx",
+          "type": "registry:file",
+          "target": "spatial/tracked-hud.tsx"
+        },
+        {
+          "path": "src/spatial/dashboard-parts.tsx",
+          "type": "registry:file",
+          "target": "spatial/dashboard-parts.tsx"
         }
       ]
     },
@@ -4234,6 +4254,55 @@
           "path": "src/spatial/components/spatial-leaderboard.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-leaderboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-floating-toolbar",
+      "type": "registry:ui",
+      "title": "Spatial Floating Toolbar",
+      "description": "Wrap actions on a 3D board or arrange them in a radial menu.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-input",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-badge",
+        "goozz-ui/goozz-ui/spatial-progress"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-floating-toolbar.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-floating-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-dashboard",
+      "type": "registry:ui",
+      "title": "Spatial Dashboard",
+      "description": "Arrange metric panels in a grid with a timeline.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-panel",
+        "goozz-ui/goozz-ui/spatial-slider",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-label",
+        "goozz-ui/goozz-ui/spatial-badge"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-dashboard.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-dashboard.tsx"
         }
       ]
     },
