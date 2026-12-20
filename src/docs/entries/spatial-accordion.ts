@@ -39,6 +39,7 @@ import { SpatialAccordion, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "items", type: "{ value, title, content, disabled? }[]", default: "", description: "The rows: each its value, its trigger's title and its content. The 2D rows are AccordionItem / AccordionTrigger / AccordionContent." },
     { name: "type", type: '"single" | "multiple"', default: '"single"', description: '"single" opens the pressed row alone, as Radix\'s root does; "multiple" toggles each row among the open ones.' },
     { name: "collapsible", type: "boolean", default: "false", description: "Whether the single root closes its open row again when its trigger is pressed." },

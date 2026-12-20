@@ -44,6 +44,7 @@ import { SpatialLabel, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
   <SpatialOrbitControls />
 </Canvas>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "text", type: "string", default: "", description: "Primary label text rendered on the Goozz pill." },
     { name: "subtitle", type: "string", default: "", description: "Optional second line for status, value or unit telemetry." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Surface material: raised Goozz UI plastic pill or translucent frosted Liquid Glass capsule." },

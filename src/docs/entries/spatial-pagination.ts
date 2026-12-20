@@ -29,6 +29,7 @@ import { SpatialPagination, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "page", type: "number", default: "required", description: "The page the user is on, from 1. It takes the primary face of the button; the rest are outline." },
     { name: "pageCount", type: "number", default: "required", description: "How many pages there are. The row shows the window [page - 1, page, page + 1] held to the count, with the dots where hidden pages stand." },
     { name: "onPageChange", type: "(page: number) => void", default: "", description: "Called with the page the user went to, by a page link or a step." },

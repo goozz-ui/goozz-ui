@@ -36,6 +36,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@goozz-ui/u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "tiles", type: "SpatialPlotTile<T>[]", default: "required", description: "The plots in reading order: id, state (locked, empty, tilled, planted, growing, ready, withered), crop (name, icon, stageIcons), plantedAt, endsAt, watered, fertilized, label and your own data." },
     { name: "columns", type: "number", default: "4", description: "Plots per row." },
     { name: "tileSize", type: "number", default: "72", description: "A tile's width in design px. Tiles shrink to fit a narrow box." },

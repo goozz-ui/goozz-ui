@@ -35,6 +35,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@goozz-u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "line", type: "SpatialDialogueLine | null", default: "", description: "The line to show: id, text, speaker (name, portrait, side, tone) and choices. null or missing shows nothing. A new id restarts the typewriter." },
     { name: "speed", type: "number", default: "40", description: "Characters per second. 0 shows the whole line at once; reduced motion always does." },
     { name: "onAdvance", type: "() => void", default: "", description: "Called by a press on the board or on Next, after the line is shown, when it has no choices." },

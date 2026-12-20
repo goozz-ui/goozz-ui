@@ -31,6 +31,7 @@ import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@goozz-ui/ui
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "count", type: "number", default: "", description: "The combo count." },
     { name: "changedAt", type: "number", default: "", description: "Clock time in seconds the count last changed. Given, the pop is the picture's; not given, it is noticed live." },
     { name: "label", type: "string", default: '"COMBO"', description: "The word before the count." },
