@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "./dialog";
 import { Input } from "./input";
+import { useControllable } from "@/lib/controllable";
 
 export type PaletteCommand = {
   id: string;
@@ -11,11 +12,12 @@ export type PaletteCommand = {
 };
 export type CommandPaletteProps = {
   commands: readonly PaletteCommand[];
-  trigger: React.ReactElement;
+  trigger?: React.ReactElement;
   title?: string;
   placeholder?: string;
-  empty?: React.ReactNode;
+  emptyText?: React.ReactNode;
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
 const fold = (value: string) =>
@@ -29,19 +31,15 @@ export function CommandPalette({
   trigger,
   title = "Commands",
   placeholder = "Search commands",
-  empty = "No matches",
+  emptyText = "No matches",
   open,
+  defaultOpen = false,
   onOpenChange,
 }: CommandPaletteProps) {
-  const [visible, setVisible] = React.useState(false);
+  const [shown, toggle] = useControllable<boolean>(open, defaultOpen, onOpenChange);
   const [query, search] = React.useState("");
   const [index, move] = React.useState(0);
   const list = React.useId();
-  const shown = open ?? visible;
-  function toggle(next: boolean) {
-    setVisible(next);
-    onOpenChange?.(next);
-  }
   const words = fold(query.trim()).split(/\s+/);
   const matches = commands.filter((c) => {
     const haystack = fold([c.label, ...(c.keywords ?? [])].join(" "));
@@ -66,7 +64,7 @@ export function CommandPalette({
   }
   return (
     <Dialog open={shown} onOpenChange={toggle}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent
         className="gz-command-palette"
         aria-describedby={undefined}
@@ -118,7 +116,7 @@ export function CommandPalette({
             </div>
           ))}
         </div>
-        {!matches.length && <div role="status">{empty}</div>}
+        {!matches.length && <div role="status">{emptyText}</div>}
       </DialogContent>
     </Dialog>
   );

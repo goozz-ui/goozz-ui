@@ -1,6 +1,7 @@
 import {SpatialModel} from "../world-render";
 import {RingSurface,OrbSurface,CursorSurface,SpatialVideoPanel} from "../dashboard-parts";
-import {useState, type ReactNode} from "react";
+import {useState, type ReactNode, type Ref} from "react";
+import type {Group} from "three";
 import {SpatialPanel,type SpatialPanelMetric} from "./spatial-panel";
 import {SpatialSlider} from "./spatial-slider";
 import {SpatialButton} from "./spatial-button";
@@ -78,8 +79,8 @@ function SpatialWindowManager({items,onChange}:{items:SpatialWindowState[];onCha
   </group>
 }
 
-function SpatialRemoteCursor({position,name,color}:{position:WorldPoint;name:string;color:string}){
-  return <group position={position}>
+function SpatialRemoteCursor({position,name,color,ref}:{position:WorldPoint;name:string;color:string;ref?:Ref<Group>}){
+  return <group ref={ref} position={position}>
     <CursorSurface color={color}/>
     <SpatialLabel text={name} position={[0,.16,0]} facing="camera" occlusion="hide"/>
   </group>

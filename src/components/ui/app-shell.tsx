@@ -1,22 +1,36 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { useControllable } from "@/lib/controllable";
 
+export type AppShellLabels = {
+  /** Sidebar toggle button. Default "Navigation". */
+  menu: string;
+};
+export const DEFAULT_APP_SHELL_LABELS: AppShellLabels = { menu: "Navigation" };
 export type AppShellProps = React.ComponentProps<"section"> & {
   toolbar?: React.ReactNode;
   sidebar?: React.ReactNode;
-  menuLabel?: string;
+  labels?: Partial<AppShellLabels>;
+  /** Sidebar open state, controlled. */
+  sidebarOpen?: boolean;
+  defaultSidebarOpen?: boolean;
+  onSidebarOpenChange?: (open: boolean) => void;
 };
 
 export function AppShell({
   toolbar,
   sidebar,
-  menuLabel = "Navigation",
+  labels,
+  sidebarOpen,
+  defaultSidebarOpen = false,
+  onSidebarOpenChange,
   className,
   children,
   ...props
 }: AppShellProps) {
-  const [open, setOpen] = React.useState(false);
+  const L = { ...DEFAULT_APP_SHELL_LABELS, ...labels };
+  const [open, setOpen] = useControllable<boolean>(sidebarOpen, defaultSidebarOpen, onSidebarOpenChange);
   const id = React.useId(),
     toggleId = React.useId();
   return (
@@ -38,7 +52,7 @@ export function AppShell({
               onClick={() => setOpen(!open)}
               className="gz-app-shell__toggle"
             >
-              {menuLabel}
+              {L.menu}
             </Button>
           )}
           {toolbar}
@@ -112,27 +126,38 @@ export function PropertyGrid({
   );
 }
 
+export type SplitPaneLabels = {
+  /** Accessible name of the drag handle. Default "Resize panels". */
+  resize: string;
+};
+export const DEFAULT_SPLIT_PANE_LABELS: SplitPaneLabels = { resize: "Resize panels" };
 export type SplitPaneProps = React.ComponentProps<"div"> & {
   secondary: React.ReactNode;
   /** Primary pane width in percent. */
   defaultSize?: number;
+  /** Primary pane width in percent, controlled. Pair with onSizeChange. */
+  size?: number;
   storageKey?: string;
-  resizeLabel?: string;
+  labels?: Partial<SplitPaneLabels>;
   onSizeChange?: (percent: number) => void;
 };
 const clamp = (value: number) => Math.max(25, Math.min(75, Math.round(value)));
 export function SplitPane({
   secondary,
   defaultSize = 60,
+  size: sizeProp,
   storageKey,
-  resizeLabel = "Resize panels",
+  labels,
   onSizeChange,
   children,
   className,
   ...props
 }: SplitPaneProps) {
+  const L = { ...DEFAULT_SPLIT_PANE_LABELS, ...labels };
   const initial = Number.isFinite(defaultSize) ? clamp(defaultSize) : 60;
-  const [size, setSize] = React.useState(initial);
+  const controlled = sizeProp !== undefined;
+  // No onChange here: onSizeChange must not fire for the mount-time storage restore.
+  const [size, setSize] = useControllable<number>(sizeProp, initial);
   const primary = React.useId();
   const row = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{
@@ -143,6 +168,7 @@ export function SplitPane({
     direction: number;
   } | null>(null);
   React.useEffect(() => {
+    if (controlled) return;
     let value = initial;
     if (storageKey)
       try {
@@ -153,7 +179,7 @@ export function SplitPane({
         /* Storage is optional. */
       }
     setSize(value);
-  }, [storageKey, initial]);
+  }, [storageKey, initial, controlled]);
   function change(n: number, save: boolean) {
     const next = clamp(n);
     if (next !== size) {
@@ -180,7 +206,7 @@ export function SplitPane({
         <div
           role="separator"
           tabIndex={0}
-          aria-label={resizeLabel}
+          aria-label={L.resize}
           aria-controls={primary}
           aria-orientation="vertical"
           aria-valuemin={25}
