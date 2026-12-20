@@ -921,7 +921,7 @@ var tokens_default = {
 				"tint-success": "#2F3B2E",
 				"tint-info": "#2B3142",
 				"tint-danger": "#3E2A2E",
-				"tint-warning": "#443A43",
+				"tint-warning": "#3D3424",
 				"ring": "#F2C25A",
 				"overlay": "rgb(8 6 14 / 0.7)",
 				"contact": "rgb(0 0 0 / 0.5)",
