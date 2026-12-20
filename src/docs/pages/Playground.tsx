@@ -4,7 +4,6 @@ import { blocks, demos, SPATIAL_DEMOS } from "../content";
 import { Link } from "../site/router";
 
 const EXTRA_PLAYGROUNDS = [
-  { to: "/docs/studio", title: "Goozz Studio", tag: "Builder", description: "Start from a template, edit the theme and export React code." },
   {
     to: "/docs/components/game-shell",
     title: "GameShell (LIFO Layers)",
@@ -33,9 +32,9 @@ export function Playground() {
   return (
     <article>
       <h1 className="doc-h1">Play with Goozz</h1>
-      <p className="doc-lead">Build a theme, play a game or step inside a 3D scene. Open a demo to see how it works.</p>
+      <p className="doc-lead">Play a game, step inside a 3D scene or switch materials. Open a demo to see how it works.</p>
       <nav aria-label="Start playing" className="kit-shelf">
-        <Link to="/docs/studio"><img src="/media/goozz-ui-paper.jpg" alt=""/><strong><NavIcon name="Palette"/> Goozz Studio →</strong><span>Compose and export React UI</span></Link>
+        <Link to="/docs/materials"><img src="/media/goozz-ui-paper.jpg" alt=""/><strong><NavIcon name="Palette"/> Materials →</strong><span>Plastic, Glass, Paper &amp; palettes</span></Link>
         <Link to="/demos/tiny-farm"><img src="/play/art/tiny-farm-hero@2x.webp" alt=""/><strong><NavIcon name="Sprout"/> Tiny Farm →</strong><span>Grow a crop and earn coins</span></Link>
         <Link to="/demos/pump-station"><img src="/play/art/pump-station-hero@2x.webp" alt=""/><strong><NavIcon name="Activity"/> Pump Station →</strong><span>Try desktop 3D, VR or AR</span></Link>
       </nav>

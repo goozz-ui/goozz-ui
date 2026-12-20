@@ -60,7 +60,6 @@ const pageFile = {
   "/docs/fundamentals": "src/docs/pages/Fundamentals.tsx",
   "/business": "src/docs/pages/Products.tsx", "/core-ui": "src/docs/pages/Products.tsx", "/game-kit": "src/docs/pages/Products.tsx", "/3d-kit": "src/docs/pages/Products.tsx",
   "/showcase": "src/docs/pages/Showcase.tsx", "/playground": "src/docs/pages/Playground.tsx",
-  "/docs/studio": "src/docs/pages/Studio.tsx",
   "/docs/benchmarks": "src/docs/pages/Benchmarks.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
