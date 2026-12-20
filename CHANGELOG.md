@@ -83,8 +83,7 @@ The API is cleaned up in one step: names match across 2D and Spatial, old names 
 
 ### Not in 0.32.0
 
-- Alert `variant="warning"` is deferred until the Spatial palette has its colour. The owner decides the colour.
-- The `[data-loading]` CSS selectors remain in the stylesheets. Nothing sets that attribute now, so they match nothing.
+- Alert `variant="warning"` is deferred until the Spatial palette has a warning colour.
 
 ## 0.31.0 · unreleased
 
