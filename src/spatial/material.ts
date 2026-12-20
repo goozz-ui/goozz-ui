@@ -166,7 +166,7 @@ export function brightnessInLinearLight(brightness: number): number {
  * "info" and "accent" the faces of the badge variants that have no button counterpart (.gz-badge--info,
  * .gz-badge--accent, --gz-avatar's --gz-accent disc).
  */
-export type SpatialTone = "surface" | "sunken" | "primary" | "secondary" | "success" | "reward" | "danger" | "tooltip" | "tint-success" | "tint-info" | "tint-danger" | "info" | "accent";
+export type SpatialTone = "surface" | "sunken" | "primary" | "secondary" | "success" | "reward" | "danger" | "tooltip" | "tint-success" | "tint-info" | "tint-danger" | "tint-warning" | "info" | "accent";
 
 /** Status colours: label dots, selected rings, gauge zones. */
 export type SpatialAccent = "surface" | "primary" | "reward" | "success" | "danger" | "info";
@@ -196,6 +196,8 @@ function toneColours(colors: GoozzSpatialColors, tone: SpatialTone) {
       return { face: colors.tintInfo, wall: colors.outline, fg: colors.text };
     case "tint-danger":
       return { face: colors.tintDanger, wall: colors.outline, fg: colors.text };
+    case "tint-warning":
+      return { face: colors.tintWarning, wall: colors.outline, fg: colors.text };
     // .gz-badge--info, .gz-badge--accent and the --gz-avatar disc: the palette keeps no wall of their own, and
     // the rule that draws such a face throws its solid drop in the outline (.gz-badge: 0 3px 0 var(--gz-outline)),
     // so the outline is their wall.
@@ -690,7 +692,7 @@ export function resolveSpatialSkin(
 /** ------------------------------------------------------------------ Liquid Glass */
 
 /** "track" is a sunken glass well: the trays of segmented controls and tab lists; the tint ones a board keeps its --tone at --gz-glass-board (glass.css, .gz-toast under glass). */
-export type SpatialGlassVariant = "primary" | "reward" | "success" | "secondary" | "destructive" | "surface" | "track" | "tint-success" | "tint-info" | "tint-danger" | "info" | "accent";
+export type SpatialGlassVariant = "primary" | "reward" | "success" | "secondary" | "destructive" | "surface" | "track" | "tint-success" | "tint-info" | "tint-danger" | "tint-warning" | "info" | "accent";
 
 export type SpatialGlassSwatch = {
   /** Tint colour for 3D MeshPhysicalMaterial. */
@@ -738,6 +740,7 @@ const GLASS_KEEP = {
   "tint-success": "board",
   "tint-info": "board",
   "tint-danger": "board",
+  "tint-warning": "board",
   // .gz-badge--info, .gz-badge--accent (glass.css: the badge set deepened to --gz-glass-tint, the rest at --gz-glass-tint-soft)
   info: "tint",
   accent: "tintSoft",
@@ -757,6 +760,7 @@ const GLASS_VARIANT: Record<SpatialTone, SpatialGlassVariant> = {
   "tint-success": "tint-success",
   "tint-info": "tint-info",
   "tint-danger": "tint-danger",
+  "tint-warning": "tint-warning",
   info: "info",
   accent: "accent",
 };

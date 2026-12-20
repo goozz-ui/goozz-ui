@@ -1,5 +1,18 @@
 # Goozz UI changelog
 
+## 0.33.0 · unreleased
+
+Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
+
+### Breaking changes / migration
+
+- `@goozz-ui/icons` 0.3.0 needs React 19 (peer `^19.0.0`, still optional). `@goozz-ui/ui` depends on `^0.3.0`.
+- DataTable uses `@tanstack/react-table` 9. Type `columns` with the new `DataTableColumnDef<T>` export instead of TanStack's `ColumnDef<T>`. Row types must satisfy TanStack's `RowData`. `facetFilter` is now `FilterFn<DataTableFeatures, any>`. The `pin` prop keeps `"left"` and `"right"`. Projects that copied `data-table` from the registry get `@tanstack/react-table@^9.3.1`.
+
+### New
+
+- Alert `variant="warning"`, in 2D and Spatial, on the new `--gz-tint-warning` and `--gz-warning` tokens (Spatial roles `tintWarning` and `warning`). The warning ink passes 4.5:1 on its tint in every palette. Toast `warning` is unchanged.
+
 ## 0.32.0 · unreleased
 
 The API is cleaned up in one step: names match across 2D and Spatial, old names are removed with no deprecated aliases, and React 18 is no longer supported. Update the calls in the table before upgrading.

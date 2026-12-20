@@ -11,7 +11,7 @@ const pairs = [
   ["text", "page"], ["text", "surface"], ["text-muted", "surface"], ["text-muted", "page"], ["text", "surface-sunken"],
   ["primary-text", "primary"], ["secondary-text", "secondary"], ["success-text", "success"], ["reward-text", "reward"],
   ["danger-text", "danger"], ["info-text", "info"], ["accent-text", "accent"], ["danger", "surface"],
-  ["text", "tint-success"], ["text", "tint-info"], ["text", "tint-danger"], ["tooltip-text", "tooltip"],
+  ["text", "tint-success"], ["text", "tint-info"], ["text", "tint-danger"], ["text", "tint-warning"], ["text-muted", "tint-warning"], ["tooltip-text", "tooltip"],
 ];
 let bad = 0;
 for (const [name, p] of Object.entries(palettes)) {
@@ -36,16 +36,28 @@ for (const [name, p] of Object.entries(palettes)) {
     ["text on clear glass", c.text, clear],
     ...["primary", "success", "danger", "info"].map((r) => [`${r}-text on tinted glass`, c[`${r}-text`], (b) => mix(mix(c[r], c.text, g.deepen), b, r === "info" ? g.tintInfo : g.tint)]),
     ...["reward", "secondary", "accent"].map((r) => [`${r}-text on tinted glass`, c[`${r}-text`], (b) => mix(c[r], b, g.tintSoft)]),
-    ...["tint-success", "tint-info", "tint-danger"].map((r) => [`text on ${r} glass panel`, c.text, (b) => mix(c[r], b, g.board)]),
+    ...["tint-success", "tint-info", "tint-danger", "tint-warning"].map((r) => [`text on ${r} glass panel`, c.text, (b) => mix(c[r], b, g.board)]),
+    ["text-muted on tint-warning glass panel", c["text-muted"], (b) => mix(c["tint-warning"], b, g.board)],
+    ["warning ink on tint-warning glass panel (3:1, non-text)", c.warning, (b) => mix(c["tint-warning"], b, g.board), 3],
     ["text on glass board", c.text, (b) => mix(c.surface, b, g.board)],
     ["text-muted on glass board", c["text-muted"], (b) => mix(c.surface, b, g.board)],
   ];
-  const rows = checks.map(([label, fg, bgOf]) => {
+  const rows = checks.map(([label, fg, bgOf, min = 4.5]) => {
     const [worst, r] = Object.entries(backs).map(([k, b]) => [k, ratio(fg, bgOf(b))]).sort((x, y) => x[1] - y[1])[0];
-    if (r < 4.5) bad++;
-    return `${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  ${label} (worst over ${worst})`;
+    if (r < min) bad++;
+    return `${r < min ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  ${label} (worst over ${worst})`;
   });
   console.log(`\n${name} (glass)\n${rows.join("\n")}`);
+}
+// Warning ink (--gz-warning, the Alert warning glyph): must read on its own tint and on the surface.
+for (const [name, p] of Object.entries(palettes)) {
+  const c = p.colors;
+  if (!c.warning) { bad++; console.log(`\n${name} (warning ink)\nFAIL   ---  --gz-warning is missing`); continue; }
+  const rows = ["tint-warning", "surface"].map((k) => {
+    const r = ratio(c.warning, c[k]); if (r < 4.5) bad++;
+    return `${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  warning ink (--gz-warning) on ${k}`;
+  });
+  console.log(`\n${name} (warning ink)\n${rows.join("\n")}`);
 }
 // Game rarity badges: --gz-text on a 24% rarity tint of the surface (src/styles/components.css).
 for (const [name, p] of Object.entries(palettes)) {
@@ -111,7 +123,7 @@ for (const [name, p] of Object.entries(palettes)) {
     rows.push(`${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  ${role}-text on pencilled ${role} (target ${cta}, fill ${fill})`);
   }
   // (3) text on the tinted panels.
-  for (const tint of ["tint-success", "tint-info", "tint-danger"]) {
+  for (const tint of ["tint-success", "tint-info", "tint-danger", "tint-warning"]) {
     const r = ratio(c.text, c[tint]); if (r < 4.5) bad++;
     rows.push(`${r < 4.5 ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  text on ${tint} (paper panel)`);
   }

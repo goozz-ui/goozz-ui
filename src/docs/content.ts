@@ -438,15 +438,15 @@ export const components: ComponentDoc[] = [
     notes: ["For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head."],
   },
   {
-    slug: "data-table", title: "Data Table", file: "data-table", extraFiles: ["lib/controllable"], dependencies: ["@tanstack/react-table@^8.21.3"],
+    slug: "data-table", title: "Data Table", file: "data-table", extraFiles: ["lib/controllable"], dependencies: ["@tanstack/react-table@^9.3.1"],
     description: "A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.",
     examples: [
       { id: "data-table-demo", description: "Click a row (or press Enter) to open it; the breadcrumb leads back. Sort, search, filters and page are written to the URL (`?plots.sort=yield.desc`), so a view can be shared." },
       { id: "data-table-states", title: "States", description: "Loading draws bars at the real cell sizes; empty and error keep the frame, say what happened and offer the next step." },
     ],
-    usage: `import { DataTable, DataTableColumnHeader, IconAction, facetFilter } from "@/components/ui/data-table"
+    usage: `import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table"
 
-const columns: ColumnDef<Plot>[] = [
+const columns: DataTableColumnDef<Plot>[] = [
   { accessorKey: "id", size: 96, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
   { accessorKey: "status", filterFn: facetFilter, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" /> },
   { accessorKey: "yield", meta: { align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
@@ -466,7 +466,7 @@ const columns: ColumnDef<Plot>[] = [
     props: [
       { name: "aria-label", type: "string", description: "Accessible name of the table, e.g. \"Plots\"." },
       { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Visible text: searchPlaceholder for the search field, error for the error state." },
-      { name: "columns / data", type: "ColumnDef<T>[] / T[]", description: "TanStack Table v8 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
+      { name: "columns / data", type: "DataTableColumnDef<T>[] / T[]", description: "TanStack Table v9 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
       { name: "pin", type: "{ left?: string[]; right?: string[] }", description: "Columns frozen to the edges (ID/name left, actions right). The middle scrolls." },
       { name: "facets", type: "{ column; title; options? }[]", description: "One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`." },
       { name: "bulkActions", type: "(rows, clear) => ReactNode", description: "Turns on selection; shown in a bar inside the board when rows are selected." },
@@ -596,7 +596,7 @@ const columns: ColumnDef<Plot>[] = [
     description: "An inline notice board with a glyph, a title and a line of detail.",
     examples: [{ id: "alert-demo", description: "The icons come from `@goozz-ui/icons`; the alert colours them by variant. See the [icons gallery](/docs/icons)." }],
     usage: `import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"`,
-    props: [{ name: "variant", type: '"default" | "success" | "info" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
+    props: [{ name: "variant", type: '"default" | "success" | "info" | "warning" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
   },
   {
     slug: "skeleton", title: "Skeleton", file: "skeleton", dependencies: [],

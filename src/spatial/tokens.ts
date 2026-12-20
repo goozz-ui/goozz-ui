@@ -38,11 +38,13 @@ export type SpatialPalette = {
   readonly dangerText: string;
   readonly info: string;
   readonly infoText: string;
+  readonly warning: string;
   readonly accent: string;
   readonly accentText: string;
   readonly tintSuccess: string;
   readonly tintInfo: string;
   readonly tintDanger: string;
+  readonly tintWarning: string;
   readonly ring: string;
   readonly overlay: string;
   readonly contact: string;
@@ -55,7 +57,7 @@ export type SpatialPalette = {
 };
 
 /** Colour roles in tokens.json order. readGoozzSpatialColors walks this list against the live --gz-* properties. */
-export const SPATIAL_PALETTE_ROLES = ["page", "pageSky", "surface", "surfaceTop", "surfaceBottom", "surfaceWall", "surfaceSunken", "text", "textMuted", "textInverse", "outline", "outlineSoft", "primary", "primaryWall", "primaryText", "secondary", "secondaryWall", "secondaryText", "success", "successWall", "successText", "successBright", "reward", "rewardWall", "rewardText", "danger", "dangerWall", "dangerText", "info", "infoText", "accent", "accentText", "tintSuccess", "tintInfo", "tintDanger", "ring", "overlay", "contact", "tooltip", "tooltipText", "iconPrimary", "iconSecondary", "iconAccent", "iconSoft"] as const;
+export const SPATIAL_PALETTE_ROLES = ["page", "pageSky", "surface", "surfaceTop", "surfaceBottom", "surfaceWall", "surfaceSunken", "text", "textMuted", "textInverse", "outline", "outlineSoft", "primary", "primaryWall", "primaryText", "secondary", "secondaryWall", "secondaryText", "success", "successWall", "successText", "successBright", "reward", "rewardWall", "rewardText", "danger", "dangerWall", "dangerText", "info", "infoText", "warning", "accent", "accentText", "tintSuccess", "tintInfo", "tintDanger", "tintWarning", "ring", "overlay", "contact", "tooltip", "tooltipText", "iconPrimary", "iconSecondary", "iconAccent", "iconSoft"] as const;
 
 /** Village palette, the default. */
 export const SPATIAL_DEFAULT_PALETTE: SpatialPalette = {
@@ -89,11 +91,13 @@ export const SPATIAL_DEFAULT_PALETTE: SpatialPalette = {
   dangerText: "#FFF8E7",
   info: "#5D7486",
   infoText: "#FFF8E7",
+  warning: "#886014",
   accent: "#BFE3EE",
   accentText: "#3B2618",
   tintSuccess: "#EEF5DD",
   tintInfo: "#E3EBF0",
   tintDanger: "#F7E1D8",
+  tintWarning: "#F6E5C0",
   ring: "#B04A2C",
   overlay: "rgb(59 38 24 / 0.55)",
   contact: "rgb(59 38 24 / 0.38)",

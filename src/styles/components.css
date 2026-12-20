@@ -1146,6 +1146,7 @@
   .gz-alert__description { grid-column: 2; color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
   .gz-alert--success { --tone: var(--gz-tint-success); --icon: var(--gz-success); }
   .gz-alert--info { --tone: var(--gz-tint-info); --icon: var(--gz-info); }
+  .gz-alert--warning { --tone: var(--gz-tint-warning); --icon: var(--gz-warning); }
   .gz-alert--destructive { --tone: var(--gz-tint-danger); --icon: var(--gz-danger); }
 
   /* ---------- Skeleton: sunken clay with a moving sheen ---------- */

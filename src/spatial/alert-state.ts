@@ -1,26 +1,28 @@
 // The kit's alert (.gz-alert in components.css, under Liquid Glass in glass.css, drawn in 2D by
-// src/components/ui/alert.tsx): the four variants with the tone and icon ink each sets, the grid its glyph,
+// src/components/ui/alert.tsx): the five variants with the tone and icon ink each sets, the grid its glyph,
 // title and description stand in, and what it paints itself with. Dependency-free: pnpm test.
 
 /** The variants of the alert, as the 2D component's cva names them. */
-export type AlertVariant = "default" | "success" | "info" | "destructive";
+export type AlertVariant = "default" | "success" | "info" | "warning" | "destructive";
 
 /** The variants, in the order the 2D component lists them. */
-export const ALERT_VARIANTS: AlertVariant[] = ["default", "success", "info", "destructive"];
+export const ALERT_VARIANTS: AlertVariant[] = ["default", "success", "info", "warning", "destructive"];
 
 /** --tone of each variant, as its rule writes it (.gz-alert, .gz-alert--success, …). */
 export const ALERT_TONE_WORDS: Record<AlertVariant, string> = {
   default: "var(--gz-surface)",
   success: "var(--gz-tint-success)",
   info: "var(--gz-tint-info)",
+  warning: "var(--gz-tint-warning)",
   destructive: "var(--gz-tint-danger)",
 };
 
 /** --tone of each variant, as the tone of the foundation that names the same role: the face of the board. */
-export const ALERT_TONE: Record<AlertVariant, "surface" | "tint-success" | "tint-info" | "tint-danger"> = {
+export const ALERT_TONE: Record<AlertVariant, "surface" | "tint-success" | "tint-info" | "tint-warning" | "tint-danger"> = {
   default: "surface",
   success: "tint-success",
   info: "tint-info",
+  warning: "tint-warning",
   destructive: "tint-danger",
 };
 
@@ -29,14 +31,16 @@ export const ALERT_ICON_INK: Record<AlertVariant, string> = {
   default: "var(--gz-outline)",
   success: "var(--gz-success)",
   info: "var(--gz-info)",
+  warning: "var(--gz-warning)",
   destructive: "var(--gz-danger)",
 };
 
 /** The colour role of the theme each variant's --icon names, for the painter that draws the glyph with it. */
-export const ALERT_ICON_ROLE: Record<AlertVariant, "outline" | "success" | "info" | "danger"> = {
+export const ALERT_ICON_ROLE: Record<AlertVariant, "outline" | "success" | "info" | "warning" | "danger"> = {
   default: "outline",
   success: "success",
   info: "info",
+  warning: "warning",
   destructive: "danger",
 };
 

@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
@@ -41,7 +40,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
 export default function DataTableDemo() {
   const [open, setOpen] = useState<Plot | null>(null);
 
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     {
       accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" } satisfies DataTableColumnMeta, enableHiding: false,
       header: ({ column }) => <DataTableColumnHeader column={column} title="ID" />,

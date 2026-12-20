@@ -58,7 +58,7 @@ export type SpatialAlertProps = {
 };
 
 /**
- * 3D alert, the .gz-alert of the kit with real depth: the four variants on their own tints, the glyph in
+ * 3D alert, the .gz-alert of the kit with real depth: the five variants on their own tints, the glyph in
  * --icon at the words' left, the 4px drop of outline under the board in plastic and a flat glass board under
  * Liquid Glass.
  */
@@ -105,7 +105,7 @@ function SpatialAlert({
   // The rule sets --tone on the board; the painter reads its words through it.
   const reads = withVars(read, { "--tone": ALERT_TONE_WORDS[variant] });
   // The ink the variant gives its glyph (.gz-alert > svg { color: var(--icon) }), as the theme names the colour.
-  const ink = { outline: colors.outline, success: colors.success, info: colors.info, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
+  const ink = { outline: colors.outline, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
 
   // The face the rule paints in plastic: the dome over --tone, and the glyph in --icon. Under Liquid Glass the
   // surface paints the tint, the sheen and the rim the glass rule gives, and the glyph is all this paints.

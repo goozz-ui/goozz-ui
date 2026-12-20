@@ -929,7 +929,7 @@
       "title": "Data Table",
       "description": "Full data table: frozen columns, sticky header, sorting, faceted filters, selection, paging, URL state.",
       "dependencies": [
-        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-table@^9.3.1",
         "@goozz-ui/icons"
       ],
       "registryDependencies": [

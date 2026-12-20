@@ -9,7 +9,10 @@ assert.ok(major === "19");
 const cwd = mkdtempSync(join(tmpdir(), "goozz-consumer-"));
 const run = (cmd, args) => execFileSync(cmd, args, { cwd, stdio: "inherit" });
 try {
-  const [pack] = JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", cwd], { cwd: "packages/goozz-ui" }));
+  const packIn = dir => JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", cwd], { cwd: dir }))[0];
+  const pack = packIn("packages/goozz-ui");
+  // The workspace icons go in too: ui may need an icons version that is not on npm yet (release publishes icons first).
+  const icons = packIn("packages/goozz-ui-icons");
   const pkg = JSON.parse(readFileSync("packages/goozz-ui/package.json"));
   const files = new Set(pack.files.map(f => "./" + f.path));
   for (const entry of Object.values(pkg.exports)) {
@@ -21,7 +24,7 @@ try {
     .map(f => f.split("/").pop().slice(0, -3));
   assert.ok(modules.length);
   writeFileSync(join(cwd, "package.json"), '{"private":true,"type":"module"}');
-  run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "./" + pack.filename,
+  run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "./" + pack.filename, "./" + icons.filename,
     "react-hook-form@7", "@hookform/resolvers@5", "zod@4",
     ...["react", "react-dom", "@types/react", "@types/react-dom"].map(p => p + "@" + major),
     "three", "@types/three", "@react-three/fiber@9", "@react-three/xr@6"]);
