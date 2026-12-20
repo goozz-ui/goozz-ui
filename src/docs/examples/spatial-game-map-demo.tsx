@@ -108,7 +108,7 @@ export default function SpatialGameMapDemo() {
         )}
         hiddenKinds={hiddenKinds}
         onHiddenKindsChange={setHiddenKinds}
-        onMarkerSelect={(marker) => setSelected(marker ? marker.id : null)}
+        onSelect={(marker) => setSelected(marker ? marker.id : null)}
         onClusterActivate={(members) => setClusterNote(`bubble of ${members.length}: ${members.map((m) => m.label).join(", ")}`)}
         onViewChange={setViewReport}
         position={[0, 0.52, 0.15]}

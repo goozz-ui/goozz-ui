@@ -412,7 +412,14 @@ function ScaleBar({ zoom, perUnit, unit }: { zoom: number; perUnit: number; unit
 
 /* ---------- GameMap ---------- */
 
-type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T> & {
+export type GameMapLabels = {
+  /** Name for regions still under clouds. Default "???". */
+  locked: string;
+};
+
+const DEFAULT_GAME_MAP_LABELS: GameMapLabels = { locked: "???" };
+
+type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children" | "onSelect"> & MapData<T> & {
   /** Height of the map box (any CSS length). Width fills the container. Default 460. */
   height?: number | string;
   /** Controlled view: centre in map units and zoom (1 = one map unit per screen px). */
@@ -433,7 +440,7 @@ type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T
   followPlayer?: boolean;
   selectedId?: string | null;
   defaultSelectedId?: string | null;
-  onMarkerSelect?: (marker: MapMarker<T> | null) => void;
+  onSelect?: (marker: MapMarker<T> | null) => void;
   /** Replace the pin. */
   renderMarker?: (marker: MapMarker<T>, state: { selected: boolean }) => React.ReactNode;
   /** Replace the body of the place panel. */
@@ -456,8 +463,8 @@ type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T
   gestures?: "greedy" | "cooperative";
   /** Scale bar: one map unit is `perUnit` of `unit`, e.g. { perUnit: 0.5, unit: "m" }. */
   scale?: { perUnit: number; unit: string };
-  /** Name for regions still under clouds. Default "???". */
-  lockedName?: React.ReactNode;
+  /** Built-in strings. */
+  labels?: Partial<GameMapLabels>;
   /** Extra overlay inside the frame. */
   children?: React.ReactNode;
   label?: string;
@@ -465,10 +472,11 @@ type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T
 
 function GameMap<T = unknown>({
   mapWidth, mapHeight, background, markers, regions, paths, player, waypoint, kinds, height = 460, view: viewProp, defaultView, onViewChange, minZoom, maxZoom = 4,
-  labelZoom, focusZoom, cluster = 34, followPlayer = false, selectedId: selProp, defaultSelectedId = null, onMarkerSelect, renderMarker, renderDetails,
+  labelZoom, focusZoom, cluster = 34, followPlayer = false, selectedId: selProp, defaultSelectedId = null, onSelect, renderMarker, renderDetails,
   markerActions, onWaypointChange, gestures = "greedy", legend, hiddenKinds: hiddenProp, defaultHiddenKinds = [], onHiddenKindsChange, search, controls = true, scale,
-  lockedName = "???", children, label = "Map", className, style, ...props
+  labels: labelsProp, children, label = "Map", className, style, ...props
 }: GameMapProps<T>) {
+  const { locked: lockedName } = { ...DEFAULT_GAME_MAP_LABELS, ...labelsProp };
   const rootRef = React.useRef<HTMLDivElement>(null);
   const boxRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
@@ -562,7 +570,7 @@ function GameMap<T = unknown>({
   const panelPadFor = () => padFor(wide ? { w: Math.min(340, box.w * 0.45), h: 0 } : { w: 0, h: Math.min(box.h * 0.5, 230) });
   const select = (m: MapMarker<T> | null, opts: { fly?: boolean } = {}) => {
     if (selProp === undefined) setSelInner(m?.id ?? null);
-    onMarkerSelect?.(m);
+    onSelect?.(m);
     if (m) reveal(m.x, m.y, opts.fly ? Math.max(viewRef.current.zoom, focZ) : viewRef.current.zoom, panelPadFor());
   };
   // A controlled selection from outside also brings the place into view.
@@ -948,8 +956,9 @@ type MiniMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T
   /** Name of the region under the player. Default true. */
   showRegion?: boolean;
   /** Click or Enter on the map, e.g. open the full GameMap. */
-  onOpen?: () => void;
-  lockedName?: React.ReactNode;
+  onActivate?: () => void;
+  /** Built-in strings. */
+  labels?: Partial<GameMapLabels>;
   /** Overlay, e.g. a clock or the weather. */
   children?: React.ReactNode;
   label?: string;
@@ -957,9 +966,10 @@ type MiniMapProps<T> = Omit<React.ComponentProps<"div">, "children"> & MapData<T
 
 function MiniMap<T = unknown>({
   mapWidth, mapHeight, background, markers, regions, paths, player, waypoint, kinds, size = 168, shape = "circle", zoom: zoomProp, defaultZoom = 1, onZoomChange,
-  minZoom = 0.4, maxZoom = 3, center, rotate = false, compass = true, zoomControls = true, showRegion = true, onOpen, lockedName = "???", children,
+  minZoom = 0.4, maxZoom = 3, center, rotate = false, compass = true, zoomControls = true, showRegion = true, onActivate, labels: labelsProp, children,
   label = "Minimap", className, style, ...props
 }: MiniMapProps<T>) {
+  const { locked: lockedName } = { ...DEFAULT_GAME_MAP_LABELS, ...labelsProp };
   const [zInner, setZInner] = React.useState(defaultZoom);
   const zoom = clamp(zoomProp ?? zInner, minZoom, maxZoom);
   const setZoom = (z: number) => {
@@ -1005,8 +1015,8 @@ function MiniMap<T = unknown>({
 
   return (
     <div data-slot="minimap" className={cn("gz-minimap", className)} data-shape={shape} style={{ "--mm": `${size}px`, ...style } as React.CSSProperties} {...props}>
-      {onOpen ? (
-        <button type="button" className="gz-minimap__view" aria-label={`${label}${where ? `, ${where}` : ""}. Open the map`} onClick={onOpen}>{world}</button>
+      {onActivate ? (
+        <button type="button" className="gz-minimap__view" aria-label={`${label}${where ? `, ${where}` : ""}. Open the map`} onClick={onActivate}>{world}</button>
       ) : (
         <div className="gz-minimap__view" role="img" aria-label={`${label}${where ? `, ${where}` : ""}`}>{world}</div>
       )}
@@ -1031,5 +1041,5 @@ function MiniMap<T = unknown>({
   );
 }
 
-export { GameMap, MiniMap };
+export { GameMap, MiniMap, DEFAULT_GAME_MAP_LABELS };
 export type { GameMapProps, MiniMapProps };

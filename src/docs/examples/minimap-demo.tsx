@@ -35,8 +35,8 @@ export default function MiniMapDemo() {
 
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-10">
-      <MiniMap {...data} onOpen={() => setOpen(true)} label="Minimap, north up" />
-      <MiniMap {...data} shape="square" size={150} rotate zoom={0.8} onOpen={() => setOpen(true)} label="Minimap, heading up">
+      <MiniMap {...data} onActivate={() => setOpen(true)} label="Minimap, north up" />
+      <MiniMap {...data} shape="square" size={150} rotate zoom={0.8} onActivate={() => setOpen(true)} label="Minimap, heading up">
         <span className="absolute -top-3 left-2 rounded-full border-2 border-outline bg-surface-top px-2 text-xs">6:40 am</span>
       </MiniMap>
       <div className="grid justify-items-center gap-2">
