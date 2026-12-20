@@ -302,7 +302,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/button"
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -320,7 +321,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/button"
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -339,7 +341,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/dialog",
-        "goozz-ui/goozz-ui/input"
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -437,6 +440,18 @@
         {
           "path": "src/components/ui/goozz-frame.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "controllable",
+      "type": "registry:lib",
+      "title": "Controllable",
+      "description": "Controlled-or-uncontrolled state hook: a value passed in wins, otherwise the component keeps its own default.",
+      "files": [
+        {
+          "path": "src/lib/controllable.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -928,7 +943,8 @@
         "goozz-ui/goozz-ui/select",
         "goozz-ui/goozz-ui/skeleton",
         "goozz-ui/goozz-ui/tooltip",
-        "goozz-ui/goozz-ui/motion"
+        "goozz-ui/goozz-ui/motion",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1255,7 +1271,8 @@
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/item-info",
         "goozz-ui/goozz-ui/tooltip",
-        "goozz-ui/goozz-ui/sound"
+        "goozz-ui/goozz-ui/sound",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1299,7 +1316,8 @@
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/dialog"
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1317,7 +1335,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/game-core",
-        "goozz-ui/goozz-ui/motion"
+        "goozz-ui/goozz-ui/motion",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1398,7 +1417,8 @@
         "goozz-ui/goozz-ui/economy-core",
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/dialog",
-        "goozz-ui/goozz-ui/button"
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1601,7 +1621,8 @@
         "goozz-ui/goozz-ui/dialog",
         "goozz-ui/goozz-ui/button",
         "goozz-ui/goozz-ui/glyphs",
-        "goozz-ui/goozz-ui/portal-theme"
+        "goozz-ui/goozz-ui/portal-theme",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1631,7 +1652,8 @@
         "goozz-ui/goozz-ui/select",
         "goozz-ui/goozz-ui/tabs",
         "goozz-ui/goozz-ui/toggle-group",
-        "goozz-ui/goozz-ui/portal-theme"
+        "goozz-ui/goozz-ui/portal-theme",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
@@ -1808,7 +1830,8 @@
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/button",
         "goozz-ui/goozz-ui/glyphs",
-        "goozz-ui/goozz-ui/sound"
+        "goozz-ui/goozz-ui/sound",
+        "goozz-ui/goozz-ui/controllable"
       ],
       "files": [
         {
