@@ -23,5 +23,5 @@ After `pnpm build` and `pnpm build:package`, run `pnpm quality` with
 Playwright Chromium installed. Inspect the screenshots in `quality-output/`.
 Only matching OS, architecture and Chromium versions enforce pixel hashes.
 Review changes before updating references with `pnpm quality --record`.
-Other environments run the interaction, accessibility and export checks
+On GitHub Actions a missing reference fails the check. Other local environments run the interaction, accessibility and export checks
 and emit images for review.

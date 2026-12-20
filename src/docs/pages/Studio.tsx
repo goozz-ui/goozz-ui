@@ -22,7 +22,11 @@ const download = (file:string, text:string) => <a download={file} href={"data:te
 
 export default function Studio() {
   const [template,setTemplate] = useState("Farm shop");
-  const [blocks,setBlocks] = useState(templates[template]);
+  const [drafts,setDrafts] = useState(templates);
+  const blocks = drafts[template];
+  function setBlocks(next: Block[]) {
+    setDrafts({...drafts,[template]:next});
+  }
   const [palette,setPalette] = useState<Palette>("village");
   const [material,setMaterial] = useState<typeof materials[number]>("plastic");
   const [compact,setCompact] = useState(false);
@@ -33,7 +37,6 @@ export default function Studio() {
   const [gap,setGap] = useState(16);
   const [accent,setAccent] = useState<string>();
   const [width,setWidth] = useState("100%");
-  const [value,setValue] = useState("");
   const [items,setItems] = useState<string[]>([]);
   const tasks = template === "Task list";
   const unit = template === "Farm shop" ? "Basket" : "Score";
@@ -60,25 +63,24 @@ import "@goozz-ui/ui/styles.css";
 import "@goozz-ui/ui/paper.css";
 
 export default function App() {
-  const [value, setValue] = useState("");
   const [items, setItems] = useState<string[]>([]);
-  function add() {
-    const entry = ${tasks ? 'value.trim()' : '"1"'};
+  function add(form: HTMLFormElement) {
+    const entry = ${tasks ? 'new FormData(form).getAll("field").map(String).join(" ").trim()'  : '"1"'};
     if (entry) setItems([...items, entry]);
-    setValue("");
+    form.reset();
   }
   return <GoozzProvider {...${JSON.stringify(config)} as const} style={${JSON.stringify(vars)} as CSSProperties}>
-    <Stack>
-${blocks.map(({kind,text}) => kind === "Input" ? `      <Input aria-label={${JSON.stringify(text)}} placeholder={${JSON.stringify(text)}} value={value} onChange={e => setValue(e.target.value)} />` : `      <${kind}${kind==="Button"?" onClick={add}":""}>{${JSON.stringify(text)}}</${kind}>`).join("\n")}
+    <Stack asChild><form onSubmit={event => { event.preventDefault(); add(event.currentTarget); }}>
+${blocks.map(({kind,text:label}) => { const text=label.trim() || kind; return kind === "Input" ? `      <Input aria-label={${JSON.stringify(text)}} placeholder={${JSON.stringify(text)}} name="field" />` : `      <${kind}${kind==="Button"?' type="submit"':""}>{${JSON.stringify(text)}}</${kind}>`}).join("\n")}
       <output>${tasks ? '{items.join(" · ")}' : unit+': {items.length}'}</output>
-    </Stack>
+    </form></Stack>
   </GoozzProvider>;
 }`;
   return <article className="studio">
     <h1 className="doc-h1">Goozz Studio</h1>
-    <p className="doc-lead">Choose a starter, tune the theme and export a working React component. Switching starters replaces the current blocks.</p>
+    <p className="doc-lead">Choose a starter, tune the theme and export a working React component. Each starter keeps its edits until you reload.</p>
     <h2 className="doc-h2">Templates</h2>
-    <Inline>{Object.keys(templates).map(t=><Button key={t} variant={template===t?"default":"outline"} aria-pressed={template===t} onClick={()=>{setTemplate(t);setBlocks(templates[t]);setValue("");setItems([])}}>{t}</Button>)}</Inline>
+    <Inline>{Object.keys(templates).map(t=><Button key={t} variant={template===t?"default":"outline"} aria-pressed={template===t} onClick={()=>{setTemplate(t);setItems([])}}>{t}</Button>)}<Button variant="outline" disabled={blocks===templates[template]} onClick={()=>{setBlocks(templates[template]);setItems([])}}>Reset blocks</Button></Inline>
     <h2 className="doc-h2">Theme builder</h2>
     <Grid>
       <label>Palette<select value={palette} onChange={e=>{setPalette(e.target.value as Palette);setAccent(undefined)}}>{palettes.map(p=><option key={p}>{p}</option>)}</select></label>
@@ -104,12 +106,19 @@ ${blocks.map(({kind,text}) => kind === "Input" ? `      <Input aria-label={${JSO
     </div>)}
     <h2 className="doc-h2">Live preview</h2>
     <GoozzProvider {...config} className="studio-preview" style={{...vars,width} as CSSProperties}>
-      <Stack>{blocks.map(({kind,text},i)=>{
-        if(kind==="Input")return <Input key={i} aria-label={text} placeholder={text} value={value} onChange={e=>setValue(e.target.value)}/>;
-        if(kind==="Button")return <Button key={i} onClick={()=>{const entry=tasks?value.trim():"1";if(entry)setItems([...items,entry]);setValue("")}}>{text}</Button>;
+      <Stack asChild><form key={template} onSubmit={event=>{
+        event.preventDefault();
+        const form=event.currentTarget;
+        const entry=tasks?new FormData(form).getAll("field").map(String).join(" ").trim():"1";
+        if(entry)setItems([...items,entry]);
+        form.reset();
+      }}>{blocks.map(({kind,text:label},i)=>{
+        const text=label.trim() || kind;
+        if(kind==="Input")return <Input key={i} aria-label={text} placeholder={text} name="field"/>;
+        if(kind==="Button")return <Button key={i} type="submit">{text}</Button>;
         const Tag=components[kind];
         return <Tag key={i}>{text}</Tag>;
-      })}<output>{tasks?items.join(" · "):unit+": "+items.length}</output></Stack>
+      })}<output>{tasks?items.join(" · "):unit+": "+items.length}</output></form></Stack>
     </GoozzProvider>
     <h2 className="doc-h2">Export</h2>
     <Inline gap={4}>{download("App.tsx",code)}{download("theme.css",css)}{download("theme.json",JSON.stringify({...config,vars},null,2))}</Inline>

@@ -59,6 +59,22 @@ try {
   assert.equal(await studio.locator(".studio-row").count(),4);
   await button("Move down 1").click();
   await button("Remove 1").click();
+  await button("Task list").click();
+  await button("+ Input").click();
+  await button("Farm shop").click();
+  await button("Task list").click();
+  const fields=studio.locator(".studio-preview input");
+  await fields.first().fill("Plant");
+  await fields.last().fill("mint");
+  await fields.last().press("Enter");
+  await page.waitForFunction(()=>document.querySelector(".studio-preview output").textContent==="Plant mint");
+  assert.deepEqual(await fields.evaluateAll(inputs=>inputs.map(el=>el.value)),["",""]);
+  await button("Reset blocks").click();
+  assert.equal(await fields.count(),1);
+  await fields.first().focus();
+  await page.evaluate(()=>window.pad[13].pressed=true);
+  await page.waitForFunction(()=>document.activeElement===document.querySelector(".studio-preview button"));
+  await page.evaluate(()=>window.pad[13].pressed=false);
   for(const name of ["Farm shop","Task list","Score board"]){
     await button(name).click();
     if(name==="Task list") await studio.locator(".studio-preview input").fill("Mint");
@@ -84,6 +100,7 @@ try {
     mkdirSync("benchmarks/visual",{recursive:true});
     writeFileSync(ref,JSON.stringify(screenshots,null,2)+"\n");
   } else if(existsSync(ref)) assert.deepEqual(screenshots,JSON.parse(readFileSync(ref,"utf8")));
+  else if(process.env.GITHUB_ACTIONS==="true") assert.fail("Review and record a screenshot baseline for "+key);
   else console.warn("No matching screenshot baseline for "+key);
   console.log("Quality Lab passed on "+key);
 } finally {
