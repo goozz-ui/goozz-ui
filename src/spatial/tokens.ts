@@ -180,6 +180,19 @@ export type SpatialTokens = {
     readonly lineHeightTight: number;
   };
   readonly motion: {
+    readonly enter: number;
+    readonly exit: number;
+    readonly layout: number;
+    readonly stagger: number;
+    readonly press: number;
+    readonly hover: number;
+    readonly stripes: number;
+    readonly sweep: number;
+    readonly pending: number;
+    readonly pulse: number;
+    readonly accent: number;
+    readonly idle: number;
+    readonly spin: number;
     readonly instant: number;
     readonly fast: number;
     readonly base: number;
@@ -294,6 +307,19 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     lineHeightTight: 1.2,
   },
   motion: {
+    enter: 220,
+    exit: 140,
+    layout: 220,
+    stagger: 40,
+    press: 80,
+    hover: 140,
+    stripes: 900,
+    sweep: 1400,
+    pending: 700,
+    pulse: 1100,
+    accent: 520,
+    idle: 2400,
+    spin: 800,
     instant: 80,
     fast: 140,
     base: 220,
@@ -393,6 +419,19 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["font-line-height", "number"],
   ["font-line-height-heading", "number"],
   ["font-line-height-tight", "number"],
+  ["motion-enter", "ms"],
+  ["motion-exit", "ms"],
+  ["motion-layout", "ms"],
+  ["motion-stagger", "ms"],
+  ["motion-press", "ms"],
+  ["motion-hover", "ms"],
+  ["motion-stripes", "ms"],
+  ["motion-sweep", "ms"],
+  ["motion-pending", "ms"],
+  ["motion-pulse", "ms"],
+  ["motion-accent", "ms"],
+  ["motion-idle", "ms"],
+  ["motion-spin", "ms"],
   ["motion-instant", "ms"],
   ["motion-fast", "ms"],
   ["motion-base", "ms"],

@@ -25,3 +25,18 @@ Only matching OS, architecture and Chromium versions enforce pixel hashes.
 Review changes before updating references with `pnpm quality --record`.
 On GitHub Actions a missing reference fails the check. Other local environments run the interaction, accessibility and export checks
 and emit images for review.
+
+### Motion profiles
+
+Open [Motion Studio](https://www.goozz.io/docs/motion/#studio) in a visible
+tab. Measure frames estimates the refresh interval from ten warm-up
+intervals, then samples 60 intervals during entry and reordering.
+Each gap contributes max(0, round(gap / baseline) - 1) missed frames.
+These numbers describe requestAnimationFrame callbacks on this device.
+The spatial preset here uses DOM elements. Use the WebGL benchmark for
+scene timing and a physical headset for immersive frame pacing.
+
+`pnpm quality` writes results for the four profiles to
+`quality-output/motion.json` and checks stagger, exit, reordering,
+number updates and reduced motion. Compare measurements on the same
+hardware and refresh rate.

@@ -1,3 +1,4 @@
+import { Link } from "../site/router";
 import { useState, type CSSProperties } from "react";
 import { GoozzProvider, Grid, Inline, Stack } from "@/components/ui/layout";
 import { Button } from "@/components/ui/button";
@@ -124,5 +125,6 @@ ${blocks.map(({kind,text:label}) => { const text=label.trim() || kind; return ki
     <Inline gap={4}>{download("App.tsx",code)}{download("theme.css",css)}{download("theme.json",JSON.stringify({...config,vars},null,2))}</Inline>
     <CodeBlock code={code} title="App.tsx" maxHeight={360}/>
     <CodeBlock code={css} title="theme.css"/>
+    <Link to="/docs/motion#studio">Open Motion Studio</Link>
   </article>;
 }

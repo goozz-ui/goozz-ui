@@ -700,3 +700,10 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
   .kit-page .doc-code__copy,.business-studio .gz-button,.business-report .gz-button { min-height:44px; }
   .business-studio select { font-size:16px; }
 }
+
+@media (max-width: 380px) {
+  .site-header__inner { padding-inline:8px; gap:4px; }
+  .site-header__inner .site-version { margin:0; padding-inline:4px; }
+  .site-header__end { gap:0; }
+  .site-header__end a[title="GitHub"] { display:none; }
+}

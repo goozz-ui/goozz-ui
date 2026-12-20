@@ -35,7 +35,7 @@ export default function Benchmarks() {
   }
   return <article>
     <h1 className="doc-h1">Benchmarks</h1>
-    <p className="doc-lead">Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test.</p>
+    <p className="doc-lead">Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test. <a href="/docs/motion/#studio">Measure motion by profile</a>.</p>
     <h2 className="doc-h2">Rendering on {local ? "this device" : result ? "v" + result.version : "your device"}</h2>
     <div style={{display:"flex", flexWrap:"wrap", alignItems:"center", gap:"var(--gz-space-3)", marginBlock:"var(--gz-space-4)"}}>
     <Button id="bench-run" disabled={state === "Running"} onClick={run}>Run on this device</Button>{" "}

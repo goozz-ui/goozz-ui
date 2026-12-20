@@ -101,7 +101,7 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
   return (
     // The ring turns about its own centre, the way 2D spins, clockwise (gz-spin).
     <group position={frame.place(box)}>
-      <SpatialLoop animation="gz-spin 0.8s linear infinite" unit={px(1)}>
+      <SpatialLoop animation="gz-spin var(--gz-motion-spin) linear infinite" unit={px(1)}>
         <mesh renderOrder={order + 3}>
           <planeGeometry args={[box.width * px(1), box.height * px(1)]} />
           <SpatialUnlitMaterial map={texture} depthWrite={false} />

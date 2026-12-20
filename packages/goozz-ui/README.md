@@ -311,3 +311,30 @@ and month, independently of the reporting schedule.
 
 Connect real data, permissions and persistence in your application.
 The sample Admin and Operations actions only update the preview.
+
+### Motion
+
+Use [Motion Studio](https://www.goozz.io/docs/motion/#studio) to tune
+press, hover, enter, exit, layout and stagger timings in milliseconds.
+Load the downloaded CSS after styles.css and set the matching
+`motionProfile` on GoozzProvider. The JSON file stores the profile name
+and its values. GameShell defaults to game and the Business material
+selects business. For a spatial scene set data-motion-profile="spatial"
+on the document root so the frame loop reads the active CSS tokens.
+
+```tsx
+import { GoozzProvider, MotionNumber, MotionPresence } from "@goozz-ui/ui";
+
+<GoozzProvider motionProfile="business">
+  <MotionPresence show={open}>
+    <MotionNumber value={total} format={n => Math.round(n).toLocaleString()} />
+  </MotionPresence>
+</GoozzProvider>
+```
+
+Use motion="reduced" locally or the operating system preference.
+The useReducedMotion hook observes both. Attach useMotionLayout(orderKey)
+to the parent of keyed siblings and change orderKey on reorder.
+MotionPresence waits for its wrapper's exit animation before removing
+children. For staggered entry use gz-motion-stagger on the parent and
+set --gz-index on each child, starting at zero. The delay caps at step 8.

@@ -41,7 +41,8 @@ export const SPATIAL_FALLBACK_COLORS: GoozzSpatialColors = {
 };
 
 export function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  return (typeof document !== "undefined" && document.documentElement?.dataset?.motion === "reduced") ||
+    (typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
 }
 
 export function prefersReducedTransparency(): boolean {

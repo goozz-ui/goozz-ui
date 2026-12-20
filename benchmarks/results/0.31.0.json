@@ -1,6 +1,6 @@
 {
   "version": "0.31.0",
-  "date": "2026-12-20T03:40:49.685Z",
+  "date": "2026-12-20T03:54:40.365Z",
   "environment": "gumpbox-dev · darwin · arm64 · Apple M3 Max (Virtual) · Chromium 161.0.8219.4 · 1280×900 headless",
   "sizes": {
     "Button": [
@@ -24,14 +24,14 @@
       10757
     ],
     "All": [
-      824754,
-      213528,
-      170168
+      827402,
+      214356,
+      170976
     ],
     "Styles": [
-      401044,
-      59330,
-      46072
+      405351,
+      60043,
+      46593
     ]
   },
   "rows": [
@@ -40,14 +40,14 @@
       "component": "Button",
       "count": 100,
       "mounts": [
-        5,
-        4.7,
-        6
+        5.8,
+        5.1,
+        6.8
       ],
       "layouts": [
-        0,
         0.1,
-        0.1
+        0.3,
+        0.3
       ]
     },
     {
@@ -55,438 +55,33 @@
       "component": "Button",
       "count": 500,
       "mounts": [
-        17.3,
-        17.8,
-        21.7
+        17.7,
+        22.1,
+        14.9
       ],
       "layouts": [
         0.4,
-        0.4,
-        2.9
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Button",
-      "count": 1000,
-      "mounts": [
-        25.1,
-        24.2,
-        37.3
-      ],
-      "layouts": [
-        0.6,
-        0.5,
-        2.4
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Card",
-      "count": 100,
-      "mounts": [
-        1.7,
-        1.6,
-        2.2
-      ],
-      "layouts": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Card",
-      "count": 500,
-      "mounts": [
-        9.5,
-        8.6,
-        7.5
-      ],
-      "layouts": [
-        0.1,
-        0.2,
-        0.2
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Card",
-      "count": 1000,
-      "mounts": [
-        25.5,
-        16.3,
-        16.4
-      ],
-      "layouts": [
-        2.2,
-        0.5,
+        2.8,
         0.4
       ]
     },
     {
       "material": "plastic",
-      "component": "Input",
-      "count": 100,
-      "mounts": [
-        2,
-        2.4,
-        2.6
-      ],
-      "layouts": [
-        0,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Input",
-      "count": 500,
-      "mounts": [
-        9.9,
-        17.6,
-        12
-      ],
-      "layouts": [
-        0.3,
-        2.3,
-        0.3
-      ]
-    },
-    {
-      "material": "plastic",
-      "component": "Input",
-      "count": 1000,
-      "mounts": [
-        22.5,
-        28.5,
-        23.6
-      ],
-      "layouts": [
-        0.6,
-        2.8,
-        0.6
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Button",
-      "count": 100,
-      "mounts": [
-        2.4,
-        2.7,
-        2.4
-      ],
-      "layouts": [
-        0,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Button",
-      "count": 500,
-      "mounts": [
-        11.4,
-        11.3,
-        11.9
-      ],
-      "layouts": [
-        0.2,
-        0.2,
-        0.3
-      ]
-    },
-    {
-      "material": "glass",
       "component": "Button",
       "count": 1000,
       "mounts": [
-        23.8,
-        30.7,
-        23.3
-      ],
-      "layouts": [
-        0.5,
-        2.6,
-        0.5
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Card",
-      "count": 100,
-      "mounts": [
-        1.6,
-        2,
-        1.9
-      ],
-      "layouts": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Card",
-      "count": 500,
-      "mounts": [
-        8.6,
-        8.5,
-        8.3
-      ],
-      "layouts": [
-        0.3,
-        0.2,
-        0.2
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Card",
-      "count": 1000,
-      "mounts": [
-        31.9,
-        17.3,
-        17.7
+        35.5,
+        27.6,
+        28.2
       ],
       "layouts": [
         2.7,
-        0.7,
+        0.6,
         0.5
       ]
     },
     {
-      "material": "glass",
-      "component": "Input",
-      "count": 100,
-      "mounts": [
-        2.3,
-        2.4,
-        2.3
-      ],
-      "layouts": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Input",
-      "count": 500,
-      "mounts": [
-        11.2,
-        11.2,
-        11.2
-      ],
-      "layouts": [
-        0.3,
-        0.3,
-        0.2
-      ]
-    },
-    {
-      "material": "glass",
-      "component": "Input",
-      "count": 1000,
-      "mounts": [
-        22,
-        21.8,
-        21.8
-      ],
-      "layouts": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Button",
-      "count": 100,
-      "mounts": [
-        2.5,
-        3.4,
-        2.8
-      ],
-      "layouts": [
-        0,
-        0,
-        0.1
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Button",
-      "count": 500,
-      "mounts": [
-        11.8,
-        11.6,
-        11.6
-      ],
-      "layouts": [
-        0.2,
-        0.3,
-        0.3
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Button",
-      "count": 1000,
-      "mounts": [
-        26.1,
-        24.6,
-        28.1
-      ],
-      "layouts": [
-        0.7,
-        0.6,
-        0.7
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Card",
-      "count": 100,
-      "mounts": [
-        1.9,
-        1.9,
-        2.3
-      ],
-      "layouts": [
-        0,
-        0.1,
-        0.2
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Card",
-      "count": 500,
-      "mounts": [
-        9.2,
-        11.2,
-        8.3
-      ],
-      "layouts": [
-        0.3,
-        0.4,
-        0.2
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Card",
-      "count": 1000,
-      "mounts": [
-        17.9,
-        17.3,
-        21.5
-      ],
-      "layouts": [
-        2.4,
-        0.5,
-        3.6
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Input",
-      "count": 100,
-      "mounts": [
-        2.8,
-        2.8,
-        3.2
-      ],
-      "layouts": [
-        0.1,
-        0.2,
-        0.1
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Input",
-      "count": 500,
-      "mounts": [
-        13.1,
-        17.6,
-        15.5
-      ],
-      "layouts": [
-        0.4,
-        2.5,
-        0.3
-      ]
-    },
-    {
-      "material": "paper",
-      "component": "Input",
-      "count": 1000,
-      "mounts": [
-        24.7,
-        27,
-        25.7
-      ],
-      "layouts": [
-        0.7,
-        0.5,
-        0.4
-      ]
-    },
-    {
-      "material": "business",
-      "component": "Button",
-      "count": 100,
-      "mounts": [
-        2.5,
-        2.5,
-        2.7
-      ],
-      "layouts": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "material": "business",
-      "component": "Button",
-      "count": 500,
-      "mounts": [
-        12.2,
-        12,
-        13.7
-      ],
-      "layouts": [
-        0.2,
-        0.1,
-        0.3
-      ]
-    },
-    {
-      "material": "business",
-      "component": "Button",
-      "count": 1000,
-      "mounts": [
-        26.4,
-        29.4,
-        27.8
-      ],
-      "layouts": [
-        0.6,
-        2.5,
-        0.4
-      ]
-    },
-    {
-      "material": "business",
+      "material": "plastic",
       "component": "Card",
       "count": 100,
       "mounts": [
@@ -496,7 +91,412 @@
       ],
       "layouts": [
         0,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "material": "plastic",
+      "component": "Card",
+      "count": 500,
+      "mounts": [
+        8.8,
+        8.8,
+        8.6
+      ],
+      "layouts": [
+        0.2,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "material": "plastic",
+      "component": "Card",
+      "count": 1000,
+      "mounts": [
+        32.3,
+        16.8,
+        17
+      ],
+      "layouts": [
+        2.5,
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "material": "plastic",
+      "component": "Input",
+      "count": 100,
+      "mounts": [
+        2.3,
+        2.6,
+        2.6
+      ],
+      "layouts": [
+        0.1,
         0,
+        0.2
+      ]
+    },
+    {
+      "material": "plastic",
+      "component": "Input",
+      "count": 500,
+      "mounts": [
+        12.1,
+        12.4,
+        12.1
+      ],
+      "layouts": [
+        0.3,
+        0.2,
+        0.3
+      ]
+    },
+    {
+      "material": "plastic",
+      "component": "Input",
+      "count": 1000,
+      "mounts": [
+        24,
+        24.4,
+        24.7
+      ],
+      "layouts": [
+        0.5,
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Button",
+      "count": 100,
+      "mounts": [
+        3.3,
+        2.5,
+        2.9
+      ],
+      "layouts": [
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Button",
+      "count": 500,
+      "mounts": [
+        12,
+        11.7,
+        13.8
+      ],
+      "layouts": [
+        0.3,
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Button",
+      "count": 1000,
+      "mounts": [
+        24.9,
+        23.7,
+        24.4
+      ],
+      "layouts": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Card",
+      "count": 100,
+      "mounts": [
+        2,
+        2,
+        1.9
+      ],
+      "layouts": [
+        0,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Card",
+      "count": 500,
+      "mounts": [
+        8.4,
+        8.6,
+        8.6
+      ],
+      "layouts": [
+        0.3,
+        0.3,
+        0.1
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Card",
+      "count": 1000,
+      "mounts": [
+        32.9,
+        17.3,
+        17.5
+      ],
+      "layouts": [
+        2.4,
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Input",
+      "count": 100,
+      "mounts": [
+        2.4,
+        2.5,
+        2.6
+      ],
+      "layouts": [
+        0,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Input",
+      "count": 500,
+      "mounts": [
+        13,
+        12.5,
+        12
+      ],
+      "layouts": [
+        0.3,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "material": "glass",
+      "component": "Input",
+      "count": 1000,
+      "mounts": [
+        23.6,
+        23.8,
+        22.9
+      ],
+      "layouts": [
+        0.5,
+        0.4,
+        0.5
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Button",
+      "count": 100,
+      "mounts": [
+        2.6,
+        2.6,
+        2.7
+      ],
+      "layouts": [
+        0,
+        0,
+        0.1
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Button",
+      "count": 500,
+      "mounts": [
+        12.2,
+        12.4,
+        12.7
+      ],
+      "layouts": [
+        0.2,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Button",
+      "count": 1000,
+      "mounts": [
+        42.5,
+        25.4,
+        25.2
+      ],
+      "layouts": [
+        2.8,
+        0.7,
+        0.5
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Card",
+      "count": 100,
+      "mounts": [
+        1.8,
+        1.9,
+        1.9
+      ],
+      "layouts": [
+        0.1,
+        0,
+        0.1
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Card",
+      "count": 500,
+      "mounts": [
+        8.5,
+        11.5,
+        11.9
+      ],
+      "layouts": [
+        0.2,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Card",
+      "count": 1000,
+      "mounts": [
+        25.2,
+        19.3,
+        17.3
+      ],
+      "layouts": [
+        3.4,
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Input",
+      "count": 100,
+      "mounts": [
+        2.6,
+        2.8,
+        2.5
+      ],
+      "layouts": [
+        0,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Input",
+      "count": 500,
+      "mounts": [
+        13.7,
+        15,
+        16.1
+      ],
+      "layouts": [
+        0.3,
+        2.2,
+        0.3
+      ]
+    },
+    {
+      "material": "paper",
+      "component": "Input",
+      "count": 1000,
+      "mounts": [
+        26.7,
+        31.5,
+        26.5
+      ],
+      "layouts": [
+        0.6,
+        2.4,
+        0.5
+      ]
+    },
+    {
+      "material": "business",
+      "component": "Button",
+      "count": 100,
+      "mounts": [
+        3.3,
+        2.8,
+        2.9
+      ],
+      "layouts": [
+        0.1,
+        0.1,
+        0
+      ]
+    },
+    {
+      "material": "business",
+      "component": "Button",
+      "count": 500,
+      "mounts": [
+        13.4,
+        13,
+        14.3
+      ],
+      "layouts": [
+        0.3,
+        0.1,
+        0.3
+      ]
+    },
+    {
+      "material": "business",
+      "component": "Button",
+      "count": 1000,
+      "mounts": [
+        30.5,
+        30,
+        27.1
+      ],
+      "layouts": [
+        0.6,
+        0.6,
+        0.5
+      ]
+    },
+    {
+      "material": "business",
+      "component": "Card",
+      "count": 100,
+      "mounts": [
+        2.6,
+        2,
+        2.1
+      ],
+      "layouts": [
+        0,
+        0.1,
         0.1
       ]
     },
@@ -505,14 +505,14 @@
       "component": "Card",
       "count": 500,
       "mounts": [
-        10.5,
-        9.5,
-        10.4
+        10.2,
+        10,
+        10.1
       ],
       "layouts": [
-        0.2,
-        0.1,
-        0.2
+        0.3,
+        0.4,
+        0.3
       ]
     },
     {
@@ -520,12 +520,12 @@
       "component": "Card",
       "count": 1000,
       "mounts": [
-        19.4,
-        19.9,
-        18.8
+        36.2,
+        21.5,
+        22
       ],
       "layouts": [
-        0.5,
+        2.8,
         0.5,
         0.5
       ]
@@ -536,13 +536,13 @@
       "count": 100,
       "mounts": [
         2.5,
-        2.6,
-        2.7
+        3.3,
+        2.8
       ],
       "layouts": [
-        0.1,
         0,
-        0
+        0,
+        0.2
       ]
     },
     {
@@ -550,14 +550,14 @@
       "component": "Input",
       "count": 500,
       "mounts": [
-        12.1,
-        11.9,
-        18.1
+        13.5,
+        12.6,
+        12.4
       ],
       "layouts": [
         0.2,
-        0.3,
-        2
+        0.2,
+        0.3
       ]
     },
     {
@@ -565,70 +565,70 @@
       "component": "Input",
       "count": 1000,
       "mounts": [
-        24.8,
-        26.2,
-        26.4
+        41.9,
+        26.3,
+        25.4
       ],
       "layouts": [
-        0.6,
-        0.4,
-        0.5
+        2.8,
+        0.5,
+        0.4
       ]
     }
   ],
   "frames": [
-    16.7,
-    16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.6,
-    16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.6,
-    16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.7,
-    16.6,
-    16.6,
-    16.8,
-    16.6,
-    16.7,
-    16.7,
-    16.6,
-    16.6,
     16.8,
     16.6,
     16.7,
     16.7,
     16.6,
     16.7,
-    16.6,
-    16.7,
-    16.7,
-    16.7,
-    16.6,
     16.7,
     16.7,
     16.6,
     16.7,
     16.6,
     16.7,
+    16.6,
     16.7,
     16.7,
     16.6,
     16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.8,
+    16.5,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
+    16.7,
+    16.7,
+    16.6,
     16.7,
     16.6,
     16.7,
@@ -641,17 +641,17 @@
   "fps": 60,
   "longFrames": 0,
   "latency": {
-    "Hover": 13.5,
-    "Click": 13,
-    "Input": 12.3,
-    "Drag": 21.5
+    "Hover": 21.6,
+    "Click": 11.9,
+    "Input": 12.8,
+    "Drag": 19.2
   },
-  "heapDelta": 201768,
+  "heapDelta": 165616,
   "keyboard": true,
   "violations": 0,
   "spatial": {
     "calls": 57,
     "triangles": 44340,
-    "frameMs": 46.67
+    "frameMs": 106.11
   }
 }

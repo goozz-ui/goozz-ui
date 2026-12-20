@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ReducedMotionContext, type MotionProfile } from "./motion";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { GoozzSoundProvider } from "./sound";
@@ -39,13 +40,15 @@ export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
   palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
   material?: "plastic" | "glass" | "paper" | "business";
   density?: "compact" | "comfortable";
+  motionProfile?: MotionProfile;
   motion?: "system" | "reduced";
   sound?: boolean;
   haptics?: boolean;
   gamepad?: boolean;
 };
 
-export function GoozzProvider({ palette, material, density, motion, sound, haptics, gamepad, children, onClick, ...props }: GoozzProviderProps) {
+export function GoozzProvider({ palette, material, density, motion, motionProfile, sound, haptics, gamepad, children, onClick, ...props }: GoozzProviderProps) {
+  const reduced = React.useContext(ReducedMotionContext) || motion === "reduced";
   const root = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     if (!gamepad || !navigator.getGamepads) return;
@@ -70,11 +73,11 @@ export function GoozzProvider({ palette, material, density, motion, sound, hapti
     return () => cancelAnimationFrame(frame);
   }, [gamepad]);
   return <div {...props} ref={root} data-slot="goozz-provider" data-palette={palette} data-material={material}
-    data-density={density} data-motion={motion} onClick={event => {
+    data-density={density} data-motion-profile={motionProfile} data-motion={reduced?"reduced":motion} onClick={event => {
       onClick?.(event);
       const control = (event.target as Element).closest("button:enabled,a[href],[role=switch]");
       if (haptics && control && !control.closest("[aria-disabled=true]") && !event.defaultPrevented) navigator.vibrate?.(10);
     }}>
-    {sound === undefined ? children : <GoozzSoundProvider muted={!sound}>{children}</GoozzSoundProvider>}
+    <ReducedMotionContext.Provider value={reduced}>{sound === undefined ? children : <GoozzSoundProvider muted={!sound}>{children}</GoozzSoundProvider>}</ReducedMotionContext.Provider>
   </div>;
 }

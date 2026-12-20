@@ -1,3 +1,4 @@
+import { MotionStudio } from "./MotionStudio";
 import { useState } from "react";
 import tokens from "@/tokens/tokens.json";
 import { Button } from "@/components/ui/button";
@@ -35,10 +36,23 @@ export function Motion() {
     <article>
       <h1 className="doc-h1">Motion</h1>
       <p className="doc-lead">
-        Short, springy and physical, like soft toys. Durations stay between 80 and 360 ms. Everything stops under{" "}
+        Core, game, spatial and business profiles tune feedback, entry, exit, layout and stagger. Respect{" "}
         <code className="doc-inline">prefers-reduced-motion</code>.
       </p>
 
+      <MotionStudio/>
+      <h2 className="doc-h2">Apply a preset</h2>
+      <p>Load the exported stylesheet after the kit. Choose the same profile on GoozzProvider. For Spatial scenes set data-motion-profile on the document root before mounting the canvas. GameShell and Business select their defaults automatically.</p>
+      <CodeBlock code={`import { GoozzProvider, MotionPresence, MotionNumber } from "@goozz-ui/ui";
+import "@goozz-ui/ui/styles.css";
+import "./motion.css";
+
+<GoozzProvider motionProfile="business">
+  <MotionPresence show={open}>
+    <MotionNumber value={orders} format={n => String(Math.round(n))} />
+  </MotionPresence>
+</GoozzProvider>`}/>
+      <p>Attach the ref from <code>useMotionLayout(orderKey)</code> to the parent of keyed rows. Change orderKey when their order changes. Use <code>gz-motion-stagger</code> with a zero-based <code>--gz-index</code> on each child. Delays cap at eight steps. Use <code>motion="reduced"</code> for a local override.</p>
       <h2 className="doc-h2">Utilities</h2>
       <p className="doc-p">Add a class to any element. Click a tile to replay it.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

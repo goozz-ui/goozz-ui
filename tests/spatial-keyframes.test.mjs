@@ -145,7 +145,7 @@ test("a looping animation is read as its rule plays it, and a piece in it is whe
   assert.equal(spatialPoseAt(bob, 1600).y, 0);
 
   // .gz-spinner
-  const spin = plays("gz-spin 0.8s linear infinite");
+  const spin = plays("gz-spin var(--gz-motion-spin) linear infinite");
   assert.deepEqual(spin.keys.map(whole), [{ ...SPATIAL_REST, at: 0 }, { ...SPATIAL_REST, at: 1, turn: 360 }], "a rule that says only its end starts from rest");
   near(spatialPoseAt(spin, 200).turn, 90, "a quarter of the run is a quarter of a turn, on linear");
 
@@ -157,13 +157,13 @@ test("a looping animation is read as its rule plays it, and a piece in it is whe
   assert.ok(spatialPoseAt(ring, 180).scaleX > 0.85 + (1.9 - 0.85) * 0.15 && spatialPoseAt(ring, 180).scaleX < 0.85 + (1.9 - 0.85) * 0.5, "ease-out at a tenth of the run: " + spatialPoseAt(ring, 180).scaleX);
 
   // .gz-progress[data-complete="true"] .gz-progress__fill, its second animation
-  const glint = plays("gz-glint 1.4s ease-in-out infinite");
+  const glint = plays("gz-glint var(--gz-motion-sweep) ease-in-out infinite");
   assert.deepEqual(glint.keys.map(whole), [{ ...SPATIAL_REST, at: 0 }, { ...SPATIAL_REST, at: 0.5, brightness: 1.18 }, { ...SPATIAL_REST, at: 1 }]);
   assert.equal(spatialPoseAt(glint, 700).brightness, 1.18);
   assert.equal(spatialPoseAt(glint, 0).brightness, 1);
 
   // .gz-switch[data-pending="true"] .gz-switch__thumb
-  const pulse = plays("gz-pulse-soft 1.1s ease-in-out infinite");
+  const pulse = plays("gz-pulse-soft var(--gz-motion-pulse) ease-in-out infinite");
   assert.equal(spatialPoseAt(pulse, 550).scaleX, 0.92, "one number of scale is both axes");
   assert.equal(spatialPoseAt(pulse, 550).scaleY, 0.92);
   assert.equal(spatialPoseAt(pulse, 0).scaleX, 1);
@@ -201,7 +201,7 @@ test("a direction is read: alternate runs one round forward and the next back", 
 
 test("a translate in % is a share of the piece's own size, and a background's position in % a share of the room between the piece and one image of it", () => {
   // .gz-progress[data-pending="true"] .gz-progress__fill, its second animation
-  const slide = plays("gz-indeterminate 1.4s var(--gz-motion-ease-out) infinite");
+  const slide = plays("gz-indeterminate var(--gz-motion-sweep) var(--gz-motion-ease-out) infinite");
   assert.deepEqual(slide.keys, [{ at: 0, x: 0, xShare: -1.1, y: 0 }, { at: 1, x: 0, xShare: 2.4, y: 0 }]);
   const fill = { width: 90, height: 16 };
   near(spatialPoseAt(slide, 0, fill).x, -99, "110% of a 90px fill to the left");
@@ -209,14 +209,14 @@ test("a translate in % is a share of the piece's own size, and a background's po
   assert.equal(spatialPoseAt(slide, 1400).x, 0, "with nothing to take a share of, there is nothing to slide");
 
   // .gz-progress__fill: of three layers of background the rule names, the one that moves is the second.
-  const stripes = plays("gz-stripes 900ms linear infinite");
+  const stripes = plays("gz-stripes var(--gz-motion-stripes) linear infinite");
   assert.deepEqual(stripes.keys, [
     { at: 0, flow: { x: { px: 0, share: 0 }, y: { px: 0, share: 0 } } },
     { at: 1, flow: { x: { px: 22.63, share: 0 }, y: { px: 0, share: 0 } } },
   ]);
   assert.deepEqual([stripes.durationMs, stripes.ease, stripes.unsupported], [900, SPATIAL_EASINGS.linear, undefined]);
   near(spatialPoseAt(stripes, 450, { width: 200, height: 16, image: { width: 22.63, height: 22.63 } }).flowX, 11.315, "half a run is half a tile to the right");
-  assert.equal(plays("gz-stripes 700ms linear infinite").durationMs, 700, "a pending progress runs its stripes faster");
+  assert.equal(plays("gz-stripes var(--gz-motion-pending) linear infinite").durationMs, 700, "a pending progress runs its stripes faster");
 
   // .gz-skeleton: gz-sheen over a background 300% wide
   const sheen = plays("gz-sheen 1.6s ease-in-out infinite");
@@ -334,9 +334,9 @@ test("a delay holds the piece back, and a fill shows a keyframe outside the run"
 });
 
 test("every animation the kit plays is read from its own rule, and the few things a pose cannot carry are these", () => {
-  assert.equal(played(css).length, 112, "animations components.css plays");
+  assert.equal(played(css).length, 118, "animations components.css plays");
   assert.equal(played(glass).length, 0, "animations glass.css plays");
-  assert.equal(shorthands.length, 91, "of them apart");
+  assert.equal(shorthands.length, 95, "of them apart");
   const missed = new Map();
   for (const shorthand of shorthands) {
     const read = kitAnimation(shorthand);
@@ -400,5 +400,5 @@ test("the CSS keyword easings are the ones the specification defines", () => {
   assert.deepEqual(readSpatialKeyframes("gz-x 2s", "to { opacity: 0; }", tokens).ease, SPATIAL_EASINGS.ease, "and no easing written is ease");
   // A rule given whole, with its outer braces, and one given as what stands inside them, read alike.
   const body = "to { rotate: 360deg; }";
-  assert.deepEqual(readSpatialKeyframes("gz-spin 0.8s linear infinite", `@keyframes gz-spin { ${body} }`, tokens), readSpatialKeyframes("gz-spin 0.8s linear infinite", body, tokens));
+  assert.deepEqual(readSpatialKeyframes("gz-spin var(--gz-motion-spin) linear infinite", `@keyframes gz-spin { ${body} }`, tokens), readSpatialKeyframes("gz-spin var(--gz-motion-spin) linear infinite", body, tokens));
 });

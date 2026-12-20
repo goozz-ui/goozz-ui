@@ -48,7 +48,7 @@ export const KNOB_ANIMATION = {
   /** gz-shake: the dial shakes once while the knob is in error (.gz-knob[data-error="true"] .gz-knob__dial). */
   shake: "gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1",
   /** gz-spin: the spinner of a pending knob turns (.gz-knob__spinner is a .gz-spinner). */
-  spin: "gz-spin 0.8s linear infinite",
+  spin: "gz-spin var(--gz-motion-spin) linear infinite",
 } as const;
 
 /** What its rules paint the knob with, as they write it; read by the kit's own reader (cssGradient), never retyped. */

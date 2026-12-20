@@ -20,6 +20,21 @@
       ]
     },
     {
+      "name": "motion",
+      "type": "registry:ui",
+      "title": "Motion",
+      "description": "Presence, layout, animated numbers and reduced motion.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/goozz-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/motion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "paper",
       "type": "registry:lib",
       "title": "Paper painter",
@@ -267,7 +282,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/sound",
-        "goozz-ui/goozz-ui/goozz-theme"
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {
@@ -502,7 +518,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/goozz-frame"
+        "goozz-ui/goozz-ui/goozz-frame",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {
@@ -909,7 +926,8 @@
         "goozz-ui/goozz-ui/popover",
         "goozz-ui/goozz-ui/select",
         "goozz-ui/goozz-ui/skeleton",
-        "goozz-ui/goozz-ui/tooltip"
+        "goozz-ui/goozz-ui/tooltip",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {
@@ -1297,7 +1315,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/game-core"
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {
@@ -1357,7 +1376,8 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/economy-core"
+        "goozz-ui/goozz-ui/economy-core",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {
@@ -1555,7 +1575,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/game-core",
-        "goozz-ui/goozz-ui/button"
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/motion"
       ],
       "files": [
         {

@@ -279,7 +279,7 @@ test("the panel, label and button layouts stay in step with the 2D rules they ta
     // the button: its gap, its padding and its pending ring
     "gap: var(--gz-space-2);\n    min-height: var(--gz-size-control-md);",
     "padding: 0 var(--gz-space-5);",
-    ".gz-spinner { display: inline-block; flex-shrink: 0; width: 1.1em; height: 1.1em; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gz-spin 0.8s linear infinite; }",
+    ".gz-spinner { display: inline-block; flex-shrink: 0; width: 1.1em; height: 1.1em; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gz-spin var(--gz-motion-spin) linear infinite; }",
   ];
   for (const text of expects) assert.ok(css.includes(text), `components.css no longer contains: ${text}`);
   assert.ok(read("../src/components/ui/dialog.tsx").includes("<Button variant=\"outline\" size=\"icon-sm\" className=\"gz-dialog__close\""), "the dialog close is an outline icon-sm button");

@@ -1,3 +1,4 @@
+import { useMotionLayout } from "./motion";
 import * as React from "react";
 import {
   type Column,
@@ -372,6 +373,7 @@ export function DataTable<T>({
     );
 
   const rows = table.getRowModel().rows;
+  const layout = useMotionLayout<HTMLTableSectionElement>(JSON.stringify(rows.map(row=>row.id)));
 
   const body = () => {
     if (status === "loading") {
@@ -507,7 +509,7 @@ export function DataTable<T>({
                   </tr>
                 ))}
               </thead>
-              <tbody className="gz-table__body">{body()}</tbody>
+              <tbody ref={layout} className="gz-table__body">{body()}</tbody>
             </table>
           </div>
         </div>

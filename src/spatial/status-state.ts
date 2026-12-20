@@ -72,7 +72,7 @@ export const STATUS_ANIMATION = {
   /** gz-status-ring: the pulse ring runs out from the lamp and fades (.gz-status[data-pulse] .gz-status__lamp::after). */
   ring: "gz-status-ring 1.8s ease-out infinite",
   /** gz-spin: the spinner of a pending status turns (.gz-status__spin). */
-  spin: "gz-spin 0.8s linear infinite",
+  spin: "gz-spin var(--gz-motion-spin) linear infinite",
 } as const;
 
 /**

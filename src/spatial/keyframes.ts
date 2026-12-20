@@ -32,8 +32,9 @@ function readTime(token: string, tokens: SpatialTokens): number | null {
   if (token === "0") return 0;
   const time = token.match(/^(\d*\.?\d+)(ms|s)$/);
   if (time) return Number(time[1]) * (time[2] === "s" ? 1000 : 1);
-  const named = token.match(/^var\(--gz-motion-(instant|fast|base|slow)\)$/);
-  return named ? tokens.motion[named[1] as "instant" | "fast" | "base" | "slow"] : null;
+  const named = token.match(/^var\(--gz-motion-([a-z]+)\)$/);
+  const value = named && tokens.motion[named[1] as keyof typeof tokens.motion];
+  return typeof value === "number" ? value : null;
 }
 
 /** A token of an `animation:` shorthand as an easing: a CSS keyword, a cubic-bezier(), or one of the kit's --gz-motion-ease-* tokens. */

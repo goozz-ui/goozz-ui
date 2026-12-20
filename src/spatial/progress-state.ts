@@ -34,13 +34,13 @@ export const PROGRESS_PAINT = {
 /** The animations the fill plays, as its rules write them. */
 export const PROGRESS_ANIMATION = {
   /** gz-stripes: the stripe layer slides one tile (22.63px) to the right, over and over. */
-  stripes: "gz-stripes 900ms linear infinite",
+  stripes: "gz-stripes var(--gz-motion-stripes) linear infinite",
   /** The same, faster, while something is pending. */
-  stripesPending: "gz-stripes 700ms linear infinite",
+  stripesPending: "gz-stripes var(--gz-motion-pending) linear infinite",
   /** gz-indeterminate: the fill's own width being 45% of the track, it crosses from 110% of itself out on the left to 240% on the right. */
-  indeterminate: "gz-indeterminate 1.4s var(--gz-motion-ease-out) infinite",
+  indeterminate: "gz-indeterminate var(--gz-motion-sweep) var(--gz-motion-ease-out) infinite",
   /** gz-glint: the fill brightens to 1.18 and back. */
-  glint: "gz-glint 1.4s ease-in-out infinite",
+  glint: "gz-glint var(--gz-motion-sweep) ease-in-out infinite",
 } as const;
 
 /** The `animation:` of the fill for a state, as its three rules cascade: the stripes always, and what the state adds. */

@@ -34,7 +34,7 @@ export function Fundamentals() {
         <span key={key} className="fund-sample" style={{ boxShadow: `0 var(--gz-depth-${key}) 0 var(--gz-outline)` }}>{key}</span>
       )}</Inline>
       <h2 className="doc-h2" id="motion">Motion</h2>
-      <p className="doc-p">Press and hold to compare rest and active states. Use fast for hover, base for state changes and slow for larger transitions. Respect <Link to="/docs/motion">reduced motion</Link>.</p>
+      <p className="doc-p">Press and hold to compare rest and active states. Use fast for hover, base for state changes and slow for larger transitions. Tune profiles and export presets in <Link to="/docs/motion#studio">Motion Studio</Link>.</p>
       <Button type="button">Press and hold</Button>
       <h2 className="doc-h2" id="layout">2D layout</h2>
       <p className="doc-p">Center a page with Container. Stack sections vertically, wrap actions in Inline and let Grid fit columns to the available width.</p>

@@ -98,7 +98,7 @@ test("a slider thumb scales when hovered and squashes when dragged, and never li
 
 test("gz-pulse-soft breathes 1 to 0.92 and back every 1.1s, on the keyword ease-in-out", () => {
   // .gz-switch[data-pending="true"] .gz-switch__thumb, read from the rule and the keyframes of components.css.
-  const pulse = kitAnimation("gz-pulse-soft 1.1s ease-in-out infinite");
+  const pulse = kitAnimation("gz-pulse-soft var(--gz-motion-pulse) ease-in-out infinite");
   assert.deepEqual([pulse.durationMs, pulse.ease, pulse.unsupported], [1100, SPATIAL_EASINGS["ease-in-out"], undefined]);
   near(spatialPoseAt(pulse, 0).scaleX, 1, "at rest");
   near(spatialPoseAt(pulse, 550).scaleX, 0.92, "half way");
@@ -188,7 +188,7 @@ test("the choice controls restate the numbers of the 2D rules they mirror", () =
     ".gz-checkbox:disabled { opacity: 0.55; cursor: not-allowed; }",
     // the switch: a thumb 2px up, 3px of outline under it and a 3px lip, 28px across when checked, squishing as it lands
     ".gz-switch[data-pending=\"true\"] { cursor: progress; filter: saturate(0.85); }",
-    ".gz-switch[data-pending=\"true\"] .gz-switch__thumb { animation: gz-pulse-soft 1.1s ease-in-out infinite; }",
+    ".gz-switch[data-pending=\"true\"] .gz-switch__thumb { animation: gz-pulse-soft var(--gz-motion-pulse) ease-in-out infinite; }",
     "box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12), 0 3px 0 var(--gz-outline), 0 6px 6px -2px var(--gz-contact);",
     "translate: 0 -2px;",
     ".gz-switch[data-state=\"checked\"] .gz-switch__thumb { translate: 28px -2px; animation: gz-squish var(--gz-motion-base) var(--gz-motion-ease-out); }",

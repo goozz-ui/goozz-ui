@@ -41,3 +41,11 @@
 - [x] P1. Combine filters, reversible bulk updates, empty state, loading and retry.
 - [x] P1. Provide CRM, Analytics, Admin and Operations starters in Business Studio.
 - [x] P1. Export React and settings. Keep user-entered records out of downloads.
+
+## Motion System
+
+- [x] P0. Share semantic timing tokens and core, game, spatial and business profiles across the kit.
+- [x] P0. Handle OS and provider reduction, portals, Paper and spatial timing.
+- [x] P1. Provide presence, stagger, number and layout motion with React hooks.
+- [x] P1. Add a live playground, JSON and CSS export, frame sampling and regression checks.
+- [ ] Validate immersive motion and frame pacing on physical XR devices.
