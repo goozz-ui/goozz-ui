@@ -20,7 +20,7 @@ export type CharacterPortraitProps = Omit<React.ComponentProps<"div">, "children
   /** Width and height. A number is pixels; a string is used as is, e.g. `"12cqw"`. Default 96. */
   size?: number | string;
   /** Accessible name. Without it the portrait is decorative and hidden from assistive tech. */
-  label?: string;
+  "aria-label"?: string;
 };
 
 /**
@@ -35,7 +35,7 @@ export function CharacterPortrait({
   topperColor,
   framed = false,
   size = 96,
-  label,
+  "aria-label": label,
   className,
   style,
   ...props

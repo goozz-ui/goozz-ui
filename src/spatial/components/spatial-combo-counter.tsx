@@ -20,7 +20,7 @@ export type SpatialComboCounterProps = {
   /** The word before the count. Default "COMBO". */
   label?: string;
   /** Badge colour: a variant, or a function of the count. Default: primary from 3 up, else secondary. */
-  tone?: BadgeVariant | ((count: number) => BadgeVariant);
+  tone?: BadgeVariant | "danger" | ((count: number) => BadgeVariant | "danger");
   /** Whether to show the badge at 0. Default false: it draws nothing at 0. */
   showZero?: boolean;
   /** Announce each change to screen readers as a polite live region. Live use only. Default false. */
@@ -44,7 +44,8 @@ function SpatialComboCounter({ count, changedAt: changedAtProp, label = "COMBO",
   const text = `${label} ×${count}`;
   useSpatialNote(id ?? "combo-counter", live && !frame ? "status" : "text", text);
   if (count <= 0 && !showZero) return null;
-  const variant: BadgeVariant = typeof tone === "function" ? tone(count) : (tone ?? comboTone(count));
+  const picked = typeof tone === "function" ? tone(count) : (tone ?? comboTone(count));
+  const variant: BadgeVariant = picked === "danger" ? "destructive" : picked;
   const fontScale = comboFontScale(tokens.font.sizeMd, tokens.font.sizeSm);
   return <SpatialBadge label={text} variant={variant} box={box} lift={lift} position={position} rotation={rotation} scale={scale * fontScale * pop} material={material} />;
 }

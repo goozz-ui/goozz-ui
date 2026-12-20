@@ -8,7 +8,7 @@ export default function CharacterPortraitDemo() {
     <div className="flex flex-wrap gap-4">
       {moods.map((mood) => (
         <div key={mood} className="flex flex-col items-center gap-2">
-          <CharacterPortrait mood={mood} size={88} framed label={`A face that looks ${mood}`} />
+          <CharacterPortrait mood={mood} size={88} framed aria-label={`A face that looks ${mood}`} />
           <Badge variant="outline">{mood}</Badge>
         </div>
       ))}

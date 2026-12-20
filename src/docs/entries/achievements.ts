@@ -14,7 +14,7 @@ export const doc: ComponentDoc = {
     { name: "selectedId / defaultSelectedId", type: "string | null", default: "none", description: "Controlled or initial selection." },
     { name: "filter / defaultFilter / onFilterChange", type: '"all" | "unlocked" | "locked"', default: '"all"', description: "Header filter, controlled or not." },
     { name: "rarities", type: "Record<string, RarityConfig>", default: "built in", description: "Custom rarity names and colours." },
-    { name: "hideHeader", type: "boolean", default: "false", description: "Hide the count, points and filter." },
+    { name: "showHeader", type: "boolean", default: "true", description: "Show the count, points and filter. Off hides them." },
     { name: "labels", type: "Partial<AchievementsLabels>", default: "English", description: "grid, unlocked (\"{unlocked} of {total} unlocked\"), points, all, filterUnlocked, filterLocked, filter, hiddenName, hiddenDescription, unlockedOn (\"Unlocked {date}\"), locked, progress, empty, pts, hint." },
     { name: "achievementToast", type: "(achievement, labels?, { duration?, id?, position? }) => id", default: "", description: "Shows the unlock toast with sonner. Labels: unlocked (\"Achievement unlocked\") and points (\"+{points} points\"). The toast id defaults to the achievement id, so repeating it replaces the toast." },
   ],

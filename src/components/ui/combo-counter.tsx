@@ -4,7 +4,7 @@ import { counterScale } from "@/lib/moments";
 import { useChangedAt, useMoment } from "@/components/ui/moment-core";
 import { Badge } from "@/components/ui/badge";
 
-export type ComboTone = NonNullable<React.ComponentProps<typeof Badge>["variant"]>;
+export type ComboTone = NonNullable<React.ComponentProps<typeof Badge>["variant"]> | "danger";
 
 export type ComboCounterProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The combo count. */
@@ -13,7 +13,7 @@ export type ComboCounterProps = Omit<React.ComponentProps<"div">, "children"> & 
   changedAt?: number;
   /** The word before the count. Default "COMBO". */
   label?: string;
-  /** Badge colour: a variant, or a function of the count. Default: primary from 3 up, else secondary. */
+  /** Badge colour: a variant, or a function of the count. "danger" is the preferred spelling of destructive. Default: primary from 3 up, else secondary. */
   tone?: ComboTone | ((count: number) => ComboTone);
   /** Whether to show the badge at 0. Default false: it renders nothing at 0. */
   showZero?: boolean;
@@ -38,7 +38,8 @@ export function ComboCounter({
   const { t, frame, reduced } = useMoment();
   const changedAt = useChangedAt(count, { t, frame, given: changedAtProp, initial: 0 });
   const scale = reduced ? 1 : counterScale(t, changedAt);
-  const variant: ComboTone = typeof tone === "function" ? tone(count) : (tone ?? (count >= 3 ? "primary" : "secondary"));
+  const picked: ComboTone = typeof tone === "function" ? tone(count) : (tone ?? (count >= 3 ? "primary" : "secondary"));
+  const variant = picked === "danger" ? "destructive" : picked;
   const announce = live && !frame;
   return (
     <div
