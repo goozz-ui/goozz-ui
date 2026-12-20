@@ -1111,13 +1111,10 @@ function validateScene(input) {
 				} else if (k === "preset") {
 					if (!worlds.includes(v)) error(at, "preset", "Unknown world", "Choose " + worlds.join(", "));
 				} else if (k === "from" || k === "until") {
-					if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0 || v > limit) {
-						const after = k === "from" ? 0 : limit;
-						error(at, "range", "Frame outside parent", "Clamp to the parent range", typeof v === "number" && Number.isSafeInteger(v) && (k === "from" && v < 0 || k === "until" && v > limit) && Number.isSafeInteger(limit) ? {
-							before: v,
-							after
-						} : void 0);
-					}
+					if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0 || v > limit) error(at, "range", "Frame outside parent", "Clamp to the parent range", typeof v === "number" && Number.isSafeInteger(v) && (k === "from" && v < 0 || k === "until" && v > limit) && Number.isSafeInteger(limit) ? {
+						before: v,
+						after: k === "from" ? 0 : limit
+					} : void 0);
 				} else if (typeof v !== "string" || !v.trim() || v.length > 180 || /javascript:|data:|https?:|<script|=>/i.test(v)) error(at, "text", "Invalid display text", "Use up to 180 plain characters");
 			}
 			const timed = f.includes("from");
