@@ -136,7 +136,7 @@ const [selected, setSelected] = useState<number | null>(null)
     // change: { type: "move" | "merge" | "sort", from, to }
     game.send({ type: "bag/update", next, change })
   }}
-  selected={selected}
+  selectedIndex={selected}
   onSelect={(_, index) => setSelected(index)}
   onActivate={(item) => game.send({ type: "use", id: item.id })}   // double-click or Enter
 />

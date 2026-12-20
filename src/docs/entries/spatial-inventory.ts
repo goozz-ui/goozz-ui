@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D inventory: the shared game board with its head and tools — title and capacity, category tabs, search, sorts — over a grid of .gz-slot tiles with items that drag, swap and merge, and each item's own card beside it.",
   card: {
     what: "The kit's bag in depth: the head and the tools over the grid of .gz-slot tiles, items that drag and merge, and each item's own card beside its tile.",
-    props: "items, onItemsChange, movable, stacking, canMove, title, categories, search, sorts, tooltip, selected, onSelect",
+    props: "items, onItemsChange, movable, stacking, canMove, title, categories, search, sorts, tooltip, selectedIndex, onSelect",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -31,7 +31,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
       onItemsChange={(next, change) => setBag(next)}
       columns={6}
       lockedFrom={18}
-      selected={picked}
+      selectedIndex={picked}
       onSelect={(item, index) => pick(item, index)}
     />
   </Canvas>
@@ -50,7 +50,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
     { name: "search", type: "boolean | string", default: "", description: "The search field of the kit's own SpatialInput, 40px tall in its row (the rule's min-height), taking what its line gives it between 160px and 260px. It looks in each item's name, type and tags, trimmed and caseless, as the 2D query does; true gives the 2D placeholder, \"Search items…\"." },
     { name: "sorts", type: "{ id, label, compare }[]", default: "", description: "Sort buttons: each lays the bag's filled unlocked slots out again by its compare — applySort in inventory-state.ts, the 2D sortBy — locked slots keeping theirs, empties last, and hands the next slots back through onItemsChange with the { type: \"sort\", sortId } change." },
     { name: "tooltip", type: "boolean", default: "true", description: "Show an item's own card — the compact SpatialItemInfo — beside its tile on hover (after the 2D TooltipProvider's 250ms) and at once for the keyboard; it hides while the pointer carries an item, as the 2D tag is. The card reads the item's name, icon, count, rarity, type, level, description, stats and value." },
-    { name: "selected, defaultSelected, onSelect", type: "number | null, number | null, (item, index) => void", default: "uncontrolled", description: "The slot that wears .gz-slot[data-selected], and what pressing a tile — pointer, touch, controller ray or the mirror — hands back: the slot and what it holds, null when it holds nothing. With movable on, the mirror's activation of a filled, unlocked tile picks its item up instead (the 2D Space); the pointer's click always selects, as the 2D click is." },
+    { name: "selectedIndex, defaultSelectedIndex, onSelect", type: "number | null, number | null, (item, index) => void", default: "uncontrolled", description: "The slot that wears .gz-slot[data-selected], and what pressing a tile — pointer, touch, controller ray or the mirror — hands back: the slot and what it holds, null when it holds nothing. With movable on, the mirror's activation of a filled, unlocked tile picks its item up instead (the 2D Space); the pointer's click always selects, as the 2D click is." },
     { name: "movable", type: "boolean", default: "true", description: "Whether items move at all: a drag from a filled, unlocked tile picks the item up, and the mirror's activation does instead of selecting. Off, the tiles only select, as the 2D Space does while !canDrag." },
     { name: "stacking", type: "boolean", default: "true", description: "Merge stacks of the same item (the same stackKey, or name) when they meet, up to the landing stack's maxStack; off, or a full stack, every drop is a swap." },
     { name: "canMove", type: "(from, to, items) => boolean", default: "", description: "Return false to refuse a move (e.g. quest items), as the 2D canMove is. The bag's own gate — not onto itself, not out of or into a locked slot, not from an empty one — runs first, as moveAllowed in inventory-state.ts." },
@@ -62,6 +62,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: tiles that rise on their walls and the chosen ring cast round them. Liquid Glass: the glass board the rule makes of it, the tiles over the clear fill at calc(--gz-radius-md + 4px), the chosen tile wearing the rim, the ring and the float." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the board stands, turned and sized. It is as wide as its columns need and as tall as its rows — or the height its window is given." },
     { name: "width", type: "number", default: "six --slot columns", description: "Width of the board in design px; the columns fill what it gives them." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The grid is a list (PLAYBOOK section 4): a SpatialList of rows of tiles in a SpatialScroller on the board, from the first row, whatever the length — a bag of two hundred slots costs what its window shows. The window is the grid's own, inside the rule's --gz-space-4 of padding, and the scrollbar stands at the window's inner edge, outside the padding. By default the window is as tall as the rows and never scrolls, as the 2D board grows with its content; the `height` prop is the bag given a shorter window.",

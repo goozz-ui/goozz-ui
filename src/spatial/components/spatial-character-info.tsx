@@ -10,6 +10,7 @@
 // bars and the status chips lay out with come from progress-state and badge-state. The sheet grows with its
 // content as the 2D one does.
 import * as React from "react";
+import type { Group } from "three";
 import type { RarityConfig } from "@/components/ui/game-core";
 import { cssColorText, cssInsetShadows, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
@@ -68,7 +69,7 @@ export type SpatialCharacterBar = {
 export type SpatialCharacterStatus = {
   id: string;
   label: string;
-  tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive";
+  tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "danger";
 };
 
 /** One attribute tile, as the 2D component's CharacterAttribute, its label and value already strings. */
@@ -149,6 +150,8 @@ export type SpatialCharacterInfoProps = {
   scale?: number;
   /** Width in design px. full takes 460 and compact 300 — the max-widths their rules lay out with. */
   width?: number;
+  /** The sheet's root group. */
+  ref?: React.Ref<Group>;
 };
 
 /**
@@ -554,7 +557,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
       {layout.status.map((box, i) => {
         const chip = character.status?.[i];
         if (!chip) return null;
-        return <SpatialBadge key={chip.id} label={chip.label} variant={chip.tone ?? "default"} box={box} />;
+        return <SpatialBadge key={chip.id} label={chip.label} variant={chip.tone === "danger" ? "destructive" : chip.tone ?? "default"} box={box} />;
       })}
       {/* .gz-character__desc, wrapped across the board, in --gz-text-muted. */}
       {layout.desc && character.description != null && (
@@ -662,6 +665,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
  * makes of it, the tiles lying at half their sunken tone over the glass.
  */
 function SpatialCharacterInfo({
+  ref,
   id,
   character,
   variant = "full",
@@ -748,7 +752,7 @@ function SpatialCharacterInfo({
 
   return (
     <SpatialMaterialContext.Provider value={inherited}>
-      <group position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: character.name }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: character.name }}>
         {glass && <SpatialCast size={size} radius={tokens.radius.lg} shadow={CHARACTER_GLASS.boxShadow} />}
         <SpatialSurface
           size={size}

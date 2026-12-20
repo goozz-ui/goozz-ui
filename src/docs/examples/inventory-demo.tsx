@@ -16,7 +16,7 @@ export default function InventoryDemo() {
         slots={24}
         lockedFrom={18}
         columns={6}
-        selected={selected}
+        selectedIndex={selected}
         onSelect={(_, i) => setSelected(i)}
         categories={CATEGORIES}
         search
