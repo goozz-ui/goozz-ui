@@ -24,6 +24,9 @@ export const doc: ComponentDoc = {
     {"name":"combo","type":"number","description":"Combo text grows to a maximum of 1.5em."},
     {"name":"lowPower","type":"boolean","description":"Suppress decorative animation and vibration but keep text and audio."},
     {"name":"haptics","type":"boolean","description":"Opt into one short vibration on supported devices."},
+    {"name":"className","type":"string","description":"Added to the root element of every component (on HealthBar and ShieldBar it goes to the inner bar)."},
+    {"name":"...props","type":"ComponentProps of the root element","description":"Every component forwards its remaining props and ref to the root element."},
+    {"name":"labels","type":"Partial<XLabels>","default":"English","description":"BossBar: phase. Cooldown: ready. AbilityBar: seconds. DamageNumber: critical. AmmoCounter: reload, reloading. RespawnTimer: respawn, respawnIn."},
     {
       "name": "value",
       "type": "number",
