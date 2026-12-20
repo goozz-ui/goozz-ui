@@ -1,11 +1,10 @@
 import { NavIcon } from "../../site/nav-icons";
 import { Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
 import { toast } from "sonner";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { DataTable, DataTableColumnHeader, facetFilter } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -34,7 +33,7 @@ function UseBlock({ id, eyebrow, title, text, action, more, flip, flush, childre
 }
 
 function MiniTable() {
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     { accessorKey: "id", size: 88, meta: { title: "ID" }, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
     { accessorKey: "crop", meta: { title: "Crop" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Crop" /> },
     { accessorKey: "status", meta: { title: "Status" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />, cell: ({ row }) => <Badge variant={statusTone[row.original.status]}>{row.original.status}</Badge> },
