@@ -6,6 +6,7 @@
 // tabs a tab list. Not carried: the side-by-side layout of a wide board (the details always stand under the list), the HUD
 // tracker as a separate chip row (the tracked quests are listed under the details), and the arrow keys between tabs.
 import * as React from "react";
+import type { Group } from "three";
 import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialList } from "../list";
@@ -44,6 +45,8 @@ export type SpatialQuest<T = unknown> = {
 };
 
 export type SpatialQuestLogProps<T = unknown> = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   quests: SpatialQuest<T>[];
@@ -235,6 +238,7 @@ function AbandonButtons({ id, labels, onConfirm, onCancel }: { id: string; label
  */
 function SpatialQuestLog<T = unknown>({
   id,
+  ref,
   quests,
   currencies = {},
   selectedId: selectedProp,
@@ -284,7 +288,7 @@ function SpatialQuestLog<T = unknown>({
   const tracked = quests.filter((q) => q.tracked);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialSurface size={[LOG.width * px(1), total * px(1)]} finish="none" relief="flat" border={0} band={0} name={logId} userData={{ spatialLabel: L.log }}>
         <TabStrip id={`${logId}-tabs`} label={L.log} value={filter} labels={L} onChange={(v) => { if (filterProp === undefined) setFilterState(v); onFilterChange?.(v); }} box={{ x: 0, y: 0, width: LOG.width, height: tabsH }} />
         <SpatialGroupContext.Provider value={list}>

@@ -33,6 +33,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGr
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "SpatialToggleGroup: label", type: "string", default: "required", description: "The accessible name of the group." },
     { name: "SpatialToggleGroup: type", type: '"single" | "multiple"', default: '"single"', description: "\"single\" chooses one segment, and pressing it again clears the choice, as the 2D group does; \"multiple\" toggles each segment." },
     { name: "SpatialToggleGroup: value / defaultValue", type: "string | string[]", default: '""', description: "The chosen segment, or the chosen segments for \"multiple\". Controlled with `value`, kept by the group with `defaultValue`." },

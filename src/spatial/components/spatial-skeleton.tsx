@@ -4,6 +4,7 @@
 // the rule's own shorthand (SpatialFlow). Under Liquid Glass it is the clear fill with the rim, the white
 // sheen sliding over it. It is aria-hidden in 2D and a placeholder here: no mirror, no control.
 import * as React from "react";
+import type { Group } from "three";
 import { paintGradient } from "../gradient";
 import { SKELETON_ANIMATION, SKELETON_GLASS, SKELETON_PLASTIC, SKELETON_SHEEN_SHARE } from "../skeleton-state";
 import { SpatialFlow } from "../flow";
@@ -13,6 +14,8 @@ import { useKitAnimation, useSpatialLoop } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialSkeletonProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** How wide the placeholder is, in scene units (meters). Size it like the content it stands for, as the 2D docs say, so nothing jumps. `box` is read instead when it is given. */
   width: number;
   /** How tall the placeholder is, in scene units (meters). */
@@ -35,6 +38,7 @@ export type SpatialSkeletonProps = {
  * round after round. Under `prefers-reduced-motion` the sheen stands still.
  */
 function SpatialSkeleton({
+  ref,
   width,
   height,
   radius,
@@ -68,7 +72,7 @@ function SpatialSkeleton({
   );
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       {/* In plastic the well of the placeholder is the rule's own box-shadow (plasticRecipe's well); under
           Liquid Glass the clear fill with the rim, and no sheen layer of the surface's own — the rule lays none. */}
       <SpatialSurface

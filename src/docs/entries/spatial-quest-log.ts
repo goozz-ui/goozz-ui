@@ -30,6 +30,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialQuestLog } from "@goozz-ui/u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "quests", type: "SpatialQuest[]", default: "required", description: "{ id, title, description?, giver?, objectives, rewards?, status, endsAt?, tracked?, data? }. The status is active, complete, claimed or failed." },
     { name: "selectedId / defaultSelectedId", type: "string | null", default: "null", description: "The quest picked: controlled, or uncontrolled." },
     { name: "onSelect", type: "(quest | null) => void", default: "", description: "Called with the quest picked, or null when it is picked again." },
