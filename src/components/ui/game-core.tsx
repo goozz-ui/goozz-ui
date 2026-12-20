@@ -98,14 +98,14 @@ type ItemSlotProps = Omit<React.ComponentProps<"button">, "children"> & {
   placeholder?: React.ReactNode;
   rarities?: Record<string, RarityConfig>;
   /** Pixel size of the tile. Default 64. */
-  size?: number;
-  /** Hide the quantity when it is 1 (default true). */
-  hideSingleQuantity?: boolean;
+  slotSize?: number;
+  /** Show the quantity when it is 1 (default false). */
+  showSingleQuantity?: boolean;
 };
 
 /** One square tile: icon, stack count, rarity edge, meter and corner mark. */
 const ItemSlot = React.forwardRef<HTMLButtonElement, ItemSlotProps>(function ItemSlot(
-  { item, locked, selected, grabbed, dropTarget, placeholder, rarities, size, hideSingleQuantity = true, className, style, ...props },
+  { item, locked, selected, grabbed, dropTarget, placeholder, rarities, slotSize: size, showSingleQuantity = false, className, style, ...props },
   ref,
 ) {
   const isLocked = locked || item?.locked;
@@ -132,7 +132,7 @@ const ItemSlot = React.forwardRef<HTMLButtonElement, ItemSlotProps>(function Ite
         <>
           <span className="gz-slot__icon"><GameIcon icon={item.icon} alt="" /></span>
           {item.corner != null && <span className="gz-slot__corner">{item.corner}{" "}</span>}
-          {qty != null && !(hideSingleQuantity && qty === 1) && <span className="gz-slot__qty">{qty}</span>}
+          {qty != null && (showSingleQuantity || qty !== 1) && <span className="gz-slot__qty">{qty}</span>}
           {item.meter != null && <span className="gz-slot__meter" style={{ "--meter": `${Math.max(0, Math.min(1, item.meter)) * 100}%` } as React.CSSProperties} />}
         </>
       ) : (
