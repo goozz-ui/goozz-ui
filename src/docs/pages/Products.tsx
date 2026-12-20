@@ -7,7 +7,6 @@ import { CodeBlock } from "../site/CodeBlock";
 import { NavIcon } from "../site/nav-icons";
 import { Link } from "../site/router";
 import { BusinessStudio } from "./BusinessStudio";
-import { GameStudio } from "./GameStudio";
 import { ProductVisual } from "./home/ProductVisual";
 import { IconsSection } from "./home/IconsSection";
 import { MaterialsSection } from "./home/MaterialsSection";
@@ -50,8 +49,6 @@ export default function Products({ path }: { path: string }) {
             {business ? <BusinessStudio /> : path === "/core-ui" ? <UseApp /> : path === "/game-kit" ? <UseGame /> : <><Use3d /><UseXr /></>}
           </div>
         </section>
-
-        {path === "/game-kit" && <GameStudio />}
 
         {path === "/3d-kit" && (
           <section id="spatial-studio" className="home-section kit-panel">

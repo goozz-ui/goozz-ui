@@ -24,7 +24,7 @@ export function GameUi() {
         Plain data in, events out, so they fit React state, a store, a server or an ECS.
       </p>
 
-      <Link to="/game-kit#game-studio">Open Game Studio and export a playable starter →</Link>
+      <Link to="/play/">Play full Game Kit demos →</Link>
       <h2 className="doc-h2" id="showcase">Browse the kit</h2>
       <div className="grid gap-6">
         {GAME_SECTIONS.map(([section, slugs]) => (

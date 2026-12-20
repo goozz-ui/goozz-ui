@@ -691,7 +691,7 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .studio-field { display: grid; gap: 6px; min-width: 0; }
 .studio-field__label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: var(--gz-text); }
 .studio-field__label code { padding: 1px 6px; border-radius: 6px; background: var(--gz-surface-sunken); font-size: 12px; font-weight: 600; color: var(--gz-text-muted); font-variant-numeric: tabular-nums; }
-.studio select, .business-studio select, #game-studio select {
+.studio select, .business-studio select {
   appearance: none;
   display: block;
   width: 100%;
@@ -706,15 +706,9 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
   font-weight: 600;
   cursor: pointer;
 }
-.studio select:hover, .business-studio select:hover, #game-studio select:hover { border-color: var(--gz-outline) !important; }
-.studio input[type="range"], #game-studio input[type="range"], #studio input[type="range"] { display: block; width: 100%; min-height: 44px; accent-color: var(--gz-primary); cursor: pointer; }
-#game-studio, #studio { padding: clamp(18px, 3vw, 28px); border: 2px solid color-mix(in srgb, var(--gz-outline) 22%, transparent); border-radius: var(--gz-radius-xl); background: color-mix(in srgb, var(--gz-surface) 84%, transparent); margin-top: 32px; }
-#game-studio > *, #game-studio .gz-stack > * { min-width: 0; }
-.game-studio__title { display: inline-flex; align-items: center; gap: 10px; }
-.game-studio__note { margin: 0; padding: 10px 14px; border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); color: var(--gz-text-muted); font-size: 14px; }
-.game-studio__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--gz-outline) 14%, transparent); }
-#game-studio details { display: grid; gap: 10px; border: 1.5px solid color-mix(in srgb, var(--gz-outline) 20%, transparent); border-radius: var(--gz-radius-md); padding: 12px 14px; background: var(--gz-surface); min-width: 0; }
-#game-studio details summary { font-weight: 700; cursor: pointer; }
+.studio select:hover, .business-studio select:hover { border-color: var(--gz-outline) !important; }
+.studio input[type="range"], #studio input[type="range"] { display: block; width: 100%; min-height: 44px; accent-color: var(--gz-primary); cursor: pointer; }
+#studio { padding: clamp(18px, 3vw, 28px); border: 2px solid color-mix(in srgb, var(--gz-outline) 22%, transparent); border-radius: var(--gz-radius-xl); background: color-mix(in srgb, var(--gz-surface) 84%, transparent); margin-top: 32px; }
 .studio-color-wrap { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px 4px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline) 35%, transparent); border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); }
 .studio-color-wrap input[type="color"] { width: 34px; height: 34px; min-height: 34px; padding: 0; border: 1.5px solid var(--gz-outline); border-radius: 6px; background: transparent; cursor: pointer; flex: none; }
 .studio-color-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--gz-text); }
