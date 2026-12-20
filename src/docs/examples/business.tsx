@@ -163,10 +163,10 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
       </select></Label>
     </Inline>
     <div ref={board} style={{minWidth:0}}>
-      <DataTable<Row> resizable={!narrow} key={revision+"-"+pageSize+"-"+view} label={t.title} getRowId={row=>"record:"+row.name}
+      <DataTable<Row> resizable={!narrow} key={revision+"-"+pageSize+"-"+view} aria-label={t.title} getRowId={row=>"record:"+row.name}
         pageSizes={[pageSize,pageSize*2,pageSize*5]} data={view==="ready"?visible:[]}
         status={view==="error"||view==="loading"?view:"ready"} onRetry={()=>setView("ready")}
-        searchPlaceholder="Search records" empty={<span>No records. <Button variant="outline" onClick={reveal}>Show records</Button></span>}
+        labels={{ searchPlaceholder: "Search records" }} emptyText={<span>No records. <Button variant="outline" onClick={reveal}>Show records</Button></span>}
         bulkActions={(selected,clear)=>{
           function update(done:boolean){
             const names=new Set(selected.map(row=>row.name));

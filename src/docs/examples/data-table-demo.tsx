@@ -103,15 +103,15 @@ export default function DataTableDemo() {
 
   return (
     <DataTable
-      label="Plots"
+      aria-label="Plots"
       className="w-full"
       columns={columns}
       data={plots}
       getRowId={(p) => p.id}
       pin={{ left: ["id", "name"], right: ["actions"] }}
       facets={[{ column: "status", title: "Status" }, { column: "crop", title: "Crop" }, { column: "owner", title: "Owner" }]}
-      searchPlaceholder="Search plots, crops, owners…"
-      initialSort={[{ id: "yield", desc: true }]}
+      labels={{ searchPlaceholder: "Search plots, crops, owners…" }}
+      defaultSorting={[{ id: "yield", desc: true }]}
       urlKey="plots"
       onRowClick={setOpen}
       bulkActions={(rows, clear) => (

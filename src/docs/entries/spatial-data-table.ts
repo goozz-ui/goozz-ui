@@ -41,13 +41,14 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
       data={plots}
       getRowId={(p) => p.id}
       facets={[{ column: "status", title: "Status" }]}
-      initialSort={{ id: "yield", desc: true }}
+      defaultSorting={{ id: "yield", desc: true }}
       bulkActions={[{ label: "Harvest selected", glyph: "rice", onPress: (rows) => harvest(rows) }]}
       onRowPress={(plot) => open(plot.id)}
     />
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "label", type: "string", default: "required", description: "The accessible name of the table; the search field and the toolbar are named after it." },
     { name: "columns", type: "SpatialDataTableColumn<T>[]", default: "required", description: "One per column: `id`, `title`, `accessor` (the words of the cell), `width`, `align: \"end\"` (.is-num), `sortable` (default true), `hideable` (default true), `skeleton` (the loading bar's width)." },
     { name: "data / getRowId", type: "T[] / (row: T) => string", default: "index", description: "Plain rows. The id identifies a row for the selection." },
@@ -55,8 +56,8 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
     { name: "searchPlaceholder", type: "string", default: '"Search…"', description: "The search field's placeholder. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does." },
     { name: "bulkActions / enableSelection", type: "{ label, glyph, onPress(rows) }[] / boolean", default: "", description: "The bulk actions of the selection bar; giving any turns selection on, with the select-all and per-row checkboxes." },
     { name: "onRowPress", type: "(row: T) => void", default: "", description: "Opens the row: the rows become controls named by their cells, with the kit's ring inside the row the keyboard is on." },
-    { name: "initialSort", type: "{ id, desc } | null", default: "null", description: "The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off." },
-    { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText` and `onRetry` for errors, `empty` replacing the empty message." },
+    { name: "defaultSorting", type: "{ id, desc } | null", default: "null", description: "The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off." },
+    { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText` and `onRetry` for errors, `emptyText` replacing the empty message." },
     { name: "pageSizes / bodyHeight", type: "number[] / number", default: "[10, 20, 50] / 560", description: "The choices of Rows per page, and how tall the scrolling body stands, in design px — the 2D one's own defaults." },
     { name: "width / material / position / rotation / scale", type: "", default: "", description: "The table's width in design px; the rest as every Spatial control takes them." },
   ],
@@ -68,5 +69,6 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
     "The \"Columns\" menu closes after each column is toggled, where the 2D one keeps itself open (onSelect preventDefault) — the kit's menu board closes on a choice.",
     "The icon actions of the toolbar, the selection bar and the pager are not SpatialButton pieces: SpatialButton's face carries a label alone, where the 2D IconAction draws a glyph on .gz-button--icon .gz-button--sm. Their outline ones wear the surface's own button anatomy (the finish of .gz-button, cut --gz-radius-sm, a capsule under Liquid Glass); their ghost ones wear .gz-button--ghost as the rule paints it — nothing until touched, the --gz-secondary tint lying behind the glyph, the well of :active under it.",
     "The facet board leans on its trigger's left edge, as PopoverContent's align=\"start\" leans it in 2D. Its options' checkboxes take no group on the mirror, where the 2D list is role=\"group\" named by the facet's title (the kit's checkbox carries no group); the \"Columns\" menu leans where .gz-menu leans (start), where the 2D content aligns it end; and the board says nothing of aria-busy while loading — the bars themselves are the loading.",
+    "`SpatialDataTableProps` is exported.",
   ],
 };

@@ -40,7 +40,7 @@ function MiniTable() {
     { accessorKey: "status", meta: { title: "Status" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />, cell: ({ row }) => <Badge variant={statusTone[row.original.status]}>{row.original.status}</Badge> },
     { accessorKey: "yield", meta: { title: "Yield", align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
   ], []);
-  return <DataTable label="Plots preview" columns={columns} data={plots} pin={{ left: ["id"] }} facets={[{ column: "status", title: "Status" }]} pageSizes={[5, 10]} initialSort={[{ id: "yield", desc: true }]} maxHeight={320} />;
+  return <DataTable aria-label="Plots preview" columns={columns} data={plots} pin={{ left: ["id"] }} facets={[{ column: "status", title: "Status" }]} pageSizes={[5, 10]} defaultSorting={[{ id: "yield", desc: true }]} maxHeight={320} />;
 }
 
 export function UseApp() {

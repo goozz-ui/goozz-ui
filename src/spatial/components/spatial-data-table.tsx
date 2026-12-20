@@ -327,7 +327,7 @@ function Chip({ box, words, material }: { box: SpatialBox; words: string; materi
 }
 
 /** What a head cell of the strip is given: its box, its column, and the way its sort stands. */
-export type HeadCell<T> = {
+type HeadCell<T> = {
   box: SpatialBox;
   column: SpatialDataTableColumn<T>;
   direction: SortDirection;
@@ -784,36 +784,9 @@ function SelectBar({ box, count, actions, onClear, material }: {
   );
 }
 
-/**
- * 3D data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
- * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
- * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
- * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,
- * and by keyboard on the mirror. Loading draws bars at the real cell sizes; empty and error keep the frame.
- */
-function SpatialDataTable<T>({
-  label,
-  columns,
-  data,
-  getRowId,
-  facets = [],
-  searchPlaceholder = "Search…",
-  bulkActions,
-  enableSelection,
-  onRowPress,
-  initialSort = null,
-  pageSizes = DT.pageSizes,
-  status = "ready",
-  errorText = "Couldn’t load this list.",
-  onRetry,
-  empty,
-  bodyHeight = DT.bodyHeight,
-  width,
-  material,
-  position = [0, 0, 0],
-  rotation = [0, 0, 0],
-  scale = 1,
-}: {
+export type SpatialDataTableProps<T> = {
+  /** The root group; a SpatialLayer anchors to it. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the table; the search is named after it too. */
   label: string;
   columns: SpatialDataTableColumn<T>[];
@@ -831,7 +804,7 @@ function SpatialDataTable<T>({
   /** Opens the row: the rows become controls named by their cells, as the 2D is-clickable ones take their tab stop. */
   onRowPress?: (row: T) => void;
   /** The column that sorts when the table arrives. Default: none. */
-  initialSort?: { id: string; desc: boolean } | null;
+  defaultSorting?: { id: string; desc: boolean } | null;
   /** The choices of Rows per page. Default [10, 20, 50], the 2D one's. */
   pageSizes?: readonly number[];
   /** "loading" draws bars at the real cell sizes; "error" shows the error inside the frame, with its Retry. */
@@ -839,7 +812,7 @@ function SpatialDataTable<T>({
   errorText?: string;
   onRetry?: () => void;
   /** Replaces the default empty message. */
-  empty?: string;
+  emptyText?: string;
   /** How tall the scrolling body stands, in design px: the 2D one's own default (560). */
   bodyHeight?: number;
   /** How wide the whole table stands, in design px. */
@@ -849,7 +822,39 @@ function SpatialDataTable<T>({
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-}) {
+};
+
+/**
+ * 3D data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
+ * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
+ * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
+ * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,
+ * and by keyboard on the mirror. Loading draws bars at the real cell sizes; empty and error keep the frame.
+ */
+function SpatialDataTable<T>({
+  ref,
+  label,
+  columns,
+  data,
+  getRowId,
+  facets = [],
+  searchPlaceholder = "Search…",
+  bulkActions,
+  enableSelection,
+  onRowPress,
+  defaultSorting = null,
+  pageSizes = DT.pageSizes,
+  status = "ready",
+  errorText = "Couldn’t load this list.",
+  onRetry,
+  emptyText,
+  bodyHeight = DT.bodyHeight,
+  width,
+  material,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = 1,
+}: SpatialDataTableProps<T>) {
   const dtId = `spatial-data-table-${React.useId()}`;
   const spatial = useOptionalSpatialContext();
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -869,7 +874,7 @@ function SpatialDataTable<T>({
   // ---- what the table holds
 
   const [query, setQuery] = React.useState("");
-  const [sort, setSort] = React.useState<{ id: string; desc: boolean } | null>(initialSort);
+  const [sort, setSort] = React.useState<{ id: string; desc: boolean } | null>(defaultSorting);
   const [filters, setFilters] = React.useState<ReadonlyMap<string, readonly string[]>>(() => new Map());
   const [hidden, setHidden] = React.useState<readonly string[]>([]);
   const [selection, setSelection] = React.useState<readonly string[]>([]);
@@ -1078,7 +1083,7 @@ function SpatialDataTable<T>({
   const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* .gz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
         <SpatialInput
@@ -1149,7 +1154,7 @@ function SpatialDataTable<T>({
                 <SpatialScroller box={windowBox} scrollable={false}>
                   <StateBox
                     box={stateBox}
-                    words={status === "error" ? errorText : (empty ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
+                    words={status === "error" ? errorText : (emptyText ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
                     error={status === "error"}
                     action={
                       status === "error"

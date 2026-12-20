@@ -26,17 +26,17 @@ export default function DataTableStates() {
         {(["ready", "loading", "empty", "error"] as const).map((v) => <ToggleGroupItem key={v} value={v} className="capitalize">{v}</ToggleGroupItem>)}
       </ToggleGroup>
       <DataTable
-        label="Plots (states)"
+        aria-label="Plots (states)"
         columns={columns}
         data={view === "empty" ? [] : plots.slice(0, 5)}
         pin={{ left: ["id"] }}
         facets={[{ column: "status", title: "Status" }]}
         pageSizes={[5, 10]}
         status={view === "loading" ? "loading" : view === "error" ? "error" : "ready"}
-        errorText="Couldn’t load plots: the village server didn’t answer."
+        labels={{ error: "Couldn’t load plots: the village server didn’t answer." }}
         lastGood="today 10:42"
         onRetry={() => setView("ready")}
-        empty={<span>No plots yet. Till your first plot from the Build menu.</span>}
+        emptyText={<span>No plots yet. Till your first plot from the Build menu.</span>}
       />
     </div>
   );
