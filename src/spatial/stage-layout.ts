@@ -1,10 +1,15 @@
 import { pxToMeters } from "./units";
 
-export const spatialDefaults = {
-  distance: 2, depth: .02, scale: 1, target: .18, label: .06,
-  light: 1.4, roughness: .65, maxArc: 120, dwellMs: 800,
-  dpr: { economy: 1, balanced: 1.5, high: 2 },
-} as const;
+import { SPATIAL_STAGE_DEFAULTS as spatialDefaults } from "./tokens";
+export { spatialDefaults };
+
+export function boardHit(u:number,v:number,columns:number,count:number){
+  if(!(u>=0&&u<1&&v>0&&v<=1&&Number.isSafeInteger(columns)&&columns>0))return -1;
+  const x=u*columns,y=(1-v)*Math.ceil(count/columns);
+  const index=Math.floor(y)*columns+Math.floor(x);
+  if(index>=count||x%1<.04||x%1>.96||y%1<.08||y%1>.92)return -1;
+  return index;
+}
 
 export function spatialLength(value:number, unit:"px"|"m"|"deg", distance:number=spatialDefaults.distance){
   if(!Number.isFinite(value)||!Number.isFinite(distance)||distance<=0)throw new RangeError("Invalid spatial measurement");
@@ -16,7 +21,7 @@ export function spatialCells(count:number,columns:number,stepX:number,stepY:numb
   if(!Number.isSafeInteger(count)||count<0||!Number.isSafeInteger(columns)||columns<1||
     ![stepX,stepY,arc].every(Number.isFinite)||stepX<=0||stepY<=0)throw new RangeError("Invalid grid");
   const rows=Math.ceil(count/columns);
-  const angle=Math.max(-120,Math.min(120,arc))*Math.PI/180;
+  const angle=Math.max(-spatialDefaults.maxArc,Math.min(spatialDefaults.maxArc,arc))*Math.PI/180;
   return Array.from({length:count},(_,i)=>{
     const row=Math.floor(i/columns),size=Math.min(columns,count-row*columns);
     const offset=i%columns-(size-1)/2;

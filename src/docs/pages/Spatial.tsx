@@ -40,6 +40,18 @@ export function Spatial() {
   <SpatialButton label="Next" onPress={goNext} />
 </SpatialGrid>`}/>
       <p className="doc-p">Use SpatialStack for a column, SpatialInline for a row and SpatialFlex for wrapping within a width in metres. Grid accepts m, px or deg. For degrees set distance in metres. Arc bends each row up to 120 degrees.</p>
+      <h2 className="doc-h2">Choose a rendering budget</h2>
+      <p className="doc-p">Keep SpatialButton for individually lit, raised controls. Use SpatialButtonBoard for a flat, fixed grid of short labels. It shares a single texture and keeps a separate keyboard target for each action. Keep ids unique and use at most 32 columns and 64 rows. For large lists use SpatialScroller and SpatialList.</p>
+      <CodeBlock title="Dense controls" code={`import { SpatialButtonBoard } from "@goozz-ui/ui/spatial"
+
+<SpatialButtonBoard columns={2} width={1.4}
+  actions={[{id:"prev",label:"Back"},{id:"next",label:"Next"}]}
+  onAction={id=>console.log(id)} />`}/>
+      <p className="doc-p">Compare both modes under Geometry load in Spatial Studio. Record the device, DPR and material alongside frame percentiles. On desktop use a demand canvas for static scenes and invalidate on changes. Keep a continuous frame loop for tracking, animation, video and immersive sessions.</p>
+      <h2 className="doc-h2">Immersive controls</h2>
+      <p className="doc-p">SpatialStage accepts arScale, arYaw in degrees, posture and snapTurn in 30 degree increments. Enable environment to request session anchors, estimated lighting and GPU depth for occlusion. Permissions and runtime support vary. Placement falls back to a fixed position when anchors are unavailable. Anchors end with the session.</p>
+      <p className="doc-p">Use tracked hand or controller rays, grab and touch pointers with the XR runtime. Enable dwellMs only on deliberate hover targets. Keep a confirmation step for destructive actions. SpatialVoiceInput starts dictation on a press and sends text to onTranscript for review. The browser may process speech remotely. Always provide a keyboard fallback.</p>
+      <p className="doc-p">Use <Link to="/docs/components/spatial-floating-toolbar">the toolbar and keyboard</Link> for commands and <Link to="/docs/components/spatial-dashboard">the dashboard</Link> for panels, timelines and loading indicators. SpatialModelViewer takes a glTF URL. Wrap it with Suspense and an error boundary. Pass a video element to SpatialVideoPanel and enable panorama for equirectangular footage.</p>
       <h2 className="doc-h2">Light a control panel</h2>
       <p className="doc-p">
         Start with a broad light above the panel and a softer light behind it. Tilt the view until the rounded edge catches

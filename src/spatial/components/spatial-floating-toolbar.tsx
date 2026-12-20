@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { SpatialInput } from "./spatial-input";
 import { SpatialTrackedHUD } from "../tracked-hud";
 import { SpatialButton } from "./spatial-button";
@@ -38,11 +38,17 @@ function SpatialVirtualKeyboard({onChange,value,layout="text",onSubmit}:{value:s
   </SpatialGrid>;
 }
 
+export function SpatialAbilityBar({actions,onAction}:SpatialActionsProps){
+  return <SpatialFloatingToolbar actions={actions} onAction={onAction}/>;
+}
+export function SpatialDamageNumber({amount,critical=false}:{amount:number;critical?:boolean}){
+  return <SpatialBadge label={(critical?"Critical ":"")+"−"+Math.abs(amount)} bounce={critical}/>;
+}
 function SpatialCombatHUD({health,max,actions,onAction,damage}:{health:number;max:number;damage?:number}&SpatialActionsProps){
   return <SpatialStack>
     <SpatialProgress label="Health" value={health} max={max} width={1.3}/>
-    {damage!==undefined&&<SpatialBadge label={"−"+Math.abs(damage)} />}
-    <SpatialFloatingToolbar actions={actions} onAction={onAction}/>
+    {damage!==undefined&&<SpatialDamageNumber amount={damage}/>}
+    <SpatialAbilityBar actions={actions} onAction={onAction}/>
   </SpatialStack>;
 }
 
@@ -60,9 +66,52 @@ export { SpatialFloatingToolbar, SpatialCommandPalette, SpatialWristMenu, Spatia
 
 function SpatialCommandPalette({actions,onAction}:{actions:SpatialAction[];onAction:(id:string)=>void}){
   const [query,set]=useState("");
+  const [page,go]=useState(0);
   const matches=actions.filter(a=>a.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const start=Math.min(page,Math.max(0,Math.ceil(matches.length/3)-1))*3;
   return <SpatialStack stepY={.32}>
-    <SpatialInput label="Search commands" placeholder="Search commands" value={query} onValueChange={set}/>
-    {matches.length?<SpatialFloatingToolbar actions={matches.slice(0,3)} onAction={onAction}/>:<SpatialBadge label="No match"/>}
+    <SpatialInput label="Search commands" placeholder="Search commands" value={query} onValueChange={q=>{set(q);go(0)}}/>
+    {matches.length?<SpatialFloatingToolbar actions={matches.slice(start,start+3)} onAction={onAction}/>:<SpatialBadge label="No match"/>}
+    {matches.length>3&&<SpatialFloatingToolbar actions={[{id:"prev",label:"Previous",disabled:!start},{id:"next",label:"Next",disabled:start+3>=matches.length}]} onAction={id=>go(start/3+(id==="next"?1:-1))}/>}
   </SpatialStack>
+}
+
+type Recognizer={
+  lang:string; start:()=>void; abort:()=>void;
+  onresult:((e:{results:ArrayLike<ArrayLike<{transcript:string}>>})=>void)|null;
+  onend:(()=>void)|null; onerror:(()=>void)|null;
+};
+type SpeechWindow=Window&{SpeechRecognition?:new()=>Recognizer;webkitSpeechRecognition?:new()=>Recognizer};
+
+/** Opt-in dictation. The host reviews the transcript before applying any command. */
+export function SpatialVoiceInput({lang="en-US",onTranscript}:{lang?:string;onTranscript:(value:string)=>void}){
+  const ref=useRef<Recognizer|null>(null);
+  const [status,set]=useState("Dictate");
+  function cancel(){
+    const r=ref.current;
+    if(!r)return;
+    ref.current=null;
+    r.onend=r.onerror=r.onresult=null;
+    r.abort();
+  }
+  useEffect(()=>cancel,[]);
+  function listen(){
+    if(ref.current){cancel();set("Dictate");return}
+    const w=window as SpeechWindow;
+    const Speech=w.SpeechRecognition??w.webkitSpeechRecognition;
+    if(!Speech){set("Use keyboard");return}
+    try{
+      const r=new Speech();
+      r.lang=lang;
+      ref.current=r;
+      r.onresult=e=>{
+        const text=e.results[0]?.[0]?.transcript;
+        if(text&&ref.current===r)onTranscript(text);
+      };
+      r.onend=()=>{if(ref.current===r){ref.current=null;set("Dictate")}};
+      r.onerror=()=>{if(ref.current===r){ref.current=null;set("Retry voice")}};
+      r.start();set("Cancel voice");
+    }catch{cancel();set("Retry voice")}
+  }
+  return <SpatialButton width={.72} label={status} onPress={listen}/>;
 }

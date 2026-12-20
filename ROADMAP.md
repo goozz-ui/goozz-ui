@@ -123,21 +123,22 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [x] Add a separate interactive button load sweep. SPATIAL_STRESS=1 enables the larger runs. Mirror round-trip includes browser automation overhead.
 
 ### P0
-- [ ] Profile 10/50/100/500 interactive controls separately from boxes, resource lifecycle, draw calls, triangles, texture memory, input latency and P50/P95/P99 pacing. Establish device budgets.
-- [ ] Reuse geometry, materials and textures. Add instancing, adaptive DPR, demand rendering, LOD, culling and low power presets.
-- [ ] Connect spatialDefaults to canonical theme token generation and individual controls.
-- [ ] Verify scroll clipping and keyboard navigation inside nested curved layouts.
-- [ ] Mouse, touch, keyboard, gamepad, controller ray, pinch, grab, poke, gaze, dwell, haptics, multi-pointer arbitration and focus mirror.
-- [ ] AR hit testing, placement preview, rotate, scale, reposition, reset, mobile fallback, optional anchors, lighting estimation and occlusion.
-- [ ] VR wrist, head and world HUD, near/far controls, teleport, snap turn, seated/standing, recenter and reduced motion.
-- [ ] Validate motion, optics, pacing, tracking and haptics on physical devices.
+- [x] Profile 10/50/100/500 raised buttons, instanced boxes and flat actions separately. Track frame percentiles, draws, triangles, resource counts and mirror round trips. See [Spatial Quality Lab](benchmarks/spatial.md) for proposed budgets and sample limitations.
+- [x] Add a shared texture and geometry path for dense actions, adaptive and low power DPR, demand export for static scenes and renderer resource assertions. Retain existing SpatialLOD and frustum culling.
+- [x] Generate spatialDefaults from canonical theme tokens. Apply them to target height, arc, scene lighting, roughness and resolution.
+- [x] Verify nested curved scrolling, keyboard traversal and automatic reveal of clipped actions.
+- [x] Add opt-in dwell and XR feedback, independent pointer ownership and gamepad navigation through the keyboard mirror. Use the XR runtime for hand rays, touch and grip.
+- [x] Add optional session anchors, lighting estimates and GPU depth requests to AR placement. Keep desktop fallback and reposition controls.
+- [x] Implement world, head and wrist mounts, posture, teleportation, snap turn, recenter and reduced-motion behavior.
+- [ ] Validate controller and hand input, mobile fallback, physical tracking, optics, depth occlusion, light estimates, haptics, frame pacing, GPU memory and end-to-end latency on real devices.
 
 ### P1
-- [ ] Connect window management to drag, focus order, dock and minimize. Test command search and wrist placement.
-- [ ] GrabHandle, TransformGizmo, SnapZone, TeleportTarget, VirtualKeyboard, Numpad and VoiceInput.
-- [ ] SpatialToast, Tooltip, LoadingRing, ProgressOrb, SpatialChart, DataTable, Timeline and Dashboard.
-- [ ] ModelViewer, VideoPanel, ImageGallery, Panorama, Avatar, Presence, RemoteCursor and Nameplate.
-- [ ] SpatialCombatHUD, AbilityBar, DamageNumber and PartyPanel.
-- [ ] Verify XR exports separately from desktop. Extend the object palette to complex controls.
-- [ ] Playable Spatial Desktop, AR Product Viewer, VR Control Room, Spatial Game HUD, Virtual Gallery, Spatial Business, AR Tabletop and Immersive Media.
-- [ ] Quality Lab with mobile, desktop, XR emulator, accessibility, palette and material snapshots, package, registry, starter builds, docs and marketing.
+- [x] Add panel drag, active window depth, dock, minimize and restore. Test command filtering and expose paginated results. Verify physical wrist placement in the hardware run.
+- [x] Add transform controls, planar grab, snapping, teleport targets, keyboard, numpad and opt-in voice transcription with fallback.
+- [x] Add loading ring, progress orb, timeline and dashboard alongside SpatialToaster, SpatialTooltip, SpatialTimeSeriesChart and SpatialDataTable.
+- [x] Add model viewer, video, image gallery, panorama, party presence and remote cursor with a name label. Reuse SpatialAvatar.
+- [x] Compose SpatialCombatHUD with abilities, damage numbers and party panels.
+- [x] Typecheck separate XR and desktop exports and expand the palette with party, combat, timeline and dashboard objects.
+- [x] Ship eight interactive starter scenes with local state. The media export expects a user-provided video at the documented path.
+- [x] Add mobile and desktop previews, XR emulator coverage, keyboard and gamepad assertions, package and registry builds, documentation and marketing.
+- [ ] Confirm microphone permissions and speech results on supported devices. Record hardware and browser versions with all physical results.

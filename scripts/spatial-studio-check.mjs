@@ -7,6 +7,10 @@ const server=await preview({preview:{host:"127.0.0.1",port:4698,strictPort:false
 const browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 try{
   const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.addInitScript(()=>{
+    window.pad=Array.from({length:16},()=>({pressed:false}));
+    navigator.getGamepads=()=>[{buttons:window.pad,axes:[0,0]}];
+  });
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto(new URL("/3d-kit/",server.resolvedUrls.local[0]).href,{waitUntil:"networkidle"});
@@ -27,11 +31,30 @@ try{
   }
   for(const [i,name] of ["Spatial Desktop","AR Product Viewer","VR Control Room","Spatial Game HUD","Virtual Gallery","Spatial Business","AR Tabletop","Immersive Media"].entries()){
     await press(name);
+    const control=label=>studio.locator("button[data-spatial-mirror]").filter({hasText:new RegExp("^"+label+"$")}).first();
+    const action=label=>control(label).press("Enter");
+    await action(["Files","Rotate","Power","Attack","Next","Q2","Right","Play"][i]);
+    if(i===0){
+      await action("Minimize");
+      await control("Larger").waitFor({state:"detached"});
+      await action("Files");
+      await control("Larger").waitFor({state:"attached"});
+    }
+    if(i===3){
+      await studio.locator('[role="progressbar"][aria-valuenow="4"]').first().waitFor({state:"attached"});
+      await action("Heal");
+      await studio.locator('[role="progressbar"][aria-valuenow="5"]').first().waitFor({state:"attached"});
+    }
+    if(i===7)await action("Pause");
     const download=file=>studio.locator('a[download="'+file+'"]').evaluate(a=>decodeURIComponent(a.href.split(",")[1]));
     assert.equal(JSON.parse(await download("scene.json")).scene,name);
     const code=await download("App.tsx");
     assert.ok(code.includes('"scene":"'+name+'"'));
     writeFileSync(folder+"/Scene"+i+".tsx",code);
+    if(i!==7)writeFileSync(folder+"/Static"+i+".tsx",await download("Static.tsx"));
+    const xr=await download("XR.tsx");
+    assert.ok(xr.includes("<SpatialStage"));
+    writeFileSync(folder+"/XR"+i+".tsx",xr);
   }
   await press("Add Badge");
   await studio.getByLabel("Label",{exact:true}).fill("Ready");
@@ -60,10 +83,49 @@ try{
     console.log(count,controls[count]);
     writeFileSync(folder+"/controls.json",JSON.stringify(controls,null,2));
   }
+  const boards={};
+  for(const count of [10,50,100,500]){
+    await studio.getByLabel("Geometry load").selectOption(String(-1000-count));
+    const output=studio.locator("[data-stats]").filter({hasText:"triangles"});
+    await output.waitFor({timeout:90000});
+    const stats=await output.innerText();
+    assert.match(stats,/· 1 calls · 2 triangles/);
+    assert.match(stats,/· [12] textures · 1 geometries/);
+    const buttons=studio.locator("button[data-spatial-mirror]");
+    assert.equal(await buttons.count(),count);
+    if(count===10){
+      await buttons.first().focus();
+      await page.evaluate(()=>window.pad[15].pressed=true);
+      await page.waitForFunction(()=>document.activeElement.textContent==="B2");
+      await page.evaluate(()=>window.pad[15].pressed=false);
+    }
+    await buttons.last().press("Enter");
+    await studio.getByText(new RegExp("Last press · "+count+"$")).waitFor();
+    boards[count]=stats;
+    console.log(count,stats);
+  }
+  writeFileSync(folder+"/boards.json",JSON.stringify(boards,null,2));
   await press("Close studio");
   await studio.locator("canvas").first().waitFor({state:"detached"});
+  await page.goto(new URL("/docs/components/spatial-floating-toolbar/",server.resolvedUrls.local[0]).href,{waitUntil:"networkidle"});
+  await page.locator(".doc-stage").first().scrollIntoViewIfNeeded();
+  const layout=page.locator("select").filter({has:page.locator('option[value="Scroll"], option:text-is("Scroll")')}).first();
+  await layout.selectOption("Search");
+  const field=page.getByLabel("Search commands",{exact:true}).first();
+  await field.evaluate(el=>el.focus());
+  await page.keyboard.type("Heal");
+  await page.waitForFunction(()=>!Array.from(document.querySelectorAll("button[data-spatial-mirror]")).some(el=>el.textContent==="Strike"));
+  assert.equal(await page.locator("button[data-spatial-mirror]").filter({hasText:"Heal"}).count(),1);
+  await layout.selectOption("Scroll");
+  const item=page.locator("button[data-spatial-mirror]").filter({hasText:"Item 0.0"}).first();
+  await item.focus();
+  for(let i=0;i<9;i++)await page.keyboard.press("Tab");
+  await page.waitForFunction(()=>document.activeElement.textContent==="Item 0.9");
+  await page.getByText(/^Offset [1-9]/).first().waitFor();
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent),"Item 1.0");
   assert.deepEqual(errors,[]);
   writeFileSync(folder+"/styles.d.ts",'declare module "*.css";');
-  writeFileSync(folder+"/tsconfig.json",JSON.stringify({compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"bundler",jsx:"react-jsx",noEmit:true,strict:true,skipLibCheck:true,paths:{"@goozz-ui/ui/spatial":["../../packages/goozz-ui/dist/types/spatial/index.d.ts"]}}}));
+  writeFileSync(folder+"/tsconfig.json",JSON.stringify({compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"bundler",jsx:"react-jsx",noEmit:true,strict:true,skipLibCheck:true,paths:{"@goozz-ui/ui":["../../packages/goozz-ui/dist/types/index.d.ts"],"@goozz-ui/ui/spatial":["../../packages/goozz-ui/dist/types/spatial/index.d.ts"]}}}));
   execFileSync("pnpm",["exec","tsc","-p",folder],{stdio:"inherit"});
 }finally{await browser.close();await server.close()}

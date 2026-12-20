@@ -1,4 +1,5 @@
-import {OrbSurface,CursorSurface,SpatialVideoPanel} from "../dashboard-parts";
+import {SpatialModel} from "../world-render";
+import {RingSurface,OrbSurface,CursorSurface,SpatialVideoPanel} from "../dashboard-parts";
 import {useState, type ReactNode} from "react";
 import {SpatialPanel,type SpatialPanelMetric} from "./spatial-panel";
 import {SpatialSlider} from "./spatial-slider";
@@ -32,26 +33,49 @@ function SpatialProgressOrb({value,label}:{value:number;label:string}){
   </group>
 }
 
-export type SpatialWindowState={id:string;title:string;position:WorldPoint;scale:number;content:ReactNode};
-function SpatialResizablePanel({item,onChange,onClose}:{item:SpatialWindowState;onChange:(next:SpatialWindowState)=>void;onClose:()=>void}){
-  return <group position={item.position} scale={item.scale}>
+export type SpatialWindowState={id:string;title:string;position:WorldPoint;scale:number;content:ReactNode;minimized?:boolean};
+function SpatialResizablePanel({item,onChange,onClose,active=true,onFocus}:{active?:boolean;onFocus?:()=>void;item:SpatialWindowState;onChange:(next:SpatialWindowState)=>void;onClose:()=>void}){
+  return <group onPointerDown={onFocus}>
+    <SpatialGrab position={item.position} planeAxis="xy" snap={.025} limit={3} onMove={position=>onChange({...item,position})}>
+      <group position={[0,.68*item.scale,.06]} scale={item.scale}>
+        <SpatialBadge label={(active?"● ":"")+item.title+" · Drag"}/>
+      </group>
+    </SpatialGrab>
+    <group position={item.position} scale={item.scale}>
+    <group position-z={active?.08:0}>
     <SpatialPanel title={item.title} size={[1.55,1.1]}>
       <group position={[0,-.05,.06]}>{item.content}</group>
     </SpatialPanel>
     <group position={[0,-.73,.06]}>
       <SpatialInline stepX={.49}>
+        <SpatialButton label="Minimize" onPress={()=>onChange({...item,minimized:true})}/>
         <SpatialButton label="Smaller" disabled={item.scale<=.5} onPress={()=>onChange({...item,scale:Math.max(.5,item.scale-.1)})}/>
         <SpatialButton label="Larger" disabled={item.scale>=2} onPress={()=>onChange({...item,scale:Math.min(2,item.scale+.1)})}/>
         <SpatialButton label="Close" onPress={onClose}/>
       </SpatialInline>
     </group>
+    </group>
+    </group>
   </group>
 }
 
 function SpatialWindowManager({items,onChange}:{items:SpatialWindowState[];onChange:(items:SpatialWindowState[])=>void}){
-  return <group>{items.map(item=><SpatialResizablePanel key={item.id} item={item}
-    onChange={next=>onChange(items.map(it=>it.id===item.id?next:it))}
-    onClose={()=>onChange(items.filter(it=>it.id!==item.id))}/>)}</group>
+  const [focus,setFocus]=useState("");
+  const shown=items.filter(w=>!w.minimized);
+  const active=shown.some(w=>w.id===focus)?focus:shown.at(-1)?.id;
+  const replace=(next:SpatialWindowState)=>{
+    setFocus(next.id);
+    onChange(items.map(w=>w.id===next.id?next:w));
+  };
+  return <group>
+    {shown.map(item=><SpatialResizablePanel key={item.id} item={item} active={active===item.id}
+      onFocus={()=>setFocus(item.id)} onChange={replace}
+      onClose={()=>onChange(items.filter(it=>it.id!==item.id))}/>)}
+    <group position={[0,-1,.2]}>
+      <SpatialInline>{items.map(w=><SpatialButton key={w.id} label={w.title} current={active===w.id}
+        onPress={()=>replace({...w,minimized:false})}/>)}</SpatialInline>
+    </group>
+  </group>
 }
 
 function SpatialRemoteCursor({position,name,color}:{position:WorldPoint;name:string;color:string}){
@@ -82,3 +106,32 @@ function SpatialSnapZone({position,onMove,children,step=.1,limit=1}:{position:Wo
 }
 
 export { SpatialDashboard, SpatialTimeline, SpatialProgressOrb, SpatialResizablePanel, SpatialWindowManager, SpatialRemoteCursor, SpatialImageGallery, SpatialSnapZone, SpatialVideoPanel };
+
+export function SpatialLoadingRing({value,label}:{value:number;label:string}){
+  const share=Math.max(0,Math.min(100,value))/100;
+  return <group><RingSurface value={share}/><SpatialBadge position={[0,-.24,0]} label={label+" "+Math.round(share*100)+"%"}/></group>
+}
+
+export function SpatialTransformGizmo({position,onMove,step=.1}:{position:WorldPoint;onMove:(p:WorldPoint)=>void;step?:number}){
+  return <SpatialGrid columns={2} stepX={.48}>
+    {["X","Y","Z"].flatMap((axis,i)=>[-1,1].map(sign=>
+      <SpatialButton key={axis+sign} label={axis+(sign>0?" +":" −")} onPress={()=>{
+        const next:WorldPoint=[...position];
+        next[i]+=step*sign;
+        onMove(next);
+      }}/>))}
+  </SpatialGrid>
+}
+
+export function SpatialModelViewer({src,scale=1}:{src:string;scale?:number}){
+  const [yaw,rotate]=useState(0);
+  const [zoom,resize]=useState(1);
+  return <group>
+    <group rotation-y={yaw} scale={zoom*scale}><SpatialModel src={src}/></group>
+    <group position={[0,-.6,.2]}><SpatialInline>
+      <SpatialButton label="Rotate" onPress={()=>rotate(v=>v+Math.PI/6)}/>
+      <SpatialButton label="Zoom" onPress={()=>resize(v=>v>=2?.5:v+.25)}/>
+      <SpatialButton label="Reset" onPress={()=>{rotate(0);resize(1)}}/>
+    </SpatialInline></group>
+  </group>
+}

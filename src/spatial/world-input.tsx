@@ -15,13 +15,14 @@ export function SpatialGrab({
   position,
   children,
   onMove,
-  snap = 0.1,
+  snap = 0.1, planeAxis="xz",
   limit = 1,
 }: {
   position: WorldPoint;
   children: React.ReactNode;
   onMove: (p: WorldPoint) => void;
   snap?: number;
+  planeAxis?:"xy"|"xz";
   limit?: number;
 }) {
   const input = useOptionalSpatialContext();
@@ -56,7 +57,7 @@ export function SpatialGrab({
         if (!parent || drag.current) return;
         e.stopPropagation();
         const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(
-          new THREE.Vector3(0, 1, 0).transformDirection(parent.matrixWorld),
+          (planeAxis==="xy"?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0)).transformDirection(parent.matrixWorld),
           e.point,
         );
         drag.current = {
@@ -86,7 +87,7 @@ export function SpatialGrab({
         const point = parent.worldToLocal(hit).add(state.offset);
         const clamp = (v: number) =>
           THREE.MathUtils.clamp(snapWorld(v, snap), -limit, limit);
-        onMove([clamp(point.x), position[1], clamp(point.z)]);
+        onMove(planeAxis==="xy"?[clamp(point.x),clamp(point.y),position[2]]:[clamp(point.x),position[1],clamp(point.z)]);
       }}
       onPointerUp={up}
       onPointerCancel={up}
@@ -149,14 +150,64 @@ export function WorldOrigin({
     </>
   );
 }
+type LightSample={primaryLightDirection:DOMPointReadOnly;primaryLightIntensity:DOMPointReadOnly};
+export function WorldLight(){
+  const gl=useThree(s=>s.gl);
+  const ref=React.useRef<THREE.DirectionalLight>(null);
+  const probe=React.useRef<object|null>(null);
+  React.useEffect(()=>{
+    let live=true;
+    const session=gl.xr.getSession() as (XRSession&{requestLightProbe?:()=>Promise<object>})|null;
+    session?.requestLightProbe?.().then(p=>{if(live)probe.current=p}).catch(()=>{});
+    return ()=>{live=false;probe.current=null};
+  },[gl]);
+  useFrame((_,__,frame)=>{
+    if(!ref.current||!probe.current||!frame)return;
+    const sample=(frame as XRFrame&{getLightEstimate?:(p:object)=>LightSample|null}).getLightEstimate?.(probe.current);
+    if(!sample){ref.current.intensity=0;return}
+    const {primaryLightDirection:d,primaryLightIntensity:c}=sample;
+    const max=Math.max(c.x,c.y,c.z,.001);
+    ref.current.position.set(d.x,d.y,d.z);
+    ref.current.color.setRGB(c.x/max,c.y/max,c.z/max);
+    ref.current.intensity=Math.min(max,4);
+  });
+  return <directionalLight ref={ref} intensity={0}/>;
+}
+
 export function WorldHit({
   root,
-  reset,
+  reset, anchorEnabled=false,
 }: {
   root: React.RefObject<THREE.Group | null>;
+  anchorEnabled?:boolean;
   reset: number;
 }) {
   const matrix = React.useMemo(() => new THREE.Matrix4(), []);
+  const anchor=React.useRef<XRAnchor|null>(null);
+  const generation=React.useRef(0);
+  const requested=React.useRef(false);
+  React.useEffect(()=>()=>{
+    generation.current++;
+    requested.current=false;
+    anchor.current?.delete();
+    anchor.current=null;
+  },[reset,anchorEnabled]);
+  useFrame(({gl},_,frame)=>{
+    const node=root.current,space=gl.xr.getReferenceSpace();
+    if(!node||!space||!frame||!anchorEnabled||phase.current!=="placed")return;
+    if(anchor.current){
+      const pose=frame.getPose(anchor.current.anchorSpace,space);
+      if(pose)node.position.copy(pose.transform.position);
+    }else if(!requested.current&&frame.createAnchor){
+      requested.current=true;
+      const epoch=generation.current;
+      const {x,y,z}=node.position;
+      frame.createAnchor(new XRRigidTransform({x,y,z}),space).then(next=>{
+        if(epoch===generation.current)anchor.current=next;
+        else next.delete();
+      }).catch(()=>{/* Fixed placement remains usable when anchors are denied. */});
+    }
+  });
   const phase = React.useRef<PlacementPhase>("searching");
   React.useEffect(() => {
     phase.current = worldPlacement(phase.current, "reset");

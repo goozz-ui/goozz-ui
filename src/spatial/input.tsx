@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from "./material";
 import * as React from "react";
 import { useOptionalGoozzSound } from "@/components/ui/sound";
 import { SpatialMaterialContext, SpatialScaleContext, type GoozzSpatialMaterial } from "./theme";
@@ -643,6 +644,7 @@ export function useOptionalSpatialContext(): SpatialContextValue | null {
 export type SpatialControlRole = Extract<SpatialMirrorItem, { onActivate: () => void }>["kind"];
 
 export type UseSpatialControlOptions = {
+  dwellMs?:number; haptics?:boolean;
   id: string;
   label: string;
   disabled?: boolean;
@@ -714,7 +716,7 @@ export function useSpatialControl({
   label,
   disabled = false,
   pending = false,
-  sound = true,
+  sound = true, dwellMs, haptics=false,
   onPress,
   role = "button",
   checked = false,
@@ -808,16 +810,30 @@ export function useSpatialControl({
     if (row) rowControl?.(row.list, row.row, id);
   }, [id, label, role, checked, expanded, haspopup, controls, described, current, opens, scope, group, disabled, pending, sound, playSfx, tellActivated, registerMirror, dispatch, layer, row, rowControl]);
 
+  const dwell=React.useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+  const clearDwell=React.useCallback(()=>clearTimeout(dwell.current),[]);
+  React.useEffect(()=>{
+    if(!dwellMs)return;
+    window.addEventListener("blur",clearDwell);
+    return ()=>{clearDwell();window.removeEventListener("blur",clearDwell)};
+  },[clearDwell,dwellMs,disabled,pending,id]);
   const pointerHandlers = React.useMemo(
     () => ({
       onPointerOver: (e: { stopPropagation: () => void }) => {
         e.stopPropagation();
         dispatch({ type: "pointerEnter" });
+        clearDwell();
+        if(dwellMs&&Number.isFinite(dwellMs)&&!disabled&&!pending){
+          dwell.current=setTimeout(()=>{
+            if(stateRef.current.phase==="hovered"&&!document.hidden)dispatch({type:"keyActivate"});
+          },Math.max(350,dwellMs));
+        }
         if (typeof document !== "undefined" && !disabled && !pending) document.body.style.cursor = "pointer";
       },
       onPointerOut: (e: { stopPropagation: () => void; pointerId?: number }) => {
         e.stopPropagation();
         if (stateRef.current.phase === "pressed" && e.pointerId !== undefined) releasePress?.(e.pointerId);
+        clearDwell();
         dispatch({ type: "pointerLeave", pointerId:e.pointerId });
         if (typeof document !== "undefined") document.body.style.cursor = "";
       },
@@ -826,7 +842,12 @@ export function useSpatialControl({
         // An open floating layer hears of the press, and whether it was on anything inside it or on its own trigger;
         // what sits around the control hears of the pointer from here: a window that is dragged from the control,
         // which can end this press as a cancelled one.
+        clearDwell();
         if(stateRef.current.phase==="pressed"||disabled||pending)return;
+        if(haptics&&!prefersReducedMotion()){
+          const input=(e.nativeEvent as {inputSource?:XRInputSource}|undefined)?.inputSource;
+          void input?.gamepad?.hapticActuators?.[0]?.pulse?.(.25,30).catch(()=>{});
+        }
         voice.down(e);
         if (e.pointerId !== undefined) holdPress?.(e.pointerId, () => dispatch({ type: "pointerCancel",pointerId:e.pointerId }));
         dispatch({ type: "pointerDown", pointerId: e.pointerId });
@@ -848,7 +869,7 @@ export function useSpatialControl({
         dispatch({ type: "pointerCancel",pointerId:e.pointerId });
       },
     }),
-    [dispatch, disabled, pending, voice, holdPress, releasePress],
+    [dispatch, disabled, pending, voice, holdPress, releasePress,dwellMs,haptics,clearDwell],
   );
 
   React.useEffect(() => {

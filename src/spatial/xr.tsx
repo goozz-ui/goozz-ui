@@ -26,8 +26,16 @@ export type GoozzXRHandle = {
 };
 
 /** Creates a reusable WebXR store + session helpers for Desktop 3D, VR ray and AR placement. */
-export function useGoozzXR(profileBase?: string): GoozzXRHandle {
-  const store = React.useMemo(() => profileBase ? createXRStore({ emulate: false, baseAssetPath: profileBase, controller: { model: false } }) : createXRStore({ emulate: false }), [profileBase]);
+export function useGoozzXR(profileBase?: string, environment=false): GoozzXRHandle {
+  const store=React.useMemo(()=> !profileBase && !environment ? createXRStore({ emulate: false }) : createXRStore({
+    emulate: false,
+    ...(profileBase?{baseAssetPath:profileBase,controller:{model:false}}:{}),
+    ...(environment?{customSessionInit:{
+      requiredFeatures:["local-floor"],
+      optionalFeatures:["hit-test","anchors","hand-tracking","light-estimation","depth-sensing"],
+      depthSensing:{usagePreference:["gpu-optimized"],dataFormatPreference:["float32","luminance-alpha"]},
+    } as XRSessionInit}:{}),
+  }),[profileBase,environment]);
   const [xrState, setXrState] = React.useState<GoozzXRSessionState>({
     supportedVR: false,
     supportedAR: false,

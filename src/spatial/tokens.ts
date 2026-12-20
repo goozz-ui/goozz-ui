@@ -3,6 +3,7 @@
 // palette and theme pack applies. These values are the fallback for SSR and for runtimes that cannot read CSS.
 // Dependency-free on purpose: the PR workflow runs the tests without node_modules.
 
+export const SPATIAL_STAGE_DEFAULTS = {"distance":2,"depth":0.02,"scale":1,"target":0.18,"label":0.06,"light":1.4,"roughness":0.65,"maxArc":120,"dwellMs":800,"dpr":{"economy":1,"balanced":1.5,"high":2}} as const;
 export type SpatialScheme = "light" | "dark";
 
 /** Colour roles of a palette, keyed by the camelCase form of their tokens.json names (--gz-surface-top -> surfaceTop). */

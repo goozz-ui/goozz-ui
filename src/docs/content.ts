@@ -708,7 +708,7 @@ export const products = [
     cover: "/play/art/tiny-farm-hero@2x.webp", alt: "Tiny Farm game artwork", demo: "Explore the village HUD.",
     docs: "/docs/game-ui", next: "/demos/tiny-farm", action: "Play Tiny Farm" },
   { icon: "Globe", slug: "3d-kit", path: "/3d-kit", title: "3D Kit", focus: "Spatial UI · AR & VR",
-    description: "Put a working instrument panel in a React Three Fiber scene. Turn a dial with a mouse, point a VR controller or place the panel on a tabletop in AR.",
+    description: "Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller or AR tabletop, then export React code for desktop or WebXR.",
     cover: "/play/art/pump-station-hero@2x.webp", alt: "Pump Station controls in a 3D scene", demo: "Operate the Pump Station.",
     docs: "/docs/spatial", next: "/docs/installation#spatial", action: "Install Spatial" },
   { icon: "LayoutDashboard", slug: "business", path: "/business", title: "Goozz For Business", focus: "Goozz Sans + Business",

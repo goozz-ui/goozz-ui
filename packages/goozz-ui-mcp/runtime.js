@@ -327,6 +327,22 @@ function getRecipe(surface) {
 }
 var tokens_default = {
 	$description: "Goozz UI design tokens. Single source of truth: scripts/build-tokens.mjs turns this into CSS custom properties (src/styles/goozz.css) and a future exporter can turn it into Unity USS. Base tokens are shared; each palette only defines colour roles.",
+	spatial: {
+		"distance": 2,
+		"depth": .02,
+		"scale": 1,
+		"target": .18,
+		"label": .06,
+		"light": 1.4,
+		"roughness": .65,
+		"maxArc": 120,
+		"dwellMs": 800,
+		"dpr": {
+			"economy": 1,
+			"balanced": 1.5,
+			"high": 2
+		}
+	},
 	motionProfiles: {
 		"core": {
 			"press": 80,

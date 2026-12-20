@@ -27,3 +27,11 @@ export function SpatialVideoPanel({video,panorama=false,width=1.6,aspect=16/9}:{
     <planeGeometry args={[width,width/aspect]}/><meshBasicMaterial map={texture} toneMapped={false}/>
   </mesh>
 }
+
+export function RingSurface({value}:{value:number}){
+  const colors=useGoozzSpatialColors();
+  return <group>
+    <mesh><ringGeometry args={[.105,.14,48]}/><meshBasicMaterial color={colors.outlineSoft}/></mesh>
+    {value>0&&<mesh position-z={.001}><ringGeometry args={[.105,.14,48,1,Math.PI/2,Math.PI*2*value]}/><meshBasicMaterial color={colors.reward}/></mesh>}
+  </group>
+}

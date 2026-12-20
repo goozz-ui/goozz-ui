@@ -24,3 +24,9 @@ test("a second ray cannot cancel, steal or release another controller's press",(
   }
   assert.equal(reduceSpatialControl(held,{type:"pointerUp",pointerId:1}).action,"activate");
 });
+import {boardHit} from "../src/spatial/stage-layout.ts";
+test("dense board rejects gutters, out-of-bounds and incomplete rows",()=>{
+  assert.equal(boardHit(.25,.75,2,3),0);
+  assert.equal(boardHit(.25,.25,2,3),2);
+  for(const u of [0,.5,.75,1,Infinity,NaN])assert.equal(boardHit(u,.25,2,3),-1);
+});

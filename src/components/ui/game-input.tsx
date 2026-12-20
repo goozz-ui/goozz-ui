@@ -32,6 +32,18 @@ export function moveGameFocus(root:HTMLElement,dir:GameDirection){
     const event=new KeyboardEvent("keydown",{key:arrows[directions.indexOf(dir)],bubbles:true,cancelable:true});
     if(!active.dispatchEvent(event))return;
   }
+  // The spatial mirror is intentionally offscreen, so navigate in its tab order.
+  const mirror=active?.closest('[data-slot="spatial-a11y-mirror"]');
+  if(mirror&&active){
+    const key=arrows[directions.indexOf(dir)];
+    if(!active.dispatchEvent(new KeyboardEvent("keydown",{key,bubbles:true,cancelable:true})))return;
+    const scope=active.closest('[role="dialog"]')??mirror;
+    const items=Array.from(scope.querySelectorAll<HTMLElement>("[data-spatial-mirror]"))
+      .filter(el=>el.tabIndex>=0&&!el.matches(":disabled")&&!el.closest("[inert],[aria-disabled=true],[hidden]"));
+    const next=items.indexOf(active as HTMLElement)+(dir==="left"||dir==="up"?-1:1);
+    items[next]?.focus({preventScroll:true});
+    return;
+  }
   const origin=active?.getBoundingClientRect();
   const controls=Array.from(root.querySelectorAll<HTMLElement>("button:enabled,a[href],input:enabled,select:enabled,[tabindex='0']"))
     .filter(el=>el!==active && el.tabIndex>=0 && !el.closest("[inert],[aria-disabled=true]") && el.getClientRects().length && getComputedStyle(el).visibility==="visible");

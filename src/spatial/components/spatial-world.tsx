@@ -14,7 +14,7 @@ import { WorldArt, SpatialGround, type WorldPreset } from "../world-art";
 import {
   SpatialGrab,
   SpatialBillboard,
-  WorldHit,
+  WorldHit, WorldLight,
   WorldOrigin,
 } from "../world-input";
 import {
@@ -121,6 +121,8 @@ export type SpatialStageProps = {
   snapTurn?: number;
   posture?: "seated"|"standing";
   arScale?: number;
+  /** Opt into optional anchor, estimated lighting and GPU depth capabilities. */
+  environment?:boolean;
   arYaw?: number;
   profileBase?: string;
 };
@@ -128,11 +130,11 @@ function SpatialStage({
   mode = "auto",
   height = 480,
   children,
-  teleport = false, snapTurn=0, posture="standing", arScale=.16, arYaw=0,
+  environment=false, teleport = false, snapTurn=0, posture="standing", arScale=.16, arYaw=0,
   profileBase,
   fallback = "WebGL is unavailable.",
 }: SpatialStageProps) {
-  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase);
+  const { store, xrState, enterAR, enterVR, exitXR } = useGoozzXR(profileBase,environment);
   const session = xrState.sessionMode;
   const ar = session === "immersive-ar",
     vr = session === "immersive-vr";
@@ -154,7 +156,8 @@ function SpatialStage({
             <XR store={store}>
               <SpatialSessionContext.Provider value={ar || vr}>
                 {vr && <WorldOrigin reset={reset} teleport={teleport} yaw={snapTurn} />}
-                {ar && <WorldHit root={root} reset={reset} />}
+                {ar && <WorldHit root={root} reset={reset} anchorEnabled={environment} />}
+                {ar&&environment&&<WorldLight/>}
                 <group
                   ref={root}
                   visible={!ar}

@@ -385,3 +385,4 @@ export { SpatialEffects } from "./world-effects";
 export * from "./stage-layout";
 export * from "./stage-layout-react";
 export * from "./tracked-hud";
+export * from "./button-board";

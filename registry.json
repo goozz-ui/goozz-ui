@@ -2745,6 +2745,11 @@
           "path": "src/spatial/dashboard-parts.tsx",
           "type": "registry:file",
           "target": "spatial/dashboard-parts.tsx"
+        },
+        {
+          "path": "src/spatial/button-board.tsx",
+          "type": "registry:file",
+          "target": "spatial/button-board.tsx"
         }
       ]
     },

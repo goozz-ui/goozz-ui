@@ -412,7 +412,7 @@ test("a layer gives the focus back to what had it when it closes, in development
 
 test("the page the user is on is marked in a pager and at the end of a trail", () => {
   assert.ok(pager.includes("current={piece.page === page}"), "the pager's page of the user is marked");
-  assert.ok(button.includes("  current,\n") && button.includes("useSpatialControl({ id: controlId, label, disabled, pending, sound, current, onPress })"), "the button hands it to the mirror");
+  assert.ok(button.includes("  current,\n") && /useSpatialControl\(\{[^}]*\bcurrent\b[^}]*\}\)/.test(button), "the button hands it to the mirror");
   assert.ok(button.includes("  current?: boolean;"), "the button takes it");
   assert.ok(breadcrumb.includes("useSpatialControl({ id, label, disabled: true, current: true })"), "the trail's page is marked, and nothing activates it");
 });
