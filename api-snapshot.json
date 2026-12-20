@@ -105,7 +105,7 @@
   "lib/layer-stack.d.ts": "f3223b5bdfeda1aa52d2a28005ebe08f8c11e41aeefea3e2800637166ecab293",
   "lib/lotus-drops.d.ts": "cf52d187db5867b23b04c3b29aab9759cff95109ed7bd927533bb822a10637bb",
   "lib/moments.d.ts": "08c2bb2891fc034b7914c27152c2a02b1f5f25feb87170be262c1b6ceb3047eb",
-  "lib/palette.d.ts": "08bec501942bc4c0c183685b7ce92da1998f9ba6bd8b13efa4125cdbd7bd1e8f",
+  "lib/palette.d.ts": "ce897c20362ea712980c799849aff68a0d8965e992bf51a49897ce0b19ec55d8",
   "lib/particles.d.ts": "e7e763eb60eda24f9e3675732286306b754cf432d59b35d0094a26bbd2851e83",
   "lib/scene-math.d.ts": "c7bf70cb14c596628ed08d1d6a36a8e1198b58057242b6d5b365d71367cff74f",
   "lib/selection.d.ts": "109dc471d52a5151fdb444f77d365dc3a26c1c515bdd8a373fb5ee0abb4e9220",
