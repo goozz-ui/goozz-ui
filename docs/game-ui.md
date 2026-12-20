@@ -1,10 +1,14 @@
 # Goozz Game Kit
 
-Game Kit 38 component guides · 3 full screens · 3D / VR / AR Spatial ready
+Game Kit 38 component guides · 3 full screens · 8 playable games · 3D / VR / AR Spatial ready
 
 Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
-[Play full Game Kit demos →](https://www.goozz.io/play//)
+## Playable games
+
+Try all 8 full games built with Game Kit on [goozz.io/play](https://www.goozz.io/play/) — 2D and 3D, desktop and mobile:
+
+[**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
 
 ## Browse the kit
 
