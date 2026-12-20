@@ -12,7 +12,7 @@ export default function Demo() {
         podium={false}
         formatScore={(n) => `${n} kg`}
         labels={{ you: "Vous", board: "Classement", row: "Rang {rank}, {name}, {score}", up: "+{count}", down: "-{count}", same: "stable" }}
-        onSelect={() => {}}
+        onActivate={() => {}}
       />
       <Leaderboard title="Loading" entries={makeEntries(1, 3, 5)} loading skeletonRows={4} />
     </div>

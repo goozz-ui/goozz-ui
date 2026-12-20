@@ -49,7 +49,7 @@ export default function SpatialBuffBarDemo() {
           setBuffs((list) => list.filter((x) => x.id !== b.id));
           setStatus(`${b.name} wore off`);
         }}
-        onSelect={(b) => setStatus(`Selected ${b.name}`)}
+        onActivate={(b) => setStatus(`Selected ${b.name}`)}
       />
       <SpatialButton id="demo-buffs-add" label="Add Tea break (30 s)" variant="success" width={0.56} position={[-0.34, BUTTONS_Y, 0.02]} onPress={() => (addTea(), setStatus("Added Tea break"))} />
       <SpatialButton id="demo-buffs-refresh" label="Refresh all" variant="outline" width={0.42} position={[0.3, BUTTONS_Y, 0.02]} onPress={() => (setBuffs(start()), setStatus("Refreshed all"))} />

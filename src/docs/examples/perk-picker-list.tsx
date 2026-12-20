@@ -11,7 +11,7 @@ export default function Demo() {
         defaultValue="hoe"
         perks={[PERK_POOL[5], PERK_POOL[6], PERK_POOL[7]]}
         onConfirm={(p) => toast(`Upgraded ${typeof p.name === "string" ? p.name : p.id}`)}
-        confirmLabel="Upgrade"
+        labels={{ confirm: "Upgrade" }}
       />
     </div>
   );

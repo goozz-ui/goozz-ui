@@ -62,7 +62,7 @@ export default function SpatialPerkPickerDemo() {
           setStatus(`Rerolled: ${rerolls - 1} left.`);
         }}
         onSkip={() => setStatus("Skipped: coins instead.")}
-        skipLabel="Skip, +50 coins"
+        labels={{ skip: "Skip, +50 coins" }}
         position={FRAME.position}
         scale={FRAME.scale}
       />

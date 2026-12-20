@@ -125,7 +125,7 @@ const DEFAULT_LABELS: ShopLabels = {
   was: "was",
 };
 
-type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "onSelect"> & {
+type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title"> & {
   /** What is for sale. */
   items: ShopItem<T>[];
   /** What the player has, e.g. `{ coin: 1250, gem: 40 }`. With it, items the player cannot pay for show a red price and a disabled Buy button. Without it, nothing is greyed out. */
@@ -134,18 +134,16 @@ type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "on
   currencies?: Record<string, Currency>;
   /** Category tabs. Items match by `category`. An "All" tab is added in front. */
   categories?: ShopCategory[];
-  /** Text of the first tab. Default "All". */
-  allLabel?: React.ReactNode;
   /** Controlled category id ("all" for the first tab). */
   category?: string;
   /** Starting category when uncontrolled. Default "all". */
   defaultCategory?: string;
   /** Called with the new category id when a tab is chosen. */
   onCategoryChange?: (id: string) => void;
-  /** The Buy button was pressed (or Enter, or a card click when `onSelect` is not set). Only fires for items that can be bought. */
+  /** The Buy button was pressed (or Enter, or a card click when `onActivate` is not set). Only fires for items that can be bought. */
   onBuy?: (item: ShopItem<T>) => void;
   /** The card body was clicked or Enter was pressed on it, e.g. to open details. Also works for sold-out and unaffordable items. */
-  onSelect?: (item: ShopItem<T>) => void;
+  onActivate?: (item: ShopItem<T>) => void;
   /** Shop title. */
   title?: React.ReactNode;
   /** When the stock refreshes (epoch ms). The header shows "New stock in 3h 12m" until then. */
@@ -166,10 +164,10 @@ type ShopProps<T> = Omit<React.ComponentProps<"div">, "children" | "title" | "on
   rarities?: Record<string, RarityConfig>;
   /** Replace what is inside a card's clickable body (art, name, text). Keep it non-interactive; the price and Buy button stay. */
   renderItem?: (item: ShopItem<T>, state: ShopItemState) => React.ReactNode;
-  /** Replace built-in strings (localisation). */
+  /** Replace built-in strings (localisation). `all` is the first tab's text. */
   labels?: Partial<ShopLabels>;
   /** Accessible name of the item list. Defaults to the title, else "Shop". */
-  label?: string;
+  "aria-label"?: string;
 };
 
 const plain = (i: ShopItem<unknown>) => i.label ?? (typeof i.name === "string" ? i.name : i.id);
@@ -185,9 +183,9 @@ function Countdown({ endsAt, format, className }: { endsAt: number; format: (tim
 }
 
 function Shop<T = unknown>({
-  items, wallet, currencies = DEFAULT_CURRENCIES, categories, allLabel, category: categoryProp, defaultCategory = "all", onCategoryChange,
-  onBuy, onSelect, title, refreshAt, headerEnd, emptyText = "Nothing for sale right now", cardSize = 168, columns, lowStock = 5, sort,
-  rarities, renderItem, labels: labelsProp, label, className, style, ...props
+  items, wallet, currencies = DEFAULT_CURRENCIES, categories, category: categoryProp, defaultCategory = "all", onCategoryChange,
+  onBuy, onActivate, title, refreshAt, headerEnd, emptyText = "Nothing for sale right now", cardSize = 168, columns, lowStock = 5, sort,
+  rarities, renderItem, labels: labelsProp, "aria-label": label, className, style, ...props
 }: ShopProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const uid = React.useId();
@@ -254,7 +252,7 @@ function Shop<T = unknown>({
     focusPos(next);
   };
 
-  const tabs: ShopCategory[] = categories?.length ? [{ id: "all", label: allLabel ?? L.all }, ...categories] : [];
+  const tabs: ShopCategory[] = categories?.length ? [{ id: "all", label: L.all }, ...categories] : [];
   const onTabKeyDown = (e: React.KeyboardEvent) => {
     const i = Math.max(0, tabs.findIndex((t) => t.id === category));
     const map: Record<string, number> = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 };
@@ -282,7 +280,7 @@ function Shop<T = unknown>({
     const priceText = plist.map((p) => priceLabel(p, currencies)).join(" + ");
     const roving = pos === Math.min(focus, all.length - 1) ? 0 : -1;
     const buyHere = () => { if (canBuy) onBuy?.(item); };
-    const onBody = () => { if (onSelect) onSelect(item); else buyHere(); };
+    const onBody = () => { if (onActivate) onActivate(item); else buyHere(); };
     const buttonText = real ? real.real : isFree ? L.free : L.buy;
     const off = item.discount != null && item.discount > 0;
 
@@ -342,7 +340,7 @@ function Shop<T = unknown>({
               <>
                 {!real && !isFree && (
                   <span className="gz-shop__price" aria-hidden>
-                    {plist.map((p, i) => <PriceTag key={i} price={p} currencies={currencies} wallet={wallet} freeLabel={L.free} />)}
+                    {plist.map((p, i) => <PriceTag key={i} price={p} currencies={currencies} wallet={wallet} labels={{ free: L.free }} />)}
                   </span>
                 )}
                 <Button

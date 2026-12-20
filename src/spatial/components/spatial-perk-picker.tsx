@@ -5,6 +5,7 @@
 // name is the group's), each card a radio: the arrow keys choose the next card (the mirror clicks it), Enter on the
 // chosen card confirms it. The buttons are SpatialButtons, so they are controls on the mirror too.
 import * as React from "react";
+import type { Group } from "three";
 import { BUTTON } from "../button-state";
 import { cssColorText, withVars } from "../css";
 import { SpatialCast } from "../cast";
@@ -56,6 +57,8 @@ export type SpatialPerkRarity = { label: string; color: string };
 export type SpatialPerkPickerProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
   /** The accessible name of the group of cards. Default: the title. */
   label?: string;
   /** The offers. A new array with different ids replays the reveal (use it after a reroll). */
@@ -65,14 +68,12 @@ export type SpatialPerkPickerProps<T = unknown> = {
   onValueChange?: (id: string | null, perk: SpatialPerk<T> | null) => void;
   /** Confirms the chosen perk: the Take it button, a double press, or Enter on the chosen card. Setting it shows the button. */
   onConfirm?: (perk: SpatialPerk<T>) => void;
-  confirmLabel?: string;
   title?: string;
   subtitle?: string;
   /** Rerolls left: shows "Reroll (2)", disabled at 0. */
   rerolls?: number;
   onReroll?: () => void;
   onSkip?: () => void;
-  skipLabel?: string;
   /** "cards" forces a row, "list" a column. Default: a row when the board is wide enough. */
   variant?: "cards" | "list";
   /** What each rarity is called and what colour its edge is. */
@@ -206,19 +207,18 @@ function PerkCard({ id, label, perk, index, box, layout, lines, rarities, inRow,
  */
 function SpatialPerkPicker<T = unknown>({
   id,
+  ref,
   label,
   perks,
   value,
   defaultValue = null,
   onValueChange,
   onConfirm,
-  confirmLabel,
   title,
   subtitle,
   rerolls,
   onReroll,
   onSkip,
-  skipLabel,
   variant,
   rarities,
   renderPerk,
@@ -283,9 +283,9 @@ function SpatialPerkPicker<T = unknown>({
   const showReroll = onReroll != null || rerolls != null;
   const showFoot = showReroll || onSkip != null || onConfirm != null;
   const footItems: { key: "skip" | "reroll" | "confirm"; text: string; width: number }[] = [];
-  if (onSkip) footItems.push({ key: "skip", text: skipLabel ?? labels.skip, width: 0 });
+  if (onSkip) footItems.push({ key: "skip", text: labels.skip, width: 0 });
   if (showReroll) footItems.push({ key: "reroll", text: rerolls != null ? `${labels.reroll} (${rerolls})` : labels.reroll, width: 0 });
-  if (onConfirm) footItems.push({ key: "confirm", text: confirmLabel ?? labels.confirm, width: 0 });
+  if (onConfirm) footItems.push({ key: "confirm", text: labels.confirm, width: 0 });
   for (const item of footItems) item.width = Math.max(BUTTON.minWidth, measure(item.text, "label").width + 2 * BUTTON.padX.md);
   const footW = footItems.reduce((sum, item) => sum + item.width, 0) + PERK_PICKER.footGap * Math.max(0, footItems.length - 1);
   const footH = BUTTON.minHeight.md;
@@ -326,7 +326,7 @@ function SpatialPerkPicker<T = unknown>({
   const placed = useSpatialPlacement(box, lift, position, px(1));
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: groupLabel }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: groupLabel }}>
       <SpatialSurfaceFrameContext.Provider value={board}>
         <SpatialText variant="heading" align="center" box={titleAt}>
           {headline}

@@ -74,23 +74,32 @@ export function priceLabel(price: Price, currencies: Record<string, Currency> = 
   return `${formatAmount(price.amount)} ${currencies[price.currency]?.label ?? price.currency}`;
 }
 
+/** Every built-in string of PriceTag. */
+export type PriceTagLabels = {
+  /** Text for free items. Default "Free". */
+  free: React.ReactNode;
+};
+
+export const DEFAULT_PRICE_TAG_LABELS: PriceTagLabels = { free: "Free" };
+
 type PriceTagProps = Omit<React.ComponentProps<"span">, "children"> & {
   price: Price;
   currencies?: Record<string, Currency>;
   /** Marks the tag as too expensive (red amount) when the wallet does not cover it. */
   wallet?: Wallet;
   size?: "sm" | "md" | "lg";
-  /** Text for free items. Default "Free". */
-  freeLabel?: React.ReactNode;
+  /** Replace built-in strings (localisation). */
+  labels?: Partial<PriceTagLabels>;
 };
 
 /** A price with its currency icon, an optional struck-out old price, and a "too expensive" state. */
-function PriceTag({ price, currencies = DEFAULT_CURRENCIES, wallet, size = "md", freeLabel = "Free", className, ...props }: PriceTagProps) {
+function PriceTag({ price, currencies = DEFAULT_CURRENCIES, wallet, size = "md", labels: labelsProp, className, ...props }: PriceTagProps) {
+  const L = { ...DEFAULT_PRICE_TAG_LABELS, ...labelsProp };
   const short = wallet !== undefined && !canAfford(price, wallet);
   const cur = isCurrencyPrice(price) ? currencies[price.currency] : undefined;
   return (
     <span data-slot="price-tag" data-size={size} data-short={short || undefined} className={cn("gz-price", className)} aria-label={`${priceLabel(price, currencies)}${short ? ", not enough" : ""}`} {...props}>
-      {price === "free" ? <span className="gz-price__amount">{freeLabel}</span> : isRealPrice(price) ? (
+      {price === "free" ? <span className="gz-price__amount">{L.free}</span> : isRealPrice(price) ? (
         <>
           {price.was != null && <s className="gz-price__was">{price.was}</s>}
           <span className="gz-price__amount">{price.real}</span>
