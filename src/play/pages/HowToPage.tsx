@@ -90,7 +90,6 @@ export function HowToPage() {
         <h2 id="deeper-h" className="pl-h2">Go deeper</h2>
         <ul className="pl-deeper">
           {DEEPER.map((d) => <li key={d.to}><a href={docsUrl(d.to)}>{d.label}</a> <span>{d.text}</span></li>)}
-          <li><a href={docsUrl("/playground")}>Playground</a> <span>Every demo and screen block in the hub, with live source and fullscreen.</span></li>
         </ul>
         <p><PlayLink to="/">Back to the store</PlayLink></p>
       </section>

@@ -295,7 +295,7 @@ Container, Stack, Inline and Grid support asChild with a single child.
 GoozzProvider scopes palette, material, density, motion and sound.
 Enable haptics or gamepad explicitly. Focus a control inside the provider
 before using the D-pad to move and A to activate. Browser support varies.
-Try the [Playground](https://www.goozz.io/playground/) and [Palettes](https://www.goozz.io/docs/palettes/) to explore live components and themes.
+Try [Goozz Play](https://www.goozz.io/play/) and [Palettes](https://www.goozz.io/docs/palettes/) to explore live components and themes.
 
 ### Goozz For Business
 

@@ -21,7 +21,7 @@ test("every icon the navigation draws is a Goozz Icon the package exports", () =
 
 test("the top navigation keeps every destination of the old bar and puts Fonts in it", () => {
   const paths = siteNavPaths();
-  for (const p of ["/docs", "/docs/components/button", "/docs/game-ui", "/docs/spatial", "/playground", "/showcase", "/play", "/docs/palettes", "/docs/fonts"]) assert.ok(paths.includes(p), p);
+  for (const p of ["/docs", "/docs/components/button", "/docs/game-ui", "/docs/spatial", "/showcase", "/play", "/docs/palettes", "/docs/fonts"]) assert.ok(paths.includes(p), p);
   for (const f of FONT_FAMILIES) assert.ok(paths.includes(`/docs/fonts/${f.slug}`), `font family ${f.slug}`);
   assert.ok(paths.includes("/docs/fonts/goozz-paper"));
   const fonts = SITE_NAV.find((e) => e.id === "fonts");
@@ -33,13 +33,12 @@ test("the top navigation keeps every destination of the old bar and puts Fonts i
   for (const e of SITE_NAV) assert.ok(e.icon && e.label, e.id);
 });
 
-test("Made with Goozz is a top-level link to the store, and the Playground moved into the Components menu", () => {
+test("Made with Goozz is a top-level link to the store, and Library showcase sits in the Components menu", () => {
   const made = SITE_NAV.find((e) => e.id === "play");
   assert.ok(made && !isNavMenu(made) && made.label === "Made with Goozz" && made.to === "/play" && made.icon === "Trophy");
   assert.ok(!SITE_NAV.some((e) => e.label === "Playground"), "no top-level Playground any more");
   const components = SITE_NAV.find((e) => e.id === "components");
-  assert.ok(components && isNavMenu(components) && components.items.some((i) => i.to === "/playground" && i.label === "Playground"));
-  assert.ok(components.items.some((i) => i.to === "/showcase" && i.label === "Library showcase"), "the library showcase sits beside the Playground");
+  assert.ok(components && isNavMenu(components) && components.items.some((i) => i.to === "/showcase" && i.label === "Library showcase"));
 });
 
 test("a path lights up the group it belongs to", () => {
@@ -48,7 +47,7 @@ test("a path lights up the group it belongs to", () => {
     ["/docs/components/button", "components", "components"], ["/docs/components/inventory", "game", "components"],
     ["/docs/game-ui", "game", "components"], ["/docs/unity", "game", "components"], ["/docs/spatial", "spatial", "components"],
     ["/docs/components/spatial-button", "spatial", "components"], ["/docs/palettes", "theming", "theming"], ["/docs/sound", "theming", "theming"],
-    ["/docs/fonts", "fonts", "fonts"], ["/docs/fonts/goozz-paper", "fonts", "fonts"], ["/playground", "playground", "components"], ["/showcase", "playground", "components"],
+    ["/docs/fonts", "fonts", "fonts"], ["/docs/fonts/goozz-paper", "fonts", "fonts"], ["/showcase", "playground", "components"],
     ["/demos/tiny-farm", "playground", "components"], ["/blocks/village-hud", "playground", "components"],
   ];
   for (const [path, area, id] of cases) {

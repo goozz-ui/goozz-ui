@@ -27,7 +27,7 @@ export function siteArea(path: string, gameComponents: readonly string[]): SiteA
   if (path === "/docs/spatial" || compSlug.startsWith("spatial-")) return "spatial";
   if (path === "/docs/game-ui" || path === "/docs/unity" || (compSlug !== "" && gameComponents.includes(compSlug))) return "game";
   if (compSlug !== "") return "components";
-  if (path === "/showcase" || path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks")) return "playground";
+  if (path === "/showcase" || path.startsWith("/demos") || path.startsWith("/blocks")) return "playground";
   if (path === "/docs/fonts" || path.startsWith("/docs/fonts/")) return "fonts";
   if (THEMING_PATHS.includes(path)) return "theming";
   return "docs";
@@ -56,7 +56,6 @@ export const SITE_NAV: NavEntry[] = [
       { to: "/docs/spatial", label: "Spatial (3D / VR / AR)", icon: "Globe", hint: "The kit on React Three Fiber" },
       { to: "/docs/unity", label: "Unity UI Toolkit", icon: "Wrench", hint: "Tokens and classes in USS" },
       { to: "/showcase", label: "Library showcase", icon: "InventoryBag", hint: "What games and apps are made from" },
-      { to: "/playground", label: "Playground", icon: "Play", hint: "Games, 3D scenes, game screens" },
     ],
   },
   {

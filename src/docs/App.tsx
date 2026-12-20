@@ -23,7 +23,6 @@ const Sound = lazy(() => import("./pages/Sound").then((m) => ({ default: m.Sound
 const Spatial = lazy(() => import("./pages/Spatial").then((m) => ({ default: m.Spatial })));
 const PlayApp = lazy(() => import("../play/PlayApp").then((m) => ({ default: m.PlayApp })));
 const Showcase = lazy(() => import("./pages/Showcase").then((m) => ({ default: m.Showcase })));
-const Playground = lazy(() => import("./pages/Playground").then((m) => ({ default: m.Playground })));
 const ExamplePage = lazy(() => import("./pages/ExamplePage").then((m) => ({ default: m.ExamplePage })));
 const Mcp = lazy(() => import("./pages/Mcp").then((m) => ({ default: m.Mcp })));
 const Unity = lazy(() => import("./pages/Unity").then((m) => ({ default: m.Unity })));
@@ -73,7 +72,6 @@ function DocContent({ path }: { path: string }) {
     case "/docs/sound": return <Sound />;
     case "/docs/spatial": return <Spatial />;
     case "/showcase": return <Showcase />;
-    case "/playground": return <Playground />;
     case "/docs/unity": return <Unity />;
     case "/docs/icons": return <IconsPage />;
     case "/docs/game-ui": return <GameUi />;
@@ -124,7 +122,7 @@ function ProductHeader({path}: {path:string}) {
         <Link to="/showcase" aria-current={path==="/showcase"?"page":undefined}><NavIcon name="Sparkles"/>Showcase</Link>
         <Link to="/docs"><NavIcon name="FileText"/>Docs</Link>
       </div>
-      <Link className="kit-play" to="/playground" aria-label="Play with Goozz" aria-current={path==="/playground"?"page":undefined}><NavIcon name="Play" size={16}/>Play<span> with Goozz</span></Link>
+      <Link className="kit-play" to="/play" aria-label="Play with Goozz"><NavIcon name="Play" size={16}/>Play<span> with Goozz</span></Link>
     </nav>
   </header>;
 }
@@ -186,7 +184,7 @@ function Shell() {
   const product = products.some(p=>p.path===path);
   // A Spatial component page is a 3D playground like the Pump Station: it takes the wide column, so the stage and
   // every control on it are drawn larger.
-  const isWideDemo = path === "/playground" || path.startsWith("/demos/") || path.startsWith("/blocks/") || path.startsWith("/docs/components/spatial-");
+  const isWideDemo = path.startsWith("/demos/") || path.startsWith("/blocks/") || path.startsWith("/docs/components/spatial-");
 
   return (
     <>
@@ -209,12 +207,12 @@ function Shell() {
             <main id="main" className={isWideDemo ? "doc-main doc-main--wide" : "doc-main"}>
               <Breadcrumb className="mb-4">
                 <BreadcrumbList>
-                  <BreadcrumbItem><BreadcrumbLink asChild><Link to={path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks") ? "/playground" : "/docs"}>{path === "/playground" || path.startsWith("/demos") || path.startsWith("/blocks") ? "Playground" : "Docs"}</Link></BreadcrumbLink></BreadcrumbItem>
+                  <BreadcrumbItem><BreadcrumbLink asChild><Link to={path.startsWith("/demos") || path.startsWith("/blocks") ? "/play" : "/docs"}>{path.startsWith("/demos") || path.startsWith("/blocks") ? "Play" : "Docs"}</Link></BreadcrumbLink></BreadcrumbItem>
                   {page?.group === "Components" && GAME_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/game-ui">Game kit</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/spatial">Spatial (3D / VR / AR)</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Components" && !GAME_COMPONENTS.includes(page.slug) && !SPATIAL_COMPONENTS.includes(page.slug) && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/components/button">Components</Link></BreadcrumbLink></BreadcrumbItem></>)}
                   {page?.group === "Fonts" && path !== "/docs/fonts" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbLink asChild><Link to="/docs/fonts">Fonts</Link></BreadcrumbLink></BreadcrumbItem></>)}
-                  {page && path !== "/docs" && path !== "/playground" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>{page.title}</BreadcrumbPage></BreadcrumbItem></>)}
+                  {page && path !== "/docs" && (<><BreadcrumbSeparator /><BreadcrumbItem><BreadcrumbPage>{page.title}</BreadcrumbPage></BreadcrumbItem></>)}
                 </BreadcrumbList>
               </Breadcrumb>
               <article className="doc-article">

@@ -49,7 +49,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 <p align="center">
   <a href="https://www.goozz.io/demos/pump-station/"><b>Try the 3D / VR / AR demo</b></a> ·
   <a href="https://www.goozz.io/play/"><b>Open the Goozz Play store</b></a> ·
-  <a href="https://www.goozz.io/playground/"><b>Playground</b></a> ·
+  <a href="https://www.goozz.io/play/"><b>Play</b></a> ·
   <a href="https://www.goozz.io/showcase/"><b>Library showcase</b></a> ·
   <a href="https://www.goozz.io/"><b>Read the docs</b></a>
 </p>
@@ -144,7 +144,7 @@ Build seven types of machines on twelve sites along a winding road. Each wave br
 
 Duck Siege uses the same [Lotus Drops voices](src/lib/lotus-drops.ts) as the UI. For a custom game mix, call `createLotusDrops(audioContext)` after a user gesture. Set channel percentages with `configure({ buttons: 65, combat: 65, rewards: 80 })`. Call `finish(true, "rare", false)` when the reward screen opens and `claimSound()` to end the phrase on collection. See the [game audio adapter](src/docs/duck-siege/audio.ts) for context cleanup and background music.
 
-More in the [Playground](https://www.goozz.io/playground/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
+More in [Goozz Play](https://www.goozz.io/play/), including the [Pump Station](https://www.goozz.io/demos/pump-station/) simulation in 3D, VR and AR, and community games in [awesome-goozz-ui](https://github.com/goozz-ui/awesome-goozz-ui). The complete games, apps and films are in the [Goozz Play store](https://www.goozz.io/play/), where you play them in the browser; the parts they are made from are in the [library showcase](https://www.goozz.io/showcase/).
 
 Use **Inspect** in any Docs or Playground example to adjust the stage size, palette, material, paper motion and UI sound. **Code** opens beside the running preview on desktop and in a sheet on phones. For a hosted preview, wrap a game in `<GameShellViewport width={390}>` to give GameShell and `useGameShellMobile` the same logical width. Set width to zero to follow the browser. This sizes the stage and switches shell layouts without emulating browser media queries.
 
@@ -262,9 +262,9 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 [MIT](LICENSE), including the [Atelier example](examples/atelier). See [Atelier asset credits](examples/atelier/textures/README.md). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-## Playground & Layout
+## Play & Layout
 
-[Open Playground](https://www.goozz.io/playground/) to try live 2D, Game Kit and 3D / VR / AR demos. [Layout](https://www.goozz.io/docs/components/layout/) supports responsive gaps and columns inside a Container or GoozzProvider.
+[Open Goozz Play](https://www.goozz.io/play/) to try live 2D, Game Kit and 3D / VR / AR demos. [Layout](https://www.goozz.io/docs/components/layout/) supports responsive gaps and columns inside a Container or GoozzProvider.
 
 ## Benchmarks
 

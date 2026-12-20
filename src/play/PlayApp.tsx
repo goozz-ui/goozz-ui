@@ -63,7 +63,7 @@ function Shell() {
         <div className="pl-footer__inner">
           <p><strong>Goozz Play</strong>: finished games, apps and films made with <a href={DOCS_ORIGIN + "/"}>Goozz UI</a>. Free and open source (<a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT</a>). No accounts, no ads, no tracking in this store: your progress lives in this browser only.</p>
           <p>
-            <PlayLink to="/how-to">How to use Goozz</PlayLink> · <PlayLink to="/collection">Your collection</PlayLink> · <a href={`${DOCS_ORIGIN}/docs/`}>Docs</a> · <a href={`${DOCS_ORIGIN}/playground/`}>Playground</a> ·{" "}
+            <PlayLink to="/how-to">How to use Goozz</PlayLink> · <PlayLink to="/collection">Your collection</PlayLink> · <a href={`${DOCS_ORIGIN}/docs/`}>Docs</a> ·{" "}
             <a href={`${DOCS_ORIGIN}/llms.txt`}>llms.txt</a> · <a href={playFileUrl("catalog.json")}>catalog.json</a> · <a href={`${REPO}/issues/new/choose`} rel="noopener">Made something with Goozz? Submit it</a>
           </p>
         </div>

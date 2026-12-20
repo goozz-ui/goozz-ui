@@ -119,7 +119,7 @@ export const STORE_DEMOS = ["mochi-moon", "honeyhill", "bloomguard", "last-vespe
 const appCategory = (slug: string): PlayCategory => (slug === "pump-station" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
-  const { demos, blocks, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
+  const { demos, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
   const npm = "npm install @goozz-ui/ui";
   const demoItem = (d: InputExample, spatialSet: ReadonlySet<string>): PlayItem => {
     const m = DEMO_META[d.slug];
@@ -257,14 +257,6 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       tags: ["agents", "llms.txt", "install"], inside: ["The prompt itself, copyable", "llms.txt with the install procedure", "llms-full.txt with every component"],
       play: { to: "/docs/installation#agent-prompt", label: "Copy the prompt" }, source: "src/docs/agent-prompt.ts",
       get: { samples: [SAMPLES.mcp], note: "The prompt is printed in full on the How to use Goozz page." },
-    },
-    {
-      id: "playground", category: "kits", title: "Playground", tagline: "Every demo in one place", art: { icon: "Play", tone: "success", kit: "fish" },
-      pitch: "The hub of every playable game, 3D / VR / AR scene, game screen and illustration, each with live source and a fullscreen toggle.",
-      description: "The original hub on the docs site: every playable game, 3D / VR / AR scene, game screen (village shop, character screen, village HUD) and the village-scene illustration, each with live source and a fullscreen toggle.",
-      tags: ["demos", "source"], inside: [`${demos.length} demos`, `${blocks.length} game screens`, "The village-scene illustration in all three materials", "Live source and fullscreen"],
-      play: { to: "/playground", label: "Open the Playground" }, source: "src/docs/pages/Playground.tsx",
-      get: { samples: [], note: "Nothing to install: open it in the browser." },
     },
   ];
 }
