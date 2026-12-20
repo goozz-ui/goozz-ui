@@ -195,11 +195,11 @@ function Shell() {
       <LazyToaster />
       <PaperRuntime />
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="site-shell">
+      <div className="site-shell" data-palette={path==="/business"?"river":undefined}>
         {marketing ? <ProductHeader key={path} path={path} /> : <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} menuButton={menuButton} />}
         {searchLoaded && <Suspense fallback={null}><CommandMenu open={search} setOpen={setSearch} /></Suspense>}
         {marketing ? (
-          <main id="main" className="site-container" data-palette={path==="/business"?"river":undefined}>
+          <main id="main" className="site-container">
 
             <Suspense fallback={<StageLoading />}>
               {path === "/" ? <Home /> : <article className="doc-article kit-page">{product ? <Products path={path}/> : <DocContent path={path}/>}</article>}
