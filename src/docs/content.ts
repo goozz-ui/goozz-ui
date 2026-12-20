@@ -861,6 +861,7 @@ export const products = [
 export const pages: Page[] = [
   gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
+  gs("migration", "Migration guide", "What to change when you upgrade Goozz UI: every renamed or removed prop, type and peer per release, with the new name, from 0.31 to 0.32 and from 0.32 to 0.33."),
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
   gs("studio", "Goozz Studio", "Build a theme, arrange controls and export a React starter, CSS and JSON."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
@@ -919,7 +920,7 @@ export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 export type NavGroup = { title: string; sections: { title?: string; paths: string[] }[] };
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
-  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/fundamentals", "/docs/studio", "/docs/benchmarks", "/docs/mcp"] }] },
+  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/migration", "/docs/fundamentals", "/docs/studio", "/docs/benchmarks", "/docs/mcp"] }] },
   { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {

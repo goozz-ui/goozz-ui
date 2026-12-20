@@ -17,6 +17,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/migration",
+      "title": "Migration guide",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/fundamentals",
       "title": "Fundamentals",
       "group": "Getting started"

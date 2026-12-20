@@ -90,7 +90,7 @@ Prefer doing it by hand? Pick one path (all in [Installation](https://www.goozz.
 | MCP server | `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` |
 | One prompt | the agent prompt above |
 
-Needs React 19. Upgrading from 0.31: 0.32 renames props with no aliases, see the [migration table](CHANGELOG.md). Tailwind CSS is not required. Goozz Spatial adds the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
+Needs React 19. Upgrading from an older version: see the [migration guide](https://www.goozz.io/docs/migration) (0.32 renames props with no aliases; 0.33 moves DataTable to TanStack Table 9). Tailwind CSS is not required. Goozz Spatial adds the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 
 ## See it in action
 
