@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const alertVariants = cva("gz-alert", {
   variants: {
-    variant: { default: "", success: "gz-alert--success", info: "gz-alert--info", destructive: "gz-alert--destructive" },
+    variant: { default: "", success: "gz-alert--success", info: "gz-alert--info", warning: "gz-alert--warning", destructive: "gz-alert--destructive" },
   },
   defaultVariants: { variant: "default" },
 });

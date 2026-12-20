@@ -6,19 +6,20 @@ import { ALERT, alertHeight } from "@/spatial/alert-state";
 /** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
 
-/** The four alerts of the 2D demo, each with its own glyph. */
-const ALERTS: { variant: "default" | "success" | "info" | "destructive"; glyph: "info" | "rice" | "rain" | "close"; title: string; description?: string }[] = [
+/** The five alerts of the 2D demo, each with its own glyph. */
+const ALERTS: { variant: "default" | "success" | "info" | "warning" | "destructive"; glyph: "info" | "rice" | "rain" | "drop" | "close"; title: string; description?: string }[] = [
   { variant: "default", glyph: "info", title: "Market day tomorrow", description: "Prices for bananas go up by 10%." },
   { variant: "success", glyph: "rice", title: "Good harvest", description: "Your paddies produced 20% more grain this season." },
   { variant: "info", glyph: "rain", title: "Rain this afternoon", description: "Bring the drying rice inside before 3 pm." },
+  { variant: "warning", glyph: "drop", title: "Low water", description: "The paddies need watering before dusk." },
   { variant: "destructive", glyph: "close", title: "Couldn't save", description: "You're offline. We'll try again when you're back." },
 ];
 
-/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these four alerts. */
+/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these five alerts. */
 const CAMERA = { distance: 1.5, height: 0.55 };
 const STAND: [number, number, number] = [0, CAMERA.height, 0.01];
-/** The camera, its target and its orbit, for a stack of four alerts as the rule makes them (about 80px each). */
-const FRAME = fitStage(WIDTH, 320, { centre: STAND, distance: CAMERA.distance });
+/** The camera, its target and its orbit, for a stack of five alerts as the rule makes them (about 80px each). */
+const FRAME = fitStage(WIDTH, 400, { centre: STAND, distance: CAMERA.distance });
 
 /**
  * The stack, laid out the way the 2D demo's grid lays it out: each board as tall as its words and the rule's
@@ -55,7 +56,7 @@ function AlertStack() {
 export default function SpatialAlertDemo() {
   return (
     <SpatialDemoFrame
-      status="The notice board of the kit: its four variants, each with its glyph."
+      status="The notice board of the kit: its five variants, each with its glyph."
       camera={FRAME.camera}
       target={FRAME.target}
       orbit={FRAME.orbit}

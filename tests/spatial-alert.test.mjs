@@ -53,10 +53,10 @@ test("every variant is the rule's own --tone and --icon", () => {
   // The 2D component offers exactly these variants.
   const from = twoDee.indexOf("variant: {");
   const offered = [...twoDee.slice(from, twoDee.indexOf("}", from)).matchAll(/\b(\w+): "/g)].map(([, name]) => name);
-  assert.deepEqual(offered, ["default", "success", "info", "destructive"]);
+  assert.deepEqual(offered, ["default", "success", "info", "warning", "destructive"]);
   assert.deepEqual(ALERT_VARIANTS, offered);
   // Each --tone is the one its rule sets, and the foundation tone that names the same role is cut from it.
-  const toneOf = { default: "surface", success: "tint-success", info: "tint-info", destructive: "tint-danger" };
+  const toneOf = { default: "surface", success: "tint-success", info: "tint-info", warning: "tint-warning", destructive: "tint-danger" };
   for (const variant of ALERT_VARIANTS) {
     const selector = variant === "default" ? ".gz-alert" : `.gz-alert--${variant}`;
     assert.equal(plastic.declaration(selector, "--tone"), ALERT_TONE_WORDS[variant], `${variant} tone words`);
@@ -66,9 +66,10 @@ test("every variant is the rule's own --tone and --icon", () => {
   // The tone words read through the theme to the palette's own colours.
   assert.equal(plastic.declaration(".gz-alert--success", "--tone"), "var(--gz-tint-success)");
   assert.deepEqual(cssColor(ALERT_TONE_WORDS.success, theme), cssColor(palette.tintSuccess, theme), "the rule's tint reads to the palette's own colour");
+  assert.deepEqual(cssColor(ALERT_TONE_WORDS.warning, theme), cssColor(palette.tintWarning, theme), "and so does the warning tint");
   assert.deepEqual(cssColor(ALERT_TONE_WORDS.destructive, theme), cssColor(palette.tintDanger, theme), "and so does the danger tint");
   // And the ink each glyph is drawn in is the colour role its --icon names.
-  const roleOf = { default: "outline", success: "success", info: "info", destructive: "danger" };
+  const roleOf = { default: "outline", success: "success", info: "info", warning: "warning", destructive: "danger" };
   for (const variant of ALERT_VARIANTS) assert.equal(ALERT_ICON_ROLE[variant], roleOf[variant], `${variant} icon role`);
 });
 

@@ -596,7 +596,7 @@ const columns: ColumnDef<Plot>[] = [
     description: "An inline notice board with a glyph, a title and a line of detail.",
     examples: [{ id: "alert-demo", description: "The icons come from `@goozz-ui/icons`; the alert colours them by variant. See the [icons gallery](/docs/icons)." }],
     usage: `import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"`,
-    props: [{ name: "variant", type: '"default" | "success" | "info" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
+    props: [{ name: "variant", type: '"default" | "success" | "info" | "warning" | "destructive"', default: '"default"', description: "Tint and glyph colour." }],
   },
   {
     slug: "skeleton", title: "Skeleton", file: "skeleton", dependencies: [],
