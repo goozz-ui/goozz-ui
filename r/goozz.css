@@ -1526,6 +1526,12 @@
   .gz-dt__count { color: var(--gz-text-muted); font-variant-numeric: tabular-nums; }
   .gz-dt__pop-foot { margin-top: var(--gz-space-2); padding-top: var(--gz-space-2); border-top: 2px solid var(--gz-surface-sunken); }
 
+  .gz-dt__widths { font-size: var(--gz-font-size-sm); }
+  .gz-dt__widths summary { cursor: pointer; line-height: 44px; font-weight: 600; color: var(--gz-text-muted); }
+  .gz-dt__widths-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--gz-space-2) var(--gz-space-4); padding: var(--gz-space-1) 0 var(--gz-space-3); }
+  .gz-dt__width-item { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--gz-space-2); align-items: center; }
+  .gz-dt__width-item input[type="range"] { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--gz-primary); cursor: pointer; }
+  .gz-dt__width-val { color: var(--gz-text-muted); font-variant-numeric: tabular-nums; }
   .gz-dt__board {
     min-width: 0; overflow: hidden;
     border: var(--gz-border-thick) solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-surface);
@@ -4517,7 +4523,7 @@
   .gz-bar-chart, .gz-inbox { margin: 0; overflow-wrap: anywhere; }
   .gz-bar-chart figcaption { font-weight: var(--gz-font-weight-strong); }
   .gz-bar-chart ul, .gz-inbox ul { display: grid; gap: var(--gz-space-2); padding: 0; margin: var(--gz-space-3) 0 0; list-style: none; }
-  .gz-bar-chart li { display: grid; gap: var(--gz-space-2); align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .gz-bar-chart li { display: grid; gap: var(--gz-space-3); align-items: center; grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) minmax(0, 4.5rem); }
   .gz-bar-chart b { text-align: end; font-variant-numeric: tabular-nums; }
   .gz-bar-chart__track { position: relative; height: var(--gz-space-4); background: var(--gz-surface-sunken); border-radius: var(--gz-radius-md); box-shadow: var(--gz-shadow-well); }
   .gz-bar-chart__track i { position: absolute; height: 100%; border-radius: inherit; }
@@ -5837,9 +5843,9 @@
 
     /* Calendar and data grids */
     .gz-calendar { padding: 12px; }
-    .gz-calendar__row { grid-template-columns: repeat(7, minmax(0, 36px)); }
-    .gz-calendar__cell { height: 34px; }
-    .gz-calendar__day, .gz-calendar__nav { width: 32px; max-width: 100%; height: 32px; border-radius: 6px; }
+    .gz-calendar__row { grid-template-columns: repeat(7, minmax(0, 38px)); }
+    .gz-calendar__cell { height: 38px; }
+    .gz-calendar__day, .gz-calendar__nav { width: 34px; max-width: 100%; height: 34px; border-radius: 6px; }
     .gz-calendar__nav { margin: 0; border-color: var(--gz-business-line); }
     :scope[data-material] :is(.gz-calendar__day, .gz-calendar__nav) {
       translate: none;
@@ -5847,15 +5853,20 @@
       animation: none;
       box-shadow: none;
     }
+    .gz-calendar__day[data-outside] { color: var(--gz-text-muted); font-weight: 400; }
+    .gz-calendar__day[data-marked] { padding-bottom: 6px; line-height: 1; }
+    .gz-calendar__day[data-marked]::after { bottom: 3px; width: 4px; height: 4px; margin-left: -2px; box-shadow: none; }
+    .gz-calendar__day[data-selected][data-marked]::after { background: var(--gz-primary-text); box-shadow: none; }
     .gz-calendar__cell:is([data-in-range], [data-range-start], [data-range-end]) { background: var(--gz-business-selected); }
     .gz-calendar__day:hover:not(:disabled), .gz-calendar__nav:hover { background: var(--gz-business-hover); border-color: transparent; }
     .gz-calendar__day[data-selected]:not(:disabled) { background: var(--gz-primary); color: var(--gz-primary-text); border-color: transparent; }
     .gz-dt__toolbar .gz-button, .gz-dt__size-trigger.gz-select { margin-bottom: 0; }
+    .gz-dt__search { flex: 1 1 180px; max-width: 260px; }
     .gz-dt__search .gz-input, .gz-dt__size-trigger.gz-select { min-height: 36px; }
     .gz-dt__select-bar { border-bottom: 1px solid var(--gz-business-line); background: var(--gz-business-selected); }
     .gz-dt__pop-item:hover, .gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell { background: var(--gz-business-hover); }
     .gz-table { font-size: 14px; }
-    .gz-table__head { height: 38px; font-weight: 600; background: var(--gz-business-hover); }
+    .gz-table__head { height: 38px; font-weight: 600; background: var(--gz-surface); }
     .gz-table__cell, .gz-table--data .gz-table__cell { height: 40px; padding-block: 6px; }
     .gz-table :is(.gz-table__head, .gz-table__row, .gz-table__cell) {
       border-bottom: 1px solid var(--gz-business-line);
@@ -5942,7 +5953,9 @@
     .gz-dt__select-bar > div { min-width: 0; }
     :scope[data-density="compact"] .gz-table--data .gz-table__cell { height: 34px; padding-block: 4px; }
     .gz-business-summary .gz-table { table-layout: fixed; width: 100%; }
-    .gz-business-summary .gz-table :is(th,td):nth-child(n+3),
+    .gz-business-summary .gz-table :is(th,td):first-child { width: 44px; }
+    .gz-business-summary .gz-table :is(th,td):last-child { width: 84px; }
+    .gz-business-summary .gz-table :is(th,td):nth-child(n+3):not(:last-child),
     .gz-business-summary .gz-dt__toolbar .gz-dt__action { display: none; }
     .gz-business-summary .gz-table__cell { white-space: normal; overflow-wrap: anywhere; }
     .gz-business-summary .gz-dt__state { flex-wrap: wrap; white-space: normal; padding-inline: 4px; }

@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.34 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.35 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI [v0.33.0](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI [v0.33.1](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -9715,21 +9715,23 @@ export function DataTable<T extends RowData>({
           </DropdownMenu>
         </div>
 
-        {resizable && <details>
-          <summary style={{cursor:"pointer",lineHeight:"44px"}}>Column widths</summary>
-          {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
-            const min = Math.max(1, c.columnDef.minSize ?? 20);
-            const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
-            return <label key={c.id} style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
-              {meta(c).title ?? c.id}
-              <input type="range" min={min} max={max} value={c.getSize()} style={{minHeight:44}}
-                aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
-                  const size=e.currentTarget.valueAsNumber;
-                  table.setColumnSizing(current=>({...current,[c.id]:size}));
-                }}/>
-              {c.getSize()} px
-            </label>;
-          })}
+        {resizable && <details className="gz-dt__widths">
+          <summary>Column widths</summary>
+          <div className="gz-dt__widths-grid">
+            {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
+              const min = Math.max(1, c.columnDef.minSize ?? 20);
+              const max = Math.max(min, Math.min(c.columnDef.maxSize ?? 800, Math.max(800, c.columnDef.size ?? 0)));
+              return <label key={c.id} className="gz-dt__width-item">
+                <span>{meta(c).title ?? c.id}</span>
+                <span className="gz-dt__width-val">{c.getSize()} px</span>
+                <input type="range" min={min} max={max} value={c.getSize()}
+                  aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                    const size=e.currentTarget.valueAsNumber;
+                    table.setColumnSizing(current=>({...current,[c.id]:size}));
+                  }}/>
+              </label>;
+            })}
+          </div>
           <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
         </details>}
         <div className="gz-dt__board">
@@ -9741,7 +9743,7 @@ export function DataTable<T extends RowData>({
             </div>
           )}
           <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
-            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize()} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
+            <table className="gz-table gz-table--data" style={resizable ? {tableLayout:"fixed", width:table.getTotalSize(), minWidth:"100%"} : undefined} aria-label={label} aria-rowcount={height ? rows.length + 1 : undefined} aria-busy={status === "loading" || undefined}>
               {resizable && <colgroup>{table.getVisibleLeafColumns().map(c=><col key={c.id} style={{width:c.getSize()}}/>)}</colgroup>}
               <thead className="gz-table__header">
                 {table.getHeaderGroups().map((hg) => (
