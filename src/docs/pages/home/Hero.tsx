@@ -3,11 +3,12 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StageLoading } from "../../site/StageLoading";
-import { components, example, NPM_URL, VERSION } from "../../content";
+import { components, example } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link, withBase } from "../../site/router";
 import { ICON_COUNT } from "./icon-count";
 import { MATERIALS, readyMaterials } from "./materials-data";
+import { Version } from "../../site/Version";
 
 /** The Paper video (video/, GoozzPaper): muted autoplay loop with a sound toggle; a still poster under reduced motion. */
 function HeroVideo() {
@@ -75,7 +76,7 @@ export function Hero() {
           <Button asChild size="lg"><Link to="/playground"><NavIcon name="Play"/>Play with Goozz</Link></Button>
           <Button asChild size="lg" variant="outline"><a href="#install-with-ai"><NavIcon name="Sparkles"/>Install with AI</a></Button>
         </div>
-        <p className="home-meta"><a href={NPM_URL} rel="noopener">v{VERSION}</a> · Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · <Link to="/docs/icons">{ICON_COUNT} icons</Link> · 3D / VR / AR</p>
+        <p className="home-meta"><Version inline /> · Free &amp; MIT · {components.length} components · {ready} · {palettes.length} palettes · <Link to="/docs/icons">{ICON_COUNT} icons</Link> · 3D / VR / AR</p>
         <a ref={badge} data-ready={badgeReady} className="home-ph" href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank" rel="noopener noreferrer" aria-label="Goozz UI on Product Hunt">
           {!badgeReady && <span className="ph-fallback"><b>P</b>Goozz UI on Product Hunt</span>}
           <img className="home-ph__light" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width={250} height={54} onLoad={checkBadge} />

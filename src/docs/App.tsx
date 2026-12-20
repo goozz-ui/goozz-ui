@@ -2,7 +2,7 @@ import { NavIcon } from "./site/nav-icons";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { FONT_FAMILIES } from "./fonts";
-import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, products, NPM_URL, VERSION, SITE, SPATIAL_COMPONENTS } from "./content";
+import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, products, SITE, SPATIAL_COMPONENTS } from "./content";
 import { StageLoading } from "./site/StageLoading";
 import { PaperRuntime } from "./site/PaperRuntime";
 
@@ -43,6 +43,7 @@ import { Link, RouterProvider, useRouter, withBase } from "./site/router";
 import { setPalette } from "./site/palette";
 import { lockScroll } from "./site/scroll-lock";
 import { isPlayPath } from "../play/config";
+import { Version } from "./site/Version";
 
 /** The width at and under which the sidebar is a drawer behind the menu button (docs.css, @media (max-width: 900px)). */
 const DRAWER_QUERY = "(max-width: 900px)";
@@ -116,7 +117,7 @@ function ProductHeader({path}: {path:string}) {
       if ((event.target as Element).closest("a")) setOpen(false);
     }}>
       <Link to="/" className="site-logo"><img src={withBase("/logo.svg")} alt="" width={32} height={32}/>Goozz</Link>
-      <a className="site-version" href={NPM_URL} title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
+      <Version />
       <button className="kit-toggle" ref={toggle} aria-label={open?"Close menu":"Open menu"} aria-controls="kit-links" aria-expanded={open} onClick={event=>{event.currentTarget.focus();setOpen(!open)}}>
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d={open?"M5 5L19 19M19 5L5 19":"M3 6H21M3 12H21M3 18H21"} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
       </button>
