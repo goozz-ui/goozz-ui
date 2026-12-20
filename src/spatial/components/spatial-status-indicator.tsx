@@ -6,6 +6,7 @@
 // pending status spins (gz-spin). To assistive technology it is a status on its SpatialA11yMirror: read, not
 // worked. Under Liquid Glass the pill is a strip of tinted glass.
 import * as React from "react";
+import type { Group } from "three";
 import { cssGradient, cssOuterShadows, withVars } from "../css";
 import { useOptionalSpatialContext } from "../input";
 import { spatialAccent, type GoozzSpatialMaterial } from "../material";
@@ -21,6 +22,8 @@ import { useKitAnimation } from "../use-motion";
 export type SpatialStatusIndicatorProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The indicator's root group. */
+  ref?: React.Ref<Group>;
   /** What the indicator is of: the lamp's shape and colour and the label it reads when none is given. */
   status: StatusKind;
   /** The words beside the lamp. Left out, the status's own name ("Online", "Idle", …). */
@@ -106,6 +109,7 @@ function LampPlanes({ lampBox, ringBox, spinBox, plane, ring, spin, paintLamp, p
  */
 function SpatialStatusIndicator({
   id,
+  ref,
   status,
   label,
   variant = "pill",
@@ -204,7 +208,7 @@ function SpatialStatusIndicator({
   const placed = useSpatialPlacement(box, lift, position, px(1));
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: text }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: text }}>
       <SpatialSurface
         size={[faceWidth * px(1), faceHeight * px(1)]}
         tone="surface"

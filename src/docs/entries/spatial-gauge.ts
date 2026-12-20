@@ -57,6 +57,7 @@ const zones: GaugeZone[] = [
     { name: "position / rotation", type: "[number, number, number]", default: "[0, 0, 0]", description: "3D position and Euler rotation of the dial housing." },
     { name: "radius", type: "number", default: "0.24", description: "Outer dial radius in scene units (meters)." },
     { name: "id", type: "string", default: "auto", description: "Stable id registered with SpatialA11yMirror as a `role=\"meter\"` element." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Shares the `GaugeZone` type with the 2D `Gauge` component so your 2D HUD and 3D machine dials use one threshold configuration.",

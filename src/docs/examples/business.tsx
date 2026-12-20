@@ -18,7 +18,7 @@ export function Revenue() {
     <Inline>{reports.map((r,i)=><Button key={r.quarter} size="sm" variant={quarter===i?"default":"outline"}
       aria-pressed={quarter===i} onClick={()=>{setQuarter(i);setMonth(null)}}>{r.quarter}</Button>)}</Inline>
     <span>Revenue · sample data</span>
-    <output style={{fontSize:"2rem"}}><MotionNumber value={data.reduce((sum,n)=>sum+n.value,0)} format={n=>"$"+Math.round(n)+",000"}/></output>
+    <output style={{fontSize:"2rem"}}><MotionNumber value={data.reduce((sum,n)=>sum+n.value,0)} formatValue={n=>"$"+Math.round(n)+",000"}/></output>
     <Chart label="Monthly revenue" data={data} formatValue={n=>"$"+n+"k"}/>
     <Inline aria-label="Revenue breakdown">{data.map((d,i)=>
       <Button key={d.label} size="sm" variant="outline" aria-pressed={month===i}

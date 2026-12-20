@@ -8,7 +8,7 @@ export type StatusIndicatorProps = React.ComponentProps<"span"> & {
   status: StatusKind;
   label?: React.ReactNode;
   variant?: "pill" | "inline" | "dot";
-  /** Disable subtle ambient pulse even on active statuses. */
+  /** Overrides the ambient pulse. `true` always pulses, `false` never does. Default: follows `status` (online, pending, warning and error pulse). */
   pulse?: boolean;
   /** Optional entity id to highlight when matching SelectionProvider. */
   entityId?: string;

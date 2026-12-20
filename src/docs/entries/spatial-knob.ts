@@ -31,7 +31,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@goozz-ui/ui/sp
 </SpatialProvider>`,
   props: [
     { name: "label", type: "string", default: "", description: "The accessible name of the dial and the words beneath it. Left out, the dial reads as \"Rotary knob\" and shows no words." },
-    { name: "ariaLabel", type: "string", default: "", description: "The name the dial reads as, when it is not the label shown beneath it." },
+    { name: "aria-label", type: "string", default: "", description: "The name the dial reads as, when it is not the label shown beneath it." },
     { name: "value / defaultValue", type: "number", default: "min", description: "Controlled or uncontrolled dial value, snapped onto a step of its range as the 2D knob holds it." },
     { name: "min / max / step", type: "number", default: "0 / 100 / 1", description: "Scale bounds and snap increment." },
     { name: "onValueChange / onValueCommit", type: "(value: number) => void", default: "", description: "Live callback while the dial turns, and the value a drag, a wheel step or a key step lands on." },
@@ -46,6 +46,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@goozz-ui/ui/sp
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
     { name: "box / lift", type: "SpatialBox / number", default: "", description: "Where the knob stands in the frame around it (useSpatialFrame), in design px, as long and as tall as the box, centred in it; and how far it stands off the face it is on." },
     { name: "id", type: "string", default: "auto", description: "Stable id for SpatialA11yMirror." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Built from the same numbers as the 2D `.gz-knob` (knob-state.ts, the foundation's own table): a dial of 68, 86 or 108px whose ring is read in the 100-unit viewBox the 2D one draws — a track and an arc 7 wide at 42, ticks 2 wide from 46 out to 49, the arc left out under 0.2% of the range. The cap is 64% of the dial on a 5px wall inside a 3px outline band, with the bevel's flat 4px lip under it.",
