@@ -6,7 +6,7 @@ Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller
 
 [Try 3D Kit](https://www.goozz.io/3d-kit/#try)[Read the docs](https://www.goozz.io/docs/spatial/)
 
-![Pump Station controls in a 3D scene](https://www.goozz.io/play/art/pump-station-hero@2x.webp)
+Live demo
 
 ## Operate the Pump Station.
 
@@ -28,7 +28,15 @@ One input model drives Desktop 3D, VR controller rays and AR placement, with key
 
 [Try VR and AR modes](https://www.goozz.io/demos/pump-station/)
 
+3D / WebXR Builder
+
 ## Spatial Studio
+
+Assemble a spatial panel, test controller rays or tabletop AR, and export ready-to-run React Three Fiber code.
+
+Next step
+
+## Ready to build with 3D Kit?
 
 [Install Spatial](https://www.goozz.io/docs/installation/#spatial)[Explore the showcase](https://www.goozz.io/showcase/)
 

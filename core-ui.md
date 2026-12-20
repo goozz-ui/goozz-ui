@@ -6,7 +6,7 @@ Build an app from a single button to a complete workspace. Give forms, tables an
 
 [Try Core UI](https://www.goozz.io/core-ui/#try)[Read the docs](https://www.goozz.io/docs/installation/)
 
-![Goozz controls in the Paper material](https://www.goozz.io/media/goozz-ui-paper.jpg)
+Live demo
 
 ## Try a settings panel and a sortable table.
 
@@ -48,6 +48,10 @@ npm install @goozz-ui/icons
 - import { House, Heart } from "lucide-react";
 + import { House, Heart } from "@goozz-ui/icons";
 ```
+
+Next step
+
+## Ready to build with Core UI?
 
 [Design a theme](https://www.goozz.io/docs/studio/)[Explore the showcase](https://www.goozz.io/showcase/)
 

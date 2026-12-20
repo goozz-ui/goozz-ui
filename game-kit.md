@@ -6,7 +6,7 @@ Give players a backpack, a map and a reason to come back. Connect quests, reward
 
 [Try Game Kit](https://www.goozz.io/game-kit/#try)[Read the docs](https://www.goozz.io/docs/game-ui/)
 
-![Tiny Farm game artwork](https://www.goozz.io/play/art/tiny-farm-hero@2x.webp)
+Live demo
 
 ## Explore the village HUD.
 
@@ -341,6 +341,10 @@ Mount 1,000 inventory slots and 100 damage numbers for 60 frames. Keep this tab 
 Record device, browser version, input method and observed result for each run. Browser emulation cannot confirm physical feedback.
 
 [Game Kit reference →](https://www.goozz.io/docs/game-ui/)
+
+Next step
+
+## Ready to build with Game Kit?
 
 [Play Tiny Farm](https://www.goozz.io/demos/tiny-farm/)[Explore the showcase](https://www.goozz.io/showcase/)
 

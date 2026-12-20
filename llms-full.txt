@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.27 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.29 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -263,95 +263,185 @@ Docs: https://www.goozz.io/docs/migration/
 
 ## Fundamentals
 
-Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare the samples.
+Design system foundations
+
+Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare every specimen live.
 
 ### Colour
 
-Pair each fill with its text role. For ordinary copy use --gz-text on --gz-surface. Explore the [palettes](https://www.goozz.io/docs/palettes/).
+Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all five themes in [Palettes](https://www.goozz.io/docs/palettes/).
 
-primarysecondarysuccessinforewarddanger
+**primary**: Aa
+
+`--gz-primary`Main actions & focus
+
+**secondary**: Aa
+
+`--gz-secondary`Supporting surfaces
+
+**success**: Aa
+
+`--gz-success`Confirmations & live
+
+**info**: Aa
+
+`--gz-info`Neutral highlights
+
+**reward**: Aa
+
+`--gz-reward`Milestones & boosts
+
+**danger**: Aa
+
+`--gz-danger`Destructive actions
 
 ### Typography
 
-Use the text family for body copy and the display family for titles. Keep paragraphs at sm or larger.
+Use the text family for body copy and the display family for titles of 24px and up. Keep paragraphs at `sm` (14px) or larger.
 
-xl · Greenhouselg · Greenhousemd · Greenhousesm · Greenhouse
+`font-size-xl`Display · Section & card headings
+
+Greenhouse — tactile surfaces
+
+`font-size-lg`Text · Lead lines & dialog titles
+
+Greenhouse — subheadings and callouts
+
+`font-size-md`Text · Default body size
+
+Greenhouse — comfortable body copy across forms and docs
+
+`font-size-sm`Text · Dense controls & captions
+
+Greenhouse — compact labels, metadata and table cells
 
 ### Spacing
 
-Start with 2 between related controls, 4 between cards and 6 between sections. Gap numbers select spacing tokens.
+Start with `2` between related controls, `4` between cards and `6` between sections. Layout gap numbers map directly to these tokens.
 
-14px
+`space-1`4px
 
-28px
+`space-2`8px
 
-312px
+`space-3`12px
 
-416px
+`space-4`16px
 
-520px
+`space-5`20px
 
-624px
+`space-6`24px
 
-832px
+`space-8`32px
 
-1040px
+`space-10`40px
 
-1248px
+`space-12`48px
 
 ### Radius
 
-Use md for controls, lg for cards and xl for dialogs. Reserve full for pills and circular controls.
+Use `md` for controls, `lg` for cards and `xl` for dialogs. Reserve `full` for pills and circular controls.
 
-smmdlgxlfull
+**sm**: 8px
+
+**md**: 12px
+
+**lg**: 16px
+
+**xl**: 22px
+
+**full**: 999px
 
 ### Elevation
 
-Use the depth scale for a solid edge. Keep the shadow on the surface below it. Materials can change how depth is drawn.
+Use the depth scale for a solid tactile edge. Keep the shadow anchored to the surface below it; materials adapt how depth is rendered.
 
-presslift-smliftlift-hover
+Pressed`depth-press`Active button depth
+
+Subtle`depth-lift-sm`Chips & compact pills
+
+Default`depth-lift`Buttons & resting cards
+
+Hover`depth-lift-hover`Lifted interactive state
 
 ### Motion
 
-Press and hold to compare rest and active states. Use fast for hover, base for state changes and slow for larger transitions. Tune profiles and export presets in [Motion Studio](https://www.goozz.io/docs/motion/#studio).
+Press and hold to feel rest vs active states. Tune timing profiles and export presets in [Motion Studio](https://www.goozz.io/docs/motion/#studio).
+
+Compare rest, hover and press depth
+
+`instant`**80 ms**: Press feedback
+
+`fast`**140 ms**: Hover & focus
+
+`base`**220 ms**: Toggles & tabs
+
+`slow`**360 ms**: Dialogs & sheets
 
 ### 2D layout
 
-Center a page with Container. Stack sections vertically, wrap actions in Inline and let Grid fit columns to the available width.
+Center a page with `Container`. Stack sections vertically with `Stack`, wrap actions in `Inline` and let `Grid` fit columns to available width.
 
-[Layout examples and API](https://www.goozz.io/docs/components/layout/)[All design tokens](https://www.goozz.io/docs/tokens/)
+[**Layout examples & API**: Container, Stack, Inline and Grid primitives](https://www.goozz.io/docs/components/layout/)[**All design tokens**: Every radius, space, depth, type and motion variable](https://www.goozz.io/docs/tokens/)
 
 ### API conventions
 
-Props follow the same rules in 2D and in Goozz Spatial. Where a component differs, its page says so.
+Props follow consistent rules across 2D and Goozz Spatial. Where a component differs, its docs page states the exception.
 
-- **Refs.** 2D components pass `ref` to their root element (React 19). Spatial components that stand in the scene take `ref` to their root `THREE.Group`; overlays on a SpatialLayer and compound parts do not.
-- **Controlled state.** `value` / `defaultValue` / `onValueChange`; `open` / `defaultOpen` / `onOpenChange(open)`; selection is `selectedId` / `defaultSelectedId` / `onSelect(entity | null)`. `onSelect` only reports a change of selection; pressing an item without selecting it is `onActivate` or a verb such as `onBuy`.
-- **Exceptions that stay.** Inventory selects by slot, so `selectedIndex`. SeasonCalendar selects a day number, so `selectedDay`. CharacterInfo selects an equipment slot (`selectedEquipment`, `onEquipmentSelect`). PerkPicker is a form value (`value` / `onValueChange`). GameMenu `values` is controlled only: your app persists settings. Calendar `disabled` is a predicate `(day) => boolean` (react-day-picker). DataTable keeps `enableSelection` and `onRowClick` (TanStack naming).
-- **Busy and error.** `pending` means an action is in flight; `loading` (Leaderboard) means the data is not there yet and draws skeleton rows. `error` is `boolean | string`; a string becomes the tooltip.
-- **Sizes and tones.** `size` is `"sm" | "md" | "lg"` (`"default"` is accepted as `"md"` on Button, Avatar and Progress). Pixel sizes are named for what they size (`slotSize`); CharacterPortrait, MiniMap and Crosshair keep a pixel `size`, and so does SpatialCharacterPortrait. `variant` picks the skin and `"destructive"` is the danger skin; `tone` picks a colour role and `"danger"` is its danger value (ComboCounter and CharacterStatus accept both). `isActive` on PaginationLink stays for shadcn parity. `kind`, `effect` and `layout` (SpeedLines, SceneWeather, SceneTransition, RewardChip) name a motion or particle type, not a skin.
-- **Strings.** Translatable text goes in `labels` (`Partial<XLabels>`); `title` and `emptyText` are content. `label` is visible text (Knob, Gauge, GrowthTimer, ComboCounter); an accessible name without visible text is `aria-label`. In Spatial, `label` is the name the screen-reader mirror reads.
-- **Formatters.** `format<Thing>(value, ...)`. GameMenu `formatValue(setting, value)` keeps its argument order.
-- **Events in Spatial.** Spatial uses `onPress` and `onRowPress` where 2D uses `onClick` and `onRowClick`. SpatialPurchaseDialog `error` is a string (it is painted on the canvas); the 2D one takes a ReactNode.
-- **Internal helper.** `PortalTheme` carries the material and palette into Radix overlays. It is importable but not part of the stable surface.
+#### Refs
+
+2D components pass `ref` to their root element (React 19). Spatial components in a scene pass `ref` to their root `THREE.Group`; overlays on a SpatialLayer and compound parts do not.
+
+#### Controlled state
+
+`value` / `defaultValue` / `onValueChange`; `open` / `defaultOpen` / `onOpenChange(open)`; selection uses `selectedId` / `defaultSelectedId` / `onSelect(entity | null)`. Pressing without selecting uses `onActivate` or a verb such as `onBuy`.
+
+#### Busy & error
+
+`pending` means an action is in flight; `loading` (Leaderboard) draws skeleton rows. `error` is `boolean | string`; a string becomes the tooltip.
+
+#### Sizes & tones
+
+`size` is `"sm" | "md" | "lg"` (`"default"` aliases `"md"` on Button, Avatar and Progress). `variant` picks the skin (`"destructive"`) and `tone` picks a colour role (`"danger"`). `kind`, `effect` and `layout` name motion or particle types.
+
+#### Strings & i18n
+
+Translatable text lives in `labels` (`Partial<XLabels>`); `title` and `emptyText` are content. `label` is visible text (and screen-reader mirror text in Spatial); icon-only controls take `aria-label`.
+
+#### Formatters & Spatial events
+
+Formatters follow `format<Thing>(value, ...)` (`GameMenu.formatValue(setting, value)` keeps its order). Spatial uses `onPress` / `onRowPress` where 2D uses `onClick` / `onRowClick`. `SpatialPurchaseDialog.error` takes a string (painted on canvas).
+
+#### Kept exceptions
+
+`Inventory` (`selectedIndex`), `SeasonCalendar` (`selectedDay`), `CharacterInfo` (`selectedEquipment`), `PerkPicker` (`value`), `GameMenu.values` (controlled), `Calendar.disabled` (predicate), `DataTable` (`enableSelection`, `onRowClick`), `PaginationLink.isActive`, and internal `PortalTheme`.
 
 Docs: https://www.goozz.io/docs/fundamentals/
 
 ## Goozz Studio
 
-Choose a starter, tune the theme and export a working React component. Each starter keeps its edits until you reload.
+Interactive theme & component builder
+
+Choose a starter, tune palette, material and layout tokens, arrange blocks and export a working React component.
 
 ### Templates
 
+Each starter keeps its edits until reload
+
+### Live preview
+
+villageplasticFill
+
 ### Theme builder
 
-PaletteMaterialPrimary · #B04A2CRadius · 12pxSpacing · 16pxPreview width
+Controls update the preview and exported CSS live
 
-Compact Reduce motion Sound Haptics
+PaletteMaterialPrimary `#B04A2C`#B04A2CPreview widthRadius `12px`Spacing `16px`
+
+CompactReduce motionSoundHaptics
 
 ### Compose
 
-Click a control to append it or drag it onto a row. Use the arrows to change the order.
+Click to append or drag a control onto a row
 
 Badge
 
@@ -359,13 +449,15 @@ Card
 
 Button
 
-### Live preview
-
 ### Typography, elevation and motion
 
-Body type · 16pxElevationTransition · 220ms
+Fine-tune base scale overrides
+
+Body type `16px`ElevationTransition `220ms`
 
 ### Export
+
+[Open Motion Studio →](https://www.goozz.io/docs/motion/#studio)
 
 [App.tsx](data:text/plain;charset=utf-8,import%20%7B%20useState%2C%20type%20CSSProperties%20%7D%20from%20%22react%22%3B%0Aimport%20%7B%20GoozzProvider%2C%20Stack%2C%20Button%2C%20Card%2C%20Badge%2C%20Input%20%7D%20from%20%22%40goozz-ui%2Fui%22%3B%0Aimport%20%22%40goozz-ui%2Fui%2Fstyles.css%22%3B%0Aimport%20%22%40goozz-ui%2Fui%2Fpaper.css%22%3B%0A%0Aexport%20default%20function%20App()%20%7B%0A%20%20const%20%5Bitems%2C%20setItems%5D%20%3D%20useState%3Cstring%5B%5D%3E(%5B%5D)%3B%0A%20%20function%20add(form%3A%20HTMLFormElement)%20%7B%0A%20%20%20%20const%20entry%20%3D%20%221%22%3B%0A%20%20%20%20if%20(entry)%20setItems(%5B...items%2C%20entry%5D)%3B%0A%20%20%20%20form.reset()%3B%0A%20%20%7D%0A%20%20return%20%3CGoozzProvider%20%7B...%7B%22palette%22%3A%22village%22%2C%22material%22%3A%22plastic%22%2C%22density%22%3A%22comfortable%22%2C%22motion%22%3A%22system%22%2C%22sound%22%3Afalse%2C%22haptics%22%3Afalse%2C%22gamepad%22%3Atrue%7D%20as%20const%7D%20style%3D%7B%7B%22--gz-primary%22%3A%22%23B04A2C%22%2C%22--gz-primary-text%22%3A%22%23ffffff%22%2C%22--gz-radius-md%22%3A%2212px%22%2C%22--gz-space-4%22%3A%2216px%22%7D%20as%20CSSProperties%7D%3E%0A%20%20%20%20%3CStack%20asChild%3E%3Cform%20onSubmit%3D%7Bevent%20%3D%3E%20%7B%20event.preventDefault()%3B%20add(event.currentTarget)%3B%20%7D%7D%3E%0A%20%20%20%20%20%20%3CBadge%3E%7B%22Spring%20market%22%7D%3C%2FBadge%3E%0A%20%20%20%20%20%20%3CCard%3E%7B%22Carrot%20seeds%20%C2%B7%2020%20coins%22%7D%3C%2FCard%3E%0A%20%20%20%20%20%20%3CButton%20type%3D%22submit%22%3E%7B%22Add%20to%20basket%22%7D%3C%2FButton%3E%0A%20%20%20%20%20%20%3Coutput%3EBasket%3A%20%7Bitems.length%7D%3C%2Foutput%3E%0A%20%20%20%20%3C%2Fform%3E%3C%2FStack%3E%0A%20%20%3C%2FGoozzProvider%3E%3B%0A%7D)[theme.css](data:text/plain;charset=utf-8,.my-theme%20%7B%0A%20%20--gz-primary%3A%20%23B04A2C%3B%0A%20%20--gz-primary-text%3A%20%23ffffff%3B%0A%20%20--gz-radius-md%3A%2012px%3B%0A%20%20--gz-space-4%3A%2016px%3B%0A%7D)[theme.ts](data:text/plain;charset=utf-8,export%20const%20theme%20%3D%20%7B%0A%20%20%22palette%22%3A%20%22village%22%2C%0A%20%20%22material%22%3A%20%22plastic%22%2C%0A%20%20%22density%22%3A%20%22comfortable%22%2C%0A%20%20%22motion%22%3A%20%22system%22%2C%0A%20%20%22sound%22%3A%20false%2C%0A%20%20%22haptics%22%3A%20false%2C%0A%20%20%22gamepad%22%3A%20true%2C%0A%20%20%22vars%22%3A%20%7B%0A%20%20%20%20%22--gz-primary%22%3A%20%22%23B04A2C%22%2C%0A%20%20%20%20%22--gz-primary-text%22%3A%20%22%23ffffff%22%2C%0A%20%20%20%20%22--gz-radius-md%22%3A%20%2212px%22%2C%0A%20%20%20%20%22--gz-space-4%22%3A%20%2216px%22%0A%20%20%7D%0A%7D%20as%20const%3B%0A)[theme.json](data:text/plain;charset=utf-8,%7B%0A%20%20%22palette%22%3A%20%22village%22%2C%0A%20%20%22material%22%3A%20%22plastic%22%2C%0A%20%20%22density%22%3A%20%22comfortable%22%2C%0A%20%20%22motion%22%3A%20%22system%22%2C%0A%20%20%22sound%22%3A%20false%2C%0A%20%20%22haptics%22%3A%20false%2C%0A%20%20%22gamepad%22%3A%20true%2C%0A%20%20%22vars%22%3A%20%7B%0A%20%20%20%20%22--gz-primary%22%3A%20%22%23B04A2C%22%2C%0A%20%20%20%20%22--gz-primary-text%22%3A%20%22%23ffffff%22%2C%0A%20%20%20%20%22--gz-radius-md%22%3A%20%2212px%22%2C%0A%20%20%20%20%22--gz-space-4%22%3A%20%2216px%22%0A%20%20%7D%0A%7D)
 
@@ -406,21 +498,35 @@ theme.css:
 }
 ```
 
-[Open Motion Studio](https://www.goozz.io/docs/motion/#studio)
-
 Docs: https://www.goozz.io/docs/studio/
 
 ## Benchmarks
 
-Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test. [Measure motion by profile](https://www.goozz.io/docs/motion/#studio).
+Reproducible performance suite
+
+Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
 ### Rendering on v0.31.0
 
 Ready
 
-**500 buttons · median mount time**
+#### 500 buttons · median mount time
 
-**All component timings**
+Lower is faster · synchronous React mount
+
+plastic13.2 ms
+
+glass12.6 ms
+
+paper12.3 ms
+
+business13.5 ms
+
+**60 FPS**: during button transform
+
+**0 / 60**: frames over 25 ms
+
+**All component timings (36 rows)**
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
@@ -463,54 +569,56 @@ Ready
 
 ### Business grids
 
-On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory. The scroll measurement ends when the final row enters the DOM.
+On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1000 records · 7.3 ms mount · 29.8 ms scroll · 21 DOM rows
+1,000 records**7.3 ms**: mount · 29.8 ms scroll · 21 DOM rows
 
-10000 records · 17.1 ms mount · 18.5 ms scroll · 21 DOM rows
+10,000 records**17.1 ms**: mount · 18.5 ms scroll · 21 DOM rows
 
-100000 records · 172.2 ms mount · 17.6 ms scroll · 21 DOM rows
+100,000 records**172.2 ms**: mount · 17.6 ms scroll · 21 DOM rows
 
 ### Release history
 
-[Download JSON](https://www.goozz.io/benchmarks/0.31.0.json) · 2026-12-20
+2026-12-20[JSON](https://www.goozz.io/benchmarks/0.31.0.json)
 
-[Download JSON](https://www.goozz.io/benchmarks/0.30.0.json) · 2026-12-20
+2026-12-20[JSON](https://www.goozz.io/benchmarks/0.30.0.json)
 
 gumpbox-dev · darwin · arm64 · Apple M3 Max (Virtual) · Chromium 161.0.8219.4 · 1280×900 headless
 
-| Bytes | Minified | Gzip | Brotli |
+Accessibility & keyboard**0 violations**: Keyboard activation: passed
+
+Server render (100 buttons)**1.21 ms**: Median of 7 warm runs
+
+Heap delta after GC**356.5 kB**: Single run · not leak proof
+
+WebGL spatial**55 ms**: 57 draw calls · 44340 tris
+
+#### Bundle sizes
+
+| Asset | Minified | Gzip | Brotli |
 |---|---|---|---|
-| Button | 48470 | 13101 | 11165 |
-| Card | 41437 | 10507 | 9039 |
-| Input | 41463 | 10518 | 9030 |
-| Knob | 46835 | 12560 | 10757 |
-| All | 852453 | 221564 | 176402 |
-| Styles | 411734 | 61404 | 47780 |
+| `Button` | 47.3 kB | 12.8 kB | 10.9 kB |
+| `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
+| `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
+| `Knob` | 45.7 kB | 12.3 kB | 10.5 kB |
+| `All` | 832.5 kB | 216.4 kB | 172.3 kB |
+| `Styles` | 402.1 kB | 60.0 kB | 46.7 kB |
 
 #### Interaction to next animation callback
 
-Hover · 17.2 ms
+Hover**17.2 ms**
 
-Click · 15.6 ms
+Click**15.6 ms**
 
-Input · 9.7 ms
+Input**9.7 ms**
 
-Drag · 11.4 ms
-
-Retained heap change after forced GC · 365032 bytes. A single change cannot establish a leak.
-
-Keyboard activation · passed · 0 axe violations in the test controls.
-
-Server render · 1.21 ms for 100 buttons, median of seven warm runs.
-
-WebGL · 57 draw calls · 44340 triangles · 55 ms per frame
+Drag**11.4 ms**
 
 ### Method
 
-After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px. This excludes paint. Paper uses its CSS skin. Frame intervals above 25 ms are a proxy for missed frames at 60 Hz.
+After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper uses its CSS skin. Frame intervals above 25 ms proxy missed frames at 60 Hz.
 
-Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only. Headless WebGL is not a headset measurement.
+Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only.
 
 #### Interaction samples
 

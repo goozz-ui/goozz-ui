@@ -1,14 +1,30 @@
 # Benchmarks
 
-Compare the same controls across four materials. Local runs stay in this browser. Keep this tab visible during the test. [Measure motion by profile](https://www.goozz.io/docs/motion/#studio).
+Reproducible performance suite
+
+Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
 ## Rendering on v0.31.0
 
 Ready
 
-**500 buttons · median mount time**
+### 500 buttons · median mount time
 
-**All component timings**
+Lower is faster · synchronous React mount
+
+plastic13.2 ms
+
+glass12.6 ms
+
+paper12.3 ms
+
+business13.5 ms
+
+**60 FPS**: during button transform
+
+**0 / 60**: frames over 25 ms
+
+**All component timings (36 rows)**
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
@@ -51,54 +67,56 @@ Ready
 
 ## Business grids
 
-On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory. The scroll measurement ends when the final row enters the DOM.
+On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1000 records · 7.3 ms mount · 29.8 ms scroll · 21 DOM rows
+1,000 records**7.3 ms**: mount · 29.8 ms scroll · 21 DOM rows
 
-10000 records · 17.1 ms mount · 18.5 ms scroll · 21 DOM rows
+10,000 records**17.1 ms**: mount · 18.5 ms scroll · 21 DOM rows
 
-100000 records · 172.2 ms mount · 17.6 ms scroll · 21 DOM rows
+100,000 records**172.2 ms**: mount · 17.6 ms scroll · 21 DOM rows
 
 ## Release history
 
-[Download JSON](https://www.goozz.io/benchmarks/0.31.0.json) · 2026-12-20
+2026-12-20[JSON](https://www.goozz.io/benchmarks/0.31.0.json)
 
-[Download JSON](https://www.goozz.io/benchmarks/0.30.0.json) · 2026-12-20
+2026-12-20[JSON](https://www.goozz.io/benchmarks/0.30.0.json)
 
 gumpbox-dev · darwin · arm64 · Apple M3 Max (Virtual) · Chromium 161.0.8219.4 · 1280×900 headless
 
-| Bytes | Minified | Gzip | Brotli |
+Accessibility & keyboard**0 violations**: Keyboard activation: passed
+
+Server render (100 buttons)**1.21 ms**: Median of 7 warm runs
+
+Heap delta after GC**356.5 kB**: Single run · not leak proof
+
+WebGL spatial**55 ms**: 57 draw calls · 44340 tris
+
+### Bundle sizes
+
+| Asset | Minified | Gzip | Brotli |
 |---|---|---|---|
-| Button | 48470 | 13101 | 11165 |
-| Card | 41437 | 10507 | 9039 |
-| Input | 41463 | 10518 | 9030 |
-| Knob | 46835 | 12560 | 10757 |
-| All | 852453 | 221564 | 176402 |
-| Styles | 411734 | 61404 | 47780 |
+| `Button` | 47.3 kB | 12.8 kB | 10.9 kB |
+| `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
+| `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
+| `Knob` | 45.7 kB | 12.3 kB | 10.5 kB |
+| `All` | 832.5 kB | 216.4 kB | 172.3 kB |
+| `Styles` | 402.1 kB | 60.0 kB | 46.7 kB |
 
 ### Interaction to next animation callback
 
-Hover · 17.2 ms
+Hover**17.2 ms**
 
-Click · 15.6 ms
+Click**15.6 ms**
 
-Input · 9.7 ms
+Input**9.7 ms**
 
-Drag · 11.4 ms
-
-Retained heap change after forced GC · 365032 bytes. A single change cannot establish a leak.
-
-Keyboard activation · passed · 0 axe violations in the test controls.
-
-Server render · 1.21 ms for 100 buttons, median of seven warm runs.
-
-WebGL · 57 draw calls · 44340 triangles · 55 ms per frame
+Drag**11.4 ms**
 
 ## Method
 
-After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px. This excludes paint. Paper uses its CSS skin. Frame intervals above 25 ms are a proxy for missed frames at 60 Hz.
+After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper uses its CSS skin. Frame intervals above 25 ms proxy missed frames at 60 Hz.
 
-Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only. Headless WebGL is not a headset measurement.
+Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only.
 
 ### Interaction samples
 

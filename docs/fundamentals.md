@@ -1,75 +1,155 @@
 # Fundamentals
 
-Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare the samples.
+Design system foundations
+
+Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare every specimen live.
 
 ## Colour
 
-Pair each fill with its text role. For ordinary copy use --gz-text on --gz-surface. Explore the [palettes](https://www.goozz.io/docs/palettes/).
+Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all five themes in [Palettes](https://www.goozz.io/docs/palettes/).
 
-primarysecondarysuccessinforewarddanger
+**primary**: Aa
+
+`--gz-primary`Main actions & focus
+
+**secondary**: Aa
+
+`--gz-secondary`Supporting surfaces
+
+**success**: Aa
+
+`--gz-success`Confirmations & live
+
+**info**: Aa
+
+`--gz-info`Neutral highlights
+
+**reward**: Aa
+
+`--gz-reward`Milestones & boosts
+
+**danger**: Aa
+
+`--gz-danger`Destructive actions
 
 ## Typography
 
-Use the text family for body copy and the display family for titles. Keep paragraphs at sm or larger.
+Use the text family for body copy and the display family for titles of 24px and up. Keep paragraphs at `sm` (14px) or larger.
 
-xl · Greenhouselg · Greenhousemd · Greenhousesm · Greenhouse
+`font-size-xl`Display · Section & card headings
+
+Greenhouse — tactile surfaces
+
+`font-size-lg`Text · Lead lines & dialog titles
+
+Greenhouse — subheadings and callouts
+
+`font-size-md`Text · Default body size
+
+Greenhouse — comfortable body copy across forms and docs
+
+`font-size-sm`Text · Dense controls & captions
+
+Greenhouse — compact labels, metadata and table cells
 
 ## Spacing
 
-Start with 2 between related controls, 4 between cards and 6 between sections. Gap numbers select spacing tokens.
+Start with `2` between related controls, `4` between cards and `6` between sections. Layout gap numbers map directly to these tokens.
 
-14px
+`space-1`4px
 
-28px
+`space-2`8px
 
-312px
+`space-3`12px
 
-416px
+`space-4`16px
 
-520px
+`space-5`20px
 
-624px
+`space-6`24px
 
-832px
+`space-8`32px
 
-1040px
+`space-10`40px
 
-1248px
+`space-12`48px
 
 ## Radius
 
-Use md for controls, lg for cards and xl for dialogs. Reserve full for pills and circular controls.
+Use `md` for controls, `lg` for cards and `xl` for dialogs. Reserve `full` for pills and circular controls.
 
-smmdlgxlfull
+**sm**: 8px
+
+**md**: 12px
+
+**lg**: 16px
+
+**xl**: 22px
+
+**full**: 999px
 
 ## Elevation
 
-Use the depth scale for a solid edge. Keep the shadow on the surface below it. Materials can change how depth is drawn.
+Use the depth scale for a solid tactile edge. Keep the shadow anchored to the surface below it; materials adapt how depth is rendered.
 
-presslift-smliftlift-hover
+Pressed`depth-press`Active button depth
+
+Subtle`depth-lift-sm`Chips & compact pills
+
+Default`depth-lift`Buttons & resting cards
+
+Hover`depth-lift-hover`Lifted interactive state
 
 ## Motion
 
-Press and hold to compare rest and active states. Use fast for hover, base for state changes and slow for larger transitions. Tune profiles and export presets in [Motion Studio](https://www.goozz.io/docs/motion/#studio).
+Press and hold to feel rest vs active states. Tune timing profiles and export presets in [Motion Studio](https://www.goozz.io/docs/motion/#studio).
+
+Compare rest, hover and press depth
+
+`instant`**80 ms**: Press feedback
+
+`fast`**140 ms**: Hover & focus
+
+`base`**220 ms**: Toggles & tabs
+
+`slow`**360 ms**: Dialogs & sheets
 
 ## 2D layout
 
-Center a page with Container. Stack sections vertically, wrap actions in Inline and let Grid fit columns to the available width.
+Center a page with `Container`. Stack sections vertically with `Stack`, wrap actions in `Inline` and let `Grid` fit columns to available width.
 
-[Layout examples and API](https://www.goozz.io/docs/components/layout/)[All design tokens](https://www.goozz.io/docs/tokens/)
+[**Layout examples & API**: Container, Stack, Inline and Grid primitives](https://www.goozz.io/docs/components/layout/)[**All design tokens**: Every radius, space, depth, type and motion variable](https://www.goozz.io/docs/tokens/)
 
 ## API conventions
 
-Props follow the same rules in 2D and in Goozz Spatial. Where a component differs, its page says so.
+Props follow consistent rules across 2D and Goozz Spatial. Where a component differs, its docs page states the exception.
 
-- **Refs.** 2D components pass `ref` to their root element (React 19). Spatial components that stand in the scene take `ref` to their root `THREE.Group`; overlays on a SpatialLayer and compound parts do not.
-- **Controlled state.** `value` / `defaultValue` / `onValueChange`; `open` / `defaultOpen` / `onOpenChange(open)`; selection is `selectedId` / `defaultSelectedId` / `onSelect(entity | null)`. `onSelect` only reports a change of selection; pressing an item without selecting it is `onActivate` or a verb such as `onBuy`.
-- **Exceptions that stay.** Inventory selects by slot, so `selectedIndex`. SeasonCalendar selects a day number, so `selectedDay`. CharacterInfo selects an equipment slot (`selectedEquipment`, `onEquipmentSelect`). PerkPicker is a form value (`value` / `onValueChange`). GameMenu `values` is controlled only: your app persists settings. Calendar `disabled` is a predicate `(day) => boolean` (react-day-picker). DataTable keeps `enableSelection` and `onRowClick` (TanStack naming).
-- **Busy and error.** `pending` means an action is in flight; `loading` (Leaderboard) means the data is not there yet and draws skeleton rows. `error` is `boolean | string`; a string becomes the tooltip.
-- **Sizes and tones.** `size` is `"sm" | "md" | "lg"` (`"default"` is accepted as `"md"` on Button, Avatar and Progress). Pixel sizes are named for what they size (`slotSize`); CharacterPortrait, MiniMap and Crosshair keep a pixel `size`, and so does SpatialCharacterPortrait. `variant` picks the skin and `"destructive"` is the danger skin; `tone` picks a colour role and `"danger"` is its danger value (ComboCounter and CharacterStatus accept both). `isActive` on PaginationLink stays for shadcn parity. `kind`, `effect` and `layout` (SpeedLines, SceneWeather, SceneTransition, RewardChip) name a motion or particle type, not a skin.
-- **Strings.** Translatable text goes in `labels` (`Partial<XLabels>`); `title` and `emptyText` are content. `label` is visible text (Knob, Gauge, GrowthTimer, ComboCounter); an accessible name without visible text is `aria-label`. In Spatial, `label` is the name the screen-reader mirror reads.
-- **Formatters.** `format<Thing>(value, ...)`. GameMenu `formatValue(setting, value)` keeps its argument order.
-- **Events in Spatial.** Spatial uses `onPress` and `onRowPress` where 2D uses `onClick` and `onRowClick`. SpatialPurchaseDialog `error` is a string (it is painted on the canvas); the 2D one takes a ReactNode.
-- **Internal helper.** `PortalTheme` carries the material and palette into Radix overlays. It is importable but not part of the stable surface.
+### Refs
+
+2D components pass `ref` to their root element (React 19). Spatial components in a scene pass `ref` to their root `THREE.Group`; overlays on a SpatialLayer and compound parts do not.
+
+### Controlled state
+
+`value` / `defaultValue` / `onValueChange`; `open` / `defaultOpen` / `onOpenChange(open)`; selection uses `selectedId` / `defaultSelectedId` / `onSelect(entity | null)`. Pressing without selecting uses `onActivate` or a verb such as `onBuy`.
+
+### Busy & error
+
+`pending` means an action is in flight; `loading` (Leaderboard) draws skeleton rows. `error` is `boolean | string`; a string becomes the tooltip.
+
+### Sizes & tones
+
+`size` is `"sm" | "md" | "lg"` (`"default"` aliases `"md"` on Button, Avatar and Progress). `variant` picks the skin (`"destructive"`) and `tone` picks a colour role (`"danger"`). `kind`, `effect` and `layout` name motion or particle types.
+
+### Strings & i18n
+
+Translatable text lives in `labels` (`Partial<XLabels>`); `title` and `emptyText` are content. `label` is visible text (and screen-reader mirror text in Spatial); icon-only controls take `aria-label`.
+
+### Formatters & Spatial events
+
+Formatters follow `format<Thing>(value, ...)` (`GameMenu.formatValue(setting, value)` keeps its order). Spatial uses `onPress` / `onRowPress` where 2D uses `onClick` / `onRowClick`. `SpatialPurchaseDialog.error` takes a string (painted on canvas).
+
+### Kept exceptions
+
+`Inventory` (`selectedIndex`), `SeasonCalendar` (`selectedDay`), `CharacterInfo` (`selectedEquipment`), `PerkPicker` (`value`), `GameMenu.values` (controlled), `Calendar.disabled` (predicate), `DataTable` (`enableSelection`, `onRowClick`), `PaginationLink.isActive`, and internal `PortalTheme`.
 
 Docs: https://www.goozz.io/docs/fundamentals/
