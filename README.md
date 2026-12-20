@@ -19,7 +19,7 @@ Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind C
   <a href="https://ui.shadcn.com/docs/registry/github"><img alt="shadcn GitHub registry" src="https://img.shields.io/badge/shadcn-GitHub_Registry-3B2618?style=flat-square" /></a>
   <a href="https://www.goozz.io/docs/spatial/"><img alt="3D VR AR Spatial" src="https://img.shields.io/badge/Spatial-3D_%C2%B7_VR_%C2%B7_AR-4F7330?style=flat-square" /></a>
   <a href="https://github.com/goozz-ui/awesome-goozz-ui"><img alt="Awesome Goozz UI" src="https://img.shields.io/badge/awesome-goozz--ui-E2A93A?style=flat-square" /></a>
-  <img alt="React 18 and 19" src="https://img.shields.io/badge/React-18_%7C_19-2D6A92?style=flat-square" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-2D6A92?style=flat-square" />
   <img alt="Tailwind CSS optional" src="https://img.shields.io/badge/Tailwind_CSS-optional-2D6A92?style=flat-square" />
   <a href="https://www.goozz.io/play/"><img alt="Goozz Play store" src="https://img.shields.io/badge/Goozz_Play-games_%C2%B7_apps_%C2%B7_films-C65A3A?style=flat-square" /></a>
 </p>
@@ -90,7 +90,7 @@ Prefer doing it by hand? Pick one path (all in [Installation](https://www.goozz.
 | MCP server | `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp` |
 | One prompt | the agent prompt above |
 
-Needs React 18 or 19. Tailwind CSS is not required. Goozz Spatial adds the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
+Needs React 19. Tailwind CSS is not required. Goozz Spatial adds the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 
 ## See it in action
 

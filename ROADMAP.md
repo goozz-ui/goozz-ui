@@ -147,7 +147,7 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 
 ### P0 distribution and compatibility
 - [x] Resolve declaration aliases and JSON paths. Validate all exports and isolated npm tarballs.
-- [x] Run strict React 18 and 19 consumers, Vite tree shaking, Next App Router SSR and hydration.
+- [x] Run strict React 19 consumers, Vite tree shaking, Next App Router SSR and hydration.
 - [x] Snapshot 364 declaration files and package exports. Add deprecation and migration guidance to CHANGELOG.md.
 - [ ] Freeze props, variants, refs, composition, controlled behavior and events after per-component review.
 - [x] Verify MCP metadata, registry, tokens, install recipes and every resource over stdio in CI.
@@ -181,9 +181,9 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [ ] Establish comparable HUD, particle and GPU regression thresholds.
 - [x] Verify the packed MCP server in isolation, including exact resource text, UTF-8 size, MIME and tool paths.
 - [x] Verify three simulated context losses, recovery and unmount with the packed SpatialStage.
-- [x] Check Button, Textarea and Input refs and interaction on React 18 and 19 across three browser engines.
+- [x] Check Button, Textarea and Input refs and interaction on React 19 across three browser engines.
 - [x] Fill the 21 missing property tables and verify all 161 component pages expose props in MCP. Resolve individual names inside grouped prop rows.
-- [x] Test invalid state updates, keyboard dialog dismissal, focus restoration and long multilingual dialog content on React 18 and 19 across Chromium, Firefox and WebKit.
+- [x] Test invalid state updates, keyboard dialog dismissal, focus restoration and long multilingual dialog content on React 19 across Chromium, Firefox and WebKit.
 - [x] Ship CLI init, add, doctor and upgrade. Check doctor and dry-run commands from packed installs.
 - [x] Exercise init, upgrade and doctor against npm latest (0.30.0) in isolated npm, pnpm and Yarn projects.
 - [x] Verify goozz add input writes the theme, utility and component in an isolated consuming project.
