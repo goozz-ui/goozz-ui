@@ -172,7 +172,7 @@ const world = {
 
 useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.name}\`))
 
-<MiniMap {...world} onOpen={() => setMapOpen(true)} />
+<MiniMap {...world} onActivate={() => setMapOpen(true)} />
 <GameMap {...world} search scale={{ perUnit: 0.5, unit: "m" }}
   onWaypointChange={setWaypoint}
   markerActions={(m) => <Button onClick={() => travel(m.id)}>Travel</Button>} />`} />

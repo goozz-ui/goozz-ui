@@ -98,7 +98,7 @@ export type SpatialGameMapProps<T = unknown> = {
   selectedId?: string | null;
   defaultSelectedId?: string | null;
   /** Called when a pin is pressed; the chosen pin pressed again is given as null, as the 2D component does. */
-  onMarkerSelect?: (marker: MapMarker<T> | null) => void;
+  onSelect?: (marker: MapMarker<T> | null) => void;
   /** Called when a bubble is pressed. The 2D component zooms into the cluster; this board has no view to zoom yet. */
   onClusterActivate?: (members: MapMarker<T>[]) => void;
   /** Pins nearer than this many screen px gather into one bubble. 0 turns gathering off. Default 34. */
@@ -110,6 +110,7 @@ export type SpatialGameMapProps<T = unknown> = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  ref?: React.Ref<THREE.Group>;
   /** Physical width in metres; the height follows the map's own aspect. Default the 384px the kit's demos give a piece. */
   width?: number;
 };
@@ -593,7 +594,7 @@ function SpatialGameMap<T = unknown>({
   player,
   selectedId: selectedProp,
   defaultSelectedId = null,
-  onMarkerSelect,
+  onSelect,
   onClusterActivate,
   cluster = MAP_MARK.cluster.distance,
   lockedName = "???",
@@ -616,9 +617,11 @@ function SpatialGameMap<T = unknown>({
   hiddenKinds: hiddenProp,
   defaultHiddenKinds = [],
   onHiddenKindsChange,
+  ref,
 }: SpatialGameMapProps<T>) {
   const boardId = id ?? `spatial-game-map-${React.useId()}`;
   const boardAnchor = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => boardAnchor.current as THREE.Group);
   const faceRef = React.useRef<THREE.Group>(null);
   const gl = useThree((state) => state.gl);
   const spatial = useOptionalSpatialContext();
@@ -725,7 +728,7 @@ function SpatialGameMap<T = unknown>({
   const select = (marker: MapMarkerLike) => {
     const next = selectedId === marker.id ? null : marker.id;
     if (selectedProp === undefined) setSelectedInner(next);
-    onMarkerSelect?.(next === null ? null : (marker as MapMarker<T>));
+    onSelect?.(next === null ? null : (marker as MapMarker<T>));
     // A pin the place sheet would cover is brought up above it, as the sheet opens over the bottom of the board.
     if (next !== null) {
       const revealed = mapRevealView(viewRef.current, marker, box, mapSheetHeight(faceHeight), mapSize, minZ, maxZ);
@@ -738,15 +741,15 @@ function SpatialGameMap<T = unknown>({
   const selected = shown.find((marker) => marker.id === selectedId) ?? null;
   const deselect = React.useCallback(() => {
     if (selectedProp === undefined) setSelectedInner(null);
-    onMarkerSelect?.(null);
-  }, [selectedProp, onMarkerSelect]);
+    onSelect?.(null);
+  }, [selectedProp, onSelect]);
   // The search: the visible places whose name holds the query, six at most; a chosen one is selected and flown to.
   const [query, setQuery] = React.useState("");
   const q = query.trim().toLowerCase();
   const results = q ? shown.filter((marker) => marker.label.toLowerCase().includes(q)).slice(0, 6) : [];
   const chooseSearch = (marker: MapMarkerLike) => {
     if (selectedProp === undefined) setSelectedInner(marker.id);
-    onMarkerSelect?.(marker as MapMarker<T>);
+    onSelect?.(marker as MapMarker<T>);
     setView({ x: marker.x, y: marker.y, zoom: Math.max(viewRef.current.zoom, focZ) });
     setQuery("");
   };
@@ -755,7 +758,7 @@ function SpatialGameMap<T = unknown>({
     onHiddenKindsChange?.(next);
     if (selected && selected.kind && next.includes(selected.kind)) {
       if (selectedProp === undefined) setSelectedInner(null);
-      onMarkerSelect?.(null);
+      onSelect?.(null);
     }
   };
   const selectedRegion = selected ? (mapRegionAt(regions, selected.x, selected.y) as MapRegion | undefined) : undefined;
