@@ -11,6 +11,8 @@ const dirs = ["src/components/ui", "src/spatial/components", "src/docs/entries",
 const files = [
   ...dirs.flatMap((d) => readdirSync(join(root, d)).filter((f) => /\.tsx?$/.test(f)).map((f) => `${d}/${f}`)),
   "src/docs/content.ts",
+  "README.md",
+  "packages/goozz-ui/README.md",
 ];
 const OLD = [
   "initialSort", "onMarkerSelect", "onSelectDay", "onSelectSeries", "onCurrencySelect", "hideSingleQuantity", "hideHeader",
