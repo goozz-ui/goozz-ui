@@ -12,6 +12,6 @@ export default function Demo(){
       <ActionButton onAction={()=>set("Tap")} onHold={()=>set("Hold")} onSwipe={d=>set("Swipe "+d)}>Action</ActionButton>
     </div>
     <p>Confirm · <ControllerHint action="confirm" layout="playstation"/> / <ControllerHint action="confirm" layout="xbox"/></p>
-    <InputMapper keys={keys} onChange={remap}/>
+    <InputMapper keys={keys} onKeysChange={remap}/>
   </div>
 }

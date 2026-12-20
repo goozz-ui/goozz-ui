@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Button } from "./button";
+import { cn } from "@/lib/utils";
 
 export type GameDirection = "up"|"down"|"left"|"right";
 export type GameAction = GameDirection|"confirm"|"back"|"primary"|"secondary";
@@ -10,19 +11,22 @@ const directions:GameDirection[]=["up","down","left","right"];
 const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
 const padButtons: Record<GameAction,number>={up:12,down:13,left:14,right:15,confirm:0,back:1,primary:6,secondary:7};
 
-export function ControllerHint({action,layout="generic"}:{action:GameAction;layout?:"xbox"|"playstation"|"generic"}){
+export type ControllerHintProps = React.ComponentProps<"kbd"> & {action:GameAction;layout?:"xbox"|"playstation"|"generic"};
+export function ControllerHint({action,layout="generic",className,...props}:ControllerHintProps){
   const labels={xbox:["A","B","LT","RT"],playstation:["×","○","L2","R2"],generic:["0","1","6","7"]};
-  return <kbd aria-label={action}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
+  return <kbd aria-label={action} className={cn(className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
 }
-export function KeyHint({code}:{code:string}){return <kbd>{code.replace(/^(Key|Digit)/,"")}</kbd>}
+export type KeyHintProps = React.ComponentProps<"kbd"> & {code:string};
+export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn(className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
 
-export function InputMapper({keys,onChange}:{keys:Record<GameAction,string>;onChange:(next:Record<GameAction,string>)=>void}){
-  return <div className="gz-game-actions">{(Object.keys(keys) as GameAction[]).map(action=>
+export type InputMapperProps = React.ComponentProps<"div"> & {keys:Record<GameAction,string>;onKeysChange:(next:Record<GameAction,string>)=>void};
+export function InputMapper({keys,onKeysChange,className,...props}:InputMapperProps){
+  return <div className={cn("gz-game-actions",className)} {...props}>{(Object.keys(keys) as GameAction[]).map(action=>
     <Button key={action} variant="outline" onKeyDown={e=>{
       if(!e.code || e.repeat || arrows.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
       e.preventDefault();e.stopPropagation();
       const other=(Object.keys(keys) as GameAction[]).find(k=>keys[k]===e.code);
-      onChange({...keys,...(other?{[other]:keys[action]}:{}),[action]:e.code});
+      onKeysChange({...keys,...(other?{[other]:keys[action]}:{}),[action]:e.code});
     }}>{action} <KeyHint code={keys[action]}/></Button>)}</div>;
 }
 
@@ -105,11 +109,16 @@ export function useGameInput(root:React.RefObject<HTMLElement|null>, enabled:boo
   },[enabled,root,keys]);
 }
 
-export function DPad({onDirection}:{onDirection:(d:GameDirection)=>void}){
-  return <div className="gz-dpad">{directions.map((d,i)=><Button key={d} aria-label={d} style={{gridArea:["1/2","3/2","2/1","2/3"][i]}} onClick={()=>onDirection(d)}>{["↑","↓","←","→"][i]}</Button>)}</div>
+export type DPadProps = React.ComponentProps<"div"> & {onDirection:(d:GameDirection)=>void};
+export function DPad({onDirection,className,...props}:DPadProps){
+  return <div className={cn("gz-dpad",className)} {...props}>{directions.map((d,i)=><Button key={d} aria-label={d} style={{gridArea:["1/2","3/2","2/1","2/3"][i]}} onClick={()=>onDirection(d)}>{["↑","↓","←","→"][i]}</Button>)}</div>
 }
 
-export function VirtualJoystick({onMove}:{onMove:(x:number,y:number)=>void}){
+export type VirtualJoystickLabels = {move:string};
+export const DEFAULT_VIRTUAL_JOYSTICK_LABELS: VirtualJoystickLabels = {move:"Move with arrow keys or drag"};
+export type VirtualJoystickProps = React.ComponentProps<"button"> & {onMove:(x:number,y:number)=>void;labels?:Partial<VirtualJoystickLabels>};
+export function VirtualJoystick({onMove,labels:labelsProp,className,...props}:VirtualJoystickProps){
+  const L={...DEFAULT_VIRTUAL_JOYSTICK_LABELS,...labelsProp};
   const [point,set]=React.useState([0,0]);
   function update(x:number,y:number){
     const length=Math.max(1,Math.hypot(x,y));
@@ -119,7 +128,7 @@ export function VirtualJoystick({onMove}:{onMove:(x:number,y:number)=>void}){
     const r=e.currentTarget.getBoundingClientRect();
     update((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
   }
-  return <button className="gz-joystick" aria-label="Move with arrow keys or drag" type="button"
+  return <button className={cn("gz-joystick",className)} aria-label={L.move} {...props} type="button"
     onPointerDown={e=>{if(e.isPrimary){e.currentTarget.setPointerCapture(e.pointerId);move(e)}}}
     onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))move(e)}}
     onLostPointerCapture={()=>update(0,0)} onBlur={()=>update(0,0)}
@@ -129,9 +138,10 @@ export function VirtualJoystick({onMove}:{onMove:(x:number,y:number)=>void}){
   </button>
 }
 
-export function ActionButton({children,onAction,onHold,onSwipe,disabled}:{
-  children:React.ReactNode; onAction:()=>void;onHold?:()=>void;onSwipe?:(d:GameDirection)=>void;disabled?:boolean;
-}){
+export type ActionButtonProps = Omit<React.ComponentProps<typeof Button>, "onClick"> & {
+  onAction:()=>void;onHold?:()=>void;onSwipe?:(d:GameDirection)=>void;
+};
+export function ActionButton({children,onAction,onHold,onSwipe,disabled,className,...props}:ActionButtonProps){
   const start=React.useRef<[number,number] | null>(null);
   const consumed=React.useRef(false);
   const timer=React.useRef<number|undefined>(undefined);
@@ -140,7 +150,7 @@ export function ActionButton({children,onAction,onHold,onSwipe,disabled}:{
     window.addEventListener("blur",cancel);
     return ()=>{cancel();window.removeEventListener("blur",cancel)};
   },[disabled]);
-  return <Button disabled={disabled} style={{touchAction:onSwipe?"none":"manipulation"}} onPointerDown={e=>{
+  return <Button {...props} className={cn(className)} disabled={disabled} style={{touchAction:onSwipe?"none":"manipulation"}} onPointerDown={e=>{
     if(!e.isPrimary||e.button!==0)return;
     consumed.current=false;start.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId);
     if(onHold)timer.current=window.setTimeout(()=>{consumed.current=true;onHold()},500);
