@@ -44,7 +44,7 @@ function blockActivation(event: React.SyntheticEvent) {
   event.stopPropagation();
 }
 
-function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }: ButtonProps) {
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
   const Comp = asChild ? Slot.Root : "button";
   const sfx = useOptionalGoozzSound();
   const busy = loading || pending;
@@ -59,7 +59,7 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
     onKeyDown?.(e);
   };
   return (
-    <Comp
+    <Comp ref={ref}
       data-slot="button"
       data-loading={busy || undefined}
       data-pending={busy || undefined}
@@ -94,6 +94,6 @@ function Button({ className, variant, size, asChild = false, loading = false, pe
       )}
     </Comp>
   );
-}
+});
 
 export { Button, buttonVariants };

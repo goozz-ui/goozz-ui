@@ -38,7 +38,7 @@ export function Mcp() {
       <CodeBlock title="mcp config" code={`{\n  "mcpServers": {\n    "goozz-ui": { "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }\n  }\n}`} />
 
       <h2 className="doc-h2">mcpfs</h2>
-      <p>Read <code>goozz-ui://index.json</code> to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Remount after upgrades to refresh discovery.</p>
+      <p>Read <code>goozz-ui://index.json</code> to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.</p>
       <p className="doc-p">
         <a href="https://github.com/openai/mcpfs" rel="noopener">mcpfs</a> mounts MCP servers as a read-only folder, so agents and
         scripts can use <code className="doc-inline">ls</code>, <code className="doc-inline">cat</code> and{" "}

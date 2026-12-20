@@ -29,9 +29,25 @@ const read = path => readFileSync(process.argv[2] + "/" + path, "utf8");
 const manifest = JSON.parse(read("resources/goozz-ui/index.json"));
 const ui = JSON.parse(readFileSync("packages/goozz-ui/package.json"));
 assert.equal(manifest.uiVersion, ui.version);
-for (const {path} of manifest.resources) {
+const data = JSON.parse(readFileSync("packages/goozz-ui-mcp/data.json"));
+const expected = new Map([
+  ["overview.md",data.overview],["install.md",data.install],["palettes.md",data.palettes],
+  ["tokens.json",JSON.stringify(data.tokens,null,2)],
+  ...data.components.map(c=>["components/"+c.slug+".md",c.markdown]),
+  ...data.guides.map(g=>["guides/"+g.slug+".md",g.markdown]),
+]);
+for (const {path,bytes} of manifest.resources) {
   assert.match(path, /^resources\/goozz-ui\/(?:components\/|guides\/)?[a-z0-9-]+\.(?:md|json)$/);
-  assert.ok(read(path).trim(), path);
+  const key = path.slice("resources/goozz-ui/".length);
+  const text = read(path);
+  assert.equal(Buffer.byteLength(text),bytes,path);
+  assert.equal(text,expected.get(key),path);
+  expected.delete(key);
+}
+assert.equal(expected.size,0);
+for (const tool of manifest.tools) {
+  assert.match(tool.path,/^tools\/[a-z_]+$/);
+  assert.ok(read(tool.path).length);
 }
 JS
 "$root/tools/get_component" --name button > /dev/null

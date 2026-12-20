@@ -178,6 +178,10 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [x] Benchmark bundle, rendering, latency, frame time, memory, SSR, accessibility and version history in docs.
 - [x] Benchmark 1k, 10k and 100k grids and enforce a 22-row DOM budget.
 - [ ] Establish comparable HUD, particle and GPU regression thresholds.
+- [x] Verify the packed MCP server in isolation, including exact resource text, UTF-8 size, MIME and tool paths.
+- [x] Verify three simulated context losses, recovery and unmount with the packed SpatialStage.
+- [x] Check Button, Textarea and Input refs and interaction on React 18 and 19 across three browser engines.
+- [ ] Complete API references for the remaining component families.
 - [x] Ship CLI init, add, doctor and upgrade. Check doctor and dry-run commands from packed installs.
 - [x] Exercise init, upgrade and doctor against npm latest (0.30.0) in isolated npm, pnpm and Yarn projects.
-- [ ] Verify registry writes with add in an independent consuming app. Complete API references and troubleshooting.
+- [x] Verify goozz add input writes the theme, utility and component in an isolated consuming project.

@@ -45,6 +45,7 @@ try {
   const bundled = chunks.flatMap(chunk=>Object.keys(chunk.modules));
   assert.ok(bundled.some(path=>path.endsWith("/components/ui/button.js")));
   assert.ok(!bundled.some(path=>/\/(three|spatial|@react-three)\/|\/data-table\.js$/.test(path)), "Unexpected dependencies in Button");
+  if (process.argv.includes("--controls")) await (await import("./control-contracts.mjs")).controls(cwd);
   if (process.argv.includes("--next")) {
     assert.equal(major, "19");
     run("npm", ["install", "--no-audit", "--no-fund", "--ignore-scripts", "next@16"]);

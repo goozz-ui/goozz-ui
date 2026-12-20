@@ -21,3 +21,16 @@ for manager in npm pnpm yarn; do
     node -e 'if (!require("./package.json").dependencies["@goozz-ui/ui"]) process.exit(1)'
   )
 done
+
+mkdir -p "$root/registry/src/styles"
+cp components.json "$root/registry/"
+(
+  cd "$root/registry"
+  printf '@import "tailwindcss";\n' >src/styles/index.css
+  printf '%s\n' '{"name":"registry-fixture","private":true,"dependencies":{"react":"19","react-dom":"19","tailwindcss":"4"}}' >package.json
+  printf '%s\n' '{"compilerOptions":{"baseUrl":".","paths":{"@/*":["./src/*"]}}}' >tsconfig.json
+  npm_config_yes=true node "$cli" add input
+  test -s src/styles/goozz.css
+  test -s src/lib/utils.ts
+  grep -q gz-input src/components/ui/input.tsx
+)

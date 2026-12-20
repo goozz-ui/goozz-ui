@@ -44,8 +44,10 @@ const findGuide = (name) => {
 const server = new McpServer({ name: "goozz-ui", title: "Goozz UI", version: pkg.version });
 
 const pages = [];
+const tokenText = JSON.stringify(data.tokens, null, 2);
+const toolNames = ["list_components","get_component","get_guide","search_docs","get_install_command","get_recipe","validate_scene"];
 const md = (uri, name, title, description, body) => {
-  pages.push({ uri, path: uri.replace("goozz-ui://", "resources/goozz-ui/"), title });
+  pages.push({ uri, mimeType: "text/markdown", bytes: Buffer.byteLength(body), path: uri.replace("goozz-ui://", "resources/goozz-ui/"), title });
   server.registerResource(name, uri, { title, description, mimeType: "text/markdown" }, async (u) => ({ contents: [{ uri: u.href, mimeType: "text/markdown", text: body }] }));
 };
 
@@ -53,7 +55,7 @@ md("goozz-ui://overview.md", "overview", "Goozz UI overview", "What Goozz UI is,
 md("goozz-ui://install.md", "install", "Install Goozz UI", "npm package and shadcn CLI install steps.", data.install);
 md("goozz-ui://palettes.md", "palettes", "Palettes", "The five colour palettes and their roles.", data.palettes);
 server.registerResource("tokens", "goozz-ui://tokens.json", { title: "Design tokens", description: "Base tokens and palette colour roles (tokens.json).", mimeType: "application/json" },
-  async (u) => ({ contents: [{ uri: u.href, mimeType: "application/json", text: JSON.stringify(data.tokens, null, 2) }] }));
+  async (u) => ({ contents: [{ uri: u.href, mimeType: "application/json", text: tokenText }] }));
 for (const g of data.guides ?? []) {
   md(`goozz-ui://guides/${g.slug}.md`, `guide-${g.slug}`, g.title, g.description, g.markdown);
 }
@@ -64,7 +66,8 @@ for (const c of data.components) {
 const index = JSON.stringify({
   schemaVersion: 1, uiVersion: data.uiVersion, mcpVersion: pkg.version,
   peers: data.peers, spatialPeers: setup(data, true).peers,
-  resources: [...pages, { uri: "goozz-ui://tokens.json", path: "resources/goozz-ui/tokens.json", title: "Design tokens" }],
+  tools: toolNames.map(name => ({ name, path: "tools/"+name, readOnly: true })),
+  resources: [...pages, { mimeType: "application/json", bytes: Buffer.byteLength(tokenText), uri: "goozz-ui://tokens.json", path: "resources/goozz-ui/tokens.json", title: "Design tokens" }],
 }, null, 2);
 server.registerResource("index", "goozz-ui://index.json", {
   title: "Goozz UI resource index", description: "Offline versions, dependencies, MCP URIs and single-server mcpfs paths.",

@@ -101,6 +101,6 @@ MIT
 
 ### Offline compatibility checks
 
-Read `goozz-ui://index.json` before generating code. Compare `uiVersion` with the installed UI package. Use `peers` for 2D and `spatialPeers` for Spatial. Each resource has a URI and a path relative to a single-server mount. Remount after upgrading to refresh discovery.
+Read `goozz-ui://index.json` before generating code. Compare `uiVersion` with the installed UI package. Use `peers` for 2D and `spatialPeers` for Spatial. Each entry lists the URI, MIME type, UTF-8 byte count and relative path for a single-server mount. The tools array lists read-only commands under tools/. Remount after upgrading to refresh discovery.
 
-In a source checkout, install the server dependencies and run `node --test tests/mcp.test.mjs` for stdio coverage. On Linux with FUSE 3 and mcpfs-fusefs, run `bash scripts/mcpfs-check.sh` to read every indexed file, invoke tools and unmount.
+Run `node scripts/mcp-package-check.mjs` to verify the npm archive in an isolated project. In a source checkout, install the server dependencies and run `node --test tests/mcp.test.mjs` for stdio coverage. On Linux with FUSE 3 and mcpfs-fusefs, run `bash scripts/mcpfs-check.sh` to read every indexed file, invoke tools and unmount.

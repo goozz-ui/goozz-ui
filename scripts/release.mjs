@@ -30,7 +30,7 @@ run("node scripts/api-snapshot.mjs");
 run("node scripts/consumer-check.mjs 18");
 run("node scripts/consumer-check.mjs 19");
 run("pnpm build"); // also refreshes packages/goozz-ui-mcp/data.json
-run("node --test tests/mcp.test.mjs", { env: { ...process.env, REQUIRE_MCP_STDIO: "1" } });
+run("node scripts/mcp-package-check.mjs");
 if (out("git status --porcelain")) { console.error("Build changed tracked files; commit them first"); process.exit(1); }
 
 const dir = mkdtempSync(join(tmpdir(), "goozz-release-"));
