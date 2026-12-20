@@ -14,7 +14,7 @@ export const doc: ComponentDoc = {
   "examples": [
     {
       "id": "game-economy-demo",
-      "description": "Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards."
+      "description": "Click or drag stacks between Bag and Chest, upgrade the blade to level up, inspect drop rates and claim season rewards."
     }
   ],
   "usage": "import { TradingPanel } from \"@/components/ui/game-economy\"\n\n<TradingPanel bags={[[null],[null]]} onBagsChange={bags => console.log(bags)} />",

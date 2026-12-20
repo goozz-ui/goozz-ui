@@ -1,6 +1,7 @@
 import * as React from "react";
-import { GameMenu, type GameMenuItem, type GameSetting } from "@/components/ui/game-menu";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GameMenu, type GameMenuItem, type GameSetting } from "@/components/ui/game-menu";
 import { Grain, Sun, Tools } from "../art";
 
 const icon = (A: typeof Sun) => <A width="100%" height="100%" />;
@@ -27,12 +28,22 @@ export default function Demo() {
   const [log, setLog] = React.useState("");
   const [values, setValues] = React.useState<Record<string, unknown>>({ music: 60, sfx: 80, mute: true, quality: "mid", shake: false, lang: "en", hints: true });
   return (
-    <div className="grid w-full gap-3">
+    <div className="gz-card grid w-full max-w-xl gap-4 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong className="block text-base">Cloudvale · Day 12</strong>
+          <span className="text-xs text-[var(--gz-text-muted)]">Resume, save, settings panel and quit confirmation.</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant="outline">Music {String(values.music)}%</Badge>
+          <Badge variant="outline">Quality: {String(values.quality)}</Badge>
+        </div>
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setOpen(true)}>Pause</Button>
-        <span className="text-sm text-[var(--gz-text-muted)]">or press Escape</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">or press <kbd>Esc</kbd></span>
+        <span className="ml-auto text-xs text-[var(--gz-text-muted)]" aria-live="polite">{log || "4 actions · 7 settings"}</span>
       </div>
-      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
       <GameMenu
         open={open}
         onOpenChange={setOpen}

@@ -14,7 +14,7 @@ export const doc: ComponentDoc = {
   "examples": [
     {
       "id": "game-flow-demo",
-      "description": "Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results."
+      "description": "Switch tabs to try squad lobby, matchmaking, chat, menus, character and level select, save slots, tutorial and settings."
     }
   ],
   "usage": "import { ReadyCheck } from \"@/components/ui/game-flow\"\n\n<ReadyCheck ready={false} onReadyChange={ready => console.log(ready)} />",
