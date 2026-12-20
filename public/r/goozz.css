@@ -4594,6 +4594,7 @@
     --gz-game-stamina:var(--gz-reward); --gz-game-cooldown:var(--gz-primary); --gz-game-damage:var(--gz-danger-ink);
     --gz-game-fire:var(--gz-danger); --gz-game-water:var(--gz-info); --gz-game-buff:var(--gz-success);
     --gz-game-debuff:var(--gz-danger); --gz-game-ally:var(--gz-info); --gz-game-enemy:var(--gz-danger);
+    --gz-game-feedback:var(--gz-motion-enter);
     --gz-hud-gap:var(--gz-space-2); --gz-hud-scale:1;
   }
   .gz-gameshell[data-cinematic] > :is(.gz-gameshell__hud,.gz-gameshell__actionbar) { display:none; }
@@ -4606,7 +4607,7 @@
   .gz-gameshell__hud--center-left { left:0; }
   .gz-gameshell__hud--center-right { right:0; }
   .gz-gameshell[data-game-skin] .gz-gameshell__hud:not([data-docked]) {
-    padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+    padding:max(10px,var(--gz-safe-top,env(safe-area-inset-top))) max(10px,var(--gz-safe-right,env(safe-area-inset-right))) max(10px,var(--gz-safe-bottom,env(safe-area-inset-bottom))) max(10px,var(--gz-safe-left,env(safe-area-inset-left)));
   }
   [data-game-skin] { --gz-game-edge:var(--gz-outline); --gz-game-radius:18px; --gz-game-shadow:0 4px var(--gz-game-edge); }
   [data-game-skin="fantasy"] { --gz-game-edge:#a6772b;--gz-game-radius:20px 4px;--gz-game-shadow:0 0 0 3px #563520; }
@@ -4630,16 +4631,19 @@
   .gz-damage[data-critical] { font-size:1.4em; }
   .gz-game-fx { display:inline-block; pointer-events:none; }
   @media(prefers-reduced-motion:no-preference) {
-    .gz-game-fx:not([data-effect="still"]) { animation-name:gz-pop;animation-duration:var(--gz-motion-enter); }
+    .gz-game-fx:not([data-effect="still"]) { animation-name:gz-pop;animation-duration:var(--gz-game-feedback); }
     .gz-game-fx:is([data-effect="hit"],[data-effect="shake"]) { animation-name:gz-shake; }
     .gz-game-fx:is([data-effect="coin"],[data-effect="xp"]) { animation-name:gz-game-flight;animation-duration:var(--gz-motion-accent); }
-    .gz-game-fx:is([data-effect="flash"],[data-effect="rarity"]) { animation-name:gz-glint; }
+    .gz-game-fx[data-effect="flash"] { animation-name:gz-glint; color:var(--gz-game-damage); }
+    .gz-game-fx[data-effect="rarity"] { animation-name:gz-glint; filter:drop-shadow(0 0 6px var(--gz-rarity-epic)); }
+    .gz-game-fx[data-effect="loot"] { animation-name:gz-reward-pop; }
+    .gz-game-fx[data-effect="health-loss"] { animation-name:gz-plot-pop; color:var(--gz-game-damage); }
     .gz-game-fx:is([data-effect="critical"],[data-effect="combo"],[data-effect="level"]) { animation-name:gz-bounce-in-up; }
   }
 }
 @keyframes gz-game-flight { to { translate:var(--gz-game-flight-x,24px) var(--gz-game-flight-y,-32px);opacity:0; } }
 @layer components {
-  .gz-game-demo { display:grid; gap:16px;grid-template-columns:minmax(0,1fr);padding:12px;background:var(--gz-page);color:var(--gz-text);border-radius:18px; }
+  .gz-game-demo { container:game-demo / inline-size; display:grid; gap:16px;grid-template-columns:minmax(0,1fr);padding:12px;background:var(--gz-page);color:var(--gz-text);border-radius:18px; }
   .gz-game-demo:fullscreen { overflow:auto;align-content:center; }
   .gz-game-demo .gz-gameshell { height:var(--gz-preview-height,360px);border-radius:16px;container-type:inline-size; }
   .gz-game-demo .gz-game-scene { display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px;box-sizing:border-box;
@@ -4648,6 +4652,9 @@
   .gz-game-demo .gz-statbar { min-width:140px; }
   .gz-game-panel { padding:8px;background:var(--gz-surface);border:2px solid var(--gz-outline);user-select:none; }
   .gz-game-demo .gz-game-actions { justify-content:center; }
+  @container game-demo (max-width: 600px) {
+    .gz-game-demo > .gz-game-actions { justify-content:flex-start; column-gap:12px; row-gap:16px; }
+  }
   .gz-game-demo .gz-game-actions .gz-button { white-space:normal; overflow-wrap:anywhere; }
   .gz-game-demo .gz-gameshell[data-game-skin="dark"] .gz-game-scene { background:#201d34;color:#fff; }
   .gz-game-demo .gz-gameshell[data-game-skin="sci-fi"] .gz-game-scene { background:repeating-linear-gradient(0deg,#103043 0 22px,#164a58 22px 23px);color:#ebffff; }

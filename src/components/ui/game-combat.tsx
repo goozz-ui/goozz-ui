@@ -36,9 +36,9 @@ export function RespawnTimer({remaining,onRespawn}:{remaining:number;onRespawn:(
   return <Button disabled={remaining>0} onClick={onRespawn}>{remaining>0?"Respawn in "+formatDuration(remaining):"Respawn"}</Button>
 }
 
-export type GameEffect="hit"|"critical"|"flash"|"shake"|"xp"|"coin"|"loot"|"level"|"combo"|"rarity";
-export function GameFX({effect,children,haptics=false,lowPower=false}:{
-  effect:GameEffect;children:React.ReactNode;haptics?:boolean;lowPower?:boolean;
+export type GameEffect="damage"|"health-loss"|"hit"|"critical"|"flash"|"shake"|"xp"|"coin"|"loot"|"level"|"combo"|"rarity";
+export function GameFX({effect,children,haptics=false,lowPower=false,combo=1}:{
+  effect:GameEffect;children:React.ReactNode;combo?:number;haptics?:boolean;lowPower?:boolean;
 }){
   const sound=useOptionalGoozzSound();
   const reduced=useReducedMotion();
@@ -46,8 +46,8 @@ export function GameFX({effect,children,haptics=false,lowPower=false}:{
   React.useEffect(()=>{
     if(played.current===effect)return;
     played.current=effect;
-    sound?.play(["hit","critical","shake"].includes(effect)?"error":"success");
-    if(haptics&&!reduced)navigator.vibrate?.(effect==="critical"?30:12);
-  },[effect,haptics,reduced,sound]);
-  return <span className="gz-game-fx" data-effect={lowPower||reduced?"still":effect}>{children}</span>
+    sound?.play(["damage","health-loss","hit","flash","critical","shake"].includes(effect)?"error":"success");
+    if(haptics&&!reduced&&!lowPower)navigator.vibrate?.(effect==="critical"?30:12);
+  },[effect,haptics,reduced,sound,lowPower]);
+  return <span key={effect} style={effect==="combo"&&!lowPower&&!reduced?{fontSize:Math.min(1.5,1+.05*Math.max(0,combo-1))+"em"}:undefined} className="gz-game-fx" data-effect={lowPower||reduced?"still":effect}>{children}</span>
 }

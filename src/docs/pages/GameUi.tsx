@@ -3,39 +3,11 @@ import { CodeBlock } from "../site/CodeBlock";
 import { Link } from "../site/router";
 import { blocks, components, GAME_SECTIONS, NEW_COMPONENTS, REGISTRY_NAMESPACE } from "../content";
 
-const kit: [slug: string, name: string, what: string, wire: string][] = [
-  ["game-shell", "Game Shell", "Desktop and mobile shell with stage, floating HUD, side panels / touch bottom sheets and stacked overlays with LIFO Escape focus return.", "open, onOpenChange, onStageFocus"],
-  ["inventory", "Inventory", "Bag, chest or hotbar: drag and drop with mouse, touch and keyboard, stacking and merging, locked slots, tabs, search and sort.", "items, onItemsChange(next, change)"],
-  ["item-info", "Item Info", "Item details and tooltips: rarity, stats, compare against what is equipped (+/- in colour), action buttons.", "item, compareTo, actions"],
-  ["character-info", "Character Info", "Character sheet: portrait, level and XP, health and energy bars, attributes with bonuses, status chips, equipment slots.", "character, onEquipmentSelect"],
-  ["gallery", "Gallery", "Collection book for items, creatures or friends: silhouettes until found, progress, filters, a big view with next and previous.", "entries, onOpenChange"],
-  ["item-card", "Item Card", "Collectible cards with rarity frames, elements, abilities, foil, 3D tilt and flip. CardHand fans a hand; CardGrid is a binder.", "card, onSelect, owned"],
-  ["currency-bar", "Currency Bar", "HUD wallet: animated amounts, floating +/- deltas, caps like 35 / 60, a get-more button and a \"not enough\" shake.", "wallet, onAdd, highlight"],
-  ["shop", "Shop", "In-game store: category tabs, featured deals with countdowns, discounts, stock, owned items and real-money currency packs.", "items, wallet, onBuy"],
-  ["purchase-dialog", "Purchase Dialog", "The confirm step: quantity, total, balance before and after, get more, then busy, success or error. Your game charges.", "item, wallet, onConfirm"],
-  ["perk-picker", "Perk Picker", "Pick one of a few perks on level-up, with rarity, reroll, skip and confirm.", "perks, onConfirm, onReroll"],
-  ["skill-tree", "Skill Tree", "Talent tree: prerequisites, ranks, points, learn and refund, pan and zoom, a details panel.", "nodes, ranks, onRanksChange, points"],
-  ["buff-bar", "Buff Bar", "Active buffs and debuffs with countdown rings, stacks and tooltips.", "buffs, onExpire"],
-  ["crafting", "Crafting", "Recipe book and workbench: category tabs, search, ingredients with have / need, a quantity stepper and a craft queue.", "recipes, have, onCraft"],
-  ["order-board", "Order Board", "Delivery orders pinned like notes: items have / need, rewards, countdowns, a stamp when delivered.", "orders, have, onDeliver"],
-  ["leaderboard", "Leaderboard", "Ranking with a podium, rows, rank changes, period tabs and the current player pinned.", "entries, currentPlayerId, onSelect"],
-  ["dialogue-box", "Dialogue Box", "NPC conversation: typewriter text, speaker plate and portrait, numbered choices.", "line, onAdvance, onChoose"],
-  ["reward-reveal", "Reward Reveal", "Celebration modal: chest or level-up hero, rewards that pop in with a rarity glow, claim and claim x2.", "rewards, onClaim"],
-  ["game-menu", "Game Menu", "Pause menu with a settings screen built from data: sliders, switches, selects, segmented.", "items, settings, values, onAction"],
-  ["plot-grid", "Plot Grid", "Farm plots: tools, paint by dragging, growth stages with progress rings, drops from the inventory, keyboard.", "tiles, tool, onTileAction"],
-  ["growth-timer", "Growth Timer", "Countdown as a ring, bar or chip for crops and crafting, with a done pop and a paid speed-up.", "startedAt, endsAt, onComplete"],
-  ["day-clock", "Day Clock", "Time HUD: a sky dial with sun and moon, season and weather, a chip variant and a season calendar.", "minutes, day, season, weather"],
-  ["quest-log", "Quest Log", "Quest journal: Active and Completed tabs, objectives with progress, rewards, time left, claim, track and abandon. Plus a HUD QuestTracker.", "quests, onClaim, onTrack"],
-  ["achievements", "Achievements", "Badge grid: locked with progress, hidden as ???, unlocked with rarity, points, a filter and an unlock toast.", "achievements, onSelect"],
-  ["daily-reward", "Daily Reward", "Login calendar with claimed, today, missed and upcoming days, a streak and a countdown to the next reward. Inline or in a dialog.", "days, claimedDays, onClaim"],
-  ["game-map", "Game Map and MiniMap", "World map like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows.", "markers, regions, player, onMarkerSelect"],
-];
-
 export function GameUi() {
   const bySlug = new Map(components.map((c) => [c.slug, c]));
   const reference=GAME_SECTIONS.flatMap(([,slugs])=>slugs.map(slug=>{
     const doc=bySlug.get(slug)!;
-    return kit.find(row=>row[0]===slug)??[slug,doc.title,doc.description,doc.props?.map(prop=>prop.name).join(", ")||"See guide"];
+    return [slug,doc.title,doc.description,doc.props?.slice(0,6).map(prop=>prop.name).join(", ")||"See guide"];
   }));
   return (
     <article>
@@ -120,8 +92,30 @@ export function GameUi() {
       <CodeBlock title="Terminal" code={`npm install @goozz-ui/ui`} />
       <CodeBlock title="main.tsx" code={`import "@goozz-ui/ui/fonts.css"\nimport "@goozz-ui/ui/styles.css"\nimport { GameShell, Inventory, ItemCard, GameMap, MiniMap } from "@goozz-ui/ui"`} />
       <p className="doc-p mt-4">Or copy the source directly from the shadcn GitHub Registry and customise anything:</p>
-      <CodeBlock title="Terminal" code={`npx shadcn@latest add ${["goozz-theme", "game-shell", "inventory", "item-info", "character-info", "gallery", "item-card", "game-map", "currency-bar", "shop", "purchase-dialog", "perk-picker", "skill-tree", "buff-bar", "crafting", "order-board", "leaderboard", "dialogue-box", "reward-reveal", "game-menu", "plot-grid", "growth-timer", "day-clock", "quest-log", "achievements", "daily-reward"].map((n) => `${REGISTRY_NAMESPACE}/${n}`).join(" ")}`} />
+      <CodeBlock title="Terminal" code={`npx shadcn@latest add ${["goozz-theme",...reference.map(([slug])=>bySlug.get(slug)!.file)].map((n) => `${REGISTRY_NAMESPACE}/${n}`).join(" ")}`} />
 
+      <h2 className="doc-h2" id="game-tokens">Game tokens</h2>
+      <p className="doc-p">Scope overrides to a shell. Rarity runs from common through legendary. Resource, element, status and team colors inherit the palette. Keep labels visible when color changes. Feedback duration uses the active motion profile.</p>
+      <CodeBlock title="game.css" code={`.battle {
+  --gz-rarity-epic: #9359cf;
+  --gz-game-health: var(--gz-success);
+  --gz-game-mana: var(--gz-info);
+  --gz-game-stamina: var(--gz-reward);
+  --gz-game-shield: var(--gz-secondary);
+  --gz-game-damage: var(--gz-danger-ink);
+  --gz-game-cooldown: var(--gz-primary);
+  --gz-game-fire: var(--gz-danger);
+  --gz-game-water: var(--gz-info);
+  --gz-game-buff: var(--gz-success);
+  --gz-game-debuff: var(--gz-danger);
+  --gz-game-ally: var(--gz-info);
+  --gz-game-enemy: var(--gz-danger);
+  --gz-hud-gap: 6px;
+  --gz-hud-scale: .9;
+  --gz-game-feedback: 180ms;
+  --gz-game-flight-x: 32px;
+  --gz-game-flight-y: -48px;
+}`}/>
       <h2 className="doc-h2" id="data">Data in, events out</h2>
       <p className="doc-p">
         Every game component takes plain objects and calls you back. Keep the real state where your game keeps it and

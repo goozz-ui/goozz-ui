@@ -19,6 +19,10 @@ export const doc: ComponentDoc = {
   ],
   "usage": "import { TradingPanel } from \"@/components/ui/game-economy\"\n\n<TradingPanel bags={[[null],[null]]} onChange={bags => console.log(bags)} />",
   "props": [
+    {"name":"season","type":"string","description":"Accessible label for the current BattlePass reward list."},
+    {"name":"rewards","type":"{name:string; level:number; claimed:boolean}[]","description":"Use one entry per level and update claimed after confirmation."},
+    {"name":"onClaim","type":"(level:number) => void","description":"Request the reward for an unlocked level."},
+    {"name":"durability","type":"number","description":"Remaining equipment durability from 0 to 100."},
     {
       "name": "bags",
       "type": "TradeBags",

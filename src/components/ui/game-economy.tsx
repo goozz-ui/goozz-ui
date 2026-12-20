@@ -25,6 +25,7 @@ export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:Trad
   const [source,pick]=React.useState<Slot|null>(null);
   const [count,set]=React.useState(1);
   const [message,announce]=React.useState("");
+  const dragged=React.useRef(false);
   const panel=React.useRef<HTMLDivElement>(null);
   function select(to:Slot){
     if(!source){
@@ -43,11 +44,12 @@ export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:Trad
         const slot:Slot=[index===0?0:1,j];
         return <ItemSlot key={j} item={item} aria-label={(index?"Chest":"Bag")+" "+(j+1)+" "+(item?.name??"Empty")} selected={source?.[0]===index&&source[1]===j}
           data-bag={index} data-cell={j} style={{touchAction:"none",width:56,height:56}}
-          onClick={()=>select(slot)} onPointerDown={e=>{if(item&&e.isPrimary)e.currentTarget.setPointerCapture(e.pointerId)}}
+          onClick={e=>{if(!e.detail||!dragged.current)select(slot)}} onPointerDown={e=>{dragged.current=false;if(item&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}}
           onPointerUp={e=>{
             if(!item||!e.currentTarget.hasPointerCapture(e.pointerId))return;
             const el=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>("[data-bag]");
             if(!el||el===e.currentTarget||!panel.current?.contains(el))return;
+            dragged.current=true;
             const next=transferStack(bags,slot,[el.dataset.bag==="0"?0:1,Number(el.dataset.cell)],item.quantity??1,item.id);
             if(next!==bags){onChange(next);pick(null);announce("Moved "+item.name)}
             else announce("Choose a compatible slot with enough space.");
@@ -66,7 +68,7 @@ export function LootTable({entries}:{entries:{name:string;weight:number}[]}){
   const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
   return <ul>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
 }
-export function BattlePass({level,rewards,onClaim}:{level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void}){
-  return <ol>{rewards.map(r=><li key={r.level} className="gz-game-actions">Level {r.level} · {r.name}
+export function BattlePass({level,rewards,onClaim,season="Season rewards"}:{season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void}){
+  return <ol aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">Level {r.level} · {r.name}
     <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?"Claimed":level<r.level?"Locked":"Claim"}</Button></li>)}</ol>
 }

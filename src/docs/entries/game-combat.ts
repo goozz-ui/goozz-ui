@@ -20,6 +20,10 @@ export const doc: ComponentDoc = {
   ],
   "usage": "import { HealthBar } from \"@/components/ui/game-combat\"\n\n<HealthBar value={65} max={100} />",
   "props": [
+    {"name":"effect","type":"GameEffect","description":"Use damage, hit, health-loss, critical, flash, shake, xp, coin, loot, level, combo or rarity. Give each game event a unique React key."},
+    {"name":"combo","type":"number","description":"Combo text grows to a maximum of 1.5em."},
+    {"name":"lowPower","type":"boolean","description":"Suppress decorative animation and vibration but keep text and audio."},
+    {"name":"haptics","type":"boolean","description":"Opt into one short vibration on supported devices."},
     {
       "name": "value",
       "type": "number",

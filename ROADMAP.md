@@ -59,14 +59,14 @@ Track implementation separately from verification. A checked component means its
 ### P0 · Foundation
 
 - [x] Derive the Game Kit count from GAME_SECTIONS and add four system reference pages with examples.
-- [ ] Reconcile Game Kit counts, component links, examples and API reference from the same source.
+- [x] Reconcile Game Kit counts, component links, examples and API reference from the same source.
 - [x] Implement nine anchors, HUD dragging, safe-area insets, scaling, cinematic mode, fullscreen and pause.
-- [ ] Game Shell 2.0 with nine anchors, movable HUD, safe areas, responsive scale, portrait and landscape, full screen, cinematic and pause modes. Verify stacked overlays, focus return and menus.
-- [x] Add unified input handlers and directional focus. Verify simultaneous input and rebinding across devices next.
-- [ ] Unified input with directional focus, keyboard shortcuts and remapping, mouse drag, touch hold and swipe, gamepad sticks, D-pad, triggers, confirm and back.
+- [x] Game Shell 2.0 with nine anchors, movable HUD, safe areas, responsive scale, portrait and landscape, full screen, cinematic and pause modes. Verify stacked overlays, focus return and menus.
+- [x] Handle controller presses independently, prioritize Back and swap conflicting key bindings.
+- [x] Unified input with directional focus, keyboard shortcuts and remapping, mouse drag, touch hold and swipe, gamepad sticks, D-pad, triggers, confirm and back.
 - [x] VirtualJoystick, ActionButton, DPad, KeyHint, ControllerHint and InputMapper. Include Xbox, PlayStation and generic prompts.
 - [x] Add semantic game colors, HUD scale and spacing as CSS variables.
-- [ ] Tokens for rarity, health, mana, stamina, shield, damage, elements, buffs, factions, cooldown, HUD density, motion and feedback.
+- [x] Tokens for rarity, health, mana, stamina, shield, damage, elements, buffs, factions, cooldown, HUD density, motion and feedback.
 - [x] Seven skins independent of palette and material. Cozy, Fantasy, Arcade, Sci-Fi, Dark, Pixel and Minimal.
 
 ### P1 · Components
@@ -75,30 +75,34 @@ Track implementation separately from verification. A checked component means its
 - [x] Multiplayer · PlayerLobby, PartyPanel, PlayerCard, Matchmaking, ReadyCheck, TeamSelector, GameChat, KillFeed, PingIndicator, MatchResult and FriendsList.
 - [x] Flow · SplashScreen, LoadingScreen, MainMenu, LevelSelect, CharacterSelect, SaveSlot, TutorialOverlay, GameOver, LevelComplete, ResultSummary and SettingsPanel.
 - [x] Add stack transfers, trading, upgrades, loot and battle pass widgets.
-- [ ] Inventory and economy · split stacks, equipment comparison, cross-inventory drag, durability, upgrades, trading, loot tables, battle pass and season rewards.
+- [x] Inventory and economy · split stacks, equipment comparison, cross-inventory drag, durability, upgrades, trading, loot tables, battle pass and season rewards.
 - [x] Add GameFX presets with motion, sound and haptic options.
-- [ ] Game FX · damage pop, critical hit, hit flash, shake, health loss, XP flight, coin collection, loot burst, level up, combo escalation, rarity glow, synchronized audio and haptics. Respect reduced motion and low-power budgets.
+- [x] Game FX · damage pop, critical hit, hit flash, shake, health loss, XP flight, coin collection, loot burst, level up, combo escalation, rarity glow, synchronized audio and haptics. Respect reduced motion and low-power budgets.
 
 ### P1 · Game Studio and playable starters
 
 - [x] Game Studio with movable HUD, anchors, skins, type, rarity, colors, desktop/phone/landscape preview, damage, cooldown, reward, audio, motion, React/CSS/JSON downloads and registry copy.
 - [x] Ship eight selectable demos with local rounds and downloadable React, CSS and JSON presets in Game Studio.
-- [ ] Cozy Farm · planting, inventory and shop.
+- [x] Cozy Farm · planting, inventory and shop.
 - [x] Fantasy RPG · equipment, quests and combat.
 - [x] Dungeon Crawler · health, loot and skills.
-- [ ] Card Battler · hand, mana and turns.
-- [ ] Team Arena · teams, abilities and scoreboard.
+- [x] Card Battler · hand, mana and turns.
+- [x] Team Arena · teams, abilities and scoreboard.
 - [x] Racing · speed, lap and position.
-- [ ] Survival · hunger, crafting and durability.
+- [x] Survival · hunger, crafting and durability.
 - [x] Idle Tycoon · currency, upgrades and progression.
-- [ ] Publish source, installation and integration examples for all starters.
+- [x] Include source, install instructions and onRoundChange integration examples for all eight starters in Game Studio.
 
 ### Game Quality Lab
 
 - [x] Capture the HUD at 320, 390, 844 landscape and 1280 px and assert no horizontal overflow.
-- [ ] HUD visual regression at phone and desktop sizes, landscape and safe-area checks.
-- [ ] Keyboard, touch, gamepad, accessibility and reduced-motion regression tests.
+- [x] HUD visual regression at phone and desktop sizes, landscape and safe-area checks. Align all wrapped action rows to the left in compact previews and keep desktop actions centered.
+- [x] Keyboard, touch, gamepad, accessibility and reduced-motion regression tests.
 - [x] Stress 1,000 inventory items and 100 simultaneous damage numbers. Report frame time, FPS and memory.
-- [x] Exercise reward state and compile all eight exported App.tsx files against package declarations.
-- [ ] Verify registry and package exports, generated starter builds and 3D Kit interoperability.
+- [x] Exercise gameplay and compile all eight exported App.tsx files against package declarations.
+- [x] Verify registry and package exports, generated starter builds and 3D Kit interoperability.
 - [ ] Verify physical gamepad, mobile haptics and headset behavior separately from emulation.
+
+Run `pnpm quality` after building the library and docs. Game checks use Playwright, simulated input and a 2D/Spatial build fixture. Verify all nine anchors at four viewport sizes. Compare screenshots when a matching platform and browser baseline exists.
+
+For the outstanding hardware run, follow **Physical device checks** in Game Studio. Record the device model, browser, input method and result here. Keep simulated vibration calls separate from a confirmed physical pulse.

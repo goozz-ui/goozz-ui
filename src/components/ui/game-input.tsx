@@ -19,7 +19,7 @@ export function KeyHint({code}:{code:string}){return <kbd>{code.replace(/^(Key|D
 export function InputMapper({keys,onChange}:{keys:Record<GameAction,string>;onChange:(next:Record<GameAction,string>)=>void}){
   return <div className="gz-game-actions">{(Object.keys(keys) as GameAction[]).map(action=>
     <Button key={action} variant="outline" onKeyDown={e=>{
-      if(!e.code || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
+      if(!e.code || e.repeat || arrows.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
       e.preventDefault();e.stopPropagation();
       const other=(Object.keys(keys) as GameAction[]).find(k=>keys[k]===e.code);
       onChange({...keys,...(other?{[other]:keys[action]}:{}),[action]:e.code});
@@ -28,6 +28,10 @@ export function InputMapper({keys,onChange}:{keys:Record<GameAction,string>;onCh
 
 export function moveGameFocus(root:HTMLElement,dir:GameDirection){
   const active=document.activeElement;
+  if(active?.matches("[data-inv-index]")){
+    const event=new KeyboardEvent("keydown",{key:arrows[directions.indexOf(dir)],bubbles:true,cancelable:true});
+    if(!active.dispatchEvent(event))return;
+  }
   const origin=active?.getBoundingClientRect();
   const controls=Array.from(root.querySelectorAll<HTMLElement>("button:enabled,a[href],input:enabled,select:enabled,[tabindex='0']"))
     .filter(el=>el!==active && el.tabIndex>=0 && !el.closest("[inert],[aria-disabled=true]") && el.getClientRects().length && getComputedStyle(el).visibility==="visible");
@@ -51,28 +55,37 @@ export function useGameInput(root:React.RefObject<HTMLElement|null>, enabled:boo
     if(!node || !enabled)return;
     const host=node;
     function dispatch(action:GameAction){
+      const dialog=document.activeElement?.closest<HTMLElement>('[role="dialog"]');
+      if(dialog&&host.contains(dialog)){
+        if(action==="back")dialog.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+        else if(action==="confirm")(document.activeElement as HTMLElement)?.click();
+        else if(action!=="primary"&&action!=="secondary")moveGameFocus(dialog,action);
+        return;
+      }
       if(handler.current){handler.current(action);return;}
       if(action==="confirm") (document.activeElement as HTMLElement)?.click();
       else if(action==="back") document.activeElement?.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
       else if(action!=="primary"&&action!=="secondary")moveGameFocus(host,action);
     }
     function key(e:KeyboardEvent){
-      if(!handler.current||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||(e.target as Element).closest("input,textarea,select,[contenteditable=true]"))return;
-      const action=arrows.includes(e.key)?directions[arrows.indexOf(e.key)]:(Object.keys(keys) as GameAction[]).find(a=>keys[a]===e.code);
-      if(!action || (action==="confirm" && (e.target as Element).closest("button,a"))) return;
+      if(!handler.current||(e.key==="Escape"&&(e.target as Element).closest('[role="dialog"]'))||e.repeat||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||(e.target as Element).closest("input,textarea,select,[contenteditable=true]"))return;
+      const action=e.key==="Escape"?"back":arrows.includes(e.key)?directions[arrows.indexOf(e.key)]:(Object.keys(keys) as GameAction[]).find(a=>keys[a]===e.code);
+      if(!action || (["Enter","Space"].includes(e.code) && (e.target as Element).closest("button,a"))) return;
       e.preventDefault();dispatch(action);
     }
-    let frame=0,last:GameAction|undefined;
+    let frame=0,last=new Set<GameAction>();
     function poll(){
       const pad=document.hasFocus()&&host.contains(document.activeElement)?navigator.getGamepads?.().find(Boolean):null;
-      let action:GameAction|undefined;
+      const pressed=new Set<GameAction>();
       if(pad){
-        action=(Object.keys(padButtons) as GameAction[]).find(a=>pad.buttons[padButtons[a]]?.pressed);
+        for(const a of Object.keys(padButtons) as GameAction[])if(pad.buttons[padButtons[a]]?.pressed)pressed.add(a);
         const [x=0,y=0]=pad.axes??[];
-        if(!action&&Math.max(Math.abs(x),Math.abs(y))>.55)action=Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up");
+        if(Math.max(Math.abs(x),Math.abs(y))>.55)pressed.add(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
       }
-      if(action && action!==last)dispatch(action);
-      last=action;frame=requestAnimationFrame(poll);
+      if(pressed.has("back")){
+        if(!last.has("back"))dispatch("back");
+      }else for(const action of pressed)if(!last.has(action))dispatch(action);
+      last=pressed;frame=requestAnimationFrame(poll);
     }
     node.addEventListener("keydown",key);
     if(typeof navigator.getGamepads==="function")poll();
@@ -110,17 +123,21 @@ export function ActionButton({children,onAction,onHold,onSwipe,disabled}:{
   const start=React.useRef<[number,number] | null>(null);
   const consumed=React.useRef(false);
   const timer=React.useRef<number|undefined>(undefined);
-  React.useEffect(()=>()=>window.clearTimeout(timer.current),[disabled]);
+  function cancel(){start.current=null;window.clearTimeout(timer.current)}
+  React.useEffect(()=>{
+    window.addEventListener("blur",cancel);
+    return ()=>{cancel();window.removeEventListener("blur",cancel)};
+  },[disabled]);
   return <Button disabled={disabled} style={{touchAction:onSwipe?"none":"manipulation"}} onPointerDown={e=>{
     if(!e.isPrimary||e.button!==0)return;
     consumed.current=false;start.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId);
     if(onHold)timer.current=window.setTimeout(()=>{consumed.current=true;onHold()},500);
   }} onPointerMove={e=>{
-    if(!start.current||!onSwipe||consumed.current)return;
+    if(!e.isPrimary||!start.current||!onSwipe||consumed.current)return;
     const x=e.clientX-start.current[0],y=e.clientY-start.current[1];
     if(Math.max(Math.abs(x),Math.abs(y))<32)return;
     window.clearTimeout(timer.current);consumed.current=true;
     onSwipe(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
-  }} onLostPointerCapture={()=>{start.current=null;window.clearTimeout(timer.current)}}
+  }} onPointerCancel={cancel} onLostPointerCapture={cancel}
     onClick={e=>{if(!e.detail||!consumed.current)onAction()}}>{children}</Button>
 }
