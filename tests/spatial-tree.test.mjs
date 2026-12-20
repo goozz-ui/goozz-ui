@@ -40,16 +40,16 @@ test("the component assembles the kit's materials and decides no colour of its o
   assert.deepEqual(materials, ["SpatialLitMaterial", "SpatialUnlitMaterial"], "only the two kit materials are used");
 
   const imports = [...stripped.matchAll(/from "([^"]+)"/g)].map((match) => match[1]).sort();
-  assert.deepEqual(imports, ["../clock", "../materials", "../prop-look", "../theme", "react"]);
+  assert.deepEqual(imports, ["../clock", "../materials", "../prop-look", "../theme", "react", "three"]);
 
-  for (const fragment of ["treePaint(colors, tone)", "useSpatialTime(t, { active: sway > 0 })"]) {
+  for (const fragment of ["treePaint(colors, variant)", "useSpatialTime(t, { active: sway > 0 })"]) {
     assert.ok(stripped.includes(fragment), `the component uses ${fragment}`);
   }
   assert.ok(component.trimEnd().endsWith("export { SpatialTree };"), "it ends with the export line the collect script reads");
 });
 
 test("the API defaults are the ones the page states", () => {
-  for (const fragment of ["position = [0, 0, 0]", "scale = 1", "tone = 0", "sway = 0", "shadow = true"]) {
+  for (const fragment of ["position = [0, 0, 0]", "scale = 1", "variant = 0", "sway = 0", "shadow = true"]) {
     assert.ok(component.includes(fragment), `default ${fragment}`);
   }
 });
@@ -65,7 +65,7 @@ test("the page matches the component", () => {
   assert.ok(field("short").length > 0, "the registry line is written");
 
   const propsKeys = fieldsOf(component, "SpatialTreeProps");
-  assert.deepEqual(propsKeys, ["t", "position", "scale", "tone", "sway", "shadow"]);
+  assert.deepEqual(propsKeys, ["t", "position", "scale", "variant", "sway", "shadow", "ref"]);
   for (const key of propsKeys) assert.ok(rowNames.includes(key), `the page documents the prop ${key}`);
 
   assert.match(entry, /examples: \[\s*\{\s*id: "spatial-tree-demo"/, "the first example is the demo");

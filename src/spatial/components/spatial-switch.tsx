@@ -20,16 +20,18 @@ export type SpatialSwitchProps = {
   disabled?: boolean;
   /** Blocks the switch while something is pending (.gz-switch[data-pending]). */
   pending?: boolean;
-  /** Marks the switch invalid: a --gz-danger border and a flush ring (.gz-switch[data-error]). */
-  error?: boolean;
+  /** Marks the switch invalid: a --gz-danger border and a flush ring (.gz-switch[data-error]). A string counts as true: the switch has no text for it. */
+  error?: boolean | string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
   /** Physical size [width, height] in scene units (meters). Default: the 64 x 36 of .gz-switch. */
-  size?: [number, number];
+  dimensions?: [number, number];
   sound?: boolean;
+  /** The switch's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** .gz-switch: 64 x 36 inside a 3px border, 3px padding. .gz-switch__thumb: 24px, lifted 2px, 28px to the right when checked, on a 3px drop, with a 3px lip. */
@@ -53,8 +55,9 @@ function SpatialSwitch({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
-  size,
+  dimensions: size,
   sound = true,
+  ref,
 }: SpatialSwitchProps) {
   const controlId = id ?? `spatial-switch-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -72,7 +75,7 @@ function SpatialSwitch({
   const slide = useSpatialTween(thumbLeft, tokens.motion.base, tokens.motion.easeBounce);
   // gz-squish carries the thumb each time it lands; gz-shake the track when it turns invalid.
   const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on);
-  const shake = useSpatialPose(resolveSpatialKeyframes("shake", tokens), error, error);
+  const shake = useSpatialPose(resolveSpatialKeyframes("shake", tokens), Boolean(error), Boolean(error));
   // .gz-switch[data-pending="true"]: filter: saturate(0.85).
   const waiting: SpatialFeedback = { ...resolveSpatialFeedback(glass ? "glass" : "plastic", "rest", tokens), saturate: SWITCH.pendingSaturate };
   const thumbRef = React.useRef<THREE.Group>(null);
@@ -82,6 +85,7 @@ function SpatialSwitch({
 
   return (
     <SpatialSurface
+      ref={ref}
       size={[width, height]}
       tone={on ? "success" : "sunken"}
       state={disabled ? "disabled" : spatialChoiceState(state, { disabled, hover: false })}
@@ -95,7 +99,7 @@ function SpatialSwitch({
       // .gz-switch[data-state="checked"]: --gz-success-bright, its top 45% toward black.
       shade={on && !glass ? resolveSpatialShade(colors, "switch-on") : undefined}
       focus={state.focused}
-      invalid={error}
+      invalid={Boolean(error)}
       pose={shake}
       opacity={disabled ? DISABLED.control : undefined}
       handlers={pointerHandlers}

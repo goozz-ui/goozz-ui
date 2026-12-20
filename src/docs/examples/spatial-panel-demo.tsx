@@ -45,11 +45,13 @@ function PanelScene({
         subtitle="Main manifold · Telemetry"
         metrics={metrics}
         position={[0.12, 0.54, 0.05]}
-        size={[1.08, 1.04]}
+        dimensions={[1.08, 1.04]}
         anchor="beside"
         facing={facing}
         open={open}
-        onClose={onClose}
+        onOpenChange={(next) => {
+          if (!next) onClose();
+        }}
       >
         <SpatialButton
           id="demo-panel-cta"
@@ -69,7 +71,7 @@ function PanelScene({
         title="Market"
         subtitle="Sell your harvest"
         position={[0.92, 0.2, 0.1]}
-        size={[0.5, 0.34]}
+        dimensions={[0.5, 0.34]}
         facing={facing}
         interactive
         onPress={onMarket}

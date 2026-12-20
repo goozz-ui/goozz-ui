@@ -380,7 +380,7 @@ function HeadStrip<T>({
       {selectCol > 0 && (
         // .gz-table__head: padding 0 var(--gz-space-3): the checkbox stands a padding in from where the column starts.
         <group position={frame.place({ x: inset + pad, y: at + (TABLE.headHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
         </group>
       )}
       {cells.map((cell) =>
@@ -499,7 +499,7 @@ function RowFace({
         {checkboxAt && checkbox && (
           <group position={checkboxAt}>
             {/* .gz-table--data .gz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
-            <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
+            <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
           </group>
         )}
       </SpatialSurface>
@@ -713,7 +713,7 @@ function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: S
         name={`facet-option-${option}`}
       >
         <group position={frame.place({ x: tokens.space["2"], y: (DT.popItemHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox size={px(1) * TABLE.checkbox} label={option} checked={on} onCheckedChange={(next) => onToggle(option, next)} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label={option} checked={on} onCheckedChange={(next) => onToggle(option, next)} material={material} />
         </group>
         <SpatialText variant="small" box={{ x: tokens.space["2"] + TABLE.checkbox + tokens.space["2"], y: DT.popItemHeight / 2 }}>
           {option}

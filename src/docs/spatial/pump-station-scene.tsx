@@ -277,11 +277,13 @@ function PumpStationAssembly({
             title={`${activeValve.id} · ${activeValve.name}`}
             subtitle={activeValve.role}
             open={spatialPanelOpen}
-            onClose={onSpatialPanelClose}
+            onOpenChange={(next) => {
+              if (!next) onSpatialPanelClose();
+            }}
             anchor="beside"
             facing="camera"
             position={[activeValve.position[0] > 0 ? 1.24 : activeValve.position[0] < 0 ? -1.24 : 1.18, 1.24, 0.35]}
-            size={[0.94, 1.04]}
+            dimensions={[0.94, 1.04]}
             metrics={[
               {
                 label: "Pressure",

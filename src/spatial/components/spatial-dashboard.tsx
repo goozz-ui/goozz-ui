@@ -15,7 +15,7 @@ import type {WorldPoint} from "../world-state";
 export type SpatialDashboardItem={id:string;title:string;metrics:SpatialPanelMetric[]};
 function SpatialDashboard({items,columns=2}:{items:SpatialDashboardItem[];columns?:number}){
   return <SpatialGrid columns={columns} stepX={1.34} stepY={1.1}>
-    {items.map(item=><SpatialPanel key={item.id} title={item.title} size={[1.25,1]} metrics={item.metrics}/>)}
+    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,1]} metrics={item.metrics}/>)}
   </SpatialGrid>;
 }
 function SpatialTimeline({labels,index,onChange}:{labels:string[];index:number;onChange:(n:number)=>void}){
@@ -44,7 +44,7 @@ function SpatialResizablePanel({item,onChange,onClose,active=true,onFocus}:{acti
     </SpatialGrab>
     <group position={item.position} scale={item.scale}>
     <group position-z={active?.08:0}>
-    <SpatialPanel title={item.title} size={[1.55,1.1]}>
+    <SpatialPanel title={item.title} dimensions={[1.55,1.1]}>
       <group position={[0,-.05,.06]}>{item.content}</group>
     </SpatialPanel>
     <group position={[0,-.73,.06]}>

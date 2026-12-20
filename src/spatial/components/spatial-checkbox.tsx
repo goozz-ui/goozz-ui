@@ -1,4 +1,5 @@
 import * as React from "react";
+import type * as THREE from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
@@ -23,8 +24,10 @@ export type SpatialCheckboxProps = {
   rotation?: [number, number, number];
   scale?: number;
   /** Physical side in scene units (meters). Default: the 28px of .gz-checkbox. */
-  size?: number;
+  side?: number;
   sound?: boolean;
+  /** The checkbox's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** .gz-checkbox: 28px square; checked it stands 3px on its --gz-success-wall inside a 2px outline band, over a 3px lip; pressed it scales to 0.9; its check glyph is 18px. */
@@ -46,8 +49,9 @@ function SpatialCheckbox({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
-  size,
+  side: size,
   sound = true,
+  ref,
 }: SpatialCheckboxProps) {
   const controlId = id ?? `spatial-checkbox-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -62,6 +66,7 @@ function SpatialCheckbox({
   const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on);
   return (
     <SpatialSurface
+      ref={ref}
       size={[side, side]}
       radius={tokens.radius.sm}
       tone={on ? "success" : "surface"}

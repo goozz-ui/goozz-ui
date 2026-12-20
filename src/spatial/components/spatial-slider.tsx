@@ -25,8 +25,8 @@ export type SpatialSliderProps = {
   disabled?: boolean;
   /** Blocks the slider while something is pending (.gz-slider[data-pending]): its thumb breathes. */
   pending?: boolean;
-  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). */
-  error?: boolean;
+  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). A string counts as true: the slider has no text for it. */
+  error?: boolean | string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
@@ -43,6 +43,8 @@ export type SpatialSliderProps = {
   /** How far the slider stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
   sound?: boolean;
+  /** The slider's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** .gz-slider: 44px tall; .gz-slider__track: 16px inside a thick border; .gz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
@@ -74,6 +76,7 @@ function SpatialSlider({
   box,
   lift = 0,
   sound = true,
+  ref,
 }: SpatialSliderProps) {
   const controlId = id ?? `spatial-slider-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -105,6 +108,7 @@ function SpatialSlider({
   });
 
   const rootRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as THREE.Group);
   const hit = React.useMemo(() => new THREE.Vector3(), []);
   const [overThumb, setOverThumb] = React.useState(false);
   // Where the ray landed, as a share of the track inside its border; null when the slider is not placed yet.
@@ -216,7 +220,7 @@ function SpatialSlider({
           radius={tokens.radius.full}
           band={0}
           animate={false}
-          invalid={error}
+          invalid={Boolean(error)}
           invalidAlpha={SLIDER.invalidAlpha}
           paint={paintRange}
           handlers={pointerHandlers}

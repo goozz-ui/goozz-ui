@@ -11,6 +11,7 @@ import { SpatialUnlitMaterial } from "../materials";
 import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import type { SpatialTokens } from "../tokens";
 import { SpatialButton } from "./spatial-button";
+import { useOpenState } from "../use-open";
 
 export type SpatialPanelMetric = {
   label: string;
@@ -33,11 +34,17 @@ export type SpatialPanelProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   /** Physical size [width, height] in scene units (meters). */
-  size?: [number, number];
+  dimensions?: [number, number];
   anchor?: "surface" | "beside";
   facing?: "fixed" | "camera";
+  /** Shown or hidden, when the app holds it. Hidden, the panel renders nothing. */
   open?: boolean;
-  onClose?: () => void;
+  /** Shown when the panel first mounts, when the app does not hold `open`. Default true. */
+  defaultOpen?: boolean;
+  /** Called with the new open state. Giving it adds the close control to the face. */
+  onOpenChange?: (open: boolean) => void;
+  /** The panel's root group. */
+  ref?: React.Ref<THREE.Group>;
   /**
    * 3D controls mounted on the face, in metres from its centre. A footer one control-md tall is kept free for
    * them above the bottom padding: a control sits in its middle at y = -height / 2 + padding + control-md / 2.
@@ -153,13 +160,15 @@ function PanelBody({
   material,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
-  size = [0.92, 0.72],
+  dimensions: size = [0.92, 0.72],
   anchor = "surface",
   facing = "fixed",
-  open = true,
-  onClose,
+  open,
+  defaultOpen = true,
+  onOpenChange,
   children,
   control,
+  ref,
 }: SpatialPanelProps & { control: CardControl | null }) {
   const autoId = React.useId();
   const panelId = id ?? `spatial-panel-${autoId}`;
@@ -170,24 +179,27 @@ function PanelBody({
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
-  const onCloseRef = React.useRef(onClose);
-  onCloseRef.current = onClose;
-  const hasClose = Boolean(onClose);
+  const [{ open: shown }, setOpen] = useOpenState(open, { open: defaultOpen }, onOpenChange);
+  const dismiss = () => setOpen({ open: false });
+  const dismissRef = React.useRef(dismiss);
+  dismissRef.current = dismiss;
+  const hasClose = Boolean(onOpenChange);
   const { camera } = useThree();
   const groupRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => groupRef.current as THREE.Group);
   const [w, h] = size;
   const rows = React.useMemo(() => (metrics ?? []).slice(0, 4), [metrics]);
 
   React.useEffect(() => {
-    if (!open || !registerMirror || !unregisterMirror) return;
+    if (!shown || !registerMirror || !unregisterMirror) return;
     registerMirror({
       id: panelId,
       kind: "panel",
       label: title,
-      onClose: hasClose ? () => onCloseRef.current?.() : undefined,
+      onClose: hasClose ? () => dismissRef.current?.() : undefined,
     });
     return () => unregisterMirror(panelId);
-  }, [open, panelId, title, hasClose, registerMirror, unregisterMirror]);
+  }, [shown, panelId, title, hasClose, registerMirror, unregisterMirror]);
 
   const layout = React.useMemo(
     () =>
@@ -219,7 +231,7 @@ function PanelBody({
     }
   });
 
-  if (!open) return null;
+  if (!shown) return null;
 
   const inheritedMaterial = material ?? parentMaterial;
   // An interactive card stands by its phase (panel-interactive-state.ts): the rule's rise and sink, and its deeper shadow.
@@ -254,7 +266,7 @@ function PanelBody({
         >
           <PanelFace layout={layout} title={title} subtitle={subtitle} metrics={rows} fit={fit} />
           {/* The kit's close control: an outline icon-sm button (.gz-dialog__close) in the top right corner of the content. */}
-          {onClose && fit.scale > 0 && (
+          {hasClose && fit.scale > 0 && (
             <SpatialButton
               id={`${panelId}-close`}
               label="×"
@@ -264,7 +276,7 @@ function PanelBody({
               height={px(tokens.size.touch)}
               scale={fit.scale}
               position={[closeCentre, closeTop, 0]}
-              onPress={onClose}
+              onPress={dismiss}
             />
           )}
           {/* Child 3D controls mount flush on the panel face, in metres from its centre. */}

@@ -1,4 +1,5 @@
 import * as React from "react";
+import type * as THREE from "three";
 import { resolveSpatialKeyframes, type GoozzSpatialMaterial } from "../material";
 import { useSpatialGroup, useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
@@ -26,6 +27,8 @@ export type SpatialRadioGroupProps = {
   gap?: number;
   /** SpatialRadioGroupItem elements. */
   children: React.ReactNode;
+  /** The group's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 export type SpatialRadioGroupItemProps = {
@@ -38,7 +41,7 @@ export type SpatialRadioGroupItemProps = {
   /** Offset from the place the group gives the item, in scene units. */
   position?: [number, number, number];
   /** Physical side in scene units (meters). Default: the 28px of .gz-radio. */
-  size?: number;
+  side?: number;
   sound?: boolean;
 };
 
@@ -66,6 +69,7 @@ function SpatialRadioGroup({
   scale = 1,
   gap,
   children,
+  ref,
 }: SpatialRadioGroupProps) {
   const { px } = useGoozzSpatialTheme(material);
   const [selected, select] = useSpatialValue(value, defaultValue, onValueChange);
@@ -78,7 +82,7 @@ function SpatialRadioGroup({
   const items = React.Children.toArray(children).filter((child) => React.isValidElement(child)) as React.ReactElement<SpatialRadioGroupItemProps>[];
   return (
     <RadioGroupContext.Provider value={group}>
-      <group position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: label }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: label }}>
         {items.map((child, i) =>
           React.cloneElement(child, {
             key: child.key ?? i,
@@ -94,7 +98,7 @@ function SpatialRadioGroup({
  * One option of a SpatialRadioGroup, the .gz-radio of the kit with real depth: a round well that takes the jewel
  * dot when it is the one selected. Press it with the pointer, a touch, a controller ray, or Enter and Space.
  */
-function SpatialRadioGroupItem({ value, label, disabled = false, material, position = [0, 0, 0], size, sound = true }: SpatialRadioGroupItemProps) {
+function SpatialRadioGroupItem({ value, label, disabled = false, material, position = [0, 0, 0], side: size, sound = true }: SpatialRadioGroupItemProps) {
   const group = React.useContext(RadioGroupContext);
   const frame = useSpatialFrame();
   const { tokens, px, colors } = useGoozzSpatialTheme(material);

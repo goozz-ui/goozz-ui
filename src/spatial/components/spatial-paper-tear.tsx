@@ -4,6 +4,7 @@
 // same seed rips the same way. Time is `progress`, else `t`, else the nearest SpatialClock, else the live clock. Under reduced
 // motion without a time the sheet is already gone.
 import * as React from "react";
+import type * as THREE from "three";
 import { cssColorText } from "../css";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialPaint } from "../paint-plane";
@@ -27,16 +28,18 @@ export type SpatialPaperTearProps = {
   /** Another seed is another ragged line. Default 5. */
   seed?: number;
   /** The sheet in metres, width then height. Default 1.6 by 0.9. */
-  size?: readonly [number, number];
+  dimensions?: readonly [number, number];
   /** Where the sheet's centre stands. Put it in front of what it covers. */
   position?: [number, number, number];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
+  /** The piece's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
-function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, size = TEAR_DEFAULT.size, position, material, id }: SpatialPaperTearProps) {
+function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, dimensions: size = TEAR_DEFAULT.size, position, material, id, ref }: SpatialPaperTearProps) {
   const { read, px } = useGoozzSpatialTheme(material);
   const time = useSpatialTime(t, { rest: at + duration, active: progress === undefined });
   const sheet = tearSheet(time, { at, duration, progress, seed, direction });
@@ -61,7 +64,7 @@ function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, 
   );
   if (sheet.phase === "gone") return null;
   return (
-    <group name={id} position={position}>
+    <group ref={ref} name={id} position={position}>
       <SpatialPaint size={{ width, height }} paint={paint} />
     </group>
   );

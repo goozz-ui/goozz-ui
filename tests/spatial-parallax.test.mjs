@@ -122,8 +122,8 @@ test("the components read the camera and the clock and draw through the foundati
 
 test("the pages document every prop and have a demo on the demo frame", () => {
   for (const [slug, props] of [
-    ["spatial-parallax", ["camera", "path", "t", "handheld", "shakes", "tilt", "size", "distance", "position", "id", "SpatialParallaxLayer: depth"]],
-    ["spatial-paper-tear", ["at", "duration", "progress", "t", "direction", "seed", "size", "position", "material", "id"]],
+    ["spatial-parallax", ["camera", "path", "t", "handheld", "shakes", "tilt", "dimensions", "distance", "position", "id", "SpatialParallaxLayer: depth", "ref"]],
+    ["spatial-paper-tear", ["at", "duration", "progress", "t", "direction", "seed", "dimensions", "position", "material", "id", "ref"]],
   ]) {
     const entry = source(`../src/docs/entries/${slug}.ts`);
     const rows = [...entry.matchAll(/\{ name: "([^"]+)"/g)].map((m) => m[1]);

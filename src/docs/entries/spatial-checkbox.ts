@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D checkbox with real depth: a well that turns into a raised success block with the check mark, playing the kit's jelly and stamp; keyboard and screen-reader mirror.",
   card: {
     what: "The kit's checkbox with real depth: a well that turns into a raised success block carrying the check mark, with the kit's jelly and stamp animations.",
-    props: "label, checked, defaultChecked, onCheckedChange, disabled, size",
+    props: "label, checked, defaultChecked, onCheckedChange, disabled, side",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -38,9 +38,10 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCheckbox, SpatialText } from
     { name: "disabled", type: "boolean", default: "false", description: "Keeps its colours and dims as a whole to 0.55 (.gz-checkbox:disabled), and blocks pointer, touch, controller ray and keyboard." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass: a clear chip that turns success-tinted glass when checked." },
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
-    { name: "size", type: "number", default: "0.105", description: "Physical side in scene units. Default: the 28px of .gz-checkbox." },
+    { name: "side", type: "number", default: "0.105", description: "Physical side in scene units. Default: the 28px of .gz-checkbox." },
     { name: "sound", type: "boolean", default: "true", description: "Plays the GoozzSound press and release cues when wrapped in GoozzSoundProvider." },
     { name: "id", type: "string", default: "auto", description: "Stable control id for SpatialA11yMirror focus sync." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Built from the same numbers as the 2D `.gz-checkbox`: a 28px well with the kit's well shadows inside a `--gz-border-thick` outline. Checked, it is a block standing 3px on `--gz-success-wall` inside a 2px outline band, over a 3px lower lip, carrying the 18px check mark.",
