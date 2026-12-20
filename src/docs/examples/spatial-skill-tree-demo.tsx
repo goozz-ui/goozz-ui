@@ -56,7 +56,7 @@ export default function SpatialSkillTreeDemo() {
             setRanks({});
             setStatus("Reset all skills.");
           }}
-          selected={selected}
+          selectedId={selected}
           onSelect={(node) => {
             setSelected(node?.id ?? null);
             if (node) setStatus(`Selected: ${node.name}.`);
