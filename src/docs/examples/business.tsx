@@ -1,8 +1,16 @@
 import { useState, useRef, useEffect } from "react";
 import {
-  Button, CommandPalette, Card, CardTitle, Chart, MotionNumber, DataTable, DataTableColumnHeader, GoozzProvider,
-  Inline, Input, Label, Stack,
+  Badge, Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+  Button, Card, CardTitle, Chart, CloseGlyph, CommandPalette, DataTable, DataTableColumnHeader, GoozzProvider,
+  IconAction, Inline, Input, Label, MotionNumber, OpenGlyph, Stack, facetFilter,
 } from "@/index";
+
+const EditIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </svg>
+);
 
 const reports = [
   { quarter: "Q2", months: ["Apr", "May", "Jun"], subscriptions: [12, 18, 23], services: [6, 8, 9] },
@@ -43,7 +51,7 @@ export type Settings = { template: Template; palette: "river"|"lantern"|"village
 const normalize = (value:string) => value.trim().normalize("NFKC").replace(/\s+/g," ").toLowerCase();
 type Row = {name:string;owner:string;amount:number;done:boolean};
 function seed(template: Template): Row[] {
-  return templates[template].records.map(([name,owner,amount])=>({name,owner,amount,done:false}));
+  return templates[template].records.map(([name,owner,amount],index)=>({name,owner,amount,done:index===2}));
 }
 
 export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;pageSize?:number}) {
@@ -55,6 +63,7 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
   const [stage,setStage] = useState("All");
   const [minimum,setMinimum] = useState("");
   const [editing,edit] = useState("");
+  const [detail,setDetail] = useState<Row | null>(null);
   type Filter = {owner:string;stage:string;minimum:string};
   const [saved,remember] = useState<Filter[]>([]);
   const storageKey = "goozz:business:filters:v1:"+template;
@@ -85,22 +94,24 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
     return ()=>observer.disconnect();
   },[]);
   function reveal() {
-    edit(""); setOwner(""); setStage("All"); setMinimum(""); setView("ready");
+    edit(""); setDetail(null); setOwner(""); setStage("All"); setMinimum(""); setView("ready");
     refresh(value=>value+1);
   }
   const visible = rows.filter(row=>(!owner || owner===row.owner) && row.amount>=Number(minimum)
     && (stage==="All" || row.done===(stage===t.done)));
-  const field = {display:"grid",gap:4,flex:"1 1 132px",minWidth:0};
-  const select = {minWidth:0,width:"100%",font:"inherit",color:"inherit",background:"var(--gz-surface)",border:"1px solid currentColor",borderRadius:6,minHeight:44,padding:6};
+  const field = {display:"grid",gap:4,flex:"1 1 140px",minWidth:0};
+  const select = {minWidth:0,width:"100%",font:"inherit",color:"inherit",backgroundColor:"var(--gz-surface)",border:"1px solid var(--gz-business-line, currentColor)",borderRadius:6,minHeight:44,padding:"6px 32px 6px 10px"};
   return <Card style={{minWidth:0,width:"100%",padding:"var(--gz-space-5)",fontVariantNumeric:"tabular-nums"}}>
-    <CardTitle>{t.title}</CardTitle>
-    <CommandPalette trigger={<Button variant="outline" size="sm">Commands</Button>} commands={[
-      {id:"clear",label:"Clear filters",onSelect:reveal},
-      {id:"pending",label:"Show pending",onSelect:()=>{reveal();setStage("Pending")}},
-      {id:"done",label:"Show "+t.done,onSelect:()=>{reveal();setStage(t.done)}},
-    ]}/>
-    <p>Sample data only. Reloading resets records. Saved filters stay in this tab.</p>
-    <p role="status">{rows.length} {t.entity}s · {rows.reduce((sum,row)=>sum+row.amount,0)} {t.amount.toLowerCase()} {message}</p>
+    <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:12}}>
+      <CardTitle>{t.title}</CardTitle>
+      <CommandPalette trigger={<Button variant="outline" size="sm">Commands</Button>} commands={[
+        {id:"clear",label:"Clear filters",onSelect:reveal},
+        {id:"pending",label:"Show pending",onSelect:()=>{reveal();setStage("Pending")}},
+        {id:"done",label:"Show "+t.done,onSelect:()=>{reveal();setStage(t.done)}},
+      ]}/>
+    </div>
+    <p style={{margin:0,fontSize:13.5,color:"var(--gz-text-muted)"}}>Sample data only. Reloading resets records. Saved filters stay in this tab.</p>
+    <p role="status" style={{margin:0,fontSize:14,fontWeight:600}}>{rows.length} {t.entity}s · {rows.reduce((sum,row)=>sum+row.amount,0)} {t.amount.toLowerCase()} {message}</p>
     <form ref={form} style={{display:"flex",flexWrap:"wrap",alignItems:"end",gap:12}} onSubmit={event=>{
       event.preventDefault();
       const data = new FormData(event.currentTarget);
@@ -121,49 +132,77 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
     </form>
     {error && <p role="alert">{error}</p>}
     <details>
-      <summary style={{cursor:"pointer",lineHeight:"44px"}}>Advanced filters {owner||stage!=="All"||minimum?"· active":""}</summary>
-      <Inline>
-        <Label style={field}>Filter by {t.owner}
-          <select style={select} value={owner} onChange={e=>setOwner(e.target.value)}>
-            <option value="">Everyone</option>
-            {[...new Set([...rows.map(row=>row.owner),owner].filter(Boolean))].map(value=><option key={value}>{value}</option>)}
-          </select>
-        </Label>
-        <Label style={field}>Status<select style={select} value={stage} onChange={e=>setStage(e.target.value)}>
-          {["All","Pending",t.done].map(s=><option key={s}>{s}</option>)}
-        </select></Label>
-        <Label style={field}>Minimum {t.amount}<Input type="number" min={0} value={minimum} onChange={e=>setMinimum(e.target.value)}/></Label>
-      </Inline>
-      <Inline>
-        <Button size="sm" variant="outline" onClick={()=>{
-          if (!saved.some(v=>v.owner===owner && v.minimum===minimum && v.stage===stage))
-            setSaved([...saved,{owner,minimum,stage}]);
-        }}>Save filters</Button>
-        <Button size="sm" variant="outline" aria-pressed={grouped} onClick={()=>group(!grouped)}>Group by {t.owner}</Button>
-      </Inline>
-      {saved.map((v,i)=><Inline key={JSON.stringify(v)}>
-        <Button size="sm" variant="ghost" onClick={()=>{
-          setOwner(v.owner);setMinimum(v.minimum);setStage(v.stage);refresh(x=>x+1);
-        }}>{v.owner || "Everyone"} · {v.stage} · ≥ {v.minimum || "0"}</Button>
-        <Button size="sm" variant="outline" aria-label={"Remove filter set "+(i+1)} onClick={()=>setSaved(saved.filter(item=>item!==v))}>Remove</Button>
-      </Inline>)}
-      {grouped && <ul aria-label={"Totals by "+t.owner}>{[...new Set(visible.map(row=>row.owner))].map(person=>{
-        const members=visible.filter(row=>row.owner===person);
-        return <li key={person}>{person} · {members.length} {members.length===1?"record":"records"} · {members.reduce((sum,row)=>sum+row.amount,0)} {t.amount.toLowerCase()}</li>;
-      })}</ul>}
+      <summary style={{cursor:"pointer",lineHeight:"44px",fontWeight:600,fontSize:14,color:"var(--gz-text-muted)"}}>Advanced filters {owner||stage!=="All"||minimum?"· active":""}</summary>
+      <div style={{display:"grid",gap:12,paddingTop:8}}>
+        <Inline>
+          <Label style={field}>Filter by {t.owner}
+            <select style={select} value={owner} onChange={e=>setOwner(e.target.value)}>
+              <option value="">Everyone</option>
+              {[...new Set([...rows.map(row=>row.owner),owner].filter(Boolean))].map(value=><option key={value}>{value}</option>)}
+            </select>
+          </Label>
+          <Label style={field}>Status<select style={select} value={stage} onChange={e=>setStage(e.target.value)}>
+            {["All","Pending",t.done].map(s=><option key={s}>{s}</option>)}
+          </select></Label>
+          <Label style={field}>Minimum {t.amount}<Input type="number" min={0} value={minimum} onChange={e=>setMinimum(e.target.value)}/></Label>
+        </Inline>
+        <Inline>
+          <Button size="sm" variant="outline" onClick={()=>{
+            if (!saved.some(v=>v.owner===owner && v.minimum===minimum && v.stage===stage))
+              setSaved([...saved,{owner,minimum,stage}]);
+          }}>Save filters</Button>
+          <Button size="sm" variant="outline" aria-pressed={grouped} onClick={()=>group(!grouped)}>Group by {t.owner}</Button>
+        </Inline>
+        {saved.map((v,i)=><Inline key={JSON.stringify(v)}>
+          <Button size="sm" variant="ghost" onClick={()=>{
+            setOwner(v.owner);setMinimum(v.minimum);setStage(v.stage);refresh(x=>x+1);
+          }}>{v.owner || "Everyone"} · {v.stage} · ≥ {v.minimum || "0"}</Button>
+          <Button size="sm" variant="outline" aria-label={"Remove filter set "+(i+1)} onClick={()=>setSaved(saved.filter(item=>item!==v))}>Remove</Button>
+        </Inline>)}
+        {grouped && <ul aria-label={"Totals by "+t.owner}>{[...new Set(visible.map(row=>row.owner))].map(person=>{
+          const members=visible.filter(row=>row.owner===person);
+          return <li key={person}>{person} · {members.length} {members.length===1?"record":"records"} · {members.reduce((sum,row)=>sum+row.amount,0)} {t.amount.toLowerCase()}</li>;
+        })}</ul>}
+      </div>
     </details>
-    <Inline>
-      <Button size="sm" variant="outline" onClick={reveal}>Clear filters</Button>
-      <Button size="sm" variant="outline" onClick={()=>{
-        if(!window.confirm("Replace your edits with the original sample records?"))return;
-        setSaved([]);setRows(seed(template)); setError(""); setMessage("· Reset"); form.current?.reset(); reveal();
-      }}>Reset sample</Button>
-      <Label style={field}>Table state<select style={select} value={view} onChange={e=>setView(e.target.value)}>
+    <div style={{display:"flex",flexWrap:"wrap",alignItems:"flex-end",justifyContent:"space-between",gap:12}}>
+      <Inline>
+        <Button size="sm" variant="outline" onClick={reveal}>Clear filters</Button>
+        <Button size="sm" variant="outline" onClick={()=>{
+          if(!window.confirm("Replace your edits with the original sample records?"))return;
+          setSaved([]);setRows(seed(template)); setError(""); setMessage("· Reset"); form.current?.reset(); reveal();
+        }}>Reset sample</Button>
+      </Inline>
+      <Label style={{display:"grid",gap:4,width:"min(100%, 168px)"}}>Table state<select style={select} value={view} onChange={e=>setView(e.target.value)}>
         {["ready","loading","empty","error"].map(s=><option key={s}>{s}</option>)}
       </select></Label>
-    </Inline>
+    </div>
     <div ref={board} style={{minWidth:0}}>
+      {detail ? (
+        <div style={{display:"grid",gap:16}}>
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={()=>setDetail(null)}>{t.title}</button></BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbSeparator/>
+              <BreadcrumbItem><BreadcrumbPage>{detail.name}</BreadcrumbPage></BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:10}}>
+            <strong style={{fontSize:18}}>{detail.name}</strong>
+            <Badge variant={detail.done ? (template==="Admin" ? "destructive" : "success") : "secondary"}>{detail.done?t.done:"Pending"}</Badge>
+          </div>
+          <dl style={{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(140px, 1fr))",gap:12,margin:0,padding:16,borderRadius:8,border:"1px solid var(--gz-business-line, currentColor)",background:"var(--gz-surface)"}}>
+            <div><dt style={{fontSize:12,color:"var(--gz-text-muted)"}}>{t.owner}</dt><dd style={{margin:"4px 0 0",fontWeight:600}}>{detail.owner}</dd></div>
+            <div><dt style={{fontSize:12,color:"var(--gz-text-muted)"}}>{t.amount}</dt><dd style={{margin:"4px 0 0",fontWeight:600}}>{detail.amount}</dd></div>
+            <div><dt style={{fontSize:12,color:"var(--gz-text-muted)"}}>Status</dt><dd style={{margin:"4px 0 0",fontWeight:600}}>{detail.done?t.done:"Pending"}</dd></div>
+          </dl>
+          <div><Button size="sm" variant="outline" onClick={()=>setDetail(null)}>Back to {t.title.toLowerCase()}</Button></div>
+        </div>
+      ) : (
       <DataTable<Row> resizable={!narrow} key={revision+"-"+pageSize+"-"+view} aria-label={t.title} getRowId={row=>"record:"+row.name}
+        pin={narrow ? undefined : { left: ["name"], right: ["actions"] }}
+        facets={[{ column: "status", title: "Status" }, { column: "owner", title: t.owner }]}
+        onRowClick={setDetail}
         pageSizes={[pageSize,pageSize*2,pageSize*5]} data={view==="ready"?visible:[]}
         status={view==="error"||view==="loading"?view:"ready"} onRetry={()=>setView("ready")}
         labels={{ searchPlaceholder: "Search records" }} emptyText={<span>No records. <Button variant="outline" onClick={reveal}>Show records</Button></span>}
@@ -177,11 +216,9 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
             <Button size="sm" variant="outline" onClick={()=>update(false)}>Reopen</Button></Inline>;
         }}
         columns={[
-          {accessorKey:"name",meta:{title:t.name},size:300,minSize:240,enableHiding:false,header:({column})=><DataTableColumnHeader column={column} title={t.name}/>,
-            cell:({row})=><div style={{whiteSpace:"normal",overflowWrap:"anywhere",maxWidth:narrow?"100%":"24rem"}}>
+          {accessorKey:"name",meta:{title:t.name,skeleton:"150px"},size:260,minSize:200,enableHiding:false,header:({column})=><DataTableColumnHeader column={column} title={t.name}/>,
+            cell:({row})=><div style={{display:"grid",gap:4,whiteSpace:"normal",overflowWrap:"anywhere"}}>
               <strong>{row.original.name}</strong>
-              <Button size="sm" variant="ghost" aria-label={(editing===row.original.name?"Cancel ":"Edit ")+row.original.name}
-                onClick={()=>edit(editing===row.original.name?"":row.original.name)}>{editing===row.original.name?"Cancel":"Edit"}</Button>
               {editing===row.original.name && <form style={{display:"flex",flexWrap:"wrap",gap:4}} onSubmit={e=>{
                 e.preventDefault();
                 const amount=Number(new FormData(e.currentTarget).get("amount"));
@@ -191,12 +228,25 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
                 <Input style={{width:"6em"}} aria-label={t.amount+" for "+row.original.name} name="amount" type="number" min={1} max={9999} required defaultValue={row.original.amount}/>
                 <Button type="submit" variant="outline" size="sm" aria-label={"Update "+row.original.name}>Update</Button>
               </form>}
-              {narrow && <div>{row.original.owner} · {row.original.amount} {row.original.amount===1?t.amount.toLowerCase().slice(0,-1):t.amount.toLowerCase()} · {row.original.done?t.done:"Pending"}</div>}
+              {narrow && <div style={{fontSize:13,color:"var(--gz-text-muted)"}}>{row.original.owner} · {row.original.amount} {row.original.amount===1?t.amount.toLowerCase().slice(0,-1):t.amount.toLowerCase()} · {row.original.done?t.done:"Pending"}</div>}
             </div>},
-          {accessorKey:"owner",minSize:140,header:({column})=><DataTableColumnHeader column={column} title={t.owner}/>,meta:{title:t.owner}},
-          {accessorKey:"amount",minSize:140,header:({column})=><DataTableColumnHeader column={column} title={t.amount}/>,meta:{title:t.amount,align:"end"}},
-          {id:"status",minSize:120,accessorFn:row=>row.done?t.done:"Pending",header:"Status",meta:{title:"Status"}},
+          {accessorKey:"owner",minSize:120,filterFn:facetFilter as never,header:({column})=><DataTableColumnHeader column={column} title={t.owner}/>,meta:{title:t.owner,skeleton:"72px"}},
+          {accessorKey:"amount",minSize:120,header:({column})=><DataTableColumnHeader column={column} title={t.amount}/>,meta:{title:t.amount,align:"end",skeleton:"48px"}},
+          {id:"status",minSize:120,accessorFn:row=>row.done?t.done:"Pending",filterFn:facetFilter as never,header:({column})=><DataTableColumnHeader column={column} title="Status"/>,meta:{title:"Status",skeleton:"76px"},
+            cell:({row})=><Badge variant={row.original.done ? (template==="Admin" ? "destructive" : "success") : "secondary"}>{row.original.done?t.done:"Pending"}</Badge>},
+          {id:"actions",size:88,enableSorting:false,enableHiding:false,enableResizing:false,meta:{title:"Actions",align:"end",skeleton:"60px"},
+            header:()=><span className="gz-sr-only">Actions</span>,
+            cell:({row})=><div className="gz-dt__row-actions">
+              <IconAction label={(editing===row.original.name?"Cancel ":"Edit ")+row.original.name}
+                onClick={()=>edit(editing===row.original.name?"":row.original.name)}>
+                {editing===row.original.name ? <CloseGlyph/> : <EditIcon/>}
+              </IconAction>
+              <IconAction label={"Open "+row.original.name} onClick={()=>setDetail(row.original)}>
+                <OpenGlyph/>
+              </IconAction>
+            </div>},
         ]} className={narrow?"gz-business-summary":undefined}/>
+      )}
     </div>
   </Card>;
 }

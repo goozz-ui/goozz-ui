@@ -229,9 +229,9 @@
 
     /* Calendar and data grids */
     .gz-calendar { padding: 12px; }
-    .gz-calendar__row { grid-template-columns: repeat(7, minmax(0, 36px)); }
-    .gz-calendar__cell { height: 34px; }
-    .gz-calendar__day, .gz-calendar__nav { width: 32px; max-width: 100%; height: 32px; border-radius: 6px; }
+    .gz-calendar__row { grid-template-columns: repeat(7, minmax(0, 38px)); }
+    .gz-calendar__cell { height: 38px; }
+    .gz-calendar__day, .gz-calendar__nav { width: 34px; max-width: 100%; height: 34px; border-radius: 6px; }
     .gz-calendar__nav { margin: 0; border-color: var(--gz-business-line); }
     :scope[data-material] :is(.gz-calendar__day, .gz-calendar__nav) {
       translate: none;
@@ -239,15 +239,20 @@
       animation: none;
       box-shadow: none;
     }
+    .gz-calendar__day[data-outside] { color: var(--gz-text-muted); font-weight: 400; }
+    .gz-calendar__day[data-marked] { padding-bottom: 6px; line-height: 1; }
+    .gz-calendar__day[data-marked]::after { bottom: 3px; width: 4px; height: 4px; margin-left: -2px; box-shadow: none; }
+    .gz-calendar__day[data-selected][data-marked]::after { background: var(--gz-primary-text); box-shadow: none; }
     .gz-calendar__cell:is([data-in-range], [data-range-start], [data-range-end]) { background: var(--gz-business-selected); }
     .gz-calendar__day:hover:not(:disabled), .gz-calendar__nav:hover { background: var(--gz-business-hover); border-color: transparent; }
     .gz-calendar__day[data-selected]:not(:disabled) { background: var(--gz-primary); color: var(--gz-primary-text); border-color: transparent; }
     .gz-dt__toolbar .gz-button, .gz-dt__size-trigger.gz-select { margin-bottom: 0; }
+    .gz-dt__search { flex: 1 1 180px; max-width: 260px; }
     .gz-dt__search .gz-input, .gz-dt__size-trigger.gz-select { min-height: 36px; }
     .gz-dt__select-bar { border-bottom: 1px solid var(--gz-business-line); background: var(--gz-business-selected); }
     .gz-dt__pop-item:hover, .gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell { background: var(--gz-business-hover); }
     .gz-table { font-size: 14px; }
-    .gz-table__head { height: 38px; font-weight: 600; background: var(--gz-business-hover); }
+    .gz-table__head { height: 38px; font-weight: 600; background: var(--gz-surface); }
     .gz-table__cell, .gz-table--data .gz-table__cell { height: 40px; padding-block: 6px; }
     .gz-table :is(.gz-table__head, .gz-table__row, .gz-table__cell) {
       border-bottom: 1px solid var(--gz-business-line);
@@ -334,7 +339,9 @@
     .gz-dt__select-bar > div { min-width: 0; }
     :scope[data-density="compact"] .gz-table--data .gz-table__cell { height: 34px; padding-block: 4px; }
     .gz-business-summary .gz-table { table-layout: fixed; width: 100%; }
-    .gz-business-summary .gz-table :is(th,td):nth-child(n+3),
+    .gz-business-summary .gz-table :is(th,td):first-child { width: 44px; }
+    .gz-business-summary .gz-table :is(th,td):last-child { width: 84px; }
+    .gz-business-summary .gz-table :is(th,td):nth-child(n+3):not(:last-child),
     .gz-business-summary .gz-dt__toolbar .gz-dt__action { display: none; }
     .gz-business-summary .gz-table__cell { white-space: normal; overflow-wrap: anywhere; }
     .gz-business-summary .gz-dt__state { flex-wrap: wrap; white-space: normal; padding-inline: 4px; }
