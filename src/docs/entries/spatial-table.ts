@@ -53,6 +53,7 @@ import { SpatialProvider, SpatialTable } from "@goozz-ui/ui/spatial"
     { name: "footer / caption", type: "SpatialTableFooterCell[] / string", default: "", description: "The footer strip (.gz-table__footer: the sunken face with the rule's light line) and the caption (.gz-table__caption, under the body)." },
     { name: "width / height", type: "number", default: "height: 560", description: "The board and its scrolling body, in design px. The height is the 2D data table's own default for the body; the scrollbar stands at the window's inner edge when the rows run past it." },
     { name: "material / position / rotation / scale", type: "", default: "", description: "As every Spatial control takes them." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Built from the same numbers as the 2D `.gz-table__*`: heads 44px tall in --gz-text-muted at size-xs on the 2px outline rule, cells at --gz-space-3, sort buttons padded 4px 6px and swung -6px over the head's own padding (an is-num head swings the other way) with the 14px arrow, the plain row one line of the table's small text tall on the 2px sunken rule, the data variant's cells 52px.",

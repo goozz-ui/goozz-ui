@@ -31,6 +31,7 @@ import { SpatialSeparator, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "orientation", type: '"horizontal" | "vertical"', default: '"horizontal"', description: "How the groove runs. Under Liquid Glass the sheet keeps one rule for both orientations, so the vertical groove keeps the light line under it, as it is written." },
     { name: "length", type: "number", default: "1.44 (384px)", description: "How long the groove is, in scene units (meters): across for a horizontal one, down for a vertical one. The full width of a max-w-sm, the block the 2D demos give their separator." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass: a strip of tinted glass, --gz-outline at 18%." },

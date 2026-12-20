@@ -34,6 +34,7 @@ import { SpatialProvider, SpatialTabs, SpatialTabsTrigger, SpatialTabsContent } 
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "SpatialTabs: label", type: "string", default: "required", description: "The accessible name of the tab list." },
     { name: "SpatialTabs: value / defaultValue", type: "string", default: '""', description: "The tab that is active. Controlled with `value`, kept by the tabs with `defaultValue` — the first one, as Radix's are, when neither is given." },
     { name: "SpatialTabs: onValueChange", type: "(value: string) => void", default: "", description: "Called with the value of the tab that became active." },
