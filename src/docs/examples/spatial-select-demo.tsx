@@ -1,5 +1,5 @@
 import * as React from "react";
-import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectOption } from "@/spatial";
+import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectItem } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStageUnderTrigger } from "@/docs/spatial/stage-fit";
 import { SPATIAL_METERS_PER_PX } from "@/spatial/units";
@@ -49,21 +49,21 @@ export default function SpatialSelectDemo() {
       <group position={STAGE.trigger} scale={STAGE.scale}>
       <SpatialSelect id="demo-select-crop" label="Crop" placeholder="Pick a crop…" defaultValue="rice" onValueChange={pickCrop} defaultOpen position={[-AT, 0, 0]} width={0.46}>
         <SpatialMenuLabel label="Fields" />
-        <SpatialSelectOption value="rice" label="Rice" />
-        <SpatialSelectOption value="corn" label="Corn" />
-        <SpatialSelectOption value="sweet-potato" label="Sweet potato" />
+        <SpatialSelectItem value="rice" label="Rice" />
+        <SpatialSelectItem value="corn" label="Corn" />
+        <SpatialSelectItem value="sweet-potato" label="Sweet potato" />
         <SpatialMenuSeparator />
         <SpatialMenuLabel label="Garden" />
-        <SpatialSelectOption value="luffa" label="Luffa gourd" />
-        <SpatialSelectOption value="spinach" label="Water spinach" />
-        <SpatialSelectOption value="pumpkin" label="Pumpkin (level 9)" disabled />
+        <SpatialSelectItem value="luffa" label="Luffa gourd" />
+        <SpatialSelectItem value="spinach" label="Water spinach" />
+        <SpatialSelectItem value="pumpkin" label="Pumpkin (level 9)" disabled />
       </SpatialSelect>
       {/* The multiple one stays open while rows are marked and unmarked; the trigger says the set joined with ", ". */}
       <SpatialSelect id="demo-select-toppings" label="Toppings" multiple placeholder="Pick toppings…" defaultValue={["eggs"]} onValueChange={pickToppings} position={[AT, 0, 0]} width={0.46}>
-        <SpatialSelectOption value="eggs" label="Eggs" />
-        <SpatialSelectOption value="mushrooms" label="Mushrooms" />
-        <SpatialSelectOption value="cheese" label="Cheese" />
-        <SpatialSelectOption value="chili" label="Chili" />
+        <SpatialSelectItem value="eggs" label="Eggs" />
+        <SpatialSelectItem value="mushrooms" label="Mushrooms" />
+        <SpatialSelectItem value="cheese" label="Cheese" />
+        <SpatialSelectItem value="chili" label="Chili" />
       </SpatialSelect>
       </group>
     </SpatialDemoFrame>

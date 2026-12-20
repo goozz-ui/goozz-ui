@@ -7,10 +7,10 @@
 // face is painted by select-paint.ts, from the rule's own tokens: the run of dome, rim and well .gz-select
 // writes is no finish the surface's recipes carry.
 //
-// The options are the menu package's rows: a SpatialSelectOption is a SpatialMenuCheckboxItem marked while its
+// The options are the menu package's rows: a SpatialSelectItem is a SpatialMenuCheckboxItem marked while its
 // value is chosen — the 2D SelectItem is .gz-menu__item with the check in its .gz-menu__indicator — and the
 // groups of the 2D one are its SpatialMenuLabel and SpatialMenuSeparator between the options. The board lays the
-// rows out with the menu's own board (MenuBoard), a SpatialList in the layer's own window. A single select closes
+// rows out with the menu's own board (SpatialMenuBoard), a SpatialList in the layer's own window. A single select closes
 // when an option is chosen, as the 2D one does; a multiple one stays open, so more options can be marked.
 import * as React from "react";
 import * as THREE from "three";
@@ -20,7 +20,7 @@ import { SpatialGlyph } from "../glyph";
 import { SpatialLayer } from "../layer";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { mirrorLayerDom } from "../mirror-state";
-import { MenuBoard, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
+import { SpatialMenuBoard, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
 import { SPATIAL_REST, type GoozzSpatialMaterial, type SpatialFeedback, type SpatialPose, type SpatialSurfaceState } from "../material";
 import { paintSelectTriggerFace } from "../select-paint";
 import { SELECT, SELECT_CLOSED, reduceSelectOpen, selectToggledValue, selectValueLabel, type SelectOptionRow, type SelectState } from "../select-state";
@@ -34,10 +34,10 @@ import { useOpenState } from "../use-open";
 /** The value of a multiple select before anything is marked. */
 const EMPTY_SET: readonly string[] = [];
 
-/** The elements the board lays out: SpatialSelectOption options, SpatialMenuLabel and SpatialMenuSeparator rows. */
+/** The elements the board lays out: SpatialSelectItem options, SpatialMenuLabel and SpatialMenuSeparator rows. */
 type SelectRowElement = React.ReactElement<any>;
 
-export type SpatialSelectOptionProps = {
+export type SpatialSelectItemProps = {
   /** What the option stands for in the select's value. */
   value: string;
   /** What the option says, and what the trigger says while this option is the chosen one. */
@@ -56,7 +56,7 @@ export type SpatialSelectOptionProps = {
  * reader read it as an option of the board's listbox that is chosen or not (role="option", aria-selected), as
  * the 2D one is. It writes no row of its own.
  */
-function SpatialSelectOption({ value, label, disabled = false, material, box, mirrorGroup }: SpatialSelectOptionProps & { mirrorGroup?: string }) {
+function SpatialSelectItem({ value, label, disabled = false, material, box, mirrorGroup }: SpatialSelectItemProps & { mirrorGroup?: string }) {
   const select = React.useContext(SelectControlContext);
   return (
     <SpatialMenuCheckboxItem
@@ -120,6 +120,8 @@ function TriggerFace({ display, placeholder, open, material }: { display: string
 export type SpatialSelectProps = {
   /** Stable control id for the mirror; automatic when omitted. */
   id?: string;
+  /** The select's root group: what a floating layer anchors to. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the trigger, and of the board standing under it. */
   label: string;
   /** The chosen value; leave it out and the select keeps its own. A multiple select holds a list of them. */
@@ -150,7 +152,7 @@ export type SpatialSelectProps = {
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   /**
-   * What the board holds: the SpatialSelectOption options, and the groups of the 2D one — a SpatialMenuLabel
+   * What the board holds: the SpatialSelectItem options, and the groups of the 2D one — a SpatialMenuLabel
    * naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator
    * stand in the 2D content.
    */
@@ -167,6 +169,7 @@ export type SpatialSelectProps = {
  */
 function SpatialSelect({
   id,
+  ref,
   label,
   value,
   defaultValue,
@@ -203,8 +206,8 @@ function SpatialSelect({
     let group: string | undefined;
     React.Children.forEach(children, (child) => {
       if (!React.isValidElement(child)) return;
-      if (child.type === SpatialSelectOption) {
-        const props = child.props as SpatialSelectOptionProps;
+      if (child.type === SpatialSelectItem) {
+        const props = child.props as SpatialSelectItemProps;
         rows.push(group ? React.cloneElement(child as React.ReactElement<any>, { mirrorGroup: group }) : child);
         options.push({ value: props.value, label: props.label });
       } else if (child.type === SpatialMenuLabel) {
@@ -240,6 +243,7 @@ function SpatialSelect({
   // ---- the trigger: a raised block that presses in while the board is open
 
   const anchor = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => anchor.current as THREE.Group);
   const boardId = `select-${React.useId()}`;
   const { state, pointerHandlers } = useSpatialControl({
     id: controlId,
@@ -342,7 +346,7 @@ function SpatialSelect({
         {rows.groups.map((group) => (
           <SelectGroupNode key={group.id} id={group.id} label={group.label} />
         ))}
-        <MenuBoard rows={rows.rows} material={material} />
+        <SpatialMenuBoard rows={rows.rows} material={material} />
       </SpatialLayer>
     </SelectControlContext.Provider>
   );
@@ -354,4 +358,4 @@ function SelectGroupNode({ id, label }: { id: string; label: string }) {
   return null;
 }
 
-export { SpatialSelect, SpatialSelectOption };
+export { SpatialSelect, SpatialSelectItem };
