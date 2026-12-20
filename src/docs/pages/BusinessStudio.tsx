@@ -13,7 +13,7 @@ const starters: Record<Template, string> = {
 };
 
 export function BusinessStudio() {
-  const [settings, set] = useState<Settings>({ template: "CRM", palette: "river", compact: true, pageSize: 10 });
+  const [settings, set] = useState<Settings>({ template: "CRM", palette: "village", compact: true, pageSize: 10 });
   const [opened, remember] = useState<Template[]>(["CRM"]);
   const code = `"use client";
 import "@goozz-ui/ui/styles.css";
@@ -49,7 +49,7 @@ export default function App() {
           <Label className="business-studio__field">
             <span>Palette</span>
             <select value={settings.palette} onChange={(e) => set({ ...settings, palette: e.target.value as Settings["palette"] })}>
-              {["river", "lantern", "village"].map((p) => <option key={p}>{p}</option>)}
+              {["village", "river", "lantern"].map((p) => <option key={p}>{p}</option>)}
             </select>
           </Label>
           <Label className="business-studio__field">

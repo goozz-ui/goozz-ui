@@ -1,7 +1,13 @@
 import { Badge } from "@/components/ui/badge";
+import { capsuleArt, SIZES } from "../../play/art";
+import { playHref } from "../../play/config";
+import { ITEMS } from "../../play/data/source";
 import { CodeBlock } from "../site/CodeBlock";
+import { NavIcon } from "../site/nav-icons";
 import { Link } from "../site/router";
 import { blocks, components, GAME_SECTIONS, NEW_COMPONENTS, REGISTRY_NAMESPACE } from "../content";
+
+const PLAYABLE_GAMES = ITEMS.filter((i) => i.category === "games");
 
 export function GameUi() {
   const bySlug = new Map(components.map((c) => [c.slug, c]));
@@ -14,7 +20,7 @@ export function GameUi() {
       <h1 className="doc-h1">Goozz Game Kit</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">Game Kit</Badge>
-        <Badge variant="outline">{reference.length} component guides · {blocks.length} full screens · 3D / VR / AR Spatial ready</Badge>
+        <Badge variant="outline">{reference.length} component guides · {blocks.length} full screens · {PLAYABLE_GAMES.length} playable games · 3D / VR / AR Spatial ready</Badge>
       </div>
       <p className="doc-lead">
         Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives.
@@ -24,7 +30,33 @@ export function GameUi() {
         Plain data in, events out, so they fit React state, a store, a server or an ECS.
       </p>
 
-      <Link to="/play/">Play full Game Kit demos →</Link>
+      <h2 className="doc-h2" id="games">Playable games</h2>
+      <p className="doc-p">
+        Try all {PLAYABLE_GAMES.length} full games built with Game Kit on <a href={playHref("/")}>goozz.io/play</a> — 2D and 3D, desktop and mobile:
+      </p>
+      <nav aria-label="Playable games" className="kit-shelf" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 230px), 1fr))" }}>
+        {PLAYABLE_GAMES.map((g) => {
+          const art = capsuleArt(g.id);
+          return (
+            <a key={g.id} href={playHref("/" + g.id)} className="kit-card">
+              {art && (
+                <div className="kit-card__media">
+                  <img src={art.src} srcSet={art.srcSet} sizes={SIZES.tile} alt="" loading="lazy" />
+                </div>
+              )}
+              <div className="kit-card__body">
+                <strong className="kit-card__title">
+                  <span className="kit-card__icon"><NavIcon name={g.art.icon} size={18} /></span>
+                  {g.title}
+                  <span className="kit-card__arrow" aria-hidden="true">→</span>
+                </strong>
+                <span className="kit-card__focus">{g.tagline}</span>
+              </div>
+            </a>
+          );
+        })}
+      </nav>
+
       <h2 className="doc-h2" id="showcase">Browse the kit</h2>
       <div className="grid gap-6">
         {GAME_SECTIONS.map(([section, slugs]) => (

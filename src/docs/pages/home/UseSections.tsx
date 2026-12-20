@@ -71,7 +71,7 @@ export function UseGame() {
       id="web-game" eyebrow="Web game" flip flush title="The UI of your game, already built."
       text={<>{GAME_COMPONENTS.length} game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.</>}
       action={<Button asChild variant="reward"><Link to="/docs/game-ui"><NavIcon name="Gamepad2"/>Build game UI</Link></Button>}
-      more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<Link to="/demos/tiny-farm">Play Tiny Farm</Link></p>}
+      more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<a href="/play/tiny-farm/">Play Tiny Farm</a><a href="/play/">All games on goozz.io/play →</a></p>}
     >
       <Suspense fallback={<StageLoading />}><Village /></Suspense>
     </UseBlock>

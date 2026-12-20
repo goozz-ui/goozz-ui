@@ -193,7 +193,7 @@ function Shell() {
       <LazyToaster />
       <PaperRuntime />
       <a href="#main" className="skip-link">Skip to content</a>
-      <div className="site-shell" data-palette={path==="/business"?"river":undefined}>
+      <div className="site-shell">
         {marketing ? <ProductHeader key={path} path={path} /> : <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} menuButton={menuButton} />}
         {searchLoaded && <Suspense fallback={null}><CommandMenu open={search} setOpen={setSearch} /></Suspense>}
         {marketing ? (
