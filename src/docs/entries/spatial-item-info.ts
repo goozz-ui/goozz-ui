@@ -53,6 +53,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialItemInfo } from "@goozz-ui/u
     { name: "rarities", type: "Record<string, RarityConfig>", default: "game-core's five", description: "What each rarity is called and what colour it is; --rarity is set to it, and the wash, the band, the tile's border and the chip read the rule through it. A rarity neither table knows shows no chip." },
     { name: "width", type: "number", default: "the variant's own", description: "Width in design px: 340 for card and panel on nothing, 260 for compact. The height is always the content's own." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass: the glass board the rule makes of it, flat, with the sheen, the rim and the rule's soft drops; compact keeps the 4px band of rarity." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
   ],
   notes: [

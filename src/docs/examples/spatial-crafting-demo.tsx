@@ -35,7 +35,7 @@ export default function SpatialCraftingDemo() {
         recipes={RECIPES}
         have={have}
         selectedId={picked}
-        onSelectedChange={(r) => {
+        onSelect={(r) => {
           setPicked(r.id);
           setStatus(`Selected: ${r.name}.`);
         }}

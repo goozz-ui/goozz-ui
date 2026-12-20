@@ -785,7 +785,7 @@ test("the tools and the tags are on the mirror and the board, and the card comes
   assert.ok(twoDee.includes("delayDuration={250}"), "the 2D provider no longer waits 250ms");
   assert.equal(INVENTORY_TIP.delay, 250);
   assert.equal(INVENTORY_TIP.side, "right");
-  assert.ok(itemInfo.includes('function ItemTooltip({ children, side = "right", enabled = true, ...info }: ItemTooltipProps)'), "the 2D card no longer stands at the right");
+  assert.ok(itemInfo.includes('function ItemTooltip({ children, side = "right", disabled = false, ...info }: ItemTooltipProps)'), "the 2D card no longer stands at the right");
   // The card is hidden while the pointer carries an item, as the 2D tooltip is.
   assert.ok(twoDee.includes("item && tooltip && !drag ? ("), "the 2D tag no longer hides while a drag runs");
   assert.ok(spatial.includes("item && tooltip && drag == null ? ("), "the card hides while a drag runs");
