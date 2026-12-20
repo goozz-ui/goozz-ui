@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Playful 2D, 3D, VR & AR components for React.** Chunky, toy-like controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and four materials (Plastic, Liquid Glass, Paper, Business). <!-- spatial:count:start -->154<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 68 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Cozy 2D, 3D, VR & AR components for React.** Tactile controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, five palettes and four materials (Plastic, Liquid Glass, Paper, Business). <!-- spatial:count:start -->155<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup, SpatialToggleGroup and 68 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -226,6 +226,29 @@ body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-
 
 **Prefer to own the code?** Copy the components directly from the zero-config shadcn GitHub Registry (`goozz-ui/goozz-ui/<item>`) instead: see [Installation](https://www.goozz.io/docs/installation/).
 
+## Fundamentals and 2D layout
+
+Import the stylesheet once as shown in Install. These four components work without Tailwind.
+
+```tsx
+import { Container, Grid, Inline, Stack } from "@goozz-ui/ui"
+
+export function Greenhouse() {
+  return (
+    <Container>
+      <Stack gap={6}>
+        <Inline gap={2}><strong>Greenhouse</strong><span>3 beds</span></Inline>
+        <Grid gap={3}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
+      </Stack>
+    </Container>
+  )
+}
+```
+
+Container centers content and accounts for safe areas. Grid fits columns to its parent. Override `--gz-layout-max`, `--gz-layout-gutter` and `--gz-layout-column` on a section to adjust those defaults. Stack flows vertically and Inline wraps. A gap of 3 selects `--gz-space-3` (12px by default). Zero removes the gap.
+
+See [Fundamentals](https://www.goozz.io/docs/fundamentals/) for colour roles, typography, spacing, radius, elevation and motion, and the [Layout API](https://www.goozz.io/docs/components/layout/) for examples.
+
 ## Palettes
 
 ```html
@@ -245,3 +268,7 @@ Components are client components (`"use client"`), so they work in the Next.js A
 ## License
 
 MIT. The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1 (`dist/fonts/OFL-GoozzSans.txt`, `dist/fonts/OFL.txt`).
+
+## Atelier
+
+The package includes the Atelier lamp and time garden. To run the full example with Sierra Water, use `pnpm exec vite examples/atelier` from the repository root and open `/?world=sierra`. Resolve its entry with `require.resolve("@goozz-ui/ui/atelier/index.html")` in Node. Copy the containing directory including its assets and notices to your static site and serve it over HTTP. Loading the standard UI entry does not start the demo or load its Three.js runtime. No AI account is required.

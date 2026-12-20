@@ -168,10 +168,10 @@ function TimeSeriesChart({
       {(title != null || series.length > 0) && (
         <div className="gz-chart__head">
           <div className="gz-chart__titles">
-            {title != null && <h4 className="gz-chart__title">{title}</h4>}
+            {title != null && <h3 className="gz-chart__title">{title}</h3>}
             {pending && <span className="gz-spinner gz-chart__spinner" aria-hidden />}
           </div>
-          <div className="gz-chart__legend" role="list">
+          <div className="gz-chart__legend" role="group">
             {series.map((s, idx) => {
               const tone = s.tone ?? TONES[idx % TONES.length];
               const isSelected = activeSelected === s.id;
@@ -180,7 +180,7 @@ function TimeSeriesChart({
                 <button
                   key={s.id}
                   type="button"
-                  role="listitem"
+                  aria-pressed={isSelected}
                   data-selected={isSelected || undefined}
                   className={cn("gz-chart__pill", `gz-chart__tone--${tone}`)}
                   onClick={() => handleSelect(s.id)}

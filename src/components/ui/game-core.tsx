@@ -131,7 +131,7 @@ const ItemSlot = React.forwardRef<HTMLButtonElement, ItemSlotProps>(function Ite
       ) : item ? (
         <>
           <span className="gz-slot__icon"><GameIcon icon={item.icon} alt="" /></span>
-          {item.corner != null && <span className="gz-slot__corner">{item.corner}</span>}
+          {item.corner != null && <span className="gz-slot__corner">{item.corner}{" "}</span>}
           {qty != null && !(hideSingleQuantity && qty === 1) && <span className="gz-slot__qty">{qty}</span>}
           {item.meter != null && <span className="gz-slot__meter" style={{ "--meter": `${Math.max(0, Math.min(1, item.meter)) * 100}%` } as React.CSSProperties} />}
         </>

@@ -153,7 +153,7 @@ function DailyReward<T = unknown>({
             <>
               <span className="gz-daily__day">{d.label ?? fill(L.day, { day: d.day })}</span>
               {rewardNode(d)}
-              <span className="gz-daily__foot" aria-hidden>
+              <span className="gz-daily__foot" aria-hidden={!claimable}>
                 {isClaimed ? <span className="gz-daily__done"><CheckGlyph /></span> : claimable ? <span className="gz-daily__pill">{L.claim}</span> : missed ? <span className="gz-daily__miss">{L.missed}</span> : null}
               </span>
             </>
@@ -162,7 +162,7 @@ function DailyReward<T = unknown>({
           return (
             <li key={d.day} className="gz-daily__cell" data-big={big || undefined}>
               {claimable ? (
-                <button type="button" className="gz-daily__tile" data-state={state} data-big={big || undefined} aria-label={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
+                <button type="button" className="gz-daily__tile" data-state={state} data-big={big || undefined} aria-description={`${label}, ${fill(L.claimDay, { day: d.day })}`} onClick={() => onClaim?.(d)}>
                   {inner}
                 </button>
               ) : (

@@ -159,10 +159,10 @@ export const CHARACTER_ATTR_GLASS = {
   boxShadow: "var(--gz-glass-rim)",
 } as const;
 
-/** .gz-character__bonus: the gear's +/- in danger pulled to the text, or the plain success of a good one. */
+/** .gz-character__bonus: the gear's +/- in danger pulled to the text, or success mixed with text for contrast. */
 export const CHARACTER_BONUS = {
   ink: "var(--gz-danger-ink)",
-  good: "var(--gz-success)",
+  good: "color-mix(in srgb, var(--gz-success) 35%, var(--gz-text))",
 } as const;
 
 /** .gz-slot, as its rule writes it: the rarity-tinted edge and the radial wash over the sunken face, the well. */

@@ -348,7 +348,7 @@ export function slotLabel(index: number, item: InventorySlotItem | null | undefi
   if (!item) return `${slot}, empty`;
   const count = item.quantity != null && item.quantity > 1 ? `, ${item.quantity}` : "";
   const rarity = rarityLabelText ? `, ${rarityLabelText}` : "";
-  return `${slot}: ${item.name ?? ""}${count}${rarity}`;
+  return `${slot}${count}: ${item.name ?? ""}${rarity}`;
 }
 
 /** The keys the 2D grid answers, as its onKeyDown map is. */

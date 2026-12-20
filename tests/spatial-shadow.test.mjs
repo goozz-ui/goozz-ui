@@ -128,7 +128,7 @@ test("every inset entry of the kit's three shadow tokens is read, its spread wit
   // The bug this holds: the parser asked for px on every length, and "inset 0 3px 0 …" matched nothing, so no
   // inset shadow of the kit was painted in 3D.
   assert.deepEqual(parseInsetShadows(tokens.shadow.well), [
-    { x: 0, y: 3, blur: 0, spread: 0, color: "rgb(0 0 0 / 0.16)", alpha: 0.16 },
+    { x: 0, y: 2, blur: 3, spread: 0, color: "rgb(0 0 0 / 0.18)", alpha: 0.18 },
     { x: 0, y: 8, blur: 14, spread: -4, color: "rgb(0 0 0 / 0.15)", alpha: 0.15 },
     { x: 0, y: -1, blur: 0, spread: 0, color: "rgb(255 255 255 / 0.28)", alpha: 0.28 },
   ]);
@@ -405,8 +405,8 @@ test("a gradient token is handed to a canvas the way CSS interpolates it, in pre
     premultipliedStops(parseLinearGradient(token).stops).map(({ at, color }) => [Math.round(at * 1e6) / 1e6, color]);
   // --gz-shadow-plastic: the whites are left alone (a colour that only thins reads the same either way); the run into black is cut where its chords' readings come within half a level.
   assert.deepEqual(stops(tokens.shadow.plastic), [
-    [0, "rgb(255 255 255 / 0.4)"],
-    [0.32, "rgb(255 255 255 / 0.12)"],
+    [0, "rgb(255 255 255 / 0.36)"],
+    [0.32, "rgb(255 255 255 / 0.14)"],
     [0.56, "rgb(255 255 255 / 0.02)"],
     [0.615, "rgba(143, 143, 143, 0.03125)"],
     [0.67, "rgba(90, 90, 90, 0.0425)"],

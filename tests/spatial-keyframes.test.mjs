@@ -110,7 +110,7 @@ test("the keyframes the kit names are the ones components.css defines, read from
     jelly: "gz-jelly var(--gz-motion-slow) var(--gz-motion-ease-out)",
     squish: "gz-squish var(--gz-motion-base) var(--gz-motion-ease-out)",
     stamp: "gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce)",
-    shake: "gz-shake 360ms var(--gz-motion-ease-out) 1",
+    shake: "gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1",
     pop: "gz-pop var(--gz-motion-base) var(--gz-motion-ease-out)",
     "bounce-in": "gz-bounce-in var(--gz-motion-slow) var(--gz-motion-ease-out)",
     "fade-in": "gz-fade-in var(--gz-motion-base) ease-out",

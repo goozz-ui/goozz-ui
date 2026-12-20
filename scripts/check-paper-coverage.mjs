@@ -11,10 +11,8 @@
 //   node scripts/check-paper-coverage.mjs [baseUrl]
 // Env: PAPER_PAGES=docs/components/card/,docs/game-ui/  (default: every page of the sitemap but the 3D ones)  PAPER_VERBOSE=1
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-let chromium;
-try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
+import { chromium } from "playwright";
+
 
 /** Plain paper: parts that are not components. A group is a surface the painter draws around them (its cells, rows and
  *  tracks sit flat on it); the rest has no surface of its own. */
@@ -43,14 +41,18 @@ let server = null, base = process.argv[2];
 if (!base) {
   const port = Number(process.env.PAPER_PORT || 4443), { preview } = await import("vite");
   server = await preview({ root: new URL("..", import.meta.url).pathname, preview: { port, strictPort: true, host: "127.0.0.1" }, logLevel: "error" });
-  base = `http://127.0.0.1:${port}/goozz-ui`;
+  base = `http://127.0.0.1:${port}`;
 }
 base = base.replace(/\/$/, "");
 
 function pagesToCheck() {
-  if (process.env.PAPER_PAGES) return process.env.PAPER_PAGES.split(",");
-  const xml = readFileSync(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
-  return [...xml.matchAll(/<loc>[^<]*\/goozz-ui\/([^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => !/spatial|xr|unity|mcp/.test(p));
+  const pages = process.env.PAPER_PAGES
+    ? process.env.PAPER_PAGES.split(",").map(p => p.trim()).filter(Boolean)
+    : [...readFileSync(new URL("../dist/sitemap.xml", import.meta.url), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)]
+        .map(([, url]) => new URL(url).pathname.replace(/^\/(?:goozz-ui\/)?/, ""))
+        .filter(p => !/spatial|xr|unity|mcp/.test(p));
+  if (!pages.length) throw new Error("No pages selected for Paper coverage");
+  return pages;
 }
 
 /** Runs in the page: what is still wrong now. */
@@ -106,7 +108,8 @@ for (const page of pagesToCheck()) {
   await ctx.addInitScript(() => { try { localStorage.setItem("gz-paper-motion", "off"); } catch { /* */ } document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; document.documentElement.dataset.theme = "light"; }); });
   const pg = await ctx.newPage();
   try {
-    await pg.goto(`${base}/${page}`, { waitUntil: "networkidle", timeout: 45000 });
+    const response = await pg.goto(`${base}/${page}`, { waitUntil: "networkidle", timeout: 45000 });
+    if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
     // lazy previews mount when scrolled to: walk the whole page once
     for (let y = 0, h = await pg.evaluate(() => document.body.scrollHeight); y < h; y += 700) { await pg.evaluate((v) => scrollTo(0, v), y); await pg.waitForTimeout(120); h = await pg.evaluate(() => document.body.scrollHeight); }
     await pg.evaluate(() => scrollTo(0, 0));

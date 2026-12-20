@@ -201,7 +201,7 @@ test("a box-shadow is read whole: its lengths, and the colours in color-mix() th
   ]);
   // The well alone (.gz-slider__track, .gz-progress), and a field's wall and outline (.gz-input).
   assert.deepEqual(listed(cssInsetShadows("var(--gz-shadow-well)", theme)), [
-    [0, 3, 0, 0, "#000000", 0.16],
+    [0, 2, 3, 0, "#000000", 0.18],
     [0, 8, 14, -4, "#000000", 0.15],
     [0, -1, 0, 0, "#ffffff", 0.28],
   ]);

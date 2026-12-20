@@ -21,7 +21,7 @@ export function Showcase() {
     <div className="showcase">
       <h1 className="doc-h1">Library showcase</h1>
       <p className="doc-lead">
-        The parts of Goozz UI that games and apps are made from: the Game Kit, Spatial, materials and palettes, fonts, icons, sound and the tools for AI agents, each with its docs page and its source.
+        Explore Goozz UI 1.0 from a desktop workspace to a spatial control panel. Each collection includes documentation and source code.
         The complete games, apps and films made with them are in the <a href={STORE}>Made with Goozz store</a>; every demo, 3D scene, game screen and illustration is in the <Link to="/playground">Playground</Link>.
       </p>
       <p className="doc-p">

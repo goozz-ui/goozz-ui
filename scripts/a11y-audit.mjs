@@ -6,7 +6,7 @@
 // Run against a built site served on a port:
 //   WRITE_STATS_CATALOGUE=1 pnpm build && pnpm exec vite preview --port 4322 --strictPort
 //   node scripts/a11y-audit.mjs [port] [out.json]
-// Playwright is resolved from PLAYWRIGHT_PATH, else from the project (it is not a dependency of the repo).
+// Install Chromium once with pnpm exec playwright install chromium.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -150,6 +150,7 @@ for (const palette of ["village", "lantern"]) {
     const controls = await iconOnlyControls(page);
     for (const c of controls) if (!c.name) fail(key, `icon-only control without a name: ${c.html}`);
     const stageViolations = await axe(page, STAGE);
+    for (const v of stageViolations) fail(key, `${v.id} (${v.count})`);
     // What a screen reader is given for the first demo, as Playwright's ARIA snapshot reads the accessibility tree.
     const snapshot = palette === "village" ? await page.locator(STAGE).first().ariaSnapshot().catch(() => null) : undefined;
     const result = { snapshot, icons: icons.length, hiddenIcons: icons.filter((i) => i.hidden).length, namedIcons: icons.filter((i) => !i.hidden).length, iconOnlyControls: controls.length, axeStage: stageViolations };
@@ -187,7 +188,7 @@ for (const palette of ["village", "lantern"]) {
   for (let i = 0; i < 12; i++) { await page.keyboard.press("Tab"); if (!(await inDialog())) stayed = false; }
   for (let i = 0; i < 6; i++) { await page.keyboard.press("Shift+Tab"); if (!(await inDialog())) stayed = false; }
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(400);
+  await page.waitForFunction(el => document.activeElement === el, await trigger.elementHandle(), { timeout: 3000 }).catch(() => {});
   const back = await page.evaluate(() => document.activeElement?.textContent?.trim());
   const closeName = await page.evaluate(() => null);
   k.dialog = { trigger: triggerName, focusMovedIn: openedIn, tabStaysInside: stayed, focusReturned: back === triggerName, closeName };
@@ -369,7 +370,7 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
       }
       if (headings.filter((h) => h === 1).length !== 1) fail(key, "not exactly one h1");
       const landmarks = await page.evaluate(() => ({ main: document.querySelectorAll("main").length, header: document.querySelectorAll("header.pl-top").length, nav: document.querySelectorAll("nav[aria-label]").length }));
-      if (landmarks.main !== 1 || landmarks.header !== 1) fail(key, `landmarks ${JSON.stringify(landmarks)}`);
+      if (landmarks.main !== 1 || landmarks.header !== (route === "/play/memory-match/play/" ? 0 : 1)) fail(key, `landmarks ${JSON.stringify(landmarks)}`);
       const violations = await axe(page, "body");
       report.pages[key] = { axeStage: violations, headings: headings.length };
       for (const v of violations) fail(key, `axe ${v.id} (${v.impact}, ${v.count}): ${v.nodes.join(" | ")}`);

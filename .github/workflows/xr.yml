@@ -39,11 +39,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      # The repo does not depend on Playwright (scripts/make-og.mjs and screenshots.mjs use a global one). A runner has
-      # no browser, so this job installs one and exposes it through NODE_PATH.
-      - run: npm install -g playwright@1.63.0
-      - run: playwright install --with-deps chromium
-      - run: NODE_PATH="$(npm root -g)" pnpm xr
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm xr
       - uses: actions/upload-artifact@v4
         if: always()
         with:

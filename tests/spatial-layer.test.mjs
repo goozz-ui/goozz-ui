@@ -321,7 +321,7 @@ test("the faces of the boards are the gradients their rules paint", () => {
 test("each board stands as far off what is behind it as the solid drop of its rule", () => {
   declares(css, ".gz-tooltip", "0 4px 0 var(--gz-outline)");
   declares(css, ".gz-popover, .gz-menu", "0 6px 0 var(--gz-outline)");
-  declares(css, ".gz-dialog", "0 10px 0 var(--gz-outline)");
+  declares(css, ".gz-dialog", "0 var(--gz-depth-overlay) 0 var(--gz-outline)");
   declares(css, ".gz-toast", "0 6px 0 var(--gz-outline)");
   declares(css, ".gz-sheet", "box-shadow: inset 0 0 0 4px var(--gz-outline-soft), 0 0 30px -6px var(--gz-contact)");
   assert.deepEqual(

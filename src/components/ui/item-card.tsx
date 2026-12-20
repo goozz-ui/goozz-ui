@@ -156,7 +156,7 @@ function ItemCard<T = unknown>({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       {...(interactive
-        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": a11y,
+        ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined, "aria-pressed": selected ?? undefined, "aria-label": !owned || flipped || card.label ? a11y : undefined,
             onClick: activate, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } } }
         : { role: "img", "aria-label": a11y })}
       {...props}

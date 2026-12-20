@@ -46,7 +46,7 @@ export const KNOB = {
 /** The animations its rules play, as they write them. */
 export const KNOB_ANIMATION = {
   /** gz-shake: the dial shakes once while the knob is in error (.gz-knob[data-error="true"] .gz-knob__dial). */
-  shake: "gz-shake 360ms var(--gz-motion-ease-out) 1",
+  shake: "gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1",
   /** gz-spin: the spinner of a pending knob turns (.gz-knob__spinner is a .gz-spinner). */
   spin: "gz-spin 0.8s linear infinite",
 } as const;
@@ -57,7 +57,6 @@ export const KNOB_PAINT = {
   catchlight: "radial-gradient(circle at 34% 26%, rgb(255 255 255 / 0.72) 0 18%, transparent 48%)",
 } as const;
 
-const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
 /** Where a value stands in its range: 0 to 1, held to those at either end (the 2D knob turns only a value it has snapped), and 0 for a range with no width. */
 export function knobFraction(value: number, min: number, max: number): number {
@@ -69,12 +68,7 @@ export function knobAngle(value: number, min: number, max: number): number {
   return KNOB.startDeg + knobFraction(value, min, max) * KNOB.sweepDeg;
 }
 
-/** A value brought into its range and onto one of its steps (.gz-knob's clampSnap), with no more decimals than the step has. */
-export function knobSnapped(value: number, min: number, max: number, step: number): number {
-  const size = step > 0 ? step : 1;
-  const decimals = String(step).includes(".") ? String(step).split(".")[1].length : 0;
-  return Number(clamp(Math.round((clamp(value, min, max) - min) / size) * size + min, min, max).toFixed(decimals));
-}
+export { knobSnapped } from "./control-state";
 
 /**
  * The value after a drag: the knob turns by how far the pointer rose, not by where it is, so it can be dragged

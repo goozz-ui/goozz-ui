@@ -11,6 +11,13 @@ export function Tokens() {
         One JSON file, <code className="doc-inline">tokens.json</code>, is the source. A script writes the CSS variables;
         the same file can feed other platforms. Colour roles are listed on <Link to="/docs/palettes">Palettes</Link>.
       </p>
+      <h2 className="doc-h2" id="fundamentals">Layout fundamentals</h2>
+      <p className="doc-p">
+        Start with a <Link to="/docs/components/layout">Container</Link> at the page boundary.
+        Use Inline for related actions, Stack for sections and Grid for repeated cards.
+        A gap of 2 uses 8px, 4 uses 16px and 6 uses 24px on the default scale.
+        Grid responds to its parent width, so a narrow panel works on a wide screen too.
+      </p>
       {Object.entries(tokens.base).map(([group, entries]) => (
         <section key={group}>
           <h2 className="doc-h2" id={`t-${group}`}>{group[0].toUpperCase() + group.slice(1)}</h2>

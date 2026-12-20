@@ -14,8 +14,8 @@ export function Introduction() {
     <article>
       <h1 className="doc-h1">Introduction</h1>
       <p className="doc-lead">
-        Tactile, toy-like UI for 2D web apps, games, simulations, and 3D / VR / AR scenes. Every control has a plastic face,
-        a solid wall and a soft shadow — {components.length} React components across core UI, Game Kit, simulation controls
+        Goozz UI 1.0 brings tactile controls to web apps, games, simulations and immersive scenes.
+        Choose from {components.length} React components across core UI, Game Kit, simulation controls
         and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the
         zero-config shadcn GitHub Registry.
       </p>
@@ -71,7 +71,7 @@ export function Introduction() {
         <li>The class names map one-to-one to <Link to="/docs/unity">Unity UI Toolkit (USS)</Link>, for games that share the look across web and native engines.</li>
       </ul>
       <p className="doc-note mt-6">
-        Goozz UI is open source under the MIT license: use it in any project, commercial or not.
+        Goozz UI is MIT-licensed and can be used in commercial projects. The package includes Atelier, a standalone example of how to explain a physical interaction in context. It runs locally without an AI account.
       </p>
     </article>
   );

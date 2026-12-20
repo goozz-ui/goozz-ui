@@ -110,6 +110,13 @@ function snap(value: number, min: number, step: number): number {
   return Number(value.toFixed(Math.min(15, Math.max(decimalPlaces(min), decimalPlaces(step)))));
 }
 
+/** The DOM and Spatial knobs use the same grid anchored at min. */
+export function knobSnapped(value: number, min: number, max: number, step: number): number {
+  const size = Number.isFinite(step) && step > 0 ? step : 1;
+  const ticks = Math.round((clamp(value, min, max) - min) / size);
+  return clamp(snap(min + ticks * size, min, size), min, max);
+}
+
 /** Where a value sits on its track: 0 at min, 1 at max. */
 export function sliderFractionOf(value: number, min: number, max: number): number {
   const span = max - min;

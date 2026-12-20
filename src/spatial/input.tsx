@@ -1656,7 +1656,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
       data-slot="spatial-a11y-mirror"
       className={className ?? "gz-sr-only"}
       style={className ? undefined : MIRROR_OFF_PAGE}
-      role="region"
+      role="group"
       aria-label="3D spatial controls"
       onKeyDown={(e) => {
         // A list that stands in no layer and in no set is stepped through here, as a layer and a set step

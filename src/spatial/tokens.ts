@@ -125,6 +125,7 @@ export type SpatialTokens = {
     readonly frame: number;
   };
   readonly depth: {
+    readonly overlay: number;
     readonly lift: number;
     readonly liftHover: number;
     readonly liftSm: number;
@@ -147,6 +148,11 @@ export type SpatialTokens = {
     readonly "8": number;
     readonly "10": number;
     readonly "12": number;
+  };
+  readonly layout: {
+    readonly max: number;
+    readonly gutter: string;
+    readonly column: string;
   };
   readonly size: {
     readonly touch: number;
@@ -233,6 +239,7 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     frame: 5,
   },
   depth: {
+    overlay: 10,
     lift: 7,
     liftHover: 9,
     liftSm: 5,
@@ -241,8 +248,8 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
   shadow: {
     rim: "inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24)",
     bevel: "inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14)",
-    well: "inset 0 3px 0 rgb(0 0 0 / 0.16), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)",
-    plastic: "linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.12) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)",
+    well: "inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 8px 14px -4px rgb(0 0 0 / 0.15), inset 0 -1px 0 rgb(255 255 255 / 0.28)",
+    plastic: "linear-gradient(166deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.14) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%)",
     specular: "linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%)",
   },
   space: {
@@ -255,6 +262,11 @@ export const SPATIAL_TOKEN_DEFAULTS: SpatialTokens = {
     "8": 32,
     "10": 40,
     "12": 48,
+  },
+  layout: {
+    max: 1400,
+    gutter: "clamp(var(--gz-space-4), 5vw, var(--gz-space-12))",
+    column: "16rem",
   },
   size: {
     touch: 44,
@@ -338,6 +350,7 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["border-thin", "px"],
   ["border-thick", "px"],
   ["border-frame", "px"],
+  ["depth-overlay", "px"],
   ["depth-lift", "px"],
   ["depth-lift-hover", "px"],
   ["depth-lift-sm", "px"],
@@ -356,6 +369,9 @@ export const SPATIAL_TOKEN_ENTRIES = [
   ["space-8", "px"],
   ["space-10", "px"],
   ["space-12", "px"],
+  ["layout-max", "px"],
+  ["layout-gutter", "raw"],
+  ["layout-column", "raw"],
   ["size-touch", "px"],
   ["size-control-sm", "px"],
   ["size-control-md", "px"],

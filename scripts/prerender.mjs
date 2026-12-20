@@ -57,6 +57,7 @@ const fontPreload = readdirSync(join(dist, "assets"))
 // ---- modulepreload: the JS chunks a route needs, from the build manifest, so they download in parallel
 const pageFile = {
   "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx",
+  "/docs/fundamentals": "src/docs/pages/Fundamentals.tsx",
   "/docs/benchmarks": "src/docs/pages/Benchmarks.tsx",
   "/docs/palettes": "src/docs/pages/Palettes.tsx", "/docs/motion": "src/docs/pages/Motion.tsx", "/docs/materials": "src/docs/pages/Materials.tsx", "/docs/tokens": "src/docs/pages/Tokens.tsx", "/docs/sound": "src/docs/pages/Sound.tsx", "/docs/spatial": "src/docs/pages/Spatial.tsx",
   "/docs/unity": "src/docs/pages/Unity.tsx", "/docs/game-ui": "src/docs/pages/GameUi.tsx", "/docs/mcp": "src/docs/pages/Mcp.tsx", "/docs/fonts": "src/docs/pages/Fonts.tsx",
@@ -108,7 +109,7 @@ const coreCount = COMPONENT_SECTIONS.flatMap(([, slugs]) => slugs).length;
 if (coreCount + GAME_COMPONENTS.length + SPATIAL_COMPONENTS.length !== components.length) throw new Error(`${coreCount} core + ${GAME_COMPONENTS.length} Game Kit + ${SPATIAL_COMPONENTS.length} Spatial is not ${components.length} components: a component is in no section (or in two)`);
 const guidePages = pages.filter((p) => p.group === "Getting started" || p.group === "Fonts");
 const facts = {
-  what: `${SITE.name} is an open-source UI kit of chunky, toy-like React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.`,
+  what: `${SITE.name} is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.`,
   packages, site: SITE.url, repo: SITE.repo, playBase: PLAY_BASE,
   components: components.length, core: coreCount, gameKit: GAME_COMPONENTS.length, spatial: SPATIAL_COMPONENTS.length, icons: ICON_COUNT,
   palettes: [...AGENT_PALETTES], materials: AGENT_MATERIALS.map((m) => MATERIAL_LABELS[m]), guides: guidePages.length,
@@ -527,7 +528,7 @@ const others = pages.filter((p) => p.group === "Playground" || p.group === "Demo
 const item = (p) => `- [${p.title}](${mdUrl(p.path)}): ${p.description}`;
 const llms = `# ${SITE.name}
 
-> ${SITE.name} is an open-source (MIT) React UI kit: ${facts.components} chunky, toy-like components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, ${facts.icons} matching icons, ${facts.palettes.length} palettes and ${facts.materials.length} materials. Install with npm, the shadcn GitHub Registry or plain CSS.
+> ${SITE.name} is an open-source (MIT) React UI kit: ${facts.components} tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, ${facts.icons} matching icons, ${facts.palettes.length} palettes and ${facts.materials.length} materials. Install with npm, the shadcn GitHub Registry or plain CSS.
 
 ${factsMarkdown(facts)}
 

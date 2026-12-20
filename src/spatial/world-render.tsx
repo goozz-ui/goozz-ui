@@ -133,8 +133,8 @@ export function SpatialLighting({
         shadow-camera-bottom={-2.4}
       />
       <directionalLight
-        intensity={night ? 0.6 : 0.9}
-        color={c.surfaceTop}
+        intensity={night ? 0.72 : 1.05}
+        color={night ? c.tintInfo : warm ? c.surfaceTop : c.pageSky}
         position={[-2, 3, -4]}
       />
     </>

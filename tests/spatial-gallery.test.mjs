@@ -337,7 +337,7 @@ test("the found bar, the locked entries, the groups and the search are the 2D co
   // ---- the locked entries: what the 2D cell marks and says of one, and what the spatial card says
   for (const line of [
     "data-locked={isLocked || undefined}",
-    'aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : plain(e)}',
+    'aria-label={isLocked ? `Not found yet${openLocked ? "" : ", locked"}` : e.label}',
     "aria-disabled={!openable(e) || undefined}",
     "{isLocked ? lockedName : e.name}",
     "{!isLocked && e.caption != null && <span className=\"gz-gallery__caption\">{e.caption}</span>}",

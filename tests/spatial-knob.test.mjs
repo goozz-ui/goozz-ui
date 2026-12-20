@@ -89,6 +89,9 @@ test("a drag turns the value by how far the pointer rose, a wheel by a step, a k
 });
 
 test("a value lands on a step of its range, with no more decimals than the step has", () => {
+  assert.equal(knobSnapped(0.5, 0.5, 10, 1), 0.5);
+  assert.equal(knobSnapped(0.1, 0.1, 0.4, 1), 0.1);
+  assert.equal(knobSnapped(2e-7, 0, 1, 1e-7), 2e-7);
   assert.equal(knobSnapped(123.456, 0, 100, 1), 100);
   assert.equal(knobSnapped(-5, 0, 100, 1), 0);
   assert.equal(knobSnapped(47.6, 0, 100, 5), 50);
@@ -243,7 +246,7 @@ test("the 3D knob is the 2D one's arithmetic and the rule's own words, with no l
   // It is useSpatialSlider + the knob's own arithmetic, as the recipe says.
   for (const line of [
     "useSpatialSlider({ id: controlId, label: name, value: current, min, max, step, disabled, pending, sound, onChange: commitOnChange })",
-    "knobSnapped(defaultValue ?? min, min, max, step)",
+    "knobSnapped(raw, min, max, step)",
     "slider.put(knobSnapped(knobDragValue(drag.startVal, at - drag.startY, min, max, Boolean(event.nativeEvent?.shiftKey)), min, max, step))",
     "const next = knobSnapped(knobWheelValue(current, event.deltaY, step), min, max, step);",
     "const angle = knobAngle(current, min, max);",

@@ -130,7 +130,7 @@ test("the numbers are the ones .gz-character is drawn with, in plastic and under
   plastic.declares(".gz-character__attr dt", "gap: 6px", "color: var(--gz-text-muted)");
   plastic.declares(".gz-character__attr dt > svg", "width: 16px", "height: 16px");
   plastic.declares(".gz-character__bonus", "margin-left: 4px", "color: var(--gz-danger-ink)", "font-size: var(--gz-font-size-xs)");
-  plastic.declares(".gz-character__bonus[data-good]", "color: var(--gz-success)");
+  plastic.declares(".gz-character__bonus[data-good]", "color: color-mix(in srgb, var(--gz-success) 35%, var(--gz-text))");
   plastic.declares(".gz-character__equip", "grid-template-columns: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr))", "gap: var(--gz-space-2)");
   plastic.declares(".gz-character__equip-slot", "gap: 4px");
   plastic.declares(".gz-character__equip-label", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
@@ -390,11 +390,11 @@ test("the gear's +/- is the 2D component's own, in the inks the rule names", () 
   assert.deepEqual(characterBonus(2), { text: "+2", good: true });
   assert.deepEqual(characterBonus(-1), { text: "-1", good: false });
   assert.deepEqual(characterBonus(0), { text: "0", good: false });
-  // The inks are the rule's: danger pulled to the text, and the plain success of a good one.
+  // The inks are the rule's: danger pulled to the text, and success mixed with text for contrast.
   assert.equal(CHARACTER_BONUS.ink, "var(--gz-danger-ink)");
-  assert.equal(CHARACTER_BONUS.good, "var(--gz-success)");
+  assert.equal(CHARACTER_BONUS.good, "color-mix(in srgb, var(--gz-success) 35%, var(--gz-text))");
   assert.equal(cssColorText(CHARACTER_BONUS.ink, withRoot), cssColorText(plastic.declaration(ROOT, "--gz-danger-ink"), theme));
-  assert.equal(cssColorText(CHARACTER_BONUS.good, theme), palette.success.toLowerCase());
+  assert.equal(cssColorText(CHARACTER_BONUS.good, theme), cssColorText(plastic.declaration(".gz-character__bonus[data-good]", "color"), theme));
   assert.equal(cssColorText(CHARACTER_LEVEL.ink, theme), palette.rewardText.toLowerCase());
 });
 

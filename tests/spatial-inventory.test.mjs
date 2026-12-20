@@ -312,14 +312,14 @@ test("a slot's states and its label are what the 2D component marks and says", (
   // The label, as the 2D aria-label is written — held line for line, then word for word.
   for (const line of [
     'const labelText = locked ? `Slot ${index + 1}, locked`',
-    ": item ? `Slot ${index + 1}: ${item.name}",
-    '${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}',
+    ": item ? `Slot ${index + 1}",
+    '${item.quantity && item.quantity > 1 ? `, ${item.quantity}` : ""}: ${item.name}',
     '${item.rarity ? `, ${rarityLabel(item.rarity, rarities)}` : ""}',
     ': `Slot ${index + 1}, empty`',
   ]) {
     assert.ok(twoDee.includes(line), `the 2D label no longer says "${line}"`);
   }
-  assert.equal(slotLabel(2, item, false, "Common"), "Slot 3: Rice seeds, 24, Common");
+  assert.equal(slotLabel(2, item, false, "Common"), "Slot 3, 24: Rice seeds, Common");
   assert.equal(slotLabel(2, { name: "Moon gem" }, false, undefined), "Slot 3: Moon gem");
   assert.equal(slotLabel(2, { name: "Lucky coin", quantity: 1 }, false, "Epic"), "Slot 3: Lucky coin, Epic", "a count of one is not said");
   assert.equal(slotLabel(17, null, true), "Slot 18, locked");

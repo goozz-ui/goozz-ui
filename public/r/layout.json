@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout",
+  "title": "Layout",
+  "description": "Container, Grid, Stack and Inline with responsive gutters and token spacing.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/layout.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype Box = React.ComponentPropsWithoutRef<\"div\">;\nexport type LayoutGap = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12;\n\nexport const Container = React.forwardRef<HTMLDivElement, Box>(function Container({ className, ...props }, ref) {\n  return <div ref={ref} data-slot=\"container\" className={cn(\"gz-container\", className)} {...props} />;\n});\n\nfunction layout(name: string) {\n  return React.forwardRef<HTMLDivElement, Box & { gap?: LayoutGap }>(function Layout({ gap, className, style, ...props }, ref) {\n    const spacing = gap === undefined ? style : { gap: gap === 0 ? 0 : `var(--gz-space-${gap})`, ...style };\n    return <div ref={ref} data-slot={name} className={cn(`gz-${name}`, className)} style={spacing} {...props} />;\n  });\n}\n\nexport const Grid = layout(\"grid\");\nexport const Stack = layout(\"stack\");\nexport const Inline = layout(\"inline\");\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

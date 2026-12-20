@@ -25,11 +25,18 @@ export function Spatial() {
         <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
       </div>
       <p className="doc-lead">
-        3D UI controls mounted directly on objects inside your WebGL, VR and AR scenes — shipped inside{" "}
+        Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial 1.0 brings controls into WebGL, VR and AR through{" "}
         <code className="doc-inline">@goozz-ui/ui/spatial</code> with shared system versioning, automatic{" "}
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a
         synchronized keyboard/screen-reader DOM mirror.
+      </p>
+      <h2 className="doc-h2">Light a control panel</h2>
+      <p className="doc-p">
+        Start with a broad light above the panel and a softer light behind it. Tilt the view until the rounded edge catches
+        a highlight. Satin plastic spreads the light across the face, while the polished side wall draws a narrower line.
+        For glass, check the label against both bright and dark objects behind the panel. Test a press at arm’s length
+        before scaling the whole assembly.
       </p>
       <p className="doc-p">
         <strong>Works with three.js.</strong> Goozz Spatial is compatible with three.js r159 and newer through React Three Fiber v9 and{" "}

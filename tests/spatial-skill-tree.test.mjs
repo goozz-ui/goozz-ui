@@ -286,7 +286,7 @@ test("the zoom is held between MIN_ZOOM and MAX_ZOOM, and a zoom at a limit does
 });
 
 test("the node's label on the mirror is the 2D aria-label, and its ring is the rule's own", () => {
-  assert.ok(twoD.includes('`${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`'));
+  assert.ok(twoD.includes('`${st.maxRank > 1 && st.status !== "locked" ? `${st.rank}/${st.maxRank} ` : ""}${nm}, rank ${st.rank} of ${st.maxRank}, ${statusWord(st.status).toLowerCase()}`'));
   assert.ok(stateSource.includes("export function nodeLabel("));
   assert.ok(css.includes("box-shadow: 0 3px 0 var(--gz-outline), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent); }"));
   assert.equal(SKILL_TREE.ring, 4);

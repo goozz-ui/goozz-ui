@@ -193,7 +193,7 @@ test("the choice controls restate the numbers of the 2D rules they mirror", () =
     "translate: 0 -2px;",
     ".gz-switch[data-state=\"checked\"] .gz-switch__thumb { translate: 28px -2px; animation: gz-squish var(--gz-motion-base) var(--gz-motion-ease-out); }",
     ".gz-switch:disabled:not([data-pending=\"true\"]) { opacity: 0.55; border-style: dashed; cursor: not-allowed; }",
-    "animation: gz-shake 360ms var(--gz-motion-ease-out) 1;",
+    "animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;",
     "0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent);",
     // the radio: a 16px dot, 1px up, on 2px of outline, jelling as it is chosen
     ".gz-radio:disabled { opacity: 0.55; cursor: not-allowed; }",

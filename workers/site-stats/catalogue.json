@@ -17,6 +17,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/fundamentals",
+      "title": "Fundamentals",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/benchmarks",
       "title": "Benchmarks",
       "group": "Getting started"
@@ -129,6 +134,11 @@
     {
       "path": "/docs/components/slider",
       "title": "Slider",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/layout",
+      "title": "Layout",
       "group": "Components"
     },
     {

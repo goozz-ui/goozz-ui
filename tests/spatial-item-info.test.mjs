@@ -90,7 +90,7 @@ test("the numbers are the ones .gz-iteminfo is drawn with, in plastic and under 
   plastic.declares(".gz-iteminfo__stat dt", "color: var(--gz-text-muted)");
   plastic.declares(".gz-iteminfo__stat dd", "font-variant-numeric: tabular-nums");
   plastic.declares(".gz-iteminfo__delta", "margin-left: 6px", "color: var(--gz-danger-ink)");
-  plastic.declares(".gz-iteminfo__delta[data-good]", "color: var(--gz-success-text-on-surface, var(--gz-success))");
+  plastic.declares(".gz-iteminfo__delta[data-good]", "color: color-mix(in srgb, var(--gz-success) 35%, var(--gz-text))");
   plastic.declares(".gz-iteminfo__foot", "gap: var(--gz-space-2)");
   plastic.declares(".gz-iteminfo__value", "color: var(--gz-text)", "font-variant-numeric: tabular-nums");
   plastic.declares(".gz-iteminfo__actions", "gap: var(--gz-space-2)", "margin-left: auto");

@@ -4,8 +4,8 @@
   </a>
 </p>
 
-<p align="center"><b>Playful 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
-Chunky, toy-like React components you can press: a plastic face, a solid wall and a soft shadow,<br />
+<p align="center"><b>Cozy 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
+Tactile React components you can press: a plastic face, a solid wall and a soft shadow,<br />
 procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), a built-in Game Kit &amp; simulation controls,<br />
 and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
 Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind CSS.</p>
@@ -162,7 +162,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 
 ## What is inside
 
-<!-- spatial:count:start -->154<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
+<!-- spatial:count:start -->155<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
 
 <details>
 <summary><b>Every component, by group</b></summary>
@@ -256,10 +256,10 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 ## License
 
-[MIT](LICENSE). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE), including the [Atelier example](examples/atelier). See [Atelier asset credits](examples/atelier/textures/README.md). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Benchmarks
 
-[Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v0.30.0 data](benchmarks/results/0.30.0.json)
+[Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v1.0.0 data](benchmarks/results/1.0.0.json)
 
-The v0.30.0 production consumer build measured 12,919 bytes gzip for Button, 212,243 bytes for the full JS entry and 58,650 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.
+The v1.0.0 production consumer build measured 13,101 bytes gzip for Button, 212,908 bytes for the full JS entry and 58,890 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.

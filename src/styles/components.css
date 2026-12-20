@@ -11,6 +11,21 @@
    ========================================================================== */
 
 @layer components {
+  .gz-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--gz-layout-max);
+    margin-inline: auto;
+    padding-left: max(var(--gz-layout-gutter), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gz-layout-gutter), env(safe-area-inset-right, 0px));
+  }
+  .gz-stack, .gz-inline, .gz-grid { min-width: 0; gap: var(--gz-space-4); }
+  .gz-stack { display: flex; flex-direction: column; }
+  .gz-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gz-space-2); }
+  .gz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gz-layout-column)), 1fr)); }
+  :where(.gz-stack, .gz-inline, .gz-grid) > * { min-width: 0; }
+
+
   /* Scrollbars: thin and out of the way, as on macOS. Chrome, Edge and Firefox use the standard properties;
      Safari, which lacks scrollbar-color, gets the WebKit pseudo-elements. The thumb shows while the pointer is over
      the scroller or focus is inside it. :where() keeps this at zero specificity, so any app rule wins. */
@@ -143,7 +158,7 @@
       0 var(--lift) 0 var(--gz-danger-wall),
       0 calc(var(--lift) - 1px) 0 var(--gz-border-thick) var(--gz-danger),
       0 0 0 3px color-mix(in srgb, var(--gz-danger) 28%, transparent);
-    animation: gz-shake 360ms var(--gz-motion-ease-out) 1;
+    animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;
   }
 
   .gz-button--primary { --face: var(--gz-primary); --wall: var(--gz-primary-wall); --fg: var(--gz-primary-text); --glow: var(--gz-primary); text-shadow: 0 1px 0 var(--gz-primary-wall); }
@@ -211,7 +226,7 @@
   .gz-input[aria-invalid="true"] {
     border-color: var(--gz-danger);
     box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-danger) 25%, transparent);
-    animation: gz-shake 360ms var(--gz-motion-ease-out) 1;
+    animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;
   }
   .gz-input:disabled {
     background: var(--gz-surface-sunken);
@@ -570,7 +585,7 @@
   .gz-switch[data-error="true"] {
     border-color: var(--gz-danger);
     box-shadow: var(--gz-shadow-well), 0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent);
-    animation: gz-shake 360ms var(--gz-motion-ease-out) 1;
+    animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;
   }
   .gz-switch__thumb {
     display: block;
@@ -758,7 +773,7 @@
       inset 0 0 0 4px var(--gz-outline-soft),
       inset 0 8px 0 4px rgb(255 255 255 / 0.3),
       inset 0 -8px 0 4px rgb(0 0 0 / 0.14),
-      0 10px 0 var(--gz-outline),
+      0 var(--gz-depth-overlay) 0 var(--gz-outline),
       0 28px 42px -10px var(--gz-contact),
       0 8px 16px -6px color-mix(in srgb, var(--gz-contact) 60%, transparent);
     translate: -50% -50%;
@@ -1275,7 +1290,7 @@
   .gz-iteminfo__stat dt { color: var(--gz-text-muted); }
   .gz-iteminfo__stat dd { margin: 0; font-variant-numeric: tabular-nums; }
   .gz-iteminfo__delta { margin-left: 6px; color: var(--gz-danger-ink); }
-  .gz-iteminfo__delta[data-good] { color: var(--gz-success-text-on-surface, var(--gz-success)); }
+  .gz-iteminfo__delta[data-good] { color: color-mix(in srgb, var(--gz-success) 35%, var(--gz-text)); }
   .gz-iteminfo__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-2); }
   .gz-iteminfo__value { color: var(--gz-text); font-variant-numeric: tabular-nums; }
   .gz-iteminfo__actions { display: flex; flex-wrap: wrap; gap: var(--gz-space-2); margin-left: auto; }
@@ -1307,7 +1322,7 @@
   .gz-character__attr dt > svg { width: 16px; height: 16px; }
   .gz-character__attr dd { margin: 0; font-variant-numeric: tabular-nums; }
   .gz-character__bonus { margin-left: 4px; color: var(--gz-danger-ink); font-size: var(--gz-font-size-xs); }
-  .gz-character__bonus[data-good] { color: var(--gz-success); }
+  .gz-character__bonus[data-good] { color: color-mix(in srgb, var(--gz-success) 35%, var(--gz-text)); }
   .gz-character__equip { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--slot) + 8px), 1fr)); gap: var(--gz-space-2); }
   .gz-character__equip-slot { display: grid; justify-items: center; gap: 4px; }
   .gz-character__equip-label { color: var(--gz-text-muted); font-size: var(--gz-font-size-xs); }
@@ -2650,7 +2665,7 @@
   .gz-motion-rise { animation: gz-rise var(--gz-motion-base) var(--gz-motion-ease-out) both; }
   .gz-motion-jelly { animation: gz-jelly 520ms var(--gz-motion-ease-out) both; }
   .gz-motion-wiggle { animation: gz-wiggle 520ms ease-in-out both; }
-  .gz-motion-shake { animation: gz-shake 360ms var(--gz-motion-ease-out) both; }
+  .gz-motion-shake { animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) both; }
   .gz-motion-swing { transform-origin: top center; animation: gz-swing 600ms var(--gz-motion-ease-out) both; }
   .gz-motion-float { animation: gz-bob 2.4s ease-in-out infinite; }
   .gz-motion-spin { animation: gz-spin 0.9s linear infinite; }
@@ -3403,7 +3418,7 @@
   .gz-knob[data-pending="true"] .gz-knob__dial { cursor: progress; }
   .gz-knob[data-error="true"] .gz-knob__dial {
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--gz-danger) 42%, transparent);
-    animation: gz-shake 360ms var(--gz-motion-ease-out) 1;
+    animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;
   }
   .gz-knob__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .gz-knob__track { fill: none; stroke: var(--gz-surface-sunken); stroke-width: 7; stroke-linecap: round; }

@@ -8,6 +8,7 @@ export * from "./components/ui/breadcrumb";
 export * from "./components/ui/button";
 export * from "./components/ui/calendar";
 export * from "./components/ui/card";
+export * from "./components/ui/layout";
 export * from "./components/ui/app-shell";
 export * from "./components/ui/command-palette";
 export * from "./components/ui/dashboard";

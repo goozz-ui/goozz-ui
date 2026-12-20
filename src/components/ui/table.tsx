@@ -4,7 +4,7 @@ import { ArrowUpGlyph } from "./glyphs";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
-    <div data-slot="table-container" className="gz-table-wrap">
+    <div data-slot="table-container" tabIndex={0} className="gz-table-wrap">
       <table data-slot="table" className={cn("gz-table", className)} {...props} />
     </div>
   );

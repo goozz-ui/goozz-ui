@@ -350,10 +350,10 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
       style={{ width: "100%", height: "100%", display: "block" }}
     >
       <color attach="background" args={[colors.page]} />
-      <ambientLight intensity={0.74} />
+      <ambientLight intensity={0.54} />
       <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
-      <directionalLight position={[4, 6, 5]} intensity={1.15} castShadow shadow-mapSize={[1024, 1024]} />
-      <directionalLight position={[-4, 3, -4]} intensity={0.45} />
+      <directionalLight position={[4, 6, 5]} color="#fff1dd" intensity={1.42} castShadow shadow-mapSize={[1024, 1024]} />
+      <directionalLight position={[-4, 3, -4]} color="#d8eaff" intensity={0.68} />
 
       <XR store={store}>
         <SpatialSessionOrigin session={xrState.sessionMode} />

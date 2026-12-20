@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { components, NPM_URL, VERSION } from "../../content";
+import { StageLoading } from "../../site/StageLoading";
+import { components, example, NPM_URL, VERSION } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link, withBase } from "../../site/router";
 import { ICON_COUNT } from "./icon-count";
@@ -46,18 +47,21 @@ function HeroVideo() {
   );
 }
 
+const PumpStation = example("demo-pump-station").Component;
+
 export function Hero() {
+  const [spatial, setSpatial] = useState(false);
   const ready = readyMaterials().map((m) => m.name).join(" & ");
   return (
     <section className="home-hero">
       <div className="home-hero__copy">
-        <Link to="/docs/materials" className="home-pill">
-          <Badge variant="primary">New</Badge> Paper is here: every component, drawn in coloured pencil →
+        <Link to="/docs/spatial" className="home-pill">
+          <Badge variant="primary">1.0</Badge> Explore Goozz Spatial →
         </Link>
-        <h1 className="home-title">Goozz UI you can press — in 2D,{" "}3D, VR{" "}&amp;{" "}AR.</h1>
+        <h1 className="home-title">Goozz UI for apps you can feel.</h1>
         <p className="home-lead">
-          Chunky, toy-like React components for shadcn/ui, web apps, games and spatial worlds. Every button, card, gauge and 3D control has a face,
-          a wall and a satisfying press, in {MATERIALS.length} materials.
+          Build a cozy workspace in React or put a working control panel inside a 3D world.
+          Choose from {MATERIALS.length} materials on the web and bring tactile controls into VR and AR.
         </p>
         <div className="home-cta">
           <Button asChild size="lg"><Link to="/docs/installation">Get started</Link></Button>
@@ -69,7 +73,13 @@ export function Hero() {
           <img className="home-ph__dark" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=dark" alt="" width={250} height={54} loading="lazy" />
         </a>
       </div>
-      <HeroVideo />
+      <div className="home-preview">
+        <div className="home-preview__switch" role="group" aria-label="Preview">
+          <Button size="sm" variant={spatial ? "outline" : "default"} aria-pressed={!spatial} onClick={() => setSpatial(false)}>Paper film</Button>
+          <Button size="sm" variant={spatial ? "default" : "outline"} aria-pressed={spatial} onClick={() => setSpatial(true)}>Try 3D controls</Button>
+        </div>
+        {spatial ? <Suspense fallback={<StageLoading />}><PumpStation /></Suspense> : <HeroVideo />}
+      </div>
     </section>
   );
 }

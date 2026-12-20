@@ -26,7 +26,11 @@ writeFileSync(join(dist, "fonts.css"), `/* Goozz Sans (SIL OFL 1.1, fonts/OFL-Go
 ${fontFamilies.flatMap(([family, file]) => fontStyles.map(([n, w, it]) => `@font-face { font-family: "${family}"; src: url("./fonts/${file}-${n}.woff2") format("woff2"); font-weight: ${w}; font-style: ${it ? "italic" : "normal"}; font-display: swap; }`)).join("\n")}
 `);
 copyFileSync(join(root, "LICENSE"), join(pkg, "LICENSE"));
-for (const f of ["index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "goozz.css", "fonts.css", "fonts/GoozzSansText-Regular.woff2", "fonts/GoozzSansDisplay-Regular.woff2", "fonts/GoozzPaper-Regular.woff2", "fonts/GoozzSansText-Italic.woff2", "fonts/GoozzSansDisplay-BoldItalic.woff2", "fonts/GoozzPaper-Italic.woff2", "fonts/OFL.txt", "fonts/OFL-GoozzSans.txt", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
+copyFileSync(join(root, "node_modules/three/LICENSE"), join(dist, "atelier/THREE-LICENSE.txt"));
+copyFileSync(join(root, "LICENSE"), join(dist, "atelier/LICENSE"));
+copyFileSync(join(root, "examples/atelier/textures/README.md"), join(dist, "atelier/ASSETS.md"));
+copyFileSync(join(root, "src/fonts/OFL-GoozzSans.txt"), join(dist, "atelier/OFL-GoozzSans.txt"));
+for (const f of ["atelier/index.html", "index.js", "spatial/index.js", "components/ui/button.js", "components/ui/data-table.js", "lib/utils.js", "styles.css", "goozz.css", "fonts.css", "fonts/GoozzSansText-Regular.woff2", "fonts/GoozzSansDisplay-Regular.woff2", "fonts/GoozzPaper-Regular.woff2", "fonts/GoozzSansText-Italic.woff2", "fonts/GoozzSansDisplay-BoldItalic.woff2", "fonts/GoozzPaper-Italic.woff2", "fonts/OFL.txt", "fonts/OFL-GoozzSans.txt", "tokens.json", "types/index.d.ts", "types/spatial/index.d.ts", "types/components/ui/button.d.ts", "paper/index.js", "paper.css", "types/paper/index.d.ts"]) {
   if (!existsSync(join(dist, f))) throw new Error(`missing dist/${f}`);
 }
 const rootEntry = readFileSync(join(dist, "index.js"), "utf8");

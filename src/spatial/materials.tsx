@@ -6,16 +6,16 @@ import * as THREE from "three";
 /** Rendering parameters of the 3D materials; none of them has a CSS counterpart. */
 export const SPATIAL_MATERIAL = {
   /** Moulded plastic: an outline band, a needle, a hub. */
-  plastic: { roughness: 0.62, metalness: 0.05 },
+  plastic: { roughness: 0.49, metalness: 0 },
   /** The side wall and cap of a raised block. */
-  wall: { roughness: 0.38, metalness: 0.04 },
-  glass: { roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06, ior: 1.45, reflectivity: 0.92 },
+  wall: { roughness: 0.32, metalness: 0 },
+  glass: { roughness: 0.14, metalness: 0, clearcoat: 0.72, clearcoatRoughness: 0.09, ior: 1.5, reflectivity: 0.5 },
   /** Opacity of the frosted plate a glass capsule floats on. */
   collar: { opacity: { light: 0.34, dark: 0.2 } },
   /** Opacity of the watch crystal over a dial. */
   lens: { opacity: { light: 0.16, dark: 0.12 } },
   /** How round the edge of a block is, as a share of its bevel thickness. */
-  bevelSize: 0.8,
+  bevelSize: 0.92,
   /**
    * Below this share of alpha a fragment of paint or ink is not drawn at all: one step of 8-bit alpha, which
    * cannot change an 8-bit framebuffer. What it discards is what a face or a window leaves transparent — the

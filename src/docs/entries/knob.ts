@@ -4,7 +4,7 @@ export const doc: ComponentDoc = {
   slug: "knob",
   title: "Knob",
   file: "knob",
-  extraFiles: ["selection-core"],
+  extraFiles: ["selection-core", "lib/selection", "sound", "lib/sound-engine", "lib/lotus-drops", "spatial/control-state.ts"],
   dependencies: [],
   description:
     "Tactile 3D rotary dial for throttle, pump speed, frequency or mix controls. Supports vertical pointer/touch drag, mouse wheel, keyboard arrows and standardized pending, error and disabled states.",

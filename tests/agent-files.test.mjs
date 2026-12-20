@@ -206,7 +206,7 @@ test("the versions of the three packages agree with their server.json and are th
 
 test("the home meta description is the short summary, computed from the component count", () => {
   const content = read("src/docs/content.ts");
-  assert.match(content, /summary: `\$\{components\.length\} chunky/);
+  assert.match(content, /summary: `\$\{components\.length\} tactile/);
   assert.match(content, /Goozz Icons \(@goozz-ui\/icons\): \$\{ICON_COUNT\} original line icons/, "the icons page description counts from the icon data");
 });
 
