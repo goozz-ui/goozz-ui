@@ -38,8 +38,9 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMenu } from "@goozz-ui/u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
-    { name: "open", type: "boolean", default: "required", description: "Whether the menu is open. The app owns it: onOpenChange asks for a change." },
-    { name: "onOpenChange", type: "(open: boolean) => void", default: "required", description: "Called when the menu asks to open or close: Escape, the close control, a press outside the board." },
+    { name: "open", type: "boolean", default: "", description: "Whether the menu is open. Set it to own the state: onOpenChange asks for a change. Leave it out to let the menu keep its own state from defaultOpen." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "The menu's starting state when open is not set." },
+    { name: "onOpenChange", type: "(open: boolean) => void", default: "", description: "Called when the menu asks to open or close: Escape, the close control, a press outside the board." },
     { name: "title", type: "string", default: '"Paused"', description: "Heading of the main view." },
     { name: "description", type: "string", default: "", description: "Small text under the title." },
     { name: "items", type: "SpatialGameMenuItem[]", default: "required", description: "The items: id, label, destructive, primary, disabled, confirm (a question), hint." },

@@ -46,6 +46,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } f
     { name: "onStageFocus", type: "() => void", default: "", description: "Called when the last layer closes and focus returns to the stage." },
     { name: "onLayersChange", type: "(layers: ShellLayer[]) => void", default: "", description: "Called whenever the open layer stack changes: { id, kind: 'panel' | 'overlay', closeOnEscape, closeOnBackdrop }, the top one last." },
     { name: "labels", type: "Partial<GameShellLabels>", default: "English", description: "`stageLabel` names the stage ('Playable viewport'). `close` is not carried yet: the close control is the board's own 'Close'." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "id", type: "string", default: "auto", description: "Stable id for SpatialA11yMirror and the shell's group." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass." },
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },

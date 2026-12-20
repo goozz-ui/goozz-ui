@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "../content";
 
 export const doc: ComponentDoc = {
-  slug: "game-menu", title: "Game Menu", file: "game-menu", extraFiles: ["game-core", "dialog", "button", "slider", "switch", "select", "tabs", "toggle-group", "glyphs"], dependencies: ["radix-ui"],
+  slug: "game-menu", title: "Game Menu", file: "game-menu", extraFiles: ["game-core", "dialog", "button", "slider", "switch", "select", "tabs", "toggle-group", "glyphs", "lib/controllable"], dependencies: ["radix-ui"],
   description: "The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.",
   examples: [
     { id: "game-menu-demo", description: "Pause (or press Escape) for the menu. Settings has three sections; Quit asks \"Quit without saving?\" first. Arrow keys move between the buttons." },
@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   ],
   usage: `import { GameMenu, type GameMenuItem, type GameSetting } from "@/components/ui/game-menu"\n\nconst items: GameMenuItem[] = [\n  { id: "resume", label: "Resume" },\n  { id: "settings", label: "Settings" },\n  { id: "quit", label: "Quit", destructive: true, confirm: "Quit without saving?" },\n]\nconst settings: GameSetting[] = [\n  { id: "music", section: "Sound", label: "Music", type: "slider", min: 0, max: 100, step: 5 },\n  { id: "shake", section: "Graphics", label: "Screen shake", type: "switch" },\n]\n\n<GameMenu\n  open={open}\n  onOpenChange={setOpen}\n  escapeToOpen\n  items={items}\n  settings={settings}\n  values={values}\n  onValueChange={(id, value) => setValues((v) => ({ ...v, [id]: value }))}\n  onAction={(id) => id === "resume" ? setOpen(false) : game.run(id)}\n/>`,
   props: [
-    { name: "open / onOpenChange", type: "boolean / (open) => void", default: "", description: "Controlled, like Dialog." },
+    { name: "open / defaultOpen / onOpenChange", type: "boolean / boolean / (open) => void", default: "undefined / false", description: "Controlled when `open` is set, like Dialog; otherwise the menu keeps its own state from `defaultOpen`." },
     { name: "title / description", type: "ReactNode", default: '"Paused"', description: "Heading of the main view and a line under it." },
     { name: "items", type: "GameMenuItem[]", default: "", description: "{ id, label, icon?, destructive?, confirm?, primary?, disabled?, hint? }. `confirm` is the question asked before a destructive action. The first normal item is drawn as the primary button unless one sets `primary`." },
     { name: "onAction", type: "(id) => void", default: "", description: "An item was picked (after its confirm). Close the menu yourself when the action should resume the game." },
