@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
-import { DataTable, DataTableColumnHeader, facetFilter } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { plots, statusTone, type Plot } from "./data-table-plots";
 
@@ -9,7 +8,7 @@ type View = "ready" | "loading" | "empty" | "error";
 
 export default function DataTableStates() {
   const [view, setView] = useState<View>("loading");
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     { accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" }, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
     { accessorKey: "crop", meta: { title: "Crop" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Crop" /> },
     {
