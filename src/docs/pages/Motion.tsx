@@ -49,7 +49,7 @@ import "./motion.css";
 
 <GoozzProvider motionProfile="business">
   <MotionPresence show={open}>
-    <MotionNumber value={orders} format={n => String(Math.round(n))} />
+    <MotionNumber value={orders} formatValue={n => String(Math.round(n))} />
   </MotionPresence>
 </GoozzProvider>`}/>
       <p>Attach the ref from <code>useMotionLayout(orderKey)</code> to the parent of keyed rows. Change orderKey when their order changes. Use <code>gz-motion-stagger</code> with a zero-based <code>--gz-index</code> on each child. Delays cap at eight steps. Use <code>motion="reduced"</code> for a local override.</p>

@@ -41,6 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialStatusIndicator } from "@goo
     { name: "box", type: "SpatialBox", default: "", description: "Where the indicator stands in the frame around it (useSpatialFrame: a board, a window that scrolls), in design px, centred on the box: an indicator is as wide as its own label makes it, so the box places it and does not stretch it." },
     { name: "lift", type: "number", default: "0", description: "How far the indicator stands off the face it is on, in design px, when `box` places it." },
     { name: "id", type: "string", default: "auto", description: "Stable id for SpatialA11yMirror." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Built from the same numbers as the 2D `.gz-status`: a 12px lamp in a 2px outline ring, its jewel `radial-gradient(circle at 35% 30%, #fff 0 18%, var(--lamp) 55%)` read from the rule and its glow the rule's own `0 0 8px` of the lamp at 65%; the pill `4px var(--gz-space-3)` tall in its padding, `--gz-space-2` between lamp and label, on a 3px wall inside a 1.5px outline band.",

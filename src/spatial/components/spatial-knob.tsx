@@ -26,10 +26,12 @@ import { KNOB, KNOB_ANIMATION, KNOB_PAINT, knobAngle, knobArc, knobDragValue, kn
 export type SpatialKnobProps = {
   /** Stable id for SpatialA11yMirror focus sync; automatic when omitted. */
   id?: string;
+  /** The knob's root group. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the dial and the words beneath it. Left out, the dial reads as "Rotary knob". */
   label?: string;
   /** The name the dial reads as, when it is not the label shown beneath it. */
-  ariaLabel?: string;
+  "aria-label"?: string;
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -82,8 +84,9 @@ const TONE_ACCENT: Record<SpatialKnobProps["tone"] & string, SpatialAccent> = { 
  */
 function SpatialKnob({
   id,
+  ref,
   label,
-  ariaLabel,
+  "aria-label": ariaLabel,
   value,
   defaultValue,
   onValueChange,
@@ -132,6 +135,7 @@ function SpatialKnob({
   // The drag: the knob turns by how far the pointer rose, not by where it is, so it can be dragged past its
   // own size. The rise is read in the knob's own space, in design px.
   const rootRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as THREE.Group);
   const hit = React.useMemo(() => new THREE.Vector3(), []);
   const held = React.useRef<{ startY: number; startVal: number; pointerId: number } | null>(null);
   const localY = React.useCallback(

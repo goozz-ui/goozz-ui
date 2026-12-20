@@ -17,7 +17,7 @@ export default function Variants() {
       </div>
       <div className="grid max-w-[420px] gap-3">
         <GrowthTimer variant="bar" size="sm" label="Small bar" startedAt={now - H} endsAt={now + 3 * H} />
-        <GrowthTimer variant="bar" label="Custom format: days" format={(ms) => days(ms)} startedAt={now - 86_400_000} endsAt={now + 2.5 * 86_400_000} />
+        <GrowthTimer variant="bar" label="Custom format: days" formatTime={(ms) => days(ms)} startedAt={now - 86_400_000} endsAt={now + 2.5 * 86_400_000} />
         <GrowthTimer variant="bar" label="Paused bar" paused startedAt={now - H} endsAt={now + H} />
         <GrowthTimer variant="bar" label="Done bar" startedAt={now - 2 * H} endsAt={now - H} />
       </div>

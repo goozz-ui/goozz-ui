@@ -19,7 +19,7 @@ function Preview({reverse,show,run}:{reverse:boolean;show:boolean;run:number}) {
     <Button>Try a press</Button>
     <MotionPresence show={show}>
       <div className="gz-card">
-        <strong>Orders · <MotionNumber value={reverse?128:64} format={n=>String(Math.round(n))}/></strong>
+        <strong>Orders · <MotionNumber value={reverse?128:64} formatValue={n=>String(Math.round(n))}/></strong>
         <div key={run} ref={ref} className="gz-stack gz-motion-stagger">
           {(reverse?cards.reverse():cards).map((label,i)=>
             <div key={label} className="gz-badge" style={{"--gz-index":i} as CSSProperties}>{label}</div>)}
