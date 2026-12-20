@@ -6,10 +6,6 @@ Build an app from a single button to a complete workspace. Give forms, tables an
 
 [Try Core UI](https://www.goozz.io/core-ui/#try)[Read the docs](https://www.goozz.io/docs/installation/)
 
-Live demo
-
-## Try a settings panel and a sortable table.
-
 Web application
 
 ### Dashboards and tools people enjoy using.

@@ -45,7 +45,7 @@ import { Button } from "@/components/ui/button";
 import { ComboCounter } from "@/components/ui/combo-counter";
 
 export default function ComboCounterDemo() {
-  const [count, setCount] = React.useState(0);
+  const [count, setCount] = React.useState(3);
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-4">
       <div className="flex h-16 items-center justify-center">

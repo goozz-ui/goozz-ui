@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.33 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.34 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -2496,7 +2496,7 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Game Kit 38 component guides · 3 full screens · 8 playable games · 3D / VR / AR Spatial ready
+Game Kit 38 component guides 3 full screens 8 playable games 3D / VR / AR Spatial
 
 Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives. Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -18474,8 +18474,9 @@ The component never gives anything. `onClaim` is your cue to update the game sta
 
 ```tsx
 import * as React from "react";
-import { RewardReveal, type RevealReward } from "@/components/ui/reward-reveal";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { RewardReveal, type RevealReward } from "@/components/ui/reward-reveal";
 import { Coin, Grain, Pumpkin } from "../art";
 import { Gem, Teapot } from "../art/game";
 
@@ -18493,9 +18494,26 @@ export default function Demo() {
   const [open, setOpen] = React.useState(false);
   const [log, setLog] = React.useState("");
   return (
-    <div className="grid w-full gap-3">
-      <div><Button onClick={() => setOpen(true)}>Open the festival chest</Button></div>
-      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Opens a chest and pops the rewards in one by one."}</p>
+    <div className="gz-card grid w-full max-w-xl gap-4 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong className="block text-base">Festival chest</strong>
+          <span className="text-xs text-[var(--gz-text-muted)]">5 tiered rewards ready to reveal one by one.</span>
+        </div>
+        <Badge variant="reward">5 items</Badge>
+      </div>
+      <div className="grid grid-cols-5 gap-2">
+        {REWARDS.map((r) => (
+          <div key={r.id} className="grid justify-items-center gap-1 rounded-[var(--gz-radius-md)] border-2 border-[var(--gz-outline)] bg-[var(--gz-surface-sunken)] p-2 text-center">
+            <span className="block size-8">{r.icon}</span>
+            <span className="w-full truncate text-[11px] font-semibold">{r.amount ? `×${r.amount}` : r.name.split(" ")[0]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Button variant="reward" onClick={() => setOpen(true)}>Open the festival chest</Button>
+        <p className="m-0 text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Click to play the reveal sequence."}</p>
+      </div>
       <RewardReveal
         open={open}
         onOpenChange={setOpen}
@@ -18774,8 +18792,9 @@ Sections appear in the order of first use in `settings`.
 
 ```tsx
 import * as React from "react";
-import { GameMenu, type GameMenuItem, type GameSetting } from "@/components/ui/game-menu";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { GameMenu, type GameMenuItem, type GameSetting } from "@/components/ui/game-menu";
 import { Grain, Sun, Tools } from "../art";
 
 const icon = (A: typeof Sun) => <A width="100%" height="100%" />;
@@ -18802,12 +18821,22 @@ export default function Demo() {
   const [log, setLog] = React.useState("");
   const [values, setValues] = React.useState<Record<string, unknown>>({ music: 60, sfx: 80, mute: true, quality: "mid", shake: false, lang: "en", hints: true });
   return (
-    <div className="grid w-full gap-3">
+    <div className="gz-card grid w-full max-w-xl gap-4 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong className="block text-base">Cloudvale · Day 12</strong>
+          <span className="text-xs text-[var(--gz-text-muted)]">Resume, save, settings panel and quit confirmation.</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <Badge variant="outline">Music {String(values.music)}%</Badge>
+          <Badge variant="outline">Quality: {String(values.quality)}</Badge>
+        </div>
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setOpen(true)}>Pause</Button>
-        <span className="text-sm text-[var(--gz-text-muted)]">or press Escape</span>
+        <span className="text-sm text-[var(--gz-text-muted)]">or press <kbd>Esc</kbd></span>
+        <span className="ml-auto text-xs text-[var(--gz-text-muted)]" aria-live="polite">{log || "4 actions · 7 settings"}</span>
       </div>
-      <p className="text-sm text-[var(--gz-text-muted)]" aria-live="polite">{log || "Resume, save, change a setting or quit."}</p>
       <GameMenu
         open={open}
         onOpenChange={setOpen}
@@ -20407,19 +20436,89 @@ Choose the source, quantity and destination with touch or keyboard. Drag moves t
 
 ```tsx
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { BattlePass, ItemUpgrade, LootTable, TradingPanel, type TradeBags } from "@/components/ui/game-economy";
+import { Pumpkin, Sprout, Tools } from "../art";
+import { Gem } from "../art/game";
 
-export default function Demo(){
-  const [bags,set]=useState<TradeBags>([[{id:"a",name:"Mint",quantity:8,maxStack:10,corner:"M"},null],[null,null]]);
-  const [level,upgrade]=useState(1);
-  const [claimed,claim]=useState(false);
-  const blade=(n:number)=>({id:String(n),name:"Blade +"+n,stats:[{label:"Attack",value:n*2,amount:n*2}]});
-  return <div className="gz-stack">
-    <TradingPanel bags={bags} onBagsChange={set}/>
-    <ItemUpgrade item={blade(level)} next={blade(level+1)} durability={90} onUpgrade={()=>upgrade(level+1)}/>
-    <LootTable entries={[{name:"Mint",weight:8},{name:"Blade",weight:2}]}/>
-    <BattlePass level={level} rewards={[{name:"Spring chest",level:2,claimed}]} onClaim={()=>claim(true)}/>
-  </div>
+const art = (Icon: typeof Sprout) => <Icon width="100%" height="100%" />;
+
+export default function Demo() {
+  const [bags, set] = useState<TradeBags>([
+    [
+      { id: "a", name: "Mint", quantity: 8, maxStack: 10, corner: "M", icon: art(Sprout), rarity: "uncommon" },
+      { id: "b", name: "Pumpkin", quantity: 2, maxStack: 5, icon: art(Pumpkin), rarity: "rare" },
+      null,
+    ],
+    [
+      null,
+      { id: "c", name: "Moon gem", quantity: 1, maxStack: 5, icon: art(Gem), rarity: "legendary" },
+      null,
+    ],
+  ]);
+  const [level, upgrade] = useState(1);
+  const [claimed, setClaimed] = useState<number[]>([1]);
+  const blade = (n: number) => ({
+    id: String(n),
+    name: "Blade +" + n,
+    rarity: (n >= 3 ? "epic" : n === 2 ? "rare" : "uncommon") as "uncommon" | "rare" | "epic",
+    icon: art(Tools),
+    stats: [{ label: "Attack", value: n * 2, amount: n * 2 }],
+  });
+
+  return (
+    <div className="gsys-demo grid w-full max-w-2xl gap-4 md:grid-cols-2">
+      <div className="grid content-start gap-4">
+        <div className="grid gap-2">
+          <div className="gsys-subhead">
+            <strong>Bag &amp; chest transfer</strong>
+            <Badge variant="outline">Click or drag</Badge>
+          </div>
+          <TradingPanel bags={bags} onBagsChange={set} />
+        </div>
+
+        <div className="gz-card gsys-panel">
+          <div className="gsys-subhead">
+            <strong>Drop rates</strong>
+            <Badge variant="outline">Loot table</Badge>
+          </div>
+          <LootTable
+            entries={[
+              { name: "Mint", weight: 8 },
+              { name: "Blade", weight: 2 },
+              { name: "Moon gem", weight: 1 },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div className="grid content-start gap-4">
+        <div className="grid gap-2">
+          <div className="gsys-subhead">
+            <strong>Blacksmith upgrade</strong>
+            <Badge variant="default">Lv {level}</Badge>
+          </div>
+          <ItemUpgrade item={blade(level)} next={blade(level + 1)} durability={90} onUpgrade={() => upgrade(level + 1)} />
+        </div>
+
+        <div className="gz-card gsys-panel">
+          <div className="gsys-subhead">
+            <strong>Season pass</strong>
+            <Badge variant="reward">Level {level}</Badge>
+          </div>
+          <BattlePass
+            level={level}
+            rewards={[
+              { name: "Seed pouch", level: 1, claimed: claimed.includes(1) },
+              { name: "Spring chest", level: 2, claimed: claimed.includes(2) },
+              { name: "Lantern skin", level: 3, claimed: claimed.includes(3) },
+            ]}
+            onClaim={(lv) => setClaimed((c) => (c.includes(lv) ? c : [...c, lv]))}
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -20554,21 +20653,255 @@ All events are local. Supply authenticated actions, remote state, matchmaking, p
 ### Example
 
 ```tsx
-import { useState } from "react";
-import { GameChat, PlayerLobby, ReadyCheck, TeamSelector, MatchResult } from "@/components/ui/game-flow";
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  CharacterSelect,
+  FriendsList,
+  GameChat,
+  KillFeed,
+  LevelSelect,
+  LoadingScreen,
+  MainMenu,
+  MatchResult,
+  Matchmaking,
+  PlayerLobby,
+  ReadyCheck,
+  SaveSlot,
+  SettingsPanel,
+  TeamSelector,
+  TutorialOverlay,
+  type GamePlayer,
+} from "@/components/ui/game-flow";
 
-export default function Demo(){
-  const [ready,set]=useState(false);
-  const [team,choose]=useState("blue");
-  const [done,finish]=useState(false);
-  const [messages,send]=useState([{name:"Sam",text:"Ready?"}]);
-  if(done)return <MatchResult won stats={{Team:team,Score:12}} onContinue={()=>{finish(false);set(false)}}/>;
-  return <div className="gz-stack">
-    <TeamSelector options={[{id:"blue",label:"Blue"},{id:"red",label:"Red"}]} selectedId={team} onSelect={choose}/>
-    <PlayerLobby players={[{id:"1",name:"You",ready},{id:"2",name:"Sam",ready:true,ping:32}]} onStart={()=>finish(true)}/>
-    <ReadyCheck ready={ready} onReadyChange={set}/>
-    <GameChat messages={messages} onSend={text=>send([...messages,{name:"You",text}])}/>
-  </div>
+const HEROES = [
+  { id: "lan", label: "Lan", detail: "Harvester" },
+  { id: "koi", label: "Koi", detail: "Angler" },
+  { id: "minh", label: "Minh", detail: "Blacksmith" },
+];
+const LEVELS = [
+  { id: "pond", label: "Lotus Pond", detail: "Easy" },
+  { id: "bend", label: "River Bend", detail: "Normal" },
+  { id: "peak", label: "Lantern Peak", detail: "Hard" },
+];
+const TUTORIAL = [
+  "Pick Blue or Red team and invite a friend into your squad.",
+  "Toggle Ready up so all players are ready to launch.",
+  "Use GameChat or Start match to preview the Victory screen.",
+];
+
+export default function Demo() {
+  const [ready, setReady] = useState(false);
+  const [team, setTeam] = useState("blue");
+  const [done, setDone] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [invited, setInvited] = useState<string[]>([]);
+  const [messages, setMessages] = useState([
+    { name: "Sam", text: "Ready for Lotus Pond?" },
+    { name: "Linh", text: "Picking Lantern team!" },
+  ]);
+  const [menuChoice, setMenuChoice] = useState("play");
+  const [hero, setHero] = useState("lan");
+  const [level, setLevel] = useState("pond");
+  const [progress, setProgress] = useState(68);
+  const [slots, setSlots] = useState<[string | undefined, string | undefined]>(["Day 12 · 18:40", undefined]);
+  const [slotNote, setSlotNote] = useState("Save or load a local slot.");
+  const [step, setStep] = useState(0);
+  const [tutorialDone, setTutorialDone] = useState(false);
+  const [feed, setFeed] = useState([
+    { actor: "Sam", target: "River Slime" },
+    { actor: "You", target: "Lantern Guardian" },
+  ]);
+  const [settings, setSettings] = useState<Record<string, boolean | number>>({
+    Music: 70,
+    SFX: 85,
+    Subtitles: true,
+    Crossplay: true,
+  });
+
+  useEffect(() => {
+    if (!searching) { setElapsed(0); return; }
+    const id = setInterval(() => setElapsed((e) => e + 1000), 1000);
+    return () => clearInterval(id);
+  }, [searching]);
+
+  const players: GamePlayer[] = [
+    { id: "1", name: "You", ready },
+    { id: "2", name: "Sam", ready: true, ping: 32 },
+    { id: "3", name: "Linh", ready: true, ping: 18 },
+    ...(invited.includes("mai") ? [{ id: "4", name: "Mai", ready: true, ping: 24 }] : []),
+  ];
+  const friends: GamePlayer[] = [
+    { id: "mai", name: "Mai", online: true, ping: 24, ready: invited.includes("mai") },
+    { id: "bao", name: "Bao", online: false },
+  ];
+
+  if (done) {
+    return (
+      <div className="gsys-demo w-full max-w-md">
+        <MatchResult
+          won
+          stats={{ Team: team === "blue" ? "Blue" : "Red", Hero: HEROES.find((h) => h.id === hero)!.label, Score: 12 }}
+          onContinue={() => { setDone(false); setReady(false); }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="gsys-demo w-full max-w-2xl">
+      <Tabs defaultValue="lobby">
+        <TabsList>
+          <TabsTrigger value="lobby">Lobby &amp; Chat</TabsTrigger>
+          <TabsTrigger value="menus">Menus &amp; Select</TabsTrigger>
+          <TabsTrigger value="saves">Saves &amp; Settings</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="lobby" className="mt-4 grid gap-4">
+          <div className="gz-card gsys-bar">
+            <div className="gsys-bar__group">
+              <span className="gsys-label">Team</span>
+              <TeamSelector
+                options={[{ id: "blue", label: "Blue" }, { id: "red", label: "Red" }]}
+                selectedId={team}
+                onSelect={setTeam}
+              />
+              <Badge variant={team === "blue" ? "info" : "destructive"}>{team === "blue" ? "Blue squad" : "Red squad"}</Badge>
+            </div>
+            <div className="gsys-bar__end">
+              {searching ? (
+                <Matchmaking elapsed={elapsed} onCancel={() => setSearching(false)} />
+              ) : (
+                <Button size="sm" variant="outline" onClick={() => setSearching(true)}>Find match</Button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid content-start gap-3">
+              <div className="gsys-subhead">
+                <strong>Squad lobby</strong>
+                <Badge variant={ready ? "success" : "outline"}>{ready ? "All ready" : "Waiting for you"}</Badge>
+              </div>
+              <PlayerLobby players={players} onStart={() => setDone(true)} />
+              <div className="gsys-ready-row">
+                <ReadyCheck ready={ready} onReadyChange={setReady} />
+                <span className="text-xs text-[var(--gz-text-muted)]">Toggle Ready up to unlock Start match.</span>
+              </div>
+            </div>
+
+            <div className="grid content-start gap-3">
+              <div className="gsys-subhead">
+                <strong>Friends</strong>
+                <Badge variant="outline">1 online</Badge>
+              </div>
+              <div className="gz-card gsys-list-card">
+                <FriendsList
+                  friends={friends}
+                  onInvite={(id) => setInvited((prev) => (prev.includes(id) ? prev : [...prev, id]))}
+                />
+              </div>
+              <GameChat messages={messages} onSend={(text) => setMessages((m) => [...m, { name: "You", text }])} />
+            </div>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="menus" className="mt-4 grid gap-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="gz-card gsys-panel">
+              <div className="gsys-subhead">
+                <strong>Main menu</strong>
+                <Badge variant="outline">{menuChoice}</Badge>
+              </div>
+              <MainMenu
+                options={[
+                  { id: "play", label: "Play" },
+                  { id: "coop", label: "Co-op" },
+                  { id: "settings", label: "Settings" },
+                ]}
+                selectedId={menuChoice}
+                onSelect={setMenuChoice}
+              />
+            </div>
+
+            <div className="gz-card gsys-panel">
+              <div className="gsys-subhead">
+                <strong>Loading screen</strong>
+                <Button size="sm" variant="outline" onClick={() => setProgress((p) => (p >= 100 ? 20 : Math.min(100, p + 16)))}>+16%</Button>
+              </div>
+              <LoadingScreen label="Loading Lantern Vale" progress={progress} />
+            </div>
+          </div>
+
+          <div className="gz-card gsys-panel">
+            <div className="gsys-subhead">
+              <strong>Character select</strong>
+              <Badge variant="default">{HEROES.find((h) => h.id === hero)?.label}</Badge>
+            </div>
+            <CharacterSelect options={HEROES} selectedId={hero} onSelect={setHero} />
+          </div>
+
+          <div className="gz-card gsys-panel">
+            <div className="gsys-subhead">
+              <strong>Level select</strong>
+              <Badge variant="outline">{LEVELS.find((l) => l.id === level)?.label}</Badge>
+            </div>
+            <LevelSelect options={LEVELS} selectedId={level} onSelect={setLevel} />
+          </div>
+        </TabsContent>
+
+        <TabsContent value="saves" className="mt-4 grid gap-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="gz-card gsys-panel">
+              <div className="gsys-subhead">
+                <strong>Save slots</strong>
+                <span className="text-xs text-[var(--gz-text-muted)]">{slotNote}</span>
+              </div>
+              <SaveSlot
+                label="Slot 1"
+                savedAt={slots[0]}
+                onSave={() => { setSlots(["Just now", slots[1]]); setSlotNote("Saved Slot 1"); }}
+                onLoad={() => setSlotNote("Loaded Slot 1")}
+              />
+              <SaveSlot
+                label="Slot 2"
+                savedAt={slots[1]}
+                onSave={() => { setSlots([slots[0], "Just now"]); setSlotNote("Saved Slot 2"); }}
+                onLoad={() => setSlotNote("Loaded Slot 2")}
+              />
+            </div>
+
+            <div className="gz-card gsys-panel">
+              <div className="gsys-subhead">
+                <strong>Kill feed</strong>
+                <Button size="sm" variant="outline" onClick={() => setFeed((f) => [{ actor: "You", target: "Golem #" + (f.length + 1) }, ...f].slice(0, 4))}>+ Event</Button>
+              </div>
+              <KillFeed events={feed} />
+            </div>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {tutorialDone ? (
+              <div className="gz-card gsys-panel">
+                <strong>Tutorial finished</strong>
+                <Button size="sm" variant="outline" onClick={() => { setStep(0); setTutorialDone(false); }}>Replay tutorial</Button>
+              </div>
+            ) : (
+              <TutorialOverlay steps={TUTORIAL} index={step} onIndexChange={setStep} onFinish={() => setTutorialDone(true)} />
+            )}
+
+            <SettingsPanel
+              values={settings}
+              onValueChange={(k, v) => setSettings((s) => ({ ...s, [k]: v }))}
+            />
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
 }
 ```
 
@@ -20738,21 +21071,157 @@ Pass remaining and total cooldown time in milliseconds. Key GameFX by event ID. 
 ### Example
 
 ```tsx
-import { useState } from "react";
-import { AbilityBar, BossBar, CombatLog, DamageNumber, GameFX, HealthBar, ShieldBar } from "@/components/ui/game-combat";
-export default function Demo(){
-  const [hp,set]=useState(100);
-  const [log,record]=useState<string[]>([]);
-  return <div className="gz-stack">
-    <BossBar label="Forest guardian" value={hp} max={100} phases={3}/>
-    <HealthBar value={80} max={100}/><ShieldBar value={25} max={50}/>
-    <AbilityBar abilities={[{id:"hit",label:"Strike",disabled:hp===0},{id:"reset",label:"Reset"}]} onUse={action=>{
-      set(action==="hit"?Math.max(0,hp-20):100);
-      record(action==="hit"?[...log,"Strike −20"]:[]);
-    }}/>
-    {log.length>0&&<GameFX key={log.length} effect="critical"><DamageNumber amount={-20} critical/></GameFX>}
-    <CombatLog events={log}/>
-  </div>
+import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  AbilityBar,
+  AmmoCounter,
+  BossBar,
+  CombatLog,
+  Cooldown,
+  Crosshair,
+  DamageNumber,
+  GameFX,
+  HealthBar,
+  ResourceBar,
+  RespawnTimer,
+  ShieldBar,
+  TargetFrame,
+} from "@/components/ui/game-combat";
+
+export default function Demo() {
+  const [bossHp, setBossHp] = useState(100);
+  const [hp, setHp] = useState(80);
+  const [shield, setShield] = useState(35);
+  const [mana, setMana] = useState(40);
+  const [ammo, setAmmo] = useState(6);
+  const [reloading, setReloading] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const [respawn, setRespawn] = useState(0);
+  const [hit, setHit] = useState<{ id: number; amount: number; crit: boolean } | null>(null);
+  const [log, setLog] = useState<string[]>([
+    "Encounter started · Forest Guardian",
+    "Shield barrier active (+35)",
+  ]);
+
+  useEffect(() => {
+    if (!cooldown) return;
+    const id = setTimeout(() => setCooldown((c) => Math.max(0, c - 250)), 250);
+    return () => clearTimeout(id);
+  }, [cooldown]);
+
+  useEffect(() => {
+    if (!respawn) return;
+    const id = setTimeout(() => setRespawn((r) => Math.max(0, r - 1000)), 1000);
+    return () => clearTimeout(id);
+  }, [respawn]);
+
+  function addLog(entry: string) {
+    setLog((prev) => [entry, ...prev].slice(0, 5));
+  }
+
+  function onUse(action: string) {
+    if (action === "strike") {
+      const dmg = ammo > 0 ? 20 : 10;
+      setBossHp((v) => Math.max(0, v - dmg));
+      if (ammo > 0) setAmmo((a) => a - 1);
+      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -dmg, crit: dmg >= 20 }));
+      addLog(`Strike dealt −${dmg} to Forest Guardian`);
+    } else if (action === "fireball") {
+      if (mana < 15) return addLog("Not enough mana for Fireball");
+      setMana((m) => m - 15);
+      setBossHp((v) => Math.max(0, v - 35));
+      setCooldown(3000);
+      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -35, crit: true }));
+      addLog("Fireball crit −35 (3s cooldown)");
+    } else if (action === "heal") {
+      setHp((v) => Math.min(100, v + 20));
+      setShield((s) => Math.min(50, s + 15));
+      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: 20, crit: false }));
+      addLog("Restored +20 HP and +15 Shield");
+    } else if (action === "reset") {
+      setBossHp(100);
+      setHp(80);
+      setShield(35);
+      setMana(60);
+      setAmmo(6);
+      setCooldown(0);
+      setRespawn(0);
+      setHit(null);
+      setLog(["Encounter reset · Forest Guardian"]);
+    }
+  }
+
+  return (
+    <div className="gsys-demo grid w-full max-w-2xl gap-4">
+      <div className="gz-card gsys-panel">
+        <div className="gsys-subhead">
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Crosshair size={20} />
+            Boss encounter
+          </span>
+          <div className="inline-flex items-center gap-2">
+            {hit && (
+              <GameFX key={hit.id} effect={hit.amount > 0 ? "level" : hit.crit ? "critical" : "damage"}>
+                <DamageNumber amount={hit.amount} critical={hit.crit} />
+              </GameFX>
+            )}
+            <Badge variant={bossHp === 0 ? "success" : "destructive"}>{bossHp === 0 ? "Defeated" : "Active"}</Badge>
+          </div>
+        </div>
+        <BossBar label="Forest guardian" value={bossHp} max={100} phases={3} />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="gz-card gsys-panel">
+          <div className="gsys-subhead">
+            <strong>Player vitals</strong>
+            <AmmoCounter
+              value={ammo}
+              max={6}
+              reloading={reloading}
+              onReload={() => {
+                setReloading(true);
+                setTimeout(() => { setAmmo(6); setReloading(false); addLog("Reloaded 6/6"); }, 500);
+              }}
+            />
+          </div>
+          <HealthBar value={hp} max={100} />
+          <ShieldBar value={shield} max={50} />
+          <ResourceBar label="Mana" resource="mana" value={mana} max={60} />
+          <Cooldown remaining={cooldown} total={3000} />
+        </div>
+
+        <div className="grid content-start gap-3">
+          <TargetFrame name="Briar wolf" value={Math.max(0, Math.round(bossHp * 0.6))} max={60} />
+          <div className="gz-card gsys-panel">
+            <div className="gsys-subhead">
+              <strong>Combat log</strong>
+              {hp > 0 ? (
+                <Button size="sm" variant="outline" onClick={() => { setHp(0); setRespawn(3000); addLog("Knocked out — respawning"); }}>Test KO</Button>
+              ) : (
+                <RespawnTimer remaining={respawn} onRespawn={() => { setHp(100); setMana(60); addLog("Respawned at camp"); }} />
+              )}
+            </div>
+            <CombatLog events={log} />
+          </div>
+        </div>
+      </div>
+
+      <div className="gz-card gsys-bar">
+        <AbilityBar
+          abilities={[
+            { id: "strike", label: "Strike", disabled: bossHp === 0 || hp === 0 },
+            { id: "fireball", label: "Fireball", remaining: cooldown, disabled: bossHp === 0 || hp === 0 },
+            { id: "heal", label: "Heal", disabled: hp === 0 },
+          ]}
+          onUse={onUse}
+        />
+        <Button size="sm" variant="outline" onClick={() => onUse("reset")}>Reset</Button>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -20874,21 +21343,56 @@ Use useGameInput with a focusable root and a controlled key map. Remapping swaps
 
 ```tsx
 import { useState } from "react";
-import { ActionButton, ControllerHint, DPad, VirtualJoystick, InputMapper, defaultGameKeys } from "@/components/ui/game-input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ActionButton, ControllerHint, DPad, InputMapper, VirtualJoystick, defaultGameKeys } from "@/components/ui/game-input";
 
-export default function Demo(){
-  const [value,set]=useState("Drag the stick, hold or swipe the button");
-  const [keys,remap]=useState(defaultGameKeys);
-  return <div className="gz-stack">
-    <output>{value}</output>
-    <div className="gz-game-actions">
-      <VirtualJoystick onMove={(x,y)=>set(x.toFixed(1)+", "+y.toFixed(1))}/>
-      <DPad onDirection={set}/>
-      <ActionButton onAction={()=>set("Tap")} onHold={()=>set("Hold")} onSwipe={d=>set("Swipe "+d)}>Action</ActionButton>
+export default function Demo() {
+  const [value, set] = useState("Drag the stick, hold or swipe the button");
+  const [keys, remap] = useState(defaultGameKeys);
+  return (
+    <div className="gsys-demo grid w-full max-w-2xl gap-4">
+      <div className="gz-card gsys-panel">
+        <div className="gsys-subhead">
+          <strong>Touch &amp; gamepad deck</strong>
+          <output className="gsys-output">{value}</output>
+        </div>
+        <div className="gsys-pad-deck">
+          <div className="gsys-pad-group">
+            <VirtualJoystick onMove={(x, y) => set(x.toFixed(1) + ", " + y.toFixed(1))} />
+            <span className="gsys-caption">Analog stick</span>
+          </div>
+          <div className="gsys-pad-group">
+            <DPad onDirection={set} />
+            <span className="gsys-caption">D-Pad</span>
+          </div>
+          <div className="gsys-pad-group">
+            <ActionButton onAction={() => set("Tap")} onHold={() => set("Hold")} onSwipe={(d) => set("Swipe " + d)}>Action</ActionButton>
+            <span className="gsys-caption">Tap · Hold · Swipe</span>
+          </div>
+        </div>
+        <div className="gsys-hints">
+          <span>Confirm <ControllerHint action="confirm" layout="playstation" /> / <ControllerHint action="confirm" layout="xbox" /></span>
+          <span>Back <ControllerHint action="back" layout="playstation" /> / <ControllerHint action="back" layout="xbox" /></span>
+          <span>Primary <ControllerHint action="primary" layout="xbox" /></span>
+        </div>
+      </div>
+
+      <div className="gz-card gsys-panel">
+        <div className="gsys-subhead">
+          <div>
+            <strong>Key bindings</strong>
+            <p className="m-0 text-xs text-[var(--gz-text-muted)]">Select any binding and press a new key to remap.</p>
+          </div>
+          <div className="inline-flex items-center gap-2">
+            <Badge variant="outline">8 actions</Badge>
+            <Button size="sm" variant="outline" onClick={() => remap(defaultGameKeys)}>Reset</Button>
+          </div>
+        </div>
+        <div className="gsys-bindings"><InputMapper keys={keys} onKeysChange={remap} /></div>
+      </div>
     </div>
-    <p>Confirm · <ControllerHint action="confirm" layout="playstation"/> / <ControllerHint action="confirm" layout="xbox"/></p>
-    <InputMapper keys={keys} onKeysChange={remap}/>
-  </div>
+  );
 }
 ```
 
@@ -23299,7 +23803,7 @@ import { Button } from "@/components/ui/button";
 import { ComboCounter } from "@/components/ui/combo-counter";
 
 export default function ComboCounterDemo() {
-  const [count, setCount] = React.useState(0);
+  const [count, setCount] = React.useState(3);
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-4">
       <div className="flex h-16 items-center justify-center">

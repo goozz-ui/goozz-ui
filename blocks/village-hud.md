@@ -48,7 +48,7 @@ export default function VillageHud() {
   );
   const pickSheet = (
     <div className="absolute inset-x-0 bottom-0 grid gap-3 p-3 pt-10" style={{ background: "linear-gradient(transparent, var(--gz-overlay) 40%)", paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
-      <p className="m-0 text-center text-lg text-[var(--gz-text-inverse)] [text-shadow:0_2px_0_rgb(0_0_0/0.4)]">Level 8! Pick one</p>
+      <p className="m-0 text-center text-lg font-bold text-white [text-shadow:0_2px_4px_rgb(0_0_0/0.65)]">Level 8! Pick one</p>
       <div className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-4">
         {perks.map((p, i) => (
           <button
@@ -156,7 +156,7 @@ export default function VillageHud() {
       {/* level-up: pick one of three tear-off calendar sheets */}
       {showPick ? (
         <div className="absolute inset-x-0 bottom-0 grid gap-3 p-3 pt-10" style={{ background: "linear-gradient(transparent, var(--gz-overlay) 40%)" }}>
-          <p className="m-0 text-center text-lg text-[var(--gz-text-inverse)] [text-shadow:0_2px_0_rgb(0_0_0/0.4)]">Level 8! Pick one</p>
+          <p className="m-0 text-center text-lg font-bold text-white [text-shadow:0_2px_4px_rgb(0_0_0/0.65)]">Level 8! Pick one</p>
           <div className="mx-auto grid w-full max-w-2xl grid-cols-3 gap-2 sm:gap-4">
             {perks.map((p, i) => (
               <button

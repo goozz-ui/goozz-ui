@@ -1,0 +1,1 @@
+import{$t as e,Gn as t,S as n,Zn as r}from"./index-B2glNtfR.js";var i=e();function a(){return i.jsxs(`div`,{className:`flex flex-wrap justify-center gap-3`,children:[i.jsxs(n,{variant:`success`,children:[i.jsx(r,{}),` Ready`]}),i.jsxs(n,{variant:`outline`,children:[i.jsx(t,{}),` Find a friend`]})]})}export{a as default};

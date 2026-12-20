@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-B2glNtfR.js";var t=e(`code`,[`M8.5 7l-5 5 5 5`,`M15.5 7l5 5-5 5`]);export{t};

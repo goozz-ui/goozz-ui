@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-ClS3UrX4.js";var t=e(`minus`,[`M5 12h14`]);export{t};

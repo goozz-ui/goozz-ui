@@ -6,10 +6,6 @@ Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller
 
 [Try 3D Kit](https://www.goozz.io/3d-kit/#try)[Read the docs](https://www.goozz.io/docs/spatial/)
 
-Live demo
-
-## Operate the Pump Station.
-
 3D
 
 ### Turn a 3D surface into a working panel.

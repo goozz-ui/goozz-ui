@@ -6,10 +6,6 @@ Give players a backpack, a map and a reason to come back. Connect quests, reward
 
 [Try Game Kit](https://www.goozz.io/game-kit/#try)[Read the docs](https://www.goozz.io/docs/game-ui/)
 
-Live demo
-
-## Explore the village HUD.
-
 Web game
 
 ### The UI of your game, already built.
