@@ -27,7 +27,8 @@ jobs:
   xr:
     name: Emulated VR and AR
     runs-on: ubuntu-latest
-    # Keep one SwiftShader scene per runner to avoid CPU contention during screenshots.
+    # Four shards keep each run well under the timeout. One page at a time did NOT remove the random
+    # "session did not start" misses on the Linux SwiftShader runner (run 50590420049); those pages pass in the VM.
     strategy:
       fail-fast: false
       matrix:

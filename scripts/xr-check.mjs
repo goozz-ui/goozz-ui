@@ -151,16 +151,24 @@ async function checkPage(browser, { name, path, stage }) {
     await page.goto(`http://localhost:${PORT}${path}`, { waitUntil: "networkidle", timeout: 60000 });
     await page.locator(`${stage} canvas`).first().waitFor({ timeout: 45000 * SLOW });
     await page.waitForTimeout(1000);
-    const toggle = page.getByRole("switch", { name: "Emulated Quest 3" }).first();
-    if ((await toggle.getAttribute("aria-checked")) !== "true") fail("the Emulated Quest 3 switch is not on by default");
+    if (stage === STAGE) {
+      const toggle = page.getByRole("switch", { name: "Emulated Quest 3" }).first();
+      if ((await toggle.getAttribute("aria-checked")) !== "true") fail("the Emulated Quest 3 switch is not on by default");
+    } else {
+      // Pump Station keeps the toggle in its "⋯" menu (a pressed menu item) until a session runs.
+      await page.getByRole("button", { name: "Pump Station menu" }).click();
+      const item = page.locator('[data-slot="game-shell-menu"]').getByRole("button", { name: /^Emulated Quest 3/ });
+      if ((await item.getAttribute("aria-pressed")) !== "true") fail("the Emulated Quest 3 menu item is not on by default");
+      await page.keyboard.press("Escape");
+    }
     if (emulatorRequests.length) fail("the emulator was loaded before any press: " + emulatorRequests[0]);
     for (const [label, mode] of [["VR", "immersive-vr"], ["AR", "immersive-ar"]]) {
-      const radio = page.locator('[aria-label="Spatial input mode"] [role="radio"]', { hasText: new RegExp(`^${label}$`) });
+      const radio = page.locator('[aria-label="Spatial input mode"] [role="radio"], [aria-label="Mode"] [role="radio"]', { hasText: new RegExp(`^${label}$`) });
       if (await radio.count()) await radio.first().click();
       else await page.getByRole("button", { name: label, exact: true }).first().click();
       // On a component stage, choosing VR or AR with the Emulated Quest 3 on enters the session at once (demo-stage.tsx, d626c46),
-      // so the "Enter WebXR" button is already "Exit"; only the Pump Station playground still needs the press.
-      if (stage !== STAGE) await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().click();
+      // so the "Enter WebXR" button is already "Exit"; only the Pump Station playground still needs its "Enter VR/AR" press.
+      if (stage !== STAGE) await page.getByRole("button", { name: `Enter ${label}`, exact: true }).first().click();
       try {
         await page.getByRole("button", { name: `Exit ${label}` }).first().waitFor({ timeout: 30000 * SLOW });
       } catch {
@@ -179,7 +187,7 @@ async function checkPage(browser, { name, path, stage }) {
       if (colors < MIN_COLORS_PAGE || topShare > MAX_TOP_SHARE) fail(`${mode}: the scene is not in view (colors ${colors}, top share ${topShare.toFixed(3)})`);
       await page.getByRole("button", { name: `Exit ${label} session` }).click(); // the bar above the emulator's page-wide layer
       try {
-        await page.getByRole("button", { name: `Enter WebXR ${label}` }).first().waitFor({ timeout: 15000 * SLOW });
+        await page.getByRole("button", { name: new RegExp(`^Enter (WebXR )?${label}$`) }).first().waitFor({ timeout: 15000 * SLOW });
       } catch {
         fail(`${mode} session did not end`);
         break;
