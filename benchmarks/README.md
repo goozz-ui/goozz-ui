@@ -1,0 +1,18 @@
+# Goozz UI benchmarks
+
+Install the locked dependencies with `pnpm install --frozen-lockfile` and Chromium with `pnpm exec playwright install chromium`. Run `pnpm benchmark` on an idle machine. The command builds the package and production docs, starts a loopback preview on port 4497, runs Chromium and writes `benchmarks/latest.json`. Use `BENCH_MACHINE` for a public machine label. No results are uploaded by the browser.
+
+## Reading the numbers
+
+- The consumer build exports one symbol from the package root, or every symbol for All. Vite minifies the JS with React and React DOM external. Styles is the separately shipped styles.css. Each byte triple gives uncompressed, gzip and Brotli sizes.
+- Button, Input and Card each mount at 100, 500 and 1,000 instances in a CSS grid. Each material gets one warm-up and three measured iterations. Mount includes React and synchronous layout. Resize measures a forced layout at 320px after a 640px mount. These offscreen workloads exclude paint and the optional Paper pencil runtime.
+- The transform loop samples 60 animation callbacks on one offscreen Business button. Intervals over 25 ms estimate missed frames at 60 Hz. This measures scheduler cadence, not displayed GPU frames.
+- Input latency is the median of five Playwright events to the next animation callback. The drag samples Knob pointer moves. Heap is the signed change in JS bytes after forced GC between two full passes. Repeat before investigating leaks.
+- Keyboard checks Enter on Apply. Axe checks the benchmark controls including colour contrast. Use the full accessibility audit for wider coverage.
+- Spatial counts WebGL2 draw calls and TRIANGLES primitives across the Spatial Button page, averaged over 30 animation callbacks. A null sample means no draws. Headless Chromium may use software rendering. No XR device is implied.
+
+## Releases
+
+The CI job archives every run. It fails on an accessibility violation, broken Button tree shaking, an absolute gzip limit in budgets.json or growth above 15% from the newest published sample. Timings remain informational across different hardware.
+
+Review latest.json on the reference machine, then copy it into results/ using the package version as the filename. Keep previous versions, update the README summary and rebuild the docs. The dashboard reads all published JSON files at build time. Compare only like environments and workloads.
