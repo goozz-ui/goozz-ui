@@ -3,11 +3,12 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StageLoading } from "../../site/StageLoading";
-import { components, example, NPM_URL, VERSION } from "../../content";
+import { components, example } from "../../content";
 import { palettes } from "../../site/PaletteButton";
 import { Link, withBase } from "../../site/router";
 import { ICON_COUNT } from "./icon-count";
 import { MATERIALS, readyMaterials } from "./materials-data";
+import { Version } from "../../site/Version";
 
 /** The Paper video (video/, GoozzPaper): muted autoplay loop with a sound toggle; a still poster under reduced motion. */
 function HeroVideo() {
@@ -77,8 +78,8 @@ export function Hero() {
           <Button asChild size="lg" variant="outline"><a href="#install-with-ai"><NavIcon name="Sparkles" />Install with AI</a></Button>
         </div>
         <div className="home-meta home-meta--chips" aria-label="Library facts">
-          <a href={NPM_URL} rel="noopener">v{VERSION}</a>
-          <span>MIT</span>
+          <Version inline />
+          <span>Free &amp; MIT</span>
           <span>{components.length} components</span>
           <span>{ready}</span>
           <span>{palettes.length} palettes</span>

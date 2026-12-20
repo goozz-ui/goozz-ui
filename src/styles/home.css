@@ -47,6 +47,7 @@
   font-variant-numeric: tabular-nums;
 }
 .home-meta--chips > a { color: var(--gz-text); font-weight: 600; }
+.home-meta--chips > .site-version { margin: 0; vertical-align: baseline; }
 .home-meta--chips > a:hover { border-color: var(--gz-outline); }
 
 /* Kits band + mini visual covers */
