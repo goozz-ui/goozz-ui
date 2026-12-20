@@ -172,7 +172,10 @@ async function checkPage(browser, { name, path, stage }) {
       try {
         await page.getByRole("button", { name: `Exit ${label}` }).first().waitFor({ timeout: 30000 * SLOW });
       } catch {
-        fail(`${mode} session did not start`);
+        // What the stage said (its live log) tells a missing session API from a rejected or a slow request.
+        const said = await page.locator('[data-slot="spatial-stage"] [aria-live], [aria-live="polite"]').allTextContents().catch(() => []);
+        fail(`${mode} session did not start (stage: ${said.map((t) => t.trim()).filter(Boolean).join(" | ").slice(0, 300) || "silent"})`);
+        await page.screenshot({ path: join(outDir, `no-session-${name}.png`) }).catch(() => {});
         break;
       }
       await page.waitForTimeout(1000);
