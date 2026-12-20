@@ -25,7 +25,7 @@ export type ChartThreshold = {
   tone?: "warning" | "danger" | "info" | "success";
 };
 
-export type TimeSeriesChartProps = Omit<React.ComponentProps<"div">, "title"> & {
+export type TimeSeriesChartProps = Omit<React.ComponentProps<"div">, "title" | "onSelect"> & {
   series: TimeSeries[];
   thresholds?: ChartThreshold[];
   title?: React.ReactNode;
@@ -33,10 +33,13 @@ export type TimeSeriesChartProps = Omit<React.ComponentProps<"div">, "title"> & 
   /** Fixed y-axis range; auto-computed from series + thresholds if omitted. */
   min?: number;
   max?: number;
-  height?: number;
+  /** A number is pixels; a string is any CSS height. Default 220. */
+  height?: number | string;
   /** Controlled selected series/entity id; falls back to SelectionProvider. */
   selectedId?: string | null;
-  onSelectSeries?: (id: string) => void;
+  /** Initial selected id when uncontrolled and no SelectionProvider holds one. */
+  defaultSelectedId?: string | null;
+  onSelect?: (id: string) => void;
   formatTime?: (t: number) => string;
   formatValue?: (v: number) => string;
   pending?: boolean;
@@ -64,7 +67,8 @@ function TimeSeriesChart({
   max: maxProp,
   height = 220,
   selectedId: selectedIdProp,
-  onSelectSeries,
+  defaultSelectedId = null,
+  onSelect,
   formatTime = defaultFormatTime,
   formatValue = (v) => String(Math.round(v * 100) / 100),
   pending = false,
@@ -74,7 +78,8 @@ function TimeSeriesChart({
   ...props
 }: TimeSeriesChartProps) {
   const sel = useOptionalSelection();
-  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? null;
+  const [localSelected, setLocalSelected] = React.useState<string | null>(defaultSelectedId);
+  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? localSelected;
   const [hoverIdx, setHoverIdx] = React.useState<number | null>(null);
   const hasError = Boolean(error);
 
@@ -117,8 +122,9 @@ function TimeSeriesChart({
   });
 
   const handleSelect = (id: string) => {
+    if (selectedIdProp === undefined && !sel?.selectedId) setLocalSelected(id);
     sel?.select(id);
-    onSelectSeries?.(id);
+    onSelect?.(id);
   };
 
   const scrubFromClientX = (svg: SVGSVGElement, clientX: number) => {

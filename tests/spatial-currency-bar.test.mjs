@@ -222,7 +222,7 @@ const spatial = source("../src/spatial/components/spatial-currency-bar.tsx");
 const parts = source("../src/spatial/currency-bar-parts.tsx");
 
 test("the Spatial component is the 2D component's props, on the kit's parts, and draws no look of its own", () => {
-  for (const prop of ["wallet", "currencies", "show", "onAdd", "addable", "caps", "highlight", "onHighlightEnd", "compact", "size", "orientation", "onCurrencySelect", "labels"]) {
+  for (const prop of ["wallet", "currencies", "show", "onAdd", "addable", "caps", "highlight", "onHighlightEnd", "compact", "size", "orientation", "onActivate", "labels"]) {
     assert.ok(new RegExp(`\\b${prop}\\??:`).test(spatial), `SpatialCurrencyBarProps has ${prop}`);
     assert.ok(new RegExp(`\\b${prop}\\??:`).test(bar), `and so does the 2D CurrencyBarProps`);
   }

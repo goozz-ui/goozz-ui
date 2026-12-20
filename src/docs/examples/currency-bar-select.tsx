@@ -11,7 +11,7 @@ export default function Select() {
         wallet={START_WALLET}
         currencies={CURRENCIES}
         caps={{ energy: 60 }}
-        onCurrencySelect={setPicked}
+        onActivate={setPicked}
         onAdd={(id) => toast(`Get more ${CURRENCIES[id].label}`)}
         addable={["gem"]}
       />
