@@ -723,12 +723,6 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .studio-toggle[data-checked] { border-color: var(--gz-outline); background: color-mix(in srgb, var(--gz-primary) 14%, var(--gz-surface)); }
 .studio-toggle input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--gz-primary); cursor: pointer; }
 .studio-palette-bar, .studio-downloads { display: flex; flex-wrap: wrap; gap: 8px; }
-.studio-rows { display: grid; gap: 8px; }
-.studio-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, auto); align-items: end; gap: 6px; padding: 10px 12px; border: 1.5px solid color-mix(in srgb, var(--gz-outline) 18%, transparent); border-radius: var(--gz-radius-md); background: var(--gz-surface-sunken); }
-.studio-row__field { display: grid; gap: 4px; min-width: 0; }
-.studio-row__kind { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gz-text-muted); }
-.studio-preview { max-width: 100%; margin: auto; background: var(--gz-page); color: var(--gz-text); padding: var(--gz-space-5); border: 2px solid var(--gz-outline); border-radius: var(--gz-radius-lg); overflow-wrap: anywhere; }
-.studio-preview .gz-button { white-space: normal; }
 .studio-output { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--gz-surface-sunken); font-size: 13px; color: var(--gz-text-muted); font-variant-numeric: tabular-nums; }
 
 /* Benchmarks dashboard */

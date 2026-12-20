@@ -262,9 +262,9 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 [MIT](LICENSE), including the [Atelier example](examples/atelier). See [Atelier asset credits](examples/atelier/textures/README.md). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-## Goozz Studio
+## Playground & Layout
 
-[Open Studio](https://www.goozz.io/docs/studio/) to compose controls, tune a theme and download React, CSS or JSON. [Layout](https://www.goozz.io/docs/components/layout/) supports responsive gaps and columns inside a Container or GoozzProvider.
+[Open Playground](https://www.goozz.io/playground/) to try live 2D, Game Kit and 3D / VR / AR demos. [Layout](https://www.goozz.io/docs/components/layout/) supports responsive gaps and columns inside a Container or GoozzProvider.
 
 ## Benchmarks
 

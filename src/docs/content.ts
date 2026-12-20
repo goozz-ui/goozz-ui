@@ -843,7 +843,7 @@ export const products = [
   { icon: "Grid3x3", slug: "core-ui", path: "/core-ui", title: "Core UI", focus: "React components & themes",
     description: "Build an app from a single button to a complete workspace. Give forms, tables and menus a shared palette, material and rhythm.",
     cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Paper material", demo: "Try a settings panel and a sortable table.",
-    docs: "/docs/installation", next: "/docs/studio", action: "Design a theme" },
+    docs: "/docs/installation", next: "/docs/palettes", action: "Explore palettes" },
   { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
     description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
     cover: "/play/art/tiny-farm-hero@2x.webp", alt: "Tiny Farm game artwork", demo: "Explore the village HUD.",
@@ -863,7 +863,6 @@ export const pages: Page[] = [
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
   gs("migration", "Migration guide", "What to change when you upgrade Goozz UI: every renamed or removed prop, type and peer per release, with the new name, from 0.31 to 0.32 and from 0.32 to 0.33."),
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
-  gs("studio", "Goozz Studio", "Build a theme, arrange controls and export a React starter, CSS and JSON."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
   gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
   gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
@@ -920,7 +919,7 @@ export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 export type NavGroup = { title: string; sections: { title?: string; paths: string[] }[] };
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
-  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/migration", "/docs/fundamentals", "/docs/studio", "/docs/benchmarks", "/docs/mcp"] }] },
+  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/migration", "/docs/fundamentals", "/docs/benchmarks", "/docs/mcp"] }] },
   { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {
