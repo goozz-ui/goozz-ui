@@ -21,21 +21,21 @@ export const doc: ComponentDoc = {
     },
   ],
   usage: `import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialMenuItem } from "@goozz-ui/ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialDropdownMenuItem } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
     <SpatialDropdownMenu label="Game menu" defaultOpen>
       <SpatialButton label="Menu" variant="primary" position={[0, 1.15, 0]} />
-      <SpatialMenuItem label="Visit a friend" shortcut="V" onSelect={() => {}} />
-      <SpatialMenuItem label="Decorate" shortcut="D" onSelect={() => {}} />
+      <SpatialDropdownMenuItem label="Visit a friend" shortcut="V" onSelect={() => {}} />
+      <SpatialDropdownMenuItem label="Decorate" shortcut="D" onSelect={() => {}} />
     </SpatialDropdownMenu>
   </Canvas>
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
     { name: "label", type: "string", default: "required", description: "The accessible name of the menu. The mirror reads the board as role=\"menu\" under it, the trigger as aria-haspopup=\"menu\" with aria-expanded while the board is open, and each row as what it is: a menuitem, or a menuitemcheckbox or menuitemradio with aria-checked. The row that opens a sub-menu is a menuitem with aria-haspopup=\"menu\" and aria-expanded while its board is open." },
-    { name: "children", type: "ReactNode", default: "required", description: "The rows — SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub — a SpatialMenuSearch at their head, and, among them, the one control of the app that opens the board. Without a trigger the board stands in the middle of the view." },
+    { name: "children", type: "ReactNode", default: "required", description: "The rows — SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub — a SpatialMenuSearch at their head, and, among them, the one control of the app that opens the board. Without a trigger the board stands in the middle of the view." },
     { name: "open", type: "boolean", default: "uncontrolled", description: "Opens and closes the board yourself; leave it out and the trigger, the rows and the keyboard do." },
     { name: "defaultOpen", type: "boolean", default: "false", description: "Whether the board is open when it first appears." },
     { name: "onOpenChange", type: "(open: boolean) => void", default: "", description: "Called when the board opens or closes by itself." },

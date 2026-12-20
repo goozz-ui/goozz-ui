@@ -14,7 +14,7 @@ import { SpatialButton } from "./spatial-button";
 import { SpatialDialog, useSpatialDialogFlow } from "./spatial-dialog";
 import { SpatialSlider } from "./spatial-slider";
 import { SpatialSwitch } from "./spatial-switch";
-import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
+import { SpatialSelect, SpatialSelectItem } from "./spatial-select";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger } from "./spatial-tabs";
 import type { GoozzSpatialMaterial } from "../material";
@@ -267,7 +267,7 @@ function Row<T>({
       {setting.type === "select" && (
         <SpatialSelect label={label} value={typeof value === "string" ? value : undefined} onValueChange={(v) => onChange(v)} box={{ x: 0, y: controlTop, width, height: CONTROL.select }}>
           {(setting.options ?? []).map((o) => (
-            <SpatialSelectOption key={o.value} value={o.value} label={o.label} />
+            <SpatialSelectItem key={o.value} value={o.value} label={o.label} />
           ))}
         </SpatialSelect>
       )}

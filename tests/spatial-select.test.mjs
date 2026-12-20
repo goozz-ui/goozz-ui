@@ -116,8 +116,8 @@ test("the board is the menu's (.gz-menu--select is .gz-menu), as wide as the tri
   assert.ok(spatial.includes("sideOffset={6}"), "standing 6px off, as the 2D content stands");
   assert.ok(LAYER_RULE.menu.role === "menu" && LAYER_RULE.menu.dismissible, "Escape and a press outside close the board, as the 2D one does");
   // The rows are the menu package's, laid out by the menu's own board: no row of its own.
-  assert.ok(menu.includes("export { MenuBoard };"), "the menu exports its board for the select");
-  assert.ok(spatial.includes("<MenuBoard rows={rows.rows} material={material} />"), "the rows are laid out by the menu's board, a SpatialList in the window");
+  assert.ok(menu.includes("export { SpatialMenuBoard };"), "the menu exports its board for the select");
+  assert.ok(spatial.includes("<SpatialMenuBoard rows={rows.rows} material={material} />"), "the rows are laid out by the menu's board, a SpatialList in the window");
   // The 2D option is .gz-menu__item with the check in its indicator; here it is the menu's checkbox row, marked
   // while its value is chosen.
   assert.ok(twoD.includes('cn("gz-menu__item", className)') && twoD.includes("<CheckGlyph />"), "the 2D option is a menu row with a check");

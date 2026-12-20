@@ -49,7 +49,7 @@ import { SpatialCheckbox } from "./spatial-checkbox";
 import { SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
 import { SpatialInput } from "./spatial-input";
 import { SpatialPopover } from "./spatial-popover";
-import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
+import { SpatialSelect, SpatialSelectItem } from "./spatial-select";
 import { SpatialSkeleton } from "./spatial-skeleton";
 import { SpatialTableSortButton } from "./spatial-table";
 import { SpatialTooltip } from "./spatial-tooltip";
@@ -1224,7 +1224,7 @@ function SpatialDataTable<T>({
         </SpatialText>
         <SpatialSelect label="Rows per page" box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
           {pageSizes.map((size) => (
-            <SpatialSelectOption key={size} value={String(size)} label={String(size)} material={material} />
+            <SpatialSelectItem key={size} value={String(size)} label={String(size)} material={material} />
           ))}
         </SpatialSelect>
         <SpatialText variant="small" tone="muted" box={pageAt2}>
