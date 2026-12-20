@@ -9,6 +9,7 @@
 // calendar-paint.ts. To assistive technology it is a grid on its SpatialA11yMirror: the days are its buttons,
 // Enter or Space chooses, and the arrows step the weeks as a list's rows.
 import * as React from "react";
+import type { Group } from "three";
 import { colorWithAlpha, type GoozzSpatialMaterial, type SpatialFeedback } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx } from "../css";
@@ -71,6 +72,7 @@ type Common = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  ref?: React.Ref<Group>;
 };
 type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day: Date | undefined) => void };
 type RangeProps = Common & { mode: "range"; selected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void };
@@ -384,7 +386,7 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
  * controller ray, or Enter and Space on its SpatialA11yMirror button; the arrows step the weeks.
  */
 function SpatialCalendar(props: SpatialCalendarProps) {
-  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1 } = props;
+  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, ref } = props;
   const groupId = id ?? `spatial-calendar-${React.useId()}`;
   const mode = props.mode ?? "single";
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
@@ -475,7 +477,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const weeks = React.useMemo(() => monthWeeks(shown, weekStartsOn), [shown, weekStartsOn]);
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId}>
       <SpatialSurface
         size={[px(boardWidth), px(boardHeight)]}
         tone="surface"

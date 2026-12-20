@@ -41,6 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@goozz-ui/u
     { name: "aria-label", type: "string", default: "the month title", description: "The accessible name of the grid." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --gz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css)." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the board stands, turned and sized. It is as big as the rule lays it out: 312 × 399 design px." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The board's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The weeks are a SpatialList of week rows in a SpatialScroller on the board, from the first row, whatever the length. The grid never scrolls — a month is always six weeks and every one of them is shown — so the window is told not to move, as a window that only cuts what it shows is.",
