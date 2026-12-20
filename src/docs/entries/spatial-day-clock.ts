@@ -25,6 +25,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialDayClock } from "@goozz-ui/u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "minutes", type: "number", default: "required", description: "Game time of day in minutes, 0 to 1439 (450 is 7:30). Values outside wrap around." },
     { name: "day", type: "number", default: "required", description: "Day number in the season, e.g. 12." },
     { name: "weekday", type: "string", default: "", description: "Day name, e.g. \"Mon\". Plain text, translate it yourself." },

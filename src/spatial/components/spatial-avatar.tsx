@@ -20,6 +20,8 @@ import { useSpatialTween } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialAvatarProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   /** The picture in the disc, fitted as the 2D img is (object-fit: cover). Left out, or until it loads, the fallback shows. */
   src?: string;
   /** The initials the fallback shows, in --gz-secondary-text (.gz-avatar__fallback's own text). */
@@ -42,6 +44,7 @@ export type SpatialAvatarProps = {
  * a pair of initials in it, and the tilt of :hover. Under Liquid Glass it keeps its colour and floats.
  */
 function SpatialAvatar({
+  ref,
   src,
   fallback = "",
   size = "default",
@@ -106,7 +109,7 @@ function SpatialAvatar({
   );
 
   return (
-    <group position={at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={at} rotation={rotation} scale={scale}>
       <group ref={lean}>
         {glass && (
           // glass.css: box-shadow var(--gz-glass-rim), var(--gz-glass-float) — the rim is the surface's own,

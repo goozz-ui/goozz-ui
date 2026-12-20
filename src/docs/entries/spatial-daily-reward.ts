@@ -37,6 +37,7 @@ import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@goozz-u
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "days", type: "DailyRewardDay<T>[]", default: "required", description: "The calendar, in order: { day, reward, label?, big?, data? }. The reward is a currency or item, an array of them, or a node." },
     { name: "claimedDays", type: "number[]", default: "[]", description: "Day numbers already claimed." },
     { name: "currentDay", type: "number", default: "the first unclaimed day", description: "Today's day. Earlier unclaimed days show as missed." },

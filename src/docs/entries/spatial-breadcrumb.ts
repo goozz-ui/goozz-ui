@@ -36,6 +36,7 @@ import { SpatialBreadcrumb, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "crumbs", type: "{ label: string; onPress?: () => void }[]", default: "[]", description: "The trail behind the current page, root first: each is a link of the trail, and a press on it walks back up." },
     { name: "page", type: "string", default: "required", description: "The page the user is on: the last crumb, which no press leaves. It announces itself on the mirror, as the 2D span's aria-disabled=\"true\" does." },
     { name: "label", type: "string", default: '"Breadcrumb"', description: "The accessible name of the trail, as the 2D nav names itself." },

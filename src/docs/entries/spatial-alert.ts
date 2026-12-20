@@ -30,6 +30,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "title", type: "string", default: "", description: "The title of the alert (.gz-alert__title), size-md on the rule's own 1.35 line. It names the alert for a screen reader." },
     { name: "description", type: "string", default: "", description: "The line under the title (.gz-alert__description), size-sm in --gz-text-muted, on the second row of the rule's grid." },
     { name: "glyph", type: "SpatialGlyphName", default: "", description: "One of the kit's glyphs, as the 2D alert is given an svg child: .gz-alert > svg, 28px, spanning the two rows, in the ink the variant names." },

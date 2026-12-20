@@ -229,6 +229,8 @@ function AccordionBoard({
 }
 
 export type SpatialAccordionProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   /** Stable id for the mirror; automatic when omitted. */
   id?: string;
   /** The rows: each its value, its trigger's title and its content. */
@@ -259,6 +261,7 @@ export type SpatialAccordionProps = {
  * the pointer or Enter on its mirror item, and step through them with the arrows, Home and End.
  */
 function SpatialAccordion({
+  ref,
   id,
   items,
   type = "single",
@@ -311,7 +314,7 @@ function SpatialAccordion({
   const tall = stackHeight(laid.map((row) => rowSizeOf(heightOf(row), rowGap)), rowGap);
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId}>
       <SpatialScroller width={width} height={tall} scrollable={false} material={material}>
         <SpatialList items={laid} itemSize={(row) => rowSizeOf(heightOf(row), rowGap)} itemAcross={width} keyOf={(row) => row.row.value} isDisabled={(row) => row.row.disabled === true}>
           {(row, _index, box) => (

@@ -5,6 +5,7 @@
 // not a control: on the mirror it is one group named for the whole clock, as the 2D group is. The sky is still: it is
 // redrawn when `minutes` changes; its twinkle, drift, rain, snow and lightning are not carried.
 import * as React from "react";
+import type { Group } from "three";
 import { DayClock, SeasonIcon, WeatherIcon } from "@/components/ui/day-clock";
 import {
   DAY_CLOCK_CHIP, DAY_CLOCK_GAP, DAY_CLOCK_LABELS, DAY_CLOCK_TAG, DAY_CLOCK_WEIGHT, REM, daySpoken, skyColors, dayClockChipIcon, dayClockSkyHeight, dayClockTimePx, dayClockWidth, fill, formatTime, isNight, wrapMinutes,
@@ -18,6 +19,8 @@ import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialDayClockProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** Game time of day in minutes, 0 to 1439 (0 = midnight, 450 = 7:30). Values outside wrap around. */
@@ -84,6 +87,7 @@ function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; 
  * the time, the day and the season and weather tags; or the chip, one row.
  */
 function SpatialDayClock({
+  ref,
   id,
   minutes,
   day,
@@ -149,7 +153,7 @@ function SpatialDayClock({
     const height = DAY_CLOCK_CHIP.minHeight;
     const textLeft = DAY_CLOCK_CHIP.padLeft + icon + DAY_CLOCK_CHIP.gap;
     return (
-      <group position={placed.at} rotation={rotation} scale={scale}>
+      <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
         <SpatialGroupContext.Provider value={group}>
           <SpatialSurface size={[width * px(1), height * px(1)]} finish="tag" relief="raised" radius={height / 2} border={0} band={0} name={clockId} userData={{ spatialLabel: `${L.clock}: ${spoken}` }}>
             <ClockSky id={`${clockId}-sky`} label={`${time}, ${weatherName}`} />
@@ -178,7 +182,7 @@ function SpatialDayClock({
   const H = yTags + DAY_CLOCK_TAG.minHeight;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialGroupContext.Provider value={group}>
         <SpatialSurface size={[W * px(1), H * px(1)]} finish="none" relief="flat" border={0} band={0} name={clockId} userData={{ spatialLabel: `${L.clock}: ${spoken}` }}>
           <ClockSky id={`${clockId}-sky`} label={`${time}, ${weatherName}`} />
