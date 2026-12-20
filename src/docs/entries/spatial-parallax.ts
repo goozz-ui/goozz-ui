@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D parallax diorama: layers at real depths moved by the same camera path as the 2D ParallaxScene.",
   card: {
     what: "Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.",
-    props: "camera, path, t, handheld, shakes, tilt, size, distance, position",
+    props: "camera, path, t, handheld, shakes, tilt, dimensions, distance, position",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -46,11 +46,12 @@ const PATH: CamKey[] = [
     { name: "handheld", type: "boolean | number | { amount, seed }", default: "off", description: "Hand-held drift. Deterministic: the same time draws the same drift." },
     { name: "shakes", type: "readonly CamKick[]", default: "", description: "Impact shakes: { at, amount (stage units), duration (seconds, default 0.7) }." },
     { name: "tilt", type: "number", default: "1", description: "How much the camera's rx and ry tilt the diorama. 0 turns it off." },
-    { name: "size", type: "[number, number]", default: "[1.6, 0.9]", description: "The frame of the diorama in metres, width then height." },
+    { name: "dimensions", type: "[number, number]", default: "[1.6, 0.9]", description: "The frame of the diorama in metres, width then height." },
     { name: "distance", type: "number", default: "1.2", description: "How far the camera stands from the focus plane at zoom 1, in metres. Layers stand at distance * (1 - 1 / depth)." },
     { name: "position", type: "[number, number, number]", default: "", description: "Where the middle of the focus plane stands." },
     { name: "id", type: "string", default: "", description: "The name of the group in the scene." },
     { name: "SpatialParallaxLayer: depth", type: "number", default: "1", description: "1 stands on the focus plane. Below 1 it stands behind, above 1 in front (depth 0.5 is 1.2 m behind at the default distance). Its content is laid out in metres as at depth 1 and scaled by 1 / depth to keep its drawn size. Depths below 0.2 are held at 0.2." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The scene moves, not the viewer, so the orbit controls, a headset or a hand can look at it while the camera path plays. There is nothing to switch off, unlike SpatialCameraPath.",

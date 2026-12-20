@@ -12,7 +12,7 @@ export const doc: ComponentDoc = {
     { name: "count", type: "number", default: "", description: "The combo count." },
     { name: "changedAt", type: "number", default: "", description: "Clock time in seconds the count last changed. Pass it in a GoozzFrame." },
     { name: "label", type: "string", default: '"COMBO"', description: "The word before the count." },
-    { name: "tone", type: "BadgeVariant | (count: number) => BadgeVariant", default: "(n) => (n >= 3 ? \"primary\" : \"secondary\")", description: "The badge colour, or a function of the count." },
+    { name: "tone", type: "BadgeVariant | \"danger\" | (count: number) => BadgeVariant | \"danger\"", default: "(n) => (n >= 3 ? \"primary\" : \"secondary\")", description: "The badge colour, or a function of the count. \"danger\" is the preferred spelling of destructive; \"destructive\" still works." },
     { name: "showZero", type: "boolean", default: "false", description: "Show the badge at 0. Off renders nothing at 0." },
     { name: "live", type: "boolean", default: "false", description: "Announce each change as a polite live region, so a screen reader hears it. Leave it off in video." },
     { name: "className / style", type: "string / CSSProperties", default: "", description: "Added to the root. Any other div attribute is passed through." },

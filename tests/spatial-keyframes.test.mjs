@@ -334,7 +334,7 @@ test("a delay holds the piece back, and a fill shows a keyframe outside the run"
 });
 
 test("every animation the kit plays is read from its own rule, and the few things a pose cannot carry are these", () => {
-  assert.equal(played(css).length, 118, "animations components.css plays");
+  assert.equal(played(css).length, 121, "animations components.css plays");
   assert.equal(played(glass).length, 0, "animations glass.css plays");
   assert.equal(shorthands.length, 95, "of them apart");
   const missed = new Map();

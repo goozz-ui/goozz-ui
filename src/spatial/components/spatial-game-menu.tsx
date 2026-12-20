@@ -10,11 +10,12 @@ import { GAME_MENU, GAME_MENU_LABELS, activeSection, confirmInRow, escapeOutcome
 import { useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { useOptionalSpatialContext } from "../input";
+import { useOpenState } from "../use-open";
 import { SpatialButton } from "./spatial-button";
 import { SpatialDialog, useSpatialDialogFlow } from "./spatial-dialog";
 import { SpatialSlider } from "./spatial-slider";
 import { SpatialSwitch } from "./spatial-switch";
-import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
+import { SpatialSelect, SpatialSelectItem } from "./spatial-select";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { SpatialTabs, SpatialTabsContent, SpatialTabsTrigger } from "./spatial-tabs";
 import type { GoozzSpatialMaterial } from "../material";
@@ -45,8 +46,9 @@ export type SpatialGameSetting<T = unknown> = MenuSetting & {
 export type SpatialGameMenuProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Heading of the main view. Default "Paused". */
   title?: string;
   description?: string;
@@ -267,7 +269,7 @@ function Row<T>({
       {setting.type === "select" && (
         <SpatialSelect label={label} value={typeof value === "string" ? value : undefined} onValueChange={(v) => onChange(v)} box={{ x: 0, y: controlTop, width, height: CONTROL.select }}>
           {(setting.options ?? []).map((o) => (
-            <SpatialSelectOption key={o.value} value={o.value} label={o.label} />
+            <SpatialSelectItem key={o.value} value={o.value} label={o.label} />
           ))}
         </SpatialSelect>
       )}
@@ -288,7 +290,8 @@ function Row<T>({
  */
 function SpatialGameMenu<T = unknown>({
   id,
-  open,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
   title = "Paused",
   description,
@@ -310,6 +313,8 @@ function SpatialGameMenu<T = unknown>({
 }: SpatialGameMenuProps<T>) {
   const L: GameMenuLabels = { ...GAME_MENU_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-game-menu-${React.useId()}`;
+  const [wanted, setWanted] = useOpenState(openProp, { open: defaultOpen }, onOpenChange);
+  const open = openProp ?? wanted.open;
   const [view, setView] = React.useState<View>("main");
   const [asking, setAsking] = React.useState<SpatialGameMenuItem | null>(null);
   const [tab, setTab] = React.useState("");
@@ -345,11 +350,11 @@ function SpatialGameMenu<T = unknown>({
       if (e.key !== "Escape" || e.defaultPrevented) return;
       if (document.querySelector('[role="dialog"][data-state="open"], [role="menu"], [role="listbox"]')) return;
       e.preventDefault();
-      onOpenChange(true);
+      setWanted({ open: true });
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [escapeToOpen, open, onOpenChange]);
+  }, [escapeToOpen, open, setWanted]);
 
   const pick = (item: SpatialGameMenuItem) => {
     const outcome = pickOutcome(item, hasSettings, settingsId);
@@ -374,13 +379,13 @@ function SpatialGameMenu<T = unknown>({
         onOpenChange={(next) => {
           // Escape goes back a step first (out of a question, then from the settings), and closes only from the main list.
           if (next) {
-            onOpenChange(true);
+            setWanted({ open: true });
             return;
           }
           const step = escapeOutcome(asking !== null, view);
           if (step === "cancel-confirm") setAsking(null);
           else if (step === "to-main") setView("main");
-          else onOpenChange(false);
+          else setWanted({ open: false });
         }}
         material={material}
         distance={distance}

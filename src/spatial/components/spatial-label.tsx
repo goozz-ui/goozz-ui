@@ -13,6 +13,8 @@ export type SpatialLabelFacing = "camera" | "fixed";
 export type SpatialLabelOcclusion = "depth" | "hide" | "fade";
 
 export type SpatialLabelProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   text: string;
   subtitle?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -46,6 +48,7 @@ function anchor(x: number, y: number, width: number, height: number): SpatialTex
  * optional second line. It faces the camera or a fixed angle, and hides or fades behind scene geometry.
  */
 function SpatialLabel({
+  ref,
   text,
   subtitle,
   material,
@@ -151,6 +154,8 @@ function SpatialLabel({
         },
       }
     : undefined;
+
+  React.useImperativeHandle(ref, () => groupRef.current as THREE.Group);
 
   return (
     <SpatialDimContext.Provider value={occluded ? FADED : 1}>

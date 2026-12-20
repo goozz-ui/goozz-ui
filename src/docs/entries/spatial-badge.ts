@@ -30,6 +30,7 @@ import { SpatialBadge, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "label", type: "string", default: "", description: "The one line the chip shows, in --fg, sized as .gz-badge sets its text (sm on a 1.4 line)." },
     { name: "variant", type: '"default" | "reward" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "outline"', default: '"default"', description: "The face and label colour of the chip, the rule's own --face and --fg. Default is the reward colour, and reward names it on its own (.gz-badge--reward); outline is the plain surface face with no shadow in plastic." },
     { name: "bounce", type: "boolean", default: "false", description: ".gz-badge--bounce: the chip bobs gently on gz-bob to draw the eye. Use one at a time, as the 2D docs say." },

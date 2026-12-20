@@ -42,7 +42,8 @@ import { SpatialProvider, SpatialA11yMirror, SpatialRadioGroup, SpatialRadioGrou
     { name: "SpatialRadioGroup: material / position / rotation / scale / id / children", type: "", default: "", description: "As every Spatial control takes them. Children are SpatialRadioGroupItem elements; the group places them." },
     { name: "SpatialRadioGroupItem: value", type: "string", default: "required", description: "What the option is worth to the group." },
     { name: "SpatialRadioGroupItem: label", type: "string", default: "required", description: "The accessible name of the option: a radio shows no text of its own." },
-    { name: "SpatialRadioGroupItem: disabled / size / sound", type: "boolean / number / boolean", default: "false / 0.105 / true", description: "Disables this option alone; its physical side (the 28px of .gz-radio); GoozzSound cues." },
+    { name: "SpatialRadioGroupItem: disabled / side / sound", type: "boolean / number / boolean", default: "false / 0.105 / true", description: "Disables this option alone; its physical side (the 28px of .gz-radio); GoozzSound cues." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Built from the same numbers as the 2D `.gz-radio`: a 28px circle with the well shadows inside a `--gz-border-thick` outline, 12px apart. The chosen one holds the 16px success jewel, lifted 1px on 2px of outline, which arrives with the kit's `gz-jelly`.",

@@ -60,7 +60,7 @@ export async function measure(host: HTMLElement) {
       for (const count of [1000, 10000, 100000]) {
         const data = Array.from({ length: count }, (_, id) => ({ id, name: "Order " + id }));
         const begin = performance.now();
-        flushSync(() => root.render(<DataTable key={count} label="Orders" data={data}
+        flushSync(() => root.render(<DataTable key={count} aria-label="Orders" data={data}
           columns={[{accessorKey:"id"}, {accessorKey:"name"}]} virtualRowHeight={52}
           maxHeight={520} pageSizes={[count, 20]} />));
         const viewport = host.querySelector<HTMLElement>(".gz-dt__scroll")!;

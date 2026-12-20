@@ -143,8 +143,8 @@ export type SpatialInventoryProps = {
   /** Tile size in px (--slot). Default 64, the rule's own. */
   slotSize?: number;
   /** The slot that wears .gz-slot[data-selected] (controlled). */
-  selected?: number | null;
-  defaultSelected?: number | null;
+  selectedIndex?: number | null;
+  defaultSelectedIndex?: number | null;
   /** Pressing a slot — pointer, touch, controller ray or the mirror — hands the slot and what it holds back. */
   onSelect?: (item: SpatialInventoryItem | null, index: number) => void;
   /**
@@ -190,6 +190,8 @@ export type SpatialInventoryProps = {
   scale?: number;
   /** Width of the board, in design px. Default: what the columns the tiles fill need, at --slot. */
   width?: number;
+  /** The board's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** The rule's own outer shadows, resolved through `reads` (color-mix and all), as SpatialCast takes one. */
@@ -497,6 +499,7 @@ function InventoryTile({
  * calc(--gz-radius-md + 4px).
  */
 function SpatialInventory({
+  ref,
   id,
   items,
   defaultItems,
@@ -505,8 +508,8 @@ function SpatialInventory({
   lockedFrom,
   columns,
   slotSize = INVENTORY.slot,
-  selected: selectedProp,
-  defaultSelected = null,
+  selectedIndex: selectedProp,
+  defaultSelectedIndex = null,
   onSelect,
   movable = true,
   stacking = true,
@@ -561,7 +564,7 @@ function SpatialInventory({
   const visible = React.useMemo(() => inventoryVisible(padded, category, query, tabTable), [padded, category, query, tabTable]);
   const filtering = category !== "__all" || query !== "";
   const canDrag = movable && !filtering;
-  const [innerSelected, setInnerSelected] = React.useState<number | null>(defaultSelected);
+  const [innerSelected, setInnerSelected] = React.useState<number | null>(defaultSelectedIndex);
   const selected = selectedProp !== undefined ? selectedProp : innerSelected;
   const select = (index: number) => {
     if (selectedProp === undefined) setInnerSelected(index);
@@ -674,6 +677,7 @@ function SpatialInventory({
   // ---- moving items: what the pointer holds, and what the keyboard has picked up
 
   const boardRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => boardRef.current as THREE.Group, []);
   const scrollRef = React.useRef(0);
   /** The pointer's press that may become a drag: the tile it pressed, and where it pressed, in the grid's content. */
   const pressRef = React.useRef<{ index: number; pointerId: number; x: number; y: number } | null>(null);
@@ -1326,6 +1330,8 @@ export type SpatialInventoryToolsProps = {
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   scale?: number;
+  /** The tools' root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /**
@@ -1335,6 +1341,7 @@ export type SpatialInventoryToolsProps = {
  * back through onCategoryChange, onQueryChange and onSort.
  */
 function SpatialInventoryTools({
+  ref,
   id,
   width,
   categories,
@@ -1353,6 +1360,8 @@ function SpatialInventoryTools({
   scale = 1,
 }: SpatialInventoryToolsProps) {
   const groupId = id ?? `spatial-inventory-tools-${React.useId()}`;
+  const groupRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => groupRef.current as THREE.Group, []);
   const { tokens } = useGoozzSpatialTheme(material);
   const measureBase = useSpatialMeasure();
   const [innerCategory, setInnerCategory] = React.useState(defaultCategory);
@@ -1381,7 +1390,7 @@ function SpatialInventoryTools({
   const tabs = [{ id: "__all", label: allLabel, icon: undefined as React.ReactNode }, ...(categories ?? []).map((one) => ({ id: one.id, label: one.label, icon: one.icon }))];
   const placeholders = search != null ? (typeof search === "string" ? search : "Search items…") : null;
   return (
-    <group position={position} scale={scale} name={groupId}>
+    <group ref={groupRef} position={position} scale={scale} name={groupId}>
       <InventoryToolsRow
         groupId={groupId}
         layout={layout}

@@ -27,7 +27,7 @@ export default function Demo() {
       <BuffBar
         buffs={buffs}
         onExpire={(b) => { setBuffs((list) => list.filter((x) => x.id !== b.id)); setLog(`${typeof b.name === "string" ? b.name : b.id} wore off`); }}
-        onSelect={(b) => setLog(`Selected ${typeof b.name === "string" ? b.name : b.id}`)}
+        onActivate={(b) => setLog(`Selected ${typeof b.name === "string" ? b.name : b.id}`)}
         emptyText="No active effects."
       />
       <div className="flex flex-wrap gap-2">

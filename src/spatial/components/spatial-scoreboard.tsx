@@ -2,6 +2,8 @@
 // a compact score card, two names and two scores, the scores bumping when they change. The card is a raised card
 // face; its texts are SpatialText laid out inside it in design px, left to right, the scores centred in their block as
 // the 2D block centres them. Each score's bump is bumpScale of its own changedAt. A world piece: position, box, rotation.
+import * as React from "react";
+import type { Group } from "three";
 import { bumpScale } from "../moment-state";
 import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialChangedAt, useSpatialMoment } from "../moment";
@@ -11,7 +13,7 @@ import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { SCOREBOARD, SCOREBOARD_TONE, scoreWidth } from "../scoreboard-state";
 
-export type ScoreboardSide = {
+export type SpatialScoreSide = {
   /** The team or player name. Shown in capitals. */
   name: string;
   /** The score. */
@@ -23,8 +25,10 @@ export type ScoreboardSide = {
 };
 
 export type SpatialScoreboardProps = {
-  home: ScoreboardSide;
-  away: ScoreboardSide;
+  /** The scoreboard's root group: what a floating layer anchors to. */
+  ref?: React.Ref<Group>;
+  home: SpatialScoreSide;
+  away: SpatialScoreSide;
   /** Text between the two scores. Default "–". */
   separator?: string;
   /** Announce each change to screen readers as a polite live region. Live use only. Default false. */
@@ -40,7 +44,7 @@ export type SpatialScoreboardProps = {
   id?: string;
 };
 
-function SpatialScoreboard({ home, away, separator = "–", live = false, box, lift = 0, position = [0, 0, 0], rotation, scale, material, id }: SpatialScoreboardProps) {
+function SpatialScoreboard({ ref, home, away, separator = "–", live = false, box, lift = 0, position = [0, 0, 0], rotation, scale, material, id }: SpatialScoreboardProps) {
   const moment = useSpatialMoment();
   const { t, frame, reduced } = moment;
   const { tokens, px } = useGoozzSpatialTheme(material);
@@ -87,7 +91,7 @@ function SpatialScoreboard({ home, away, separator = "–", live = false, box, l
   const awayX = scoreLeft + scoreBlockW + rowGap;
 
   return (
-    <group position={at} rotation={rotation} scale={scale} name={id}>
+    <group ref={ref} position={at} rotation={rotation} scale={scale} name={id}>
       <SpatialSurface size={[faceW * px(1), faceH * px(1)]} tone="surface" finish="card" relief="raised" radius={tokens.radius.lg} material={material}>
         <SpatialText variant={nameStyle} tone={home.tone ?? SCOREBOARD_TONE.home} box={{ x: homeX, y: centreY }} align="left" material={material}>
           {homeName}

@@ -48,6 +48,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@goozz-ui/u
     { name: "rarities", type: "Record<string, { label, color }>", default: "game-core's five", description: "What each rarity is called and what colour it is: the gem, the inner ring and the accessible name read their rules through --rarity." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the raised faces on their outline walls, the panels' solid drops. Liquid Glass: the faces are glass slabs at the shares the rule mixes, the panels frost over, and the soft drops are cast behind — no backdrop blur, which a 3D scene has nothing to blur." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the card stands, turned and sized." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "Every length of the front is a cqw of the card's own width, read with withContainer against the width the `size` prop gives — the rule's own words (3.4cqw of padding, 2cqw of gap, 6.8cqw of name, all of it), never numbers retyped. That is what makes one width scale the whole card, as the 2D container units do.",

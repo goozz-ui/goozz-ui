@@ -150,9 +150,9 @@ test("the value fills the bar as the 2D component fills it", () => {
     "const pct = Math.min(100, Math.max(0, ((value ?? 0) / max) * 100));",
     "data-complete={!pending && pct >= 100 ? true : undefined}",
     "data-pending={pending || undefined}",
-    "data-error={error || undefined}",
+    "data-error={hasError || undefined}",
     "aria-busy={pending || undefined}",
-    "aria-invalid={error || undefined}",
+    "aria-invalid={hasError || undefined}",
     "value={pending ? null : value == null ? value : Math.min(max, Math.max(0, value))}",
     "style={pending ? undefined : { transform: `translateX(-${100 - pct}%)` }}",
   ]) {
@@ -299,7 +299,7 @@ test("to assistive technology the bar is a progressbar: its value, its range, an
   // A progressbar is read, not worked: it takes no tab stop and no key.
   const node = mirror.slice(mirror.indexOf('if (m.kind === "progress") {'), mirror.indexOf('if (m.kind === "gauge") {'));
   assert.ok(!node.includes("tabIndex") && !node.includes("onKeyDown"), "nothing focuses the bar or changes it by key");
-  assert.ok(spatial.includes('kind: "progress", label, value: state.now, min: 0, max, pending, invalid: error'), "the bar registers itself with what the state read");
+  assert.ok(spatial.includes('kind: "progress", label, value: state.now, min: 0, max, pending, invalid: Boolean(error)'), "the bar registers itself with what the state read");
   // The page says where the bar stands among the pages of its section, as the 2D one does.
   const entry = source("../src/docs/entries/spatial-progress.ts");
   assert.ok(entry.includes('section: "Feedback"'), "progress is a Feedback page, as in the 2D sidebar");

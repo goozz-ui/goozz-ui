@@ -33,6 +33,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCharacterPortrait } from "@g
     { name: "label", type: "string", default: "", description: "Accessible name. Without it the portrait is decorative and not on the mirror." },
     { name: "id / material", type: "string / \"plastic\" | \"glass\"", default: "auto / inherits", description: "Stable id for the mirror; plastic or Liquid Glass." },
     { name: "position / rotation / scale / box / lift", type: "", default: "", description: "Placement, as every Spatial piece: in metres, or centred on a box of a board in design px." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
   ],
   notes: [
     "The face is the 2D component's own svg (200 by 200), drawn through SpatialIcon, so the moods, the toppers and the colours are the 2D art. The badge is the rule's: padding 6% of the side, a border of 1.5 times the thick border, a round face in the surface colour.",

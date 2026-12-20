@@ -41,14 +41,12 @@ type GrowthTimerProps = Omit<React.ComponentProps<"div">, "children"> & {
   size?: "sm" | "md" | "lg";
   /** Freezes the display at the moment it was paused. Push `endsAt` back by the paused time when you resume. */
   paused?: boolean;
-  /** What is growing, e.g. "Rice paddy". Also names the timer for screen readers. */
+  /** What is growing, e.g. "Rice paddy". Also names the timer for screen readers. Use `aria-label` when it is not a string. */
   label?: React.ReactNode;
-  /** Plain-text name for aria. Falls back to `label` when it is a string. */
-  ariaLabel?: string;
   /** A React node or an image URL, shown beside the label (bar, chip) or in the ring while running. */
   icon?: React.ReactNode;
   /** Custom text for the time. Default "4:32", or "2h 5m" over a day. Not used when done: that shows "Ready!". */
-  format?: (msLeft: number) => React.ReactNode;
+  formatTime?: (msLeft: number) => React.ReactNode;
   /** Called once when the timer reaches 0 while shown. Not called for a timer that was already over when it first appeared. */
   onComplete?: () => void;
   /** Offers to finish early for a price. Hidden when done. The button does nothing while `wallet` cannot cover the cost. */
@@ -76,7 +74,7 @@ function Ring({ progress, done, children }: { progress: number; done: boolean; c
 
 /** Progress and countdown for crops, crafting and building: ring, bar or chip, with an optional paid speed-up. */
 function GrowthTimer({
-  startedAt, endsAt, variant = "ring", size = "md", paused = false, label, ariaLabel, icon, format, onComplete, speedUp, onSpeedUp,
+  startedAt, endsAt, variant = "ring", size = "md", paused = false, label, "aria-label": ariaLabel, icon, formatTime, onComplete, speedUp, onSpeedUp,
   wallet, currencies = DEFAULT_CURRENCIES, labels: labelsProp, className, ...props
 }: GrowthTimerProps) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
@@ -102,7 +100,7 @@ function GrowthTimer({
   const justDone = popped === endsAt;
 
   const plain = ariaLabel ?? (typeof label === "string" ? label : undefined);
-  const timeText = done ? L.ready : format ? format(left) : formatDuration(left, "clock");
+  const timeText = done ? L.ready : formatTime ? formatTime(left) : formatDuration(left, "clock");
   const spoken = done ? L.ready : fill(paused ? L.paused : L.timeLeft, { time: formatDuration(left, "short") });
   const short = speedUp && wallet !== undefined && !canAfford(speedUp.cost, wallet);
   const costLabel = speedUp ? priceLabel(speedUp.cost, currencies) : "";

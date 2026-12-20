@@ -7,6 +7,7 @@
 // carries a label alone), with the states of the button it is; the dots of an ellipsis are aria-hidden, as
 // the 2D one is. The pager is a flat piece: it stands on the face it is laid on and casts no board of its own.
 import * as React from "react";
+import type { Group } from "three";
 import { SpatialButton } from "./spatial-button";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialGlyph } from "../glyph";
@@ -18,6 +19,8 @@ import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 
 export type SpatialPaginationProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** The accessible name of the pager. Default: "Pagination", as the 2D nav names itself. */
@@ -138,6 +141,7 @@ function PagerEllipsis({ box, material }: { box: SpatialBox; material?: GoozzSpa
  * on, a step to the page before and after, the kit's chevron and dots between them.
  */
 function SpatialPagination({
+  ref,
   id,
   label = "Pagination",
   page,
@@ -194,7 +198,7 @@ function SpatialPagination({
   );
 
   return (
-    <group position={at} rotation={rotation} scale={scale} name={pagerId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={at} rotation={rotation} scale={scale} name={pagerId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* The group stands round the pieces on the mirror: each is read inside it, without saying so. */}
         <SpatialGroupContext.Provider value={group}>

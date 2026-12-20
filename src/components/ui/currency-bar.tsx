@@ -61,7 +61,7 @@ type CurrencyBarProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Lay chips out in a row or a column. Default "horizontal". */
   orientation?: "horizontal" | "vertical";
   /** Makes each chip a button (e.g. to open the shop on that currency). Gets the currency id. */
-  onCurrencySelect?: (currencyId: string) => void;
+  onActivate?: (currencyId: string) => void;
   /** Override any built-in string (for translation). */
   labels?: Partial<CurrencyBarLabels>;
 };
@@ -198,7 +198,7 @@ function Chip({ id, currency, value, cap, compact, alert, instant, canAdd, onAdd
 /** The HUD wallet: a chip per currency with animated amounts, floating deltas, optional caps, "+" buttons and a "not enough" shake. */
 function CurrencyBar({
   wallet, currencies = DEFAULT_CURRENCIES, show, onAdd, addable, caps, highlight = null, onHighlightEnd,
-  compact = false, size = "md", orientation = "horizontal", onCurrencySelect, labels: labelsProp, className, ...props
+  compact = false, size = "md", orientation = "horizontal", onActivate, labels: labelsProp, className, ...props
 }: CurrencyBarProps) {
   const labels = { ...DEFAULT_LABELS, ...labelsProp };
   const reduced = useReducedMotion();
@@ -236,7 +236,7 @@ function CurrencyBar({
           instant={reduced}
           canAdd={!!onAdd && (!addable || addable.includes(id))}
           onAdd={onAdd}
-          onSelect={onCurrencySelect}
+          onSelect={onActivate}
           labels={labels}
         />
       ))}

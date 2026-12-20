@@ -21,6 +21,8 @@ import { useSpatialTween } from "../use-motion";
 
 export type SpatialGaugeProps = {
   id?: string;
+  /** The gauge's root group. */
+  ref?: React.Ref<THREE.Group>;
   label: string;
   value: number;
   min?: number;
@@ -154,6 +156,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
  */
 function SpatialGauge({
   id,
+  ref,
   label,
   value,
   min = 0,
@@ -269,7 +272,7 @@ function SpatialGauge({
   const bladeThickness = px(tokens.border.frame);
 
   return (
-    <group position={position} rotation={rotation} name={gaugeId}>
+    <group ref={ref} position={position} rotation={rotation} name={gaugeId}>
       <SpatialSurface
         size={[drum * 2, drum * 2]}
         shape="circle"

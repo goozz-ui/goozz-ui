@@ -7,7 +7,7 @@ export const doc: ComponentDoc = {
     { id: "cut-in-demo", description: "Two cut-ins: PETAL BURST! from the left, then MOON DASH from the right with mirrored content. Replay runs both." },
     { id: "cut-in-scrub", title: "Scrub with a GoozzFrame", description: "Drag the slider to choose the time. Each position draws the same picture every time." },
   ],
-  usage: `import { CutIn } from "@/components/ui/cut-in"\nimport { CharacterPortrait } from "@/components/ui/character-portrait"\nimport { Badge } from "@/components/ui/badge"\n\n<div className="relative aspect-video overflow-hidden">\n  <CutIn\n    at={0.3}\n    title="PETAL BURST!"\n    badges={<Badge variant="secondary">COMBO ×1</Badge>}\n    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" label="Hero with a sprout" />}\n  />\n</div>\n\n<CutIn at={1.8} side="right" tone="info" title="MOON DASH" />`,
+  usage: `import { CutIn } from "@/components/ui/cut-in"\nimport { CharacterPortrait } from "@/components/ui/character-portrait"\nimport { Badge } from "@/components/ui/badge"\n\n<div className="relative aspect-video overflow-hidden">\n  <CutIn\n    at={0.3}\n    title="PETAL BURST!"\n    badges={<Badge variant="secondary">COMBO ×1</Badge>}\n    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" aria-label="Hero with a sprout" />}\n  />\n</div>\n\n<CutIn at={1.8} side="right" tone="info" title="MOON DASH" />`,
   props: [
     { name: "title", type: "ReactNode", default: "", description: "The big lettering, a DisplayText. It does not wrap, so keep it short." },
     { name: "badges", type: "ReactNode", default: "", description: "A row of Badge elements above the title." },

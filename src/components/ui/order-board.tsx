@@ -105,15 +105,13 @@ type OrderBoardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children"
   title?: React.ReactNode;
   /** Smallest note width in px; notes grow to fill the row. Default 260. */
   cardSize?: number;
-  /** Shown when there are no orders. */
-  emptyText?: React.ReactNode;
   /** Override built-in text for translation. */
   labels?: Partial<OrderBoardLabels>;
 };
 
 /** A board of delivery orders as pinned paper notes. */
 function OrderBoard<T = unknown>({
-  orders, have, currencies = DEFAULT_CURRENCIES, onDeliver, onDiscard, refreshAt, onRefresh, urgentBelow = 120_000, title, cardSize = 260, emptyText, labels: labelsProp, className, style, ...props
+  orders, have, currencies = DEFAULT_CURRENCIES, onDeliver, onDiscard, refreshAt, onRefresh, urgentBelow = 120_000, title, cardSize = 260, labels: labelsProp, className, style, ...props
 }: OrderBoardProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const timed = refreshAt != null || orders.some((o) => o.endsAt != null && (o.status ?? "open") === "open");
@@ -157,7 +155,7 @@ function OrderBoard<T = unknown>({
         </div>
       )}
       {orders.length === 0 ? (
-        <div className="gz-orders__empty" role="status">{emptyText ?? L.empty}</div>
+        <div className="gz-orders__empty" role="status">{L.empty}</div>
       ) : (
         <ul className="gz-orders__grid" aria-label={L.board}>
           {orders.map((o, i) => {
@@ -199,7 +197,7 @@ function OrderBoard<T = unknown>({
                     const short = got < it.qty;
                     return (
                       <li key={it.id} className="gz-orders__item" data-short={short || undefined} aria-label={`${it.name}, ${got} of ${it.qty}${short ? `, ${L.missing}` : ""}`}>
-                        <ItemSlot item={{ id: it.id, name: it.name, icon: it.icon }} size={44} tabIndex={-1} aria-hidden className="gz-orders__slot" />
+                        <ItemSlot item={{ id: it.id, name: it.name, icon: it.icon }} slotSize={44} tabIndex={-1} aria-hidden className="gz-orders__slot" />
                         <span className="gz-orders__item-name" aria-hidden>{it.name}</span>
                         <span className="gz-orders__item-count" aria-hidden><b>{got}</b>/{it.qty}</span>
                       </li>

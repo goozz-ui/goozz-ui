@@ -11,5 +11,5 @@ export const doc:ComponentDoc={
   usage:`import { SpatialDashboard } from "@goozz-ui/ui/spatial"
 
 <SpatialDashboard items={[{id:"pump",title:"Pump",metrics:[{label:"Pressure",value:"20 psi"}]}]} />`,
-  props:[{name:"items",type:"SpatialDashboardItem[]",description:"Stable ids, titles and labeled metrics."},{name:"columns",type:"number",description:"Panels per row."}]
+  props:[{name:"items",type:"SpatialDashboardItem[]",description:"Stable ids, titles and labeled metrics."},{name:"columns",type:"number",description:"Panels per row."},{name:"ref",type:"React.Ref<THREE.Group>",description:"SpatialRemoteCursor's root group. A SpatialLayer anchors to it."}]
 };

@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { GameIcon, ItemSlot, rarityLabel, rarityStyle, type GameItem, type RarityConfig } from "./game-core";
 import { ItemTooltip } from "./item-info";
 import { useOptionalGoozzSound } from "./sound";
+import { useControllable } from "@/lib/controllable";
 
 /* A bag of item slots. Works controlled (items + onItemsChange) or
    uncontrolled (defaultItems). Drag and drop works with mouse, pen and touch;
@@ -19,6 +20,13 @@ export type InventoryChange =
 export type InventoryCategory = { id: string; label: React.ReactNode; match?: (item: GameItem) => boolean; icon?: React.ReactNode };
 export type InventorySort = { id: string; label: string; compare: (a: GameItem, b: GameItem) => number };
 
+/** Every built-in string. */
+export type InventoryLabels = {
+  /** First category tab. Default "All". */
+  all: string;
+};
+export const DEFAULT_INVENTORY_LABELS: InventoryLabels = { all: "All" };
+
 type InventoryProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultValue"> & {
   /** Slot contents in order; null is an empty slot. Controlled. */
   items?: InventorySlots;
@@ -32,8 +40,9 @@ type InventoryProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultVal
   columns?: number;
   /** Tile size in px. Default 64. */
   slotSize?: number;
-  selected?: number | null;
-  defaultSelected?: number | null;
+  /** Slot index of the chosen slot (controlled). */
+  selectedIndex?: number | null;
+  defaultSelectedIndex?: number | null;
   onSelect?: (item: GameItem | null, index: number) => void;
   /** Double click or Enter on an item. */
   onActivate?: (item: GameItem, index: number) => void;
@@ -45,7 +54,8 @@ type InventoryProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultVal
   stacking?: boolean;
   /** Tabs to filter by category; an "All" tab is added first. */
   categories?: InventoryCategory[];
-  allLabel?: React.ReactNode;
+  /** Strings for the built-in text. */
+  labels?: Partial<InventoryLabels>;
   /** Show a search box (true) or set its placeholder. */
   search?: boolean | string;
   /** Sort buttons; sorting reorders the bag and emits a "sort" change. */
@@ -64,8 +74,6 @@ type InventoryProps = Omit<React.ComponentProps<"div">, "onSelect" | "defaultVal
   emptyText?: React.ReactNode;
   /** Extra controls at the right of the header. */
   headerEnd?: React.ReactNode;
-  /** Accessible name; defaults to the title or "Inventory". */
-  label?: string;
 };
 
 const keyOf = (i: GameItem) => i.stackKey ?? i.name;
@@ -90,16 +98,16 @@ function applyMove(items: InventorySlots, from: number, to: number, stacking: bo
 
 function Inventory({
   items: itemsProp, defaultItems, onItemsChange, slots, lockedFrom, columns, slotSize = 64,
-  selected: selectedProp, defaultSelected = null, onSelect, onActivate, canMove, movable = true, stacking = true,
-  categories, allLabel = "All", search, sorts, tooltip = true, formatValue, rarities, placeholder,
-  title, showCapacity, emptyText = "Nothing here", headerEnd, label, className, style, ...props
+  selectedIndex: selectedProp, defaultSelectedIndex, onSelect, onActivate, canMove, movable = true, stacking = true,
+  categories, labels: labelsProp, search, sorts, tooltip = true, formatValue, rarities, placeholder,
+  title, showCapacity, emptyText = "Nothing here", headerEnd, "aria-label": ariaLabel, className, style, ...props
 }: InventoryProps) {
   const [inner, setInner] = React.useState<InventorySlots>(() => defaultItems ?? []);
   const raw = itemsProp ?? inner;
   const total = Math.max(slots ?? 0, raw.length);
   const items = React.useMemo(() => Array.from({ length: total }, (_, i) => raw[i] ?? null), [raw, total]);
-  const [selInner, setSelInner] = React.useState<number | null>(defaultSelected);
-  const selected = selectedProp !== undefined ? selectedProp : selInner;
+  const L = { ...DEFAULT_INVENTORY_LABELS, ...labelsProp };
+  const [selected, setSelected] = useControllable<number | null>(selectedProp, defaultSelectedIndex ?? null);
   const [category, setCategory] = React.useState<string>("__all");
   const [query, setQuery] = React.useState("");
   const [focus, setFocus] = React.useState(0);
@@ -146,7 +154,7 @@ function Inventory({
     return true;
   };
   const select = (i: number) => {
-    if (selectedProp === undefined) setSelInner(i);
+    setSelected(i);
     onSelect?.(items[i] ?? null, i);
   };
   const focusSlot = (pos: number) => {
@@ -237,7 +245,7 @@ function Inventory({
   const used = items.filter(Boolean).length;
   const capacity = lockedFrom != null ? Math.min(lockedFrom, total) : total;
   const dragItem = drag ? items[drag.from] : null;
-  const name = label ?? (typeof title === "string" ? title : "Inventory");
+  const name = ariaLabel ?? (typeof title === "string" ? title : "Inventory");
 
   return (
     <TooltipProvider delayDuration={250}>
@@ -253,7 +261,7 @@ function Inventory({
           <div className="gz-inventory__tools">
             {categories?.length ? (
               <div className="gz-inventory__tabs" role="tablist" aria-label="Categories">
-                {[{ id: "__all", label: allLabel, icon: undefined as React.ReactNode }, ...categories].map((c) => (
+                {[{ id: "__all", label: L.all, icon: undefined as React.ReactNode }, ...categories].map((c) => (
                   <button key={c.id} type="button" role="tab" aria-selected={category === c.id} className="gz-inventory__tab" onClick={() => { setCategory(c.id); setFocus(0); }}>
                     {c.icon != null && <span className="gz-inventory__tab-icon">{c.icon}</span>}{c.label}
                   </button>

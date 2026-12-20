@@ -28,7 +28,7 @@ export default function SpatialSeasonCalendarDemo() {
         season="spring"
         year={2}
         events={EVENTS}
-        onSelectDay={(d, list) => setStatus(list.length ? `Day ${d}: ${list.map((e) => e.label).join(", ")}` : `Day ${d}: nothing planned`)}
+        onSelect={(d, list) => setStatus(list.length ? `Day ${d}: ${list.map((e) => e.label).join(", ")}` : `Day ${d}: nothing planned`)}
       />
       </MeasuredBoard>
     </SpatialDemoFrame>

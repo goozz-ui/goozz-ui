@@ -24,8 +24,8 @@ type Common = {
   className?: string;
   "aria-label"?: string;
 };
-type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day: Date | undefined) => void };
-type RangeProps = Common & { mode: "range"; selected?: DateRange; onSelect?: (range: DateRange) => void };
+type SingleProps = Common & { mode?: "single"; selected?: Date; defaultSelected?: Date; onSelect?: (day: Date | undefined) => void };
+type RangeProps = Common & { mode: "range"; selected?: DateRange; defaultSelected?: DateRange; onSelect?: (range: DateRange) => void };
 export type CalendarProps = SingleProps | RangeProps;
 
 const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -40,7 +40,9 @@ const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 function Calendar(props: CalendarProps) {
   const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale, className } = props;
   const today = React.useMemo(() => day0(new Date()), []);
-  const initial = monthProp ?? defaultMonth ?? (props.mode === "range" ? props.selected?.from : props.selected) ?? today;
+  const [picked, setPicked] = React.useState(props.defaultSelected);
+  const chosen = props.selected !== undefined ? props.selected : picked;
+  const initial = monthProp ?? defaultMonth ?? (props.mode === "range" ? (chosen as DateRange | undefined)?.from : chosen as Date | undefined) ?? today;
   const [monthState, setMonthState] = React.useState(() => new Date(initial.getFullYear(), initial.getMonth(), 1));
   const month = monthProp ? new Date(monthProp.getFullYear(), monthProp.getMonth(), 1) : monthState;
   const [focus, setFocus] = React.useState<Date>(() => day0(initial));
@@ -78,7 +80,7 @@ function Calendar(props: CalendarProps) {
   // keep the roving tab stop inside the shown month
   const tabDay = focus.getMonth() === month.getMonth() && focus.getFullYear() === month.getFullYear() ? focus : month;
 
-  const range = props.mode === "range" ? props.selected ?? {} : undefined;
+  const range = props.mode === "range" ? (chosen as DateRange | undefined) ?? {} : undefined;
   const previewTo = range?.from && !range.to ? hover : undefined;
   const inRange = (d: Date) => {
     if (!range?.from) return false;
@@ -92,12 +94,17 @@ function Calendar(props: CalendarProps) {
     if (disabled?.(d)) return;
     setFocus(d);
     if (props.mode === "range") {
-      const r = props.selected ?? {};
-      if (!r.from || r.to) props.onSelect?.({ from: d, to: undefined });
-      else if (same(d, r.from)) props.onSelect?.({ from: undefined, to: undefined });
-      else props.onSelect?.(d < r.from ? { from: d, to: r.from } : { from: r.from, to: d });
+      const r = (chosen as DateRange | undefined) ?? {};
+      let next: DateRange;
+      if (!r.from || r.to) next = { from: d, to: undefined };
+      else if (same(d, r.from)) next = { from: undefined, to: undefined };
+      else next = d < r.from ? { from: d, to: r.from } : { from: r.from, to: d };
+      if (props.selected === undefined) setPicked(next);
+      props.onSelect?.(next);
     } else {
-      props.onSelect?.(same(d, props.selected) ? undefined : d);
+      const next = same(d, chosen as Date | undefined) ? undefined : d;
+      if (props.selected === undefined) setPicked(next);
+      props.onSelect?.(next);
     }
     if (d.getMonth() !== month.getMonth()) setMonth(d);
   };
@@ -143,7 +150,7 @@ function Calendar(props: CalendarProps) {
               const isDisabled = disabled?.(d) ?? false;
               const isStart = range ? same(d, range.from) : false;
               const isEnd = range ? same(d, range.to ?? previewTo) : false;
-              const selected = range ? isStart || same(d, range.to) : same(d, props.selected as Date | undefined);
+              const selected = range ? isStart || same(d, range.to) : same(d, chosen as Date | undefined);
               return (
                 <div key={key(d)} role="gridcell" aria-selected={selected || inRange(d) || undefined} className="gz-calendar__cell" data-in-range={inRange(d) || undefined} data-range-start={(isStart && !!(range?.to ?? previewTo)) || undefined} data-range-end={(isEnd && !!range?.from && !same(range.from, range.to ?? previewTo)) || undefined}>
                   <button

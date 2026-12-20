@@ -127,7 +127,7 @@ test("the arithmetic of the notes: columns from the card's width, the rows, and 
 
 test("the Spatial part is the 2D board's props, on the kit's parts, with the mirror's list of notes; it holds no look of its own", () => {
   const part = source("../src/spatial/components/spatial-order-board.tsx");
-  for (const prop of ["orders", "have", "currencies", "onDeliver", "onDiscard", "refreshAt", "onRefresh", "urgentBelow", "title", "cardSize", "emptyText", "labels"]) {
+  for (const prop of ["orders", "have", "currencies", "onDeliver", "onDiscard", "refreshAt", "onRefresh", "urgentBelow", "title", "cardSize", "labels"]) {
     assert.ok(new RegExp(`\\b${prop}\\??:`).test(part), `SpatialOrderBoardProps has ${prop}`);
   }
   assert.ok(part.includes("<SpatialList") && part.includes("<SpatialScroller"), "every list is a SpatialList in a SpatialScroller");
@@ -140,7 +140,7 @@ test("the Spatial part is the 2D board's props, on the kit's parts, with the mir
 test("the board is framed by its position, rotation and scale (fitStage), and each discard is a labelled control", () => {
   const part = source("../src/spatial/components/spatial-order-board.tsx");
   assert.ok(/position\?: \[number, number, number\]/.test(part) && /scale\?: number/.test(part), "the board takes position and scale, as the inventory does");
-  assert.ok(part.includes("<group position={position} rotation={rotation} scale={scale}>"), "the outer group carries the frame's position, turn and scale");
+  assert.ok(part.includes("<group ref={ref} position={position} rotation={rotation} scale={scale}>"), "the outer group carries the frame's position, turn and scale");
   assert.ok(part.includes("const discard = useSpatialControl") || part.includes("useSpatialControl({ id, label, onPress })"), "a discard is a control with a name");
   assert.ok(part.includes("<DiscardControl id={`${id}-discard`} label={fillOrderText(labels.discard, { name })}"), "the discard carries its label, so the mirror and the lookups find it");
   assert.ok(/<SpatialText[^>]*box=\{\{ x: prizeX[^}]*\}\}/.test(part) && !/prizeX[^}]*height: prizeHeight/.test(part), "the prize's text has no height: it is centred on its line, not below it");

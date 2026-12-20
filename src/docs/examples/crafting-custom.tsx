@@ -13,9 +13,9 @@ export default function Demo() {
         have={START_HAVE}
         search={false}
         selectedId={id}
-        onSelectedChange={(r) => setId(r.id)}
+        onSelect={(r) => setId(r.id)}
         onCraft={(r: Recipe, qty) => setLast(`Fabriqué ${qty}× ${r.name}`)}
-        maxQty={5}
+        maxQuantity={5}
         labels={{
           recipes: "Recettes", all: "Tout", pick: "Choisir une recette", ingredients: "Ingrédients", makes: "Produit", time: "Durée", craft: "Fabriquer",
           craftQty: "Fabriquer ×{qty}", quantity: "Quantité", decrease: "Moins", increase: "Plus", ready: "Prêt", missing: "Ingrédients manquants", haveOf: "{have} sur {need}",

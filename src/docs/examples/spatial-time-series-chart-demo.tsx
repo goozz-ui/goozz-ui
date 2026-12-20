@@ -102,7 +102,7 @@ export default function SpatialTimeSeriesChartDemo() {
         position={stage.position}
         series={empty ? [] : series}
         selectedId={selectedId}
-        onSelectSeries={setSelectedId}
+        onSelect={setSelectedId}
         pending={pending}
         error={error}
         thresholds={error ? [] : [{ value: 8.5, label: "Limit 8.5 bar", tone: "danger" }]}

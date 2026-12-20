@@ -44,7 +44,7 @@ export default function SpatialCurrencyBarDemo() {
           add(id, id === "energy" ? 10 : 100);
           setStatus(`Added to ${CURRENCIES[id]?.label ?? id}`);
         }}
-        onCurrencySelect={(id) => setStatus(`Opened the shop on ${CURRENCIES[id]?.label ?? id}`)}
+        onActivate={(id) => setStatus(`Opened the shop on ${CURRENCIES[id]?.label ?? id}`)}
         highlight={highlight}
         onHighlightEnd={() => setHighlight(null)}
       />

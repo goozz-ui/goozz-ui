@@ -21,12 +21,12 @@ export default function CharacterPortraitToppers() {
             topper="sprout"
             hair="var(--gz-reward-wall)"
             size={112}
-            label="Hero with a sprout"
+            aria-label="Hero with a sprout"
           />
           <Badge variant="reward">Sprout hero</Badge>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <CharacterPortrait mood="focus" topper="ears" hair="var(--gz-outline)" size={112} framed label="Hero with ears" />
+          <CharacterPortrait mood="focus" topper="ears" hair="var(--gz-outline)" size={112} framed aria-label="Hero with ears" />
           <Badge variant="primary">Ears hero</Badge>
         </div>
       </div>

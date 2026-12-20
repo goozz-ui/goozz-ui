@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D leaderboard: a podium for the top three, rows for the rest, period tabs, rank changes, and load more.",
   card: {
     what: "The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.",
-    props: "entries, currentPlayerId, periods, period, onPeriodChange, formatScore, loading, hasMore, onLoadMore, onSelect, podium, title",
+    props: "entries, currentPlayerId, periods, period, onPeriodChange, formatScore, loading, hasMore, onLoadMore, onActivate, podium, title",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -26,7 +26,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@goozz-u
       periods={[{ id: "day", label: "Today" }, { id: "week", label: "Week" }]}
       period={period}
       onPeriodChange={setPeriod}
-      onSelect={(e) => inspect(e.id)}
+      onActivate={(e) => inspect(e.id)}
     />
   </Canvas>
   <SpatialA11yMirror />
@@ -40,16 +40,17 @@ import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@goozz-u
     { name: "formatScore", type: "(score) => string", default: "12,450", description: "Turns a score into its text." },
     { name: "loading / skeletonRows", type: "boolean / number", default: "false / 5", description: "Shows skeleton rows after the entries while they load." },
     { name: "hasMore / onLoadMore", type: "boolean / () => void", default: "", description: "The load-more button and what it does." },
-    { name: "onSelect", type: "(entry) => void", default: "", description: "Makes the rows and the podium steps buttons." },
+    { name: "onActivate", type: "(entry) => void", default: "", description: "Makes the rows and the podium steps buttons." },
     { name: "podium", type: "boolean", default: "true", description: "Show the top three on a podium." },
     { name: "title", type: "string", default: "", description: "The header above the board." },
     { name: "labels", type: "Partial<LeaderboardLabels>", default: "the 2D strings", description: "Overrides any built-in string: board, periods, you, loadMore, empty, row, up, down, same, loading." },
     { name: "id / material", type: "string / \"plastic\" | \"glass\"", default: "auto / inherits", description: "Stable id for SpatialA11yMirror; plastic or Liquid Glass." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "position / rotation / scale / box / lift", type: "", default: "", description: "Placement, as every Spatial piece: in metres, or centred on a box of a board in design px." },
   ],
   notes: [
     "The board is 360 design px wide and the podium steps are 150 px tall, the avatars 36 and 44 px: layout choices of the kit's demo, not rule values. The rank change is a glyph and its number (▲3, ▼2, –), spoken as \"up 3\", \"down 2\" or \"no change\".",
     "Not carried: the pinned row of a player who is out of the view (a `currentPlayer` that is not in `entries`), the scroll window of `maxHeight`, the arrow keys between the period tabs, and the rule's glass and hover depths of the rows.",
-    "On the SpatialA11yMirror the rows are a `list` named \"Leaderboard\" of listitems, each named \"1, Ada, 12,450\"; a row is a button when the board has `onSelect`.",
+    "On the SpatialA11yMirror the rows are a `list` named \"Leaderboard\" of listitems, each named \"1, Ada, 12,450\"; a row is a button when the board has `onActivate`.",
   ],
 };

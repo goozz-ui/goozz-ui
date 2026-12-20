@@ -8,9 +8,9 @@ export default function Demo(){
   const [messages,send]=useState([{name:"Sam",text:"Ready?"}]);
   if(done)return <MatchResult won stats={{Team:team,Score:12}} onContinue={()=>{finish(false);set(false)}}/>;
   return <div className="gz-stack">
-    <TeamSelector options={[{id:"blue",label:"Blue"},{id:"red",label:"Red"}]} selected={team} onChoose={choose}/>
+    <TeamSelector options={[{id:"blue",label:"Blue"},{id:"red",label:"Red"}]} selectedId={team} onSelect={choose}/>
     <PlayerLobby players={[{id:"1",name:"You",ready},{id:"2",name:"Sam",ready:true,ping:32}]} onStart={()=>finish(true)}/>
-    <ReadyCheck ready={ready} onChange={set}/>
+    <ReadyCheck ready={ready} onReadyChange={set}/>
     <GameChat messages={messages} onSend={text=>send([...messages,{name:"You",text}])}/>
   </div>
 }

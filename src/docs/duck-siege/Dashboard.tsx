@@ -81,7 +81,7 @@ export function Dashboard({ runs }: { runs: Run[] }) {
       </TabsContent>
       <TabsContent value="Runs">
         <DataTable
-          label="Run history"
+          aria-label="Run history"
           columns={["wave", "score", "kills", "time"].map((k) => ({
             accessorKey: k,
             header: k === "time" ? "Seconds" : k.toUpperCase(),

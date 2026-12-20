@@ -30,6 +30,7 @@ import { SpatialSkeleton, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "width / height", type: "number", default: "", description: "How wide and how tall the placeholder is, in scene units (meters). Size it like the content it stands for, as the 2D docs say." },
     { name: "radius", type: "number", default: "--gz-radius-md (12)", description: "The corners, in design px. The 2D demos round a whole placeholder with a class: give --gz-radius-full (999) for a disc." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic, or Liquid Glass: the clear fill with the rim, the white sheen sliding over it." },

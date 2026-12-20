@@ -30,7 +30,7 @@ test("paper: a disabled field fades", () => {
 });
 
 test("a disabled button keeps its shape and sinks toward the surface, in every material and palette", () => {
-  const rule = components.match(/\.gz-button:disabled:not\(\[data-loading="true"\]\):not\(\[data-pending="true"\]\),\s*[^{]*\{([^}]*)\}/);
+  const rule = components.match(/\.gz-button:disabled:not\(\[data-pending="true"\]\),\s*[^{]*\{([^}]*)\}/);
   assert.ok(rule);
   // The face is mostly the sunken surface (a trace of the variant), the text muted, no glow, no contrasting wall.
   assert.match(rule[1], /background: color-mix\(in srgb, var\(--face\) 16%, var\(--gz-surface-sunken\)\);/);

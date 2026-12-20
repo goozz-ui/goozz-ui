@@ -36,6 +36,7 @@ import { SpatialClock, SpatialProvider, SpatialScoreboard } from "@goozz-ui/ui/s
     { name: "live", type: "boolean", default: "false", description: "Announce each change to the mirror as a status. Live use only." },
     { name: "box / lift", type: "SpatialBox / number", default: "", description: "Where the card stands in the frame around it (design px), and how far it stands off the face under it. The card is as big as its content." },
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
+    { name: "ref", type: "React.Ref<THREE.Group>", default: "", description: "The component's root group. A SpatialLayer anchors to it." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Override surface material." },
     { name: "id", type: "string", default: "", description: "The name of the piece in the scene." },
   ],

@@ -136,7 +136,7 @@ const [selected, setSelected] = useState<number | null>(null)
     // change: { type: "move" | "merge" | "sort", from, to }
     game.send({ type: "bag/update", next, change })
   }}
-  selected={selected}
+  selectedIndex={selected}
   onSelect={(_, index) => setSelected(index)}
   onActivate={(item) => game.send({ type: "use", id: item.id })}   // double-click or Enter
 />
@@ -172,7 +172,7 @@ const world = {
 
 useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.name}\`))
 
-<MiniMap {...world} onOpen={() => setMapOpen(true)} />
+<MiniMap {...world} onActivate={() => setMapOpen(true)} />
 <GameMap {...world} search scale={{ perUnit: 0.5, unit: "m" }}
   onWaypointChange={setWaypoint}
   markerActions={(m) => <Button onClick={() => travel(m.id)}>Travel</Button>} />`} />
@@ -186,7 +186,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
       </p>
       <CodeBlock title="Store.tsx" code={`import { CurrencyBar, Shop, PurchaseDialog, spend } from "@goozz-ui/ui"
 
-<Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onSelect={setPicked}
+<Shop items={stock} wallet={wallet} categories={tabs} onBuy={setPicked} onActivate={setPicked}
   headerEnd={<CurrencyBar wallet={wallet} onAdd={() => setTab("gems")} highlight={short} />} />
 
 <PurchaseDialog

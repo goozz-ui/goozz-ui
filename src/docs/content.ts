@@ -127,13 +127,15 @@ export const components: ComponentDoc[] = [
       { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled keeps its shape and sinks toward the surface (muted text, no glow, no contrasting wall), so it is quieter than any enabled button on light and dark palettes." },
       { id: "button-sizes", title: "Sizes" },
       { id: "button-icon", title: "With an icon", description: "Any icon from `@goozz-ui/icons` sits beside the label at 1.15em and takes the text colour. Browse all of them in the [icons gallery](/docs/icons)." },
-      { id: "button-loading", title: "Loading", description: "`loading` shows a spinner, sets aria-busy and blocks clicks." },
+      { id: "button-loading", title: "Loading", description: "`pending` shows a spinner, sets aria-busy and blocks clicks." },
     ],
     usage: `import { Button } from "@/components/ui/button"\n\n<Button variant="reward">Claim reward</Button>`,
     props: [
-      { name: "variant", type: '"default" | "secondary" | "success" | "reward" | "outline" | "ghost" | "destructive"', default: '"default"', description: "Face and wall colours, from the active palette." },
-      { name: "size", type: '"default" | "sm" | "lg" | "icon" | "icon-sm"', default: '"default"', description: "Every size keeps a 44 px touch target or more." },
-      { name: "loading", type: "boolean", default: "false", description: "Spinner, aria-busy, disabled while true." },
+      { name: "variant", type: '"default" | "primary" | "secondary" | "success" | "reward" | "outline" | "ghost" | "destructive"', default: '"default"', description: "Face and wall colours, from the active palette. `primary` is the same face as `default`." },
+      { name: "size", type: '"default" | "md" | "sm" | "lg" | "icon" | "icon-sm"', default: '"default"', description: "Every size keeps a 44 px touch target or more. `md` is the same as `default`." },
+      { name: "pending", type: "boolean", default: "false", description: "Spinner, aria-busy, disabled while true." },
+      { name: "error", type: "boolean | string", default: "false", description: "Danger ring; a string is the tooltip." },
+      { name: "sound", type: "boolean", default: "true", description: "Press cue inside the sound provider." },
       { name: "asChild", type: "boolean", default: "false", description: "Render the child element (for example a link) with button styling." },
     ],
   },
@@ -182,6 +184,9 @@ export const components: ComponentDoc[] = [
       { name: "checked / defaultChecked", type: "boolean or indeterminate", description: "Use indeterminate for partially selected groups." },
       { name: "onCheckedChange", type: "(state) => void", description: "Handle both boolean and mixed states." },
       { name: "disabled", type: "boolean", description: "Prevent keyboard and pointer changes." },
+      { name: "pending", type: "boolean", description: "Block interaction during an update." },
+      { name: "error", type: "boolean or string", description: "Mark a failed update." },
+      { name: "sound", type: "boolean", description: "Enable feedback inside the sound provider." },
     ],
     description: "Ticks with a little jelly wobble and a stamped check mark.",
     examples: [{ id: "checkbox-demo" }],
@@ -237,7 +242,7 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
-    slug: "app-shell", title: "App Shell", file: "app-shell", dependencies: [],
+    slug: "app-shell", title: "App Shell", file: "app-shell", extraFiles: ["lib/controllable"], dependencies: [],
     description: "A responsive app frame with Sidebar, Workspace, SplitPane, Inspector and PropertyGrid. Change plots or resize the editor without losing edits.",
     examples: [{ id: "app-shell-demo" }],
     usage: `import { AppShell, Sidebar, Workspace, SplitPane, Inspector, PropertyGrid } from "@goozz-ui/ui"
@@ -250,17 +255,19 @@ export const components: ComponentDoc[] = [
   </SplitPane>
 </AppShell>`,
     props: [
-      { name: "AppShell · toolbar / sidebar", type: "ReactNode", description: "Header content and optional collapsible navigation. Set menuLabel to translate the toggle." },
+      { name: "AppShell · toolbar / sidebar", type: "ReactNode", description: "Header content and optional collapsible navigation." },
+      { name: "AppShell · sidebarOpen / defaultSidebarOpen / onSidebarOpenChange", type: "boolean / boolean / (open: boolean) => void", description: "Sidebar visibility. Controlled when sidebarOpen is given." },
+      { name: "AppShell · labels", type: "Partial<AppShellLabels>", default: '{ menu: "Navigation" }', description: "`menu` names the sidebar toggle button." },
       { name: "SplitPane · secondary", type: "ReactNode", description: "Second panel. Both panels stay mounted when they stack." },
-      { name: "defaultSize", type: "number", default: "60", description: "Primary panel percentage, bounded to 25–75." },
+      { name: "defaultSize / size", type: "number", default: "60", description: "Primary panel percentage, bounded to 25–75. `size` is controlled; pair it with onSizeChange." },
       { name: "storageKey", type: "string", description: "Optional local storage key for the committed width. Use one per workspace." },
       { name: "onSizeChange", type: "(percent: number) => void", description: "Reports width changes during resizing." },
-      { name: "resizeLabel", type: "string", default: "Resize panels", description: "Accessible separator name." },
+      { name: "SplitPane · labels", type: "Partial<SplitPaneLabels>", default: '{ resize: "Resize panels" }', description: "`resize` is the accessible name of the drag handle." },
     ],
     notes: ["Use Left and Right for two percentage points, Shift for ten, Home and End for bounds. Double-click resets the width. Navigation folds at 40rem and split panels stack at 32rem of their own container."],
   },
   {
-    slug: "dashboard", title: "Dashboard", file: "dashboard", dependencies: [],
+    slug: "dashboard", title: "Dashboard", file: "dashboard", extraFiles: ["lib/controllable"], dependencies: [],
     description: "Responsive metric cards, a horizontal bar chart, notifications, onboarding and empty states. The host owns data and actions.",
     examples: [{ id: "dashboard-demo" }],
     usage: `import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboarding } from "@goozz-ui/ui"
@@ -271,14 +278,14 @@ export const components: ComponentDoc[] = [
 </Dashboard>`,
     props: [
       { name: "MetricCard", type: "label, value, art?, children?", description: "Display a value with optional decorative artwork and supporting details." },
-      { name: "Chart · data", type: "{ label: string, value: number }[]", description: "Finite values share a zero baseline. Supply label, optional formatValue and empty content." },
-      { name: "NotificationCenter · items", type: "{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]", description: "Provide a section label. Translate unreadLabel and empty as needed." },
-      { name: "Onboarding · steps", type: "{ title: string, content: ReactNode }[]", description: "Provide onFinish and optional backLabel, nextLabel and finishLabel. No steps renders nothing." },
+      { name: "Chart · data", type: "{ label: string, value: number }[]", description: "Finite values share a zero baseline. Supply label, optional formatValue and emptyText." },
+      { name: "NotificationCenter · items", type: "{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]", description: "Provide a section label. Translate with labels.unread and emptyText." },
+      { name: "Onboarding · steps", type: "{ title: string, content: ReactNode }[]", description: "Provide onFinish. labels sets back, next and finish; step, defaultStep and onStepChange control the shown step. No steps renders nothing." },
     ],
     notes: ["EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry."],
   },
   {
-    slug: "command-palette", title: "Command Palette", file: "command-palette", dependencies: [],
+    slug: "command-palette", title: "Command Palette", file: "command-palette", extraFiles: ["lib/controllable"], dependencies: [],
     description: "Search local commands by label and keywords, including Vietnamese text without accents. Try don hang in the example.",
     examples: [{ id: "command-palette-demo" }],
     usage: `import { Button, CommandPalette } from "@goozz-ui/ui"
@@ -288,9 +295,9 @@ export const components: ComponentDoc[] = [
 ]} />`,
     props: [
       { name: "commands", type: "PaletteCommand[]", description: "Each action has a unique id, label, optional keywords and icon, and an onSelect callback." },
-      { name: "trigger", type: "ReactElement", description: "Focusable trigger that accepts a ref." },
-      { name: "open / onOpenChange", type: "boolean / (open: boolean) => void", description: "Optional controlled dialog state for host shortcuts." },
-      { name: "title / placeholder / empty", type: "string / string / ReactNode", description: "Customize the dialog heading, input label and empty result." },
+      { name: "trigger", type: "ReactElement", description: "Optional focusable trigger that accepts a ref." },
+      { name: "open / defaultOpen / onOpenChange", type: "boolean / boolean / (open: boolean) => void", description: "Controlled when open is given; defaultOpen starts it open. Use for host shortcuts." },
+      { name: "title / placeholder / emptyText", type: "string / string / ReactNode", description: "Customize the dialog heading, input label and empty result." },
     ],
     notes: ["Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut."],
   },
@@ -371,8 +378,10 @@ export const components: ComponentDoc[] = [
     usage: `import { Progress } from "@/components/ui/progress"\n\n<Progress value={64} tone="success" />`,
     props: [
       { name: "value", type: "number", description: "Current value, 0 to max." },
-      { name: "tone", type: '"reward" | "success" | "primary"', default: '"reward"', description: "Fill colour." },
-      { name: "size", type: '"default" | "sm"', default: '"default"', description: "Small is 14 px tall." },
+      { name: "tone", type: '"reward" | "success" | "primary" | "danger"', default: '"reward"', description: "Fill colour. `danger` is what `error` sets." },
+      { name: "size", type: '"default" | "md" | "sm"', default: '"default"', description: "Small is 14 px tall. `md` is the same as `default`." },
+      { name: "pending", type: "boolean", default: "false", description: "Indeterminate pulse while awaiting telemetry or an async job." },
+      { name: "error", type: "boolean | string", default: "false", description: "Danger tone and rim. A string is the tooltip." },
     ],
   },
   {
@@ -380,7 +389,7 @@ export const components: ComponentDoc[] = [
     description: "Round token with a wall. Tilts on hover.",
     examples: [{ id: "avatar-demo" }],
     usage: `import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"`,
-    props: [{ name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 48 or 72 px." }],
+    props: [{ name: "size", type: '"sm" | "md" | "default" | "lg"', default: '"default"', description: "36, 48 or 72 px. `md` is the same as `default`." }],
   },
   {
     slug: "tooltip", title: "Tooltip", file: "tooltip", dependencies: ["radix-ui"],
@@ -429,7 +438,7 @@ export const components: ComponentDoc[] = [
     notes: ["For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head."],
   },
   {
-    slug: "data-table", title: "Data Table", file: "data-table", dependencies: ["@tanstack/react-table@^8.21.3"],
+    slug: "data-table", title: "Data Table", file: "data-table", extraFiles: ["lib/controllable"], dependencies: ["@tanstack/react-table@^8.21.3"],
     description: "A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.",
     examples: [
       { id: "data-table-demo", description: "Click a row (or press Enter) to open it; the breadcrumb leads back. Sort, search, filters and page are written to the URL (`?plots.sort=yield.desc`), so a view can be shared." },
@@ -445,7 +454,7 @@ const columns: ColumnDef<Plot>[] = [
 ]
 
 <DataTable
-  label="Plots"
+  aria-label="Plots"
   columns={columns}
   data={plots}
   pin={{ left: ["id"], right: ["actions"] }}
@@ -455,14 +464,18 @@ const columns: ColumnDef<Plot>[] = [
   bulkActions={(rows, clear) => <IconAction label="Harvest selected" onClick={clear}><RiceGlyph /></IconAction>}
 />`,
     props: [
-      { name: "label", type: "string", description: "Accessible name of the table; also used in the search label." },
+      { name: "aria-label", type: "string", description: "Accessible name of the table, e.g. \"Plots\"." },
+      { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Visible text: searchPlaceholder for the search field, error for the error state." },
       { name: "columns / data", type: "ColumnDef<T>[] / T[]", description: "TanStack Table v8 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
       { name: "pin", type: "{ left?: string[]; right?: string[] }", description: "Columns frozen to the edges (ID/name left, actions right). The middle scrolls." },
       { name: "facets", type: "{ column; title; options? }[]", description: "One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`." },
       { name: "bulkActions", type: "(rows, clear) => ReactNode", description: "Turns on selection; shown in a bar inside the board when rows are selected." },
       { name: "onRowClick", type: "(row: T) => void", description: "Opens the item. Clicks on controls inside the row are ignored; Enter works too." },
       { name: "urlKey", type: "string", description: "Mirror search, sort, filters, page and size in the query string under this prefix." },
-      { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message." },
+      { name: "status", type: '"ready" | "loading" | "error"', default: '"ready"', description: "With `labels.error`, `lastGood` and `onRetry` for errors; `emptyText` replaces the empty message." },
+      { name: "sorting / defaultSorting / onSortingChange", type: "SortingState / SortingState / (sorting) => void", default: "[]", description: "Sort state. Controlled when sorting is given; defaultSorting is the start, and the URL value wins over it." },
+      { name: "rowSelection / defaultRowSelection / onRowSelectionChange", type: "RowSelectionState / RowSelectionState / (selection) => void", default: "{}", description: "Selected rows by getRowId. Controlled when rowSelection is given." },
+      { name: "pagination / defaultPagination / onPaginationChange", type: "PaginationState / PaginationState / (pagination) => void", default: "first page", description: "Page and page size. Controlled when pagination is given; the URL value wins over defaultPagination." },
       { name: "pageSizes", type: "number[]", default: "[10, 20, 50]", description: "Choices in Rows per page; the first is the default." },
       { name: "resizable", type: "boolean", default: "false", description: "Show keyboard-accessible column width controls and a reset action. Set size and minSize on each column to fit its contents." },
       { name: "virtualRowHeight", type: "number", description: "Window a large page of fixed-height, read-only rows. Use 52px or more for default cells and numeric maxHeight. Avoid focusable content and wrapping. Selection and clickable rows disable windowing. Keep small page sizes available for assistive technology." },
@@ -490,7 +503,7 @@ const columns: ColumnDef<Plot>[] = [
     usage: `import { Calendar } from "@/components/ui/calendar"\n\nconst [day, setDay] = useState<Date>()\n<Calendar mode="single" selected={day} onSelect={setDay} />`,
     props: [
       { name: "mode", type: '"single" | "range"', default: '"single"', description: "One day, or a from–to range." },
-      { name: "selected", type: "Date | { from?: Date; to?: Date }", default: "", description: "The picked day or range (controlled)." },
+      { name: "selected / defaultSelected", type: "Date | { from?: Date; to?: Date }", default: "", description: "The picked day or range. Controlled when selected is given." },
       { name: "onSelect", type: "(value) => void", default: "", description: "Called with the new day (or undefined when unpicked), or the new range." },
       { name: "disabled", type: "(day: Date) => boolean", default: "", description: "Return true to disable a day, e.g. past days or Sundays." },
       { name: "marked", type: "Date[]", default: "", description: "Days that get a small dot: events, market days, harvests." },
@@ -556,6 +569,9 @@ const columns: ColumnDef<Plot>[] = [
       { name: "value / defaultValue", type: "string", description: "Choose a RadioGroupItem by value." },
       { name: "onValueChange", type: "(value: string) => void", description: "Handle selection by mouse or keyboard." },
       { name: "orientation", type: "horizontal or vertical", description: "Match arrow navigation to the visual layout." },
+      { name: "RadioGroupItem · pending", type: "boolean", description: "Block interaction during an update." },
+      { name: "RadioGroupItem · error", type: "boolean or string", description: "Mark a failed update." },
+      { name: "RadioGroupItem · sound", type: "boolean", description: "Enable feedback inside the sound provider." },
     ],
     description: "Marbles dropped into sunken cups. Works as plain rows or as choice cards.",
     examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.gz-radio-card`." }],
@@ -567,6 +583,9 @@ const columns: ColumnDef<Plot>[] = [
       { name: "type", type: "single or multiple", description: "Choose exclusive or independent selection." },
       { name: "value / defaultValue", type: "string or string[]", description: "Use an array in multiple mode." },
       { name: "onValueChange", type: "(value) => void", description: "Handle an empty selection when toggled off." },
+      { name: "Toggle · pending", type: "boolean", description: "Block interaction during an update." },
+      { name: "Toggle · error", type: "boolean or string", description: "Mark a failed update." },
+      { name: "Toggle · sound", type: "boolean", description: "Enable feedback inside the sound provider." },
     ],
     description: "A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.",
     examples: [{ id: "toggle-group-demo" }],
@@ -623,7 +642,7 @@ const columns: ColumnDef<Plot>[] = [
     usage: `import { Separator } from "@/components/ui/separator"`,
   },
   {
-    slug: "inventory", title: "Inventory", file: "inventory", extraFiles: ["game-core", "item-info", "tooltip", "button"], dependencies: ["radix-ui"],
+    slug: "inventory", title: "Inventory", file: "inventory", extraFiles: ["game-core", "item-info", "tooltip", "button", "lib/controllable"], dependencies: ["radix-ui"],
     description: "A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled.",
     examples: [
       { id: "inventory-demo", description: "Controlled bag with 24 slots (the last 6 locked), tabs, search and sort. The selected slot drives an `ItemInfo` next to it. Drag a stack of rice seeds onto the other stack to merge them." },
@@ -636,11 +655,12 @@ const columns: ColumnDef<Plot>[] = [
       { name: "slots", type: "number", default: "items.length", description: "Total slots; pads with empty ones." },
       { name: "lockedFrom", type: "number", default: "", description: "Slots from this index on are locked (bag upgrades)." },
       { name: "columns / slotSize", type: "number", default: "fill / 64", description: "Fixed column count and tile size in px." },
-      { name: "selected / defaultSelected / onSelect", type: "number | null", default: "", description: "Selected slot index, controlled or not." },
+      { name: "selectedIndex / defaultSelectedIndex / onSelect", type: "number | null / number | null / (item, index) => void", default: "", description: "Slot index. Controlled when selectedIndex is given." },
       { name: "onActivate", type: "(item, index) => void", default: "", description: "Double-click or Enter: use, equip or eat." },
       { name: "canMove", type: "(from, to, items) => boolean", default: "", description: "Return false to refuse a move, e.g. quest items or a full slot type." },
       { name: "movable / stacking", type: "boolean", default: "true", description: "Turn off moving, or merging of stacks with the same stackKey (or name) up to maxStack." },
       { name: "categories", type: "{ id, label, icon?, match? }[]", default: "", description: "Filter tabs. Items match on item.category unless you pass match. Moving pauses while filtered." },
+      { name: "labels", type: "Partial<InventoryLabels>", default: '{ all: "All" }', description: "`all` names the first category tab." },
       { name: "search / sorts", type: "boolean | string / { id, label, compare }[]", default: "", description: "A search box, and sort buttons that reorder the bag." },
       { name: "tooltip / formatValue / rarities", type: "boolean / fn / Record", default: "true", description: "Item tooltips, how values print, and custom rarity labels and colours." },
       { name: "title / showCapacity / headerEnd / placeholder / emptyText", type: "ReactNode", default: "", description: "Header, used/total count, extra controls, empty-slot content and the no-match text." },
@@ -666,6 +686,7 @@ const columns: ColumnDef<Plot>[] = [
       { name: "variant", type: '"card" | "compact" | "panel"', default: '"card"', description: "Card is 340px wide, compact suits tooltips, panel fills its container." },
       { name: "formatValue", type: "(value, item) => ReactNode", default: "\"{value} coins\"", description: "How the value prints; return null to hide it." },
       { name: "renderStats / children", type: "fn / ReactNode", default: "", description: "Replace the stats list, or add lore, set bonuses or requirements under it." },
+      { name: "ItemTooltip · side / disabled", type: "top | right | bottom | left / boolean", default: '"right" / false', description: "Tooltip side. disabled turns the tooltip off and renders the children as they are." },
     ],
   },
   {
@@ -681,13 +702,14 @@ const columns: ColumnDef<Plot>[] = [
       { name: "variant", type: '"full" | "compact"', default: '"full"', description: "Compact shows portrait, name, title, XP and bars only." },
       { name: "onEquipmentSelect / selectedEquipment", type: "(slot) => void / string", default: "", description: "Click on an equipment slot, and highlight one (e.g. where a selected item would go)." },
       { name: "bars[].tone", type: '"success" | "info" | "reward" | "primary" | "danger" | CSS colour', default: '"success"', description: "Bar colour." },
+      { name: "status[].tone", type: '"default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "danger"', default: '"default"', description: "Chip colour." },
       { name: "attributes[].bonus", type: "number", default: "", description: "Shown as +n in green or -n in red next to the value." },
       { name: "actions / children / renderPortrait", type: "ReactNode / fn", default: "", description: "Buttons under the card, extra sections, or your own portrait (a sprite, a 3D canvas)." },
       { name: "slotSize / tooltip / rarities", type: "number / boolean / Record", default: "56 / true", description: "Equipment tile size, item tooltips and custom rarities." },
     ],
   },
   {
-    slug: "gallery", title: "Gallery", file: "gallery", extraFiles: ["game-core", "dialog", "button"], dependencies: ["radix-ui"],
+    slug: "gallery", title: "Gallery", file: "gallery", extraFiles: ["game-core", "dialog", "button", "lib/controllable"], dependencies: ["radix-ui"],
     description: "A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.",
     examples: [
       { id: "gallery-demo", description: "Group tabs, search over found entries and a found/total bar. Arrow keys move between cards; in the big view, Prev and Next skip locked entries." },
@@ -697,16 +719,17 @@ const columns: ColumnDef<Plot>[] = [
     props: [
       { name: "entries", type: "GalleryEntry<T>[]", default: "", description: "{ id, name, label?, image?, rarity?, group?, unlocked?, caption?, description?, badge?, data? }." },
       { name: "groups / search", type: "{ id, label }[] / boolean | string", default: "", description: "Filter tabs and a search box (matches found entries)." },
-      { name: "showProgress / progressLabel", type: "boolean / ReactNode", default: 'true / "Found"', description: "The found/total bar." },
+      { name: "showProgress", type: "boolean", default: "true", description: "The found/total bar." },
       { name: "cardSize", type: "number", default: "132", description: "Minimum card width in px; cards grow to fill the row." },
       { name: "cardHeight / artScale", type: "number", default: "row height / 0.74", description: "Fixed card height in px (by default every card in a row matches the tallest), and art size as a share of the card width." },
-      { name: "lockedName / openLocked", type: "ReactNode / boolean", default: '"???" / false', description: "Name for locked entries, and whether they open." },
-      { name: "openId / onOpenChange", type: "string | null", default: "", description: "Control which entry is open." },
+      { name: "openLocked", type: "boolean", default: "false", description: "Whether locked entries open." },
+      { name: "labels", type: "Partial<GalleryLabels>", default: '{ all: "All", progress: "Found", locked: "???" }', description: "`all` names the first group tab, `progress` the found/total bar, `locked` the name of locked entries." },
+      { name: "openId / defaultOpenId / onOpenIdChange", type: "string | null / string | null / (id, entry) => void", default: "", description: "The open entry. Controlled when openId is given." },
       { name: "renderCard / renderDetail / detailActions", type: "(entry) => ReactNode", default: "", description: "Your own card inside, big-view body and buttons." },
     ],
   },
   {
-    slug: "item-card", title: "Item Card", file: "item-card", extraFiles: ["game-core"], dependencies: [],
+    slug: "item-card", title: "Item Card", file: "item-card", extraFiles: ["game-core", "lib/controllable"], dependencies: [],
     description: "Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder.",
     examples: [
       { id: "item-card-demo", description: "Pass a `CardData` object and you are done. Rare cards get a shimmer, epic and legendary get holo foil. Move the pointer over a card to tilt it." },
@@ -719,6 +742,7 @@ const columns: ColumnDef<Plot>[] = [
       { name: "card", type: "CardData<T>", default: "", description: "{ id, name, label?, art?, rarity?, element?, stat?, type?, abilities?, flavor?, footer?, foil?, badge?, data? }. `art` is a React node or an image URL." },
       { name: "size", type: '"sm" | "md" | "lg" | number', default: '"md"', description: "160, 240 or 320 px wide, or any width. Height follows the 5:7 card shape and everything inside scales with it. Never wider than its container." },
       { name: "onSelect / selected / disabled", type: "(card) => void / boolean", default: "", description: "With onSelect the card is a button (click, Enter, Space)." },
+      { name: "flipped / defaultFlipped / onFlippedChange", type: "boolean / boolean / (flipped: boolean) => void", default: "false", description: "Whether the card shows its back. Controlled when flipped is given." },
       { name: "flipped / defaultFlipped / onFlippedChange / flipOnClick", type: "boolean / fn", default: "false", description: "Show the back. flipOnClick turns the card on click instead of selecting it." },
       { name: "back", type: "ReactNode", default: "pattern", description: "Your own card back (logo, set art)." },
       { name: "tilt", type: "boolean", default: "true", description: "3D tilt and glare toward the pointer. Off under reduced motion." },
@@ -726,8 +750,8 @@ const columns: ColumnDef<Plot>[] = [
       { name: "card.foil", type: '"holo" | "shimmer" | "none"', default: "by rarity", description: "Holo for epic and legendary, shimmer for rare, none otherwise." },
       { name: "elements / rarities", type: "Record<string, { label, color, icon? }>", default: "DEFAULT_ELEMENTS / DEFAULT_RARITIES", description: "Your own element and rarity sets; colours are any CSS colour." },
       { name: "renderArt / renderAbility / renderFooter", type: "fn", default: "", description: "Replace parts of the front, e.g. a 3D canvas or animated sprite as the art." },
-      { name: "CardHand", type: "{ cards, size?, selectedId?, onSelect?, spread?, overlap?, disabledIds?, cardProps? }", default: "spread 24, overlap 0.45", description: "A fanned hand. `spread` is the total angle in degrees, `overlap` the share each card hides of the previous one." },
-      { name: "CardGrid", type: "{ cards, size?, selectedId?, onSelect?, ownedIds?, cardProps? }", default: "", description: "A responsive binder grid; cards not in ownedIds show as silhouettes." },
+      { name: "CardHand", type: "{ cards, size?, selectedId?, defaultSelectedId?, onSelect?, spread?, overlap?, disabledIds?, cardProps? }", default: "spread 24, overlap 0.45", description: "A fanned hand. `spread` is the total angle in degrees, `overlap` the share each card hides of the previous one." },
+      { name: "CardGrid", type: "{ cards, size?, selectedId?, defaultSelectedId?, onSelect?, ownedIds?, cardProps? }", default: "", description: "A responsive binder grid; cards not in ownedIds show as silhouettes." },
     ],
   },
   {
@@ -737,7 +761,7 @@ const columns: ColumnDef<Plot>[] = [
       { id: "game-map-demo", description: "Click a pin to open its place panel with your own buttons (Travel moves the player). Labels that would overlap hide and show on hover; pins close together become a numbered cluster. Right-click or long-press drops a waypoint; Explore lifts the clouds off a region." },
       { id: "minimap-demo", title: "MiniMap", description: "The minimap follows the player. Tracked places out of range show as arrows on the rim. `rotate` turns the map so the player faces up; click a minimap to open the full map." },
     ],
-    usage: `import { GameMap, MiniMap } from "@/components/ui/game-map"\n\nconst world = {\n  mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",\n  markers: [{ id: "market", x: 746, y: 466, label: "Market", kind: "shop", tracked: true }],\n  regions: [{ id: "hill", name: "Temple hill", points: [[880, 0], [1200, 0], [1200, 280]], discovered: false }],\n  kinds: { shop: { label: "Shops", icon: <CoinIcon />, color: "#7FC4E0" } },\n  player: { x: 520, y: 300, heading: 90 },\n}\n\n<MiniMap {...world} onOpen={() => setOpen(true)} />\n<GameMap {...world} search height={480} onMarkerSelect={(m) => console.log(m)} />`,
+    usage: `import { GameMap, MiniMap } from "@/components/ui/game-map"\n\nconst world = {\n  mapWidth: 1200, mapHeight: 800, background: "/maps/village.png",\n  markers: [{ id: "market", x: 746, y: 466, label: "Market", kind: "shop", tracked: true }],\n  regions: [{ id: "hill", name: "Temple hill", points: [[880, 0], [1200, 0], [1200, 280]], discovered: false }],\n  kinds: { shop: { label: "Shops", icon: <CoinIcon />, color: "#7FC4E0" } },\n  player: { x: 520, y: 300, heading: 90 },\n}\n\n<MiniMap {...world} onActivate={() => setOpen(true)} />\n<GameMap {...world} search height={480} onSelect={(m) => console.log(m)} />`,
     props: [
       { name: "mapWidth / mapHeight", type: "number", default: "", description: "Map size in your units. x runs 0..mapWidth to the right, y 0..mapHeight down." },
       { name: "background", type: "ReactNode | string", default: "", description: "An image URL, or an SVG, canvas or tile grid drawn at mapWidth × mapHeight." },
@@ -747,7 +771,7 @@ const columns: ColumnDef<Plot>[] = [
       { name: "GameMap: height", type: "number | string", default: "460", description: "Box height; width fills the container." },
       { name: "GameMap: view / defaultView / onViewChange", type: "{ x, y, zoom }", default: "player, fill", description: "Control the centre and zoom. Zoom 1 = one map unit per px." },
       { name: "GameMap: minZoom / maxZoom / labelZoom / focusZoom", type: "number", default: "fill / 4 / always / 1.8×fill", description: "Zoom limits (by default the map just fills the box), when labels appear, and the zoom used when flying to a place." },
-      { name: "GameMap: selectedId / onMarkerSelect", type: "string | null / (marker | null) => void", default: "", description: "The open place. The map moves so it is never under the panel; Escape, the close button, a click on the map or pulling the sheet down closes it." },
+      { name: "GameMap: selectedId / defaultSelectedId / onSelect", type: "string | null / string | null / (marker | null) => void", default: "", description: "The open place. Controlled when selectedId is given. The map moves so it is never under the panel; Escape, the close button, a click on the map or pulling the sheet down closes it." },
       { name: "GameMap: renderMarker / renderDetails / markerActions", type: "fn", default: "", description: "Your own pin, place panel body, or buttons in the default panel." },
       { name: "GameMap: cluster", type: "number", default: "34", description: "Pins closer than this many px merge into a numbered bubble; clicking it zooms in. 0 turns it off." },
       { name: "GameMap: onWaypointChange", type: "(point | null) => void", default: "", description: "Right-click or long-press on the map gives you a point to store as `waypoint`." },
@@ -757,7 +781,8 @@ const columns: ColumnDef<Plot>[] = [
       { name: "MiniMap: size / shape", type: 'number / "circle" | "square"', default: '168 / "circle"', description: "Box size in px and shape." },
       { name: "MiniMap: zoom / defaultZoom / onZoomChange", type: "number", default: "1", description: "Zoom level, with + and − buttons (zoomControls)." },
       { name: "MiniMap: rotate / compass / showRegion", type: "boolean", default: "false / true / true", description: "Heading-up map, the north marker, and the name of the region you are in." },
-      { name: "MiniMap: center / onOpen / children", type: "[x, y] / () => void / ReactNode", default: "player", description: "Centre (defaults to the player), click to open the full map, and overlays like a clock." },
+      { name: "MiniMap: center / onActivate / children", type: "[x, y] / () => void / ReactNode", default: "player", description: "Centre (defaults to the player), click to open the full map, and overlays like a clock." },
+      { name: "labels", type: "Partial<GameMapLabels>", default: '{ locked: "???" }', description: "`locked` is the name shown for regions under clouds." },
       { name: "regionAt / useRegionChange", type: "function / hook", default: "", description: "The region that contains a point, and a hook that calls you when the player moves into another region (e.g. to show \"Entering the Rice paddies\")." },
     ],
   },

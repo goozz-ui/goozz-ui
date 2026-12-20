@@ -59,7 +59,7 @@ export default function App(){
       </div>
       <details><summary>Keyboard and controller</summary>
         <p>Focus the play area. Use left, up and right for the three actions, or <KeyHint code={preset.keys.primary}/>, <KeyHint code={preset.keys.confirm}/> and <KeyHint code={preset.keys.secondary}/>. On Xbox use <ControllerHint layout="xbox" action="primary"/>, A and RT. Back pauses. Focus a mapping and press a new key to rebind it.</p>
-        <InputMapper keys={preset.keys} onChange={keys=>change({keys})}/>
+        <InputMapper keys={preset.keys} onKeysChange={keys=>change({keys})}/>
       </details>
       <Inline>{[["App.tsx",code],["game.css",css],["game.json",JSON.stringify(preset,null,2)]].map(([file,text])=>
         <Button asChild variant="outline" key={file}><a download={file} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(text)}><NavIcon name="Download"/>{file}</a></Button>)}</Inline>

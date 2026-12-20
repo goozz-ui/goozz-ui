@@ -81,9 +81,9 @@ test("the rows are parts the board lays out where each stands, and the select re
   // One export statement, the component first and the row parts after it.
   const exported = spatial.match(/^export \{ ([\w, ]+) \};$/m)[1].split(", ");
   assert.equal(exported[0], "SpatialDropdownMenu");
-  assert.deepEqual(exported.slice(1), ["SpatialMenuItem", "SpatialMenuCheckboxItem", "SpatialMenuRadioGroup", "SpatialMenuRadioItem", "SpatialMenuLabel", "SpatialMenuSeparator", "SpatialMenuSub", "SpatialMenuSearch"]);
+  assert.deepEqual(exported.slice(1), ["SpatialDropdownMenuItem", "SpatialMenuCheckboxItem", "SpatialMenuRadioGroup", "SpatialMenuRadioItem", "SpatialMenuLabel", "SpatialMenuSeparator", "SpatialMenuSub", "SpatialMenuSearch"]);
   // The board that lays the rows out is exported too, for the select, which is the same board on the same rows.
-  assert.ok(spatial.includes("export { MenuBoard };"), "MenuBoard is exported for the select");
+  assert.ok(spatial.includes("export { SpatialMenuBoard };"), "SpatialMenuBoard is exported for the select");
   // The board lays each row out in the box the list gives it, as a toggle group lays out its segments.
   assert.ok(spatial.includes("React.cloneElement(row, group ? { box, material, mirrorSet: place } : { box, material })"), "each row stands where its box says, and a radio group is handed its place in the set");
   // The 2D select is the same board on the same rows (.gz-menu--select is .gz-menu): it will import these parts.
@@ -155,7 +155,7 @@ test("a marked row is stamped in, as the rule's own animation plays", () => {
 test("a sub-menu is a board of the same parts standing beside its row, out of its board's window", () => {
   // The 2D kit has no sub-menu rule; the spatial one builds the sub on the same rows, from the same parts.
   assert.ok(spatial.includes('side="right"'), "beside its row, as the 2D sub-menu content stands");
-  assert.ok(spatial.includes("<MenuBoard rows={sub.rows}"), "built on the same rows");
+  assert.ok(spatial.includes("<SpatialMenuBoard rows={sub.rows}"), "built on the same rows");
   assert.ok(spatial.includes("board?.openSub(id)"), "opened when the row is chosen");
   assert.ok(spatial.includes("boardNow.current?.anchorSub(id, anchor.current)") && spatial.includes("}, [id]);"), "anchored to the row it opened from, once: the board object changes as a sub-menu opens, and the anchor is not dropped with it");
   assert.ok(spatial.includes("const at = chain.indexOf(id)"), "closed with the boards under it when its row is gone");
@@ -257,7 +257,7 @@ test("a radio set is one row part, as tall as its own rows, and lays them out wh
   // its search row and no other.
   const isRow = spatial.match(/function isMenuRow\(child: React\.ReactElement\): boolean \{[^]*?\n  \}/);
   assert.ok(isRow, "the board knows its row parts by a rule of its own");
-  for (const part of ["SpatialMenuItem", "SpatialMenuCheckboxItem", "SpatialMenuRadioItem", "SpatialMenuRadioGroup", "SpatialMenuLabel", "SpatialMenuSeparator", "SpatialMenuSub"]) {
+  for (const part of ["SpatialDropdownMenuItem", "SpatialMenuCheckboxItem", "SpatialMenuRadioItem", "SpatialMenuRadioGroup", "SpatialMenuLabel", "SpatialMenuSeparator", "SpatialMenuSub"]) {
     assert.ok(isRow[0].includes(`child.type === ${part}`), `${part} is a row part`);
   }
   // It is as tall as its own rows, each .gz-menu__item's 40px, and it lays them out itself: each in the box the set

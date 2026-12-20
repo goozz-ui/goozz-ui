@@ -5,6 +5,7 @@
 // list of listitems on the mirror; the filter is a toggle group. Not carried: the unlock toast (achievementToast), the
 // rarity colours of a badge's edge and badge, the hover and the pressed depths of a badge.
 import * as React from "react";
+import type { Group } from "three";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
@@ -54,8 +55,8 @@ export type SpatialAchievementsProps<T = unknown> = {
   /** Initial filter when uncontrolled. Default "all". */
   defaultFilter?: AchievementsSpatialFilter;
   onFilterChange?: (filter: AchievementsSpatialFilter) => void;
-  /** Hide the header (count, points and filter). Default false. */
-  hideHeader?: boolean;
+  /** Show the header (count, points and filter). Default true. */
+  showHeader?: boolean;
   /** Override built-in text for translation. */
   labels?: Partial<AchievementsSpatialLabels>;
   material?: GoozzSpatialMaterial;
@@ -66,6 +67,8 @@ export type SpatialAchievementsProps<T = unknown> = {
   box?: SpatialBox;
   /** How far the board stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
 };
 
 /** The board's width in design px and the grid's columns: layout choices of the kit's demo, the 2D grid fits its width. */
@@ -122,6 +125,7 @@ function BadgeAt<T>({
  */
 function SpatialAchievements<T = unknown>({
   id,
+  ref,
   achievements,
   onSelect,
   selectedId: selectedProp,
@@ -129,7 +133,7 @@ function SpatialAchievements<T = unknown>({
   filter: filterProp,
   defaultFilter = "all",
   onFilterChange,
-  hideHeader = false,
+  showHeader = true,
   labels: labelsProp,
   material,
   position = [0, 0, 0],
@@ -164,15 +168,15 @@ function SpatialAchievements<T = unknown>({
   for (let i = 0; i < shown.length; i += BOARD.columns) rows.push(shown.slice(i, i + BOARD.columns));
   const pad = tokens.space["3"];
   const countH = measure(countText(unlocked.length, achievements.length, L), "label").height;
-  const headH = hideHeader ? 0 : countH + pad + BOARD.meter + pad + 52;
+  const headH = showHeader ? countH + pad + BOARD.meter + pad + 52 : 0;
   const gridH = rows.length * (BOARD.badge + BOARD.gap);
   const detailH = BOARD.detail;
   const total2 = headH + (rows.length ? gridH : measure(L.empty, "small").height) + pad + detailH;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialSurface size={[width * px(1), total2 * px(1)]} finish="none" relief="flat" border={0} band={0} name={boardId} userData={{ spatialLabel: L.grid }}>
-        {!hideHeader && (
+        {showHeader && (
           <>
             <SpatialText variant="label" box={{ x: 0, y: 0, width, height: countH }}>{countText(unlocked.length, achievements.length, L)}</SpatialText>
             {total > 0 && <SpatialText variant="small" tone="muted" align="right" box={{ x: 0, y: 0, width, height: countH }}>{fill(L.points, { points })}</SpatialText>}

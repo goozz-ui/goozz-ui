@@ -4,6 +4,7 @@
 // the rule's padding. It is static: no press, no clock. Labelled, it is an image on the mirror; unlabelled, it is hidden,
 // as the 2D one is. Not carried: a string size (only design px), and the badge's glass float beyond the kit's own rim.
 import * as React from "react";
+import type { Group } from "three";
 import { CharacterPortrait, type CharacterPortraitProps } from "@/components/ui/character-portrait";
 import { useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
@@ -40,6 +41,8 @@ export type SpatialCharacterPortraitProps = {
   box?: SpatialBox;
   /** How far the portrait stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
 };
 
 /** The face of the portrait, as the 2D component draws it: the svg, through SpatialIcon. */
@@ -64,6 +67,7 @@ function PortraitNote({ id, label }: { id: string; label: string }) {
  */
 function SpatialCharacterPortrait({
   id,
+  ref,
   mood = "neutral",
   topper = "none",
   skin,
@@ -83,10 +87,10 @@ function SpatialCharacterPortrait({
   const generated = React.useId();
   const portraitId = id ?? `spatial-portrait-${generated}`;
   const placed = useSpatialPlacement(box, lift, position, px(1));
-  const props: CharacterPortraitProps = { mood, topper, skin, hair, topperColor, label };
+  const props: CharacterPortraitProps = { mood, topper, skin, hair, topperColor, "aria-label": label };
   const art = portraitArtSide(size, framed);
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       {framed ? (
         <SpatialSurface size={[size * px(1), size * px(1)]} shape="circle" tone="surface" material={material} finish="plain" relief="raised" border={0} band={0} radius={size / 2} name={portraitId} userData={{ spatialLabel: label }}>
           <PortraitFace side={art} props={props} />

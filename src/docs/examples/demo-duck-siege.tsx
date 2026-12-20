@@ -413,7 +413,7 @@ export default function DuckSiege() {
                   slots={8}
                   columns={4}
                   movable={false}
-                  selected={sel}
+                  selectedIndex={sel}
                   onSelect={(_, i) => select(i)}
                   onActivate={(_, i) => use(i)}
                 />

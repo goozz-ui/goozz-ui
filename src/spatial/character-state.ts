@@ -19,7 +19,7 @@ export type CharacterBarSpec = { id: string; label: string; value: number; max: 
 export type CharacterBarTone = "success" | "info" | "reward" | "primary" | "danger";
 
 /** One status chip: the 2D component's CharacterStatus, its tone a badge variant. */
-export type CharacterStatusSpec = { id: string; label: string; tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" };
+export type CharacterStatusSpec = { id: string; label: string; tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "danger" };
 
 /** One attribute tile: the 2D component's CharacterAttribute, its label and value already read as strings. */
 export type CharacterAttributeSpec = { id: string; label: string; value: string; icon?: boolean; bonus?: number };

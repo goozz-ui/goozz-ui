@@ -37,7 +37,8 @@ import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@goozz-
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
-    { name: "open", type: "boolean", default: "required", description: "Whether the reveal is shown." },
+    { name: "open", type: "boolean", default: "", description: "Whether the reveal is shown. Leave it out to let the reveal keep its own state from defaultOpen." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "The reveal's starting state when open is not set." },
     { name: "onOpenChange", type: "(open) => void", default: "", description: "Escape and a press outside ask to close." },
     { name: "variant", type: '"chest" | "level-up" | "generic"', default: '"generic"', description: "The hero at the top." },
     { name: "title", type: "string", default: "required", description: "The title. It names the dialog for a screen reader." },
@@ -47,7 +48,7 @@ import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@goozz-
     { name: "rewards", type: "RevealReward<T>[]", default: "required", description: "What was won: { id, icon?, name, amount?, rarity?, data? }." },
     { name: "rarities", type: "Record<string, { label, color }>", default: "the kit's five", description: "Rarity names and colours, for your own rarities." },
     { name: "onClaim", type: "() => void", default: "", description: "The Claim button was pressed. Close the reveal and grant the rewards here." },
-    { name: "secondaryAction", type: "{ label, onClick, disabled? }", default: "", description: "A second button beside Claim, e.g. Claim ×2 after an ad." },
+    { name: "secondaryAction", type: "{ label, onPress, disabled? }", default: "", description: "A second button beside Claim, e.g. Claim ×2 after an ad." },
     { name: "stagger", type: "number", default: "140", description: "Milliseconds between one reward's pop and the next." },
     { name: "showCloseButton", type: "boolean", default: "false", description: "Show the corner close button. Escape and an outside press always close." },
     { name: "labels", type: "Partial<RewardRevealLabels>", default: "the 2D strings", description: "Overrides any built-in string: rewards, received, claim, none." },

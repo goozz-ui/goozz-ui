@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "controllable",
+  "title": "Controllable",
+  "description": "Controlled-or-uncontrolled state hook: a value passed in wins, otherwise the component keeps its own default.",
+  "files": [
+    {
+      "path": "src/lib/controllable.ts",
+      "content": "import * as React from \"react\";\n\n/** Value held by the caller when `value` is given, by the component otherwise. `onChange` is called on every change. */\nexport function useControllable<V>(value: V | undefined, defaultValue: V, onChange?: (v: V) => void) {\n  const [inner, setInner] = React.useState(defaultValue);\n  const controlled = value !== undefined;\n  const current = controlled ? (value as V) : inner;\n  const set = React.useCallback((next: V) => {\n    if (!controlled) setInner(next);\n    onChange?.(next);\n  }, [controlled, onChange]);\n  return [current, set] as const;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -57,7 +57,7 @@ const DEFAULT_LABELS: LeaderboardLabels = {
 };
 const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
-type LeaderboardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children" | "onSelect" | "title"> & {
+type LeaderboardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children" | "title"> & {
   /** Entries with `rank` set. Order does not matter; they are sorted by rank. */
   entries: LeaderboardEntry<T>[];
   /** The player's id. Their row is highlighted, and pinned to the bottom when it is out of view. */
@@ -80,7 +80,7 @@ type LeaderboardProps<T = unknown> = Omit<React.ComponentProps<"div">, "children
   hasMore?: boolean;
   onLoadMore?: () => void;
   /** Makes rows and the podium buttons. Called with the entry that was pressed. */
-  onSelect?: (entry: LeaderboardEntry<T>) => void;
+  onActivate?: (entry: LeaderboardEntry<T>) => void;
   /** Show the top three on a podium. Default true. */
   podium?: boolean;
   /** Header text. */
@@ -110,7 +110,7 @@ function Face({ entry }: { entry: LeaderboardEntry<any> }) {
 
 /** A ranking with a podium, rows, a pinned current player, period tabs and load more. */
 function Leaderboard<T = unknown>({
-  entries, currentPlayerId, currentPlayer, periods, period, defaultPeriod, onPeriodChange, formatScore = defaultScore, loading, skeletonRows = 5, hasMore, onLoadMore, onSelect,
+  entries, currentPlayerId, currentPlayer, periods, period, defaultPeriod, onPeriodChange, formatScore = defaultScore, loading, skeletonRows = 5, hasMore, onLoadMore, onActivate,
   podium = true, title, maxHeight, labels: labelsProp, className, style, ...props
 }: LeaderboardProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
@@ -148,8 +148,8 @@ function Leaderboard<T = unknown>({
   const choose = (id: string) => { if (period === undefined) setInnerPeriod(id); onPeriodChange?.(id); };
 
   const text = (e: LeaderboardEntry<T>) => fill(L.row, { rank: e.rank, name: e.name, score: String(formatScore(e.score)).replace(/\s+/g, " ") });
-  const Tag = onSelect ? "button" : "div";
-  const pressProps = (e: LeaderboardEntry<T>) => (onSelect ? { type: "button" as const, onClick: () => onSelect(e) } : {});
+  const Tag = onActivate ? "button" : "div";
+  const pressProps = (e: LeaderboardEntry<T>) => (onActivate ? { type: "button" as const, onClick: () => onActivate(e) } : {});
 
   const row = (e: LeaderboardEntry<T>, opts?: { pin?: boolean }) => {
     const mine = e.id === meId;
@@ -160,8 +160,8 @@ function Leaderboard<T = unknown>({
         data-slot="leaderboard-row"
         data-mine={mine || undefined}
         data-pinned={opts?.pin || undefined}
-        data-interactive={onSelect ? "" : undefined}
-        aria-description={onSelect && labelsProp?.row ? text(e) : undefined}
+        data-interactive={onActivate ? "" : undefined}
+        aria-description={onActivate && labelsProp?.row ? text(e) : undefined}
         className="gz-ranks__row"
         {...pressProps(e)}
       >
@@ -205,7 +205,7 @@ function Leaderboard<T = unknown>({
               const mine = e.id === meId;
               return (
                 <li key={e.id} className="gz-ranks__spot" data-place={e.rank <= 3 ? e.rank : undefined} data-mine={mine || undefined} value={e.rank}>
-                  <Tag className="gz-ranks__step" data-interactive={onSelect ? "" : undefined} aria-description={onSelect && labelsProp?.row ? text(e) : undefined} {...pressProps(e)}>
+                  <Tag className="gz-ranks__step" data-interactive={onActivate ? "" : undefined} aria-description={onActivate && labelsProp?.row ? text(e) : undefined} {...pressProps(e)}>
                     <span className="gz-ranks__crown">{e.rank}</span>
                     <Face entry={e} />
                     <span className="gz-ranks__name">{e.name}{mine && <span className="gz-ranks__you">{L.you}</span>}</span>

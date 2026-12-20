@@ -53,7 +53,7 @@ test("the 2D component runs the same arithmetic: progress, time left, the paused
     "  const now = paused && pausedAt != null ? pausedAt : live;",
     "      <circle className=\"gz-timer__arc\" cx=\"22\" cy=\"22\" r=\"18\" pathLength=\"100\" strokeDasharray=\"100\" strokeDashoffset={100 - 100 * p} />",
     "    if (t && done && !t.wasDone && !t.fired) { t.fired = true; setPopped(endsAt); onCompleteRef.current?.(); }",
-    "  const timeText = done ? L.ready : format ? format(left) : formatDuration(left, \"clock\");",
+    "  const timeText = done ? L.ready : formatTime ? formatTime(left) : formatDuration(left, \"clock\");",
     "  ready: \"Ready!\", timeLeft: \"{time} left\", paused: \"{time} left, paused\", speedUp: \"Speed up\", announce: \"{label} is ready\",",
   ]) {
     assert.ok(timer.includes(line), `the 2D source has no line: ${line}`);

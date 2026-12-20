@@ -2,6 +2,7 @@ import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
 import { Button } from "./button";
 import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "./dialog";
 import { GameIcon } from "./game-core";
@@ -84,8 +85,9 @@ function useMedia(query: string) {
 }
 
 type GameMenuProps<T = unknown> = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Heading of the main view. Default "Paused". */
   title?: React.ReactNode;
   /** Small text under the title. */
@@ -113,9 +115,10 @@ type GameMenuProps<T = unknown> = {
 
 /** Pause menu with a data-driven settings screen, over a dimmed and blurred game. */
 function GameMenu<T = unknown>({
-  open, onOpenChange, title = "Paused", description, items, onAction, settings, values = {}, onValueChange, formatValue,
+  open: openProp, defaultOpen = false, onOpenChange, title = "Paused", description, items, onAction, settings, values = {}, onValueChange, formatValue,
   escapeToOpen = false, settingsId = "settings", settingsLayout = "auto", className, labels: labelsProp,
 }: GameMenuProps<T>) {
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const uid = React.useId();
   const [view, setView] = React.useState<"main" | "settings">("main");
@@ -135,11 +138,11 @@ function GameMenu<T = unknown>({
       if (e.key !== "Escape" || e.defaultPrevented) return;
       if (document.querySelector('[role="dialog"][data-state="open"], [role="menu"], [role="listbox"]')) return;
       e.preventDefault();
-      onOpenChange(true);
+      setOpen(true);
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [escapeToOpen, open, onOpenChange]);
+  }, [escapeToOpen, open, setOpen]);
 
   const hasSettings = !!settings?.length;
   const all = React.useMemo(
@@ -226,7 +229,7 @@ function GameMenu<T = unknown>({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <PortalTheme>{(theme) => (
         <DialogPortal>
           <DialogOverlay className="gz-gamemenu__overlay" />

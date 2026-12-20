@@ -38,7 +38,7 @@ export default function SpatialLeaderboardDemo() {
         onPeriodChange={(p) => { setPeriod(p); setStatus(`Showing ${p === "day" ? "today" : p === "week" ? "the week" : "all time"}`); }}
         hasMore={!more}
         onLoadMore={() => { setMore(true); setStatus("Loaded two more places"); }}
-        onSelect={(e) => setStatus(`Selected ${e.name}, rank ${e.rank}`)}
+        onActivate={(e) => setStatus(`Selected ${e.name}, rank ${e.rank}`)}
       />
       </MeasuredBoard>
     </SpatialDemoFrame>

@@ -9,7 +9,7 @@ export const doc: ComponentDoc = {
   short: "3D season calendar: the month grid of a season, with today, the past days, the festivals and birthdays marked, and the events of the day in a list.",
   card: {
     what: "The kit's season calendar in depth: a grid of the season's days, the marks of its events, and a list of the selected day's events.",
-    props: "day, season, year, daysInSeason, weekdays, startWeekday, events, selectedDay, defaultSelectedDay, onSelectDay, title, showList, labels",
+    props: "day, season, year, daysInSeason, weekdays, startWeekday, events, selectedDay, defaultSelectedDay, onSelect, title, showList, labels",
   },
   dependencies: ["three", "@react-three/fiber"],
   description:
@@ -20,11 +20,12 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@gooz
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
-    <SpatialSeasonCalendar day={12} season="spring" year={2} events={events} onSelectDay={(d, list) => show(d, list)} />
+    <SpatialSeasonCalendar day={12} season="spring" year={2} events={events} onSelect={(d, list) => show(d, list)} />
   </Canvas>
   <SpatialA11yMirror />
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "The calendar's root group. A SpatialLayer anchors to it." },
     { name: "day", type: "number", default: "required", description: "Today, 1 to daysInSeason. Earlier days are dimmed." },
     { name: "season", type: '"spring" | "summer" | "autumn" | "winter"', default: "", description: "The season: its glyph and, with the year, the default title." },
     { name: "year", type: "number", default: "", description: "Shown in the default title, as \"Spring, Year 2\"." },
@@ -34,7 +35,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSeasonCalendar } from "@gooz
     { name: "events", type: "SpatialCalendarEvent[]", default: "[]", description: "{ day, label, icon, kind, data }. The icon is a node or an image URL; kind \"festival\", \"birthday\" or \"market\" picks the colour, any other is other." },
     { name: "selectedDay", type: "number | null", default: "", description: "Controlled selected day." },
     { name: "defaultSelectedDay", type: "number | null", default: "today", description: "The selected day when uncontrolled." },
-    { name: "onSelectDay", type: "(day, events) => void", default: "", description: "Called when a day is pressed." },
+    { name: "onSelect", type: "(day, events) => void", default: "", description: "Called when a day is pressed." },
     { name: "title", type: "ReactNode", default: "the season and year", description: "The heading above the grid." },
     { name: "showList", type: "boolean", default: "true", description: "Show the list of the selected day's events under the grid." },
     { name: "labels", type: "Partial<SeasonCalendarLabels>", default: "the 2D strings", description: "calendar, day, today, empty, events." },

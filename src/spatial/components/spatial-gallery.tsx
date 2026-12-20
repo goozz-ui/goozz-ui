@@ -16,6 +16,7 @@
 // the rule in gallery-state.ts; the filter of the tabs and the search and the viewer's step are the 2D
 // arithmetic, held line for line.
 import * as React from "react";
+import type { Group } from "three";
 import type { RarityConfig } from "@/components/ui/game-core";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
@@ -86,13 +87,13 @@ export type SpatialGalleryProps = {
   entries: SpatialGalleryEntry[];
   /** Groups for the filter tabs; an "All" tab stands before them, as the 2D groups are. */
   groups?: GalleryGroup[];
-  /** The first tab's label. Default "All", the 2D allLabel is. */
+  /** The first tab's label. Default "All", the 2D labels.all is. */
   allLabel?: string;
   /** Show a search box (true) or set its placeholder. It looks in the found entries' plain names. */
   search?: boolean | string;
   /** Show the "found / total" progress bar. Default true, as the 2D showProgress is. */
   showProgress?: boolean;
-  /** The word before the count. Default "Found", the 2D progressLabel is. */
+  /** The word before the count. Default "Found", the 2D labels.progress is. */
   progressLabel?: string;
   /** The least width a column gives a card, in design px (--card). Default 132, the 2D cardSize is. */
   cardSize?: number;
@@ -100,7 +101,7 @@ export type SpatialGalleryProps = {
   cardHeight?: number;
   /** The art as a share of the card's inner width, 0–1. Default 0.74, the 2D artScale is. */
   artScale?: number;
-  /** The name shown for locked entries. Default "???", the 2D lockedName is. */
+  /** The name shown for locked entries. Default "???", the 2D labels.locked is. */
   lockedName?: string;
   /** Let the silhouettes open too. Default false, as the 2D openLocked is. */
   openLocked?: boolean;
@@ -109,13 +110,13 @@ export type SpatialGalleryProps = {
   /** The entry the viewer shows (controlled); null closes it. */
   openId?: string | null;
   defaultOpenId?: string | null;
-  /** Told when the viewer opens or closes, with the entry it stands on, as the 2D onOpenChange is. */
-  onOpenChange?: (id: string | null, entry: SpatialGalleryEntry | null) => void;
+  /** Told when the viewer opens or closes, with the entry it stands on, as the 2D onOpenIdChange is. */
+  onOpenIdChange?: (id: string | null, entry: SpatialGalleryEntry | null) => void;
   /** The muted line when nothing stands in the grid. Default "Nothing here yet", the 2D emptyText is. */
   emptyText?: string;
   /** The board's title, in the head with the progress beside it (.gz-gallery__head). */
   title?: string;
-  /** The accessible name of the board. Default the title, or "Gallery", as the 2D label is. */
+  /** The accessible name of the board. Default the title, or "Gallery", as the 2D aria-label is. */
   label?: string;
   /**
    * Height of the grid's window, in design px, when the board is given one shorter than its rows: the rows
@@ -136,6 +137,8 @@ export type SpatialGalleryProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  /** The board's root group. */
+  ref?: React.Ref<Group>;
 };
 
 /** The ink a rule's word names, read whole; what cannot be read is named, never guessed. */
@@ -251,7 +254,7 @@ function SpatialGallery({
   rarities,
   openId: openProp,
   defaultOpenId = null,
-  onOpenChange,
+  onOpenIdChange,
   emptyText = "Nothing here yet",
   title,
   label,
@@ -262,6 +265,7 @@ function SpatialGallery({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  ref,
 }: SpatialGalleryProps) {
   const controlId = id ?? `spatial-gallery-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
@@ -287,7 +291,7 @@ function SpatialGallery({
   const [innerOpen, setInnerOpen] = React.useState<string | null>(defaultOpenId);
   const setOpen = (next: string | null) => {
     if (openProp === undefined) setInnerOpen(next);
-    onOpenChange?.(next, next ? entries.find((entry) => entry.id === next) ?? null : null);
+    onOpenIdChange?.(next, next ? entries.find((entry) => entry.id === next) ?? null : null);
   };
   const openId = openProp !== undefined ? openProp : innerOpen;
   const openIdx = visible.findIndex((entry) => entry.id === openId);
@@ -379,7 +383,7 @@ function SpatialGallery({
 
   return (
     <SpatialMaterialContext.Provider value={inherited}>
-      <group position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: name }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: name }}>
         {glass && <SpatialCast size={size} radius={tokens.radius.lg} shadow={GALLERY_GLASS.boxShadow} />}
         <SpatialSurface
           size={size}

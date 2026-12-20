@@ -18,7 +18,7 @@ export function Revenue() {
     <Inline>{reports.map((r,i)=><Button key={r.quarter} size="sm" variant={quarter===i?"default":"outline"}
       aria-pressed={quarter===i} onClick={()=>{setQuarter(i);setMonth(null)}}>{r.quarter}</Button>)}</Inline>
     <span>Revenue · sample data</span>
-    <output style={{fontSize:"2rem"}}><MotionNumber value={data.reduce((sum,n)=>sum+n.value,0)} format={n=>"$"+Math.round(n)+",000"}/></output>
+    <output style={{fontSize:"2rem"}}><MotionNumber value={data.reduce((sum,n)=>sum+n.value,0)} formatValue={n=>"$"+Math.round(n)+",000"}/></output>
     <Chart label="Monthly revenue" data={data} formatValue={n=>"$"+n+"k"}/>
     <Inline aria-label="Revenue breakdown">{data.map((d,i)=>
       <Button key={d.label} size="sm" variant="outline" aria-pressed={month===i}
@@ -163,10 +163,10 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
       </select></Label>
     </Inline>
     <div ref={board} style={{minWidth:0}}>
-      <DataTable<Row> resizable={!narrow} key={revision+"-"+pageSize+"-"+view} label={t.title} getRowId={row=>"record:"+row.name}
+      <DataTable<Row> resizable={!narrow} key={revision+"-"+pageSize+"-"+view} aria-label={t.title} getRowId={row=>"record:"+row.name}
         pageSizes={[pageSize,pageSize*2,pageSize*5]} data={view==="ready"?visible:[]}
         status={view==="error"||view==="loading"?view:"ready"} onRetry={()=>setView("ready")}
-        searchPlaceholder="Search records" empty={<span>No records. <Button variant="outline" onClick={reveal}>Show records</Button></span>}
+        labels={{ searchPlaceholder: "Search records" }} emptyText={<span>No records. <Button variant="outline" onClick={reveal}>Show records</Button></span>}
         bulkActions={(selected,clear)=>{
           function update(done:boolean){
             const names=new Set(selected.map(row=>row.name));

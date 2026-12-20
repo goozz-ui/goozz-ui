@@ -60,7 +60,7 @@ export function useMotionLayout<T extends HTMLElement>(order: string) {
   return ref;
 }
 
-export function MotionNumber({value,format=n=>String(Math.round(n))}:{value:number;format?:(n:number)=>string}) {
+export function MotionNumber({value,formatValue=n=>String(Math.round(n))}:{value:number;formatValue?:(n:number)=>string}) {
   const ref=React.useRef<HTMLSpanElement>(null);
   const current=React.useRef(value);
   const reduced=useReducedMotion();
@@ -81,5 +81,5 @@ export function MotionNumber({value,format=n=>String(Math.round(n))}:{value:numb
     frame=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(frame);
   },[value,reduced]);
-  return <span ref={ref} role="img" aria-label={format(value)} style={{fontVariantNumeric:"tabular-nums"}}>{format(display)}</span>;
+  return <span ref={ref} role="img" aria-label={formatValue(value)} style={{fontVariantNumeric:"tabular-nums"}}>{formatValue(display)}</span>;
 }

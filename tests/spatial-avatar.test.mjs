@@ -38,7 +38,7 @@ test("the numbers are the ones .gz-avatar is drawn with", () => {
   assert.ok(plastic.declaration(".gz-avatar", "box-shadow").includes("0 4px 0 var(--gz-outline)"));
   assert.deepEqual([tokens.radius.full], [999]);
   // The 2D component names these sizes.
-  assert.ok(twoDee.includes('size?: "sm" | "default" | "lg"'), "the 2D avatar has the three sizes");
+  assert.ok(twoDee.includes('size?: "sm" | "md" | "default" | "lg"'), "the 2D avatar has the three sizes");
   assert.ok(twoDee.includes("gz-avatar--${size}"), "the 2D avatar names its size class");
 });
 

@@ -30,6 +30,7 @@ import { SpatialAvatar, SpatialProvider } from "@goozz-ui/ui/spatial"
   </Canvas>
 </SpatialProvider>`,
   props: [
+    { name: "ref", type: "React.Ref<Group>", default: "", description: "Forwarded to the root group." },
     { name: "src", type: "string", default: "", description: "The picture in the disc, fitted as the 2D img is (object-fit: cover). Left out, or until it loads or if it cannot be, the fallback shows." },
     { name: "fallback", type: "string", default: '"."', description: "The initials the fallback shows, in --gz-secondary-text over the rule's radial gem." },
     { name: "size", type: '"sm" | "default" | "lg"', default: '"default"', description: "36, 48 or 72 px, in a thin border for the small one, as .gz-avatar--sm and --lg write them." },

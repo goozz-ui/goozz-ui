@@ -25,7 +25,7 @@ export default function GardenStudio() {
   return (
     <AppShell
       aria-label="Garden studio"
-      menuLabel="Plots"
+      labels={{ menu: "Plots" }}
       toolbar={
         <>
           <strong>Garden studio</strong>

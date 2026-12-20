@@ -46,7 +46,7 @@ export default function SpatialDataTableDemo() {
         getRowId={(plot) => plot.id}
         facets={[{ column: "status", title: "Status" }]}
         searchPlaceholder="Search plots, statuses…"
-        initialSort={{ id: "yield", desc: true }}
+        defaultSorting={{ id: "yield", desc: true }}
         bulkActions={[
           { label: "Water selected", glyph: "drop", onPress: (rows) => setLine(`watered ${rows.length} plots`) },
           { label: "Harvest selected", glyph: "rice", onPress: (rows) => setLine(`harvested ${rows.length} plots`) },

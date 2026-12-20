@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
 
 const major = process.argv[2] ?? "19";
-assert.ok(["18", "19"].includes(major));
+assert.ok(major === "19");
 const cwd = mkdtempSync(join(tmpdir(), "goozz-consumer-"));
 const run = (cmd, args) => execFileSync(cmd, args, { cwd, stdio: "inherit" });
 try {
@@ -24,13 +24,13 @@ try {
   run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "./" + pack.filename,
     "react-hook-form@7", "@hookform/resolvers@5", "zod@4",
     ...["react", "react-dom", "@types/react", "@types/react-dom"].map(p => p + "@" + major),
-    ...(major === "19" ? ["three", "@types/three", "@react-three/fiber@9", "@react-three/xr@6"] : [])]);
+    "three", "@types/three", "@react-three/fiber@9", "@react-three/xr@6"]);
   const cli = join(cwd, "node_modules/@goozz-ui/ui/goozz.mjs");
-  run(process.execPath, [cli, "doctor", ...(major === "19" ? ["--spatial"] : [])]);
+  run(process.execPath, [cli, "doctor", "--spatial"]);
   for (const args of [["init"], ["add", "button"], ["upgrade"]]) run(process.execPath, [cli, ...args, "--dry-run"]);
   writeFileSync(join(cwd,"Access.tsx"),readFileSync("examples/business/Access.tsx"));
   const entries = ["", "/utils", "/paper", "/creative", ...modules.map(m => "/" + m)];
-  if (major === "19") entries.push("/spatial", "/creative/spatial");
+  entries.push("/spatial", "/creative/spatial");
   writeFileSync(join(cwd, "index.ts"), 'import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/paper.css";\nimport "@goozz-ui/ui/goozz.css";\n'+entries.map((m,i) => 'export * as M'+i+' from "@goozz-ui/ui'+m+'";').join("\n"));
   run(resolve("node_modules/.bin/tsc"), ["--noEmit", "--strict", "--moduleResolution", "bundler", "--module", "esnext", "--target", "es2022", "--resolveJsonModule", "--jsx", "react-jsx", "index.ts", "Access.tsx"]);
   console.log("Checked", entries.length, "entry points on React", major);

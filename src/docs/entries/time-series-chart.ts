@@ -25,8 +25,9 @@ import { SelectionProvider } from "@/components/ui/selection-core"
   props: [
     { name: "series", type: "TimeSeries[]", default: "", description: "{ id, label, unit?, tone?, area?, points: { t, value }[] }." },
     { name: "thresholds", type: "ChartThreshold[]", default: "", description: "Horizontal dashed reference lines ({ value, label?, tone? })." },
-    { name: "selectedId / onSelectSeries", type: "string | null / (id) => void", default: "from SelectionProvider", description: "Highlights the matching series and gently dims others." },
-    { name: "min / max / height", type: "number", default: "auto / 220", description: "Optional fixed Y bounds and plot height in px." },
+    { name: "selectedId / onSelect", type: "string | null / (id) => void", default: "from SelectionProvider", description: "Highlights the matching series and gently dims others." },
+    { name: "defaultSelectedId", type: "string | null", default: "null", description: "The selection when uncontrolled and no SelectionProvider holds one." },
+    { name: "min / max / height", type: "number / number / number | string", default: "auto / 220", description: "Optional fixed Y bounds and plot height: px for a number, any CSS length for a string." },
     { name: "pending / error / emptyText", type: "boolean / string | boolean / ReactNode", default: "false", description: "Honest loading, error and empty states inside the frame." },
   ],
 };

@@ -5,6 +5,7 @@
 // it is laid on, and casts no block of its own. Decorative, as the 2D one is by default: it takes no place on
 // the mirror.
 import * as React from "react";
+import type { Group } from "three";
 import { cssOuterShadows } from "../css";
 import { paintBackground } from "../gradient";
 import { SEPARATOR, SEPARATOR_GLASS, SEPARATOR_LENGTH, SEPARATOR_PLASTIC, type SeparatorOrientation } from "../separator-state";
@@ -15,6 +16,8 @@ import { useGoozzSpatialTheme } from "../theme";
 import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialSeparatorProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** .gz-separator[data-orientation]: the groove runs across, or down. */
   orientation?: SeparatorOrientation;
   /** How long the groove is, in scene units (meters): across for a horizontal one, down for a vertical one. Default: the max-w-sm (384px) the 2D demos give their block. `box` is then read instead when it is given. */
@@ -35,6 +38,7 @@ export type SpatialSeparatorProps = {
  * line of its box-shadow, or a strip of tinted glass under Liquid Glass.
  */
 function SpatialSeparator({
+  ref,
   orientation = "horizontal",
   length,
   material,
@@ -74,7 +78,7 @@ function SpatialSeparator({
   }, [lightWords, read]);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       {shadow && <SpatialCast size={size} shadow={shadow} />}
       <SpatialSurface size={size} material={material} finish="none" relief="flat" border={0} radius={0} animate={false} paint={paint} />
     </group>

@@ -1,6 +1,6 @@
 import * as React from "react";
 import {
-  LAYER_RULE, SpatialButton, SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuItem, SpatialMenuLabel, SpatialMenuRadioGroup,
+  LAYER_RULE, SpatialButton, SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialDropdownMenuItem, SpatialMenuLabel, SpatialMenuRadioGroup,
   SpatialMenuRadioItem, SpatialMenuSearch, SpatialMenuSeparator, SpatialMenuSub,
 } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
@@ -47,9 +47,9 @@ export default function SpatialDropdownMenuDemo() {
         <SpatialButton id="demo-menu-trigger" label="Menu" variant="primary" position={STAGE.trigger} scale={STAGE.scale} />
         <SpatialMenuSearch placeholder="Search actions…" emptyText="Nothing found" />
         <SpatialMenuLabel label="My village" />
-        <SpatialMenuItem label="Visit a friend" shortcut="V" keywords={["neighbour", "travel"]} onSelect={() => say("Visit a friend: chosen.")} />
-        <SpatialMenuItem label="Decorate" shortcut="D" keywords={["house", "furniture"]} onSelect={() => say("Decorate: chosen.")} />
-        <SpatialMenuItem label="Market (opens at dawn)" disabled />
+        <SpatialDropdownMenuItem label="Visit a friend" shortcut="V" keywords={["neighbour", "travel"]} onSelect={() => say("Visit a friend: chosen.")} />
+        <SpatialDropdownMenuItem label="Decorate" shortcut="D" keywords={["house", "furniture"]} onSelect={() => say("Decorate: chosen.")} />
+        <SpatialDropdownMenuItem label="Market (opens at dawn)" disabled />
         <SpatialMenuSeparator />
         <SpatialMenuCheckboxItem label="Music" checked={music} onCheckedChange={(on) => { setMusic(on); say(`Music ${on ? "on" : "off"}.`); }} />
         <SpatialMenuSeparator />
@@ -61,12 +61,12 @@ export default function SpatialDropdownMenuDemo() {
         </SpatialMenuRadioGroup>
         <SpatialMenuSeparator />
         <SpatialMenuSub label="Share village…">
-          <SpatialMenuItem label="Copy link" onSelect={() => say("Copy link: chosen.")} />
-          <SpatialMenuItem label="Write a letter" shortcut="L" onSelect={() => say("Write a letter: chosen.")} />
-          <SpatialMenuItem label="Send a postcard" onSelect={() => say("Send a postcard: chosen.")} />
+          <SpatialDropdownMenuItem label="Copy link" onSelect={() => say("Copy link: chosen.")} />
+          <SpatialDropdownMenuItem label="Write a letter" shortcut="L" onSelect={() => say("Write a letter: chosen.")} />
+          <SpatialDropdownMenuItem label="Send a postcard" onSelect={() => say("Send a postcard: chosen.")} />
         </SpatialMenuSub>
         <SpatialMenuSeparator />
-        <SpatialMenuItem label="Sign out" variant="destructive" onSelect={() => say("Sign out: chosen.")} />
+        <SpatialDropdownMenuItem label="Sign out" variant="destructive" onSelect={() => say("Sign out: chosen.")} />
       </SpatialDropdownMenu>
     </SpatialDemoFrame>
   );

@@ -6,6 +6,7 @@
 // --gz-glass-tint-info for info), the kit's sheen and its rim, and the rule's soft drop falls behind the piece.
 // It shows one line of text in --fg, as the 2D chip does; it is no control, and takes no place on the mirror.
 import * as React from "react";
+import type { Group } from "three";
 import { withVars } from "../css";
 import { paintBackground } from "../gradient";
 import { drawRoundedRect } from "../paint";
@@ -20,6 +21,8 @@ import { useKitAnimation, useSpatialLoop } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
 
 export type SpatialBadgeProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** The one line the chip shows, in --fg (.gz-badge's own text). */
   label: string;
   /** .gz-badge--*: the face and label colour of the chip. Default is the reward colour. */
@@ -46,6 +49,7 @@ export type SpatialBadgeProps = {
  * `bounce` plays gz-bob.
  */
 function SpatialBadge({
+  ref,
   label,
   variant = "default",
   bounce = false,
@@ -99,7 +103,7 @@ function SpatialBadge({
 
   return (
     <SpatialPoseGroup pose={bob} unit={each}>
-      <group position={placed.at} rotation={rotation} scale={scale}>
+      <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
         {glass && variant !== "outline" && (
           // glass.css: box-shadow var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25) — the rim is the
           // surface's own; the soft drop falls behind the flat capsule. The outline chip's rule gives no drop.

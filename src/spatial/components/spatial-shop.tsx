@@ -4,6 +4,7 @@
 // list of rows on the mirror; each card is an item, and the tabs are a tab list. Not carried: the featured row, the
 // rarity edge and the ribbon of a card, the countdowns of a deal and of the stock, and the arrow keys between cards.
 import * as React from "react";
+import type { Group } from "three";
 import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
@@ -45,13 +46,14 @@ export type SpatialShopCategory = { id: string; label: string };
 export type SpatialShopProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
   items: SpatialShopItem<T>[];
   /** The coins and gems the buyer has. Cards that cost more are shown in the danger colour and cannot be bought. */
   wallet?: Wallet;
   currencies?: Record<string, Currency>;
   /** The category tabs, after "All". Without them the cards are one grid. */
   categories?: SpatialShopCategory[];
-  allLabel?: string;
   /** The tab shown: controlled by `category`, or uncontrolled from `defaultCategory`. */
   category?: string;
   defaultCategory?: string;
@@ -59,7 +61,7 @@ export type SpatialShopProps<T = unknown> = {
   /** Called with the item when its buy button is pressed and the item can be bought. */
   onBuy?: (item: SpatialShopItem<T>) => void;
   /** Called when a card's body is pressed. Without it, the body buys. */
-  onSelect?: (item: SpatialShopItem<T>) => void;
+  onActivate?: (item: SpatialShopItem<T>) => void;
   /** The heading above the shop. */
   title?: string;
   /** Shown when there is nothing to sell. */
@@ -90,7 +92,7 @@ type CardLayout = { width: number; height: number; art: number; name: number; pr
 
 /** One card: a picture, its name, its price and its buy button, in the card's own frame. */
 function ShopCard<T>({
-  id, item, layout, state, labels, currencies, wallet, material, onBuy, onSelect,
+  id, item, layout, state, labels, currencies, wallet, material, onBuy, onActivate,
 }: {
   id: string;
   item: SpatialShopItem<T>;
@@ -101,7 +103,7 @@ function ShopCard<T>({
   wallet?: Wallet;
   material?: GoozzSpatialMaterial;
   onBuy: () => void;
-  onSelect?: () => void;
+  onActivate?: () => void;
 }) {
   const { px, tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
@@ -112,7 +114,7 @@ function ShopCard<T>({
   const buttonText = shopButtonText(real?.real, isFree, labels.buy, labels.free);
   const priceTag = usePriceTagSize(item.price, "sm", labels.free, material);
   const pad = tokens.space["3"];
-  const body = useSpatialControl({ id: `${id}-body`, label: name, onPress: () => (onSelect ? onSelect() : onBuy()) });
+  const body = useSpatialControl({ id: `${id}-body`, label: name, onPress: () => (onActivate ? onActivate() : onBuy()) });
   const { width, height } = layout;
   const buttonW = measure(buttonText, "label-sm").width + 2 * BUTTON.padX.sm;
   const sold = state.soldOut ? labels.soldOut : state.owned ? labels.owned : null;
@@ -151,7 +153,7 @@ function cardLayoutFor(items: { name: string; price: Price }[], width: number, c
 
 /** The grid of one category: its cards in rows, in a list on the mirror, in the frame it is given (the board's). */
 function ShopGrid<T>({
-  id, items, labels, currencies, wallet, cols, layout, lowStock, label, material, onBuy, onSelect, emptyText, width, measure, origin,
+  id, items, labels, currencies, wallet, cols, layout, lowStock, label, material, onBuy, onActivate, emptyText, width, measure, origin,
 }: {
   /** Where the grid's top-left corner stands in the frame it is in (the board's), in design px. */
   origin: { x: number; y: number };
@@ -166,7 +168,7 @@ function ShopGrid<T>({
   label: string;
   material?: GoozzSpatialMaterial;
   onBuy: (item: SpatialShopItem<T>) => void;
-  onSelect?: (item: SpatialShopItem<T>) => void;
+  onActivate?: (item: SpatialShopItem<T>) => void;
   emptyText: string;
   width: number;
   measure: (text: string, variant: "small", maxWidth?: number) => { height: number };
@@ -197,7 +199,7 @@ function ShopGrid<T>({
                   wallet={wallet}
                   material={material}
                   onBuy={() => onBuy(item)}
-                  onSelect={onSelect ? () => onSelect(item) : undefined}
+                  onActivate={onActivate ? () => onActivate(item) : undefined}
                 />
               ))}
             </>
@@ -209,7 +211,7 @@ function ShopGrid<T>({
 }
 
 /** A card placed at its box of the row's frame. */
-function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopItem<T>; layout: CardLayout; state: ShopItemState; labels: typeof SHOP_LABELS; currencies: Record<string, Currency>; wallet?: Wallet; material?: GoozzSpatialMaterial; onBuy: () => void; onSelect?: () => void }) {
+function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopItem<T>; layout: CardLayout; state: ShopItemState; labels: typeof SHOP_LABELS; currencies: Record<string, Currency>; wallet?: Wallet; material?: GoozzSpatialMaterial; onBuy: () => void; onActivate?: () => void }) {
   const frame = useSpatialFrame();
   if (!frame) return null;
   const { box, ...rest } = props;
@@ -225,16 +227,16 @@ function ShopCardAt<T>(props: { box: SpatialBox; id: string; item: SpatialShopIt
  */
 function SpatialShop<T = unknown>({
   id,
+  ref,
   items,
   wallet,
   currencies = {},
   categories,
-  allLabel,
   category: categoryProp,
   defaultCategory = "all",
   onCategoryChange,
   onBuy,
-  onSelect,
+  onActivate,
   title,
   emptyText = "Nothing for sale right now",
   cardSize = SHOP_GRID.cardSize,
@@ -259,7 +261,7 @@ function SpatialShop<T = unknown>({
   const category = categoryProp !== undefined ? categoryProp : inner;
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const name = label ?? title ?? "Shop";
-  const tabs = categories?.length ? [{ id: "all", label: allLabel ?? L.all }, ...categories] : [];
+  const tabs = categories?.length ? [{ id: "all", label: L.all }, ...categories] : [];
   const setCategory = (next: string) => {
     if (categoryProp === undefined) setInner(next);
     onCategoryChange?.(next);
@@ -286,7 +288,7 @@ function SpatialShop<T = unknown>({
   void noGrid;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialSurface size={[boardWidth * px(1), boardH * px(1)]} finish="none" relief="flat" border={0} band={0} name={shopId} userData={{ spatialLabel: name }}>
         {title != null && <SpatialText variant="title" align="center" box={{ x: 0, y: 0, width: boardWidth, height: titleH }}>{title}</SpatialText>}
         {tabs.length > 0 && (
@@ -304,7 +306,7 @@ function SpatialShop<T = unknown>({
           label={name}
           material={material}
           onBuy={(item) => { if (!isBuyable(item, wallet)) return; onBuy?.(item); }}
-          onSelect={onSelect}
+          onActivate={onActivate}
           emptyText={emptyText}
           box={{ x: 0, y: yGrid, width: boardWidth, height: gridH }}
           measure={measure}

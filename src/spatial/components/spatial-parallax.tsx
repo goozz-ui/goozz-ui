@@ -5,6 +5,7 @@
 // Time is `t`, else the nearest SpatialClock, else the live clock. Under reduced motion without `t` the camera holds on
 // the first key with no drift or shake. Nothing here is drawn: layers hold what the app puts in them.
 import * as React from "react";
+import type * as THREE from "three";
 import { camFrame, camera, type Cam, type CamKey, type CamKick } from "../cam";
 import { useSpatialTime } from "../clock";
 import { prefersReducedMotion } from "../material";
@@ -24,19 +25,21 @@ export type SpatialParallaxProps = {
   /** How much the camera's rx and ry tilt the whole diorama. 0 turns it off. Default 1. */
   tilt?: number;
   /** The frame of the diorama in metres, width then height. Default 1.6 by 0.9. */
-  size?: readonly [number, number];
+  dimensions?: readonly [number, number];
   /** How far the camera stands from the focus plane at zoom 1, in metres. Default 1.2. */
   distance?: number;
   /** Where the middle of the focus plane stands. Default the origin. */
   position?: [number, number, number];
   /** The name of the piece in the scene. */
   id?: string;
+  /** The root group of the diorama. */
+  ref?: React.Ref<THREE.Group>;
   children?: React.ReactNode;
 };
 
 const Context = React.createContext<number>(PARALLAX.distance);
 
-function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt = 1, size = PARALLAX.size, distance = PARALLAX.distance, position, id, children }: SpatialParallaxProps) {
+function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt = 1, dimensions: size = PARALLAX.size, distance = PARALLAX.distance, position, id, ref, children }: SpatialParallaxProps) {
   const timed = !!path?.length || !!drift || !!shakes?.length;
   const time = useSpatialTime(t, { rest: 0, active: timed });
   const reduced = prefersReducedMotion() && t === undefined;
@@ -47,7 +50,7 @@ function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt
   const rig = parallaxRig(cam, { size, distance, tilt });
   return (
     <Context.Provider value={distance}>
-      <group name={id} position={position}>
+      <group ref={ref} name={id} position={position}>
         <group rotation={rig.tilt}>
           <group rotation={rig.roll} position={rig.position}>
             {children}

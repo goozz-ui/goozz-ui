@@ -18,8 +18,7 @@ export const doc: ComponentDoc = {
     { name: "urgentBelow", type: "number", default: "120000", description: "Time left, in ms, under which the countdown turns urgent." },
     { name: "title", type: "ReactNode", default: "", description: "Header text." },
     { name: "cardSize", type: "number", default: "260", description: "Smallest note width in px; notes grow to fill the row." },
-    { name: "emptyText", type: "ReactNode", default: '"No orders right now."', description: "Shown when `orders` is empty." },
-    { name: "labels", type: "Partial<OrderBoardLabels>", default: "English", description: "board, deliver, needs, reward, timeLeft, noLimit, delivered, expired, discard, missing, newOrdersIn, empty." },
+    { name: "labels", type: "Partial<OrderBoardLabels>", default: "English", description: "board, deliver, needs, reward, timeLeft, noLimit, delivered, expired, discard, missing, newOrdersIn, empty (shown when `orders` is empty)." },
     { name: "canDeliver(order, have)", type: "function", default: "", description: "Exported helper: true when `have` covers every item of the order." },
   ],
   notes: [

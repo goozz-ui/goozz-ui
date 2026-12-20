@@ -148,6 +148,10 @@ Goozz UI ships ready-made game screens and simulation widgets, not just buttons.
 | Component | What it gives you |
 | --- | --- |
 | [Game Shell](https://www.goozz.io/docs/components/game-shell/) | Stage + HUD + desktop docked panels / mobile touch bottom sheets + overlays with LIFO Escape focus return |
+| [Game controls](https://www.goozz.io/docs/components/game-input/) | One input layer for keyboard, gamepad and touch: virtual joystick, action buttons, tap, hold and swipe, and key rebinding |
+| [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield and resource bars, boss phases, abilities and cooldowns, target frame, ammo, respawn, combat log and one-shot GameFX |
+| [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Main menu, level and character select, local lobby, teams and ready check, chat, friends, tutorials, save slots and results |
+| [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Trade stacks between two bags, compare upgrades, durability and loot weights, and a season pass to claim |
 | [Inventory](https://www.goozz.io/docs/components/inventory/) | Bag, chest or hotbar with drag and drop (mouse, touch, keyboard), stacking and merging, locked slots, tabs, search and sort |
 | [Item Info](https://www.goozz.io/docs/components/item-info/) | Item details and tooltips with rarity, stats, compare against equipped gear and action buttons |
 | [Character Info](https://www.goozz.io/docs/components/character-info/) | Character sheet: portrait, level and XP, bars, attributes with bonuses, status and equipment slots |
@@ -180,8 +184,8 @@ import { Inventory, ItemCard, GameMap, MiniMap, Shop } from "@goozz-ui/ui"
 <Inventory items={bag} onItemsChange={(next) => setBag(next)} slots={24} />
 <Shop items={stock} wallet={wallet} onBuy={(item) => setPicked(item)} />
 <ItemCard card={{ id: "carp", name: "River Carp", art: "/cards/carp.png", rarity: "rare", element: "water" }} />
-<MiniMap {...world} onOpen={() => setMapOpen(true)} />
-<GameMap {...world} search onMarkerSelect={(place) => travel(place)} />
+<MiniMap {...world} onActivate={() => setMapOpen(true)} />
+<GameMap {...world} search onSelect={(place) => travel(place)} />
 ```
 
 Play finished games, apps and films made with it in the [Goozz Play store](https://www.goozz.io/play/). See the parts together in the [Character Screen](https://www.goozz.io/blocks/character-screen/), [Village HUD](https://www.goozz.io/blocks/village-hud/) and [Village Shop](https://www.goozz.io/blocks/village-shop/) blocks.
@@ -327,7 +331,7 @@ import { GoozzProvider, MotionNumber, MotionPresence } from "@goozz-ui/ui";
 
 <GoozzProvider motionProfile="business">
   <MotionPresence show={open}>
-    <MotionNumber value={total} format={n => Math.round(n).toLocaleString()} />
+    <MotionNumber value={total} formatValue={n => Math.round(n).toLocaleString()} />
   </MotionPresence>
 </GoozzProvider>
 ```
@@ -341,7 +345,7 @@ set --gz-index on each child, starting at zero. The delay caps at step 8.
 
 ## Compatibility and CLI
 
-Use matching React and React DOM 18.2+ or 19.x for 2D. Spatial requires React 19, Fiber 9 and XR 6. In the Next App Router, place interactive components in a client module and import styles once in the root layout.
+Use matching React and React DOM 19. Spatial also needs Fiber 9 and XR 6. Upgrading from 0.31: 0.32 renames props with no aliases, see the [migration table](https://github.com/goozz-ui/goozz-ui/blob/main/CHANGELOG.md). In the Next App Router, place interactive components in a client module and import styles once in the root layout.
 
 Run these from a React project. Use the package manager that owns the lockfile.
 

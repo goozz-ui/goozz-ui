@@ -7,7 +7,7 @@
 // keyboard plays (the mirror's, from the same arithmetic).
 //
 // The rows are parts the board lays out where each stands, as a toggle group lays out its segments: declare
-// SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem (under a SpatialMenuRadioGroup),
+// SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem (under a SpatialMenuRadioGroup),
 // SpatialMenuLabel, SpatialMenuSeparator and SpatialMenuSub among the children, with one control of the app
 // among them as the trigger. The parts are exported for the select, which is the same board on the same parts
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
@@ -143,7 +143,7 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
 
 /* ------------------------------------------------------------------ the rows */
 
-export type SpatialMenuItemProps = {
+export type SpatialDropdownMenuItemProps = {
   /** Stable id for the mirror; automatic when omitted. */
   id?: string;
   /** What the row says; assistive technology reads it as the item's name (and the typeahead matches it). */
@@ -163,7 +163,7 @@ export type SpatialMenuItemProps = {
 };
 
 /** One row of a SpatialDropdownMenu: what it chooses is `onSelect`, and the board closes after it. */
-function SpatialMenuItem({ id, label, onSelect, disabled = false, variant = "default", shortcut, box, material }: SpatialMenuItemProps) {
+function SpatialDropdownMenuItem({ id, label, onSelect, disabled = false, variant = "default", shortcut, box, material }: SpatialDropdownMenuItemProps) {
   const board = React.useContext(MenuBoardContext);
   const rowId = id ?? `spatial-menu-item-${React.useId()}`;
   return (
@@ -555,7 +555,7 @@ const MenuBoardContext = React.createContext<MenuBoardContext | null>(null);
 /** Whether an element is one of the row parts a board lays out; anything else among the children is the trigger. */
 function isMenuRow(child: React.ReactElement): boolean {
   return (
-    child.type === SpatialMenuItem ||
+    child.type === SpatialDropdownMenuItem ||
     child.type === SpatialMenuCheckboxItem ||
     child.type === SpatialMenuRadioItem ||
     // A radio set is a row part too. Taken for anything else, it was taken for the trigger: the real trigger was
@@ -585,12 +585,13 @@ function collectMenuRows(children: React.ReactNode, prefix: string, rows: MenuRo
   });
 }
 
+/** @internal Lays out menu rows; exported only because SpatialSelect reuses it. */
 /**
  * The rows of a board, laid out in the board's own window (SpatialList): each stands where it would, the labels
  * and separators as tall as their rules make them, the rows 40px (.gz-menu__item min-height). Nothing that
  * cannot be chosen takes the focus, so the arrows of the keyboard pass over the labels and the separators.
  */
-function MenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: GoozzSpatialMaterial }) {
+function SpatialMenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
@@ -655,7 +656,7 @@ export type SpatialDropdownMenuProps = {
   /** The accessible name of the menu. */
   label: string;
   /**
-   * What the board holds: the row parts (SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a
+   * What the board holds: the row parts (SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a
    * SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub), a SpatialMenuSearch at their
    * head, and, among them, the one control of the app that opens the board. Without a trigger the board stands
    * in the middle of the view.
@@ -795,7 +796,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
         unscrolled={search ? React.cloneElement(search, { onValueChange: setQuery }) : null}
         unscrolledHeight={search ? tokens.space["2"] + MENU_SEARCH.fieldHeight + tokens.space["2"] + MENU_SEARCH.wrapBorder : 0}
       >
-        {empty ? <MenuEmpty text={searchProps.emptyText ?? "Nothing found"} material={material} /> : <MenuBoard rows={shownRows} material={material} />}
+        {empty ? <MenuEmpty text={searchProps.emptyText ?? "Nothing found"} material={material} /> : <SpatialMenuBoard rows={shownRows} material={material} />}
       </SpatialLayer>
       {/* The boards of the open sub-menus, beside their rows, the way the 2D content stands out of its own. */}
       {openSubs.map((subId) => {
@@ -820,7 +821,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
             label={sub.label}
             material={material}
           >
-            <MenuBoard rows={sub.rows} material={material} />
+            <SpatialMenuBoard rows={sub.rows} material={material} />
           </SpatialLayer>
         );
       })}
@@ -828,6 +829,6 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
   );
 }
 
-export { SpatialDropdownMenu, SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
+export { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
 /** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
-export { MenuBoard };
+export { SpatialMenuBoard };
