@@ -6,7 +6,7 @@ export default function ButtonLoading() {
   return (
     <Button
       variant="success"
-      loading={busy}
+      pending={busy}
       onClick={() => {
         setBusy(true);
         setTimeout(() => setBusy(false), 1600);

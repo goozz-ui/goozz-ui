@@ -49,7 +49,7 @@
     }
     .gz-button::before { display: none; }
     /* disabled: the same capsule, sunk into the surface: no variant tint, no sheen, muted text and only glass's own rim */
-    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"]):not([data-pending="true"]):not(.gz-button--ghost) {
+    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-pending="true"]):not(.gz-button--ghost) {
       border-width: 0;
       border-radius: var(--gz-radius-full);
       background: color-mix(in srgb, var(--gz-surface-sunken) 62%, transparent);

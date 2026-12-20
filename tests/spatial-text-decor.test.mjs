@@ -79,7 +79,7 @@ test("the shadows of a rule's letters are read as a box-shadow's are: never insi
   const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"]))', "text-shadow");
   assert.equal(underGlass, "none");
   assert.deepEqual(cssTextShadows(underGlass, theme), []);
-  plastic.declares('.gz-button:disabled:not([data-loading="true"]):not([data-pending="true"])', "text-shadow: none");
+  plastic.declares('.gz-button:disabled:not([data-pending="true"])', "text-shadow: none");
   // A region name of the map has both: a stroke 4 wide, and a shade 1px down, both in the halo.
   plastic.declares(".gz-map__region-name", "-webkit-text-stroke: 4px var(--gz-map-halo)", "text-shadow: 0 1px 0 var(--gz-map-halo)");
 });

@@ -100,7 +100,7 @@
     .gz-button--icon.gz-button--sm { width: 32px; min-width: 32px; min-height: 32px; }
     .gz-button--icon.gz-button--lg { width: 44px; }
     .gz-button--ghost:is(:hover, :active):not(:disabled) { background: var(--gz-business-hover); border-radius: 6px; }
-    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-loading="true"], [data-pending="true"]) {
+    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-pending="true"]) {
       border: 1px solid var(--gz-business-line);
       background: var(--gz-surface-sunken);
       color: var(--gz-text-muted);

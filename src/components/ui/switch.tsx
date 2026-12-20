@@ -37,3 +37,4 @@ function Switch({ className, pending = false, error = false, sound = true, disab
 }
 
 export { Switch };
+export type { SwitchProps };
