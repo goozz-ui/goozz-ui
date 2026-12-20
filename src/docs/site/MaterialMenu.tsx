@@ -27,6 +27,7 @@ export default function MaterialMenu({ material, setMaterial }: { material: stri
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={resolveMaterial(material).id} onValueChange={setMaterial}>
           {MATERIALS.map((m) => {
+            if (m.id === "business") return null;
             const soon = m.status === "soon";
             return (
               <DropdownMenuRadioItem

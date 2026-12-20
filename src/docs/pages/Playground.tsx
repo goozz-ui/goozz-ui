@@ -1,3 +1,4 @@
+import { NavIcon } from "../site/nav-icons";
 import { Badge } from "@/components/ui/badge";
 import { blocks, demos, SPATIAL_DEMOS } from "../content";
 import { Link } from "../site/router";
@@ -31,10 +32,16 @@ export function Playground() {
 
   return (
     <article>
-      <h1 className="doc-h1">Playground</h1>
+      <h1 className="doc-h1">Play with Goozz</h1>
+      <p className="doc-lead">Build a theme, play a game or step inside a 3D scene. Open a demo to see how it works.</p>
+      <nav aria-label="Start playing" className="kit-shelf">
+        <Link to="/docs/studio"><img src="/media/goozz-ui-paper.jpg" alt=""/><strong><NavIcon name="Palette"/> Goozz Studio →</strong><span>Compose and export React UI</span></Link>
+        <Link to="/demos/tiny-farm"><img src="/play/art/tiny-farm-hero@2x.webp" alt=""/><strong><NavIcon name="Sprout"/> Tiny Farm →</strong><span>Grow a crop and earn coins</span></Link>
+        <Link to="/demos/pump-station"><img src="/play/art/pump-station-hero@2x.webp" alt=""/><strong><NavIcon name="Activity"/> Pump Station →</strong><span>Try desktop 3D, VR or AR</span></Link>
+      </nav>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">{demos.length + blocks.length} live previews</Badge>
-        <Badge variant="outline">2D Games · 3D / VR / AR Spatial · Fullscreen ready</Badge>
+        <Badge variant="outline">2D · 3D · VR · AR</Badge>
       </div>
       <p className="doc-lead">
         Play and inspect every Goozz UI game demo, 3D / VR / AR spatial scene, interactive screen block and illustration in one place.

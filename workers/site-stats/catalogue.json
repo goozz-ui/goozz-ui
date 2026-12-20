@@ -97,13 +97,33 @@
       "group": "Fonts"
     },
     {
+      "path": "/core-ui",
+      "title": "Core UI",
+      "group": "Playground"
+    },
+    {
+      "path": "/game-kit",
+      "title": "Game Kit",
+      "group": "Playground"
+    },
+    {
+      "path": "/3d-kit",
+      "title": "3D Kit",
+      "group": "Playground"
+    },
+    {
+      "path": "/business",
+      "title": "Goozz For Business",
+      "group": "Playground"
+    },
+    {
       "path": "/showcase",
       "title": "Library showcase",
       "group": "Playground"
     },
     {
       "path": "/playground",
-      "title": "Playground",
+      "title": "Play with Goozz",
       "group": "Playground"
     },
     {

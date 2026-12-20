@@ -51,6 +51,7 @@ export const SITE_NAV: NavEntry[] = [
     id: "components", label: "Components", icon: "LayoutDashboard", areas: ["components", "game", "spatial", "playground"],
     items: [
       { to: "/docs/components/button", label: "Core components", icon: "Grid3x3", hint: "Forms, overlays, data, motion" },
+      { to: "/business", label: "Goozz For Business", icon: "LayoutDashboard", hint: "Goozz Sans and Business controls" },
       { to: "/docs/game-ui", label: "Game Kit", icon: "Gamepad2", hint: "Inventory, quests, shops, moments" },
       { to: "/docs/spatial", label: "Spatial (3D / VR / AR)", icon: "Globe", hint: "The kit on React Three Fiber" },
       { to: "/docs/unity", label: "Unity UI Toolkit", icon: "Wrench", hint: "Tokens and classes in USS" },

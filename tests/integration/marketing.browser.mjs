@@ -1,0 +1,76 @@
+import pkg from "../../packages/goozz-ui/package.json" with {type:"json"};
+import { preview } from "vite";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { existsSync } from "node:fs";
+
+const server = await preview({preview:{host:"127.0.0.1",port:4569,strictPort:true},logLevel:"error"});
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ reducedMotion:"reduce" });
+  const toggle=page.locator(".kit-toggle");
+  const errors = [];
+  page.on("pageerror",error=>errors.push(error.message));
+  await page.route("https://**/*",route=>route.abort());
+  const base="http://127.0.0.1:4569";
+  for(const width of [390,1280,768,320]) {
+    await page.setViewportSize({width,height:900});
+    for(const path of ["/","/core-ui/","/game-kit/","/3d-kit/","/business/","/showcase/","/playground/"]) {
+      await page.goto(base+path,{waitUntil:"load"});
+      await page.locator(".kit-header").waitFor({timeout:4000});
+      await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await page.locator("main h1").count(),1,path);
+      assert.equal(await page.locator(".kit-header a").count(),9,path);
+      assert.equal(await page.locator(".kit-header .site-version").textContent(),"v"+pkg.version);
+      if(width<1081){
+        assert.ok(await page.locator(".kit-header").evaluate(el=>el.clientHeight<=70));
+        assert.equal(await page.locator("#kit-links").isVisible(),false);
+      }
+      assert.equal(await page.locator("#kit-links .site-nav-icon").count(),6);
+      if(path==="/"){
+        assert.ok(await page.locator(".home-video video").isVisible());
+        assert.ok(await page.locator(".ph-fallback").isVisible());
+        if(width===390) assert.ok(await page.locator(".ph-fallback").evaluate(el=>el.getBoundingClientRect().bottom<innerHeight));
+      }
+      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth ? [] : Array.from(document.querySelectorAll("body *")).filter(el=>el.getBoundingClientRect().right>innerWidth).slice(0,4).map(el=>el.className));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+width+JSON.stringify(overflow));
+      for(const href of await page.locator(".kit-header a,.kit-shelf a,.home-hero a,.kit-page .home-cta a").evaluateAll(links=>links.filter(a=>a.origin===location.origin).map(a=>a.pathname).filter(p=>p.startsWith("/")))){
+        assert.ok(existsSync("dist"+href+"/index.html"),href);
+      }
+      if(path==="/business/"){
+        await page.waitForLoadState("networkidle");
+        await page.getByRole("button",{name:"Q1",exact:true}).click();
+        assert.equal(await page.locator(".business-report output").textContent(),"$57,000");
+        await page.locator('input[name="name"]').fill("Atlas");
+        await page.locator('input[name="owner"]').fill("Minh");
+        await page.getByRole("button",{name:"Add account"}).click();
+        assert.match(await page.locator("#try").innerText(),/Added Atlas/);
+        assert.match(await page.locator("#try input").first().evaluate(el=>getComputedStyle(el).fontFamily),/Goozz Sans/);
+      }
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+      if(width===390 || width===1280) await page.screenshot({path:"quality-output/marketing/"+(path.split("/")[1]||"home")+width+".png"});
+    }
+  }
+  await toggle.click();
+  await page.locator("#kit-links").waitFor({timeout:3000});
+  assert.ok(await page.locator("#kit-links a").evaluateAll(links=>links.every(a=>a.clientHeight>=44)));
+  await page.keyboard.press("Escape");
+  assert.ok(await toggle.evaluate(el=>el===document.activeElement));
+  await toggle.click();
+  await page.mouse.click(2,500);
+  assert.equal(await page.locator("#kit-links").isVisible(),false);
+  await toggle.click();
+  await page.locator('.kit-header a[href*="3d-kit"]').click();
+  await page.locator("#try").waitFor({timeout:5000});
+  await toggle.click();
+  await page.locator(".kit-header").getByText("Docs",{exact:true}).first().click({timeout:3000});
+  await page.locator(".doc-layout").waitFor({timeout:5000});
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('button[title="Material"][aria-haspopup="menu"]').click({timeout:5000});
+  await page.locator(".site-mat-item").first().waitFor({timeout:4000});
+  assert.equal(await page.locator('.site-mat-item[aria-label="Business"]').count(),0);
+  assert.deepEqual(errors,[]);
+} finally {
+  await browser.close();
+  await server.close();
+}

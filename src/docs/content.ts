@@ -694,6 +694,25 @@ const gs = (slug: string, title: string, description: string): Page => ({
   slug, title, description, group: "Getting started", path: slug === "introduction" ? "/docs" : `/docs/${slug}`,
 });
 
+export const products = [
+  { icon: "Grid3x3", slug: "core-ui", path: "/core-ui", title: "Core UI", focus: "React components & themes",
+    description: "Build an app from a single button to a complete workspace. Give forms, tables and menus a shared palette, material and rhythm.",
+    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Paper material", demo: "Try a settings panel and a sortable table.",
+    docs: "/docs/installation", next: "/docs/studio", action: "Design a theme" },
+  { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
+    description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
+    cover: "/play/art/tiny-farm-hero@2x.webp", alt: "Tiny Farm game artwork", demo: "Explore the village HUD.",
+    docs: "/docs/game-ui", next: "/demos/tiny-farm", action: "Play Tiny Farm" },
+  { icon: "Globe", slug: "3d-kit", path: "/3d-kit", title: "3D Kit", focus: "Spatial UI · AR & VR",
+    description: "Put a working instrument panel in a React Three Fiber scene. Turn a dial with a mouse, point a VR controller or place the panel on a tabletop in AR.",
+    cover: "/play/art/pump-station-hero@2x.webp", alt: "Pump Station controls in a 3D scene", demo: "Operate the Pump Station.",
+    docs: "/docs/spatial", next: "/docs/installation#spatial", action: "Install Spatial" },
+  { icon: "LayoutDashboard", slug: "business", path: "/business", title: "Goozz For Business", focus: "Goozz Sans + Business",
+    description: "Build an operations dashboard with compact controls, aligned numbers and searchable customer records. Goozz Sans keeps labels and figures readable in dense views.",
+    cover: "", alt: "", demo: "Manage customer accounts.",
+    docs: "/docs/materials", next: "/docs/fonts/goozz-sans", action: "Get Goozz Sans" },
+];
+
 export const pages: Page[] = [
   gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
@@ -712,8 +731,9 @@ export const pages: Page[] = [
   gs("unity", "Unity UI Toolkit", "How Goozz UI tokens and class names map to Unity UI Toolkit (USS)."),
   { slug: "fonts", path: "/docs/fonts", title: "Fonts", group: "Fonts", description: `The Goozz font kit: ${FONT_FAMILIES.map((f) => f.name).join(", ")}. Typefaces drawn for Goozz UI under the SIL Open Font License, with a type tester, every weight, character set, CSS snippets and TTF and WOFF2 downloads.` },
   ...FONT_FAMILIES.map((f) => ({ slug: f.slug, path: `/docs/fonts/${f.slug}`, title: f.name, group: "Fonts" as const, description: f.description })),
+  ...products.map(p => ({ ...p, group: "Playground" as const })),
   { slug: "showcase", path: "/showcase", title: "Library showcase", group: "Playground", description: "The parts of Goozz UI that games and apps are made from: Game Kit, Spatial, materials, palettes, fonts, icons, sound, the Playground, Unity and the AI agent tools, each with its docs page and source. Finished games, apps and films are in the Made with Goozz store." },
-  { slug: "playground", path: "/playground", title: "Playground", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
+  { slug: "playground", path: "/playground", title: "Play with Goozz", group: "Playground", description: "Interactive Goozz UI Playground: playable 2D games, 3D / VR / AR Pump Station simulation, and full-screen game blocks with live source and fullscreen mode." },
   ...components.map((c) => ({ slug: c.slug, title: c.title, group: "Components" as const, description: c.description, path: `/docs/components/${c.slug}` })),
   ...demos.map((d) => ({ slug: d.slug, title: d.title, group: "Demos" as const, description: d.description, path: `/demos/${d.slug}` })),
   ...blocks.map((b) => ({ slug: b.slug, title: b.title, group: "Blocks" as const, description: b.description, path: `/blocks/${b.slug}` })),

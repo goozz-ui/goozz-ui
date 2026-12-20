@@ -1,12 +1,14 @@
+import { NavIcon } from "./site/nav-icons";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { FONT_FAMILIES } from "./fonts";
-import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, SITE, SPATIAL_COMPONENTS } from "./content";
+import { blocks, components, demos, GAME_COMPONENTS, pageByPath, pages, products, NPM_URL, VERSION, SITE, SPATIAL_COMPONENTS } from "./content";
 import { StageLoading } from "./site/StageLoading";
 import { PaperRuntime } from "./site/PaperRuntime";
 
 // One chunk per page: a visitor downloads the shell plus the page they open.
 const ComponentPage = lazy(() => import("./pages/ComponentPage").then((m) => ({ default: m.ComponentPage })));
+const Products = lazy(() => import("./pages/Products"));
 const Home = lazy(() => import("./pages/Home").then((m) => ({ default: m.Home })));
 const Introduction = lazy(() => import("./pages/Introduction").then((m) => ({ default: m.Introduction })));
 const Installation = lazy(() => import("./pages/Installation").then((m) => ({ default: m.Installation })));
@@ -86,6 +88,46 @@ function DocContent({ path }: { path: string }) {
   }
 }
 
+function ProductHeader({path}: {path:string}) {
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: Event) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
+  return <header className="kit-header" ref={header} onKeyDown={event=>{
+    if (open && event.key==="Escape") {
+      setOpen(false);
+      toggle.current?.focus();
+    }
+  }}>
+    <nav className="site-container" aria-label="Products" onClick={event=>{
+      if ((event.target as Element).closest("a")) setOpen(false);
+    }}>
+      <Link to="/" className="site-logo"><img src={withBase("/logo.svg")} alt="" width={32} height={32}/>Goozz</Link>
+      <a className="site-version" href={NPM_URL} title={`@goozz-ui/ui ${VERSION} on npm`}>v{VERSION}</a>
+      <button className="kit-toggle" ref={toggle} aria-label={open?"Close menu":"Open menu"} aria-controls="kit-links" aria-expanded={open} onClick={()=>setOpen(!open)}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d={open?"M5 5L19 19M19 5L5 19":"M3 6H21M3 12H21M3 18H21"} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
+      </button>
+      <div id="kit-links" data-open={open}>
+        {products.map(p=><Link key={p.path} to={p.path} aria-current={p.path===path?"page":undefined}><NavIcon name={p.icon}/>{p.slug==="business"?<><span>Goozz For </span>Business</>:p.title}</Link>)}
+        <Link to="/showcase" aria-current={path==="/showcase"?"page":undefined}><NavIcon name="Sparkles"/>Showcase</Link>
+        <Link to="/docs"><NavIcon name="FileText"/>Docs</Link>
+      </div>
+      <Link className="kit-play" to="/playground" aria-label="Play with Goozz" aria-current={path==="/playground"?"page":undefined}><NavIcon name="Play" size={16}/>Play<span> with Goozz</span></Link>
+    </nav>
+  </header>;
+}
+
 function Shell() {
   const { path } = useRouter();
   const [menu, setMenu] = useState(false);
@@ -139,7 +181,8 @@ function Shell() {
   const idx = page ? pages.indexOf(page) : -1;
   const prev = idx > 0 ? pages[idx - 1] : undefined;
   const next = idx >= 0 ? pages[idx + 1] : undefined;
-  const isHome = path === "/";
+  const marketing = path === "/" || page?.group === "Playground";
+  const product = products.some(p=>p.path===path);
   // A Spatial component page is a 3D playground like the Pump Station: it takes the wide column, so the stage and
   // every control on it are drawn larger.
   const isWideDemo = path === "/playground" || path.startsWith("/demos/") || path.startsWith("/blocks/") || path.startsWith("/docs/components/spatial-");
@@ -150,13 +193,13 @@ function Shell() {
       <PaperRuntime />
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="site-shell">
-        <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} menuButton={menuButton} />
+        {marketing ? <ProductHeader key={path} path={path} /> : <Header onSearch={openSearch} menuOpen={menu} onMenu={() => setMenu((m) => !m)} menuButton={menuButton} />}
         {searchLoaded && <Suspense fallback={null}><CommandMenu open={search} setOpen={setSearch} /></Suspense>}
-        {isHome ? (
-          <main id="main" className="site-container">
-            {menu && <Sidebar open onNavigate={() => setMenu(false)} />}
+        {marketing ? (
+          <main id="main" className="site-container" data-palette={path==="/business"?"river":undefined}>
+
             <Suspense fallback={<StageLoading />}>
-              <Home />
+              {path === "/" ? <Home /> : <article className="doc-article kit-page">{product ? <Products path={path}/> : <DocContent path={path}/>}</article>}
             </Suspense>
           </main>
         ) : (

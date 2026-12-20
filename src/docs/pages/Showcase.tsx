@@ -1,3 +1,4 @@
+import { NavIcon } from "../site/nav-icons";
 import { Activity, Camera, Code, Droplet, FileText, Gamepad2, Globe, InventoryBag, Monitor, Palette, Pencil, Play, QuestScroll, Sparkles, Terminal, Volume2, Wrench, type GoozzIcon } from "@goozz-ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,13 +22,22 @@ export function Showcase() {
     <div className="showcase">
       <h1 className="doc-h1">Library showcase</h1>
       <p className="doc-lead">
-        Explore Goozz UI 1.0 from a desktop workspace to a spatial control panel. Each collection includes documentation and source code.
+        Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code.
         The complete games, apps and films made with them are in the <a href={STORE}>Made with Goozz store</a>; every demo, 3D scene, game screen and illustration is in the <Link to="/playground">Playground</Link>.
       </p>
       <p className="doc-p">
-        <Button asChild variant="reward"><a href={STORE}>Open Made with Goozz</a></Button>{" "}
-        <Button asChild variant="secondary"><Link to="/playground">Open the Playground</Link></Button>
+        <Button asChild variant="reward"><a href={STORE}><NavIcon name="Sparkles"/>Open Made with Goozz</a></Button>{" "}
+        <Button asChild variant="secondary"><Link to="/playground"><NavIcon name="Play"/>Open the Playground</Link></Button>
       </p>
+      <nav aria-label="Featured projects" className="kit-shelf">
+        {[["tiny-farm","Tiny Farm","Manage a growing village"],["honeyhill","Honeyhill","Race a kart through the hills"],["pump-station","Pump Station","Run a 3D control room"]].map(([slug,title,caption])=>
+          <Link key={slug} to={"/demos/"+slug}><img alt="" src={"/play/art/"+slug+"@2x.webp"}/><strong><NavIcon name={slug==="pump-station"?"Activity":"Gamepad2"}/> {title} →</strong><span>{caption}</span></Link>)}
+      </nav>
+      <h2 className="doc-h2">Watch Goozz in motion</h2>
+      <nav className="kit-shelf" aria-label="Demo films">
+        {[["launch-film","Launch film","37 seconds"],["paper-film","Paper in motion","40 seconds"],["aegon-film","Animated short","Made with Goozz"]].map(([slug,title,caption])=>
+          <a key={slug} href={STORE+slug+"/"}><img alt="" loading="lazy" src={"/play/art/"+slug+"@2x.webp"}/><strong><NavIcon name="Play"/> {title}</strong><span>{caption}</span></a>)}
+      </nav>
       {LIBRARY_GROUPS.map((g) => {
         const list = LIBRARY.filter((i) => i.category === g.id);
         if (!list.length) return null;

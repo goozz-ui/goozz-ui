@@ -34,7 +34,7 @@
     "dev": "node scripts/build-tokens.mjs && vite",
     "tokens": "node scripts/build-tokens.mjs",
     "benchmark": "pnpm build:package && pnpm build && node benchmarks/run.mjs",
-    "quality": "node scripts/quality-lab.mjs",
+    "quality": "node tests/integration/marketing.browser.mjs && node scripts/quality-lab.mjs",
     "contrast": "node scripts/check-contrast.mjs",
     "a11y": "node scripts/a11y-audit.mjs",
     "registry": "node scripts/build-tokens.mjs && shadcn build",
