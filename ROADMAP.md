@@ -166,7 +166,8 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [ ] Finish per-component anatomy and state docs, RTL and localization checks.
 - [x] Theme typography, elevation, density and motion controls with CSS, JSON and TS export.
 - [x] Window fixed-height read-only tables. Add column widths, grouped totals, saved filters and inline editing to existing pinning and bulk actions.
-- [ ] Validate resize controls with assistive technology. Exercise grouped rows and saved views beyond the in-memory filter presets.
+- [x] Verify keyboard column resizing and reset, grouped totals and saved filters across tab reloads.
+- [ ] Validate resize controls with assistive technology and exercise expandable grouped rows.
 - [x] Business command palette, dashboard, auth, onboarding, enterprise forms and density templates.
 - [x] Provide game input adapters, starter saves and load errors, audio preferences and HUD profiling.
 - [ ] Verify real haptics and controller mappings on physical devices.
@@ -181,7 +182,8 @@ For the outstanding hardware run, follow **Physical device checks** in Game Stud
 - [x] Verify the packed MCP server in isolation, including exact resource text, UTF-8 size, MIME and tool paths.
 - [x] Verify three simulated context losses, recovery and unmount with the packed SpatialStage.
 - [x] Check Button, Textarea and Input refs and interaction on React 18 and 19 across three browser engines.
-- [ ] Complete API references for the remaining component families.
+- [x] Fill the 21 missing property tables and verify all 161 component pages expose props in MCP. Resolve individual names inside grouped prop rows.
+- [x] Test invalid state updates, keyboard dialog dismissal, focus restoration and long multilingual dialog content on React 18 and 19 across Chromium, Firefox and WebKit.
 - [x] Ship CLI init, add, doctor and upgrade. Check doctor and dry-run commands from packed installs.
 - [x] Exercise init, upgrade and doctor against npm latest (0.30.0) in isolated npm, pnpm and Yarn projects.
 - [x] Verify goozz add input writes the theme, utility and component in an isolated consuming project.

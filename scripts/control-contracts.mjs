@@ -9,7 +9,7 @@ export async function controls(root) {
   writeFileSync(join(root,"controls.jsx"), `
     import React from "react";
     import {createRoot} from "react-dom/client";
-    import {Button, Input, Textarea, GoozzProvider} from "@goozz-ui/ui";
+    import {Button, Input, Textarea, GoozzProvider, Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription} from "@goozz-ui/ui";
     import "@goozz-ui/ui/styles.css";
     import "@goozz-ui/ui/paper.css";
     function App(){
@@ -17,12 +17,19 @@ export async function controls(root) {
       const field=React.useRef(null), note=React.useRef(null), button=React.useRef(null);
       React.useEffect(()=>{window.refs=[field,note,button].map(r=>r.current?.tagName)},[]);
       return <GoozzProvider material={location.search.slice(1)}>
-        <Input aria-label="Name" value={value} ref={field} onChange={e=>set(e.target.value)} />
+        <Input aria-invalid={!value} aria-label="Name" value={value} ref={field} onChange={e=>set(e.target.value)} />
         <Textarea aria-label="Notes" defaultValue="Original" ref={note} />
         <Input aria-label="Locked" readOnly value="Fixed" />
         <Button ref={button} onClick={()=>field.current.focus()}>Edit</Button>
         <Button loading onClick={()=>set("blocked")}>Loading</Button>
         <Button asChild disabled><a href="#bad">Disabled</a></Button>
+        <Dialog>
+          <DialogTrigger asChild><Button>Details</Button></DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Thông tin chi tiết của tài khoản doanh nghiệp</DialogTitle>
+            <DialogDescription>Überprüfen Sie die Einstellungen für Ihre Benachrichtigungen.</DialogDescription>
+          </DialogContent>
+        </Dialog>
         <output>{value}</output>
       </GoozzProvider>
     }
@@ -54,6 +61,7 @@ export async function controls(root) {
           await page.goto(server.resolvedUrls.local[0]+"?"+material);
           await page.waitForFunction(()=>window.refs);
           assert.deepEqual(await page.evaluate(()=>window.refs),["INPUT","TEXTAREA","BUTTON"]);
+          assert.equal(await page.getByLabel("Name").getAttribute("aria-invalid"),"true");
           await page.getByLabel("Name").fill("Đặng Minh Anh");
           await page.getByLabel("Notes").fill("Updated");
           await page.getByLabel("Locked").focus();
@@ -65,6 +73,16 @@ export async function controls(root) {
           assert.ok(await page.getByText("Loading").isDisabled());
           assert.equal(await page.getByText("Disabled").getAttribute("href"),null);
           assert.equal(await page.locator("output").innerText(),"Đặng Minh Anh");
+          assert.equal(await page.getByLabel("Name").getAttribute("aria-invalid"),"false");
+          const trigger=page.getByRole("button",{name:"Details"});
+          await trigger.focus();
+          await page.keyboard.press("Enter");
+          const dialog=page.getByRole("dialog");
+          await dialog.waitFor({timeout:4000});
+          assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+          await page.keyboard.press("Escape");
+          await dialog.waitFor({state:"detached",timeout:4000});
+          await page.waitForFunction(()=>document.activeElement.textContent==="Details",null,{timeout:4000});
           for(const width of [320,1280]){
             await page.setViewportSize({width,height:800});
             assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

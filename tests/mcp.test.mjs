@@ -91,7 +91,7 @@ test("offline MCP runtime and component metadata ship with the package", async (
   assert.equal(data.uiVersion, ui.version);
   assert.deepEqual(data.peers, ui.peerDependencies);
   assert.deepEqual(data.tokens, JSON.parse(readFileSync(join(root, "src/tokens/tokens.json"))));
-  assert.ok(data.components.every(c => Array.isArray(c.props) && typeof c.usage === "string"));
+  assert.ok(data.components.every(c => Array.isArray(c.props) && c.props.length > 0 && typeof c.usage === "string"));
   assert.ok(data.components.find(c => c.slug === "goozz-frame").requiredByExport.GoozzFrame.includes("time"));
   assert.ok(data.components.find(c => c.slug === "spatial-button").requiredByExport.SpatialButton.includes("label"));
   assert.equal(Object.keys(runtime.recipes).length, 7);
@@ -171,6 +171,10 @@ test("MCP stdio server tools, resources, lookup, search and error semantics", { 
         assert.match(info.uri, /guides\/spatial/);
         assert.match(info.layout, /SpatialProvider wraps Canvas.*sibling SpatialA11yMirror/);
       }
+    }
+    for (const prop of ["value", "defaultValue"]) {
+      const input = await call("get_component", { name: "Input", detail, prop });
+      assert.equal(input.prop.name, "value / defaultValue");
     }
     const button = await call("get_component", { name: "Button", detail, prop: "variant" });
     assert.equal(button.prop.name, "variant");

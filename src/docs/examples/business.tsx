@@ -55,7 +55,24 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
   const [stage,setStage] = useState("All");
   const [minimum,setMinimum] = useState("");
   const [editing,edit] = useState("");
-  const [saved,setSaved] = useState<{owner:string;stage:string;minimum:string}[]>([]);
+  type Filter = {owner:string;stage:string;minimum:string};
+  const [saved,remember] = useState<Filter[]>([]);
+  const storageKey = "goozz:business:filters:v1:"+template;
+  useEffect(()=>{
+    try {
+      const data = JSON.parse(sessionStorage.getItem(storageKey) ?? "[]");
+      remember(Array.isArray(data) ? data.filter(v=>v && typeof v.owner==="string" &&
+        typeof v.minimum==="string" && Number.isFinite(Number(v.minimum)) &&
+        ["All","Pending",t.done].includes(v.stage)) : []);
+    } catch { remember([]); }
+  },[storageKey,t.done]);
+  function setSaved(next:Filter[]) {
+    remember(next);
+    try {
+      if (next.length) sessionStorage.setItem(storageKey, JSON.stringify(next));
+      else sessionStorage.removeItem(storageKey);
+    } catch { setMessage("· Filter changes only apply until reload"); }
+  }
   const [grouped,group] = useState(false);
   const [view,setView] = useState("ready");
   const [revision,refresh] = useState(0);
@@ -82,7 +99,7 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
       {id:"pending",label:"Show pending",onSelect:()=>{reveal();setStage("Pending")}},
       {id:"done",label:"Show "+t.done,onSelect:()=>{reveal();setStage(t.done)}},
     ]}/>
-    <p>Sample data only. Reloading clears your edits.</p>
+    <p>Sample data only. Reloading resets records. Saved filters stay in this tab.</p>
     <p role="status">{rows.length} {t.entity}s · {rows.reduce((sum,row)=>sum+row.amount,0)} {t.amount.toLowerCase()} {message}</p>
     <form ref={form} style={{display:"flex",flexWrap:"wrap",alignItems:"end",gap:12}} onSubmit={event=>{
       event.preventDefault();
@@ -109,7 +126,7 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
         <Label style={field}>Filter by {t.owner}
           <select style={select} value={owner} onChange={e=>setOwner(e.target.value)}>
             <option value="">Everyone</option>
-            {[...new Set(rows.map(row=>row.owner))].map(value=><option key={value}>{value}</option>)}
+            {[...new Set([...rows.map(row=>row.owner),owner].filter(Boolean))].map(value=><option key={value}>{value}</option>)}
           </select>
         </Label>
         <Label style={field}>Status<select style={select} value={stage} onChange={e=>setStage(e.target.value)}>
@@ -160,7 +177,7 @@ export function BusinessDemo({template="CRM", pageSize=10}:{template?:Template;p
             <Button size="sm" variant="outline" onClick={()=>update(false)}>Reopen</Button></Inline>;
         }}
         columns={[
-          {accessorKey:"name",size:300,minSize:240,enableHiding:false,header:({column})=><DataTableColumnHeader column={column} title={t.name}/>,
+          {accessorKey:"name",meta:{title:t.name},size:300,minSize:240,enableHiding:false,header:({column})=><DataTableColumnHeader column={column} title={t.name}/>,
             cell:({row})=><div style={{whiteSpace:"normal",overflowWrap:"anywhere",maxWidth:narrow?"100%":"24rem"}}>
               <strong>{row.original.name}</strong>
               <Button size="sm" variant="ghost" aria-label={(editing===row.original.name?"Cancel ":"Edit ")+row.original.name}

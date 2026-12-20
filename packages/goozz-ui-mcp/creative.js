@@ -62,7 +62,7 @@ export function describe(data, c, args) {
     info.install = "npx shadcn@latest add " + data.namespace + "/" + c.file;
   }
   if (prop) {
-    const item = props.find(p => p.name === prop);
+    const item = props.find(p => p.name === prop) ?? props.find(p => p.name.split(/\s+\/\s+/).includes(prop));
     if (!item) return result({ error: "Unknown prop", uri: info.uri, alternatives: props.slice(0, 3).map(p => p.name) }, true);
     info.prop = item;
   } else if (detail === "reference" || fields.includes("props") || cursor !== undefined) {

@@ -158,6 +158,18 @@ try {
     assert.deepEqual(problems,[]);
   }
   assert.match(await active.locator("tbody").innerText(),/Atlas Works/);
+  await active.getByText("Column widths",{exact:true}).click();
+  const widthControl=active.getByRole("slider",{name:/Company/});
+  const originalWidth=Number(await widthControl.inputValue());
+  await widthControl.press("ArrowRight");
+  assert.equal(Number(await widthControl.inputValue()),originalWidth+1);
+  await action("Reset widths").click();
+  assert.equal(Number(await widthControl.inputValue()),originalWidth);
+  await page.reload({waitUntil:"networkidle"});
+  await active.locator("summary").filter({hasText:"Advanced filters"}).click();
+  await action("Mai · All · ≥ 2").click();
+  assert.equal(await active.getByLabel("Minimum Seats").inputValue(),"2");
+  assert.equal(await active.getByLabel("Filter by Owner").inputValue(),"Mai");
   page.once("dialog",dialog=>dialog.accept());
   await action("Reset sample").click();
   assert.equal(await active.locator("tbody tr").count(),3);

@@ -139,6 +139,12 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "input", title: "Input", file: "input", dependencies: [],
+    props: [
+      { name: "type", type: "string", description: "Choose a native input type such as email." },
+      { name: "value / defaultValue", type: "string or number", description: "Control the current value or set an initial value." },
+      { name: "onChange", type: "ChangeEventHandler<HTMLInputElement>", description: "Read the new text from currentTarget.value." },
+      { name: "readOnly / disabled", type: "boolean", description: "Read-only fields remain focusable. Disabled fields are omitted from form submission." },
+    ],
     description: "A text field carved into the surface: the opposite of a button, it sinks in.",
     examples: [
       { id: "input-demo" },
@@ -150,30 +156,61 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "textarea", title: "Textarea", file: "textarea", dependencies: [],
+    props: [
+      { name: "rows", type: "number", description: "Set the initial number of visible lines." },
+      { name: "value / defaultValue", type: "string", description: "Use one state model for the lifetime of the field." },
+      { name: "onChange", type: "ChangeEventHandler<HTMLTextAreaElement>", description: "Update controlled text on every edit." },
+      { name: "aria-invalid", type: "boolean", description: "Link the error message with aria-describedby." },
+    ],
     description: "Multi-line version of Input with the same sunken well.",
     examples: [{ id: "textarea-demo" }],
     usage: `import { Textarea } from "@/components/ui/textarea"\n\n<Textarea placeholder="Write a note…" />`,
   },
   {
     slug: "label", title: "Label", file: "label", dependencies: ["radix-ui"],
+    props: [
+      { name: "htmlFor", type: "string", description: "Match the id of the control to move focus when clicked." },
+      { name: "children", type: "ReactNode", description: "Provide visible text that describes the field." },
+    ],
     description: "Accessible label that also lays out an inline control and its text.",
     examples: [{ id: "label-demo" }],
     usage: `import { Label } from "@/components/ui/label"\n\n<Label htmlFor="name">Village name</Label>`,
   },
   {
     slug: "checkbox", title: "Checkbox", file: "checkbox", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "checked / defaultChecked", type: "boolean or indeterminate", description: "Use indeterminate for partially selected groups." },
+      { name: "onCheckedChange", type: "(state) => void", description: "Handle both boolean and mixed states." },
+      { name: "disabled", type: "boolean", description: "Prevent keyboard and pointer changes." },
+    ],
     description: "Ticks with a little jelly wobble and a stamped check mark.",
     examples: [{ id: "checkbox-demo" }],
     usage: `import { Checkbox } from "@/components/ui/checkbox"\n\n<Checkbox defaultChecked />`,
   },
   {
     slug: "switch", title: "Switch", file: "switch", dependencies: ["radix-ui"],
+    props: [
+      { name: "checked / defaultChecked", type: "boolean", description: "Set the current or initial switch state." },
+      { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Persist the next state." },
+      { name: "pending", type: "boolean", description: "Block interaction during an update." },
+      { name: "error", type: "boolean or string", description: "Mark a failed update." },
+      { name: "sound", type: "boolean", description: "Enable feedback inside the sound provider." },
+    ],
     description: "A marble that rolls along a sunken groove and squashes as it lands.",
     examples: [{ id: "switch-demo" }],
     usage: `import { Switch } from "@/components/ui/switch"\n\n<Switch defaultChecked />`,
   },
   {
     slug: "slider", title: "Slider", file: "slider", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "number[]", description: "Provide one number per thumb." },
+      { name: "min / max / step", type: "number", description: "Bound and quantize values." },
+      { name: "onValueChange", type: "(values: number[]) => void", description: "Preview values while dragging." },
+      { name: "onValueCommit", type: "(values: number[]) => void", description: "Persist the final selection." },
+      { name: "pending", type: "boolean", description: "Block dragging during an update." },
+      { name: "error", type: "boolean or string", description: "Mark invalid values." },
+      { name: "sound", type: "boolean", description: "Enable ticks inside the sound provider." },
+    ],
     description: "Groove and marble thumbs. Supports one value or a range.",
     examples: [{ id: "slider-demo" }, { id: "slider-range", title: "Range and disabled" }],
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
@@ -259,6 +296,10 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "card", title: "Card", file: "card", dependencies: [],
+    props: [
+      { name: "children", type: "ReactNode", description: "Compose CardHeader, CardContent and CardFooter inside Card." },
+      { name: "className", type: "string", description: "Adjust spacing and width on the outer container." },
+    ],
     description: "A thick paper board with a wall and a soft contact shadow.",
     examples: [
       { id: "card-demo" },
@@ -268,6 +309,11 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "tabs", title: "Tabs", file: "tabs", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Pair each TabsTrigger with TabsContent using the same value." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Respond when the active panel changes." },
+      { name: "activationMode", type: "automatic or manual", description: "Choose manual activation for expensive panels." },
+    ],
     description: "A sunken tray with one raised tile that slides, with a bounce, to the active tab.",
     examples: [{ id: "tabs-demo" }, { id: "tabs-icons", title: "With icons", description: "On phones the icon stacks above the label and tabs share the width." }],
     usage: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"`,
@@ -338,24 +384,45 @@ export const components: ComponentDoc[] = [
   },
   {
     slug: "tooltip", title: "Tooltip", file: "tooltip", dependencies: ["radix-ui"],
+    props: [
+      { name: "delayDuration", type: "number", description: "Delay opening in milliseconds. TooltipProvider defaults to 120." },
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize Tooltip visibility." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Respond to hover, focus or dismissal." },
+    ],
     description: "A little hanging tag that swings into place.",
     examples: [{ id: "tooltip-demo" }],
     usage: `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"`,
   },
   {
     slug: "dialog", title: "Dialog", file: "dialog", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize Dialog visibility." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Handle trigger activation and dismissal." },
+      { name: "modal", type: "boolean", description: "Keep focus inside the dialog while open." },
+      { name: "children", type: "ReactNode", description: "Pair DialogTrigger with DialogContent and give it a DialogTitle." },
+    ],
     description: "A framed board that bounces in over a warm dimmed backdrop, and drops away on close.",
     examples: [{ id: "dialog-demo" }, { id: "dialog-confirm", title: "Confirm a destructive action" }],
     usage: `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"`,
   },
   {
     slug: "toast", title: "Toast", file: "sonner", extraFiles: ["glyphs"], dependencies: ["sonner"],
+    props: [
+      { name: "position", type: "ToasterProps[position]", description: "Place the notification stack. Defaults to top-center." },
+      { name: "duration", type: "number", description: "Set the default display time in milliseconds." },
+      { name: "visibleToasts", type: "number", description: "Limit the number of visible notifications." },
+    ],
     description: "Sonner, unstyled, wearing the kit's skin. Pops in; warnings use a rain cloud, never red.",
     examples: [{ id: "toast-demo" }, { id: "toast-static", title: "Static", description: "The same skin as plain markup, with icons from the [icons gallery](/docs/icons)." }],
     usage: `import { Toaster } from "@/components/ui/sonner"\nimport { toast } from "sonner"\n\n// once, near the root\n<Toaster />\n\ntoast.success("Rice harvested", { description: "+120 coins" })`,
   },
   {
     slug: "table", title: "Table", file: "table", extraFiles: ["glyphs"], dependencies: [],
+    props: [
+      { name: "children", type: "ReactNode", description: "Group TableRow elements under TableHeader and TableBody." },
+      { name: "aria-label", type: "string", description: "Name the table when there is no TableCaption." },
+      { name: "className", type: "string", description: "Style the table element." },
+    ],
     description: "A plain, semantic table on a board: grey sentence-case headers, no header band, no zebra rows, numbers right-aligned.",
     examples: [{ id: "table-demo" }],
     usage: `import { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption } from "@/components/ui/table"`,
@@ -435,6 +502,13 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "select", title: "Select", file: "select", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Match the value of a SelectItem." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Receive the selected item value." },
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize the list." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Handle opening and dismissal." },
+      { name: "disabled", type: "boolean", description: "Disable selection." },
+    ],
     description: "A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts.",
     examples: [{ id: "select-demo" }],
     usage: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"`,
@@ -455,24 +529,45 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "popover", title: "Popover", file: "popover", dependencies: ["radix-ui"],
+    props: [
+      { name: "open / defaultOpen", type: "boolean", description: "Control or initialize the panel." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Synchronize visibility on dismissal." },
+      { name: "modal", type: "boolean", description: "Choose whether interaction stays inside the panel." },
+    ],
     description: "A small board that pops out of its trigger.",
     examples: [{ id: "popover-demo" }],
     usage: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"`,
   },
   {
     slug: "accordion", title: "Accordion", file: "accordion", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "type", type: "single or multiple", description: "Choose how many items can expand." },
+      { name: "value / defaultValue", type: "string or string[]", description: "Match AccordionItem values. Multiple mode uses an array." },
+      { name: "collapsible", type: "boolean", description: "Allow the final open item to close in single mode." },
+      { name: "onValueChange", type: "(value) => void", description: "Store the expanded item keys." },
+    ],
     description: "Stacked boards; the open one unfolds and its chevron flips with a bounce.",
     examples: [{ id: "accordion-demo" }],
     usage: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"`,
   },
   {
     slug: "radio-group", title: "Radio Group", file: "radio-group", dependencies: ["radix-ui"],
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Choose a RadioGroupItem by value." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Handle selection by mouse or keyboard." },
+      { name: "orientation", type: "horizontal or vertical", description: "Match arrow navigation to the visual layout." },
+    ],
     description: "Marbles dropped into sunken cups. Works as plain rows or as choice cards.",
     examples: [{ id: "radio-group-demo" }, { id: "radio-group-cards", title: "Choice cards", description: "Wrap each item in a `label.gz-radio-card`." }],
     usage: `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"`,
   },
   {
     slug: "toggle-group", title: "Toggle Group", file: "toggle-group", dependencies: ["radix-ui"],
+    props: [
+      { name: "type", type: "single or multiple", description: "Choose exclusive or independent selection." },
+      { name: "value / defaultValue", type: "string or string[]", description: "Use an array in multiple mode." },
+      { name: "onValueChange", type: "(value) => void", description: "Handle an empty selection when toggled off." },
+    ],
     description: "A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle.",
     examples: [{ id: "toggle-group-demo" }],
     usage: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
@@ -486,24 +581,43 @@ const columns: ColumnDef<Plot>[] = [
   },
   {
     slug: "skeleton", title: "Skeleton", file: "skeleton", dependencies: [],
+    props: [
+      { name: "className", type: "string", description: "Match the dimensions of the loaded content." },
+      { name: "style", type: "CSSProperties", description: "Specify a dynamic width or height. Announce loading on the parent." },
+    ],
     description: "Sunken clay placeholders with a slow sheen. Size them like the real content so nothing jumps.",
     examples: [{ id: "skeleton-demo" }],
     usage: `import { Skeleton } from "@/components/ui/skeleton"\n\n<Skeleton className="h-5 w-40" />`,
   },
   {
     slug: "pagination", title: "Pagination", file: "pagination", extraFiles: ["glyphs"], dependencies: [],
+    props: [
+      { name: "aria-label", type: "string", description: "Distinguish multiple navigation regions." },
+      { name: "PaginationLink.href", type: "string", description: "Link to a page that works without client navigation." },
+      { name: "PaginationLink.isActive", type: "boolean", description: "Identify the current page." },
+    ],
     description: "Page links as small blocks; the current page is the raised primary one.",
     examples: [{ id: "pagination-demo" }],
     usage: `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@/components/ui/pagination"`,
   },
   {
     slug: "breadcrumb", title: "Breadcrumb", file: "breadcrumb", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    props: [
+      { name: "aria-label", type: "string", description: "Name the breadcrumb navigation." },
+      { name: "BreadcrumbLink.href", type: "string", description: "Set the destination of an ancestor." },
+      { name: "BreadcrumbLink.asChild", type: "boolean", description: "Delegate navigation to a router link." },
+      { name: "BreadcrumbPage.children", type: "ReactNode", description: "Label the current location." },
+    ],
     description: "Where you are, and the way back. Used on detail screens opened from a table.",
     examples: [{ id: "data-table-demo", title: "In context", description: "Open any row to see the breadcrumb." }],
     usage: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"`,
   },
   {
     slug: "separator", title: "Separator", file: "separator", dependencies: ["radix-ui"],
+    props: [
+      { name: "orientation", type: "horizontal or vertical", description: "Choose the divider axis." },
+      { name: "decorative", type: "boolean", description: "Defaults to true. Set false for a meaningful semantic boundary." },
+    ],
     description: "A carved groove between groups, horizontal or vertical.",
     examples: [{ id: "separator-demo" }],
     usage: `import { Separator } from "@/components/ui/separator"`,
