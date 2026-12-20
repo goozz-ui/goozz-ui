@@ -78,7 +78,7 @@ const plays = (shorthand, options) => {
 
 test("every @keyframes of the kit is kept as its stylesheets write it, and none is missing", () => {
   const names = [...new Set([...plastic.keys(), ...clear.keys()])].sort();
-  assert.equal(plastic.size, 63, "@keyframes in components.css");
+  assert.equal(plastic.size, 64, "@keyframes in components.css");
   assert.equal(clear.size, 1, "@keyframes in glass.css");
   assert.deepEqual(Object.keys(KIT_KEYFRAMES).sort(), names, "the registry and the stylesheets do not name the same keyframes");
   for (const [name, kept] of Object.entries(KIT_KEYFRAMES)) {

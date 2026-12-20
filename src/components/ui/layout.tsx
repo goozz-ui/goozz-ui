@@ -1,3 +1,4 @@
+import { useGameInput } from "./game-input";
 import * as React from "react";
 import { ReducedMotionContext, type MotionProfile } from "./motion";
 import { Slot } from "radix-ui";
@@ -50,28 +51,7 @@ export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
 export function GoozzProvider({ palette, material, density, motion, motionProfile, sound, haptics, gamepad, children, onClick, ...props }: GoozzProviderProps) {
   const reduced = React.useContext(ReducedMotionContext) || motion === "reduced";
   const root = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    if (!gamepad || !navigator.getGamepads) return;
-    let frame = 0, last = -1;
-    function poll() {
-      const el = root.current;
-      const pad = navigator.getGamepads().find(Boolean);
-      if (el && pad && document.hasFocus() && el.contains(document.activeElement)) {
-        const key = [0,12,13,14,15].find(i => pad.buttons[i]?.pressed) ?? -1;
-        if (key !== last && key >= 0) {
-          const controls = Array.from(el.querySelectorAll<HTMLElement>("button:enabled,a[href],input:enabled,[tabindex='0']"))
-            .filter(c => c.tabIndex >= 0 && !c.closest("[inert],[aria-disabled=true]") && c.getClientRects().length);
-          const i = controls.indexOf(document.activeElement as HTMLElement);
-          if (key === 0) controls[i]?.click();
-          else controls[(i + (key === 12 || key === 14 ? -1 : 1) + controls.length) % controls.length]?.focus();
-        }
-        last = key;
-      }
-      frame = requestAnimationFrame(poll);
-    }
-    poll();
-    return () => cancelAnimationFrame(frame);
-  }, [gamepad]);
+  useGameInput(root, !!gamepad);
   return <div {...props} ref={root} data-slot="goozz-provider" data-palette={palette} data-material={material}
     data-density={density} data-motion-profile={motionProfile} data-motion={reduced?"reduced":motion} onClick={event => {
       onClick?.(event);

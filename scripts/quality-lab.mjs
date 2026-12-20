@@ -186,6 +186,23 @@ try {
   await page.waitForFunction(()=>document.querySelector("#studio output").textContent.includes("Reduced"));
   await page.setViewportSize({width:320,height:800});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto("http://127.0.0.1:4597/game-kit/",{waitUntil:"networkidle"});
+  const gameStudio=page.locator("#game-studio");
+  const demo=gameStudio.locator(".gz-game-demo");
+  for(const [i,name] of ["Cozy Farm","Fantasy RPG","Dungeon Crawler","Card Battler","Team Arena","Racing","Survival","Idle Tycoon"].entries()){
+    await gameStudio.getByRole("button",{name,exact:true}).click();
+    const code=await gameStudio.locator('a[download="App.tsx"]').evaluate(a=>decodeURIComponent(a.href.split(",")[1]));
+    writeFileSync(folder+"/Game"+i+".tsx",code);
+    await demo.getByRole("button",{name:"Reward",exact:true}).click();
+    await demo.getByText("Score 1 / 15",{exact:true}).waitFor();
+  }
+  for(const [width,height] of [[320,740],[390,844],[844,390],[1280,800]]){
+    await page.setViewportSize({width,height});
+    assert.ok(await demo.evaluate(el=>el.scrollWidth<=el.clientWidth+1), "HUD overflow at "+width);
+    await demo.screenshot({path:folder+"/game-"+width+".png"});
+  }
+  await gameStudio.getByRole("button",{name:"Run game benchmark"}).click();
+  await gameStudio.locator("output").filter({hasText:"FPS"}).waitFor();
   assert.deepEqual(errors,[]);
   const config={compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"bundler",jsx:"react-jsx",noEmit:true,skipLibCheck:true,strict:true,paths:{"@goozz-ui/ui":["../packages/goozz-ui/dist/types/index.d.ts"],"@goozz-ui/ui/*":["../packages/goozz-ui/dist/*"]}},include:["*.tsx","styles.d.ts"]};
   writeFileSync(folder+"/styles.d.ts",'declare module "*.css";');

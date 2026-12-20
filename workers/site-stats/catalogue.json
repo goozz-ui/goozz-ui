@@ -402,6 +402,26 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/game-economy",
+      "title": "Trading and season rewards",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-flow",
+      "title": "Game flow and multiplayer",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-combat",
+      "title": "Combat HUD",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/game-input",
+      "title": "Game controls",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/plot-grid",
       "title": "Plot Grid",
       "group": "Components"

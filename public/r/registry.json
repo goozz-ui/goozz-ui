@@ -283,7 +283,8 @@
         "utils",
         "goozz-ui/goozz-ui/sound",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/motion"
+        "goozz-ui/goozz-ui/motion",
+        "goozz-ui/goozz-ui/game-input"
       ],
       "files": [
         {
@@ -4336,6 +4337,73 @@
           "path": "src/spatial/components/spatial-paper-tear.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-paper-tear.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-input",
+      "type": "registry:ui",
+      "title": "Game Input",
+      "description": "Controlled game input components for Goozz Game Kit.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/game-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "game-combat",
+      "type": "registry:ui",
+      "title": "Game Combat",
+      "description": "Controlled game combat components for Goozz Game Kit.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/motion",
+        "goozz-ui/goozz-ui/sound"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/game-combat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "game-economy",
+      "type": "registry:ui",
+      "title": "Game Economy",
+      "description": "Controlled game economy components for Goozz Game Kit.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/item-info"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/game-economy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "game-flow",
+      "type": "registry:ui",
+      "title": "Game Flow",
+      "description": "Controlled game flow components for Goozz Game Kit.",
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/game-core",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/game-flow.tsx",
+          "type": "registry:ui"
         }
       ]
     }

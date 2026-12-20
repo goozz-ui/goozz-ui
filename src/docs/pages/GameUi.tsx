@@ -33,12 +33,16 @@ const kit: [slug: string, name: string, what: string, wire: string][] = [
 
 export function GameUi() {
   const bySlug = new Map(components.map((c) => [c.slug, c]));
+  const reference=GAME_SECTIONS.flatMap(([,slugs])=>slugs.map(slug=>{
+    const doc=bySlug.get(slug)!;
+    return kit.find(row=>row[0]===slug)??[slug,doc.title,doc.description,doc.props?.map(prop=>prop.name).join(", ")||"See guide"];
+  }));
   return (
     <article>
       <h1 className="doc-h1">Goozz Game Kit</h1>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="default">Game Kit</Badge>
-        <Badge variant="outline">{kit.length} 2D components · {blocks.length} full screens · 3D / VR / AR Spatial ready</Badge>
+        <Badge variant="outline">{reference.length} component guides · {blocks.length} full screens · 3D / VR / AR Spatial ready</Badge>
       </div>
       <p className="doc-lead">
         Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds — separate from the core UI primitives.
@@ -48,6 +52,7 @@ export function GameUi() {
         Plain data in, events out, so they fit React state, a store, a server or an ECS.
       </p>
 
+      <Link to="/game-kit#game-studio">Open Game Studio and export a playable starter →</Link>
       <h2 className="doc-h2" id="showcase">Browse the kit</h2>
       <div className="grid gap-6">
         {GAME_SECTIONS.map(([section, slugs]) => (
@@ -100,7 +105,7 @@ export function GameUi() {
         <table className="doc-table">
           <thead><tr><th>Component</th><th>What it does</th><th>Wire it with</th></tr></thead>
           <tbody>
-            {kit.map(([slug, name, what, wire]) => (
+            {reference.map(([slug, name, what, wire]) => (
               <tr key={slug}><td><Link to={`/docs/components/${slug}`}>{name}</Link></td><td>{what}</td><td><span className="flex flex-wrap gap-1">{wire.split(", ").map((w) => <code key={w} className="doc-inline whitespace-nowrap">{w}</code>)}</span></td></tr>
             ))}
           </tbody>

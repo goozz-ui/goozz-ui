@@ -93,6 +93,9 @@ function useViewportMobile(breakpoint: number): boolean {
 
 export type GameShellProps = React.ComponentProps<"div"> & {
   /** Breakpoint in px below which panels switch from docked side drawers to touch-friendly bottom sheets. */
+  skin?: "cozy" | "fantasy" | "arcade" | "sci-fi" | "dark" | "pixel" | "minimal";
+  cinematic?: boolean;
+  hudScale?: number;
   mobileBreakpoint?: number;
   /**
    * Layout height mode: "container" fills parent (min-height 520px), "viewport" fills 100dvh, "fill" takes exactly its
@@ -116,7 +119,7 @@ export type GameShellProps = React.ComponentProps<"div"> & {
 function GameShell({
   className,
   children,
-  mobileBreakpoint = 768,
+  mobileBreakpoint = 768, skin, cinematic, hudScale,
   layout = "container",
   topLeftInset,
   onStageFocus,
@@ -307,12 +310,14 @@ function GameShell({
       <div
         ref={shellRef}
         data-slot="game-shell"
+        data-game-skin={skin}
+        data-cinematic={cinematic || undefined}
         data-layout={layout}
         data-mobile={isMobile || undefined}
         data-layer-count={layers.length}
         data-inset-tl={insetPx > 0 || undefined}
         className={cn("gz-gameshell", layout === "viewport" && "gz-gameshell--viewport", layout === "fill" && "gz-gameshell--fill", className)}
-        style={insetPx > 0 ? ({ ...style, "--gz-gameshell-inset-tl": `${insetPx}px` } as React.CSSProperties) : style}
+        style={{...style,...(insetPx>0?{"--gz-gameshell-inset-tl":insetPx+"px"}:{}),...(hudScale?{"--gz-hud-scale":Math.min(1.5,Math.max(.75,hudScale))}:{})} as React.CSSProperties}
         {...props}
       >
         {children}
@@ -346,7 +351,7 @@ function GameShellStage({ className, label, children, ...props }: GameShellStage
   );
 }
 
-export type GameShellHudPosition = "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right" | "full";
+export type GameShellHudPosition = "top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center-left" | "center-right" | "center" | "top-center" | "bottom-center" | "full";
 
 export type GameShellHudProps = React.ComponentProps<"div"> & {
   position?: GameShellHudPosition;

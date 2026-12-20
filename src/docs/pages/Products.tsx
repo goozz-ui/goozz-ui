@@ -1,5 +1,6 @@
 import { NavIcon } from "../site/nav-icons";
 import { Revenue } from "../examples/business";
+import { GameStudio } from "./GameStudio";
 import { BusinessStudio } from "./BusinessStudio";
 import { CodeBlock } from "../site/CodeBlock";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export default function Products({path}: {path:string}) {
           {business ? <BusinessStudio/> : path==="/core-ui" ? <UseApp /> : path==="/game-kit" ? <UseGame /> : <><Use3d /><UseXr /></>}
         </div>
       </section>
+      {path==="/game-kit" && <GameStudio/>}
       {business && <section className="home-section">
         <h2 className="home-h2">Use the Business preset</h2>
         <p className="home-p">Load the styles and fonts once. Apply this preset to one workspace to keep the rest of your app unchanged.</p>

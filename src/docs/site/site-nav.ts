@@ -93,6 +93,7 @@ export const SIDEBAR_ICONS: Record<string, string> = {
   "Getting started": "Sprout",
   "Fonts": "Pencil",
   "Core components": "LayoutDashboard",
+  "Game systems": "Gamepad2",
   "Game kit": "Gamepad2",
   "Spatial (3D / VR / AR)": "Globe",
   "Theming": "Palette",

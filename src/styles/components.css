@@ -3984,3 +3984,68 @@
     transition-duration: 0ms !important; transition-delay: 0ms !important;
   }
 }
+
+@layer components {
+  :root {
+    --gz-game-health:var(--gz-success); --gz-game-mana:var(--gz-info); --gz-game-shield:var(--gz-secondary);
+    --gz-game-stamina:var(--gz-reward); --gz-game-cooldown:var(--gz-primary); --gz-game-damage:var(--gz-danger-ink);
+    --gz-game-fire:var(--gz-danger); --gz-game-water:var(--gz-info); --gz-game-buff:var(--gz-success);
+    --gz-game-debuff:var(--gz-danger); --gz-game-ally:var(--gz-info); --gz-game-enemy:var(--gz-danger);
+    --gz-hud-gap:var(--gz-space-2); --gz-hud-scale:1;
+  }
+  .gz-gameshell[data-cinematic] > :is(.gz-gameshell__hud,.gz-gameshell__actionbar) { display:none; }
+  .gz-gameshell__hud:not([data-docked]) { gap:var(--gz-hud-gap); zoom:var(--gz-hud-scale); max-width:100%; box-sizing:border-box; }
+  .gz-gameshell__hud--top-center,.gz-gameshell__hud--bottom-center { left:50%; translate:-50% 0; }
+  .gz-gameshell__hud--top-center { top:0; }
+  .gz-gameshell__hud--bottom-center { bottom:0; }
+  .gz-gameshell__hud--center { left:50%;top:50%;translate:-50% -50%; }
+  .gz-gameshell__hud--center-left,.gz-gameshell__hud--center-right { top:50%;translate:0 -50%; }
+  .gz-gameshell__hud--center-left { left:0; }
+  .gz-gameshell__hud--center-right { right:0; }
+  .gz-gameshell[data-game-skin] .gz-gameshell__hud:not([data-docked]) {
+    padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  }
+  [data-game-skin] { --gz-game-edge:var(--gz-outline); --gz-game-radius:18px; --gz-game-shadow:0 4px var(--gz-game-edge); }
+  [data-game-skin="fantasy"] { --gz-game-edge:#a6772b;--gz-game-radius:20px 4px;--gz-game-shadow:0 0 0 3px #563520; }
+  [data-game-skin="arcade"] { --gz-game-edge:#ad227a;--gz-game-shadow:4px 4px #673ac2;--gz-game-radius:24px; }
+  [data-game-skin="sci-fi"] { --gz-game-edge:#0789a4;--gz-game-radius:2px 16px;--gz-game-shadow:0 0 12px #00c8ff80; }
+  [data-game-skin="dark"] { --gz-game-edge:#746389;--gz-game-radius:6px;--gz-game-shadow:0 6px 16px #07061999; }
+  [data-game-skin="pixel"] { --gz-game-radius:0;--gz-game-shadow:4px 4px var(--gz-outline);font-family:monospace; }
+  [data-game-skin="minimal"] { --gz-game-radius:4px;--gz-game-shadow:none;--gz-game-edge:var(--gz-text-muted); }
+  [data-game-skin] :is(.gz-card,.gz-button,.gz-game-panel) { border-color:var(--gz-game-edge);border-radius:var(--gz-game-radius); }
+  [data-game-skin] :is(.gz-card,.gz-game-panel) { box-shadow:var(--gz-game-shadow, none); }
+  .gz-game-actions { display:flex;flex-wrap:wrap;align-items:center;gap:var(--gz-hud-gap); }
+  .gz-game-actions button { min-height:44px; }
+  .gz-dpad { display:grid;grid-template-columns:repeat(3,48px);grid-auto-rows:48px;gap:4px; }
+  .gz-dpad .gz-button { padding:0; }
+  .gz-joystick { touch-action:none;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--gz-surface-sunken);border:2px solid var(--gz-outline); }
+  .gz-joystick span { width:36px;height:36px;border-radius:50%;background:var(--gz-primary);border:2px solid var(--gz-outline); }
+  .gz-health .gz-statbar__track { background:var(--gz-surface-sunken); }
+  .gz-health .gz-statbar__track::before { content:""; position:absolute; inset:0 auto 0 0; width:var(--gz-damage-trail); background:var(--gz-danger); transition:width var(--gz-motion-slow) ease-out var(--gz-motion-fast); }
+  .gz-health .gz-statbar__fill { position:relative; transition:width var(--gz-motion-fast) ease-out; }
+  .gz-damage { color:var(--gz-game-damage);font-variant-numeric:tabular-nums; }
+  .gz-damage[data-critical] { font-size:1.4em; }
+  .gz-game-fx { display:inline-block; pointer-events:none; }
+  @media(prefers-reduced-motion:no-preference) {
+    .gz-game-fx:not([data-effect="still"]) { animation-name:gz-pop;animation-duration:var(--gz-motion-enter); }
+    .gz-game-fx:is([data-effect="hit"],[data-effect="shake"]) { animation-name:gz-shake; }
+    .gz-game-fx:is([data-effect="coin"],[data-effect="xp"]) { animation-name:gz-game-flight;animation-duration:var(--gz-motion-accent); }
+    .gz-game-fx:is([data-effect="flash"],[data-effect="rarity"]) { animation-name:gz-glint; }
+    .gz-game-fx:is([data-effect="critical"],[data-effect="combo"],[data-effect="level"]) { animation-name:gz-bounce-in-up; }
+  }
+}
+@keyframes gz-game-flight { to { translate:var(--gz-game-flight-x,24px) var(--gz-game-flight-y,-32px);opacity:0; } }
+@layer components {
+  .gz-game-demo { display:grid; gap:16px;grid-template-columns:minmax(0,1fr);padding:12px;background:var(--gz-page);color:var(--gz-text);border-radius:18px; }
+  .gz-game-demo:fullscreen { overflow:auto;align-content:center; }
+  .gz-game-demo .gz-gameshell { height:var(--gz-preview-height,360px);border-radius:16px;container-type:inline-size; }
+  .gz-game-demo .gz-game-scene { display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px;box-sizing:border-box;
+    background:linear-gradient(160deg,var(--gz-surface),var(--gz-surface-sunken)); }
+  .gz-game-scene strong { font-size:clamp(20px,5cqw,34px); }
+  .gz-game-demo .gz-statbar { min-width:140px; }
+  .gz-game-panel { padding:8px;background:var(--gz-surface);border:2px solid var(--gz-outline);user-select:none; }
+  .gz-game-demo .gz-game-actions { justify-content:center; }
+  .gz-game-demo .gz-game-actions .gz-button { white-space:normal; overflow-wrap:anywhere; }
+  .gz-game-demo .gz-gameshell[data-game-skin="dark"] .gz-game-scene { background:#201d34;color:#fff; }
+  .gz-game-demo .gz-gameshell[data-game-skin="sci-fi"] .gz-game-scene { background:repeating-linear-gradient(0deg,#103043 0 22px,#164a58 22px 23px);color:#ebffff; }
+}
