@@ -18,7 +18,7 @@ import { Badge } from "@/components/ui/badge"
     at={0.3}
     title="PETAL BURST!"
     badges={<Badge variant="secondary">COMBO ×1</Badge>}
-    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" label="Hero with a sprout" />}
+    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" aria-label="Hero with a sprout" />}
   />
 </div>
 
@@ -73,7 +73,7 @@ export default function CutInDemo() {
             <Badge variant="outline">Round 1</Badge>
           </>
         }
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" label="Hero with a sprout" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" aria-label="Hero with a sprout" />}
       />
       <CutIn
         at={1.8}
@@ -86,7 +86,7 @@ export default function CutInDemo() {
             <Badge variant="outline">Round 2</Badge>
           </>
         }
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}
       />
     </ReplayStage>
   );

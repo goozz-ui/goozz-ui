@@ -83,7 +83,7 @@ export default function VillageShop() {
           <span className="ml-auto">{wallet$}</span>
         </GameShellHud>
         <GameShellStage label="Village general store shelves" className="overflow-y-auto p-2">
-          <Shop items={items} wallet={wallet} categories={STORE_CATEGORIES} category={category} onCategoryChange={setCategory} refreshAt={refreshAt} onSelect={choose} onBuy={choose} />
+          <Shop items={items} wallet={wallet} categories={STORE_CATEGORIES} category={category} onCategoryChange={setCategory} refreshAt={refreshAt} onActivate={choose} onBuy={choose} />
         </GameShellStage>
         {dialog}
       </GameShell>
@@ -100,7 +100,7 @@ export default function VillageShop() {
         category={category}
         onCategoryChange={setCategory}
         refreshAt={refreshAt}
-        onSelect={choose}
+        onActivate={choose}
         onBuy={choose}
         headerEnd={
           <CurrencyBar

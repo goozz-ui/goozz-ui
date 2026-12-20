@@ -106,7 +106,7 @@ function Scene() {
             <Badge variant="outline">Round 1</Badge>
           </>
         }
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" label="Hero with a sprout" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="sprout" aria-label="Hero with a sprout" />}
       />
       <CutIn
         at={2.0}
@@ -119,7 +119,7 @@ function Scene() {
             <Badge variant="outline">Round 2</Badge>
           </>
         }
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}
       />
       <SkillCharge
         at={3.4}
@@ -127,7 +127,7 @@ function Scene() {
         to={5.3}
         until={5.7}
         name={["SUN", "BLAZE!!"]}
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}
       />
       <ScreenFlash at={[5.7, 6.0]} />
       <VictoryBanner at={6.0} text="LEVEL UP!" scale={0.55}>

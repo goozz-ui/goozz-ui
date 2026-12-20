@@ -9,7 +9,7 @@ For people and for agents: pick an install path, run the quest, then theme it. E
 | You are | Run or add | Docs |
 |---|---|---|
 | Any project, with an AI coding agent | `Paste the one-prompt setup below. The agent reads llms.txt, picks a path and installs.` | [Agent prompt](https://www.goozz.io/docs/installation/#agent-prompt) |
-| React 18 or 19 (Vite, Next.js, Remix), no Tailwind needed | `npm install @goozz-ui/ui` | [npm package](https://www.goozz.io/docs/installation/#npm) |
+| React 19 (Vite, Next.js, Remix), no Tailwind needed | `npm install @goozz-ui/ui` | [npm package](https://www.goozz.io/docs/installation/#npm) |
 | A shadcn/ui project with Tailwind CSS v4 | `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/button` | [shadcn registry](https://www.goozz.io/docs/installation/#shadcn) |
 | Vue, Svelte, plain HTML | `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />` | [CSS only](https://www.goozz.io/docs/installation/#css) |
 | Icons only, or moving off lucide-react | `npm install @goozz-ui/icons` | [Goozz Icons](https://www.goozz.io/docs/icons/) |

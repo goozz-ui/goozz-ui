@@ -24,7 +24,7 @@ import { StatusIndicator } from "@/components/ui/status-indicator"
 | status | `"online" \| "idle" \| "pending" \| "warning" \| "error" \| "offline"` | – | State hue, lamp geometry (circle, diamond, square, spinner) and default label. |
 | label | `ReactNode` | `status label` | Custom text next to the lamp. |
 | variant | `"pill" \| "inline" \| "dot"` | `"pill"` | Framed Goozz pill, bare inline row or compact status lamp. |
-| pulse | `boolean` | `auto` | Subtle ambient ring pulse on active states (stops under prefers-reduced-motion). |
+| pulse | `boolean` | `auto` | Overrides the ambient pulse. `true` always pulses, `false` never does. Default: follows `status` (online, pending, warning and error pulse). |
 | entityId / selected | `string / boolean` | – | Highlights when matching SelectionProvider's selectedId. |
 
 ### Example
@@ -119,7 +119,7 @@ export type StatusIndicatorProps = React.ComponentProps<"span"> & {
   status: StatusKind;
   label?: React.ReactNode;
   variant?: "pill" | "inline" | "dot";
-  /** Disable subtle ambient pulse even on active statuses. */
+  /** Overrides the ambient pulse. `true` always pulses, `false` never does. Default: follows `status` (online, pending, warning and error pulse). */
   pulse?: boolean;
   /** Optional entity id to highlight when matching SelectionProvider. */
   entityId?: string;

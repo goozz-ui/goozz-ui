@@ -19,7 +19,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
       onItemsChange={(next, change) => setBag(next)}
       columns={6}
       lockedFrom={18}
-      selected={picked}
+      selectedIndex={picked}
       onSelect={(item, index) => pick(item, index)}
     />
   </Canvas>
@@ -39,11 +39,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
 | columns | `number` | `auto-fill` | Fixed column count; the tiles shrink alike on a narrow board instead of overflowing it (minmax(0, var(--slot))), as the 2D grid does. Without it, as many --slot columns as fill the width. |
 | slotSize | `number` | `64` | Tile size in px (--slot) — the rule's own default. |
 | title, showCapacity | `string, boolean` | – | The board's title, in the head of .gz-inventory__head at its own size, with the capacity chip of .gz-inventory__cap beside it — "used / capacity", counted over the whole bag and stopping at the lock, as the 2D used and capacity are. The chip is the 2D showCapacity's, on when a title is set. |
-| categories, allLabel | `{ id, label, icon?, match? }[], string` | – | Tabs to filter the bag by, an "All" one before them (the 2D allLabel, "All"). A tab shows the slots whose item is of its id — or that its own match accepts — as the 2D category is; the icon is one <svg>. While a filter holds the empty slots hide, and nothing moves (the 2D canDrag). |
+| categories, allLabel | `{ id, label, icon?, match? }[], string` | – | Tabs to filter the bag by, an "All" one before them (the 2D labels.all, "All"). A tab shows the slots whose item is of its id — or that its own match accepts — as the 2D category is; the icon is one <svg>. While a filter holds the empty slots hide, and nothing moves (the 2D canDrag). |
 | search | `boolean \| string` | – | The search field of the kit's own SpatialInput, 40px tall in its row (the rule's min-height), taking what its line gives it between 160px and 260px. It looks in each item's name, type and tags, trimmed and caseless, as the 2D query does; true gives the 2D placeholder, "Search items…". |
 | sorts | `{ id, label, compare }[]` | – | Sort buttons: each lays the bag's filled unlocked slots out again by its compare — applySort in inventory-state.ts, the 2D sortBy — locked slots keeping theirs, empties last, and hands the next slots back through onItemsChange with the { type: "sort", sortId } change. |
 | tooltip | `boolean` | `true` | Show an item's own card — the compact SpatialItemInfo — beside its tile on hover (after the 2D TooltipProvider's 250ms) and at once for the keyboard; it hides while the pointer carries an item, as the 2D tag is. The card reads the item's name, icon, count, rarity, type, level, description, stats and value. |
-| selected, defaultSelected, onSelect | `number \| null, number \| null, (item, index) => void` | `uncontrolled` | The slot that wears .gz-slot[data-selected], and what pressing a tile — pointer, touch, controller ray or the mirror — hands back: the slot and what it holds, null when it holds nothing. With movable on, the mirror's activation of a filled, unlocked tile picks its item up instead (the 2D Space); the pointer's click always selects, as the 2D click is. |
+| selectedIndex, defaultSelectedIndex, onSelect | `number \| null, number \| null, (item, index) => void` | `uncontrolled` | The slot that wears .gz-slot[data-selected], and what pressing a tile — pointer, touch, controller ray or the mirror — hands back: the slot and what it holds, null when it holds nothing. With movable on, the mirror's activation of a filled, unlocked tile picks its item up instead (the 2D Space); the pointer's click always selects, as the 2D click is. |
 | movable | `boolean` | `true` | Whether items move at all: a drag from a filled, unlocked tile picks the item up, and the mirror's activation does instead of selecting. Off, the tiles only select, as the 2D Space does while !canDrag. |
 | stacking | `boolean` | `true` | Merge stacks of the same item (the same stackKey, or name) when they meet, up to the landing stack's maxStack; off, or a full stack, every drop is a swap. |
 | canMove | `(from, to, items) => boolean` | – | Return false to refuse a move (e.g. quest items), as the 2D canMove is. The bag's own gate — not onto itself, not out of or into a locked slot, not from an empty one — runs first, as moveAllowed in inventory-state.ts. |
@@ -55,6 +55,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialInventory } from "@goozz-ui/
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: tiles that rise on their walls and the chosen ring cast round them. Liquid Glass: the glass board the rule makes of it, the tiles over the clear fill at calc(--gz-radius-md + 4px), the chosen tile wearing the rim, the ring and the float. |
 | position, rotation, scale | `[x, y, z], [x, y, z], number` | `[0, 0, 0]` | Where the board stands, turned and sized. It is as wide as its columns need and as tall as its rows — or the height its window is given. |
 | width | `number` | `six --slot columns` | Width of the board in design px; the columns fill what it gives them. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 The grid is a list (PLAYBOOK section 4): a SpatialList of rows of tiles in a SpatialScroller on the board, from the first row, whatever the length — a bag of two hundred slots costs what its window shows. The window is the grid's own, inside the rule's --gz-space-4 of padding, and the scrollbar stands at the window's inner edge, outside the padding. By default the window is as tall as the rows and never scrolls, as the 2D board grows with its content; the `height` prop is the bag given a shorter window.
 
@@ -70,7 +71,7 @@ The head and the tools say what they hold the ways the 2D ones do: the tray is t
 
 Not carried yet, said plainly: the tag's own face behind the item card — the 2D tag has none of itself here (`.gz-iteminfo-tip` strips the tag to a bare wrapper), while the layer's one board per kind is the rule's and stands behind the card; the "gz-item-drag", "gz-item-drop" and "gz-item-dragend" window events the 2D bag announces for another component to catch a drop with (a 3D scene has no other surface listening for them yet, and a release over nothing leaves the bag as it was); the Escape that cancels a keyboard pick-up (the mirror's activation gives up on the tile it came from, as the 2D self-drop does; Escape itself is no mirror key of a tile); `headerEnd` (the app's own React nodes at the head's right); `formatValue` (the card's value line is the 2D default's "{value} coins"); `onActivate` (Enter, double click — Enter on the mirror is the pick-up); `renderStats` and `children` on the card (React nodes); the 2D focus reset to the first slot when a tab or the query changes (the mirror's tab order re-flows by itself); `canDrag`'s touch-action (the 3D tile holds its pointer by capture instead). The capacity chip's "aria-label" is the board's own words on the face — the mirror has no text node of it yet. The locked, grabbed and drop-target tiles' dashed border-style is a DOM border, which a canvas stroke has no half of: the washes, rings and dims carry those states.
 
-Not carried yet, too: the lock's own <svg> of the 2D ItemSlot (the kit has no glyph of it; a locked tile keeps the stripes and its muted ink); the 30% dim of an empty slot's placeholder icon; the 2D glow's spill past a tile is carried whole here by casting it (SpatialCast) round the tile instead of clipping it at the tile's canvas; `hideSingleQuantity` (the count shows from two up, as the 2D default does); `font-variant-numeric: tabular-nums` on the count and the capacity (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container; the ghost's distance off the face (the 2D ghost is position: fixed over the page; the 3D ghost floats the kit's own --gz-depth-lift off the board — a rendering distance the rule has no metre of, as a floating layer's distance is); `aria-describedby` between a tile and its card (the playbook's own list of what the mirror has not yet).
+Not carried yet, too: the lock's own <svg> of the 2D ItemSlot (the kit has no glyph of it; a locked tile keeps the stripes and its muted ink); the 30% dim of an empty slot's placeholder icon; the 2D glow's spill past a tile is carried whole here by casting it (SpatialCast) round the tile instead of clipping it at the tile's canvas; `showSingleQuantity` (the count shows from two up, as the 2D default does); `font-variant-numeric: tabular-nums` on the count and the capacity (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container; the ghost's distance off the face (the 2D ghost is position: fixed over the page; the 3D ghost floats the kit's own --gz-depth-lift off the board — a rendering distance the rule has no metre of, as a floating layer's distance is); `aria-describedby` between a tile and its card (the playbook's own list of what the mirror has not yet).
 
 The glass rules read their numbers where the document keeps them: `--gz-glass-rim`, `--gz-glass-float` and `--gz-glass-fill` are defined on `[data-material="glass"]` (glass.css), and the reader asks the document for what neither the palette nor the tokens hold. On a page whose document does not carry the attribute, Liquid Glass cannot be read and a glass tile names the rule it could not read in an error — the character sheet's tiles do the same, and what cannot be read is never guessed. The site's own Liquid Glass switch sets `data-material="glass"` on `<html>`, and there every word reads.
 
@@ -214,7 +215,7 @@ export default function SpatialInventoryDemo() {
           movable={movable}
           tooltip={tips}
           lockedFrom={view === "bag" && lockedTail ? 18 : undefined}
-          selected={picked}
+          selectedIndex={picked}
           onSelect={(_, index) => setPicked(index)}
           height={view === "cellar" ? 208 : undefined}
           scale={stage.scale}
@@ -373,8 +374,8 @@ export type SpatialInventoryProps = {
   /** Tile size in px (--slot). Default 64, the rule's own. */
   slotSize?: number;
   /** The slot that wears .gz-slot[data-selected] (controlled). */
-  selected?: number | null;
-  defaultSelected?: number | null;
+  selectedIndex?: number | null;
+  defaultSelectedIndex?: number | null;
   /** Pressing a slot — pointer, touch, controller ray or the mirror — hands the slot and what it holds back. */
   onSelect?: (item: SpatialInventoryItem | null, index: number) => void;
   /**
@@ -420,6 +421,8 @@ export type SpatialInventoryProps = {
   scale?: number;
   /** Width of the board, in design px. Default: what the columns the tiles fill need, at --slot. */
   width?: number;
+  /** The board's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** The rule's own outer shadows, resolved through `reads` (color-mix and all), as SpatialCast takes one. */
@@ -727,6 +730,7 @@ function InventoryTile({
  * calc(--gz-radius-md + 4px).
  */
 function SpatialInventory({
+  ref,
   id,
   items,
   defaultItems,
@@ -735,8 +739,8 @@ function SpatialInventory({
   lockedFrom,
   columns,
   slotSize = INVENTORY.slot,
-  selected: selectedProp,
-  defaultSelected = null,
+  selectedIndex: selectedProp,
+  defaultSelectedIndex = null,
   onSelect,
   movable = true,
   stacking = true,
@@ -791,7 +795,7 @@ function SpatialInventory({
   const visible = React.useMemo(() => inventoryVisible(padded, category, query, tabTable), [padded, category, query, tabTable]);
   const filtering = category !== "__all" || query !== "";
   const canDrag = movable && !filtering;
-  const [innerSelected, setInnerSelected] = React.useState<number | null>(defaultSelected);
+  const [innerSelected, setInnerSelected] = React.useState<number | null>(defaultSelectedIndex);
   const selected = selectedProp !== undefined ? selectedProp : innerSelected;
   const select = (index: number) => {
     if (selectedProp === undefined) setInnerSelected(index);
@@ -904,6 +908,7 @@ function SpatialInventory({
   // ---- moving items: what the pointer holds, and what the keyboard has picked up
 
   const boardRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => boardRef.current as THREE.Group, []);
   const scrollRef = React.useRef(0);
   /** The pointer's press that may become a drag: the tile it pressed, and where it pressed, in the grid's content. */
   const pressRef = React.useRef<{ index: number; pointerId: number; x: number; y: number } | null>(null);
@@ -1556,6 +1561,8 @@ export type SpatialInventoryToolsProps = {
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
   scale?: number;
+  /** The tools' root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /**
@@ -1565,6 +1572,7 @@ export type SpatialInventoryToolsProps = {
  * back through onCategoryChange, onQueryChange and onSort.
  */
 function SpatialInventoryTools({
+  ref,
   id,
   width,
   categories,
@@ -1583,6 +1591,8 @@ function SpatialInventoryTools({
   scale = 1,
 }: SpatialInventoryToolsProps) {
   const groupId = id ?? `spatial-inventory-tools-${React.useId()}`;
+  const groupRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => groupRef.current as THREE.Group, []);
   const { tokens } = useGoozzSpatialTheme(material);
   const measureBase = useSpatialMeasure();
   const [innerCategory, setInnerCategory] = React.useState(defaultCategory);
@@ -1611,7 +1621,7 @@ function SpatialInventoryTools({
   const tabs = [{ id: "__all", label: allLabel, icon: undefined as React.ReactNode }, ...(categories ?? []).map((one) => ({ id: one.id, label: one.label, icon: one.icon }))];
   const placeholders = search != null ? (typeof search === "string" ? search : "Search items…") : null;
   return (
-    <group position={position} scale={scale} name={groupId}>
+    <group ref={groupRef} position={position} scale={scale} name={groupId}>
       <InventoryToolsRow
         groupId={groupId}
         layout={layout}

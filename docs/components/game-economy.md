@@ -11,7 +11,7 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-economy`
 ```tsx
 import { TradingPanel } from "@/components/ui/game-economy"
 
-<TradingPanel bags={[[null],[null]]} onChange={bags => console.log(bags)} />
+<TradingPanel bags={[[null],[null]]} onBagsChange={bags => console.log(bags)} />
 ```
 
 ### Props
@@ -22,7 +22,10 @@ import { TradingPanel } from "@/components/ui/game-economy"
 | rewards | `{name:string; level:number; claimed:boolean}[]` | – | Use one entry per level and update claimed after confirmation. |
 | onClaim | `(level:number) => void` | – | Request the reward for an unlocked level. |
 | durability | `number` | – | Remaining equipment durability from 0 to 100. |
-| bags | `TradeBags` | – | Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server. |
+| bags | `TradeBags` | – | Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server. Controlled only: pass bags and update it in onBagsChange. |
+| onBagsChange | `(next: TradeBags) => void` | – | TradingPanel: called with the new bags after a transfer (renamed from onChange in 0.32.0). |
+| labels | `Partial<TradingPanelLabels> \| Partial<ItemUpgradeLabels> \| Partial<BattlePassLabels>` | – | Override built-in text. TradingPanel, ItemUpgrade and BattlePass each take their own label keys (see the exported *Labels types). |
+| className | `string` | – | Added to the root element of TradingPanel, ItemUpgrade, LootTable and BattlePass. Other props spread onto that root. |
 
 Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server.
 
@@ -38,7 +41,7 @@ export default function Demo(){
   const [claimed,claim]=useState(false);
   const blade=(n:number)=>({id:String(n),name:"Blade +"+n,stats:[{label:"Attack",value:n*2,amount:n*2}]});
   return <div className="gz-stack">
-    <TradingPanel bags={bags} onChange={set}/>
+    <TradingPanel bags={bags} onBagsChange={set}/>
     <ItemUpgrade item={blade(level)} next={blade(level+1)} durability={90} onUpgrade={()=>upgrade(level+1)}/>
     <LootTable entries={[{name:"Mint",weight:8},{name:"Blade",weight:2}]}/>
     <BattlePass level={level} rewards={[{name:"Spring chest",level:2,claimed}]} onClaim={()=>claim(true)}/>
@@ -53,6 +56,7 @@ import * as React from "react";
 import { Button } from "./button";
 import { ItemSlot, StatBar, type GameItem } from "./game-core";
 import { ItemInfo } from "./item-info";
+import { cn } from "@/lib/utils";
 
 export type TradeBags=[(GameItem|null)[],(GameItem|null)[]];
 type Slot=[0|1,number];
@@ -72,29 +76,35 @@ export function transferStack(bags:TradeBags,from:Slot,to:Slot,quantity:number,s
   return next;
 }
 
-export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:TradeBags)=>void}){
+export type TradingPanelLabels = {bag:string;chest:string;empty:string;quantity:string;chooseDestination:string;moved:string;noSpace:string};
+export const DEFAULT_TRADING_PANEL_LABELS: TradingPanelLabels = {bag:"Bag",chest:"Chest",empty:"Empty",quantity:"Quantity",chooseDestination:"Choose quantity and destination",moved:"Moved",noSpace:"Choose a compatible slot with enough space."};
+/** Controlled only: pass `bags` and update it in `onBagsChange`. */
+export type TradingPanelProps = React.ComponentProps<"div"> & {bags:TradeBags;onBagsChange:(next:TradeBags)=>void;labels?:Partial<TradingPanelLabels>};
+export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,...props}:TradingPanelProps){
+  const L={...DEFAULT_TRADING_PANEL_LABELS,...labelsProp};
   const [source,pick]=React.useState<Slot|null>(null);
   const [count,set]=React.useState(1);
   const [message,announce]=React.useState("");
   const dragged=React.useRef(false);
   const panel=React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref,()=>panel.current as HTMLDivElement);
   function select(to:Slot){
     if(!source){
       const item=bags[to[0]][to[1]];
-      if(item){pick(to);set(item.quantity??1);announce("Choose quantity and destination")}
+      if(item){pick(to);set(item.quantity??1);announce(L.chooseDestination)}
       return;
     }
     if(source[0]===to[0]&&source[1]===to[1]){pick(null);announce("");return}
     const next=transferStack(bags,source,to,count,crypto.randomUUID());
-    if(next===bags){announce("Choose a compatible slot with enough space.");return}
-    onChange(next);pick(null);announce("Moved "+count);
+    if(next===bags){announce(L.noSpace);return}
+    onBagsChange(next);pick(null);announce(L.moved+" "+count);
   }
-  return <div ref={panel} className="gz-card">
-    {bags.map((bag,index)=><fieldset key={index}><legend>{index?"Chest":"Bag"}</legend><div className="gz-game-actions">
+  return <div {...props} ref={panel} className={cn("gz-card",className)}>
+    {bags.map((bag,index)=><fieldset key={index}><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
       {bag.map((item,j)=>{
         const slot:Slot=[index===0?0:1,j];
         const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
-        const label = [index ? "Chest" : "Bag", j+1, item?.name ?? "Empty", corner,
+        const label = [index ? L.chest : L.bag, j+1, item?.name ?? L.empty, corner,
           item?.quantity === 1 ? undefined : item?.quantity].filter(value=>value !== "" && value != null).join(" ");
         return <ItemSlot key={j} item={item} aria-label={label} selected={source?.[0]===index&&source[1]===j}
           data-bag={index} data-cell={j} style={{touchAction:"none",width:56,height:56}}
@@ -105,29 +115,38 @@ export function TradingPanel({bags,onChange}:{bags:TradeBags;onChange:(next:Trad
             if(!el||el===e.currentTarget||!panel.current?.contains(el))return;
             dragged.current=true;
             const next=transferStack(bags,slot,[el.dataset.bag==="0"?0:1,Number(el.dataset.cell)],item.quantity??1,item.id);
-            if(next!==bags){onChange(next);pick(null);announce("Moved "+item.name)}
-            else announce("Choose a compatible slot with enough space.");
+            if(next!==bags){onBagsChange(next);pick(null);announce(L.moved+" "+item.name)}
+            else announce(L.noSpace);
           }}/>;
       })}
     </div></fieldset>)}
-    {source&&<label>Quantity <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
+    {source&&<label>{L.quantity} <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
     <span role="status">{message}</span>
   </div>
 }
-export function ItemUpgrade({item,next,durability,onUpgrade,disabled}:{item:GameItem;next:GameItem;durability:number;onUpgrade:()=>void;disabled?:boolean}){
-  return <div className="gz-card"><ItemInfo item={next} compareTo={item}/><StatBar label="Durability" value={durability} max={100}/>
-    <Button disabled={disabled} onClick={onUpgrade}>Upgrade {item.name}</Button></div>
+export type ItemUpgradeLabels = {durability:string;upgrade:string};
+export const DEFAULT_ITEM_UPGRADE_LABELS: ItemUpgradeLabels = {durability:"Durability",upgrade:"Upgrade"};
+export type ItemUpgradeProps = React.ComponentProps<"div"> & {item:GameItem;next:GameItem;durability:number;onUpgrade:()=>void;disabled?:boolean;labels?:Partial<ItemUpgradeLabels>};
+export function ItemUpgrade({item,next,durability,onUpgrade,disabled,labels:labelsProp,className,...props}:ItemUpgradeProps){
+  const L={...DEFAULT_ITEM_UPGRADE_LABELS,...labelsProp};
+  return <div className={cn("gz-card",className)} {...props}><ItemInfo item={next} compareTo={item}/><StatBar label={L.durability} value={durability} max={100}/>
+    <Button disabled={disabled} onClick={onUpgrade}>{L.upgrade} {item.name}</Button></div>
 }
-export function LootTable({entries}:{entries:{name:string;weight:number}[]}){
+export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number}[]};
+export function LootTable({entries,className,...props}:LootTableProps){
   const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
-  return <ul>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
+  return <ul className={cn(className)} {...props}>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
 }
-export function BattlePass({level,rewards,onClaim,season="Season rewards"}:{season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void}){
-  return <ol aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">Level {r.level} · {r.name}
-    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?"Claimed":level<r.level?"Locked":"Claim"}</Button></li>)}</ol>
+export type BattlePassLabels = {level:string;claimed:string;locked:string;claim:string};
+export const DEFAULT_BATTLE_PASS_LABELS: BattlePassLabels = {level:"Level",claimed:"Claimed",locked:"Locked",claim:"Claim"};
+export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
+export function BattlePass({level,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
+  const L={...DEFAULT_BATTLE_PASS_LABELS,...labelsProp};
+  return <ol className={cn(className)} {...props} aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">{L.level} {r.level} · {r.name}
+    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?L.claimed:level<r.level?L.locked:L.claim}</Button></li>)}</ol>
 }
 ```
 
-npm: `import { transferStack, TradingPanel, ItemUpgrade, LootTable, BattlePass } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { transferStack, DEFAULT_TRADING_PANEL_LABELS, TradingPanel, DEFAULT_ITEM_UPGRADE_LABELS, ItemUpgrade, LootTable, DEFAULT_BATTLE_PASS_LABELS, BattlePass } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { TradeBags } from "@goozz-ui/ui"`

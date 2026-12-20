@@ -128,7 +128,7 @@ export default function VillageHud() {
 
       {/* minimap: click to open the village map */}
       <div className="absolute right-4 top-3 hidden @md:block">
-        <MiniMap {...world} size={128} zoom={0.7} zoomControls={false} onOpen={() => setMapOpen(true)} />
+        <MiniMap {...world} size={128} zoom={0.7} zoomControls={false} onActivate={() => setMapOpen(true)} />
       </div>
       <Button size="sm" variant="outline" className="absolute right-3 top-3 @md:hidden" onClick={() => setMapOpen(true)}>Map</Button>
       <Dialog open={mapOpen} onOpenChange={setMapOpen}>

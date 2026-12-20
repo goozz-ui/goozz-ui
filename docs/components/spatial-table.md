@@ -47,6 +47,7 @@ import { SpatialProvider, SpatialTable } from "@goozz-ui/ui/spatial"
 | footer / caption | `SpatialTableFooterCell[] / string` | – | The footer strip (.gz-table__footer: the sunken face with the rule's light line) and the caption (.gz-table__caption, under the body). |
 | width / height | `number` | `height: 560` | The board and its scrolling body, in design px. The height is the 2D data table's own default for the body; the scrollbar stands at the window's inner edge when the rows run past it. |
 | material / position / rotation / scale | `` | – | As every Spatial control takes them. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Built from the same numbers as the 2D `.gz-table__*`: heads 44px tall in --gz-text-muted at size-xs on the 2px outline rule, cells at --gz-space-3, sort buttons padded 4px 6px and swung -6px over the head's own padding (an is-num head swings the other way) with the 14px arrow, the plain row one line of the table's small text tall on the 2px sunken rule, the data variant's cells 52px.
 
@@ -145,6 +146,7 @@ export default function SpatialTableDemo() {
 // place on the mirror, and the tints of the rule — the hovered --gz-secondary, the chosen --gz-reward — lie
 // over the board. The app gives plain columns and rows: no TanStack Table, no dependency beyond the kit.
 import * as React from "react";
+import type { Group } from "three";
 import { useFrame } from "@react-three/fiber";
 import { cssColor, cssColorString } from "../css";
 import { paintTableRow, type TableRowFace } from "../table-paint";
@@ -339,6 +341,7 @@ function SpatialTable({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  ref,
 }: {
   /** The accessible name of the table, as the 2D one takes one. */
   label: string;
@@ -365,6 +368,8 @@ function SpatialTable({
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  /** The root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
 }) {
   const tableId = `spatial-table-${React.useId()}`;
   // The table reads as one set under its name (the 2D <table>'s aria-label), its rows stepping by the list's arrows.
@@ -402,7 +407,7 @@ function SpatialTable({
   const boardHeight = 2 * border + TABLE.headHeight + bodyHeight + footerLine + (caption ? 2 * cellPad + captionLine : 0);
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={tableId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={tableId} userData={{ spatialLabel: label }}>
       {/* .gz-table-wrap: the board on its wall of --gz-surface-wall and the outline band, --gz-depth-lift-sm of it; under Liquid Glass the clear board of the panels, still cut radius-lg. */}
       <SpatialSurface
         size={[width * px(1), boardHeight * px(1)]}

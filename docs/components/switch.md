@@ -85,6 +85,7 @@ function Switch({ className, pending = false, error = false, sound = true, disab
 }
 
 export { Switch };
+export type { SwitchProps };
 ```
 
 npm: `import { Switch } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

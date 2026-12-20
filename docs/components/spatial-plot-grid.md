@@ -30,6 +30,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialPlotGrid } from "@goozz-ui/u
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | tiles | `SpatialPlotTile<T>[]` | `required` | The plots in reading order: id, state (locked, empty, tilled, planted, growing, ready, withered), crop (name, icon, stageIcons), plantedAt, endsAt, watered, fertilized, label and your own data. |
 | columns | `number` | `4` | Plots per row. |
 | tileSize | `number` | `72` | A tile's width in design px. Tiles shrink to fit a narrow box. |
@@ -234,6 +235,8 @@ export type SpatialPlotTile<T = unknown> = {
 };
 
 export type SpatialPlotGridProps<T = unknown> = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** The plots in reading order, row by row. */
@@ -375,6 +378,7 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
  * item dropped on a plot is handed to onDropItem.
  */
 function SpatialPlotGrid<T = unknown>({
+  ref,
   id,
   tiles,
   columns = PLOT.columns,
@@ -549,7 +553,7 @@ function SpatialPlotGrid<T = unknown>({
   const gridFrame = React.useMemo(() => centredFrame(size.width, size.height, each), [size.width, size.height, each]);
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: L.grid }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: L.grid }}>
       {/* The tray: the rule's sunken face, its outline and its padding round the plots. */}
       <SpatialSurface
         size={[px(size.width), px(size.height)]}

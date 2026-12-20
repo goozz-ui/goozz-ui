@@ -35,13 +35,14 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCrafting } from "@goozz-ui/u
 | categories | `{ id, label, icon }[]` | – | The tabs after "All". Without them, one tab per category the recipes name. |
 | search | `boolean` | `true` | Shows the search box above the tabs. |
 | selectedId / defaultSelectedId | `string \| null` | `null` | The recipe on the bench. selectedId is controlled. |
-| onSelectedChange | `(recipe) => void` | – | Called when a recipe is picked. |
+| onSelect | `(recipe) => void` | – | Called when a recipe is picked. |
 | onCraft | `(recipe, qty) => void` | – | Craft was pressed with everything for qty in hand. Take the ingredients and start the job. |
 | queue | `SpatialCraftJob[]` | `[]` | Running jobs: id, recipeId, qty, startedAt, endsAt (epoch ms). |
 | onCollect | `(job, recipe) => void` | – | Collect was pressed on a finished job. Remove it from queue and give the output. |
-| maxQty | `number` | `99` | The largest quantity the stepper allows. |
+| maxQuantity | `number` | `99` | The largest quantity the stepper allows. |
 | labels | `Partial<CraftingLabels>` | `English` | Overrides the built-in text. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 
@@ -93,7 +94,7 @@ export default function SpatialCraftingDemo() {
         recipes={RECIPES}
         have={have}
         selectedId={picked}
-        onSelectedChange={(r) => {
+        onSelect={(r) => {
           setPicked(r.id);
           setStatus(`Selected: ${r.name}.`);
         }}
@@ -130,6 +131,7 @@ export default function SpatialCraftingDemo() {
 // owns the inventory (`have`) and the queue: `onCraft` starts a job, `onCollect` hands the output over. The arithmetic of
 // the layout, the labels and the helpers are crafting-state.ts's.
 import * as React from "react";
+import type { Group } from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
@@ -191,10 +193,12 @@ export type SpatialCraftingProps<T = unknown, J = unknown> = {
   categories?: { id: string; label: string; icon?: React.ReactNode }[];
   /** Show the search box. Default true. */
   search?: boolean;
+  /** The bench's root group. */
+  ref?: React.Ref<Group>;
   /** The recipe shown on the bench. Controlled. */
   selectedId?: string | null;
   defaultSelectedId?: string | null;
-  onSelectedChange?: (recipe: SpatialRecipe<T>) => void;
+  onSelect?: (recipe: SpatialRecipe<T>) => void;
   /** Craft was pressed. Only called when the player has everything for `qty`. */
   onCraft?: (recipe: SpatialRecipe<T>, qty: number) => void;
   /** Running jobs: a progress bar and a timer each. */
@@ -202,7 +206,7 @@ export type SpatialCraftingProps<T = unknown, J = unknown> = {
   /** Collect was pressed on a finished job. Remove it from `queue` and give the output. */
   onCollect?: (job: SpatialCraftJob<J>, recipe: SpatialRecipe<T> | undefined) => void;
   /** Largest quantity the stepper allows. Default 99. */
-  maxQty?: number;
+  maxQuantity?: number;
   labels?: Partial<CraftingLabels>;
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
@@ -602,17 +606,18 @@ function JobRow({
  */
 function SpatialCrafting<T = unknown, J = unknown>({
   id,
+  ref,
   recipes,
   have,
   categories,
   search = true,
   selectedId,
   defaultSelectedId = null,
-  onSelectedChange,
+  onSelect,
   onCraft,
   queue,
   onCollect,
-  maxQty = 99,
+  maxQuantity = 99,
   labels: labelsProp,
   material,
   position = [0, 0, 0],
@@ -636,9 +641,9 @@ function SpatialCrafting<T = unknown, J = unknown>({
 
   const select = (r: SpatialRecipe<T>) => {
     if (selectedId === undefined) setInner(r.id);
-    onSelectedChange?.(r);
+    onSelect?.(r);
   };
-  const max = recipe ? Math.min(maxQty, maxCraftable(recipe, have)) : 0;
+  const max = recipe ? Math.min(maxQuantity, maxCraftable(recipe, have)) : 0;
   const wanted = recipe ? qtyById[recipe.id] ?? 1 : 1;
   const qty = quantityFor(wanted, max);
   const setQty = (n: number) => recipe && setQtyById((m) => ({ ...m, [recipe.id]: quantityFor(n, max) }));
@@ -691,7 +696,7 @@ function SpatialCrafting<T = unknown, J = unknown>({
   const queueGroup = useSpatialGroup(`${groupId}-queue`, L.queue, "list");
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: L.recipes }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: L.recipes }}>
       <SpatialSurface size={[width * px(1), totalHeight * px(1)]} finish="none" relief="flat" depth={0} band={0} animate={false} hitPadding={0} material={material} name={`${groupId}-board`}>
         {/* The book: the search, the tabs and the recipes. */}
         {search && <SpatialInput id={`${groupId}-search`} label={L.search} placeholder={L.search} value={query} onValueChange={setQuery} box={{ x: 0, y: 0, width: bookWidth, height: CRAFT.search }} material={material} />}

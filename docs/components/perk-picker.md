@@ -22,7 +22,7 @@ const perks: Perk[] = [
   rerolls={2}
   onReroll={() => setPerks(drawPerks())}
   onSkip={() => addCoins(50)}
-  skipLabel="Skip, +50 coins"
+  labels={{ skip: "Skip, +50 coins" }}
   onConfirm={(perk) => applyPerk(perk.id)}
 />
 ```
@@ -33,10 +33,10 @@ const perks: Perk[] = [
 |---|---|---|---|
 | perks | `Perk<T>[]` | – | { id, name, label?, icon?, description?, rarity?, tags?, level?, maxLevel?, stats?, locked?, data? }. `icon` is a React node or an image URL. A new array with different ids replays the reveal. |
 | value / defaultValue / onValueChange | `string \| null / (id, perk) => void` | `null` | The chosen perk id. Arrow keys, click and tap change it. |
-| onConfirm / confirmLabel | `(perk) => void / ReactNode` | `"Take it"` | Setting onConfirm shows the confirm button. Double-click and Enter on a card confirm too. |
+| onConfirm | `(perk) => void` | – | Setting onConfirm shows the confirm button (labels.confirm, "Take it"). Double-click and Enter on a card confirm too. |
 | title / subtitle | `ReactNode` | `"Pick a perk"` | Heading and the line under it. |
 | rerolls / onReroll | `number / () => void` | – | Shows "Reroll (2)"; disabled at 0. The game decides the new perks and passes a new `perks` array. |
-| onSkip / skipLabel | `() => void / ReactNode` | `"Skip"` | A secondary way out, e.g. "Skip, +50 coins". |
+| onSkip | `() => void` | – | A secondary way out. Its text is labels.skip (default "Skip"), e.g. "Skip, +50 coins". |
 | variant | `"cards" \| "list"` | `auto` | Auto uses cards when the container is at least 560px wide and a list below that. |
 | renderPerk | `(perk, { selected, locked, index }) => ReactNode` | – | Replace the inside of a card; frame, selection and keyboard stay. |
 | rarities | `Record<string, { label, color }>` | `DEFAULT_RARITIES` | Your own rarity names and colours. |
@@ -67,7 +67,7 @@ export default function Demo() {
       rerolls={rerolls}
       onReroll={() => { setRerolls((r) => r - 1); setPerks(draw(3, perks.map((p) => p.id))); }}
       onSkip={() => toast("Skipped, +50 coins")}
-      skipLabel="Skip, +50 coins"
+      labels={{ skip: "Skip, +50 coins" }}
       onConfirm={(perk) => { toast.success(`Picked ${typeof perk.name === "string" ? perk.name : perk.id}`); setPerks(draw(3)); setRerolls(2); }}
     />
   );
@@ -168,8 +168,6 @@ type PerkPickerProps<T = unknown> = Omit<React.ComponentProps<"div">, "title" | 
   onValueChange?: (id: string | null, perk: Perk<T> | null) => void;
   /** Called to confirm the chosen perk: Confirm button, double-click, or Enter on a card. Setting it shows the Confirm button. */
   onConfirm?: (perk: Perk<T>) => void;
-  /** Confirm button text. Default "Take it". */
-  confirmLabel?: React.ReactNode;
   /** Heading. Default "Pick a perk". */
   title?: React.ReactNode;
   /** Line under the heading. */
@@ -180,15 +178,13 @@ type PerkPickerProps<T = unknown> = Omit<React.ComponentProps<"div">, "title" | 
   onReroll?: () => void;
   /** Called by the Skip button (e.g. take coins instead). Setting it shows the button. */
   onSkip?: () => void;
-  /** Skip button text, e.g. "Skip, +50 coins". Default "Skip". */
-  skipLabel?: React.ReactNode;
   /** "cards" forces a row of tall cards, "list" forces a vertical list. Default: cards when the container is wide, list when narrow. */
   variant?: "cards" | "list";
   /** Your own rarity colours and names. Default DEFAULT_RARITIES. */
   rarities?: Record<string, RarityConfig>;
   /** Replaces the inside of a card (icon, name, text). The frame, selection and keyboard stay. */
   renderPerk?: (perk: Perk<T>, state: PerkState) => React.ReactNode;
-  /** Override built-in text for translation. */
+  /** Override built-in text for translation. `confirm` is the Confirm button, `skip` the Skip button (e.g. "Skip, +50 coins"). */
   labels?: Partial<PerkPickerLabels>;
 };
 
@@ -202,7 +198,7 @@ function CheckMark() {
 
 /** Choose one perk out of a few offers: reveal, select, optional reroll, skip and confirm. */
 function PerkPicker<T = unknown>({
-  perks, value, defaultValue = null, onValueChange, onConfirm, confirmLabel, title, subtitle, rerolls, onReroll, onSkip, skipLabel,
+  perks, value, defaultValue = null, onValueChange, onConfirm, title, subtitle, rerolls, onReroll, onSkip,
   variant, rarities, renderPerk, labels: labelsProp, className, ...props
 }: PerkPickerProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
@@ -336,7 +332,7 @@ function PerkPicker<T = unknown>({
 
       {showFooter && (
         <div className="gz-perks__foot">
-          {onSkip && <Button type="button" variant="outline" className="gz-perks__skip" onClick={onSkip}>{skipLabel ?? L.skip}</Button>}
+          {onSkip && <Button type="button" variant="outline" className="gz-perks__skip" onClick={onSkip}>{L.skip}</Button>}
           {showReroll && (
             <Button type="button" variant="secondary" className="gz-perks__reroll" disabled={rerolls != null && rerolls <= 0} onClick={onReroll}>
               {L.reroll}{rerolls != null ? ` (${rerolls})` : ""}
@@ -344,7 +340,7 @@ function PerkPicker<T = unknown>({
           )}
           {onConfirm && (
             <Button type="button" variant="reward" className="gz-perks__confirm" disabled={!selected || isLocked(selected)} onClick={() => confirm(selected)}>
-              {confirmLabel ?? L.confirm}
+              {L.confirm}
             </Button>
           )}
         </div>

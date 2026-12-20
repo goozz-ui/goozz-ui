@@ -25,7 +25,7 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
       data={plots}
       getRowId={(p) => p.id}
       facets={[{ column: "status", title: "Status" }]}
-      initialSort={{ id: "yield", desc: true }}
+      defaultSorting={{ id: "yield", desc: true }}
       bulkActions={[{ label: "Harvest selected", glyph: "rice", onPress: (rows) => harvest(rows) }]}
       onRowPress={(plot) => open(plot.id)}
     />
@@ -37,6 +37,7 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | label | `string` | `required` | The accessible name of the table; the search field and the toolbar are named after it. |
 | columns | `SpatialDataTableColumn<T>[]` | `required` | One per column: `id`, `title`, `accessor` (the words of the cell), `width`, `align: "end"` (.is-num), `sortable` (default true), `hideable` (default true), `skeleton` (the loading bar's width). |
 | data / getRowId | `T[] / (row: T) => string` | `index` | Plain rows. The id identifies a row for the selection. |
@@ -44,8 +45,8 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 | searchPlaceholder | `string` | `"Search…"` | The search field's placeholder. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does. |
 | bulkActions / enableSelection | `{ label, glyph, onPress(rows) }[] / boolean` | – | The bulk actions of the selection bar; giving any turns selection on, with the select-all and per-row checkboxes. |
 | onRowPress | `(row: T) => void` | – | Opens the row: the rows become controls named by their cells, with the kit's ring inside the row the keyboard is on. |
-| initialSort | `{ id, desc } \| null` | `null` | The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off. |
-| status | `"ready" \| "loading" \| "error"` | `"ready"` | With `errorText` and `onRetry` for errors, `empty` replacing the empty message. |
+| defaultSorting | `{ id, desc } \| null` | `null` | The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off. |
+| status | `"ready" \| "loading" \| "error"` | `"ready"` | With `errorText` and `onRetry` for errors, `emptyText` replacing the empty message. |
 | pageSizes / bodyHeight | `number[] / number` | `[10, 20, 50] / 560` | The choices of Rows per page, and how tall the scrolling body stands, in design px — the 2D one's own defaults. |
 | width / material / position / rotation / scale | `` | – | The table's width in design px; the rest as every Spatial control takes them. |
 
@@ -62,6 +63,8 @@ The "Columns" menu closes after each column is toggled, where the 2D one keeps i
 The icon actions of the toolbar, the selection bar and the pager are not SpatialButton pieces: SpatialButton's face carries a label alone, where the 2D IconAction draws a glyph on .gz-button--icon .gz-button--sm. Their outline ones wear the surface's own button anatomy (the finish of .gz-button, cut --gz-radius-sm, a capsule under Liquid Glass); their ghost ones wear .gz-button--ghost as the rule paints it — nothing until touched, the --gz-secondary tint lying behind the glyph, the well of :active under it.
 
 The facet board leans on its trigger's left edge, as PopoverContent's align="start" leans it in 2D. Its options' checkboxes take no group on the mirror, where the 2D list is role="group" named by the facet's title (the kit's checkbox carries no group); the "Columns" menu leans where .gz-menu leans (start), where the 2D content aligns it end; and the board says nothing of aria-busy while loading — the bars themselves are the loading.
+
+`SpatialDataTableProps` is exported.
 
 ### Example
 
@@ -114,7 +117,7 @@ export default function SpatialDataTableDemo() {
         getRowId={(plot) => plot.id}
         facets={[{ column: "status", title: "Status" }]}
         searchPlaceholder="Search plots, statuses…"
-        initialSort={{ id: "yield", desc: true }}
+        defaultSorting={{ id: "yield", desc: true }}
         bulkActions={[
           { label: "Water selected", glyph: "drop", onPress: (rows) => setLine(`watered ${rows.length} plots`) },
           { label: "Harvest selected", glyph: "rice", onPress: (rows) => setLine(`harvested ${rows.length} plots`) },
@@ -180,7 +183,7 @@ import { SpatialCheckbox } from "./spatial-checkbox";
 import { SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
 import { SpatialInput } from "./spatial-input";
 import { SpatialPopover } from "./spatial-popover";
-import { SpatialSelect, SpatialSelectOption } from "./spatial-select";
+import { SpatialSelect, SpatialSelectItem } from "./spatial-select";
 import { SpatialSkeleton } from "./spatial-skeleton";
 import { SpatialTableSortButton } from "./spatial-table";
 import { SpatialTooltip } from "./spatial-tooltip";
@@ -458,7 +461,7 @@ function Chip({ box, words, material }: { box: SpatialBox; words: string; materi
 }
 
 /** What a head cell of the strip is given: its box, its column, and the way its sort stands. */
-export type HeadCell<T> = {
+type HeadCell<T> = {
   box: SpatialBox;
   column: SpatialDataTableColumn<T>;
   direction: SortDirection;
@@ -511,7 +514,7 @@ function HeadStrip<T>({
       {selectCol > 0 && (
         // .gz-table__head: padding 0 var(--gz-space-3): the checkbox stands a padding in from where the column starts.
         <group position={frame.place({ x: inset + pad, y: at + (TABLE.headHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
         </group>
       )}
       {cells.map((cell) =>
@@ -630,7 +633,7 @@ function RowFace({
         {checkboxAt && checkbox && (
           <group position={checkboxAt}>
             {/* .gz-table--data .gz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
-            <SpatialCheckbox size={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
+            <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
           </group>
         )}
       </SpatialSurface>
@@ -844,7 +847,7 @@ function FacetOptionRow({ box, option, count, on, onToggle, material }: { box: S
         name={`facet-option-${option}`}
       >
         <group position={frame.place({ x: tokens.space["2"], y: (DT.popItemHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox size={px(1) * TABLE.checkbox} label={option} checked={on} onCheckedChange={(next) => onToggle(option, next)} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label={option} checked={on} onCheckedChange={(next) => onToggle(option, next)} material={material} />
         </group>
         <SpatialText variant="small" box={{ x: tokens.space["2"] + TABLE.checkbox + tokens.space["2"], y: DT.popItemHeight / 2 }}>
           {option}
@@ -915,36 +918,9 @@ function SelectBar({ box, count, actions, onClear, material }: {
   );
 }
 
-/**
- * 3D data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
- * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
- * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
- * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,
- * and by keyboard on the mirror. Loading draws bars at the real cell sizes; empty and error keep the frame.
- */
-function SpatialDataTable<T>({
-  label,
-  columns,
-  data,
-  getRowId,
-  facets = [],
-  searchPlaceholder = "Search…",
-  bulkActions,
-  enableSelection,
-  onRowPress,
-  initialSort = null,
-  pageSizes = DT.pageSizes,
-  status = "ready",
-  errorText = "Couldn’t load this list.",
-  onRetry,
-  empty,
-  bodyHeight = DT.bodyHeight,
-  width,
-  material,
-  position = [0, 0, 0],
-  rotation = [0, 0, 0],
-  scale = 1,
-}: {
+export type SpatialDataTableProps<T> = {
+  /** The root group; a SpatialLayer anchors to it. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the table; the search is named after it too. */
   label: string;
   columns: SpatialDataTableColumn<T>[];
@@ -962,7 +938,7 @@ function SpatialDataTable<T>({
   /** Opens the row: the rows become controls named by their cells, as the 2D is-clickable ones take their tab stop. */
   onRowPress?: (row: T) => void;
   /** The column that sorts when the table arrives. Default: none. */
-  initialSort?: { id: string; desc: boolean } | null;
+  defaultSorting?: { id: string; desc: boolean } | null;
   /** The choices of Rows per page. Default [10, 20, 50], the 2D one's. */
   pageSizes?: readonly number[];
   /** "loading" draws bars at the real cell sizes; "error" shows the error inside the frame, with its Retry. */
@@ -970,7 +946,7 @@ function SpatialDataTable<T>({
   errorText?: string;
   onRetry?: () => void;
   /** Replaces the default empty message. */
-  empty?: string;
+  emptyText?: string;
   /** How tall the scrolling body stands, in design px: the 2D one's own default (560). */
   bodyHeight?: number;
   /** How wide the whole table stands, in design px. */
@@ -980,7 +956,39 @@ function SpatialDataTable<T>({
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
-}) {
+};
+
+/**
+ * 3D data table, the .gz-dt of the kit with real depth: the toolbar of search and facets, the board with
+ * its sticky head and the rows a window scrolls, the selection bar that rises in on the rule's gz-rise, and
+ * the pager under it. Sort every column, search, filter by the facets' values, choose the columns, select rows
+ * with their checkboxes and run the bulk actions, page and resize — all with the pointer or a controller ray,
+ * and by keyboard on the mirror. Loading draws bars at the real cell sizes; empty and error keep the frame.
+ */
+function SpatialDataTable<T>({
+  ref,
+  label,
+  columns,
+  data,
+  getRowId,
+  facets = [],
+  searchPlaceholder = "Search…",
+  bulkActions,
+  enableSelection,
+  onRowPress,
+  defaultSorting = null,
+  pageSizes = DT.pageSizes,
+  status = "ready",
+  errorText = "Couldn’t load this list.",
+  onRetry,
+  emptyText,
+  bodyHeight = DT.bodyHeight,
+  width,
+  material,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = 1,
+}: SpatialDataTableProps<T>) {
   const dtId = `spatial-data-table-${React.useId()}`;
   const spatial = useOptionalSpatialContext();
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -1000,7 +1008,7 @@ function SpatialDataTable<T>({
   // ---- what the table holds
 
   const [query, setQuery] = React.useState("");
-  const [sort, setSort] = React.useState<{ id: string; desc: boolean } | null>(initialSort);
+  const [sort, setSort] = React.useState<{ id: string; desc: boolean } | null>(defaultSorting);
   const [filters, setFilters] = React.useState<ReadonlyMap<string, readonly string[]>>(() => new Map());
   const [hidden, setHidden] = React.useState<readonly string[]>([]);
   const [selection, setSelection] = React.useState<readonly string[]>([]);
@@ -1209,7 +1217,7 @@ function SpatialDataTable<T>({
   const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* .gz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
         <SpatialInput
@@ -1280,7 +1288,7 @@ function SpatialDataTable<T>({
                 <SpatialScroller box={windowBox} scrollable={false}>
                   <StateBox
                     box={stateBox}
-                    words={status === "error" ? errorText : (empty ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
+                    words={status === "error" ? errorText : (emptyText ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
                     error={status === "error"}
                     action={
                       status === "error"
@@ -1350,7 +1358,7 @@ function SpatialDataTable<T>({
         </SpatialText>
         <SpatialSelect label="Rows per page" box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
           {pageSizes.map((size) => (
-            <SpatialSelectOption key={size} value={String(size)} label={String(size)} material={material} />
+            <SpatialSelectItem key={size} value={String(size)} label={String(size)} material={material} />
           ))}
         </SpatialSelect>
         <SpatialText variant="small" tone="muted" box={pageAt2}>
@@ -1378,4 +1386,4 @@ export { SpatialDataTable };
 
 npm: `import { SpatialDataTable } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { SpatialDataTableColumn, SpatialDataTableFacet, SpatialDataTableAction, HeadCell } from "@goozz-ui/ui/spatial"`
+Types: `import type { SpatialDataTableColumn, SpatialDataTableFacet, SpatialDataTableAction } from "@goozz-ui/ui/spatial"`

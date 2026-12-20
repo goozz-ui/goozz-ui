@@ -25,7 +25,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@goozz-ui/ui/sp
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | – | The accessible name of the dial and the words beneath it. Left out, the dial reads as "Rotary knob" and shows no words. |
-| ariaLabel | `string` | – | The name the dial reads as, when it is not the label shown beneath it. |
+| aria-label | `string` | – | The name the dial reads as, when it is not the label shown beneath it. |
 | value / defaultValue | `number` | `min` | Controlled or uncontrolled dial value, snapped onto a step of its range as the 2D knob holds it. |
 | min / max / step | `number` | `0 / 100 / 1` | Scale bounds and snap increment. |
 | onValueChange / onValueCommit | `(value: number) => void` | – | Live callback while the dial turns, and the value a drag, a wheel step or a key step lands on. |
@@ -40,6 +40,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialKnob } from "@goozz-ui/ui/sp
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box / lift | `SpatialBox / number` | – | Where the knob stands in the frame around it (useSpatialFrame), in design px, as long and as tall as the box, centred in it; and how far it stands off the face it is on. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Built from the same numbers as the 2D `.gz-knob` (knob-state.ts, the foundation's own table): a dial of 68, 86 or 108px whose ring is read in the 100-unit viewBox the 2D one draws — a track and an arc 7 wide at 42, ticks 2 wide from 46 out to 49, the arc left out under 0.2% of the range. The cap is 64% of the dial on a 5px wall inside a 3px outline band, with the bevel's flat 4px lip under it.
 
@@ -137,10 +138,12 @@ import { KNOB, KNOB_ANIMATION, KNOB_PAINT, knobAngle, knobArc, knobDragValue, kn
 export type SpatialKnobProps = {
   /** Stable id for SpatialA11yMirror focus sync; automatic when omitted. */
   id?: string;
+  /** The knob's root group. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the dial and the words beneath it. Left out, the dial reads as "Rotary knob". */
   label?: string;
   /** The name the dial reads as, when it is not the label shown beneath it. */
-  ariaLabel?: string;
+  "aria-label"?: string;
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -193,8 +196,9 @@ const TONE_ACCENT: Record<SpatialKnobProps["tone"] & string, SpatialAccent> = { 
  */
 function SpatialKnob({
   id,
+  ref,
   label,
-  ariaLabel,
+  "aria-label": ariaLabel,
   value,
   defaultValue,
   onValueChange,
@@ -243,6 +247,7 @@ function SpatialKnob({
   // The drag: the knob turns by how far the pointer rose, not by where it is, so it can be dragged past its
   // own size. The rise is read in the knob's own space, in design px.
   const rootRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as THREE.Group);
   const hit = React.useMemo(() => new THREE.Vector3(), []);
   const held = React.useRef<{ startY: number; startVal: number; pointerId: number } | null>(null);
   const localY = React.useCallback(

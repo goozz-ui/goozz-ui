@@ -1,6 +1,6 @@
 # Spatial Select
 
-3D select, the `.gz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
+3D select, the `.gz-select` of the kit: a raised block on a 4px wall and the 3px outline band, its 18px chevron turned down at rest and up while open; it lifts 1px on hover and stands pressed in while its board is open. The board is the menu's, popping in under the trigger; a `SpatialSelectItem` is a menu checkbox row marked while its value is chosen. A single select closes when an option is chosen; a multiple one stays open. Under Liquid Glass the trigger is a clear capsule without a border.
 
 Docs: https://www.goozz.io/docs/components/spatial-select/
 
@@ -10,14 +10,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-select`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption, SpatialMenuLabel, SpatialMenuSeparator } from "@goozz-ui/ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectItem, SpatialMenuLabel, SpatialMenuSeparator } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
     <SpatialSelect label="Crop" placeholder="Pick a crop…" position={[0, 0.6, 0]}>
       <SpatialMenuLabel label="Fields" />
-      <SpatialSelectOption value="rice" label="Rice" />
-      <SpatialSelectOption value="corn" label="Corn" />
+      <SpatialSelectItem value="rice" label="Rice" />
+      <SpatialSelectItem value="corn" label="Corn" />
     </SpatialSelect>
   </Canvas>
   <SpatialA11yMirror />
@@ -29,7 +29,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption,
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | `required` | The accessible name of the trigger and of the board standing under it. The mirror reads the trigger as role="combobox" with aria-expanded, the board as a listbox (role="listbox") and each option as one of its options (role="option") that is chosen or not (aria-selected), as the 2D select reads them. |
-| children | `ReactNode` | `required` | The options — SpatialSelectOption — and the groups of the 2D content: a SpatialMenuLabel naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator stand in the 2D one. |
+| children | `ReactNode` | `required` | The options — SpatialSelectItem — and the groups of the 2D content: a SpatialMenuLabel naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator stand in the 2D one. |
 | value / defaultValue / onValueChange | `string \| readonly string[]` | `uncontrolled` | The chosen value, or the marked set of a multiple one; leave them out and the select keeps its own. |
 | multiple | `boolean` | `false` | Mark more than one option: the board stays open while rows are marked and unmarked, and the trigger says the labels joined with ", ", in the order they were marked. The 2D kit's select is single only — this is the 3D one's own extension, on the menu's checkbox rows. |
 | placeholder | `string` | `""` | What the trigger says while nothing is chosen (.gz-select[data-placeholder], in --gz-text-muted, its chevron with it). |
@@ -37,12 +37,13 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSelect, SpatialSelectOption,
 | disabled | `boolean` | `false` | .gz-select:disabled: the resting block at 0.55 of its strength, its border dashed, nothing to press. |
 | box / lift | `SpatialBox, number` | – | Where the trigger stands on a board (useSpatialFrame), in design px, and how far off the face it is. `width`, `height` and `position` are then not read. |
 | width / height / position | `number, [number, number, number]` | `0.42, 0.18, [0, 0, 0]` | The trigger's size, in metres — the height of --gz-size-control-md by default — and where it stands. The board is as wide as it and never narrower than 180px. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the block on its wall, pressed in on the well while open. Liquid Glass: a clear capsule of the surface at --gz-glass-board on the sheen, --gz-radius-full and no border (glass.css); open, it sinks to its 1px wall and the rule's well is painted. |
-| SpatialSelectOption props | `value, label, disabled, material` | – | What the option stands for, what it says, whether it can be chosen. Drawn by the menu package's own row: the check stamps into the chosen one, the highlight lifts it, and a disabled one keeps half its strength. |
+| SpatialSelectItem props | `value, label, disabled, material` | – | What the option stands for, what it says, whether it can be chosen. Drawn by the menu package's own row: the check stamps into the chosen one, the highlight lifts it, and a disabled one keeps half its strength. |
 
 The board is the kit's floating layer (`SpatialLayer`, kind `menu`, for `.gz-menu--select` is `.gz-menu`): its look, its place under the trigger, its pop in and its fade out are decided there from the rule, once, with the side offset the 2D content asks (SelectContent's `sideOffset` 6). It is as wide as this trigger and never narrower than the 180px of the rule — the 2D board takes `--radix-select-trigger-width` with the same floor. It scrolls when the rows go past it, with the scrollbar at the window's inner edge, outside the rule's padding.
 
-The options are the menu package's rows, and the component writes no row of its own: a `SpatialSelectOption` is a `SpatialMenuCheckboxItem` marked while its value is chosen, laid out by the menu's own board (`MenuBoard`) as a `SpatialList` in the board's window. The groups of the 2D content are the menu's label and separator rows; the board reads as one list, and the arrows pass over what cannot be chosen.
+The options are the menu package's rows, and the component writes no row of its own: a `SpatialSelectItem` is a `SpatialMenuCheckboxItem` marked while its value is chosen, laid out by the menu's own board (`SpatialMenuBoard`) as a `SpatialList` in the board's window. The groups of the 2D content are the menu's label and separator rows; the board reads as one list, and the arrows pass over what cannot be chosen.
 
 The mirror reads the trigger, the board and its options as the 2D select reads them: the trigger role="combobox" with `aria-expanded` both ways (Radix Select's trigger writes no `aria-haspopup`: a combobox opens a listbox by its name), the board role="listbox", and each option role="option" with `aria-selected` while it is the chosen one. Radix writes `aria-selected` on the chosen option only while that one is highlighted; here every chosen option says it.
 
@@ -54,13 +55,13 @@ Under Liquid Glass the open trigger keeps the rule's own `[data-state="open"]` b
 
 The board opens from the trigger by pointer and by the mirror's activation (Enter, Space, ArrowDown, or ArrowUp on the trigger, as Radix's select opens it). Each label of the board opens a group on the mirror: a `role="group"` named by the label, holding the options after it, as the 2D SelectGroup does. The options count in the set of the whole board (aria-posinset, aria-setsize), not the labels and separators. Not carried from the 2D component: Radix's value rendering (`SelectValue` with app-rendered content).
 
-In detail: 3D select, the `.gz-select` of the kit with real depth: a raised block on a 4px wall of `--gz-surface-wall` and the 3px outline band, with the kit's 18px chevron at the right turned down at rest and up while open (the rule's own `rotate` transition on `--gz-motion-base`). It lifts 1px on hover, and while its board is open it stands pressed in — the well in place of the rim, on a 1px wall — exactly what `[data-state="open"]` writes. The board is the menu's (`.gz-menu--select` is `.gz-menu`): it pops in under the trigger with the 2D content's own side offset, as wide as the trigger and never narrower than the rule's 180px, and its rows are the menu package's, laid out by the menu's own board — a `SpatialSelectOption` is a menu checkbox row marked while its value is chosen (the 2D `SelectItem` is `.gz-menu__item` with the check in its `.gz-menu__indicator`), so the check stamps in (`gz-stamp`) as an option is chosen and the highlight lifts the row. The groups of the 2D content are its `SpatialMenuLabel` and `SpatialMenuSeparator` between the options. A single select closes when an option is chosen, as the 2D one does; a multiple one stays open while options are marked and unmarked.
+In detail: 3D select, the `.gz-select` of the kit with real depth: a raised block on a 4px wall of `--gz-surface-wall` and the 3px outline band, with the kit's 18px chevron at the right turned down at rest and up while open (the rule's own `rotate` transition on `--gz-motion-base`). It lifts 1px on hover, and while its board is open it stands pressed in — the well in place of the rim, on a 1px wall — exactly what `[data-state="open"]` writes. The board is the menu's (`.gz-menu--select` is `.gz-menu`): it pops in under the trigger with the 2D content's own side offset, as wide as the trigger and never narrower than the rule's 180px, and its rows are the menu package's, laid out by the menu's own board — a `SpatialSelectItem` is a menu checkbox row marked while its value is chosen (the 2D `SelectItem` is `.gz-menu__item` with the check in its `.gz-menu__indicator`), so the check stamps in (`gz-stamp`) as an option is chosen and the highlight lifts the row. The groups of the 2D content are its `SpatialMenuLabel` and `SpatialMenuSeparator` between the options. A single select closes when an option is chosen, as the 2D one does; a multiple one stays open while options are marked and unmarked.
 
 ### Example
 
 ```tsx
 import * as React from "react";
-import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectOption } from "@/spatial";
+import { LAYER_RULE, SpatialMenuLabel, SpatialMenuSeparator, SpatialSelect, SpatialSelectItem } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStageUnderTrigger } from "@/docs/spatial/stage-fit";
 import { SPATIAL_METERS_PER_PX } from "@/spatial/units";
@@ -110,21 +111,21 @@ export default function SpatialSelectDemo() {
       <group position={STAGE.trigger} scale={STAGE.scale}>
       <SpatialSelect id="demo-select-crop" label="Crop" placeholder="Pick a crop…" defaultValue="rice" onValueChange={pickCrop} defaultOpen position={[-AT, 0, 0]} width={0.46}>
         <SpatialMenuLabel label="Fields" />
-        <SpatialSelectOption value="rice" label="Rice" />
-        <SpatialSelectOption value="corn" label="Corn" />
-        <SpatialSelectOption value="sweet-potato" label="Sweet potato" />
+        <SpatialSelectItem value="rice" label="Rice" />
+        <SpatialSelectItem value="corn" label="Corn" />
+        <SpatialSelectItem value="sweet-potato" label="Sweet potato" />
         <SpatialMenuSeparator />
         <SpatialMenuLabel label="Garden" />
-        <SpatialSelectOption value="luffa" label="Luffa gourd" />
-        <SpatialSelectOption value="spinach" label="Water spinach" />
-        <SpatialSelectOption value="pumpkin" label="Pumpkin (level 9)" disabled />
+        <SpatialSelectItem value="luffa" label="Luffa gourd" />
+        <SpatialSelectItem value="spinach" label="Water spinach" />
+        <SpatialSelectItem value="pumpkin" label="Pumpkin (level 9)" disabled />
       </SpatialSelect>
       {/* The multiple one stays open while rows are marked and unmarked; the trigger says the set joined with ", ". */}
       <SpatialSelect id="demo-select-toppings" label="Toppings" multiple placeholder="Pick toppings…" defaultValue={["eggs"]} onValueChange={pickToppings} position={[AT, 0, 0]} width={0.46}>
-        <SpatialSelectOption value="eggs" label="Eggs" />
-        <SpatialSelectOption value="mushrooms" label="Mushrooms" />
-        <SpatialSelectOption value="cheese" label="Cheese" />
-        <SpatialSelectOption value="chili" label="Chili" />
+        <SpatialSelectItem value="eggs" label="Eggs" />
+        <SpatialSelectItem value="mushrooms" label="Mushrooms" />
+        <SpatialSelectItem value="cheese" label="Cheese" />
+        <SpatialSelectItem value="chili" label="Chili" />
       </SpatialSelect>
       </group>
     </SpatialDemoFrame>
@@ -144,10 +145,10 @@ export default function SpatialSelectDemo() {
 // face is painted by select-paint.ts, from the rule's own tokens: the run of dome, rim and well .gz-select
 // writes is no finish the surface's recipes carry.
 //
-// The options are the menu package's rows: a SpatialSelectOption is a SpatialMenuCheckboxItem marked while its
+// The options are the menu package's rows: a SpatialSelectItem is a SpatialMenuCheckboxItem marked while its
 // value is chosen — the 2D SelectItem is .gz-menu__item with the check in its .gz-menu__indicator — and the
 // groups of the 2D one are its SpatialMenuLabel and SpatialMenuSeparator between the options. The board lays the
-// rows out with the menu's own board (MenuBoard), a SpatialList in the layer's own window. A single select closes
+// rows out with the menu's own board (SpatialMenuBoard), a SpatialList in the layer's own window. A single select closes
 // when an option is chosen, as the 2D one does; a multiple one stays open, so more options can be marked.
 import * as React from "react";
 import * as THREE from "three";
@@ -157,7 +158,7 @@ import { SpatialGlyph } from "../glyph";
 import { SpatialLayer } from "../layer";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { mirrorLayerDom } from "../mirror-state";
-import { MenuBoard, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
+import { SpatialMenuBoard, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator } from "./spatial-dropdown-menu";
 import { SPATIAL_REST, type GoozzSpatialMaterial, type SpatialFeedback, type SpatialPose, type SpatialSurfaceState } from "../material";
 import { paintSelectTriggerFace } from "../select-paint";
 import { SELECT, SELECT_CLOSED, reduceSelectOpen, selectToggledValue, selectValueLabel, type SelectOptionRow, type SelectState } from "../select-state";
@@ -171,10 +172,10 @@ import { useOpenState } from "../use-open";
 /** The value of a multiple select before anything is marked. */
 const EMPTY_SET: readonly string[] = [];
 
-/** The elements the board lays out: SpatialSelectOption options, SpatialMenuLabel and SpatialMenuSeparator rows. */
+/** The elements the board lays out: SpatialSelectItem options, SpatialMenuLabel and SpatialMenuSeparator rows. */
 type SelectRowElement = React.ReactElement<any>;
 
-export type SpatialSelectOptionProps = {
+export type SpatialSelectItemProps = {
   /** What the option stands for in the select's value. */
   value: string;
   /** What the option says, and what the trigger says while this option is the chosen one. */
@@ -193,7 +194,7 @@ export type SpatialSelectOptionProps = {
  * reader read it as an option of the board's listbox that is chosen or not (role="option", aria-selected), as
  * the 2D one is. It writes no row of its own.
  */
-function SpatialSelectOption({ value, label, disabled = false, material, box, mirrorGroup }: SpatialSelectOptionProps & { mirrorGroup?: string }) {
+function SpatialSelectItem({ value, label, disabled = false, material, box, mirrorGroup }: SpatialSelectItemProps & { mirrorGroup?: string }) {
   const select = React.useContext(SelectControlContext);
   return (
     <SpatialMenuCheckboxItem
@@ -257,6 +258,8 @@ function TriggerFace({ display, placeholder, open, material }: { display: string
 export type SpatialSelectProps = {
   /** Stable control id for the mirror; automatic when omitted. */
   id?: string;
+  /** The select's root group: what a floating layer anchors to. */
+  ref?: React.Ref<THREE.Group>;
   /** The accessible name of the trigger, and of the board standing under it. */
   label: string;
   /** The chosen value; leave it out and the select keeps its own. A multiple select holds a list of them. */
@@ -287,7 +290,7 @@ export type SpatialSelectProps = {
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   /**
-   * What the board holds: the SpatialSelectOption options, and the groups of the 2D one — a SpatialMenuLabel
+   * What the board holds: the SpatialSelectItem options, and the groups of the 2D one — a SpatialMenuLabel
    * naming each group and a SpatialMenuSeparator between them, as SelectGroup, SelectLabel and SelectSeparator
    * stand in the 2D content.
    */
@@ -304,6 +307,7 @@ export type SpatialSelectProps = {
  */
 function SpatialSelect({
   id,
+  ref,
   label,
   value,
   defaultValue,
@@ -340,8 +344,8 @@ function SpatialSelect({
     let group: string | undefined;
     React.Children.forEach(children, (child) => {
       if (!React.isValidElement(child)) return;
-      if (child.type === SpatialSelectOption) {
-        const props = child.props as SpatialSelectOptionProps;
+      if (child.type === SpatialSelectItem) {
+        const props = child.props as SpatialSelectItemProps;
         rows.push(group ? React.cloneElement(child as React.ReactElement<any>, { mirrorGroup: group }) : child);
         options.push({ value: props.value, label: props.label });
       } else if (child.type === SpatialMenuLabel) {
@@ -377,6 +381,7 @@ function SpatialSelect({
   // ---- the trigger: a raised block that presses in while the board is open
 
   const anchor = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => anchor.current as THREE.Group);
   const boardId = `select-${React.useId()}`;
   const { state, pointerHandlers } = useSpatialControl({
     id: controlId,
@@ -479,7 +484,7 @@ function SpatialSelect({
         {rows.groups.map((group) => (
           <SelectGroupNode key={group.id} id={group.id} label={group.label} />
         ))}
-        <MenuBoard rows={rows.rows} material={material} />
+        <SpatialMenuBoard rows={rows.rows} material={material} />
       </SpatialLayer>
     </SelectControlContext.Provider>
   );
@@ -491,7 +496,7 @@ function SelectGroupNode({ id, label }: { id: string; label: string }) {
   return null;
 }
 
-export { SpatialSelect, SpatialSelectOption };
+export { SpatialSelect, SpatialSelectItem };
 ```
 
-npm: `import { SpatialSelect, SpatialSelectOption } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialSelect, SpatialSelectItem } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

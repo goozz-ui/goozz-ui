@@ -19,7 +19,7 @@ import { CharacterPortrait } from "@/components/ui/character-portrait"
     to={2.3}
     until={3.4}
     name={["SUN", "BLAZE!!"]}
-    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}
+    portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}
   />
 </div>
 ```
@@ -65,7 +65,7 @@ export default function SkillChargeDemo() {
         to={2.3}
         until={3.4}
         name={["SUN", "BLAZE!!"]}
-        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" label="Hero with ears" />}
+        portrait={<CharacterPortrait framed size="100%" mood="focus" topper="ears" aria-label="Hero with ears" />}
       />
     </ReplayStage>
   );

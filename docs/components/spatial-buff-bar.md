@@ -1,6 +1,6 @@
 # Spatial Buff Bar
 
-3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onSelect) or a picture.
+3D buff bar, the .gz-buffs of the kit with real depth: a round chip for each effect on the player, with its icon (or the first letter of its name), a ring that runs down as the effect runs out, the time left on a pill under it, a count for a stack and a minus for a debuff. An effect with under ten seconds left blinks; a permanent one has a dashed ring. Rest the pointer on a chip, or reach it by keyboard, and a tag opens with its name, what it does, where it is from and the time left. Debuffs come first, then the soonest to end; chips past `max` fold into a +3 chip. On the mirror the bar is a list, each chip an item with a button (when you give onActivate) or a picture.
 
 Docs: https://www.goozz.io/docs/components/spatial-buff-bar/
 
@@ -14,7 +14,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@goozz-ui/ui
 
 <SpatialProvider>
   <Canvas camera={{ position: [0, 0.5, 2.2], fov: 38 }}>
-    <SpatialBuffBar buffs={buffs} onExpire={(b) => remove(b.id)} onSelect={(b) => inspect(b.id)} />
+    <SpatialBuffBar buffs={buffs} onExpire={(b) => remove(b.id)} onActivate={(b) => inspect(b.id)} />
   </Canvas>
   <SpatialA11yMirror />
 </SpatialProvider>
@@ -26,7 +26,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@goozz-ui/ui
 |---|---|---|---|
 | buffs | `SpatialBuff[]` | `required` | The active effects: id, name, icon (a node that renders one <svg>, or an image URL), kind ("buff" or "debuff"), stacks, endsAt (epoch ms; missing means permanent), duration, description, source. Remove expired ones in onExpire. |
 | onExpire | `(buff) => void` | – | Called once when a buff's timer reaches 0; until you remove it the buff is hidden. |
-| onSelect | `(buff) => void` | – | Makes the chips buttons. |
+| onActivate | `(buff) => void` | – | Makes the chips buttons. |
 | max | `number` | `all` | Most chips shown; the rest go into a +3 chip with a tag that lists them. |
 | size | `"sm" \| "md" \| "lg"` | `"md"` | Chip diameter 40, 52 or 64px (--buff). |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | A row or a column. |
@@ -34,6 +34,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialBuffBar } from "@goozz-ui/ui
 | emptyText | `string` | – | Shown when there are no effects. Default: nothing. |
 | labels | `Partial<BuffBarLabels>` | `the 2D strings` | Overrides any built-in string: bar, timeLeft, permanent, debuff, source, more. |
 | id / material | `string / "plastic" \| "glass"` | `auto / inherits` | Stable id for SpatialA11yMirror; plastic or Liquid Glass. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | position / rotation / scale / box / lift | `` | – | Placement, as every Spatial piece: in metres, or centred on a box of a board in design px. |
 
 Every length is the rule's: the chip is --buff (40, 52, 64px) on a 3px drop that rises to 5px when hovered and sinks to 1px when pressed; the ring is the 2D svg's circle (r 17 of 40, stroke 4.5) painted by `ring-paint.ts`; the pills, the mark and the tag are the rule's rem and px, held to the stylesheet by the test.
@@ -42,7 +43,7 @@ The tag is `SpatialTooltip` given rows: a head (name in 700, the count, DEBUFF a
 
 Not carried yet: a tap that pins the tag open on a touch device (the 2D one does); the glass border tint of a chip (`--tone` at 45%); the debuff's glass face (22% danger). Under glass the chip is the kit's glass slab and the ring is drawn as in plastic.
 
-On the SpatialA11yMirror the bar is a `list` named "Active effects"; each chip is a `listitem` that holds a button (with `onSelect`) or a picture (`img`) named as the 2D chip is: "Well fed, ×2, Debuff, 1m 59s left". A non-selectable chip is a picture on the mirror and takes no keyboard focus; the 2D one is focusable (tabIndex 0).
+On the SpatialA11yMirror the bar is a `list` named "Active effects"; each chip is a `listitem` that holds a button (with `onActivate`) or a picture (`img`) named as the 2D chip is: "Well fed, ×2, Debuff, 1m 59s left". A non-selectable chip is a picture on the mirror and takes no keyboard focus; the 2D one is focusable (tabIndex 0).
 
 Under `prefers-reduced-motion` the blink does not run.
 
@@ -102,7 +103,7 @@ export default function SpatialBuffBarDemo() {
           setBuffs((list) => list.filter((x) => x.id !== b.id));
           setStatus(`${b.name} wore off`);
         }}
-        onSelect={(b) => setStatus(`Selected ${b.name}`)}
+        onActivate={(b) => setStatus(`Selected ${b.name}`)}
       />
       <SpatialButton id="demo-buffs-add" label="Add Tea break (30 s)" variant="success" width={0.56} position={[-0.34, BUTTONS_Y, 0.02]} onPress={() => (addTea(), setStatus("Added Tea break"))} />
       <SpatialButton id="demo-buffs-refresh" label="Refresh all" variant="outline" width={0.42} position={[0.3, BUTTONS_Y, 0.02]} onPress={() => (setBuffs(start()), setStatus("Refreshed all"))} />
@@ -120,8 +121,9 @@ export default function SpatialBuffBarDemo() {
 // with under ten seconds left blinks, a permanent one has a dashed ring; resting the pointer on a chip (or the keyboard
 // on it) opens a tag with its name, what it does, where it is from and the time left, and the chips past `max` are one
 // "+3" chip with a tag that lists them. The bar is a list on the mirror, each chip an item with a button (when the app
-// gives `onSelect`) or a picture. The face, the ring and the pills are in buff-bar-parts.tsx.
+// gives `onActivate`) or a picture. The face, the ring and the pills are in buff-bar-parts.tsx.
 import * as React from "react";
+import type { Group } from "three";
 import {
   BUFF_ANIMATION,
   BUFF_LABELS,
@@ -159,12 +161,14 @@ export type SpatialBuff<T = unknown> = BuffInput & { icon?: React.ReactNode; dat
 export type SpatialBuffBarProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
   /** The active effects. Remove expired ones in `onExpire`. */
   buffs: SpatialBuff<T>[];
   /** Called once when a buff's timer reaches 0. The app removes it from `buffs`; until then it is hidden. */
   onExpire?: (buff: SpatialBuff<T>) => void;
   /** Makes the chips buttons. Called with the buff pressed, or activated from the mirror. */
-  onSelect?: (buff: SpatialBuff<T>) => void;
+  onActivate?: (buff: SpatialBuff<T>) => void;
   /** Most chips shown; the rest go into a "+3" chip with a tag that lists them. Default all. */
   max?: number;
   /** Chip size: sm 40px, md 52px, lg 64px. Default "md". */
@@ -202,7 +206,7 @@ type ItemProps = {
   total: number;
   side: number;
   labels: BuffBarLabels;
-  onSelect?: (buff: SpatialBuff) => void;
+  onActivate?: (buff: SpatialBuff) => void;
   at: [number, number, number];
   /** The buff's plain name: what a pointer proof finds the chip by (its spoken label changes with the time left). */
   label?: string;
@@ -225,8 +229,8 @@ function Chip({ rows, urgent, at, children, open }: { rows: ReturnType<typeof bu
 }
 
 function ButtonItem(props: ItemProps & { face: React.ComponentProps<typeof BuffFace>; rows: ReturnType<typeof buffTip>; spoken: string }) {
-  const { barId, buff, onSelect, face, rows, spoken, at } = props;
-  const { state, pointerHandlers } = useSpatialControl({ id: `${barId}-${buff.id}`, label: spoken, onPress: () => onSelect?.(buff) });
+  const { barId, buff, onActivate, face, rows, spoken, at } = props;
+  const { state, pointerHandlers } = useSpatialControl({ id: `${barId}-${buff.id}`, label: spoken, onPress: () => onActivate?.(buff) });
   const open = useTipOpen(state.phase === "hovered", state.focused);
   const phase = state.phase === "hovered" ? "hovered" : state.phase === "pressed" ? "pressed" : "rest";
   return (
@@ -257,7 +261,7 @@ function PictureItem(props: ItemProps & { face: React.ComponentProps<typeof Buff
 
 /** One effect: a list item holding a button or a picture, with its tag. */
 function BuffItem(props: ItemProps) {
-  const { barId, buff, now, total, side, labels, onSelect, material } = props;
+  const { barId, buff, now, total, side, labels, onActivate, material } = props;
   const { tokens } = useGoozzSpatialTheme(material);
   const item = useSpatialGroup(`${barId}-${buff.id}-item`, "", "listitem");
   const view = buffNow(buff, now, total);
@@ -274,7 +278,7 @@ function BuffItem(props: ItemProps) {
     material,
   };
   const rows = buffTip(buff, view.left, labels, tokens.font.weightRegular);
-  return <SpatialGroupContext.Provider value={item}>{onSelect ? <ButtonItem {...props} label={plainName(buff)} face={face} rows={rows} spoken={spoken} /> : <PictureItem {...props} face={face} rows={rows} spoken={spoken} />}</SpatialGroupContext.Provider>;
+  return <SpatialGroupContext.Provider value={item}>{onActivate ? <ButtonItem {...props} label={plainName(buff)} face={face} rows={rows} spoken={spoken} /> : <PictureItem {...props} face={face} rows={rows} spoken={spoken} />}</SpatialGroupContext.Provider>;
 }
 
 /** The "+3" chip and the tag that lists what it holds. */
@@ -299,9 +303,10 @@ function OverflowItem({ barId, hidden, now, side, labels, at, material }: { barI
  */
 function SpatialBuffBar<T = unknown>({
   id,
+  ref,
   buffs,
   onExpire,
-  onSelect,
+  onActivate,
   max,
   size = "md",
   orientation = "horizontal",
@@ -354,10 +359,10 @@ function SpatialBuffBar<T = unknown>({
   };
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={barId}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={barId}>
       <SpatialGroupContext.Provider value={list}>
         {shown.map((b, i) => (
-          <BuffItem key={b.id} barId={barId} buff={b as SpatialBuff} now={now} total={totals.current.get(buffKey(b)) ?? 1} side={places.side} labels={labels} onSelect={onSelect as ((buff: SpatialBuff) => void) | undefined} at={centre(i)} material={material} />
+          <BuffItem key={b.id} barId={barId} buff={b as SpatialBuff} now={now} total={totals.current.get(buffKey(b)) ?? 1} side={places.side} labels={labels} onActivate={onActivate as ((buff: SpatialBuff) => void) | undefined} at={centre(i)} material={material} />
         ))}
         {hidden.length > 0 && <OverflowItem barId={barId} hidden={hidden as SpatialBuff[]} now={now} side={places.side} labels={labels} at={centre(shown.length)} material={material} />}
       </SpatialGroupContext.Provider>

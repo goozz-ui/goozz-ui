@@ -20,6 +20,7 @@ import { SpatialDashboard } from "@goozz-ui/ui/spatial"
 |---|---|---|---|
 | items | `SpatialDashboardItem[]` | – | Stable ids, titles and labeled metrics. |
 | columns | `number` | – | Panels per row. |
+| ref | `React.Ref<THREE.Group>` | – | SpatialRemoteCursor's root group. A SpatialLayer anchors to it. |
 
 ### Example
 
@@ -45,7 +46,8 @@ export default function Demo(){
 ```tsx
 import {SpatialModel} from "../world-render";
 import {RingSurface,OrbSurface,CursorSurface,SpatialVideoPanel} from "../dashboard-parts";
-import {useState, type ReactNode} from "react";
+import {useState, type ReactNode, type Ref} from "react";
+import type {Group} from "three";
 import {SpatialPanel,type SpatialPanelMetric} from "./spatial-panel";
 import {SpatialSlider} from "./spatial-slider";
 import {SpatialButton} from "./spatial-button";
@@ -59,7 +61,7 @@ import type {WorldPoint} from "../world-state";
 export type SpatialDashboardItem={id:string;title:string;metrics:SpatialPanelMetric[]};
 function SpatialDashboard({items,columns=2}:{items:SpatialDashboardItem[];columns?:number}){
   return <SpatialGrid columns={columns} stepX={1.34} stepY={1.1}>
-    {items.map(item=><SpatialPanel key={item.id} title={item.title} size={[1.25,1]} metrics={item.metrics}/>)}
+    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,1]} metrics={item.metrics}/>)}
   </SpatialGrid>;
 }
 function SpatialTimeline({labels,index,onChange}:{labels:string[];index:number;onChange:(n:number)=>void}){
@@ -88,7 +90,7 @@ function SpatialResizablePanel({item,onChange,onClose,active=true,onFocus}:{acti
     </SpatialGrab>
     <group position={item.position} scale={item.scale}>
     <group position-z={active?.08:0}>
-    <SpatialPanel title={item.title} size={[1.55,1.1]}>
+    <SpatialPanel title={item.title} dimensions={[1.55,1.1]}>
       <group position={[0,-.05,.06]}>{item.content}</group>
     </SpatialPanel>
     <group position={[0,-.73,.06]}>
@@ -123,8 +125,8 @@ function SpatialWindowManager({items,onChange}:{items:SpatialWindowState[];onCha
   </group>
 }
 
-function SpatialRemoteCursor({position,name,color}:{position:WorldPoint;name:string;color:string}){
-  return <group position={position}>
+function SpatialRemoteCursor({position,name,color,ref}:{position:WorldPoint;name:string;color:string;ref?:Ref<Group>}){
+  return <group ref={ref} position={position}>
     <CursorSurface color={color}/>
     <SpatialLabel text={name} position={[0,.16,0]} facing="camera" occlusion="hide"/>
   </group>

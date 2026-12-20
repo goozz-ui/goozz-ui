@@ -24,6 +24,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | title | `string` | – | The title of the alert (.gz-alert__title), size-md on the rule's own 1.35 line. It names the alert for a screen reader. |
 | description | `string` | – | The line under the title (.gz-alert__description), size-sm in --gz-text-muted, on the second row of the rule's grid. |
 | glyph | `SpatialGlyphName` | – | One of the kit's glyphs, as the 2D alert is given an svg child: .gz-alert > svg, 28px, spanning the two rows, in the ink the variant names. |
@@ -125,6 +126,7 @@ export default function SpatialAlertDemo() {
 // Liquid Glass a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it. It
 // is no control: nothing presses it, and it is read on the mirror the moment it appears, as role="alert" is.
 import * as React from "react";
+import type { Group } from "three";
 import { withVars } from "../css";
 import { paintBackground } from "../gradient";
 import { paintGlyph, type SpatialGlyphName } from "../paint";
@@ -147,6 +149,8 @@ import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 
 export type SpatialAlertProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** The title of the alert (.gz-alert__title, size-md on a 1.35 line). It names the alert for a screen reader. */
   title: string;
   /** The line under the title (.gz-alert__description, size-sm in --gz-text-muted). */
@@ -180,6 +184,7 @@ export type SpatialAlertProps = {
  * Liquid Glass.
  */
 function SpatialAlert({
+  ref,
   title,
   description,
   glyph,
@@ -243,7 +248,7 @@ function SpatialAlert({
   }, [alertId, title, description, registerMirror, unregisterMirror]);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={alertId}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={alertId}>
       {glass && (
         // glass.css, the panels row: box-shadow var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3),
         // 0 2px 6px rgb(0 0 0 / 0.06) — the rim is the surface's own; the two float shadows fall behind the board.

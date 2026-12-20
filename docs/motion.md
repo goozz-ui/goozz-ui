@@ -40,7 +40,7 @@ import "./motion.css";
 
 <GoozzProvider motionProfile="business">
   <MotionPresence show={open}>
-    <MotionNumber value={orders} format={n => String(Math.round(n))} />
+    <MotionNumber value={orders} formatValue={n => String(Math.round(n))} />
   </MotionPresence>
 </GoozzProvider>
 ```

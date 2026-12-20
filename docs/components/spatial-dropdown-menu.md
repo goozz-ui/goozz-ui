@@ -10,14 +10,14 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-dropdown-menu`
 
 ```tsx
 import { Canvas } from "@react-three/fiber"
-import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialMenuItem } from "@goozz-ui/ui/spatial"
+import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu, SpatialDropdownMenuItem } from "@goozz-ui/ui/spatial"
 
 <SpatialProvider>
   <Canvas shadows camera={{ position: [0.3, 0.6, 2.6], fov: 38 }}>
     <SpatialDropdownMenu label="Game menu" defaultOpen>
       <SpatialButton label="Menu" variant="primary" position={[0, 1.15, 0]} />
-      <SpatialMenuItem label="Visit a friend" shortcut="V" onSelect={() => {}} />
-      <SpatialMenuItem label="Decorate" shortcut="D" onSelect={() => {}} />
+      <SpatialDropdownMenuItem label="Visit a friend" shortcut="V" onSelect={() => {}} />
+      <SpatialDropdownMenuItem label="Decorate" shortcut="D" onSelect={() => {}} />
     </SpatialDropdownMenu>
   </Canvas>
   <SpatialA11yMirror />
@@ -29,7 +29,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialDropdownMenu,
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | label | `string` | `required` | The accessible name of the menu. The mirror reads the board as role="menu" under it, the trigger as aria-haspopup="menu" with aria-expanded while the board is open, and each row as what it is: a menuitem, or a menuitemcheckbox or menuitemradio with aria-checked. The row that opens a sub-menu is a menuitem with aria-haspopup="menu" and aria-expanded while its board is open. |
-| children | `ReactNode` | `required` | The rows — SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub — a SpatialMenuSearch at their head, and, among them, the one control of the app that opens the board. Without a trigger the board stands in the middle of the view. |
+| children | `ReactNode` | `required` | The rows — SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub — a SpatialMenuSearch at their head, and, among them, the one control of the app that opens the board. Without a trigger the board stands in the middle of the view. |
 | open | `boolean` | `uncontrolled` | Opens and closes the board yourself; leave it out and the trigger, the rows and the keyboard do. |
 | defaultOpen | `boolean` | `false` | Whether the board is open when it first appears. |
 | onOpenChange | `(open: boolean) => void` | – | Called when the board opens or closes by itself. |
@@ -58,7 +58,7 @@ The trigger opens its board on ArrowDown, Enter and Space, with the focus on the
 ```tsx
 import * as React from "react";
 import {
-  LAYER_RULE, SpatialButton, SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialMenuItem, SpatialMenuLabel, SpatialMenuRadioGroup,
+  LAYER_RULE, SpatialButton, SpatialDropdownMenu, SpatialMenuCheckboxItem, SpatialDropdownMenuItem, SpatialMenuLabel, SpatialMenuRadioGroup,
   SpatialMenuRadioItem, SpatialMenuSearch, SpatialMenuSeparator, SpatialMenuSub,
 } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
@@ -105,9 +105,9 @@ export default function SpatialDropdownMenuDemo() {
         <SpatialButton id="demo-menu-trigger" label="Menu" variant="primary" position={STAGE.trigger} scale={STAGE.scale} />
         <SpatialMenuSearch placeholder="Search actions…" emptyText="Nothing found" />
         <SpatialMenuLabel label="My village" />
-        <SpatialMenuItem label="Visit a friend" shortcut="V" keywords={["neighbour", "travel"]} onSelect={() => say("Visit a friend: chosen.")} />
-        <SpatialMenuItem label="Decorate" shortcut="D" keywords={["house", "furniture"]} onSelect={() => say("Decorate: chosen.")} />
-        <SpatialMenuItem label="Market (opens at dawn)" disabled />
+        <SpatialDropdownMenuItem label="Visit a friend" shortcut="V" keywords={["neighbour", "travel"]} onSelect={() => say("Visit a friend: chosen.")} />
+        <SpatialDropdownMenuItem label="Decorate" shortcut="D" keywords={["house", "furniture"]} onSelect={() => say("Decorate: chosen.")} />
+        <SpatialDropdownMenuItem label="Market (opens at dawn)" disabled />
         <SpatialMenuSeparator />
         <SpatialMenuCheckboxItem label="Music" checked={music} onCheckedChange={(on) => { setMusic(on); say(`Music ${on ? "on" : "off"}.`); }} />
         <SpatialMenuSeparator />
@@ -119,12 +119,12 @@ export default function SpatialDropdownMenuDemo() {
         </SpatialMenuRadioGroup>
         <SpatialMenuSeparator />
         <SpatialMenuSub label="Share village…">
-          <SpatialMenuItem label="Copy link" onSelect={() => say("Copy link: chosen.")} />
-          <SpatialMenuItem label="Write a letter" shortcut="L" onSelect={() => say("Write a letter: chosen.")} />
-          <SpatialMenuItem label="Send a postcard" onSelect={() => say("Send a postcard: chosen.")} />
+          <SpatialDropdownMenuItem label="Copy link" onSelect={() => say("Copy link: chosen.")} />
+          <SpatialDropdownMenuItem label="Write a letter" shortcut="L" onSelect={() => say("Write a letter: chosen.")} />
+          <SpatialDropdownMenuItem label="Send a postcard" onSelect={() => say("Send a postcard: chosen.")} />
         </SpatialMenuSub>
         <SpatialMenuSeparator />
-        <SpatialMenuItem label="Sign out" variant="destructive" onSelect={() => say("Sign out: chosen.")} />
+        <SpatialDropdownMenuItem label="Sign out" variant="destructive" onSelect={() => say("Sign out: chosen.")} />
       </SpatialDropdownMenu>
     </SpatialDemoFrame>
   );
@@ -143,7 +143,7 @@ export default function SpatialDropdownMenuDemo() {
 // keyboard plays (the mirror's, from the same arithmetic).
 //
 // The rows are parts the board lays out where each stands, as a toggle group lays out its segments: declare
-// SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem (under a SpatialMenuRadioGroup),
+// SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem (under a SpatialMenuRadioGroup),
 // SpatialMenuLabel, SpatialMenuSeparator and SpatialMenuSub among the children, with one control of the app
 // among them as the trigger. The parts are exported for the select, which is the same board on the same parts
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
@@ -279,7 +279,7 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
 
 /* ------------------------------------------------------------------ the rows */
 
-export type SpatialMenuItemProps = {
+export type SpatialDropdownMenuItemProps = {
   /** Stable id for the mirror; automatic when omitted. */
   id?: string;
   /** What the row says; assistive technology reads it as the item's name (and the typeahead matches it). */
@@ -299,7 +299,7 @@ export type SpatialMenuItemProps = {
 };
 
 /** One row of a SpatialDropdownMenu: what it chooses is `onSelect`, and the board closes after it. */
-function SpatialMenuItem({ id, label, onSelect, disabled = false, variant = "default", shortcut, box, material }: SpatialMenuItemProps) {
+function SpatialDropdownMenuItem({ id, label, onSelect, disabled = false, variant = "default", shortcut, box, material }: SpatialDropdownMenuItemProps) {
   const board = React.useContext(MenuBoardContext);
   const rowId = id ?? `spatial-menu-item-${React.useId()}`;
   return (
@@ -691,7 +691,7 @@ const MenuBoardContext = React.createContext<MenuBoardContext | null>(null);
 /** Whether an element is one of the row parts a board lays out; anything else among the children is the trigger. */
 function isMenuRow(child: React.ReactElement): boolean {
   return (
-    child.type === SpatialMenuItem ||
+    child.type === SpatialDropdownMenuItem ||
     child.type === SpatialMenuCheckboxItem ||
     child.type === SpatialMenuRadioItem ||
     // A radio set is a row part too. Taken for anything else, it was taken for the trigger: the real trigger was
@@ -721,12 +721,13 @@ function collectMenuRows(children: React.ReactNode, prefix: string, rows: MenuRo
   });
 }
 
+/** @internal Lays out menu rows; exported only because SpatialSelect reuses it. */
 /**
  * The rows of a board, laid out in the board's own window (SpatialList): each stands where it would, the labels
  * and separators as tall as their rules make them, the rows 40px (.gz-menu__item min-height). Nothing that
  * cannot be chosen takes the focus, so the arrows of the keyboard pass over the labels and the separators.
  */
-function MenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: GoozzSpatialMaterial }) {
+function SpatialMenuBoard({ rows, material }: { rows: MenuRowElement[]; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const { tokens } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
@@ -791,7 +792,7 @@ export type SpatialDropdownMenuProps = {
   /** The accessible name of the menu. */
   label: string;
   /**
-   * What the board holds: the row parts (SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a
+   * What the board holds: the row parts (SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioItem under a
    * SpatialMenuRadioGroup, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub), a SpatialMenuSearch at their
    * head, and, among them, the one control of the app that opens the board. Without a trigger the board stands
    * in the middle of the view.
@@ -931,7 +932,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
         unscrolled={search ? React.cloneElement(search, { onValueChange: setQuery }) : null}
         unscrolledHeight={search ? tokens.space["2"] + MENU_SEARCH.fieldHeight + tokens.space["2"] + MENU_SEARCH.wrapBorder : 0}
       >
-        {empty ? <MenuEmpty text={searchProps.emptyText ?? "Nothing found"} material={material} /> : <MenuBoard rows={shownRows} material={material} />}
+        {empty ? <MenuEmpty text={searchProps.emptyText ?? "Nothing found"} material={material} /> : <SpatialMenuBoard rows={shownRows} material={material} />}
       </SpatialLayer>
       {/* The boards of the open sub-menus, beside their rows, the way the 2D content stands out of its own. */}
       {openSubs.map((subId) => {
@@ -956,7 +957,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
             label={sub.label}
             material={material}
           >
-            <MenuBoard rows={sub.rows} material={material} />
+            <SpatialMenuBoard rows={sub.rows} material={material} />
           </SpatialLayer>
         );
       })}
@@ -964,11 +965,11 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
   );
 }
 
-export { SpatialDropdownMenu, SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
+export { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
 /** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
-export { MenuBoard };
+export { SpatialMenuBoard };
 ```
 
-npm: `import { SpatialDropdownMenu, SpatialMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch, MenuBoard } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch, SpatialMenuBoard } from "@goozz-ui/ui/spatial"` (after `npm install @goozz-ui/ui three @react-three/fiber @react-three/xr`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { SpatialMenuVariant, SpatialMenuRowBox } from "@goozz-ui/ui/spatial"`

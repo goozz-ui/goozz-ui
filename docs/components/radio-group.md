@@ -19,6 +19,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 | value / defaultValue | `string` | – | Choose a RadioGroupItem by value. |
 | onValueChange | `(value: string) => void` | – | Handle selection by mouse or keyboard. |
 | orientation | `horizontal or vertical` | – | Match arrow navigation to the visual layout. |
+| RadioGroupItem · pending | `boolean` | – | Block interaction during an update. |
+| RadioGroupItem · error | `boolean or string` | – | Mark a failed update. |
+| RadioGroupItem · sound | `boolean` | – | Enable feedback inside the sound provider. |
 
 ### Example
 
@@ -43,13 +46,39 @@ export default function RadioGroupDemo() {
 import * as React from "react";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { useOptionalGoozzSound } from "./sound";
 
 function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return <RadioGroupPrimitive.Root data-slot="radio-group" className={cn("grid gap-3", className)} {...props} />;
 }
-function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+type RadioGroupItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+  /** Blocks interaction with a busy indicator while an async action resolves. */
+  pending?: boolean;
+  /** Marks the control in an error state (danger rim + shake). A string is the tooltip. */
+  error?: boolean | string;
+  /** Play a tactile cue when toggled inside GoozzSoundProvider (default true). */
+  sound?: boolean;
+};
+
+function RadioGroupItem({ className, pending = false, error = false, sound = true, disabled, onClick, ...props }: RadioGroupItemProps) {
+  const sfx = useOptionalGoozzSound();
+  const hasError = Boolean(error);
   return (
-    <RadioGroupPrimitive.Item data-slot="radio-group-item" className={cn("gz-radio", className)} {...props}>
+    <RadioGroupPrimitive.Item
+      data-slot="radio-group-item"
+      data-pending={pending || undefined}
+      data-error={hasError || undefined}
+      aria-busy={pending || undefined}
+      aria-invalid={hasError || undefined}
+      title={typeof error === "string" ? error : props.title}
+      disabled={disabled || pending}
+      onClick={(event) => {
+        if (sound) sfx?.play("press");
+        onClick?.(event);
+      }}
+      className={cn("gz-radio", className)}
+      {...props}
+    >
       <RadioGroupPrimitive.Indicator data-slot="radio-group-indicator">
         <span className="gz-radio__dot" />
       </RadioGroupPrimitive.Indicator>

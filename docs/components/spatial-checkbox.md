@@ -32,9 +32,10 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCheckbox, SpatialText } from
 | disabled | `boolean` | `false` | Keeps its colours and dims as a whole to 0.55 (.gz-checkbox:disabled), and blocks pointer, touch, controller ray and keyboard. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a clear chip that turns success-tinted glass when checked. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
-| size | `number` | `0.105` | Physical side in scene units. Default: the 28px of .gz-checkbox. |
+| side | `number` | `0.105` | Physical side in scene units. Default: the 28px of .gz-checkbox. |
 | sound | `boolean` | `true` | Plays the GoozzSound press and release cues when wrapped in GoozzSoundProvider. |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Built from the same numbers as the 2D `.gz-checkbox`: a 28px well with the kit's well shadows inside a `--gz-border-thick` outline. Checked, it is a block standing 3px on `--gz-success-wall` inside a 2px outline band, over a 3px lower lip, carrying the 18px check mark.
 
@@ -103,6 +104,7 @@ export default function SpatialCheckboxDemo() {
 
 ```tsx
 import * as React from "react";
+import type * as THREE from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
@@ -127,8 +129,10 @@ export type SpatialCheckboxProps = {
   rotation?: [number, number, number];
   scale?: number;
   /** Physical side in scene units (meters). Default: the 28px of .gz-checkbox. */
-  size?: number;
+  side?: number;
   sound?: boolean;
+  /** The checkbox's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** .gz-checkbox: 28px square; checked it stands 3px on its --gz-success-wall inside a 2px outline band, over a 3px lip; pressed it scales to 0.9; its check glyph is 18px. */
@@ -150,8 +154,9 @@ function SpatialCheckbox({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
-  size,
+  side: size,
   sound = true,
+  ref,
 }: SpatialCheckboxProps) {
   const controlId = id ?? `spatial-checkbox-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -166,6 +171,7 @@ function SpatialCheckbox({
   const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on);
   return (
     <SpatialSurface
+      ref={ref}
       size={[side, side]}
       radius={tokens.radius.sm}
       tone={on ? "success" : "surface"}

@@ -32,7 +32,7 @@ achievementToast(achievement)
 | selectedId / defaultSelectedId | `string \| null` | `none` | Controlled or initial selection. |
 | filter / defaultFilter / onFilterChange | `"all" \| "unlocked" \| "locked"` | `"all"` | Header filter, controlled or not. |
 | rarities | `Record<string, RarityConfig>` | `built in` | Custom rarity names and colours. |
-| hideHeader | `boolean` | `false` | Hide the count, points and filter. |
+| showHeader | `boolean` | `true` | Show the count, points and filter. Off hides them. |
 | labels | `Partial<AchievementsLabels>` | `English` | grid, unlocked ("{unlocked} of {total} unlocked"), points, all, filterUnlocked, filterLocked, filter, hiddenName, hiddenDescription, unlockedOn ("Unlocked {date}"), locked, progress, empty, pts, hint. |
 | achievementToast | `(achievement, labels?, { duration?, id?, position? }) => id` | – | Shows the unlock toast with sonner. Labels: unlocked ("Achievement unlocked") and points ("+{points} points"). The toast id defaults to the achievement id, so repeating it replaces the toast. |
 
@@ -172,8 +172,8 @@ type AchievementsProps<T = unknown> = Omit<React.ComponentProps<"div">, "childre
   onFilterChange?: (filter: "all" | "unlocked" | "locked") => void;
   /** Custom rarity names and colours. */
   rarities?: Record<string, RarityConfig>;
-  /** Hide the header (count, points and filter). Default false. */
-  hideHeader?: boolean;
+  /** Show the header (count, points and filter). Default true. */
+  showHeader?: boolean;
   /** Override built-in text for translation. */
   labels?: Partial<AchievementsLabels>;
 };
@@ -181,7 +181,7 @@ type AchievementsProps<T = unknown> = Omit<React.ComponentProps<"div">, "childre
 /** Grid of badges: locked ones are dimmed with progress, hidden ones show ??? until unlocked. */
 function Achievements<T = unknown>({
   achievements, onSelect, selectedId: selectedProp, defaultSelectedId = null, filter: filterProp, defaultFilter = "all", onFilterChange,
-  rarities, hideHeader, labels: labelsProp, className, ...props
+  rarities, showHeader = true, labels: labelsProp, className, ...props
 }: AchievementsProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const [selState, setSelState] = React.useState<string | null>(defaultSelectedId);
@@ -225,7 +225,7 @@ function Achievements<T = unknown>({
 
   return (
     <div data-slot="achievements" className={cn("gz-ach", className)} {...props}>
-      {!hideHeader && (
+      {showHeader && (
         <div className="gz-ach__header">
           <div className="gz-ach__stats">
             <strong className="gz-ach__count">{fill(L.unlocked, { unlocked: unlocked.length, total: achievements.length })}</strong>

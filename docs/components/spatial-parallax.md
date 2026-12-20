@@ -40,11 +40,12 @@ const PATH: CamKey[] = [
 | handheld | `boolean \| number \| { amount, seed }` | `off` | Hand-held drift. Deterministic: the same time draws the same drift. |
 | shakes | `readonly CamKick[]` | – | Impact shakes: { at, amount (stage units), duration (seconds, default 0.7) }. |
 | tilt | `number` | `1` | How much the camera's rx and ry tilt the diorama. 0 turns it off. |
-| size | `[number, number]` | `[1.6, 0.9]` | The frame of the diorama in metres, width then height. |
+| dimensions | `[number, number]` | `[1.6, 0.9]` | The frame of the diorama in metres, width then height. |
 | distance | `number` | `1.2` | How far the camera stands from the focus plane at zoom 1, in metres. Layers stand at distance * (1 - 1 / depth). |
 | position | `[number, number, number]` | – | Where the middle of the focus plane stands. |
 | id | `string` | – | The name of the group in the scene. |
 | SpatialParallaxLayer: depth | `number` | `1` | 1 stands on the focus plane. Below 1 it stands behind, above 1 in front (depth 0.5 is 1.2 m behind at the default distance). Its content is laid out in metres as at depth 1 and scaled by 1 / depth to keep its drawn size. Depths below 0.2 are held at 0.2. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 The scene moves, not the viewer, so the orbit controls, a headset or a hand can look at it while the camera path plays. There is nothing to switch off, unlike SpatialCameraPath.
 
@@ -156,6 +157,7 @@ export default function SpatialParallaxDemo() {
 // Time is `t`, else the nearest SpatialClock, else the live clock. Under reduced motion without `t` the camera holds on
 // the first key with no drift or shake. Nothing here is drawn: layers hold what the app puts in them.
 import * as React from "react";
+import type * as THREE from "three";
 import { camFrame, camera, type Cam, type CamKey, type CamKick } from "../cam";
 import { useSpatialTime } from "../clock";
 import { prefersReducedMotion } from "../material";
@@ -175,19 +177,21 @@ export type SpatialParallaxProps = {
   /** How much the camera's rx and ry tilt the whole diorama. 0 turns it off. Default 1. */
   tilt?: number;
   /** The frame of the diorama in metres, width then height. Default 1.6 by 0.9. */
-  size?: readonly [number, number];
+  dimensions?: readonly [number, number];
   /** How far the camera stands from the focus plane at zoom 1, in metres. Default 1.2. */
   distance?: number;
   /** Where the middle of the focus plane stands. Default the origin. */
   position?: [number, number, number];
   /** The name of the piece in the scene. */
   id?: string;
+  /** The root group of the diorama. */
+  ref?: React.Ref<THREE.Group>;
   children?: React.ReactNode;
 };
 
 const Context = React.createContext<number>(PARALLAX.distance);
 
-function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt = 1, size = PARALLAX.size, distance = PARALLAX.distance, position, id, children }: SpatialParallaxProps) {
+function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt = 1, dimensions: size = PARALLAX.size, distance = PARALLAX.distance, position, id, ref, children }: SpatialParallaxProps) {
   const timed = !!path?.length || !!drift || !!shakes?.length;
   const time = useSpatialTime(t, { rest: 0, active: timed });
   const reduced = prefersReducedMotion() && t === undefined;
@@ -198,7 +202,7 @@ function SpatialParallax({ camera: given, path, t, handheld: drift, shakes, tilt
   const rig = parallaxRig(cam, { size, distance, tilt });
   return (
     <Context.Provider value={distance}>
-      <group name={id} position={position}>
+      <group ref={ref} name={id} position={position}>
         <group rotation={rig.tilt}>
           <group rotation={rig.roll} position={rig.position}>
             {children}

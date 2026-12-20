@@ -24,12 +24,14 @@ import { AppShell, Sidebar, Workspace, SplitPane, Inspector, PropertyGrid } from
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| AppShell · toolbar / sidebar | `ReactNode` | – | Header content and optional collapsible navigation. Set menuLabel to translate the toggle. |
+| AppShell · toolbar / sidebar | `ReactNode` | – | Header content and optional collapsible navigation. |
+| AppShell · sidebarOpen / defaultSidebarOpen / onSidebarOpenChange | `boolean / boolean / (open: boolean) => void` | – | Sidebar visibility. Controlled when sidebarOpen is given. |
+| AppShell · labels | `Partial<AppShellLabels>` | `{ menu: "Navigation" }` | `menu` names the sidebar toggle button. |
 | SplitPane · secondary | `ReactNode` | – | Second panel. Both panels stay mounted when they stack. |
-| defaultSize | `number` | `60` | Primary panel percentage, bounded to 25–75. |
+| defaultSize / size | `number` | `60` | Primary panel percentage, bounded to 25–75. `size` is controlled; pair it with onSizeChange. |
 | storageKey | `string` | – | Optional local storage key for the committed width. Use one per workspace. |
 | onSizeChange | `(percent: number) => void` | – | Reports width changes during resizing. |
-| resizeLabel | `string` | `Resize panels` | Accessible separator name. |
+| SplitPane · labels | `Partial<SplitPaneLabels>` | `{ resize: "Resize panels" }` | `resize` is the accessible name of the drag handle. |
 
 Use Left and Right for two percentage points, Shift for ten, Home and End for bounds. Double-click resets the width. Navigation folds at 40rem and split panels stack at 32rem of their own container.
 
@@ -63,7 +65,7 @@ export default function GardenStudio() {
   return (
     <AppShell
       aria-label="Garden studio"
-      menuLabel="Plots"
+      labels={{ menu: "Plots" }}
       toolbar={
         <>
           <strong>Garden studio</strong>
@@ -149,22 +151,36 @@ export default function GardenStudio() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { useControllable } from "@/lib/controllable";
 
+export type AppShellLabels = {
+  /** Sidebar toggle button. Default "Navigation". */
+  menu: string;
+};
+export const DEFAULT_APP_SHELL_LABELS: AppShellLabels = { menu: "Navigation" };
 export type AppShellProps = React.ComponentProps<"section"> & {
   toolbar?: React.ReactNode;
   sidebar?: React.ReactNode;
-  menuLabel?: string;
+  labels?: Partial<AppShellLabels>;
+  /** Sidebar open state, controlled. */
+  sidebarOpen?: boolean;
+  defaultSidebarOpen?: boolean;
+  onSidebarOpenChange?: (open: boolean) => void;
 };
 
 export function AppShell({
   toolbar,
   sidebar,
-  menuLabel = "Navigation",
+  labels,
+  sidebarOpen,
+  defaultSidebarOpen = false,
+  onSidebarOpenChange,
   className,
   children,
   ...props
 }: AppShellProps) {
-  const [open, setOpen] = React.useState(false);
+  const L = { ...DEFAULT_APP_SHELL_LABELS, ...labels };
+  const [open, setOpen] = useControllable<boolean>(sidebarOpen, defaultSidebarOpen, onSidebarOpenChange);
   const id = React.useId(),
     toggleId = React.useId();
   return (
@@ -186,7 +202,7 @@ export function AppShell({
               onClick={() => setOpen(!open)}
               className="gz-app-shell__toggle"
             >
-              {menuLabel}
+              {L.menu}
             </Button>
           )}
           {toolbar}
@@ -260,27 +276,38 @@ export function PropertyGrid({
   );
 }
 
+export type SplitPaneLabels = {
+  /** Accessible name of the drag handle. Default "Resize panels". */
+  resize: string;
+};
+export const DEFAULT_SPLIT_PANE_LABELS: SplitPaneLabels = { resize: "Resize panels" };
 export type SplitPaneProps = React.ComponentProps<"div"> & {
   secondary: React.ReactNode;
   /** Primary pane width in percent. */
   defaultSize?: number;
+  /** Primary pane width in percent, controlled. Pair with onSizeChange. */
+  size?: number;
   storageKey?: string;
-  resizeLabel?: string;
+  labels?: Partial<SplitPaneLabels>;
   onSizeChange?: (percent: number) => void;
 };
 const clamp = (value: number) => Math.max(25, Math.min(75, Math.round(value)));
 export function SplitPane({
   secondary,
   defaultSize = 60,
+  size: sizeProp,
   storageKey,
-  resizeLabel = "Resize panels",
+  labels,
   onSizeChange,
   children,
   className,
   ...props
 }: SplitPaneProps) {
+  const L = { ...DEFAULT_SPLIT_PANE_LABELS, ...labels };
   const initial = Number.isFinite(defaultSize) ? clamp(defaultSize) : 60;
-  const [size, setSize] = React.useState(initial);
+  const controlled = sizeProp !== undefined;
+  // No onChange here: onSizeChange must not fire for the mount-time storage restore.
+  const [size, setSize] = useControllable<number>(sizeProp, initial);
   const primary = React.useId();
   const row = React.useRef<HTMLDivElement>(null);
   const drag = React.useRef<{
@@ -291,6 +318,7 @@ export function SplitPane({
     direction: number;
   } | null>(null);
   React.useEffect(() => {
+    if (controlled) return;
     let value = initial;
     if (storageKey)
       try {
@@ -301,7 +329,7 @@ export function SplitPane({
         /* Storage is optional. */
       }
     setSize(value);
-  }, [storageKey, initial]);
+  }, [storageKey, initial, controlled]);
   function change(n: number, save: boolean) {
     const next = clamp(n);
     if (next !== size) {
@@ -328,7 +356,7 @@ export function SplitPane({
         <div
           role="separator"
           tabIndex={0}
-          aria-label={resizeLabel}
+          aria-label={L.resize}
           aria-controls={primary}
           aria-orientation="vertical"
           aria-valuemin={25}
@@ -388,4 +416,4 @@ export function SplitPane({
 }
 ```
 
-npm: `import { AppShell, Sidebar, Workspace, Inspector, PropertyGrid, SplitPane } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { DEFAULT_APP_SHELL_LABELS, AppShell, Sidebar, Workspace, Inspector, PropertyGrid, DEFAULT_SPLIT_PANE_LABELS, SplitPane } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

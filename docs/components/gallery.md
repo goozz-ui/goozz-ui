@@ -20,11 +20,12 @@ import { Gallery } from "@/components/ui/gallery"
 |---|---|---|---|
 | entries | `GalleryEntry<T>[]` | – | { id, name, label?, image?, rarity?, group?, unlocked?, caption?, description?, badge?, data? }. |
 | groups / search | `{ id, label }[] / boolean \| string` | – | Filter tabs and a search box (matches found entries). |
-| showProgress / progressLabel | `boolean / ReactNode` | `true / "Found"` | The found/total bar. |
+| showProgress | `boolean` | `true` | The found/total bar. |
 | cardSize | `number` | `132` | Minimum card width in px; cards grow to fill the row. |
 | cardHeight / artScale | `number` | `row height / 0.74` | Fixed card height in px (by default every card in a row matches the tallest), and art size as a share of the card width. |
-| lockedName / openLocked | `ReactNode / boolean` | `"???" / false` | Name for locked entries, and whether they open. |
-| openId / onOpenChange | `string \| null` | – | Control which entry is open. |
+| openLocked | `boolean` | `false` | Whether locked entries open. |
+| labels | `Partial<GalleryLabels>` | `{ all: "All", progress: "Found", locked: "???" }` | `all` names the first group tab, `progress` the found/total bar, `locked` the name of locked entries. |
+| openId / defaultOpenId / onOpenIdChange | `string \| null / string \| null / (id, entry) => void` | – | The open entry. Controlled when openId is given. |
 | renderCard / renderDetail / detailActions | `(entry) => ReactNode` | – | Your own card inside, big-view body and buttons. |
 
 ### Example
@@ -56,6 +57,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { GameIcon, RarityBadge, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
+import { useControllable } from "@/lib/controllable";
 
 /* A collection book for anything: items, characters, fish, recipes. Entries
    you have not found yet show as silhouettes; opening an entry shows a big
@@ -83,29 +85,31 @@ export type GalleryEntry<T = unknown> = {
 
 export type GalleryGroup = { id: string; label: React.ReactNode };
 
+export type GalleryLabels = { all: string; progress: string; locked: string };
+export const DEFAULT_GALLERY_LABELS: GalleryLabels = { all: "All", progress: "Found", locked: "???" };
+
 type GalleryProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   entries: GalleryEntry<T>[];
   groups?: GalleryGroup[];
-  allLabel?: React.ReactNode;
   /** Show a search box (true) or set its placeholder. */
   search?: boolean | string;
   /** Show the "found / total" progress bar. Default true. */
   showProgress?: boolean;
-  progressLabel?: React.ReactNode;
   /** Minimum card width in px; cards grow to fill the row. Default 132. */
   cardSize?: number;
   /** Fixed card height in px. By default every card in a row matches the tallest one. */
   cardHeight?: number;
   /** Art size as a share of the card width, 0–1. Default 0.74. */
   artScale?: number;
-  /** Name shown for locked entries. Default "???". */
-  lockedName?: React.ReactNode;
   /** Let people open locked entries (as a silhouette). Default false. */
   openLocked?: boolean;
   rarities?: Record<string, RarityConfig>;
-  /** Controlled open entry id. */
+  /** Controlled open entry id; null for none. */
   openId?: string | null;
-  onOpenChange?: (id: string | null, entry: GalleryEntry<T> | null) => void;
+  /** Initially open entry id when uncontrolled. Default null (none). */
+  defaultOpenId?: string | null;
+  /** Called when the open entry changes; null when the big view closes. */
+  onOpenIdChange?: (id: string | null, entry: GalleryEntry<T> | null) => void;
   /** Replace the card's inside (keep it small). */
   renderCard?: (entry: GalleryEntry<T>, state: { locked: boolean }) => React.ReactNode;
   /** Replace the body of the big view. */
@@ -114,20 +118,22 @@ type GalleryProps<T> = Omit<React.ComponentProps<"div">, "children"> & {
   detailActions?: (entry: GalleryEntry<T>) => React.ReactNode;
   emptyText?: React.ReactNode;
   title?: React.ReactNode;
-  label?: string;
+  /** Replace built-in texts: the "All" tab, the progress label and the locked name. */
+  labels?: Partial<GalleryLabels>;
 };
 
 const plain = (e: GalleryEntry<unknown>) => e.label ?? (typeof e.name === "string" ? e.name : e.id);
 
 function Gallery<T = unknown>({
-  entries, groups, allLabel = "All", search, showProgress = true, progressLabel = "Found", cardSize = 132, cardHeight, artScale, lockedName = "???",
-  openLocked = false, rarities, openId: openProp, onOpenChange, renderCard, renderDetail, detailActions, emptyText = "Nothing here yet",
-  title, label, className, style, ...props
+  entries, groups, search, showProgress = true, cardSize = 132, cardHeight, artScale,
+  openLocked = false, rarities, openId: openProp, defaultOpenId = null, onOpenIdChange, renderCard, renderDetail, detailActions, emptyText = "Nothing here yet",
+  title, "aria-label": ariaLabel, labels: labelsProp, className, style, ...props
 }: GalleryProps<T>) {
+  const { all: allLabel, progress: progressLabel, locked: lockedName } = { ...DEFAULT_GALLERY_LABELS, ...labelsProp };
   const [group, setGroup] = React.useState("__all");
   const [query, setQuery] = React.useState("");
-  const [openInner, setOpenInner] = React.useState<string | null>(null);
-  const openId = openProp !== undefined ? openProp : openInner;
+  const [openId, setOpen] = useControllable<string | null>(openProp, defaultOpenId, (id) =>
+    onOpenIdChange?.(id, id ? entries.find((e) => e.id === id) ?? null : null));
   const [focus, setFocus] = React.useState(0);
   const [cols, setCols] = React.useState(4);
   const gridRef = React.useRef<HTMLDivElement>(null);
@@ -139,10 +145,6 @@ function Gallery<T = unknown>({
   const openIdx = visible.findIndex((e) => e.id === openId);
   const current = openIdx >= 0 ? visible[openIdx] : entries.find((e) => e.id === openId) ?? null;
 
-  const setOpen = (id: string | null) => {
-    if (openProp === undefined) setOpenInner(id);
-    onOpenChange?.(id, id ? entries.find((e) => e.id === id) ?? null : null);
-  };
   const step = (d: number) => {
     if (openIdx < 0) return;
     for (let k = 1; k <= visible.length; k++) {
@@ -171,7 +173,7 @@ function Gallery<T = unknown>({
     else if (e.key === "End") { e.preventDefault(); focusCard(visible.length - 1); }
   };
 
-  const name = label ?? (typeof title === "string" ? title : "Gallery");
+  const name = ariaLabel ?? (typeof title === "string" ? title : "Gallery");
   const locked = current ? !(current.unlocked ?? true) : false;
 
   return (
@@ -262,6 +264,6 @@ export { Gallery };
 export type { GalleryProps };
 ```
 
-npm: `import { Gallery } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { Gallery, DEFAULT_GALLERY_LABELS } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { GalleryEntry, GalleryGroup } from "@goozz-ui/ui"`

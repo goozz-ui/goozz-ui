@@ -41,6 +41,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialItemCard } from "@goozz-ui/u
 | rarities | `Record<string, { label, color }>` | `game-core's five` | What each rarity is called and what colour it is: the gem, the inner ring and the accessible name read their rules through --rarity. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the raised faces on their outline walls, the panels' solid drops. Liquid Glass: the faces are glass slabs at the shares the rule mixes, the panels frost over, and the soft drops are cast behind — no backdrop blur, which a 3D scene has nothing to blur. |
 | position, rotation, scale | `[x, y, z], [x, y, z], number` | `[0, 0, 0]` | Where the card stands, turned and sized. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Every length of the front is a cqw of the card's own width, read with withContainer against the width the `size` prop gives — the rule's own words (3.4cqw of padding, 2cqw of gap, 6.8cqw of name, all of it), never numbers retyped. That is what makes one width scale the whole card, as the 2D container units do.
 
@@ -344,6 +345,8 @@ export type SpatialItemCardProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  /** The card's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /* ------------------------------------------------------------------ painters */
@@ -496,6 +499,7 @@ function CardMesh({
   position,
   rotation,
   scale,
+  ref,
 }: {
   name: string;
   card: SpatialCardData;
@@ -512,6 +516,7 @@ function CardMesh({
   position: [number, number, number];
   rotation: [number, number, number];
   scale: number;
+  ref?: React.Ref<THREE.Group>;
 }) {
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const glass = colors.isGlass;
@@ -566,6 +571,7 @@ function CardMesh({
   // ---- the tilt and the flip, on the rule's own durations
 
   const outerRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => outerRef.current as THREE.Group, []);
   const tiltRef = React.useRef<THREE.Group>(null);
   const liftRef = React.useRef<THREE.Group>(null);
   const [pointer, setPointer] = React.useState<{ x: number; y: number } | null>(null);
@@ -1006,6 +1012,7 @@ function SpatialItemCard({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  ref,
 }: SpatialItemCardProps) {
   const controlId = id ?? `spatial-item-card-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
@@ -1030,7 +1037,7 @@ function SpatialItemCard({
     else onSelect?.(card);
   };
 
-  const shared = { name: controlId, card, width, flipped, owned, selected: Boolean(selected), disabled: Boolean(disabled), tilt, element, rarities, material, position, rotation, scale };
+  const shared = { ref, name: controlId, card, width, flipped, owned, selected: Boolean(selected), disabled: Boolean(disabled), tilt, element, rarities, material, position, rotation, scale };
 
   // A card that takes no press and no key is the picture the 2D role="img" makes of it, on the mirror under
   // its own name; one that presses is the button below.

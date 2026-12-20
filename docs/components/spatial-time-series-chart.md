@@ -48,7 +48,8 @@ const series: TimeSeries[] = [
 | unit | `string` | – | Unit suffix after a pill's value and a tooltip row's value, where the series has none of its own. |
 | min / max | `number` | `auto` | Fixed y bounds. Left out, the range is the series' and thresholds' values padded 12% each way (never less than 1), floored and ceiled above zero, as the 2D chart computes it. |
 | height | `number` | `220` | The height of the plot box, in design px. The 560 x 200 viewBox of the 2D plot is fitted inside it, centred, as the 2D svg's preserveAspectRatio="xMidYMid meet" fits it. |
-| selectedId / onSelectSeries | `string \| null / (id) => void` | `from SelectionProvider` | Highlights the matching series (a 4px line, a 5px dot) and dims the others to 32%; pressing a pill selects its series. Falls back to the SelectionProvider, as the 2D chart does. |
+| selectedId / onSelect | `string \| null / (id) => void` | `from SelectionProvider` | Highlights the matching series (a 4px line, a 5px dot) and dims the others to 32%; pressing a pill selects its series. Falls back to the SelectionProvider, as the 2D chart does. |
+| defaultSelectedId | `string \| null` | `null` | The selection when uncontrolled and no SelectionProvider holds one. |
 | formatTime / formatValue | `(t) => string / (v) => string` | `the 2D chart's own` | How a time and a value read: hours of a date past epoch, else whole seconds; values to two decimals. |
 | pending / error / emptyText | `boolean / string \| boolean / string` | `false` | Honest states inside the frame, as the 2D chart draws them: a spinner by the title (aria-busy on the mirror), a dashed state box (danger when in error) in place of the plot. In error the plot leaves the mirror, as the 2D chart leaves out its role="img". |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: the tactile card board, or Liquid Glass. |
@@ -56,6 +57,7 @@ const series: TimeSeries[] = [
 | width | `number` | `2.24` | Physical width in scene units (meters): the 2D chart's own 560px plot with the padding and border of its board. Not read when `box` places the board. |
 | box / lift | `SpatialBox / number` | – | Where the board stands in the frame around it (useSpatialFrame), in design px, and how far it stands off that face. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror: the plot as role="img" with its arrow keys, and one button per legend pill. |
+| ref | `React.Ref<THREE.Group>` | – | The chart's root group. A SpatialLayer anchors to it. |
 
 The plot is the 2D chart's own geometry, at the numbers of its rules: the 560 x 200 viewBox with its 44/16/14/26 padding, five 1px grid lines at 14% of the outline, 3px series lines (4px selected) with their areas at 16%, 4px end dots (5px selected, 5.5px under the scrubber) ringed 2px of the outline, thresholds dashed 5 4 at 1.8px, and 10px axis labels. Every colour is a rule's own word read through the theme; the painter is src/spatial/chart-paint.ts, and the arithmetic of the ranges and the scrubber is src/spatial/chart-state.ts.
 
@@ -172,7 +174,7 @@ export default function SpatialTimeSeriesChartDemo() {
         position={stage.position}
         series={empty ? [] : series}
         selectedId={selectedId}
-        onSelectSeries={setSelectedId}
+        onSelect={setSelectedId}
         pending={pending}
         error={error}
         thresholds={error ? [] : [{ value: 8.5, label: "Limit 8.5 bar", tone: "danger" }]}
@@ -243,6 +245,8 @@ import { useSpatialFontsReady } from "../fonts";
 export type SpatialTimeSeriesChartProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The chart's root group: what a floating layer (SpatialLayer) anchors to. */
+  ref?: React.Ref<THREE.Group>;
   series: TimeSeries[];
   thresholds?: ChartThreshold[];
   /** The title of the head. The 2D component takes any node; this board sets one line of the kit's type. */
@@ -255,7 +259,9 @@ export type SpatialTimeSeriesChartProps = {
   height?: number;
   /** Controlled selected series/entity id; falls back to SelectionProvider. */
   selectedId?: string | null;
-  onSelectSeries?: (id: string) => void;
+  /** Initial selected id when uncontrolled and no SelectionProvider holds one. */
+  defaultSelectedId?: string | null;
+  onSelect?: (id: string) => void;
   formatTime?: (t: number) => string;
   formatValue?: (v: number) => string;
   pending?: boolean;
@@ -528,6 +534,7 @@ function BoardFace({
  */
 function SpatialTimeSeriesChart({
   id,
+  ref,
   series,
   thresholds,
   title,
@@ -536,7 +543,8 @@ function SpatialTimeSeriesChart({
   max,
   height = 220,
   selectedId: selectedIdProp,
-  onSelectSeries,
+  defaultSelectedId = null,
+  onSelect,
   formatTime = defaultFormatTime,
   formatValue = (v) => String(Math.round(v * 100) / 100),
   pending = false,
@@ -562,6 +570,7 @@ function SpatialTimeSeriesChart({
 
   const [hover, setHover] = React.useState<number | null>(null);
   const [plotFocused, setPlotFocused] = React.useState(false);
+  const [localSelected, setLocalSelected] = React.useState<string | null>(defaultSelectedId);
   const hasError = Boolean(error);
 
   // The ranges, the ticks and the times, as the 2D chart computes them (../chart-state).
@@ -574,8 +583,9 @@ function SpatialTimeSeriesChart({
 
   const selectRef = React.useRef<(id: string) => void>(() => {});
   selectRef.current = (seriesId: string) => {
+    if (selectedIdProp === undefined && !sel?.selectedId) setLocalSelected(seriesId);
     sel?.select(seriesId);
-    onSelectSeries?.(seriesId);
+    onSelect?.(seriesId);
   };
 
   const step = React.useCallback(
@@ -650,7 +660,7 @@ function SpatialTimeSeriesChart({
   const fit = React.useMemo(() => chartSvgFit(svgW, svgH), [svgW, svgH]);
   const svgBox: SpatialBox = { x: plotBorder + plotPad + fit.offsetX, y: plotBorder + plotPad + fit.offsetY, width: CHART.width * fit.scale, height: CHART.height * fit.scale };
 
-  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? null;
+  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? localSelected;
   const hasSelectionMatch = Boolean(activeSelected && series.some((s) => s.id === activeSelected));
 
   const seriesPaint = React.useMemo(
@@ -803,7 +813,7 @@ function SpatialTimeSeriesChart({
   }, [spatial, chartId, plotLabel, scrubValue, pending, hasError, stateText, step]);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={chartId} userData={{ spatialLabel: plotLabel }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={chartId} userData={{ spatialLabel: plotLabel }}>
       <SpatialSurface
         size={[boardW * each, boardH * each]}
         tone="surface"

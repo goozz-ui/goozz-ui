@@ -20,7 +20,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui
       search
       title="Collection"
       openId={openId}
-      onOpenChange={(id) => setOpenId(id)}
+      onOpenIdChange={(id) => setOpenId(id)}
     />
   </Canvas>
   <SpatialA11yMirror />
@@ -31,7 +31,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| entries | `SpatialGalleryEntry[]` | – | The collection, in the order the grid and the viewer step through it. An entry carries name (and label for the search and the labels), icon (one <svg>) or image (a URL, contained in the art box), rarity, group (a tab's id), unlocked (false shows the silhouette and hides the caption and the badge), caption, description, badge, and data, handed back in onOpenChange. |
+| entries | `SpatialGalleryEntry[]` | – | The collection, in the order the grid and the viewer step through it. An entry carries name (and label for the search and the labels), icon (one <svg>) or image (a URL, contained in the art box), rarity, group (a tab's id), unlocked (false shows the silhouette and hides the caption and the badge), caption, description, badge, and data, handed back in onOpenIdChange. |
 | groups, allLabel | `{ id, label }[], string` | – | Tabs to filter the grid by, an "All" one before them — the 2D GalleryGroup and allLabel. The tabs are the bag's own row: .gz-inventory__tab in its tray, the chosen one the dome of the kit. |
 | search | `boolean \| string` | – | The search field of the kit's own SpatialInput (true gives the 2D placeholder, "Search…"). It looks in the found entries' plain names, trimmed and caseless, as the 2D query does — a locked entry is never found by it. |
 | showProgress, progressLabel | `boolean, string` | `true, "Found"` | The found/total bar of the head (.gz-gallery__progress): its label in the muted ink and the track of .gz-statbar filling in --gz-reward to found over total, on the rule's own slow bounce. On the mirror it is the meter it is, under the 2D aria-label's words ("3 of 8 found"). |
@@ -39,13 +39,14 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGallery } from "@goozz-ui/ui
 | cardHeight | `number` | `the tallest of the row` | A fixed card height in design px (--card-h); by default every row stands as tall as its tallest card, as grid-auto-rows: 1fr evens them. |
 | artScale | `number` | `0.74` | The art as a share of the card's inner width (--art), a square. |
 | lockedName, openLocked | `string, boolean` | `"???", false` | The name shown for locked entries, and whether the silhouettes open at all (their label then says "Not found yet" without ", locked"). A locked card's art stands dark in brightness(0) — for an image, with its 28% of itself in the one filter the canvas takes. |
-| openId, defaultOpenId, onOpenChange | `string \| null, string \| null, (id, entry) => void` | `uncontrolled` | The entry the viewer shows (controlled; null closes it), and what opening a card or stepping prev and next lands on — the id and the entry, as the 2D onOpenChange is. |
+| openId, defaultOpenId, onOpenIdChange | `string \| null, string \| null, (id, entry) => void` | `uncontrolled` | The entry the viewer shows (controlled; null closes it), and what opening a card or stepping prev and next lands on — the id and the entry, as the 2D onOpenIdChange is. |
 | emptyText | `string` | `"Nothing here yet"` | The muted line where the grid would stand, when a filter or an empty collection leaves nothing — the rule .gz-inventory__empty says. |
 | title, label | `string, string` | – | The board's title in the head at its own size, and the accessible name of the board (the title, or "Gallery"). |
 | height | `number` | `all the rows` | Height of the grid's window in design px, when the board is given one shorter than its rows: the rows scroll and the scrollbar stands at the window's inner edge, outside the rule's padding. |
 | width | `number` | `four columns of --card` | Width of the board in design px; the columns fill what it gives them. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the raised board and cards on their outline walls. Liquid Glass: the board is the glass board the rule makes of it, the unlocked cards the glass face on the rim and the float, the tools and the track frosted as glass.css says. |
 | position, rotation, scale | `[x, y, z], [x, y, z], number` | `[0, 0, 0]` | Where the board stands, turned and sized. |
+| ref | `React.Ref<THREE.Group>` | – | The board's root group. A SpatialLayer anchors to it. |
 
 The grid is a list (PLAYBOOK section 4): a SpatialList of rows of cards in a SpatialScroller on the board, from the first row, whatever the length — the cellar's twenty-eight jars cost what their window shows. The window is the grid's own, inside the rule's --gz-space-4 of padding, and the scrollbar stands at the window's inner edge. By default the window is as tall as the rows and never scrolls, as the 2D board grows with its content; the `height` prop is the board given a shorter window. A filter or a search re-lays the rows, as the 2D visible does.
 
@@ -214,7 +215,7 @@ export default function SpatialGalleryDemo() {
           openLocked={openLocked}
           openId={openId}
           viewerDistance={viewerDistance}
-          onOpenChange={(id) => {
+          onOpenIdChange={(id) => {
             setOpenId(id);
             setLog(id ? `Opened ${entries.find((entry) => entry.id === id)?.name ?? id}.` : "Closed the viewer.");
           }}
@@ -248,6 +249,7 @@ export default function SpatialGalleryDemo() {
 // the rule in gallery-state.ts; the filter of the tabs and the search and the viewer's step are the 2D
 // arithmetic, held line for line.
 import * as React from "react";
+import type { Group } from "three";
 import type { RarityConfig } from "@/components/ui/game-core";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
@@ -318,13 +320,13 @@ export type SpatialGalleryProps = {
   entries: SpatialGalleryEntry[];
   /** Groups for the filter tabs; an "All" tab stands before them, as the 2D groups are. */
   groups?: GalleryGroup[];
-  /** The first tab's label. Default "All", the 2D allLabel is. */
+  /** The first tab's label. Default "All", the 2D labels.all is. */
   allLabel?: string;
   /** Show a search box (true) or set its placeholder. It looks in the found entries' plain names. */
   search?: boolean | string;
   /** Show the "found / total" progress bar. Default true, as the 2D showProgress is. */
   showProgress?: boolean;
-  /** The word before the count. Default "Found", the 2D progressLabel is. */
+  /** The word before the count. Default "Found", the 2D labels.progress is. */
   progressLabel?: string;
   /** The least width a column gives a card, in design px (--card). Default 132, the 2D cardSize is. */
   cardSize?: number;
@@ -332,7 +334,7 @@ export type SpatialGalleryProps = {
   cardHeight?: number;
   /** The art as a share of the card's inner width, 0–1. Default 0.74, the 2D artScale is. */
   artScale?: number;
-  /** The name shown for locked entries. Default "???", the 2D lockedName is. */
+  /** The name shown for locked entries. Default "???", the 2D labels.locked is. */
   lockedName?: string;
   /** Let the silhouettes open too. Default false, as the 2D openLocked is. */
   openLocked?: boolean;
@@ -341,13 +343,13 @@ export type SpatialGalleryProps = {
   /** The entry the viewer shows (controlled); null closes it. */
   openId?: string | null;
   defaultOpenId?: string | null;
-  /** Told when the viewer opens or closes, with the entry it stands on, as the 2D onOpenChange is. */
-  onOpenChange?: (id: string | null, entry: SpatialGalleryEntry | null) => void;
+  /** Told when the viewer opens or closes, with the entry it stands on, as the 2D onOpenIdChange is. */
+  onOpenIdChange?: (id: string | null, entry: SpatialGalleryEntry | null) => void;
   /** The muted line when nothing stands in the grid. Default "Nothing here yet", the 2D emptyText is. */
   emptyText?: string;
   /** The board's title, in the head with the progress beside it (.gz-gallery__head). */
   title?: string;
-  /** The accessible name of the board. Default the title, or "Gallery", as the 2D label is. */
+  /** The accessible name of the board. Default the title, or "Gallery", as the 2D aria-label is. */
   label?: string;
   /**
    * Height of the grid's window, in design px, when the board is given one shorter than its rows: the rows
@@ -368,6 +370,8 @@ export type SpatialGalleryProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  /** The board's root group. */
+  ref?: React.Ref<Group>;
 };
 
 /** The ink a rule's word names, read whole; what cannot be read is named, never guessed. */
@@ -483,7 +487,7 @@ function SpatialGallery({
   rarities,
   openId: openProp,
   defaultOpenId = null,
-  onOpenChange,
+  onOpenIdChange,
   emptyText = "Nothing here yet",
   title,
   label,
@@ -494,6 +498,7 @@ function SpatialGallery({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  ref,
 }: SpatialGalleryProps) {
   const controlId = id ?? `spatial-gallery-${React.useId()}`;
   const parentMaterial = React.useContext(SpatialMaterialContext);
@@ -519,7 +524,7 @@ function SpatialGallery({
   const [innerOpen, setInnerOpen] = React.useState<string | null>(defaultOpenId);
   const setOpen = (next: string | null) => {
     if (openProp === undefined) setInnerOpen(next);
-    onOpenChange?.(next, next ? entries.find((entry) => entry.id === next) ?? null : null);
+    onOpenIdChange?.(next, next ? entries.find((entry) => entry.id === next) ?? null : null);
   };
   const openId = openProp !== undefined ? openProp : innerOpen;
   const openIdx = visible.findIndex((entry) => entry.id === openId);
@@ -611,7 +616,7 @@ function SpatialGallery({
 
   return (
     <SpatialMaterialContext.Provider value={inherited}>
-      <group position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: name }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: name }}>
         {glass && <SpatialCast size={size} radius={tokens.radius.lg} shadow={GALLERY_GLASS.boxShadow} />}
         <SpatialSurface
           size={size}

@@ -30,12 +30,13 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSlider } from "@goozz-ui/ui/
 | min / max / step | `number` | `0 / 100 / 1` | Its range and the step the thumb snaps to, as the Radix slider takes them. |
 | disabled | `boolean` | `false` | Dims the whole slider to 0.55 (.gz-slider[data-disabled]) and blocks dragging and the keyboard. |
 | pending | `boolean` | `false` | Blocks the slider while something is in flight (.gz-slider[data-pending]): its thumb breathes gz-pulse-soft. Sets aria-busy on the DOM mirror. |
-| error | `boolean` | `false` | Marks the slider invalid (.gz-slider[data-error]): a --gz-danger track border with a flush 3px ring at 25%, and the run in --gz-danger. |
+| error | `boolean \| string` | `false` | Marks the slider invalid (.gz-slider[data-error]): a --gz-danger track border with a flush 3px ring at 25%, and the run in --gz-danger. A string counts as true: the slider has no text to show it. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a strip of tinted glass and a clear drop for a thumb. |
 | width | `number` | `1.44` | Physical width in scene units. Default: the 384px (max-w-sm) the kit's own slider demo is given. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | sound | `boolean` | `true` | Plays the GoozzSound tick while the value changes, at most every 45ms as the 2D slider does. |
 | id | `string` | `auto` | Stable control id for SpatialA11yMirror focus sync. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Built from the same numbers as the 2D `.gz-slider`: a 44px row holding a 16px track inside a `--gz-border-thick` outline with the well shadows, the run up to the thumb in `--gz-reward` under the rule's own shade, and a 32px jewel thumb with a 4px lower lip standing on 4px of outline.
 
@@ -142,8 +143,8 @@ export type SpatialSliderProps = {
   disabled?: boolean;
   /** Blocks the slider while something is pending (.gz-slider[data-pending]): its thumb breathes. */
   pending?: boolean;
-  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). */
-  error?: boolean;
+  /** Marks the slider invalid: a --gz-danger track border and range (.gz-slider[data-error]). A string counts as true: the slider has no text for it. */
+  error?: boolean | string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   position?: [number, number, number];
@@ -160,6 +161,8 @@ export type SpatialSliderProps = {
   /** How far the slider stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
   sound?: boolean;
+  /** The slider's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /** .gz-slider: 44px tall; .gz-slider__track: 16px inside a thick border; .gz-slider__thumb: 32px on a 4px drop, with a 4px lip. */
@@ -191,6 +194,7 @@ function SpatialSlider({
   box,
   lift = 0,
   sound = true,
+  ref,
 }: SpatialSliderProps) {
   const controlId = id ?? `spatial-slider-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -222,6 +226,7 @@ function SpatialSlider({
   });
 
   const rootRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => rootRef.current as THREE.Group);
   const hit = React.useMemo(() => new THREE.Vector3(), []);
   const [overThumb, setOverThumb] = React.useState(false);
   // Where the ray landed, as a share of the track inside its border; null when the slider is not placed yet.
@@ -333,7 +338,7 @@ function SpatialSlider({
           radius={tokens.radius.full}
           band={0}
           animate={false}
-          invalid={error}
+          invalid={Boolean(error)}
           invalidAlpha={SLIDER.invalidAlpha}
           paint={paintRange}
           handlers={pointerHandlers}

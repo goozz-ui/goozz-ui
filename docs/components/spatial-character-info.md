@@ -50,6 +50,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCharacterInfo } from "@goozz
 | width | `number` | `the variant's own` | Width in design px: 460 for full, 300 for compact — the max-widths their rules lay out with. The height is always the content's own. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the glass board the rule makes of it, the portrait's ring pulled to white over the rim and the float, the slots over the clear fill, the attribute tiles at half their sunken tone. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 The board is the shared game board's rule composed once (components.css, the rule `.gz-inventory, .gz-character, .gz-gallery` shares): the surface fading top → 40% → bottom painted from the rule's own words, the `inset 0 3px 0` light the first entry of its box-shadow, `--gz-space-4` of padding and `--gz-space-3` of gap (space-3 and space-2 on compact), a --gz-border-thick outline in --gz-radius-lg; the drop is the wall the raised block stands on at --gz-depth-lift, in the board's own --gz-surface-wall, on the outline band. The rule's blurred contact shadow is the shadow the scene's directional light casts for real, as on every raised piece.
 
@@ -63,7 +64,7 @@ The level chip stands right -10px bottom -10px of the portrait, as the 2D absolu
 
 On the mirror the sheet is a named board (kind "panel", the character's name), each bar a progressbar with its value and range (the 2D track's role="meter"), and each equipment slot a button.
 
-Not carried yet: the `ItemTooltip` on the equipment (the compact item card a hover opens beside a slot — it comes with the item card's own tooltip piece); the `actions` row (the 2D one is a React node of the app's own buttons, which a WebGL face cannot draw from nodes); `renderPortrait` and `children` (React nodes); the `placeholder` of an empty slot (the 2D one draws the app's icon at opacity 0.3, which a 3D tile has no way to fade — the locked tile keeps the rule's stripes and its muted ink); the lock's own `<svg>` of the 2D ItemSlot (the kit has no glyph of it; a locked tile paints the rule's stripes in the muted ink); `hideSingleQuantity` (the count shows from two up, as the 2D default does); a bar tone given as a CSS colour of the app's own; the gloss layer and the width transition of `.gz-statbar__fill`; `font-variant-numeric: tabular-nums` (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container (the width is the sheet's own); the blurred contact shadow of the board's box-shadow; the hover lift and scale of `.gz-slot` (the 3D tile presses in place, as a button of the kit does).
+Not carried yet: the `ItemTooltip` on the equipment (the compact item card a hover opens beside a slot — it comes with the item card's own tooltip piece); the `actions` row (the 2D one is a React node of the app's own buttons, which a WebGL face cannot draw from nodes); `renderPortrait` and `children` (React nodes); the `placeholder` of an empty slot (the 2D one draws the app's icon at opacity 0.3, which a 3D tile has no way to fade — the locked tile keeps the rule's stripes and its muted ink); the lock's own `<svg>` of the 2D ItemSlot (the kit has no glyph of it; a locked tile paints the rule's stripes in the muted ink); `showSingleQuantity` (the count shows from two up, as the 2D default does); a bar tone given as a CSS colour of the app's own; the gloss layer and the width transition of `.gz-statbar__fill`; `font-variant-numeric: tabular-nums` (a canvas cannot set it); the 2D board's `max-width` shrinking with a narrow container (the width is the sheet's own); the blurred contact shadow of the board's box-shadow; the hover lift and scale of `.gz-slot` (the 3D tile presses in place, as a button of the kit does).
 
 In detail: 3D character sheet, the `.gz-character` of the kit with real depth: the shared game board — the surface fading from top through 40% to the bottom inside its 3px outline, the 3px light along its top edge, the block standing on its own wall and outline ring — with the portrait on the radial stage of `--gz-surface-top` and `--gz-page-sky` behind the rarity-tinted ring, the level chip of `--gz-reward` standing out of the portrait's corner, the name on the rule's own 1.15 line, the title line with the rarity chip, the xp bar, the bars of the sheet — the kit's own progress bars in the tones `.gz-statbar`'s `--fill` names, the head of label and value around them — the status chips, which are the kit's own badges, the description, the grid of attribute tiles with the +/- of the gear after each value, and the grid of equipment slots, each the `.gz-slot` tile — the radial wash of the rarity over the sunken face, the well, the rarity-tinted edge, the stack count over its stroke, the corner mark, the meter strip — a button on the mirror, chosen in the 3px ring of `--gz-reward`. full is the 460px sheet; compact is the 300px sheet of portrait, name, title, xp and bars. Under Liquid Glass it is the glass board the rule makes of it, the tiles lying at half their sunken tone over the glass.
 
@@ -175,6 +176,7 @@ export default function SpatialCharacterInfoDemo() {
 // bars and the status chips lay out with come from progress-state and badge-state. The sheet grows with its
 // content as the 2D one does.
 import * as React from "react";
+import type { Group } from "three";
 import type { RarityConfig } from "@/components/ui/game-core";
 import { cssColorText, cssInsetShadows, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
@@ -233,7 +235,7 @@ export type SpatialCharacterBar = {
 export type SpatialCharacterStatus = {
   id: string;
   label: string;
-  tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive";
+  tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "danger";
 };
 
 /** One attribute tile, as the 2D component's CharacterAttribute, its label and value already strings. */
@@ -314,6 +316,8 @@ export type SpatialCharacterInfoProps = {
   scale?: number;
   /** Width in design px. full takes 460 and compact 300 — the max-widths their rules lay out with. */
   width?: number;
+  /** The sheet's root group. */
+  ref?: React.Ref<Group>;
 };
 
 /**
@@ -719,7 +723,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
       {layout.status.map((box, i) => {
         const chip = character.status?.[i];
         if (!chip) return null;
-        return <SpatialBadge key={chip.id} label={chip.label} variant={chip.tone ?? "default"} box={box} />;
+        return <SpatialBadge key={chip.id} label={chip.label} variant={chip.tone === "danger" ? "destructive" : chip.tone ?? "default"} box={box} />;
       })}
       {/* .gz-character__desc, wrapped across the board, in --gz-text-muted. */}
       {layout.desc && character.description != null && (
@@ -827,6 +831,7 @@ function SheetFace({ layout, character, reads, glass, controlId, rarityLabelText
  * makes of it, the tiles lying at half their sunken tone over the glass.
  */
 function SpatialCharacterInfo({
+  ref,
   id,
   character,
   variant = "full",
@@ -913,7 +918,7 @@ function SpatialCharacterInfo({
 
   return (
     <SpatialMaterialContext.Provider value={inherited}>
-      <group position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: character.name }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: character.name }}>
         {glass && <SpatialCast size={size} radius={tokens.radius.lg} shadow={CHARACTER_GLASS.boxShadow} />}
         <SpatialSurface
           size={size}

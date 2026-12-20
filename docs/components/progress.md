@@ -19,8 +19,10 @@ import { Progress } from "@/components/ui/progress"
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | value | `number` | – | Current value, 0 to max. |
-| tone | `"reward" \| "success" \| "primary"` | `"reward"` | Fill colour. |
-| size | `"default" \| "sm"` | `"default"` | Small is 14 px tall. |
+| tone | `"reward" \| "success" \| "primary" \| "danger"` | `"reward"` | Fill colour. `danger` is what `error` sets. |
+| size | `"default" \| "md" \| "sm"` | `"default"` | Small is 14 px tall. `md` is the same as `default`. |
+| pending | `boolean` | `false` | Indeterminate pulse while awaiting telemetry or an async job. |
+| error | `boolean \| string` | `false` | Danger tone and rim. A string is the tooltip. |
 
 ### Example
 
@@ -52,24 +54,26 @@ import { cn } from "@/lib/utils";
 
 type ProgressProps = React.ComponentProps<typeof ProgressPrimitive.Root> & {
   tone?: "reward" | "success" | "primary" | "danger";
-  size?: "default" | "sm";
+  size?: "default" | "md" | "sm";
   /** Indeterminate pending pulse while awaiting telemetry or an async job. */
   pending?: boolean;
-  /** Marks the progress bar in an error state (switches to danger tone + danger rim). */
-  error?: boolean;
+  /** Marks the progress bar in an error state (danger tone + rim). A string is the tooltip. */
+  error?: boolean | string;
 };
 
 function Progress({ className, value, max = 100, tone = "reward", size = "default", pending = false, error = false, ...props }: ProgressProps) {
   const pct = Math.min(100, Math.max(0, ((value ?? 0) / max) * 100));
-  const resolvedTone = error ? "danger" : tone;
+  const hasError = Boolean(error);
+  const resolvedTone = hasError ? "danger" : tone;
   return (
     <ProgressPrimitive.Root
       data-slot="progress"
       data-complete={!pending && pct >= 100 ? true : undefined}
       data-pending={pending || undefined}
-      data-error={error || undefined}
+      data-error={hasError || undefined}
       aria-busy={pending || undefined}
-      aria-invalid={error || undefined}
+      aria-invalid={hasError || undefined}
+      title={typeof error === "string" ? error : props.title}
       value={pending ? null : value == null ? value : Math.min(max, Math.max(0, value))}
       max={max}
       className={cn("gz-progress", resolvedTone !== "reward" && `gz-progress--${resolvedTone}`, size === "sm" && "gz-progress--sm", className)}
@@ -85,6 +89,7 @@ function Progress({ className, value, max = 100, tone = "reward", size = "defaul
 }
 
 export { Progress };
+export type { ProgressProps };
 ```
 
 npm: `import { Progress } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

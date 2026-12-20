@@ -78,7 +78,7 @@ High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixe
 
 Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close button — mounted flush on a machine or floating beside the selected object, with real depth occlusion.
 
-`title`, `subtitle`, `metrics`, `size`, `anchor`, `facing`, `open`, `onClose`, `interactive`, `onPress`
+`title`, `subtitle`, `metrics`, `dimensions`, `anchor`, `facing`, `open`, `defaultOpen`, `onOpenChange`, `interactive`, `onPress`
 
 **SpatialGauge** 3D / XR
 
@@ -92,13 +92,13 @@ Sculpted 3D board with title, metrics, embedded SpatialButton CTAs and close but
 
 The kit's checkbox with real depth: a well that turns into a raised success block carrying the check mark, with the kit's jelly and stamp animations.
 
-`label`, `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `size`
+`label`, `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `side`
 
 **SpatialSwitch** 3D / XR
 
 The kit's switch with real depth: a jewel thumb sliding across its well, with pending, error and disabled states.
 
-`label`, `checked`, `onCheckedChange`, `pending`, `error`, `disabled`, `size`
+`label`, `checked`, `onCheckedChange`, `pending`, `error`, `disabled`, `dimensions`
 
 **SpatialRadioGroup** 3D / XR
 
@@ -154,7 +154,7 @@ The kit's rotary dial with real depth: a cap that turns from -135° to 135° ove
 
 A card telemetry board with the 2D chart's plot painted in it: grid, thresholds, series lines and areas, scrubber and tooltip.
 
-`series`, `thresholds`, `title`, `unit`, `min`, `max`, `height`, `selectedId`, `onSelectSeries`, `pending`, `error`, `emptyText`
+`series`, `thresholds`, `title`, `unit`, `min`, `max`, `height`, `selectedId`, `defaultSelectedId`, `onSelect`, `pending`, `error`, `emptyText`
 
 **SpatialStatusIndicator** 3D / XR
 
@@ -330,13 +330,13 @@ A talent tree in depth: learn ranks of nodes that need others, pan and zoom the 
 
 The kit's buff bar in depth: round chips on a 3px drop with a ring that runs down, a time pill, a count and a tag.
 
-`buffs`, `onExpire`, `onSelect`, `max`, `size`, `orientation`, `sort`, `emptyText`, `labels`
+`buffs`, `onExpire`, `onActivate`, `max`, `size`, `orientation`, `sort`, `emptyText`, `labels`
 
 **SpatialInventory** 3D / XR
 
 The kit's bag in depth: the head and the tools over the grid of .gz-slot tiles, items that drag and merge, and each item's own card beside its tile.
 
-`items`, `onItemsChange`, `movable`, `stacking`, `canMove`, `title`, `categories`, `search`, `sorts`, `tooltip`, `selected`, `onSelect`
+`items`, `onItemsChange`, `movable`, `stacking`, `canMove`, `title`, `categories`, `search`, `sorts`, `tooltip`, `selectedIndex`, `onSelect`
 
 **SpatialItemCard** 3D / XR
 
@@ -348,7 +348,7 @@ The kit's collectible card in depth: two faces on one mesh, the flip and the til
 
 The kit's collection book in depth: the shared board, the found/total bar, the bag's tools over the grid of cards, and the dialog viewer that steps through what opens.
 
-`entries`, `groups`, `search`, `showProgress`, `cardSize`, `cardHeight`, `artScale`, `lockedName`, `openLocked`, `openId`, `onOpenChange`
+`entries`, `groups`, `search`, `showProgress`, `cardSize`, `cardHeight`, `artScale`, `lockedName`, `openLocked`, `openId`, `onOpenIdChange`
 
 **SpatialQuestLog** 3D / XR
 
@@ -360,7 +360,7 @@ The kit's quest journal in depth: two tabs, a list of quests with how far each h
 
 The kit's achievements board in depth: a grid of badges, the unlocked and the locked ones with their progress, and the details of the one picked.
 
-`achievements`, `selectedId`, `onSelect`, `filter`, `onFilterChange`, `hideHeader`, `labels`
+`achievements`, `selectedId`, `onSelect`, `filter`, `onFilterChange`, `showHeader`, `labels`
 
 **SpatialDailyReward** 3D / XR
 
@@ -378,7 +378,7 @@ The farm plots in depth: tiles in their states, crops at their stages, items dro
 
 The kit's countdown in depth: a ring that runs round as the time passes, a bar, or a chip, each with its time and a speed-up at a price.
 
-`startedAt`, `endsAt`, `variant`, `size`, `paused`, `label`, `icon`, `format`, `onComplete`, `speedUp`, `onSpeedUp`, `wallet`, `currencies`
+`startedAt`, `endsAt`, `variant`, `size`, `paused`, `label`, `icon`, `formatTime`, `onComplete`, `speedUp`, `onSpeedUp`, `wallet`, `currencies`
 
 **SpatialDayClock** 3D / XR
 
@@ -390,7 +390,7 @@ The kit's in-game time HUD in depth: a sky dial drawn from the 2D component's ow
 
 The kit's season calendar in depth: a grid of the season's days, the marks of its events, and a list of the selected day's events.
 
-`day`, `season`, `year`, `daysInSeason`, `weekdays`, `startWeekday`, `events`, `selectedDay`, `defaultSelectedDay`, `onSelectDay`, `title`, `showList`, `labels`
+`day`, `season`, `year`, `daysInSeason`, `weekdays`, `startWeekday`, `events`, `selectedDay`, `defaultSelectedDay`, `onSelect`, `title`, `showList`, `labels`
 
 **SpatialGameShell** 3D / XR
 
@@ -474,13 +474,13 @@ An impact flash over the whole view, peaking at the times you name, in the surfa
 
 The kit's wallet in depth: sunken pill chips on a 3px drop, the amount counting up while a delta pill rises off the chip.
 
-`wallet`, `currencies`, `caps`, `onAdd`, `onCurrencySelect`, `highlight`, `compact`, `size`, `orientation`, `maxWidth`
+`wallet`, `currencies`, `caps`, `onAdd`, `onActivate`, `highlight`, `compact`, `size`, `orientation`, `maxWidth`
 
 **SpatialShop** 3D / XR
 
 The kit's shop in depth: tabs for the categories, a grid of cards to buy, and a price that goes red when the wallet cannot cover it.
 
-`items`, `wallet`, `currencies`, `categories`, `category`, `onBuy`, `onSelect`, `title`, `cardSize`, `columns`, `lowStock`, `sort`, `labels`
+`items`, `wallet`, `currencies`, `categories`, `category`, `onBuy`, `onActivate`, `title`, `cardSize`, `columns`, `lowStock`, `sort`, `labels`
 
 **SpatialPurchaseDialog** 3D / XR
 
@@ -492,7 +492,7 @@ The kit's purchase dialog in depth: the item, a stepper that a held press repeat
 
 The workbench in depth: pick a recipe, see what it takes and what the player has, craft, and collect the job when its timer runs out.
 
-`recipes`, `have`, `queue`, `onCraft`, `onCollect`, `onSelectedChange`, `categories`
+`recipes`, `have`, `queue`, `onCraft`, `onCollect`, `onSelect`, `categories`
 
 **SpatialOrderBoard** 3D / XR
 
@@ -504,7 +504,7 @@ The kit's order board in depth: tilted paper notes on pins, each with a countdow
 
 The kit's ranking in depth: a podium for the first three, rows with each place's rank change and score, and tabs for the period.
 
-`entries`, `currentPlayerId`, `periods`, `period`, `onPeriodChange`, `formatScore`, `loading`, `hasMore`, `onLoadMore`, `onSelect`, `podium`, `title`
+`entries`, `currentPlayerId`, `periods`, `period`, `onPeriodChange`, `formatScore`, `loading`, `hasMore`, `onLoadMore`, `onActivate`, `podium`, `title`
 
 **SpatialFloatingToolbar** 3D / XR
 
@@ -524,7 +524,7 @@ Compare metrics in world space and step through observations.
 
 A round, snug tree for the background of a scene, in three palette greens, with an optional breeze.
 
-`tone`, `sway`, `scale`, `position`, `t`
+`variant`, `sway`, `scale`, `position`, `t`
 
 **SpatialCameraPath** 3D / XR
 
@@ -542,13 +542,13 @@ A miniature world with a desktop orbit and optional VR or AR entry.
 
 Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.
 
-`camera`, `path`, `t`, `handheld`, `shakes`, `tilt`, `size`, `distance`, `position`
+`camera`, `path`, `t`, `handheld`, `shakes`, `tilt`, `dimensions`, `distance`, `position`
 
 **SpatialPaperTear** 3D / XR
 
 A sheet of paper that rips away along the 2D tear's ragged edge, with its torn rim and shadow.
 
-`at`, `duration`, `progress`, `t`, `direction`, `seed`, `size`, `position`
+`at`, `duration`, `progress`, `t`, `direction`, `seed`, `dimensions`, `position`
 
 ## Three modes, one callback
 

@@ -24,6 +24,7 @@ import { ItemInfo, ItemTooltip } from "@/components/ui/item-info"
 | variant | `"card" \| "compact" \| "panel"` | `"card"` | Card is 340px wide, compact suits tooltips, panel fills its container. |
 | formatValue | `(value, item) => ReactNode` | `"{value} coins"` | How the value prints; return null to hide it. |
 | renderStats / children | `fn / ReactNode` | – | Replace the stats list, or add lore, set bonuses or requirements under it. |
+| ItemTooltip · side / disabled | `top \| right \| bottom \| left / boolean` | `"right" / false` | Tooltip side. disabled turns the tooltip off and renders the children as they are. |
 
 ### Example
 
@@ -143,14 +144,14 @@ function ItemInfo({ item, compareTo, actions, variant = "card", rarities, format
 type ItemTooltipProps = Omit<ItemInfoProps, "variant" | "actions"> & {
   children: React.ReactElement;
   side?: "top" | "right" | "bottom" | "left";
-  /** Pass false to render the trigger without a tooltip. */
-  enabled?: boolean;
+  /** Turns the tooltip off; renders the children as they are. */
+  disabled?: boolean;
 };
 
 /** Wraps a trigger (usually an ItemSlot) and shows compact ItemInfo on hover
  *  and keyboard focus. Needs a TooltipProvider above it. */
-function ItemTooltip({ children, side = "right", enabled = true, ...info }: ItemTooltipProps) {
-  if (!enabled) return children;
+function ItemTooltip({ children, side = "right", disabled = false, ...info }: ItemTooltipProps) {
+  if (disabled) return children;
   return (
     <Tooltip>
       <TooltipTrigger asChild>{children}</TooltipTrigger>

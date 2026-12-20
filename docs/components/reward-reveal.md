@@ -32,7 +32,7 @@ const rewards: RevealReward[] = [
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| open / onOpenChange | `boolean / (open) => void` | – | Controlled, like Dialog. Escape and the overlay call `onOpenChange(false)`. |
+| open / defaultOpen / onOpenChange | `boolean / boolean / (open) => void` | `undefined / false` | Controlled when `open` is set, like Dialog; otherwise the modal keeps its own state from `defaultOpen`. Escape and the overlay call `onOpenChange(false)`. |
 | variant | `"chest" \| "level-up" \| "generic"` | `"generic"` | The hero animation. |
 | title / subtitle | `ReactNode` | – | Heading and a line under it. |
 | level | `ReactNode` | – | The new level, shown inside the level-up badge. |
@@ -100,6 +100,7 @@ import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
 import { Button } from "./button";
 import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "./dialog";
 import { CloseGlyph } from "./glyphs";
@@ -185,7 +186,8 @@ function LevelUp({ level }: { level?: React.ReactNode }) {
 }
 
 type RewardRevealProps<T = unknown> = {
-  open: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** Hero at the top: a chest that opens, a level badge, or just sparkles. Default "generic". */
   variant?: "chest" | "level-up" | "generic";
@@ -213,8 +215,9 @@ type RewardRevealProps<T = unknown> = {
 
 /** Celebration modal with a chest or level-up hero and staggered, rarity-glowing rewards. */
 function RewardReveal<T = unknown>({
-  open, onOpenChange, variant = "generic", title, subtitle, level, hero, rewards, rarities, onClaim, secondaryAction, stagger = 140, showCloseButton = false, className, labels: labelsProp,
+  open: openProp, defaultOpen = false, onOpenChange, variant = "generic", title, subtitle, level, hero, rewards, rarities, onClaim, secondaryAction, stagger = 140, showCloseButton = false, className, labels: labelsProp,
 }: RewardRevealProps<T>) {
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const claimRef = React.useRef<HTMLButtonElement>(null);
 
@@ -228,7 +231,7 @@ function RewardReveal<T = unknown>({
   }, [open, summary]);
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <PortalTheme>{(theme) => (
         <DialogPortal>
           <DialogOverlay className="gz-reward__overlay" />

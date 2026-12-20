@@ -28,6 +28,7 @@ const carp: CardData = {
 | card | `CardData<T>` | – | { id, name, label?, art?, rarity?, element?, stat?, type?, abilities?, flavor?, footer?, foil?, badge?, data? }. `art` is a React node or an image URL. |
 | size | `"sm" \| "md" \| "lg" \| number` | `"md"` | 160, 240 or 320 px wide, or any width. Height follows the 5:7 card shape and everything inside scales with it. Never wider than its container. |
 | onSelect / selected / disabled | `(card) => void / boolean` | – | With onSelect the card is a button (click, Enter, Space). |
+| flipped / defaultFlipped / onFlippedChange | `boolean / boolean / (flipped: boolean) => void` | `false` | Whether the card shows its back. Controlled when flipped is given. |
 | flipped / defaultFlipped / onFlippedChange / flipOnClick | `boolean / fn` | `false` | Show the back. flipOnClick turns the card on click instead of selecting it. |
 | back | `ReactNode` | `pattern` | Your own card back (logo, set art). |
 | tilt | `boolean` | `true` | 3D tilt and glare toward the pointer. Off under reduced motion. |
@@ -35,8 +36,8 @@ const carp: CardData = {
 | card.foil | `"holo" \| "shimmer" \| "none"` | `by rarity` | Holo for epic and legendary, shimmer for rare, none otherwise. |
 | elements / rarities | `Record<string, { label, color, icon? }>` | `DEFAULT_ELEMENTS / DEFAULT_RARITIES` | Your own element and rarity sets; colours are any CSS colour. |
 | renderArt / renderAbility / renderFooter | `fn` | – | Replace parts of the front, e.g. a 3D canvas or animated sprite as the art. |
-| CardHand | `{ cards, size?, selectedId?, onSelect?, spread?, overlap?, disabledIds?, cardProps? }` | `spread 24, overlap 0.45` | A fanned hand. `spread` is the total angle in degrees, `overlap` the share each card hides of the previous one. |
-| CardGrid | `{ cards, size?, selectedId?, onSelect?, ownedIds?, cardProps? }` | – | A responsive binder grid; cards not in ownedIds show as silhouettes. |
+| CardHand | `{ cards, size?, selectedId?, defaultSelectedId?, onSelect?, spread?, overlap?, disabledIds?, cardProps? }` | `spread 24, overlap 0.45` | A fanned hand. `spread` is the total angle in degrees, `overlap` the share each card hides of the previous one. |
+| CardGrid | `{ cards, size?, selectedId?, defaultSelectedId?, onSelect?, ownedIds?, cardProps? }` | – | A responsive binder grid; cards not in ownedIds show as silhouettes. |
 
 ### Example
 
@@ -63,6 +64,7 @@ import { useReducedMotion } from "./motion";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon, rarityLabel, rarityStyle, type Rarity, type RarityConfig } from "./game-core";
+import { useControllable } from "@/lib/controllable";
 
 /* Collectible cards for games: an original rounded frame with a rarity edge,
    an element tint, a big art window, abilities, flavour text and a footer.
@@ -267,6 +269,7 @@ type CardHandProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
   cards: CardData<T>[];
   size?: keyof typeof SIZES | number;
   selectedId?: string | null;
+  defaultSelectedId?: string | null;
   onSelect?: (card: CardData<T>, index: number) => void;
   /** Total fan angle in degrees. Default 24. */
   spread?: number;
@@ -279,16 +282,19 @@ type CardHandProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
 };
 
 /** Cards held in a fan. Hover or focus raises a card; the selected one stays up. */
-function CardHand<T = unknown>({ cards, size = "sm", selectedId, onSelect, spread = 24, overlap = 0.45, disabledIds, cardProps, label = "Hand", className, style, ...props }: CardHandProps<T>) {
+function CardHand<T = unknown>({ cards, size = "sm", selectedId, defaultSelectedId, onSelect, spread = 24, overlap = 0.45, disabledIds, cardProps, label = "Hand", className, style, ...props }: CardHandProps<T>) {
   const width = typeof size === "number" ? size : SIZES[size];
   const n = cards.length;
+  const [selected, setSelected] = useControllable<string | null>(selectedId, defaultSelectedId ?? null);
+  const interactive = !!onSelect || defaultSelectedId !== undefined || selectedId !== undefined;
+  const pick = (c: CardData<T>, i: number) => { setSelected(c.id); onSelect?.(c, i); };
   return (
     <div data-slot="card-hand" role="group" aria-label={label} className={cn("gz-hand", className)} style={{ "--card-w": `${width}px`, "--overlap": overlap, "--n": n, ...style } as React.CSSProperties} {...props}>
       {cards.map((c, i) => {
         const t = n > 1 ? i / (n - 1) - 0.5 : 0;
         return (
-          <div key={c.id} className="gz-hand__slot" style={{ "--a": `${t * spread}deg`, "--lift": `${Math.abs(t) * Math.abs(t) * width * 0.35}px`, zIndex: i } as React.CSSProperties} data-selected={selectedId === c.id || undefined}>
-            <ItemCard card={c} size={width} tilt={false} selected={selectedId === c.id} disabled={disabledIds?.includes(c.id)} onSelect={onSelect ? () => onSelect(c, i) : undefined} {...cardProps} style={{ "--card-w": "var(--hand-card)", ...cardProps?.style } as React.CSSProperties} />
+          <div key={c.id} className="gz-hand__slot" style={{ "--a": `${t * spread}deg`, "--lift": `${Math.abs(t) * Math.abs(t) * width * 0.35}px`, zIndex: i } as React.CSSProperties} data-selected={selected === c.id || undefined}>
+            <ItemCard card={c} size={width} tilt={false} selected={selected === c.id} disabled={disabledIds?.includes(c.id)} onSelect={interactive ? () => pick(c, i) : undefined} {...cardProps} style={{ "--card-w": "var(--hand-card)", ...cardProps?.style } as React.CSSProperties} />
           </div>
         );
       })}
@@ -300,6 +306,7 @@ type CardGridProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
   cards: CardData<T>[];
   size?: keyof typeof SIZES | number;
   selectedId?: string | null;
+  defaultSelectedId?: string | null;
   onSelect?: (card: CardData<T>, index: number) => void;
   /** Ids you own; others show as silhouettes. Omit to show all as owned. */
   ownedIds?: string[];
@@ -308,13 +315,16 @@ type CardGridProps<T> = Omit<React.ComponentProps<"div">, "onSelect"> & {
 };
 
 /** A responsive grid of cards (a deck, a binder page, a shop shelf). */
-function CardGrid<T = unknown>({ cards, size = "sm", selectedId, onSelect, ownedIds, cardProps, label = "Cards", className, style, ...props }: CardGridProps<T>) {
+function CardGrid<T = unknown>({ cards, size = "sm", selectedId, defaultSelectedId, onSelect, ownedIds, cardProps, label = "Cards", className, style, ...props }: CardGridProps<T>) {
   const width = typeof size === "number" ? size : SIZES[size];
+  const [selected, setSelected] = useControllable<string | null>(selectedId, defaultSelectedId ?? null);
+  const interactive = !!onSelect || defaultSelectedId !== undefined || selectedId !== undefined;
+  const pick = (c: CardData<T>, i: number) => { setSelected(c.id); onSelect?.(c, i); };
   return (
     <div data-slot="card-grid" role="list" aria-label={label} className={cn("gz-cardgrid", className)} style={{ "--card-w": `${width}px`, ...style } as React.CSSProperties} {...props}>
       {cards.map((c, i) => (
         <div key={c.id} role="listitem" className="gz-cardgrid__cell">
-          <ItemCard card={c} size={width} owned={ownedIds ? ownedIds.includes(c.id) : true} selected={selectedId === c.id} onSelect={onSelect ? () => onSelect(c, i) : undefined} {...cardProps} />
+          <ItemCard card={c} size={width} owned={ownedIds ? ownedIds.includes(c.id) : true} selected={selected === c.id} onSelect={interactive ? () => pick(c, i) : undefined} {...cardProps} />
         </div>
       ))}
     </div>

@@ -22,6 +22,7 @@ import { CharacterInfo } from "@/components/ui/character-info"
 | variant | `"full" \| "compact"` | `"full"` | Compact shows portrait, name, title, XP and bars only. |
 | onEquipmentSelect / selectedEquipment | `(slot) => void / string` | – | Click on an equipment slot, and highlight one (e.g. where a selected item would go). |
 | bars[].tone | `"success" \| "info" \| "reward" \| "primary" \| "danger" \| CSS colour` | `"success"` | Bar colour. |
+| status[].tone | `"default" \| "primary" \| "secondary" \| "success" \| "info" \| "accent" \| "destructive" \| "danger"` | `"default"` | Chip colour. |
 | attributes[].bonus | `number` | – | Shown as +n in green or -n in red next to the value. |
 | actions / children / renderPortrait | `ReactNode / fn` | – | Buttons under the card, extra sections, or your own portrait (a sprite, a 3D canvas). |
 | slotSize / tooltip / rarities | `number / boolean / Record` | `56 / true` | Equipment tile size, item tooltips and custom rarities. |
@@ -55,7 +56,7 @@ import { ItemTooltip } from "./item-info";
 
 export type CharacterBar = { id: string; label: React.ReactNode; value: number; max: number; tone?: string; icon?: React.ReactNode; valueText?: React.ReactNode };
 export type CharacterAttribute = { id: string; label: React.ReactNode; value: React.ReactNode; icon?: React.ReactNode; hint?: React.ReactNode; /** e.g. +2 from gear */ bonus?: number };
-export type CharacterStatus = { id: string; label: React.ReactNode; tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive"; icon?: React.ReactNode };
+export type CharacterStatus = { id: string; label: React.ReactNode; tone?: "default" | "primary" | "secondary" | "success" | "info" | "accent" | "destructive" | "danger"; icon?: React.ReactNode };
 export type EquipmentSlot = { id: string; label: string; item?: GameItem | null; /** Faint icon when empty. */ placeholder?: React.ReactNode; locked?: boolean };
 
 export type Character = {
@@ -128,7 +129,7 @@ function CharacterInfo({
 
         {!compact && c.status?.length ? (
           <ul className="gz-character__status" aria-label="Status">
-            {c.status.map((s) => <li key={s.id} className={cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone}`)}>{s.icon}{s.label}</li>)}
+            {c.status.map((s) => <li key={s.id} className={cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone === "danger" ? "destructive" : s.tone}`)}>{s.icon}{s.label}</li>)}
           </ul>
         ) : null}
 

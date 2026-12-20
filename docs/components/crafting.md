@@ -36,12 +36,12 @@ const recipes: Recipe[] = [
 | recipes | `Recipe<T>[]` | – | { id, name, icon?, category?, ingredients: { id, name, icon?, qty }[], output: { name, icon?, qty }, time?, locked?: { reason }, data? }. `time` is ms for one craft. A locked recipe stays in the list, dimmed, and cannot be crafted. |
 | have | `Record<string, number>` | – | What the player has, keyed by ingredient `id`. Your game owns it. |
 | categories | `{ id, label, icon? }[]` | `from recipes` | Tabs. An "All" tab is added first. Without it, tabs come from the recipes' `category` values. |
-| search | `boolean` | `true` | Show the search box (matches the recipe and output names). |
-| selectedId / defaultSelectedId / onSelectedChange | `string \| null / string \| null / (recipe) => void` | `null` | Control the recipe shown on the workbench. |
+| search | `boolean \| string` | `true` | Show the search box (matches the recipe and output names). A string shows it with that placeholder. |
+| selectedId / defaultSelectedId / onSelect | `string \| null / string \| null / (recipe) => void` | `null` | Control the recipe shown on the workbench. |
 | onCraft | `(recipe, qty) => void` | – | Craft was pressed. Only called when `have` covers `qty` crafts. Take the ingredients and start the job in your game. |
 | queue | `CraftJob<J>[]` | – | { id, recipeId, qty, startedAt, endsAt, data? } with epoch ms times. Shown as a progress list. |
 | onCollect | `(job, recipe) => void` | – | Collect was pressed on a finished job. Remove it from `queue` and give the output. |
-| maxQty | `number` | `99` | Largest quantity the stepper allows, on top of what the player can make. |
+| maxQuantity | `number` | `99` | Largest quantity the stepper allows, on top of what the player can make. |
 | labels | `Partial<CraftingLabels>` | `English` | recipes, search, all, empty, pick, ingredients, makes, time, haveOf, craft, craftQty, quantity, decrease, increase, ready, missing, queue, collect, done, timeLeft. |
 | maxCraftable(recipe, have) | `function` | – | Exported helper: how many times a recipe can be made with `have` (0 when locked or short). |
 
@@ -206,12 +206,12 @@ type CraftingProps<T = unknown, J = unknown> = Omit<React.ComponentProps<"div">,
   have: Record<string, number>;
   /** Tabs. An "All" tab is added first. Without it, tabs come from the recipes' `category` values. */
   categories?: { id: string; label: string; icon?: React.ReactNode }[];
-  /** Show the search box. Default true. */
-  search?: boolean;
+  /** Show the search box (true), or show it with this placeholder. Default true. */
+  search?: boolean | string;
   /** The recipe shown on the workbench. Controlled. */
   selectedId?: string | null;
   defaultSelectedId?: string | null;
-  onSelectedChange?: (recipe: Recipe<T>) => void;
+  onSelect?: (recipe: Recipe<T>) => void;
   /** Craft was pressed. Only called when the player has everything for `qty`. Take the ingredients and start the job in your game. */
   onCraft?: (recipe: Recipe<T>, qty: number) => void;
   /** Running jobs. Shown as a list with progress bars. */
@@ -219,14 +219,14 @@ type CraftingProps<T = unknown, J = unknown> = Omit<React.ComponentProps<"div">,
   /** Collect was pressed on a finished job. Remove it from `queue` and give the output. */
   onCollect?: (job: CraftJob<J>, recipe: Recipe<T> | undefined) => void;
   /** Largest quantity the stepper allows. Default 99. */
-  maxQty?: number;
+  maxQuantity?: number;
   /** Override built-in text for translation. */
   labels?: Partial<CraftingLabels>;
 };
 
 /** A recipe book and workbench with ingredient slots, a quantity stepper and a craft queue. */
 function Crafting<T = unknown, J = unknown>({
-  recipes, have, categories: categoriesProp, search = true, selectedId, defaultSelectedId = null, onSelectedChange, onCraft, queue, onCollect, maxQty = 99, labels: labelsProp, className, ...props
+  recipes, have, categories: categoriesProp, search = true, selectedId, defaultSelectedId = null, onSelect, onCraft, queue, onCollect, maxQuantity = 99, labels: labelsProp, className, ...props
 }: CraftingProps<T, J>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const uid = React.useId();
@@ -249,7 +249,7 @@ function Crafting<T = unknown, J = unknown>({
 
   const select = (r: Recipe<T>) => {
     if (selectedId === undefined) setInner(r.id);
-    onSelectedChange?.(r);
+    onSelect?.(r);
   };
 
   const onTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -273,7 +273,7 @@ function Crafting<T = unknown, J = unknown>({
     if (r) select(r);
   };
 
-  const max = recipe ? Math.min(maxQty, maxCraftable(recipe, have)) : 0;
+  const max = recipe ? Math.min(maxQuantity, maxCraftable(recipe, have)) : 0;
   const wanted = recipe ? qtyById[recipe.id] ?? 1 : 1;
   const qty = Math.max(1, Math.min(wanted, Math.max(1, max)));
   const setQty = (n: number) => recipe && setQtyById((m) => ({ ...m, [recipe.id]: Math.max(1, Math.min(n, Math.max(1, max))) }));
@@ -285,7 +285,7 @@ function Crafting<T = unknown, J = unknown>({
       <div className="gz-craft__main">
       <div className="gz-craft__book">
         {search && (
-          <Input type="search" className="gz-craft__search" placeholder={L.search} aria-label={L.search} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input type="search" className="gz-craft__search" placeholder={typeof search === "string" ? search : L.search} aria-label={L.search} value={query} onChange={(e) => setQuery(e.target.value)} />
         )}
         {tabs.length > 0 && (
           <div className="gz-craft__tabs" role="tablist" aria-label={L.recipes} onKeyDown={onTabKeyDown}>
@@ -365,7 +365,7 @@ function Crafting<T = unknown, J = unknown>({
                   const short = got < need;
                   return (
                     <li key={g.id} className="gz-craft__ing" data-short={short || undefined} aria-label={`${g.name}, ${fill(L.haveOf, { have: got, need })}${short ? `, ${L.missing}` : ""}`}>
-                      <ItemSlot item={{ id: g.id, name: g.name, icon: g.icon, quantity: need }} size={52} tabIndex={-1} aria-hidden hideSingleQuantity className="gz-craft__slot" />
+                      <ItemSlot item={{ id: g.id, name: g.name, icon: g.icon, quantity: need }} slotSize={52} tabIndex={-1} aria-hidden className="gz-craft__slot" />
                       <span className="gz-craft__ing-name" aria-hidden>{g.name}</span>
                       <span className="gz-craft__ing-count" aria-hidden><b>{got}</b>/{need}</span>
                     </li>
@@ -377,7 +377,7 @@ function Crafting<T = unknown, J = unknown>({
             <div className="gz-craft__section">
               <div className="gz-craft__heading">{L.makes}</div>
               <div className="gz-craft__out">
-                <ItemSlot item={{ id: "out", name: recipe.output.name, icon: recipe.output.icon ?? recipe.icon, quantity: recipe.output.qty * qty }} size={52} tabIndex={-1} aria-hidden className="gz-craft__slot" />
+                <ItemSlot item={{ id: "out", name: recipe.output.name, icon: recipe.output.icon ?? recipe.icon, quantity: recipe.output.qty * qty }} slotSize={52} tabIndex={-1} aria-hidden className="gz-craft__slot" />
                 <span className="gz-craft__out-name">{recipe.output.name}{recipe.output.qty * qty > 1 ? ` ×${recipe.output.qty * qty}` : ""}</span>
                 {recipe.time != null && <span className="gz-craft__time"><span className="gz-craft__time-label">{L.time}</span> {formatDuration(recipe.time * qty, "short")}</span>}
               </div>

@@ -31,7 +31,8 @@ import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@goozz-
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| open | `boolean` | `required` | Whether the reveal is shown. |
+| open | `boolean` | – | Whether the reveal is shown. Leave it out to let the reveal keep its own state from defaultOpen. |
+| defaultOpen | `boolean` | `false` | The reveal's starting state when open is not set. |
 | onOpenChange | `(open) => void` | – | Escape and a press outside ask to close. |
 | variant | `"chest" \| "level-up" \| "generic"` | `"generic"` | The hero at the top. |
 | title | `string` | `required` | The title. It names the dialog for a screen reader. |
@@ -41,7 +42,7 @@ import { SpatialA11yMirror, SpatialProvider, SpatialRewardReveal } from "@goozz-
 | rewards | `RevealReward<T>[]` | `required` | What was won: { id, icon?, name, amount?, rarity?, data? }. |
 | rarities | `Record<string, { label, color }>` | `the kit's five` | Rarity names and colours, for your own rarities. |
 | onClaim | `() => void` | – | The Claim button was pressed. Close the reveal and grant the rewards here. |
-| secondaryAction | `{ label, onClick, disabled? }` | – | A second button beside Claim, e.g. Claim ×2 after an ad. |
+| secondaryAction | `{ label, onPress, disabled? }` | – | A second button beside Claim, e.g. Claim ×2 after an ad. |
 | stagger | `number` | `140` | Milliseconds between one reward's pop and the next. |
 | showCloseButton | `boolean` | `false` | Show the corner close button. Escape and an outside press always close. |
 | labels | `Partial<RewardRevealLabels>` | `the 2D strings` | Overrides any built-in string: rewards, received, claim, none. |
@@ -127,6 +128,7 @@ import { SpatialSurface, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import type { SpatialTextStyle } from "../text-style";
 import { useGoozzSpatialTheme } from "../theme";
+import { useOpenState } from "../use-open";
 import { rarityLabel } from "../item-info-state";
 import { SpatialButton } from "./spatial-button";
 import { SpatialDialog, useSpatialDialogFlow } from "./spatial-dialog";
@@ -156,7 +158,8 @@ export type SpatialRevealReward<T = unknown> = {
 
 export type SpatialRewardRevealProps<T = unknown> = {
   id?: string;
-  open: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** The hero at the top: a chest that opens, a level badge, or a star. Default "generic". */
   variant?: "chest" | "level-up" | "generic";
@@ -174,7 +177,7 @@ export type SpatialRewardRevealProps<T = unknown> = {
   /** Called by the primary button. Close the modal (and give the rewards) here. */
   onClaim?: () => void;
   /** A second button next to Claim, e.g. "Claim ×2" after watching an ad. */
-  secondaryAction?: { label: string; onClick: () => void; disabled?: boolean };
+  secondaryAction?: { label: string; onPress: () => void; disabled?: boolean };
   /** Delay between rewards in ms. Default 140. Reduced motion shows them all at once. */
   stagger?: number;
   /** Show the corner close button. Escape and the outside press always call onOpenChange(false). Default false. */
@@ -303,7 +306,7 @@ function RevealBody<T>({ rewards, open, stagger, rarities, labels, variant, leve
   level?: React.ReactNode;
   hero?: React.ReactNode;
   onClaim?: () => void;
-  secondaryAction?: { label: string; onClick: () => void; disabled?: boolean };
+  secondaryAction?: { label: string; onPress: () => void; disabled?: boolean };
   material?: GoozzSpatialMaterial;
   id: string;
 }) {
@@ -336,7 +339,7 @@ function RevealBody<T>({ rewards, open, stagger, rarities, labels, variant, leve
       })}
       <SpatialButton id={`${id}-claim`} label={labels.claim} variant="reward" size="sm" box={{ x: 0, y: actionsTop, width: secondaryAction ? width / 2 - tokens.space["3"] / 2 : width, height: R.claimHeight }} material={material} onPress={() => onClaim?.()} />
       {secondaryAction && (
-        <SpatialButton id={`${id}-second`} label={secondaryAction.label} variant="secondary" size="sm" disabled={secondaryAction.disabled} box={{ x: width / 2 + tokens.space["3"] / 2, y: actionsTop, width: width / 2 - tokens.space["3"] / 2, height: R.claimHeight }} material={material} onPress={secondaryAction.onClick} />
+        <SpatialButton id={`${id}-second`} label={secondaryAction.label} variant="secondary" size="sm" disabled={secondaryAction.disabled} box={{ x: width / 2 + tokens.space["3"] / 2, y: actionsTop, width: width / 2 - tokens.space["3"] / 2, height: R.claimHeight }} material={material} onPress={secondaryAction.onPress} />
       )}
     </SpatialGroupContext.Provider>
   );
@@ -344,11 +347,13 @@ function RevealBody<T>({ rewards, open, stagger, rarities, labels, variant, leve
 
 /** The celebration: the rewards pop in one by one over the scene, and the player claims them. */
 function SpatialRewardReveal<T = unknown>({
-  id, open, onOpenChange, variant = "generic", title, subtitle, level, hero, rewards, rarities, onClaim, secondaryAction,
+  id, open: openProp, defaultOpen = false, onOpenChange, variant = "generic", title, subtitle, level, hero, rewards, rarities, onClaim, secondaryAction,
   stagger = REVEAL_TIMING.stagger, showCloseButton = false, labels: labelsProp, distance, material,
 }: SpatialRewardRevealProps<T>) {
   const labels: RewardRevealLabels = { ...DEFAULT_REVEAL_LABELS, ...labelsProp };
   const groupId = id ?? `spatial-reward-reveal-${React.useId()}`;
+  const [wanted, setWanted] = useOpenState(openProp, { open: defaultOpen }, onOpenChange);
+  const open = openProp ?? wanted.open;
   const summary = revealSummary(labels, rewards.map((r) => revealRewardText(r, rarities)));
   return (
     <SpatialDialog
@@ -356,7 +361,7 @@ function SpatialRewardReveal<T = unknown>({
       title={title}
       description={subtitle ?? summary}
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(next) => setWanted({ open: next })}
       showCloseButton={showCloseButton}
       width={REVEAL_RULE.maxWidth}
       distance={distance}

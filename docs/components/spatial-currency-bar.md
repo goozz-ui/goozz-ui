@@ -1,6 +1,6 @@
 # Spatial Currency Bar
 
-3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onCurrencySelect, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
+3D wallet, the .gz-currency-bar of the kit with real depth: one pill chip for each currency in the wallet, with the currency's icon and its amount in the kit's heaviest weight. An amount that changes counts to its new value while a delta pill rises off the chip; a capped currency shows "35 / 60" and a thin bar; a chip is a button when you give onActivate, and carries a green + when you give onAdd. highlight turns one chip danger and shakes it, for "not enough". It reads to screen readers as a status that says each amount.
 
 Docs: https://www.goozz.io/docs/components/spatial-currency-bar/
 
@@ -34,9 +34,10 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCurrencyBar } from "@goozz-u
 | size | `"sm" \| "md" \| "lg"` | `"md"` | The bar's font size (--cb-fs 14, 16 or 20px); every length of a chip is in em of it. |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | Chips in a row, or in a column stretched to the widest. |
 | maxWidth | `number` | `one line` | The widest a row of chips may be, in design px (the 2D bar's max-width: 100%): a chip that would pass it begins a new line. On a board (`box`) it is the box's width. |
-| onCurrencySelect | `(id) => void` | – | Makes each chip a button (to open the shop on that currency). |
+| onActivate | `(id) => void` | – | Makes each chip a button (to open the shop on that currency). |
 | labels | `Partial<CurrencyBarLabels>` | `the 2D strings` | Overrides any built-in string: label, add, amount, amountOfMax, gained, lost. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror; every chip takes `${id}-${currencyId}`. |
+| ref | `React.Ref<Group>` | – | The bar's root group. A SpatialLayer anchors to it. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a floating pill of frosted glass. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | box / lift | `SpatialBox / number` | – | Where the bar stands on a board, in design px, centred on the box; how far it stands off the face. `position` is then not read. |
@@ -47,7 +48,7 @@ A chip is as wide as its final amount: the count runs inside it, so the bar does
 
 Each animation is the rule's own shorthand read by `kitAnimation`: `gz-currency-rise` for the delta pill, `gz-currency-shake-a` and `-b` for the alert.
 
-On the SpatialA11yMirror the bar is a `role="group"` named "Wallet" (`labels.label`) and each chip in it is a status that says its amount and, once the changes have settled, what changed ("Coins up 50, now 1,300"); a chip with onCurrencySelect is a button, the + a button named "Get more Coins".
+On the SpatialA11yMirror the bar is a `role="group"` named "Wallet" (`labels.label`) and each chip in it is a status that says its amount and, once the changes have settled, what changed ("Coins up 50, now 1,300"); a chip with onActivate is a button, the + a button named "Get more Coins".
 
 Chips wrap and centre as the 2D bar's do: a horizontal row that would pass `maxWidth` (or the width of the `box` it stands in) begins a new line, the chips of a line are centred on it, and a vertical bar stacks them. With neither `maxWidth` nor `box` the row is one line.
 
@@ -106,7 +107,7 @@ export default function SpatialCurrencyBarDemo() {
           add(id, id === "energy" ? 10 : 100);
           setStatus(`Added to ${CURRENCIES[id]?.label ?? id}`);
         }}
-        onCurrencySelect={(id) => setStatus(`Opened the shop on ${CURRENCIES[id]?.label ?? id}`)}
+        onActivate={(id) => setStatus(`Opened the shop on ${CURRENCIES[id]?.label ?? id}`)}
         highlight={highlight}
         onHighlightEnd={() => setHighlight(null)}
       />
@@ -127,10 +128,11 @@ export default function SpatialCurrencyBarDemo() {
 // heaviest weight, and — for a capped currency — "/ max" and a thin bar under the amount. An amount that changes counts
 // to its new value on an ease-out cubic while a delta pill rises off the chip (the rule's gz-currency-rise); a chip
 // that is hit ("not enough coins") turns danger and shakes (gz-currency-shake). A chip is a button when the app gives
-// onCurrencySelect, and carries a green "+" button when it gives onAdd. Every length is read once from the rule in
+// onActivate, and carries a green "+" button when it gives onAdd. Every length is read once from the rule in
 // currency-bar-state.ts, in em of the bar's own font size. To assistive technology a chip is a status that says its
 // amount (a button, when it can be pressed), the "+" a button, and what changed is said once it has settled.
 import * as React from "react";
+import type { Group } from "three";
 import { DEFAULT_CURRENCIES, type Currency } from "@/components/ui/economy-core";
 import {
   CURRENCY_FONT,
@@ -160,6 +162,8 @@ import { useGoozzSpatialTheme } from "../theme";
 export type SpatialCurrencyBarProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. Every chip takes `${id}-${currencyId}`. */
   id?: string;
+  /** The bar's root group: what a floating layer (SpatialLayer) anchors to. */
+  ref?: React.Ref<Group>;
   /** How much of each currency the player has: `{ coin: 1250, gem: 40 }`. */
   wallet: Record<string, number>;
   /** Currency definitions by id (label, icon, color), as the 2D `Currency`. Default: the kit's coin and gem. */
@@ -188,7 +192,7 @@ export type SpatialCurrencyBarProps = {
    */
   maxWidth?: number;
   /** Makes each chip a button (e.g. to open the shop on that currency). Gets the currency id. */
-  onCurrencySelect?: (currencyId: string) => void;
+  onActivate?: (currencyId: string) => void;
   /** Overrides any built-in string (for translation). */
   labels?: Partial<CurrencyBarLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -271,6 +275,7 @@ function SelectableChip(props: ChipProps & { shown: number; deltas: CurrencyDelt
  */
 function SpatialCurrencyBar({
   id,
+  ref,
   wallet,
   currencies = DEFAULT_CURRENCIES,
   show,
@@ -283,7 +288,7 @@ function SpatialCurrencyBar({
   size = "md",
   orientation = "horizontal",
   maxWidth,
-  onCurrencySelect,
+  onActivate,
   labels: labelsProp,
   material,
   position = [0, 0, 0],
@@ -345,7 +350,7 @@ function SpatialCurrencyBar({
   const layouts = orientation === "vertical" ? inputs.map((input) => layoutChip({ ...input, stretch: flow.width })) : natural;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={barId}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={barId}>
       <SpatialGroupContext.Provider value={group}>
         {ids.map((key, i) => {
           const cell = flow.at[i];
@@ -364,7 +369,7 @@ function SpatialCurrencyBar({
               alert={alert?.id === key ? alert.n : null}
               canAdd={inputs[i].add}
               onAdd={onAdd}
-              onSelect={onCurrencySelect}
+              onSelect={onActivate}
               labels={labels}
               layout={layouts[i]}
               at={at}

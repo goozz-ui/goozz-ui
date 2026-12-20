@@ -25,10 +25,11 @@ import { SpatialClock, SpatialComboCounter, SpatialProvider } from "@goozz-ui/ui
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | count | `number` | – | The combo count. |
 | changedAt | `number` | – | Clock time in seconds the count last changed. Given, the pop is the picture's; not given, it is noticed live. |
 | label | `string` | `"COMBO"` | The word before the count. |
-| tone | `BadgeVariant \| (count) => BadgeVariant` | `primary from 3, else secondary` | Badge colour: a variant, or a function of the count. |
+| tone | `BadgeVariant \| "danger" \| (count) => BadgeVariant \| "danger"` | `primary from 3, else secondary` | Badge colour: a variant, or a function of the count. "danger" is the preferred spelling of destructive. |
 | showZero | `boolean` | `false` | Whether to show the badge at 0. By default it draws nothing. |
 | live | `boolean` | `false` | Announce each change to the mirror as a status. Live use only. |
 | box / lift | `SpatialBox / number` | – | Where the badge stands in the frame around it (design px), and how far it stands off the face under it. |
@@ -80,6 +81,8 @@ export default function SpatialComboCounterDemo() {
 // a raised badge that pops each time the count rises, from 40% to full size in a third of a second. It is a
 // SpatialBadge drawn at the font the combo rule gives it (1.1em of the root), its pop the counterScale of its clock.
 // It draws nothing at 0 unless `showZero`. A world piece: position, box, rotation, scale.
+import type * as React from "react";
+import type { Group } from "three";
 import type { BadgeVariant } from "../badge-state";
 import { counterScale } from "../moment-state";
 import type { GoozzSpatialMaterial } from "../material";
@@ -91,6 +94,8 @@ import { comboFontScale, comboTone } from "../scoreboard-state";
 import { SpatialBadge } from "./spatial-badge";
 
 export type SpatialComboCounterProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** The combo count. */
   count: number;
   /** Clock time in seconds the count last changed. Given, it is the picture's; not given, it is noticed live. */
@@ -98,7 +103,7 @@ export type SpatialComboCounterProps = {
   /** The word before the count. Default "COMBO". */
   label?: string;
   /** Badge colour: a variant, or a function of the count. Default: primary from 3 up, else secondary. */
-  tone?: BadgeVariant | ((count: number) => BadgeVariant);
+  tone?: BadgeVariant | "danger" | ((count: number) => BadgeVariant | "danger");
   /** Whether to show the badge at 0. Default false: it draws nothing at 0. */
   showZero?: boolean;
   /** Announce each change to screen readers as a polite live region. Live use only. Default false. */
@@ -113,7 +118,7 @@ export type SpatialComboCounterProps = {
   id?: string;
 };
 
-function SpatialComboCounter({ count, changedAt: changedAtProp, label = "COMBO", tone, showZero = false, live = false, box, lift, position, rotation, scale = 1, material, id }: SpatialComboCounterProps) {
+function SpatialComboCounter({ ref, count, changedAt: changedAtProp, label = "COMBO", tone, showZero = false, live = false, box, lift, position, rotation, scale = 1, material, id }: SpatialComboCounterProps) {
   const moment = useSpatialMoment();
   const { t, frame, reduced } = moment;
   const { tokens } = useGoozzSpatialTheme(material);
@@ -122,9 +127,10 @@ function SpatialComboCounter({ count, changedAt: changedAtProp, label = "COMBO",
   const text = `${label} ×${count}`;
   useSpatialNote(id ?? "combo-counter", live && !frame ? "status" : "text", text);
   if (count <= 0 && !showZero) return null;
-  const variant: BadgeVariant = typeof tone === "function" ? tone(count) : (tone ?? comboTone(count));
+  const picked = typeof tone === "function" ? tone(count) : (tone ?? comboTone(count));
+  const variant: BadgeVariant = picked === "danger" ? "destructive" : picked;
   const fontScale = comboFontScale(tokens.font.sizeMd, tokens.font.sizeSm);
-  return <SpatialBadge label={text} variant={variant} box={box} lift={lift} position={position} rotation={rotation} scale={scale * fontScale * pop} material={material} />;
+  return <SpatialBadge ref={ref} label={text} variant={variant} box={box} lift={lift} position={position} rotation={rotation} scale={scale * fontScale * pop} material={material} />;
 }
 
 export { SpatialComboCounter };

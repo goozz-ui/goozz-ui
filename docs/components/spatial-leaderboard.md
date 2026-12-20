@@ -20,7 +20,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@goozz-u
       periods={[{ id: "day", label: "Today" }, { id: "week", label: "Week" }]}
       period={period}
       onPeriodChange={setPeriod}
-      onSelect={(e) => inspect(e.id)}
+      onActivate={(e) => inspect(e.id)}
     />
   </Canvas>
   <SpatialA11yMirror />
@@ -39,18 +39,19 @@ import { SpatialProvider, SpatialA11yMirror, SpatialLeaderboard } from "@goozz-u
 | formatScore | `(score) => string` | `12,450` | Turns a score into its text. |
 | loading / skeletonRows | `boolean / number` | `false / 5` | Shows skeleton rows after the entries while they load. |
 | hasMore / onLoadMore | `boolean / () => void` | – | The load-more button and what it does. |
-| onSelect | `(entry) => void` | – | Makes the rows and the podium steps buttons. |
+| onActivate | `(entry) => void` | – | Makes the rows and the podium steps buttons. |
 | podium | `boolean` | `true` | Show the top three on a podium. |
 | title | `string` | – | The header above the board. |
 | labels | `Partial<LeaderboardLabels>` | `the 2D strings` | Overrides any built-in string: board, periods, you, loadMore, empty, row, up, down, same, loading. |
 | id / material | `string / "plastic" \| "glass"` | `auto / inherits` | Stable id for SpatialA11yMirror; plastic or Liquid Glass. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | position / rotation / scale / box / lift | `` | – | Placement, as every Spatial piece: in metres, or centred on a box of a board in design px. |
 
 The board is 360 design px wide and the podium steps are 150 px tall, the avatars 36 and 44 px: layout choices of the kit's demo, not rule values. The rank change is a glyph and its number (▲3, ▼2, –), spoken as "up 3", "down 2" or "no change".
 
 Not carried: the pinned row of a player who is out of the view (a `currentPlayer` that is not in `entries`), the scroll window of `maxHeight`, the arrow keys between the period tabs, and the rule's glass and hover depths of the rows.
 
-On the SpatialA11yMirror the rows are a `list` named "Leaderboard" of listitems, each named "1, Ada, 12,450"; a row is a button when the board has `onSelect`.
+On the SpatialA11yMirror the rows are a `list` named "Leaderboard" of listitems, each named "1, Ada, 12,450"; a row is a button when the board has `onActivate`.
 
 ### Example
 
@@ -95,7 +96,7 @@ export default function SpatialLeaderboardDemo() {
         onPeriodChange={(p) => { setPeriod(p); setStatus(`Showing ${p === "day" ? "today" : p === "week" ? "the week" : "all time"}`); }}
         hasMore={!more}
         onLoadMore={() => { setMore(true); setStatus("Loaded two more places"); }}
-        onSelect={(e) => setStatus(`Selected ${e.name}, rank ${e.rank}`)}
+        onActivate={(e) => setStatus(`Selected ${e.name}, rank ${e.rank}`)}
       />
       </MeasuredBoard>
     </SpatialDemoFrame>
@@ -110,10 +111,11 @@ export default function SpatialLeaderboardDemo() {
 // src/components/ui/leaderboard.tsx): a podium for the first three (second, first, third from left to right), the rows
 // for the rest, each with its rank, its avatar or initial, its name and subtitle, its rank change and its score, period
 // tabs over it, skeleton rows while it loads, and a load-more button. A row, and a podium step, is a button when the app
-// gives `onSelect`. The board is a list of rows on the mirror, each row a listitem, and the period tabs a tab list.
+// gives `onActivate`. The board is a list of rows on the mirror, each row a listitem, and the period tabs a tab list.
 // Not carried: the pinned row of the player who is out of view (the player's own row is a row of the list), the scroll
 // window of `maxHeight`, and the arrow keys between the periods (the mirror's Tab and Enter move through them).
 import * as React from "react";
+import type { Group } from "three";
 import { BUTTON } from "../button-state";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
 import { SpatialIcon } from "../icon";
@@ -146,6 +148,8 @@ export type SpatialLeaderboardEntry<T = unknown> = {
 export type SpatialLeaderboardProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The component's root group. A SpatialLayer anchors to it. */
+  ref?: React.Ref<Group>;
   /** The places, with `rank` set. Order does not matter. */
   entries: SpatialLeaderboardEntry<T>[];
   /** The player's id: their row is marked "You". */
@@ -166,7 +170,7 @@ export type SpatialLeaderboardProps<T = unknown> = {
   hasMore?: boolean;
   onLoadMore?: () => void;
   /** Makes rows and the podium steps buttons. Called with the entry that was pressed. */
-  onSelect?: (entry: SpatialLeaderboardEntry<T>) => void;
+  onActivate?: (entry: SpatialLeaderboardEntry<T>) => void;
   /** Show the top three on a podium. Default true. */
   podium?: boolean;
   /** Header text. */
@@ -203,6 +207,7 @@ function Note({ id, text }: { id: string; text: string }) {
 /** The board: period tabs, the podium, the rows, the skeleton and load more. */
 function SpatialLeaderboard<T = unknown>({
   id,
+  ref,
   entries,
   currentPlayerId,
   periods,
@@ -214,7 +219,7 @@ function SpatialLeaderboard<T = unknown>({
   skeletonRows = 5,
   hasMore,
   onLoadMore,
-  onSelect,
+  onActivate,
   podium = true,
   title,
   labels: labelsProp,
@@ -255,10 +260,10 @@ function SpatialLeaderboard<T = unknown>({
   const yPodium = yTabs + (tabsH ? tabsH + pad : 0);
   const yRows = yPodium + podiumH + (podiumH && rest.length ? BOARD.gap * 2 : 0);
   const stepW = (width - 2 * BOARD.gap) / 3;
-  const sel = (e: SpatialLeaderboardEntry<T>) => () => onSelect?.(e);
+  const sel = (e: SpatialLeaderboardEntry<T>) => () => onActivate?.(e);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialSurface size={[width * px(1), total * px(1)]} finish="none" relief="flat" border={0} band={0} name={boardId} userData={{ spatialLabel: L.board }}>
         {title != null && <SpatialText variant="title" align="center" box={{ x: 0, y: 0, width, height: titleH }}>{title}</SpatialText>}
         {periods && periods.length > 0 && (
@@ -272,7 +277,7 @@ function SpatialLeaderboard<T = unknown>({
               const x = i * (stepW + BOARD.gap);
               const mine = e.id === currentPlayerId;
               return (
-                <StepAt key={e.id} id={`${boardId}-step-${e.id}`} label={rowText({ rank: e.rank, name: e.name }, formatScore(e.score), L)} box={{ x, y: yPodium, width: stepW, height: stepH }} e={e} mine={mine} you={L.you} format={formatScore} onSelect={onSelect ? sel(e) : undefined} />
+                <StepAt key={e.id} id={`${boardId}-step-${e.id}`} label={rowText({ rank: e.rank, name: e.name }, formatScore(e.score), L)} box={{ x, y: yPodium, width: stepW, height: stepH }} e={e} mine={mine} you={L.you} format={formatScore} onActivate={onActivate ? sel(e) : undefined} />
               );
             })}
           </SpatialGroupContext.Provider>
@@ -282,7 +287,7 @@ function SpatialLeaderboard<T = unknown>({
             <SpatialScroller box={{ x: 0, y: yRows, width, height: rowsH }} scrollable={false}>
               <SpatialList items={rest} itemSize={rowH + BOARD.gap} itemAcross={width} keyOf={(e) => e.id}>
                 {(e, _index, rowBox) => (
-                  <RowAt id={`${boardId}-row-${e.id}`} e={e} mine={e.id === currentPlayerId} you={L.you} format={formatScore} box={{ x: 0, y: rowBox.y, width: rowBox.width, height: rowBox.height }} onSelect={onSelect ? sel(e) : undefined} labels={L} />
+                  <RowAt id={`${boardId}-row-${e.id}`} e={e} mine={e.id === currentPlayerId} you={L.you} format={formatScore} box={{ x: 0, y: rowBox.y, width: rowBox.width, height: rowBox.height }} onActivate={onActivate ? sel(e) : undefined} labels={L} />
                 )}
               </SpatialList>
             </SpatialScroller>
@@ -314,10 +319,10 @@ function TabsRow({ id, periods, active, onChoose, label, box, material }: { id: 
 }
 
 /** One podium step at its box of the board. */
-function StepAt<T>({ id, label: _label, box, e, mine, you, format, onSelect }: { id: string; label: string; box: SpatialBox; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; onSelect?: () => void }) {
+function StepAt<T>({ id, label: _label, box, e, mine, you, format, onActivate }: { id: string; label: string; box: SpatialBox; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; onActivate?: () => void }) {
   const frame = useSpatialFrame();
   const item = useSpatialGroup(`${id}-item`, rowText({ rank: e.rank, name: e.name }, format(e.score), LEADERBOARD_LABELS), "listitem");
-  const control = useSpatialControl({ id: `${id}-press`, label: e.name, onPress: onSelect ?? (() => undefined) });
+  const control = useSpatialControl({ id: `${id}-press`, label: e.name, onPress: onActivate ?? (() => undefined) });
   if (!frame) return null;
   const { px, tokens } = useGoozzSpatialTheme();
   return (
@@ -335,16 +340,16 @@ function StepAt<T>({ id, label: _label, box, e, mine, you, format, onSelect }: {
 }
 
 /** One row at its box of the list's frame, as a listitem with its control. */
-function RowAt<T>({ id, e, mine, you, format, box, onSelect, labels }: { id: string; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; box: SpatialBox; onSelect?: () => void; labels: LeaderboardSpatialLabels }) {
+function RowAt<T>({ id, e, mine, you, format, box, onActivate, labels }: { id: string; e: SpatialLeaderboardEntry<T>; mine: boolean; you: string; format: (n: number) => string; box: SpatialBox; onActivate?: () => void; labels: LeaderboardSpatialLabels }) {
   const { width, height } = box;
   const frame = useSpatialFrame();
   const item = useSpatialGroup(`${id}-item`, rowText({ rank: e.rank, name: e.name }, format(e.score), labels), "listitem");
-  const control = useSpatialControl({ id: `${id}-press`, label: rowText({ rank: e.rank, name: e.name }, format(e.score), labels), onPress: onSelect ?? (() => undefined) });
+  const control = useSpatialControl({ id: `${id}-press`, label: rowText({ rank: e.rank, name: e.name }, format(e.score), labels), onPress: onActivate ?? (() => undefined) });
   if (!frame) return null;
   return (
     <SpatialGroupContext.Provider value={item}>
       <group position={frame.place(box)}>
-        <RowFaceFrame id={id} label={rowText({ rank: e.rank, name: e.name }, format(e.score), labels)} e={e} mine={mine} you={you} format={format} width={width} height={height} labels={labels} handlers={onSelect ? control.pointerHandlers : undefined} focus={control.state.focused} />
+        <RowFaceFrame id={id} label={rowText({ rank: e.rank, name: e.name }, format(e.score), labels)} e={e} mine={mine} you={you} format={format} width={width} height={height} labels={labels} handlers={onActivate ? control.pointerHandlers : undefined} focus={control.state.focused} />
       </group>
     </SpatialGroupContext.Provider>
   );

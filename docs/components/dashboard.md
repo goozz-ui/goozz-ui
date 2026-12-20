@@ -22,9 +22,9 @@ import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboardin
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | MetricCard | `label, value, art?, children?` | – | Display a value with optional decorative artwork and supporting details. |
-| Chart · data | `{ label: string, value: number }[]` | – | Finite values share a zero baseline. Supply label, optional formatValue and empty content. |
-| NotificationCenter · items | `{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]` | – | Provide a section label. Translate unreadLabel and empty as needed. |
-| Onboarding · steps | `{ title: string, content: ReactNode }[]` | – | Provide onFinish and optional backLabel, nextLabel and finishLabel. No steps renders nothing. |
+| Chart · data | `{ label: string, value: number }[]` | – | Finite values share a zero baseline. Supply label, optional formatValue and emptyText. |
+| NotificationCenter · items | `{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]` | – | Provide a section label. Translate with labels.unread and emptyText. |
+| Onboarding · steps | `{ title: string, content: ReactNode }[]` | – | Provide onFinish. labels sets back, next and finish; step, defaultStep and onStepChange control the shown step. No steps renders nothing. |
 
 EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry.
 
@@ -144,6 +144,7 @@ export default function Harvest() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { useControllable } from "@/lib/controllable";
 
 export function Dashboard({
   className,
@@ -201,13 +202,13 @@ export type ChartProps = {
   label: string;
   data: readonly { label: string; value: number }[];
   formatValue?: (n: number) => string;
-  empty?: React.ReactNode;
+  emptyText?: React.ReactNode;
 };
 export function Chart({
   label,
   data,
   formatValue = String,
-  empty = "No data",
+  emptyText = "No data",
 }: ChartProps) {
   const values = data.filter((d) => Number.isFinite(d.value));
   const high = values.reduce((max, d) => Math.max(max, d.value), 0);
@@ -237,11 +238,16 @@ export function Chart({
           ))}
         </ul>
       ) : (
-        <EmptyState>{empty}</EmptyState>
+        <EmptyState>{emptyText}</EmptyState>
       )}
     </figure>
   );
 }
+export type NotificationCenterLabels = {
+  /** Accessible name of the unread marker. Default "Unread". */
+  unread: string;
+};
+export const DEFAULT_NOTIFICATION_CENTER_LABELS: NotificationCenterLabels = { unread: "Unread" };
 export type NotificationCenterProps = {
   label: string;
   items: readonly {
@@ -250,15 +256,16 @@ export type NotificationCenterProps = {
     unread?: boolean;
     action?: React.ReactNode;
   }[];
-  empty?: React.ReactNode;
-  unreadLabel?: string;
+  emptyText?: React.ReactNode;
+  labels?: Partial<NotificationCenterLabels>;
 };
 export function NotificationCenter({
   label,
   items,
-  empty = "All caught up",
-  unreadLabel = "Unread",
+  emptyText = "All caught up",
+  labels,
 }: NotificationCenterProps) {
+  const L = { ...DEFAULT_NOTIFICATION_CENTER_LABELS, ...labels };
   return (
     <section
       aria-label={label}
@@ -270,33 +277,44 @@ export function NotificationCenter({
         <ul>
           {items.map((item) => (
             <li key={item.id}>
-              {item.unread && <span role="img" aria-label={unreadLabel} />}
+              {item.unread && <span role="img" aria-label={L.unread} />}
               <div>{item.content}</div>
               {item.action}
             </li>
           ))}
         </ul>
       ) : (
-        <EmptyState>{empty}</EmptyState>
+        <EmptyState>{emptyText}</EmptyState>
       )}
     </section>
   );
 }
+export type OnboardingLabels = {
+  /** Default "Back", "Next" and "Finish". */
+  back: string;
+  next: string;
+  finish: string;
+};
+export const DEFAULT_ONBOARDING_LABELS: OnboardingLabels = { back: "Back", next: "Next", finish: "Finish" };
 export type OnboardingProps = {
   steps: readonly { title: string; content: React.ReactNode }[];
   onFinish: () => void;
-  backLabel?: string;
-  nextLabel?: string;
-  finishLabel?: string;
+  labels?: Partial<OnboardingLabels>;
+  /** 0-based index of the shown step, controlled. */
+  step?: number;
+  defaultStep?: number;
+  onStepChange?: (step: number) => void;
 };
 export function Onboarding({
   steps,
   onFinish,
-  backLabel = "Back",
-  nextLabel = "Next",
-  finishLabel = "Finish",
+  labels,
+  step: stepProp,
+  defaultStep = 0,
+  onStepChange,
 }: OnboardingProps) {
-  const [index, set] = React.useState(0);
+  const L = { ...DEFAULT_ONBOARDING_LABELS, ...labels };
+  const [index, set] = useControllable<number>(stepProp, defaultStep, onStepChange);
   if (!steps.length) return null;
   const i = Math.min(index, steps.length - 1),
     step = steps[i];
@@ -316,14 +334,14 @@ export function Onboarding({
           disabled={!i}
           onClick={() => set(i - 1)}
         >
-          {backLabel}
+          {L.back}
         </Button>
         <Button
           type="button"
           size="sm"
           onClick={() => (i + 1 === steps.length ? onFinish() : set(i + 1))}
         >
-          {i + 1 === steps.length ? finishLabel : nextLabel}
+          {i + 1 === steps.length ? L.finish : L.next}
         </Button>
       </div>
     </section>
@@ -331,4 +349,4 @@ export function Onboarding({
 }
 ```
 
-npm: `import { Dashboard, MetricCard, EmptyState, Chart, NotificationCenter, Onboarding } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { Dashboard, MetricCard, EmptyState, Chart, DEFAULT_NOTIFICATION_CENTER_LABELS, NotificationCenter, DEFAULT_ONBOARDING_LABELS, Onboarding } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

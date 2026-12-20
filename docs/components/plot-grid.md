@@ -97,13 +97,13 @@ export default function Demo() {
       <div className="grid min-w-0 gap-4">
         <div className="max-w-[340px]">
           <Inventory
-            label="Tool hotbar"
+            aria-label="Tool hotbar"
             items={slots}
             onItemsChange={setSlots}
             slots={5}
             columns={5}
             slotSize={56}
-            selected={pick}
+            selectedIndex={pick}
             onSelect={(_, i) => setPick(i)}
             tooltip={false}
           />

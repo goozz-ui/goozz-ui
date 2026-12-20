@@ -317,7 +317,7 @@ function PumpStationInner({
         series={series}
         pending={testing}
         thresholds={[{ value: 8.5, label: "Max 8.5 bar", tone: "danger" }]}
-        onSelectSeries={handleSelectValve}
+        onSelect={handleSelectValve}
       />
     </div>
   );

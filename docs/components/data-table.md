@@ -19,7 +19,7 @@ const columns: ColumnDef<Plot>[] = [
 ]
 
 <DataTable
-  label="Plots"
+  aria-label="Plots"
   columns={columns}
   data={plots}
   pin={{ left: ["id"], right: ["actions"] }}
@@ -34,14 +34,18 @@ const columns: ColumnDef<Plot>[] = [
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| label | `string` | – | Accessible name of the table; also used in the search label. |
+| aria-label | `string` | – | Accessible name of the table, e.g. "Plots". |
+| labels | `Partial<DataTableLabels>` | `{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }` | Visible text: searchPlaceholder for the search field, error for the error state. |
 | columns / data | `ColumnDef<T>[] / T[]` | – | TanStack Table v8 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
 | pin | `{ left?: string[]; right?: string[] }` | – | Columns frozen to the edges (ID/name left, actions right). The middle scrolls. |
 | facets | `{ column; title; options? }[]` | – | One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`. |
 | bulkActions | `(rows, clear) => ReactNode` | – | Turns on selection; shown in a bar inside the board when rows are selected. |
 | onRowClick | `(row: T) => void` | – | Opens the item. Clicks on controls inside the row are ignored; Enter works too. |
 | urlKey | `string` | – | Mirror search, sort, filters, page and size in the query string under this prefix. |
-| status | `"ready" \| "loading" \| "error"` | `"ready"` | With `errorText`, `lastGood` and `onRetry` for errors; `empty` replaces the empty message. |
+| status | `"ready" \| "loading" \| "error"` | `"ready"` | With `labels.error`, `lastGood` and `onRetry` for errors; `emptyText` replaces the empty message. |
+| sorting / defaultSorting / onSortingChange | `SortingState / SortingState / (sorting) => void` | `[]` | Sort state. Controlled when sorting is given; defaultSorting is the start, and the URL value wins over it. |
+| rowSelection / defaultRowSelection / onRowSelectionChange | `RowSelectionState / RowSelectionState / (selection) => void` | `{}` | Selected rows by getRowId. Controlled when rowSelection is given. |
+| pagination / defaultPagination / onPaginationChange | `PaginationState / PaginationState / (pagination) => void` | `first page` | Page and page size. Controlled when pagination is given; the URL value wins over defaultPagination. |
 | pageSizes | `number[]` | `[10, 20, 50]` | Choices in Rows per page; the first is the default. |
 | resizable | `boolean` | `false` | Show keyboard-accessible column width controls and a reset action. Set size and minSize on each column to fit its contents. |
 | virtualRowHeight | `number` | – | Window a large page of fixed-height, read-only rows. Use 52px or more for default cells and numeric maxHeight. Avoid focusable content and wrapping. Selection and clickable rows disable windowing. Keep small page sizes available for assistive technology. |
@@ -157,15 +161,15 @@ export default function DataTableDemo() {
 
   return (
     <DataTable
-      label="Plots"
+      aria-label="Plots"
       className="w-full"
       columns={columns}
       data={plots}
       getRowId={(p) => p.id}
       pin={{ left: ["id", "name"], right: ["actions"] }}
       facets={[{ column: "status", title: "Status" }, { column: "crop", title: "Crop" }, { column: "owner", title: "Owner" }]}
-      searchPlaceholder="Search plots, crops, owners…"
-      initialSort={[{ id: "yield", desc: true }]}
+      labels={{ searchPlaceholder: "Search plots, crops, owners…" }}
+      defaultSorting={[{ id: "yield", desc: true }]}
       urlKey="plots"
       onRowClick={setOpen}
       bulkActions={(rows, clear) => (
@@ -189,6 +193,7 @@ import {
   type ColumnDef,
   type ColumnFiltersState,
   type FilterFn,
+  type PaginationState,
   type Row,
   type RowSelectionState,
   type SortingState,
@@ -202,6 +207,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { useControllable } from "@/lib/controllable";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
@@ -246,16 +252,27 @@ export type DataTableFacet = {
 export const facetFilter: FilterFn<unknown> = (row, id, value: string[]) =>
   !value?.length || value.includes(String(row.getValue(id)));
 
+export type DataTableLabels = {
+  searchPlaceholder: string;
+  error: string;
+};
+
+export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
+  searchPlaceholder: "Search…",
+  error: "Couldn’t load this list.",
+};
+
 type DataTableProps<T> = {
   /** Accessible name of the table, e.g. "Plots". */
-  label: string;
+  "aria-label": string;
   columns: ColumnDef<T, any>[];
   data: T[];
   getRowId?: (row: T, index: number) => string;
   /** Column ids frozen to the left and right edges. The selection column is added to the left automatically. */
   pin?: { left?: string[]; right?: string[] };
   facets?: DataTableFacet[];
-  searchPlaceholder?: string;
+  /** Visible text: `searchPlaceholder` (the search field), `error` (the error state). */
+  labels?: Partial<DataTableLabels>;
   /** Turns on row selection; renders bulk actions for the selected rows. */
   bulkActions?: (rows: T[], clear: () => void) => React.ReactNode;
   enableSelection?: boolean;
@@ -263,16 +280,28 @@ type DataTableProps<T> = {
   onRowClick?: (row: T) => void;
   /** Mirror sort, search, filters, page and page size in the URL query, prefixed with this key. */
   urlKey?: string;
-  initialSort?: SortingState;
+  /** Sort when the table arrives; the URL value wins over it. */
+  defaultSorting?: SortingState;
+  /** Controlled sort: pass the state and update it in `onSortingChange`. */
+  sorting?: SortingState;
+  onSortingChange?: (sorting: SortingState) => void;
+  /** Initially selected rows (by `getRowId`); uncontrolled unless `rowSelection` is given. */
+  defaultRowSelection?: RowSelectionState;
+  rowSelection?: RowSelectionState;
+  onRowSelectionChange?: (selection: RowSelectionState) => void;
   pageSizes?: number[];
+  /** Initial page; the URL value wins over it. Default: the first page of `pageSizes`. */
+  defaultPagination?: PaginationState;
+  /** Controlled page and page size: pass the state and update it in `onPaginationChange`. */
+  pagination?: PaginationState;
+  onPaginationChange?: (pagination: PaginationState) => void;
   /** "loading" draws bars at real size; "error" shows the error inside the frame. */
   status?: "ready" | "loading" | "error";
-  errorText?: string;
   /** When the data was last good, shown with an error, e.g. "10:42". */
   lastGood?: string;
   onRetry?: () => void;
   /** Replaces the default empty message. */
-  empty?: React.ReactNode;
+  emptyText?: React.ReactNode;
   /** Extra controls at the right end of the toolbar. */
   toolbarEnd?: React.ReactNode;
   /** Height of the scrolling body; the header sticks inside it. */
@@ -283,6 +312,7 @@ type DataTableProps<T> = {
   resizable?: boolean;
   className?: string;
 };
+export type { DataTableProps };
 
 /* ---------- URL state ---------- */
 
@@ -431,37 +461,49 @@ const isInteractive = (el: EventTarget | null) =>
 /* ---------- The table ---------- */
 
 export function DataTable<T>({
-  label,
+  "aria-label": label,
   columns: userColumns,
   data,
   getRowId,
   pin,
   facets = [],
-  searchPlaceholder = "Search…",
+  labels: labelsProp,
   bulkActions,
   enableSelection = !!bulkActions,
   onRowClick,
   urlKey,
-  initialSort = [],
+  defaultSorting = [],
+  sorting: sortingProp,
+  onSortingChange,
+  defaultRowSelection = {},
+  rowSelection: rowSelectionProp,
+  onRowSelectionChange,
   pageSizes = [10, 20, 50],
+  defaultPagination = { pageIndex: 0, pageSize: pageSizes[0] },
+  pagination: paginationProp,
+  onPaginationChange,
   status = "ready",
-  errorText = "Couldn’t load this list.",
   lastGood,
   onRetry,
-  empty,
+  emptyText,
   toolbarEnd,
   maxHeight = 560,
   virtualRowHeight,
   resizable = false,
   className,
 }: DataTableProps<T>) {
+  const { searchPlaceholder, error: errorText } = { ...DEFAULT_DATA_TABLE_LABELS, ...labelsProp };
   const fromUrl = React.useMemo(() => readUrl(urlKey), [urlKey]);
-  const [sorting, setSorting] = React.useState<SortingState>(fromUrl.sorting ?? initialSort);
+  const [sorting, setSortingValue] = useControllable<SortingState>(sortingProp, fromUrl.sorting ?? defaultSorting, onSortingChange);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(fromUrl.filters ?? []);
   const [globalFilter, setGlobalFilter] = React.useState(fromUrl.q ?? "");
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
-  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
-  const [pagination, setPagination] = React.useState({ pageIndex: fromUrl.page ?? 0, pageSize: fromUrl.size ?? pageSizes[0] });
+  const [rowSelection, setRowSelectionValue] = useControllable<RowSelectionState>(rowSelectionProp, defaultRowSelection, onRowSelectionChange);
+  const [pagination, setPaginationValue] = useControllable<PaginationState>(
+    paginationProp,
+    { pageIndex: fromUrl.page ?? defaultPagination.pageIndex, pageSize: fromUrl.size ?? defaultPagination.pageSize },
+    onPaginationChange,
+  );
 
   // On narrow boards (phones) only the first left pin and the right pins stay frozen,
   // so the middle always has room to scroll.
@@ -511,12 +553,12 @@ export function DataTable<T>({
       columnPinning: { left: leftPins, right: pin?.right ?? [] },
     },
     enableRowSelection: enableSelection,
-    onSortingChange: setSorting,
-    onColumnFiltersChange: (u) => { setColumnFilters(u); setPagination((p) => ({ ...p, pageIndex: 0 })); },
-    onGlobalFilterChange: (u) => { setGlobalFilter(u); setPagination((p) => ({ ...p, pageIndex: 0 })); },
+    onSortingChange: (u) => setSortingValue(typeof u === "function" ? u(sorting) : u),
+    onColumnFiltersChange: (u) => { setColumnFilters(u); setPaginationValue({ ...pagination, pageIndex: 0 }); },
+    onGlobalFilterChange: (u) => { setGlobalFilter(u); setPaginationValue({ ...pagination, pageIndex: 0 }); },
     onColumnVisibilityChange: setColumnVisibility,
-    onRowSelectionChange: setRowSelection,
-    onPaginationChange: setPagination,
+    onRowSelectionChange: (u) => setRowSelectionValue(typeof u === "function" ? u(rowSelection) : u),
+    onPaginationChange: (u) => setPaginationValue(typeof u === "function" ? u(pagination) : u),
     globalFilterFn: "includesString",
     autoResetPageIndex: false,
     getCoreRowModel: getCoreRowModel(),
@@ -534,8 +576,8 @@ export function DataTable<T>({
   // keep the page in range when filters shrink the list
   const pageCount = Math.max(1, table.getPageCount());
   React.useEffect(() => {
-    if (pagination.pageIndex > pageCount - 1) setPagination((p) => ({ ...p, pageIndex: pageCount - 1 }));
-  }, [pageCount, pagination.pageIndex]);
+    if (pagination.pageIndex > pageCount - 1) setPaginationValue({ ...pagination, pageIndex: pageCount - 1 });
+  }, [pageCount, pagination]);
 
   const filtered = table.getFilteredRowModel().rows.length;
   const selected = table.getFilteredSelectedRowModel().rows.map((r) => r.original);
@@ -612,7 +654,7 @@ export function DataTable<T>({
         <tr className="gz-table__row">
           <td className="gz-table__cell" colSpan={visibleColumns}>
             <div className="gz-dt__state">
-              {empty ?? (
+              {emptyText ?? (
                 <>
                   <span>{isFiltered ? "Nothing matches these filters." : "Nothing here yet."}</span>
                   {isFiltered && <IconAction label="Reset filters" variant="outline" onClick={reset}><RefreshGlyph /></IconAction>}
@@ -763,6 +805,6 @@ export function DataTable<T>({
 }
 ```
 
-npm: `import { facetFilter, IconAction, DataTableColumnHeader, DataTable } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { facetFilter, DEFAULT_DATA_TABLE_LABELS, IconAction, DataTableColumnHeader, DataTable } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { DataTableColumnMeta, DataTableFacet } from "@goozz-ui/ui"`

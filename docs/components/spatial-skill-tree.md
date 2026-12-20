@@ -40,7 +40,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@goozz-ui/
 | level | `number` | `undefined` | The player's level, for requiresLevel. |
 | allowRefund | `boolean` | `false` | Shows Refund in the details, blocked while another learned node needs the node. |
 | onReset | `() => void \| boolean` | – | Shows Reset all (disabled with nothing learned). Returning false keeps the ranks. |
-| selected / defaultSelected | `string \| null` | `null` | The chosen node. selected is controlled. |
+| selectedId / defaultSelectedId | `string \| null` | `null` | The chosen node. selectedId is controlled. |
 | onSelect | `(node \| null) => void` | – | Called when the chosen node changes; null when the details close. |
 | cellSize | `number` | `88` | Design px between grid cells at zoom 1. |
 | height | `number` | `480` | Height of the stage, in design px. |
@@ -54,6 +54,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialSkillTree } from "@goozz-ui/
 | id | `string` | `auto` | Stable id for SpatialA11yMirror. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Carried: the grid and the node kinds (round, rounded and diamond faces, drawn with the rule's proportions), the lines lit by their prerequisite (a dashed line for requiresAny is not drawn dashed yet), the rank badge, the learnable and maxed rings, the rank rules and reachability of skill-tree-state.ts (the 2D functions, word for word), Learn and Rank up with their cost, Refund, Reset all, the points, the branches, the details (name, meta, rank, what it does, now and next, cost, what it needs), and the keys of the nodes: the arrows walk, Enter learns, Escape drops the choice.
 
@@ -124,7 +125,7 @@ export default function SpatialSkillTreeDemo() {
             setRanks({});
             setStatus("Reset all skills.");
           }}
-          selected={selected}
+          selectedId={selected}
           onSelect={(node) => {
             setSelected(node?.id ?? null);
             if (node) setStatus(`Selected: ${node.name}.`);
@@ -883,9 +884,9 @@ export type SpatialSkillTreeProps<T = unknown> = {
   /** Shows a "Reset all" button (disabled with nothing learned). In uncontrolled mode the ranks are cleared too, unless this returns false. */
   onReset?: () => void | boolean;
   /** Selected node id (controlled); null for none. */
-  selected?: string | null;
-  /** Initially selected id when uncontrolled. Default none. */
-  defaultSelected?: string | null;
+  selectedId?: string | null;
+  /** Initially selected id when uncontrolled. Default null (none). */
+  defaultSelectedId?: string | null;
   /** Called when the selection changes; null when the details close. */
   onSelect?: (node: SpatialSkillNode<T> | null) => void;
   /** Design px between grid cells at zoom 1. Default 88. */
@@ -910,6 +911,8 @@ export type SpatialSkillTreeProps<T = unknown> = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  /** The tree's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
 /**
@@ -928,8 +931,8 @@ function SpatialSkillTree<T = unknown>({
   level,
   allowRefund = false,
   onReset,
-  selected: selectedProp,
-  defaultSelected = null,
+  selectedId: selectedProp,
+  defaultSelectedId = null,
   onSelect,
   cellSize = SKILL_TREE.cell,
   height = SKILL_TREE.height,
@@ -942,6 +945,7 @@ function SpatialSkillTree<T = unknown>({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  ref,
 }: SpatialSkillTreeProps<T>) {
   const L: Labels = { ...LABELS, ...labelsProp };
   const groupId = id ?? `spatial-skill-tree-${React.useId()}`;
@@ -949,7 +953,7 @@ function SpatialSkillTree<T = unknown>({
   const [innerRanks, setInnerRanks] = React.useState<Record<string, number>>(defaultRanks ?? {});
   const ranksControlled = ranksProp !== undefined;
   const ranks = ranksProp ?? innerRanks;
-  const [innerSel, setInnerSel] = React.useState<string | null>(defaultSelected);
+  const [innerSel, setInnerSel] = React.useState<string | null>(defaultSelectedId);
   const selectedControlled = selectedProp !== undefined;
   const selId = selectedProp !== undefined ? selectedProp : innerSel;
   const [view, setView] = React.useState<View>({ pan: { x: 0, y: 0 }, zoom: 1 });
@@ -1054,7 +1058,7 @@ function SpatialSkillTree<T = unknown>({
   const totalHeight = bodyTop + stageH + (detailsBelow ? GAP + NARROW_DETAILS : 0);
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: label }}>
       <SpatialSurface size={[width * px(1), totalHeight * px(1)]} finish="none" relief="flat" depth={0} band={0} animate={false} hitPadding={0} material={material} name={`${groupId}-board`}>
         <SpatialGroupContext.Provider value={group}>
           <SkillBar

@@ -64,12 +64,13 @@ const phone = useGameShellMobile()
 | GameShellHud compact | `boolean` | `false` | One row that never wraps: small gaps, safe-area padding, the top-left inset kept free; what does not fit scrolls sideways. |
 | GameShellHud docked | `boolean` | `false` | With position "top" or "bottom": the HUD takes its own row above or below the stage instead of floating over it, so it never covers a target. |
 | GameShellMenu | `{ title?, merge?, order?, open?, defaultOpen?, onOpenChange? }` | – | The "⋯" pause / overflow menu: a modal dialog in the layer stack, a bottom sheet on phones and a card under the button on wider screens. Escape or the backdrop closes it and focus returns to the button. In a GameShell nested in another that shows a menu, its entries join that menu (under `title`) and no second button is drawn; `merge={false}` keeps it separate. |
-| GameShellMenuItem | `{ icon?, detail?, pressed?, closeOnSelect?, asChild?, tone? }` | – | A 48 px row of the menu. `pressed` makes it a toggle (aria-pressed; toggles keep the menu open); `asChild` renders a router link as the item; `detail` is the trailing state or count. |
+| GameShellMenuItem | `{ icon?, detail?, pressed?, closeOnSelect?, asChild?, variant? }` | – | A 48 px row of the menu. `pressed` makes it a toggle (aria-pressed; toggles keep the menu open); `asChild` renders a router link as the item; `detail` is the trailing state or count; `variant="destructive"` draws it in the danger colour. |
 | GameShellMenuLabel | `div props` | – | A small heading between groups of menu items. |
 | GameShellActionBar | `div props` | – | The thumb zone: a row docked under the stage, bottom safe area kept clear, for the primary action and its picker. |
 | GameShellStrip | `div props` | – | A one-line picker that scrolls sideways instead of wrapping (wrap a ToggleGroup or buttons). |
 | useGameShellMobile(breakpoint?) | `hook` | `768` | Whether the viewport is under the breakpoint, to pick the phone layout before the shell renders (false on the server). |
 | labels.menu | `string` | `"Game menu"` | Accessible name of the ⋯ button and the menu's heading when no title is given. |
+| GameShellPanel / GameShellOverlay open | `boolean / boolean / (open) => void` | `undefined / false` | Controlled when `open` is set, like Dialog; otherwise the layer keeps its own state from `defaultOpen`. |
 | GameShellPanel side / backdrop | `"left" \| "right" / "auto" \| "always" \| "never"` | `"right" / "auto"` | "auto" docks non-blockingly on desktop so you can still interact with the stage, and adds a tap-to-close backdrop on mobile. |
 | GameShellOverlay size | `"sm" \| "md" \| "lg"` | `"md"` | Modal layer that always stacks above open panels; Escape closes only the top layer. |
 | useGameShell() | `hook` | – | Returns { layers, topLayerId, isMobile, closeTop, focusStage } for HUD indicators or custom actions. |
@@ -284,6 +285,7 @@ const layers0 = (bag: boolean, item: unknown) => bag || !!item;
 import * as React from "react";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
 import { CloseGlyph } from "./glyphs";
 import { Button } from "./button";
 import { useOptionalGoozzSound } from "./sound";
@@ -375,10 +377,11 @@ function useViewportMobile(breakpoint: number): boolean {
 }
 
 export type GameShellProps = React.ComponentProps<"div"> & {
-  /** Breakpoint in px below which panels switch from docked side drawers to touch-friendly bottom sheets. */
+  /** Visual skin of the shell's edges, radius and shadows (`data-game-skin`). Default: none. */
   skin?: "cozy" | "fantasy" | "arcade" | "sci-fi" | "dark" | "pixel" | "minimal";
   cinematic?: boolean;
   hudScale?: number;
+  /** Breakpoint in px below which panels switch from docked side drawers to touch-friendly bottom sheets. */
   mobileBreakpoint?: number;
   /**
    * Layout height mode: "container" fills parent (min-height 520px), "viewport" fills 100dvh, "fill" takes exactly its
@@ -722,8 +725,9 @@ function useLayerRegistration(opts: {
 export type GameShellPanelProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Unique layer id in the GameShell stack. */
   layerId?: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
   /** Side dock on desktop viewports. Mobile always switches to a bottom sheet for thumb reach. */
@@ -737,7 +741,8 @@ export type GameShellPanelProps = Omit<React.ComponentProps<"div">, "title"> & {
 
 function GameShellPanel({
   layerId,
-  open,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
   title,
   description,
@@ -758,12 +763,13 @@ function GameShellPanel({
   const { isMobile, labels } = useGameShell();
   const showBackdrop = backdrop === "always" || (backdrop === "auto" && isMobile);
   const dismissOnBackdrop = closeOnBackdrop ?? showBackdrop;
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 
   const { nodeRef, depth, isTop } = useLayerRegistration({
     id,
     kind: "panel",
     open,
-    onOpenChange,
+    onOpenChange: setOpen,
     closeOnEscape,
     closeOnBackdrop: dismissOnBackdrop,
   });
@@ -781,7 +787,7 @@ function GameShellPanel({
           style={{ zIndex: zIndex - 1 }}
           aria-hidden
           onClick={() => {
-            if (dismissOnBackdrop && isTop) onOpenChange(false);
+            if (dismissOnBackdrop && isTop) setOpen(false);
           }}
         />
       )}
@@ -817,7 +823,7 @@ function GameShellPanel({
                 variant="ghost"
                 size="icon-sm"
                 aria-label={labels.close}
-                onClick={() => onOpenChange(false)}
+                onClick={() => setOpen(false)}
               >
                 <CloseGlyph />
               </Button>
@@ -833,8 +839,9 @@ function GameShellPanel({
 export type GameShellOverlayProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** Unique layer id in the GameShell stack. */
   layerId?: string;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
   size?: "sm" | "md" | "lg";
@@ -844,7 +851,8 @@ export type GameShellOverlayProps = Omit<React.ComponentProps<"div">, "title"> &
 
 function GameShellOverlay({
   layerId,
-  open,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
   title,
   description,
@@ -861,12 +869,13 @@ function GameShellOverlay({
   const titleId = `${id}-title`;
   const descId = `${id}-desc`;
   const { labels } = useGameShell();
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
 
   const { nodeRef, depth, isTop } = useLayerRegistration({
     id,
     kind: "overlay",
     open,
-    onOpenChange,
+    onOpenChange: setOpen,
     closeOnEscape,
     closeOnBackdrop,
   });
@@ -886,7 +895,7 @@ function GameShellOverlay({
         className="gz-gameshell__backdrop gz-gameshell__backdrop--overlay"
         aria-hidden
         onClick={() => {
-          if (closeOnBackdrop && isTop) onOpenChange(false);
+          if (closeOnBackdrop && isTop) setOpen(false);
         }}
       />
       <div
@@ -914,7 +923,7 @@ function GameShellOverlay({
               variant="ghost"
               size="icon-sm"
               aria-label={labels.close}
-              onClick={() => onOpenChange(false)}
+              onClick={() => setOpen(false)}
             >
               <CloseGlyph />
             </Button>
@@ -1157,11 +1166,11 @@ export type GameShellMenuItemProps = React.ComponentProps<"button"> & {
   closeOnSelect?: boolean;
   /** Render the child element (a router link) as the item. */
   asChild?: boolean;
-  tone?: "default" | "danger";
+  variant?: "default" | "destructive";
 };
 
 /** One row of a GameShellMenu: a big (48 px) touch target with an icon, a label and an optional detail. */
-function GameShellMenuItem({ icon, detail, pressed, closeOnSelect, asChild = false, tone = "default", className, children, onClick, type, ...props }: GameShellMenuItemProps) {
+function GameShellMenuItem({ icon, detail, pressed, closeOnSelect, asChild = false, variant = "default", className, children, onClick, type, ...props }: GameShellMenuItemProps) {
   const menu = React.useContext(MenuCloseContext);
   const shouldClose = closeOnSelect ?? pressed === undefined;
   const Comp = asChild ? Slot.Root : "button";
@@ -1169,7 +1178,7 @@ function GameShellMenuItem({ icon, detail, pressed, closeOnSelect, asChild = fal
     <Comp
       type={asChild ? undefined : (type ?? "button")}
       data-slot="game-shell-menu-item"
-      data-tone={tone === "danger" ? "danger" : undefined}
+      data-tone={variant === "destructive" ? "danger" : undefined}
       aria-pressed={pressed}
       className={cn("gz-gameshell__menu-item", className)}
       onClick={(e: React.MouseEvent<HTMLButtonElement>) => {

@@ -26,7 +26,7 @@ const buffs: Buff[] = [
 |---|---|---|---|
 | buffs | `Buff<T>[]` | – | { id, name, label?, icon?, description?, kind?, stacks?, endsAt?, duration?, source?, data? }. No endsAt means permanent. `icon` is a React node or an image URL. |
 | onExpire | `(buff) => void` | – | Called once when a timer reaches 0. Remove the buff from `buffs`; until then it is hidden. |
-| onSelect | `(buff) => void` | – | Makes the icons buttons. |
+| onActivate | `(buff) => void` | – | Makes the icons buttons. |
 | max | `number` | `all` | Icons shown; the rest go into a "+n" chip with a tooltip list. |
 | size | `"sm" \| "md" \| "lg"` | `"md"` | 40, 52 or 64 px icons. |
 | orientation | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the row. |
@@ -72,7 +72,7 @@ export default function Demo() {
       <BuffBar
         buffs={buffs}
         onExpire={(b) => { setBuffs((list) => list.filter((x) => x.id !== b.id)); setLog(`${typeof b.name === "string" ? b.name : b.id} wore off`); }}
-        onSelect={(b) => setLog(`Selected ${typeof b.name === "string" ? b.name : b.id}`)}
+        onActivate={(b) => setLog(`Selected ${typeof b.name === "string" ? b.name : b.id}`)}
         emptyText="No active effects."
       />
       <div className="flex flex-wrap gap-2">
@@ -153,13 +153,13 @@ function compactTime(ms: number) {
   return formatDuration(ms, "clock");
 }
 
-type BuffBarProps<T = unknown> = Omit<React.ComponentProps<"div">, "children" | "onSelect"> & {
+type BuffBarProps<T = unknown> = Omit<React.ComponentProps<"div">, "children"> & {
   /** The active effects. Remove expired ones in `onExpire`. */
   buffs: Buff<T>[];
   /** Called once when a buff's timer reaches 0. The game should remove it from `buffs`; until then it is hidden. */
   onExpire?: (buff: Buff<T>) => void;
   /** Makes the icons buttons. Called with the buff that was clicked, tapped or activated with Enter or Space. */
-  onSelect?: (buff: Buff<T>) => void;
+  onActivate?: (buff: Buff<T>) => void;
   /** Most icons shown; the rest go into a "+3" chip with a tooltip list. Default all. */
   max?: number;
   /** Icon size: sm 40px, md 52px, lg 64px. Default "md". */
@@ -223,7 +223,7 @@ function Ring({ fraction }: { fraction: number }) {
 
 /** HUD row of active buffs and debuffs with countdown rings, stacks and tooltips. */
 function BuffBar<T = unknown>({
-  buffs, onExpire, onSelect, max, size = "md", orientation = "horizontal", sort = "time", emptyText, labels: labelsProp, className, ...props
+  buffs, onExpire, onActivate, max, size = "md", orientation = "horizontal", sort = "time", emptyText, labels: labelsProp, className, ...props
 }: BuffBarProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const timed = buffs.some((b) => b.endsAt != null);
@@ -303,12 +303,12 @@ function BuffBar<T = unknown>({
           const urgent = left != null && left < 10000;
           const name = plainName(b);
           const aria = `${name}${b.stacks && b.stacks > 1 ? `, ×${b.stacks}` : ""}${b.kind === "debuff" ? `, ${L.debuff}` : ""}, ${left != null ? fill(L.timeLeft, { time: compactTime(left) }) : L.permanent}`;
-          const Tag = onSelect ? "button" : "span";
+          const Tag = onActivate ? "button" : "span";
           return (
             <div role="listitem" key={b.id} className="gz-buffs__slot">
               <Tip content={tipBody(b)}>
                 <Tag
-                  {...(onSelect ? { type: "button" as const, onClick: () => onSelect(b) } : { role: "img" })}
+                  {...(onActivate ? { type: "button" as const, onClick: () => onActivate(b) } : { role: "img" })}
                   tabIndex={0}
                   aria-label={aria}
                   data-slot="buff"

@@ -21,9 +21,9 @@ import { Button, CommandPalette } from "@goozz-ui/ui"
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | commands | `PaletteCommand[]` | – | Each action has a unique id, label, optional keywords and icon, and an onSelect callback. |
-| trigger | `ReactElement` | – | Focusable trigger that accepts a ref. |
-| open / onOpenChange | `boolean / (open: boolean) => void` | – | Optional controlled dialog state for host shortcuts. |
-| title / placeholder / empty | `string / string / ReactNode` | – | Customize the dialog heading, input label and empty result. |
+| trigger | `ReactElement` | – | Optional focusable trigger that accepts a ref. |
+| open / defaultOpen / onOpenChange | `boolean / boolean / (open: boolean) => void` | – | Controlled when open is given; defaultOpen starts it open. Use for host shortcuts. |
+| title / placeholder / emptyText | `string / string / ReactNode` | – | Customize the dialog heading, input label and empty result. |
 
 Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut.
 
@@ -59,6 +59,7 @@ export default function Commands() {
 import * as React from "react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "./dialog";
 import { Input } from "./input";
+import { useControllable } from "@/lib/controllable";
 
 export type PaletteCommand = {
   id: string;
@@ -69,11 +70,12 @@ export type PaletteCommand = {
 };
 export type CommandPaletteProps = {
   commands: readonly PaletteCommand[];
-  trigger: React.ReactElement;
+  trigger?: React.ReactElement;
   title?: string;
   placeholder?: string;
-  empty?: React.ReactNode;
+  emptyText?: React.ReactNode;
   open?: boolean;
+  defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
 const fold = (value: string) =>
@@ -87,19 +89,15 @@ export function CommandPalette({
   trigger,
   title = "Commands",
   placeholder = "Search commands",
-  empty = "No matches",
+  emptyText = "No matches",
   open,
+  defaultOpen = false,
   onOpenChange,
 }: CommandPaletteProps) {
-  const [visible, setVisible] = React.useState(false);
+  const [shown, toggle] = useControllable<boolean>(open, defaultOpen, onOpenChange);
   const [query, search] = React.useState("");
   const [index, move] = React.useState(0);
   const list = React.useId();
-  const shown = open ?? visible;
-  function toggle(next: boolean) {
-    setVisible(next);
-    onOpenChange?.(next);
-  }
   const words = fold(query.trim()).split(/\s+/);
   const matches = commands.filter((c) => {
     const haystack = fold([c.label, ...(c.keywords ?? [])].join(" "));
@@ -124,7 +122,7 @@ export function CommandPalette({
   }
   return (
     <Dialog open={shown} onOpenChange={toggle}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent
         className="gz-command-palette"
         aria-describedby={undefined}
@@ -176,7 +174,7 @@ export function CommandPalette({
             </div>
           ))}
         </div>
-        {!matches.length && <div role="status">{empty}</div>}
+        {!matches.length && <div role="status">{emptyText}</div>}
       </DialogContent>
     </Dialog>
   );

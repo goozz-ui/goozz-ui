@@ -34,8 +34,8 @@ import { SpatialProvider, SpatialA11yMirror, SpatialOrderBoard } from "@goozz-ui
 | urgentBelow | `number` | `120000` | Time left under which the countdown turns urgent, in ms. |
 | title | `string` | – | Header text, at the title's size. |
 | cardSize | `number` | `260` | Smallest note width in design px; notes grow to fill the row. |
-| emptyText | `string` | `No orders right now.` | Shown when there are no orders. |
 | labels | `Partial<OrderBoardLabels>` | `the 2D strings` | Overrides any built-in string: board, deliver, needs, reward, timeLeft, noLimit, delivered, expired, discard, missing, newOrdersIn, empty. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror: the board's group, and each note's listitem as `${id}-note-${orderId}`. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 | box / lift | `SpatialBox / number` | – | Where the board stands in the frame around it, in design px; how far it stands off the face. Default: the whole frame. |
@@ -146,6 +146,7 @@ export default function SpatialOrderBoardDemo() {
 // holds (the 2D grid's auto-fill). The arithmetic and the rule's words are in order-board-state.ts; the mirror reads the board
 // as the 2D one does: a group named by its labels, a listitem per note and per item, a status for a closed note.
 import * as React from "react";
+import type { Group } from "three";
 import type { Currency } from "@/components/ui/economy-core";
 import { cssColor, cssColorString } from "../css";
 import { SpatialGlyph } from "../glyph";
@@ -214,8 +215,6 @@ export type SpatialOrderBoardProps<T = unknown> = {
   title?: React.ReactNode;
   /** Smallest note width in design px; notes grow to fill the row. Default 260. */
   cardSize?: number;
-  /** Shown when there are no orders. */
-  emptyText?: React.ReactNode;
   /** Override built-in text for translation. */
   labels?: Partial<OrderBoardLabels>;
   id?: string;
@@ -224,6 +223,8 @@ export type SpatialOrderBoardProps<T = unknown> = {
   box?: SpatialBox;
   /** How far the board stands off the face it is on, in design px, when `box` places it. */
   lift?: number;
+  /** The board's root group. */
+  ref?: React.Ref<Group>;
   /** Where the board's centre stands, in metres, and how it is turned and scaled (the demo frames it with fitStage). */
   position?: [number, number, number];
   rotation?: [number, number, number];
@@ -546,7 +547,7 @@ function OrderNote<T>({
 
 /** A board of delivery orders as pinned notes, with its clock and its Deliver buttons. */
 function SpatialOrderBoard<T = unknown>({
-  orders, have, currencies = {}, onDeliver, onDiscard, refreshAt, onRefresh, urgentBelow = 120_000, title, cardSize = 260, emptyText, labels: labelsProp, id, material, box, lift = 0,
+  ref, orders, have, currencies = {}, onDeliver, onDiscard, refreshAt, onRefresh, urgentBelow = 120_000, title, cardSize = 260, labels: labelsProp, id, material, box, lift = 0,
   position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
 }: SpatialOrderBoardProps<T>) {
   const parent = useSpatialFrame();
@@ -595,7 +596,7 @@ function SpatialOrderBoard<T = unknown>({
 
   return (
     <SpatialGroupContext.Provider value={group}>
-      <group position={position} rotation={rotation} scale={scale}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale}>
       <group position={at}>
         <SpatialSurfaceFrameContext.Provider value={own}>
         {title != null && (
@@ -614,7 +615,7 @@ function SpatialOrderBoard<T = unknown>({
         )}
         {orders.length === 0 ? (
           <SpatialText variant={textStyle(ORDER_RULE.nameFontPx, tokens.font.weightRegular)} tone="muted" box={{ x: board.width / 2, y: bodyY + ORDER_RULE.padTop }} align="center" lift={1} material={material}>
-            {typeof emptyText === "string" ? emptyText : labels.empty}
+            {labels.empty}
           </SpatialText>
         ) : (
           <SpatialScroller box={{ x: ORDER_RULE.padX, y: bodyY, width: innerW, height: Math.max(0, board.height - bodyY) }} material={material}>

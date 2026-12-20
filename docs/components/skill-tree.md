@@ -45,11 +45,12 @@ const points = totalPoints - spentPoints(ranks, nodes)
 | level | `number` | – | Player level for `requiresLevel` (no level means no check). |
 | allowRefund | `boolean` | `false` | Adds a Refund button to the details. Blocked while a learned node depends on the node. |
 | onReset | `() => void \| boolean` | – | Shows a Reset all button (disabled with nothing learned); the game decides the cost. Uncontrolled ranks are cleared too, unless you return false. |
-| selected / defaultSelected / onSelect | `string \| null / (node \| null) => void` | `none` | Selected node id and callback with the node (null when closed). |
+| selectedId / defaultSelectedId / onSelect | `string \| null / (node \| null) => void` | `null` | Selected node id (controlled), its starting value when uncontrolled, and callback with the node (null when closed). |
 | cellSize / height | `number / number \| string` | `88 / 480` | Pixels between cells at zoom 1, and the box height. The tree scales down to the box width, but not below 80%. |
 | pannable | `boolean` | `true` | Drag to pan and zoom (buttons, Ctrl or ⌘ + wheel) when the tree is bigger than the box. False scales the whole tree to fit. |
 | renderNode / renderDetails | `(node, state) => ReactNode` | – | Replace a node's icon area or the whole details panel. `state` has status, rank, maxRank, cost, learnable, refundable, learn() and refund(). |
 | labels | `Partial<SkillTreeLabels>` | `English` | Every built-in text, including the aria-live announcements and "{name}", "{rank}", "{max}" placeholders. |
+| aria-label | `string` | `"Skill tree"` | Accessible name of the tree. |
 | canLearn(node, ranks, nodes, { points, level }) | `{ ok, reason? }` | – | Pure helper. reason is "maxed", "requires", "level" or "points" (checked in that order). |
 | canRefund(node, ranks, nodes) / spentPoints(ranks, nodes) | `boolean / number` | – | Pure helpers. canRefund is false when it is the last rank and a learned node needs it. |
 
@@ -406,9 +407,9 @@ export type SkillTreeProps<T = unknown> = Omit<React.ComponentProps<"div">, "onS
   /** Shows a "Reset all" button (disabled with nothing learned). The game decides what it costs. In uncontrolled mode the ranks are cleared too, unless this returns false. */
   onReset?: () => void | boolean;
   /** Selected node id (controlled); null for none. */
-  selected?: string | null;
-  /** Initially selected id when uncontrolled. Default none. */
-  defaultSelected?: string | null;
+  selectedId?: string | null;
+  /** Initially selected id when uncontrolled. Default null (none). */
+  defaultSelectedId?: string | null;
   /** Called when the selection changes; null when the details close. */
   onSelect?: (node: SkillNode<T> | null) => void;
   /** Pixels between grid cells at zoom 1. Default 88. */
@@ -423,21 +424,19 @@ export type SkillTreeProps<T = unknown> = Omit<React.ComponentProps<"div">, "onS
   renderDetails?: (node: SkillNode<T>, state: SkillNodeState) => React.ReactNode;
   /** Replace built-in texts, for localisation. */
   labels?: SkillTreeLabels;
-  /** Accessible name of the tree. Default "Skill tree". */
-  label?: string;
 };
 
 /** A talent tree: nodes on a grid with prerequisite lines, points to spend, details panel, pan and zoom. */
 function SkillTree<T = unknown>({
   nodes, branches, legend, ranks: ranksProp, defaultRanks, onRanksChange, points, level, allowRefund = false, onReset,
-  selected: selectedProp, defaultSelected = null, onSelect, cellSize = 88, height = 480, pannable = true,
-  renderNode, renderDetails, labels: labelsProp, label = "Skill tree", className, style, onKeyDown, ...props
+  selectedId: selectedProp, defaultSelectedId = null, onSelect, cellSize = 88, height = 480, pannable = true,
+  renderNode, renderDetails, labels: labelsProp, "aria-label": ariaLabel = "Skill tree", className, style, onKeyDown, ...props
 }: SkillTreeProps<T>) {
   const L = { ...DEFAULT_LABELS, ...labelsProp };
   const uid = React.useId();
   const titleId = `${uid}-title`;
   const [ranks, setRanksInner, ranksControlled] = useControlled<Record<string, number>>(ranksProp, defaultRanks ?? {});
-  const [selId, setSelInner, selControlled] = useControlled<string | null>(selectedProp, defaultSelected);
+  const [selId, setSelInner, selControlled] = useControlled<string | null>(selectedProp, defaultSelectedId);
   const [live, setLive] = React.useState("");
   const [focusId, setFocusId] = React.useState<string | null>(null);
   const [wide, setWide] = React.useState(false);
@@ -783,7 +782,7 @@ function SkillTree<T = unknown>({
       data-slot="skill-tree"
       data-layout={wide ? "wide" : "narrow"}
       role="group"
-      aria-label={label}
+      aria-label={ariaLabel}
       className={cn("gz-skill", className)}
       style={{ "--sk-h": typeof height === "number" ? `${height}px` : height, ...style } as React.CSSProperties}
       onKeyDown={onRootKey}

@@ -42,7 +42,7 @@ One installation guide for every Goozz UI surface — React apps, 2D web games, 
 
 ## React app: npm package
 
-Fastest to ship. Works with React 18 or 19 in Vite, Next.js or Remix — Tailwind is optional. One package includes core UI components, the 2D [Game Kit](https://www.goozz.io/docs/game-ui/) (including `GameShell`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`), procedural [UI Sound](https://www.goozz.io/docs/sound/) (`GoozzSoundProvider`), and the optional [Goozz Spatial (3D / VR / AR)](https://www.goozz.io/docs/spatial/) subpath.
+Fastest to ship. Works with React 19 in Vite, Next.js or Remix — Tailwind is optional. One package includes core UI components, the 2D [Game Kit](https://www.goozz.io/docs/game-ui/) (including `GameShell`), simulation controls (`Knob`, `Gauge`, `StatusIndicator`, `TimeSeriesChart`, `SelectionProvider`), procedural [UI Sound](https://www.goozz.io/docs/sound/) (`GoozzSoundProvider`), and the optional [Goozz Spatial (3D / VR / AR)](https://www.goozz.io/docs/spatial/) subpath.
 
 Import the styles once in your root entry file: `src/main.tsx` (Vite), `app/layout.tsx` (Next.js App Router), `pages/_app.tsx` (Pages Router) or `app/root.tsx` (Remix, React Router).
 

@@ -174,13 +174,8 @@ export type SceneTransitionProps = Omit<
   at?: number;
   duration?: number;
 };
-// React 18 forwards inert as a string attribute. React 19 expects a boolean.
 function inactive(value: boolean) {
-  return React.version.startsWith("18.")
-    ? value
-      ? { inert: "" as unknown as boolean }
-      : {}
-    : { inert: value };
+  return { inert: value };
 }
 
 /** Mount both scenes for the entire shot but expose only the current scene to input. */

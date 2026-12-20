@@ -102,6 +102,7 @@ export default function Demo() {
 ```tsx
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
 import { Button } from "./button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "./dialog";
 import {
@@ -260,17 +261,6 @@ type PurchaseDialogProps<T = unknown> = {
   labels?: Partial<PurchaseDialogLabels>;
   className?: string;
 };
-
-function useControllable<V>(value: V | undefined, defaultValue: V, onChange?: (v: V) => void) {
-  const [inner, setInner] = React.useState(defaultValue);
-  const controlled = value !== undefined;
-  const current = controlled ? (value as V) : inner;
-  const set = React.useCallback((next: V) => {
-    if (!controlled) setInner(next);
-    onChange?.(next);
-  }, [controlled, onChange]);
-  return [current, set] as const;
-}
 
 const scalePrice = (p: Price, q: number): Price => {
   if (!isCurrencyPrice(p)) return p;
@@ -473,7 +463,7 @@ function PurchaseDialog<T = unknown>({
           ) : (
             <>
               <Button variant="outline" disabled={busy} onClick={() => handleOpenChange(false)}>{labels.cancel}</Button>
-              <Button variant={free ? "reward" : "success"} loading={busy} disabled={!covered} onClick={confirm}>
+              <Button variant={free ? "reward" : "success"} pending={busy} disabled={!covered} onClick={confirm}>
                 {confirmLabel}
                 {busy && <span className="gz-sr-only"> {labels.pending}</span>}
               </Button>

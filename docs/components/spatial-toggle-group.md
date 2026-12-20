@@ -27,6 +27,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialToggleGroup, SpatialToggleGr
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | SpatialToggleGroup: label | `string` | `required` | The accessible name of the group. |
 | SpatialToggleGroup: type | `"single" \| "multiple"` | `"single"` | "single" chooses one segment, and pressing it again clears the choice, as the 2D group does; "multiple" toggles each segment. |
 | SpatialToggleGroup: value / defaultValue | `string \| string[]` | `""` | The chosen segment, or the chosen segments for "multiple". Controlled with `value`, kept by the group with `defaultValue`. |
@@ -104,6 +105,7 @@ export default function SpatialToggleGroupDemo() {
 
 ```tsx
 import * as React from "react";
+import type * as THREE from "three";
 import { fitText } from "../layout";
 import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialGroup, useSpatialToggle } from "../input";
@@ -114,6 +116,8 @@ import { SpatialText, useSpatialMeasure } from "../text";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
 
 export type SpatialToggleGroupProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   /** Stable id; automatic when omitted. */
   id?: string;
   /** The accessible name of the group. */
@@ -170,6 +174,7 @@ const toList = (value: string | string[] | undefined): string[] | undefined =>
  */
 function SpatialToggleGroup({
   id,
+  ref,
   label,
   type = "single",
   value,
@@ -221,6 +226,7 @@ function SpatialToggleGroup({
   return (
     <ToggleGroupContext.Provider value={group}>
       <SpatialSurface
+        ref={ref}
         size={[px(trayWidth), px(trayHeight)]}
         tone="sunken"
         material={material}

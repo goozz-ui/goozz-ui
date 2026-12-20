@@ -18,9 +18,11 @@ import { Button } from "@/components/ui/button"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| variant | `"default" \| "secondary" \| "success" \| "reward" \| "outline" \| "ghost" \| "destructive"` | `"default"` | Face and wall colours, from the active palette. |
-| size | `"default" \| "sm" \| "lg" \| "icon" \| "icon-sm"` | `"default"` | Every size keeps a 44 px touch target or more. |
-| loading | `boolean` | `false` | Spinner, aria-busy, disabled while true. |
+| variant | `"default" \| "primary" \| "secondary" \| "success" \| "reward" \| "outline" \| "ghost" \| "destructive"` | `"default"` | Face and wall colours, from the active palette. `primary` is the same face as `default`. |
+| size | `"default" \| "md" \| "sm" \| "lg" \| "icon" \| "icon-sm"` | `"default"` | Every size keeps a 44 px touch target or more. `md` is the same as `default`. |
+| pending | `boolean` | `false` | Spinner, aria-busy, disabled while true. |
+| error | `boolean \| string` | `false` | Danger ring; a string is the tooltip. |
+| sound | `boolean` | `true` | Press cue inside the sound provider. |
 | asChild | `boolean` | `false` | Render the child element (for example a link) with button styling. |
 
 ### Example
@@ -56,6 +58,7 @@ const buttonVariants = cva("gz-button", {
   variants: {
     variant: {
       default: "gz-button--primary",
+      primary: "gz-button--primary",
       secondary: "gz-button--secondary",
       success: "gz-button--success",
       reward: "gz-button--reward",
@@ -65,6 +68,7 @@ const buttonVariants = cva("gz-button", {
     },
     size: {
       default: "",
+      md: "",
       sm: "gz-button--sm",
       lg: "gz-button--lg",
       icon: "gz-button--icon",
@@ -78,8 +82,6 @@ type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     /** Shows a spinner and blocks clicks while true. */
-    loading?: boolean;
-    /** Alias for `loading` (shared across simulation/game controls). */
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
@@ -92,10 +94,10 @@ function blockActivation(event: React.SyntheticEvent) {
   event.stopPropagation();
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, pending = false, error = false, sound = true, disabled, onPointerDown, onKeyDown, children, ...props }, ref) {
   const Comp = asChild ? Slot.Root : "button";
   const sfx = useOptionalGoozzSound();
-  const busy = loading || pending;
+  const busy = pending;
   const blocked = disabled || busy;
   const hasError = Boolean(error);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
@@ -109,7 +111,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   return (
     <Comp ref={ref}
       data-slot="button"
-      data-loading={busy || undefined}
       data-pending={busy || undefined}
       data-error={hasError || undefined}
       aria-busy={busy || undefined}
@@ -145,6 +146,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 });
 
 export { Button, buttonVariants };
+export type { ButtonProps };
 ```
 
 npm: `import { Button, buttonVariants } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

@@ -19,7 +19,7 @@ import { DayClock, SeasonCalendar } from "@/components/ui/day-clock"
   season="spring"
   year={2}
   events={[{ day: 15, label: "Lantern night", kind: "festival", icon: <Lantern /> }]}
-  onSelectDay={(day, events) => game.showDay(day)}
+  onSelect={(day, events) => game.showDay(day)}
 />
 ```
 
@@ -40,7 +40,7 @@ import { DayClock, SeasonCalendar } from "@/components/ui/day-clock"
 | SeasonCalendar: day | `number` | – | Today. Earlier days are dimmed. |
 | SeasonCalendar: daysInSeason | `number` | `28` | Days in the grid, 7 columns. |
 | SeasonCalendar: events | `{ day, label, icon?, kind?, data? }[]` | `[]` | kind "festival" | "birthday" | "market" | "other" picks the colour. Without an icon a coloured dot marks the day. |
-| SeasonCalendar: onSelectDay | `(day, events) => void` | – | A click, tap, Enter or Space on a day. |
+| SeasonCalendar: onSelect | `(day, events) => void` | – | A click, tap, Enter or Space on a day. |
 | SeasonCalendar: selectedDay / defaultSelectedDay | `number \| null` | `today` | Controlled and initial selection. The selected day's events list below the grid. |
 | SeasonCalendar: weekdays / startWeekday | `string[] / number` | `Mon to Sun / 0` | Column headings and the column day 1 falls in. |
 | SeasonCalendar: season, year, title, showList, labels | `` | – | Heading (season name and year by default), the list under the grid, and text for translation (calendar, day, today, empty, events). |
@@ -378,7 +378,7 @@ export type CalendarEvent<T = unknown> = {
   icon?: React.ReactNode;
   /** "festival", "birthday", "market" or "other" pick a colour; any other string uses "other". Default "other". */
   kind?: "festival" | "birthday" | "market" | "other" | (string & {});
-  /** Your own object; passed back in `onSelectDay` through the event. */
+  /** Your own object; passed back in `onSelect` through the event. */
   data?: T;
 };
 
@@ -414,7 +414,7 @@ type SeasonCalendarProps<T = unknown> = Omit<React.ComponentProps<"div">, "onSel
   /** Initial selected day when uncontrolled. Default: today. */
   defaultSelectedDay?: number | null;
   /** Called when a day is clicked, tapped or activated with Enter or Space. */
-  onSelectDay?: (day: number, events: CalendarEvent<T>[]) => void;
+  onSelect?: (day: number, events: CalendarEvent<T>[]) => void;
   /** Heading above the grid, e.g. "Spring, Year 2". Default: the season name and year when `season` is set. */
   title?: React.ReactNode;
   /** Show the list of the selected day's events under the grid. Default true. */
@@ -428,7 +428,7 @@ type SeasonCalendarProps<T = unknown> = Omit<React.ComponentProps<"div">, "onSel
 /** A season as a month grid with today highlighted and festivals and birthdays marked. */
 function SeasonCalendar<T = unknown>({
   day, season, year, daysInSeason = 28, weekdays = WEEKDAYS, startWeekday = 0, events = [], selectedDay: selectedProp, defaultSelectedDay,
-  onSelectDay, title, showList = true, labels: labelsProp, clockLabels, className, ...props
+  onSelect, title, showList = true, labels: labelsProp, clockLabels, className, ...props
 }: SeasonCalendarProps<T>) {
   const L = { ...CAL_LABELS, ...labelsProp };
   const CL = { ...DEFAULT_LABELS, ...clockLabels };
@@ -450,7 +450,7 @@ function SeasonCalendar<T = unknown>({
   const choose = (d: number) => {
     if (selectedProp === undefined) setInner(d);
     setFocus(d);
-    onSelectDay?.(d, byDay.get(d) ?? []);
+    onSelect?.(d, byDay.get(d) ?? []);
   };
   const move = (d: number) => {
     const next = Math.max(1, Math.min(daysInSeason, d));

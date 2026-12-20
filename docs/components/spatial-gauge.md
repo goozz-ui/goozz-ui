@@ -50,6 +50,7 @@ const zones: GaugeZone[] = [
 | position / rotation | `[number, number, number]` | `[0, 0, 0]` | 3D position and Euler rotation of the dial housing. |
 | radius | `number` | `0.24` | Outer dial radius in scene units (meters). |
 | id | `string` | `auto` | Stable id registered with SpatialA11yMirror as a `role="meter"` element. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 Shares the `GaugeZone` type with the 2D `Gauge` component so your 2D HUD and 3D machine dials use one threshold configuration.
 
@@ -157,6 +158,8 @@ import { useSpatialTween } from "../use-motion";
 
 export type SpatialGaugeProps = {
   id?: string;
+  /** The gauge's root group. */
+  ref?: React.Ref<THREE.Group>;
   label: string;
   value: number;
   min?: number;
@@ -290,6 +293,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
  */
 function SpatialGauge({
   id,
+  ref,
   label,
   value,
   min = 0,
@@ -405,7 +409,7 @@ function SpatialGauge({
   const bladeThickness = px(tokens.border.frame);
 
   return (
-    <group position={position} rotation={rotation} name={gaugeId}>
+    <group ref={ref} position={position} rotation={rotation} name={gaugeId}>
       <SpatialSurface
         size={[drum * 2, drum * 2]}
         shape="circle"

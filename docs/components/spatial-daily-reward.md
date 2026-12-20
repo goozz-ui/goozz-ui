@@ -31,6 +31,7 @@ import { SpatialA11yMirror, SpatialDailyReward, SpatialProvider } from "@goozz-u
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | days | `DailyRewardDay<T>[]` | `required` | The calendar, in order: { day, reward, label?, big?, data? }. The reward is a currency or item, an array of them, or a node. |
 | claimedDays | `number[]` | `[]` | Day numbers already claimed. |
 | currentDay | `number` | `the first unclaimed day` | Today's day. Earlier unclaimed days show as missed. |
@@ -135,6 +136,7 @@ export default function SpatialDailyRewardDemo() {
 // a streak, a countdown to the next reward and the Claim button for today. The game owns the clock and the claim rules: this
 // draws the board and reports the tap. The arithmetic and the rule's words are in daily-reward-state.ts.
 import * as React from "react";
+import type { Group } from "three";
 import type { Currency } from "@/components/ui/economy-core";
 import { DailyStreakFlame } from "@/components/ui/daily-reward";
 import { SpatialGlyph } from "../glyph";
@@ -180,6 +182,8 @@ export type SpatialDailyRewardDay<T = unknown> = {
 };
 
 export type SpatialDailyRewardProps<T = unknown> = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   id?: string;
   /** The calendar, in order. */
   days: SpatialDailyRewardDay<T>[];
@@ -343,6 +347,7 @@ function DayItem<T>(props: Omit<DayFaceProps<T>, "hovered" | "pressed" | "focuse
 
 /** The calendar, its header, its tiles and its bar, on the board the box gives (or the whole frame). */
 function SpatialDailyReward<T = unknown>({
+  ref,
   id, days, claimedDays = [], currentDay: currentProp, streak, canClaim: canClaimProp, nextClaimAt, onClaim, onCountdownEnd,
   currencies = {}, columns, bare = false, labels: labelsProp, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1,
 }: SpatialDailyRewardProps<T>) {
@@ -408,7 +413,7 @@ function SpatialDailyReward<T = unknown>({
 
   return (
     <SpatialGroupContext.Provider value={group}>
-      <group position={position} rotation={rotation} scale={scale}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale}>
         <group position={at}>
           <SpatialSurfaceFrameContext.Provider value={own}>
             {!bare && (

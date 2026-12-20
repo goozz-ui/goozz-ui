@@ -46,6 +46,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialItemInfo } from "@goozz-ui/u
 | rarities | `Record<string, RarityConfig>` | `game-core's five` | What each rarity is called and what colour it is; --rarity is set to it, and the wash, the band, the tile's border and the chip read the rule through it. A rarity neither table knows shows no chip. |
 | width | `number` | `the variant's own` | Width in design px: 340 for card and panel on nothing, 260 for compact. The height is always the content's own. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the glass board the rule makes of it, flat, with the sheen, the rim and the rule's soft drops; compact keeps the 4px band of rarity. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 
 The board is the rule composed once: the wash `linear-gradient(180deg, color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 18%, var(--gz-surface-top)) 0, var(--gz-surface) 46px)` and the box-shadow's `inset 0 4px 0 color-mix(in srgb, var(--rarity, …) 70%, transparent)` painted from the rule's own words with `paintBackground` and the inset painter, the `0 4px 0 var(--gz-outline)` the wall the raised block stands on, everything laid from the padding edge as the 2D background is. Every length is the rule's or a token's: --gz-space-4 of padding, --gz-space-3 of gap (space-3 and space-2 on compact), --gz-radius-lg, a --gz-border-thick outline.
@@ -176,6 +177,7 @@ export default function SpatialItemInfoDemo() {
 // the rule in item-info-state.ts. The card grows with its content as the 2D one does, and registers on the
 // SpatialA11yMirror as the board it is, its actions as the buttons they are.
 import * as React from "react";
+import type { Group } from "three";
 import type { RarityConfig } from "@/components/ui/game-core";
 import { cssColorText, cssInsetShadows, withVars, type CssRead } from "../css";
 import { SpatialCast } from "../cast";
@@ -257,6 +259,8 @@ export type SpatialItemInfoProps = {
   rarities?: Record<string, RarityConfig>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
+  /** The card's root group. */
+  ref?: React.Ref<Group>;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -487,6 +491,7 @@ function ItemFace({ layout, item, reads, glass, rarityLabelText, meta, actions }
  * of it — flat, with the kit's sheen and rim, and the rule's soft drops behind it.
  */
 function SpatialItemInfo({
+  ref,
   id,
   item,
   compareTo,
@@ -580,7 +585,7 @@ function SpatialItemInfo({
 
   return (
     <SpatialMaterialContext.Provider value={inherited}>
-      <group position={at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: item.name }}>
+      <group ref={ref} position={at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: item.name }}>
         {glass && (
           // The soft drops of the glass rule fall behind the flat board (the rim is the surface's own).
           <SpatialCast size={size} radius={tokens.radius.lg} shadow={variant === "compact" ? ITEMINFO_GLASS.compactBoxShadow : ITEMINFO_GLASS.boardBoxShadow} />

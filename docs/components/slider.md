@@ -130,6 +130,7 @@ function Slider({
 }
 
 export { Slider };
+export type { SliderProps };
 ```
 
 npm: `import { Slider } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).

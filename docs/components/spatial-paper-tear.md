@@ -15,7 +15,7 @@ import { SpatialClock, SpatialPaperTear } from "@goozz-ui/ui/spatial"
 <Canvas>
   <SpatialClock time={t}>
     <NextScene />
-    <SpatialPaperTear at={1} duration={0.6} direction="down" position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+    <SpatialPaperTear at={1} duration={0.6} direction="down" position={[0, 0, 0.7]} dimensions={[1.6, 0.9]} />
   </SpatialClock>
 </Canvas>
 ```
@@ -30,10 +30,11 @@ import { SpatialClock, SpatialPaperTear } from "@goozz-ui/ui/spatial"
 | t | `number` | – | Time in seconds. Left out, it is the nearest SpatialClock, else the live clock. |
 | direction | `"right" \| "left" \| "down" \| "up"` | `"right"` | The way the tear travels. |
 | seed | `number` | `5` | Another seed is another ragged line. |
-| size | `[number, number]` | `[1.6, 0.9]` | The sheet in metres, width then height. |
+| dimensions | `[number, number]` | `[1.6, 0.9]` | The sheet in metres, width then height. |
 | position | `[number, number, number]` | – | Where the centre of the sheet stands. Put it in front of what it covers. |
 | material | `"plastic" \| "glass"` | `inherited` | Override the surface material. |
 | id | `string` | – | The name of the group in the scene. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 The sheet is one painted plane, repainted as the edge travels; once the tear is over it renders nothing.
 
@@ -118,7 +119,7 @@ export default function SpatialPaperTearDemo() {
         <SpatialParallax camera={{ x: 500, y: 500, z: 1 }}>
           <VillageLayers />
         </SpatialParallax>
-        <SpatialPaperTear at={0.6} duration={0.6} direction={direction} position={[0, 0, 0.7]} size={[1.6, 0.9]} />
+        <SpatialPaperTear at={0.6} duration={0.6} direction={direction} position={[0, 0, 0.7]} dimensions={[1.6, 0.9]} />
       </SpatialClock>
     </SpatialDemoFrame>
   );
@@ -134,6 +135,7 @@ export default function SpatialPaperTearDemo() {
 // same seed rips the same way. Time is `progress`, else `t`, else the nearest SpatialClock, else the live clock. Under reduced
 // motion without a time the sheet is already gone.
 import * as React from "react";
+import type * as THREE from "three";
 import { cssColorText } from "../css";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialPaint } from "../paint-plane";
@@ -157,16 +159,18 @@ export type SpatialPaperTearProps = {
   /** Another seed is another ragged line. Default 5. */
   seed?: number;
   /** The sheet in metres, width then height. Default 1.6 by 0.9. */
-  size?: readonly [number, number];
+  dimensions?: readonly [number, number];
   /** Where the sheet's centre stands. Put it in front of what it covers. */
   position?: [number, number, number];
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   /** The name of the piece in the scene. */
   id?: string;
+  /** The piece's root group. */
+  ref?: React.Ref<THREE.Group>;
 };
 
-function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, size = TEAR_DEFAULT.size, position, material, id }: SpatialPaperTearProps) {
+function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, t, direction = TEAR_DEFAULT.direction, seed = TEAR_DEFAULT.seed, dimensions: size = TEAR_DEFAULT.size, position, material, id, ref }: SpatialPaperTearProps) {
   const { read, px } = useGoozzSpatialTheme(material);
   const time = useSpatialTime(t, { rest: at + duration, active: progress === undefined });
   const sheet = tearSheet(time, { at, duration, progress, seed, direction });
@@ -191,7 +195,7 @@ function SpatialPaperTear({ at = 0, duration = TEAR_DEFAULT.duration, progress, 
   );
   if (sheet.phase === "gone") return null;
   return (
-    <group name={id} position={position}>
+    <group ref={ref} name={id} position={position}>
       <SpatialPaint size={{ width, height }} paint={paint} />
     </group>
   );

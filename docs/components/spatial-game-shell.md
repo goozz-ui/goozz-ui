@@ -40,6 +40,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameShell, SpatialButton } f
 | onStageFocus | `() => void` | – | Called when the last layer closes and focus returns to the stage. |
 | onLayersChange | `(layers: ShellLayer[]) => void` | – | Called whenever the open layer stack changes: { id, kind: 'panel' | 'overlay', closeOnEscape, closeOnBackdrop }, the top one last. |
 | labels | `Partial<GameShellLabels>` | `English` | `stageLabel` names the stage ('Playable viewport'). `close` is not carried yet: the close control is the board's own 'Close'. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | id | `string` | `auto` | Stable id for SpatialA11yMirror and the shell's group. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
@@ -173,6 +174,7 @@ export default function SpatialGameShellDemo() {
 // the `panels` and `overlay` props, and the HUD as the `hud` prop: a floating board has to be declared where it is drawn.
 import * as React from "react";
 import { useThree } from "@react-three/fiber";
+import type { Group } from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialGroup } from "../input";
 import { SpatialLayer } from "../layer";
@@ -237,6 +239,8 @@ export type SpatialGameShellOverlay = {
 export type SpatialGameShellProps = {
   /** Stable id for SpatialA11yMirror and the shell's own group: automatic when omitted. */
   id?: string;
+  /** The shell's root group. */
+  ref?: React.Ref<Group>;
   /** The playable stage: the scene and what sits on it. The mirror region is named labels.stageLabel. */
   children?: React.ReactNode;
   /** What the HUD shows over the stage: controls the app places in the shell's space, in metres. */
@@ -268,6 +272,7 @@ export type SpatialGameShellProps = {
  */
 function SpatialGameShell({
   id,
+  ref,
   children,
   hud,
   panels = [],
@@ -352,7 +357,7 @@ function SpatialGameShell({
   const gap = tokens.space["4"];
 
   return (
-    <group position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: labels.stageLabel }}>
+    <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: labels.stageLabel }}>
       {/* The stage: the scene the game draws, as a mirror region. */}
       <SpatialGroupContext.Provider value={stage}>
         <group name={`${groupId}-stage`}>{children}</group>

@@ -28,6 +28,7 @@ import { SpatialProvider, SpatialTabs, SpatialTabsTrigger, SpatialTabsContent } 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | SpatialTabs: label | `string` | `required` | The accessible name of the tab list. |
 | SpatialTabs: value / defaultValue | `string` | `""` | The tab that is active. Controlled with `value`, kept by the tabs with `defaultValue` — the first one, as Radix's are, when neither is given. |
 | SpatialTabs: onValueChange | `(value: string) => void` | – | Called with the value of the tab that became active. |
@@ -151,6 +152,8 @@ import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion"
 import { useSpatialControl, useSpatialGroup } from "../input";
 
 export type SpatialTabsProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<THREE.Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** The accessible name of the tab list. */
@@ -329,7 +332,7 @@ function PanelRise({ take, children }: { take: string; children: React.ReactNode
  * trigger with the pointer, a touch or a controller ray; on the keyboard the list is one tab stop whose arrow
  * keys move inside it.
  */
-function SpatialTabs({ id, label, value, defaultValue, onValueChange, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, children }: SpatialTabsProps) {
+function SpatialTabs({ id, ref, label, value, defaultValue, onValueChange, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, children }: SpatialTabsProps) {
   const tabsId = id ?? `spatial-tabs-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
@@ -396,7 +399,7 @@ function SpatialTabs({ id, label, value, defaultValue, onValueChange, material, 
   const activePanel = contents.find((panel) => panel.props.value === active);
   return (
     <TabsContext.Provider value={group}>
-      <group position={position} rotation={rotation} scale={scale} name={tabsId} userData={{ spatialLabel: label }}>
+      <group ref={ref} position={position} rotation={rotation} scale={scale} name={tabsId} userData={{ spatialLabel: label }}>
         <SpatialSurfaceFrameContext.Provider value={frame}>
           <SpatialSurface
             position={frame.place({ x: 0, y: 0, width: tray.width, height: tray.height })}

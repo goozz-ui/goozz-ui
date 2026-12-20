@@ -29,6 +29,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialDialogueBox } from "@goozz-u
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | line | `SpatialDialogueLine \| null` | – | The line to show: id, text, speaker (name, portrait, side, tone) and choices. null or missing shows nothing. A new id restarts the typewriter. |
 | speed | `number` | `40` | Characters per second. 0 shows the whole line at once; reduced motion always does. |
 | onAdvance | `() => void` | – | Called by a press on the board or on Next, after the line is shown, when it has no choices. |
@@ -130,6 +131,7 @@ export default function SpatialDialogueBoxDemo() {
 // (useSpatialNow), a key or a click is the state module's (keyAct, clickAct), and every choice, Next and Skip is a
 // control on the DOM mirror. Under reduced motion the whole line shows at once.
 import * as React from "react";
+import type { Group } from "three";
 import { SpatialImage } from "../image";
 import { SpatialIcon } from "../icon";
 import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
@@ -187,6 +189,8 @@ export type SpatialDialogueLine<T = unknown> = {
 };
 
 export type SpatialDialogueBoxProps<T = unknown> = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** The line to show. `null` or missing shows nothing. */
@@ -314,6 +318,7 @@ function DialogueBoard({ label, size, material, onPress, children }: { label: st
  * or a Next control under the line. A press on the board finishes a line still typing, and advances a finished one.
  */
 function SpatialDialogueBox<T = unknown>({
+  ref,
   id,
   line,
   speed = DIALOGUE_SPEED,
@@ -424,7 +429,7 @@ function SpatialDialogueBox<T = unknown>({
   if (!line) return null;
   const skipWidth = measure(L.skip, "label").width + 2 * 12;
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: speaker ? `${L.box}: ${speaker.name}` : L.box, spatialPosition: position }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={groupId} userData={{ spatialLabel: speaker ? `${L.box}: ${speaker.name}` : L.box, spatialPosition: position }}>
       <DialogueBoard label={speaker ? `${L.box}: ${speaker.name}` : L.box} size={[boxWidth, boxHeight]} material={material} onPress={() => run(clickAct(done, !!choices))}>
         {portraitBox && speaker?.portrait != null && (
           <Placed box={portraitBox}>

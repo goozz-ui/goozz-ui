@@ -13,9 +13,9 @@ import { CharacterPortrait } from "@/components/ui/character-portrait"
 
 <CharacterPortrait />
 
-<CharacterPortrait mood="surprised" topper="beanie" size={120} framed label="Surprised hero" />
+<CharacterPortrait mood="surprised" topper="beanie" size={120} framed aria-label="Surprised hero" />
 
-<CharacterPortrait mood="focus" topper="sprout" hair="var(--gz-reward-wall)" label="Hero with a sprout" />
+<CharacterPortrait mood="focus" topper="sprout" hair="var(--gz-reward-wall)" aria-label="Hero with a sprout" />
 ```
 
 ### Props
@@ -29,12 +29,12 @@ import { CharacterPortrait } from "@/components/ui/character-portrait"
 | topperColor | `string` | `var(--gz-primary)` | Colour of the beanie, cap, the inside of the ears and the pompom band. |
 | framed | `boolean` | `false` | Sit the face in a round plastic badge. |
 | size | `number \| string` | `96` | Width and height. A number is pixels; a string is used as is, for example "12cqw". |
-| label | `string` | – | Accessible name. Without it the portrait is decorative and hidden from assistive tech. |
+| aria-label | `string` | – | Accessible name. Without it the portrait is decorative and hidden from assistive tech. |
 | className / style | `string / CSSProperties` | – | Added to the wrapper. Any other div attribute is passed through. |
 
 Static art: no clock, so it needs no `at`.
 
-Pass `label` when the face carries meaning (for example the speaker of a cut-in); otherwise it is hidden from assistive tech.
+Pass `aria-label` when the face carries meaning (for example the speaker of a cut-in); otherwise it is hidden from assistive tech.
 
 Colours default to the palette; the face checks out in all five palettes, including Lantern.
 
@@ -53,7 +53,7 @@ export default function CharacterPortraitDemo() {
     <div className="flex flex-wrap gap-4">
       {moods.map((mood) => (
         <div key={mood} className="flex flex-col items-center gap-2">
-          <CharacterPortrait mood={mood} size={88} framed label={`A face that looks ${mood}`} />
+          <CharacterPortrait mood={mood} size={88} framed aria-label={`A face that looks ${mood}`} />
           <Badge variant="outline">{mood}</Badge>
         </div>
       ))}
@@ -87,7 +87,7 @@ export type CharacterPortraitProps = Omit<React.ComponentProps<"div">, "children
   /** Width and height. A number is pixels; a string is used as is, e.g. `"12cqw"`. Default 96. */
   size?: number | string;
   /** Accessible name. Without it the portrait is decorative and hidden from assistive tech. */
-  label?: string;
+  "aria-label"?: string;
 };
 
 /**
@@ -102,7 +102,7 @@ export function CharacterPortrait({
   topperColor,
   framed = false,
   size = 96,
-  label,
+  "aria-label": label,
   className,
   style,
   ...props

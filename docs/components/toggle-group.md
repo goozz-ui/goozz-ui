@@ -19,6 +19,9 @@ import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-gro
 | type | `single or multiple` | – | Choose exclusive or independent selection. |
 | value / defaultValue | `string or string[]` | – | Use an array in multiple mode. |
 | onValueChange | `(value) => void` | – | Handle an empty selection when toggled off. |
+| Toggle · pending | `boolean` | – | Block interaction during an update. |
+| Toggle · error | `boolean or string` | – | Mark a failed update. |
+| Toggle · sound | `boolean` | – | Enable feedback inside the sound provider. |
 
 ### Example
 
@@ -52,9 +55,37 @@ export default function ToggleGroupDemo() {
 import * as React from "react";
 import { ToggleGroup as ToggleGroupPrimitive, Toggle as TogglePrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { useOptionalGoozzSound } from "./sound";
 
-function Toggle({ className, ...props }: React.ComponentProps<typeof TogglePrimitive.Root>) {
-  return <TogglePrimitive.Root data-slot="toggle" className={cn("gz-toggle", className)} {...props} />;
+type ToggleProps = React.ComponentProps<typeof TogglePrimitive.Root> & {
+  /** Blocks interaction with a busy indicator while an async action resolves. */
+  pending?: boolean;
+  /** Marks the control in an error state (danger rim + shake). A string is the tooltip. */
+  error?: boolean | string;
+  /** Play a tactile cue when toggled inside GoozzSoundProvider (default true). */
+  sound?: boolean;
+};
+
+function Toggle({ className, pending = false, error = false, sound = true, disabled, onPressedChange, ...props }: ToggleProps) {
+  const sfx = useOptionalGoozzSound();
+  const hasError = Boolean(error);
+  return (
+    <TogglePrimitive.Root
+      data-slot="toggle"
+      data-pending={pending || undefined}
+      data-error={hasError || undefined}
+      aria-busy={pending || undefined}
+      aria-invalid={hasError || undefined}
+      title={typeof error === "string" ? error : props.title}
+      disabled={disabled || pending}
+      onPressedChange={(pressed) => {
+        if (sound) sfx?.play(pressed ? "press" : "release");
+        onPressedChange?.(pressed);
+      }}
+      className={cn("gz-toggle", className)}
+      {...props}
+    />
+  );
 }
 function ToggleGroup({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Root>) {
   return <ToggleGroupPrimitive.Root data-slot="toggle-group" className={cn("gz-toggle-group", className)} {...props} />;

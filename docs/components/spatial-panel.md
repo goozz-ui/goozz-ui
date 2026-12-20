@@ -28,9 +28,9 @@ import {
         { label: "Flow rate", value: "134 L/m" },
       ]}
       position={[0, 0.55, 0]}
-      size={[1.08, 1.04]}
+      dimensions={[1.08, 1.04]}
       open={open}
-      onClose={() => setOpen(false)}
+      onOpenChange={setOpen}
     >
       <SpatialButton label="Run test" variant="reward" width={0.42} height={0.14} position={[0, -0.355, 0.01]} onPress={runTest} />
     </SpatialPanel>
@@ -48,16 +48,17 @@ import {
 | metrics | `SpatialPanelMetric[]` | – | Up to four { label, value, tone? } rows (`normal | success | warning | danger`). |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Surface material: solid Goozz board or glossy frosted Liquid Glass slab (embedded SpatialButton children inherit it automatically). |
 | position / rotation | `[number, number, number]` | `[0, 0, 0]` | 3D position and fixed-mode rotation. |
-| size | `[number, number]` | `[0.92, 0.72]` | Physical [width, height] of the sculpted board in scene units. |
+| dimensions | `[number, number]` | `[0.92, 0.72]` | Physical [width, height] of the sculpted board in scene units. |
 | anchor | `"surface" \| "beside"` | `"surface"` | Metadata tag indicating whether the board is flush on a machine or floating beside an object. |
 | facing | `"fixed" \| "camera"` | `"fixed"` | Keep fixed rotation or rotate smoothly around Y to face the camera. |
-| open | `boolean` | `true` | Controls visibility and SpatialA11yMirror registration. |
-| onClose | `() => void` | – | When provided, mounts a 3D × SpatialButton in the top-right corner and a Close button in SpatialA11yMirror. |
+| open / defaultOpen | `boolean` | `true` | Visibility: `open` when the app holds it, else `defaultOpen` at mount. Controls visibility and SpatialA11yMirror registration. |
+| onOpenChange | `(open: boolean) => void` | – | Called with the new open state. When provided, mounts a 3D × SpatialButton in the top-right corner and a Close button in SpatialA11yMirror; pressing either calls it with false. |
 | children | `ReactNode` | – | Child 3D controls (such as SpatialButton or SpatialGauge) mounted flush on the panel face, in metres from its centre. A footer one control-md tall is kept free for them above the bottom padding: a control sits in its middle at y = -height / 2 + 0.075 + 0.09. |
 | id | `string` | `auto` | Stable id for the 3D group and SpatialA11yMirror region. |
 | interactive | `boolean` | `false` | The card is a button: a press on it, or Enter on its node of the mirror, calls onPress. It rises under the pointer and sinks when pressed, as .gz-card--interactive does. |
 | onPress | `() => void` | – | Called when an interactive card is pressed. |
 | label | `string` | `the title` | The card's name on the mirror when it is interactive. |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 An interactive card (`interactive`, `onPress`) is a button on the mirror, named by `label` (or the title). Its depth and height follow its phase: at rest, under the pointer (it rises 4 px and its shadow goes 2 px deeper), and pressed (it sinks 3 px). The numbers are in `panel-interactive-state.ts`, held by a test to the stylesheet.
 
@@ -119,11 +120,13 @@ function PanelScene({
         subtitle="Main manifold · Telemetry"
         metrics={metrics}
         position={[0.12, 0.54, 0.05]}
-        size={[1.08, 1.04]}
+        dimensions={[1.08, 1.04]}
         anchor="beside"
         facing={facing}
         open={open}
-        onClose={onClose}
+        onOpenChange={(next) => {
+          if (!next) onClose();
+        }}
       >
         <SpatialButton
           id="demo-panel-cta"
@@ -143,7 +146,7 @@ function PanelScene({
         title="Market"
         subtitle="Sell your harvest"
         position={[0.92, 0.2, 0.1]}
-        size={[0.5, 0.34]}
+        dimensions={[0.5, 0.34]}
         facing={facing}
         interactive
         onPress={onMarket}
@@ -217,6 +220,7 @@ import { SpatialUnlitMaterial } from "../materials";
 import { SpatialMaterialContext, useGoozzSpatialTheme } from "../theme";
 import type { SpatialTokens } from "../tokens";
 import { SpatialButton } from "./spatial-button";
+import { useOpenState } from "../use-open";
 
 export type SpatialPanelMetric = {
   label: string;
@@ -239,11 +243,17 @@ export type SpatialPanelProps = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   /** Physical size [width, height] in scene units (meters). */
-  size?: [number, number];
+  dimensions?: [number, number];
   anchor?: "surface" | "beside";
   facing?: "fixed" | "camera";
+  /** Shown or hidden, when the app holds it. Hidden, the panel renders nothing. */
   open?: boolean;
-  onClose?: () => void;
+  /** Shown when the panel first mounts, when the app does not hold `open`. Default true. */
+  defaultOpen?: boolean;
+  /** Called with the new open state. Giving it adds the close control to the face. */
+  onOpenChange?: (open: boolean) => void;
+  /** The panel's root group. */
+  ref?: React.Ref<THREE.Group>;
   /**
    * 3D controls mounted on the face, in metres from its centre. A footer one control-md tall is kept free for
    * them above the bottom padding: a control sits in its middle at y = -height / 2 + padding + control-md / 2.
@@ -359,13 +369,15 @@ function PanelBody({
   material,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
-  size = [0.92, 0.72],
+  dimensions: size = [0.92, 0.72],
   anchor = "surface",
   facing = "fixed",
-  open = true,
-  onClose,
+  open,
+  defaultOpen = true,
+  onOpenChange,
   children,
   control,
+  ref,
 }: SpatialPanelProps & { control: CardControl | null }) {
   const autoId = React.useId();
   const panelId = id ?? `spatial-panel-${autoId}`;
@@ -376,24 +388,27 @@ function PanelBody({
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
-  const onCloseRef = React.useRef(onClose);
-  onCloseRef.current = onClose;
-  const hasClose = Boolean(onClose);
+  const [{ open: shown }, setOpen] = useOpenState(open, { open: defaultOpen }, onOpenChange);
+  const dismiss = () => setOpen({ open: false });
+  const dismissRef = React.useRef(dismiss);
+  dismissRef.current = dismiss;
+  const hasClose = Boolean(onOpenChange);
   const { camera } = useThree();
   const groupRef = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => groupRef.current as THREE.Group);
   const [w, h] = size;
   const rows = React.useMemo(() => (metrics ?? []).slice(0, 4), [metrics]);
 
   React.useEffect(() => {
-    if (!open || !registerMirror || !unregisterMirror) return;
+    if (!shown || !registerMirror || !unregisterMirror) return;
     registerMirror({
       id: panelId,
       kind: "panel",
       label: title,
-      onClose: hasClose ? () => onCloseRef.current?.() : undefined,
+      onClose: hasClose ? () => dismissRef.current?.() : undefined,
     });
     return () => unregisterMirror(panelId);
-  }, [open, panelId, title, hasClose, registerMirror, unregisterMirror]);
+  }, [shown, panelId, title, hasClose, registerMirror, unregisterMirror]);
 
   const layout = React.useMemo(
     () =>
@@ -425,7 +440,7 @@ function PanelBody({
     }
   });
 
-  if (!open) return null;
+  if (!shown) return null;
 
   const inheritedMaterial = material ?? parentMaterial;
   // An interactive card stands by its phase (panel-interactive-state.ts): the rule's rise and sink, and its deeper shadow.
@@ -460,7 +475,7 @@ function PanelBody({
         >
           <PanelFace layout={layout} title={title} subtitle={subtitle} metrics={rows} fit={fit} />
           {/* The kit's close control: an outline icon-sm button (.gz-dialog__close) in the top right corner of the content. */}
-          {onClose && fit.scale > 0 && (
+          {hasClose && fit.scale > 0 && (
             <SpatialButton
               id={`${panelId}-close`}
               label="×"
@@ -470,7 +485,7 @@ function PanelBody({
               height={px(tokens.size.touch)}
               scale={fit.scale}
               position={[closeCentre, closeTop, 0]}
-              onPress={onClose}
+              onPress={dismiss}
             />
           )}
           {/* Child 3D controls mount flush on the panel face, in metres from its centre. */}

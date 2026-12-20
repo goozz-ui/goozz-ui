@@ -41,11 +41,11 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@goozz-ui/ui
 | background | `string` | – | The art of .gz-map__bg, as an image URL, fitted to the board the way the 2D <img> is (object-fit: cover). The 2D component's React-node art is a DOM node, which no WebGL face can draw. |
 | regions | `MapRegion[]` | – | The regions of the map, the 2D component's own type: points in map units, a colour of their own (--rc) or the primary, and discovered: false for one still under clouds, named with lockedName in the pill of clouds. A pin standing in a fogged one shows nothing. |
 | paths | `MapPath[]` | – | The routes across the board (MapPath of the 2D component): points, a colour of their own (--pc) or the reward, 4px wide or their own width, and dashed for one the rule marches (gz-map-march). |
-| markers | `MapMarker[]` | – | The pins of the places (MapMarker of the 2D component). One hidden, or standing under clouds, shows nothing. Press one and it scales 1.35, lifts 6px and wears its 3px ring of --gz-reward; press it again and onMarkerSelect hears null, as the 2D component does. |
+| markers | `MapMarker[]` | – | The pins of the places (MapMarker of the 2D component). One hidden, or standing under clouds, shows nothing. Press one and it scales 1.35, lifts 6px and wears its 3px ring of --gz-reward; press it again and onSelect hears null, as the 2D component does. |
 | kinds | `Record<string, MapKind>` | – | The kinds of the pins: the colour (--kc) and the icon of each. A bubble of pins that are not all of one kind takes --gz-surface-top instead of --kc, as the 2D component does. |
 | player | `MapPlayer \| null` | – | The player, as MapData carries it: the arrow of the 2D component, or the icon it brings in its disc of --gz-reward, turned to its heading about the place it stands at, with the ring of gz-map-ping swelling out around it. |
 | waypoint | `MapPoint \| null` | – | The flag the player placed, anchored a quarter in from its left and almost all the way down, as the 2D component anchors it. |
-| selectedId / defaultSelectedId / onMarkerSelect | `string \| null / fn` | `uncontrolled` | The chosen pin. Pressing the chosen pin deselects it and calls onMarkerSelect(null), as the 2D component does. |
+| selectedId / defaultSelectedId / onSelect | `string \| null / fn` | `uncontrolled` | The chosen pin. Pressing the chosen pin deselects it and calls onSelect(null), as the 2D component does. |
 | onClusterActivate | `(members) => void` | – | Called when a bubble is pressed, after the board has zoomed into the places it gathers (as the 2D component does). |
 | view / defaultView / onViewChange | `{ x, y, zoom } / Partial / fn` | `uncontrolled, the whole map` | The view: the centre in map units and the zoom (design px of the board per map unit). Controlled by `view`; `onViewChange` hears each change (zoom, find me, follow, a chosen place or a search result). |
 | minZoom / maxZoom | `number` | `the fill zoom / 4` | The zoom range. The fill zoom is where the whole map just fits the board. |
@@ -61,6 +61,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@goozz-ui/ui
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the board is a glass slab, and the locked pill takes the 80% clouds and the sheen glass.css gives it. |
 | width | `number` | `1.44` | Physical width in metres; the height follows the map's own aspect. The default is the 384px the kit's own demos give a piece. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
 The board is the rule composed once: the water of `--gz-map-water` inside the 3px outline and the `--gz-radius-lg` corner of `.gz-map`, standing 5px off its outline band (the solid drop of the rule's box-shadow). The regions are the rule's own mixes of `--rc` (10% inside, 55% round), the outline dashed 8 and 8 at a screen-width 2px (`vector-effect: non-scaling-stroke`), the routes `--pc` at `--pw` with the 1.5px shadow their filter throws, the fog the tile of clouds the 2D component draws as its `<pattern>`, clipped tile by tile, under a 6px stroke of the clouds.
 
@@ -199,7 +200,7 @@ export default function SpatialGameMapDemo() {
         )}
         hiddenKinds={hiddenKinds}
         onHiddenKindsChange={setHiddenKinds}
-        onMarkerSelect={(marker) => setSelected(marker ? marker.id : null)}
+        onSelect={(marker) => setSelected(marker ? marker.id : null)}
         onClusterActivate={(members) => setClusterNote(`bubble of ${members.length}: ${members.map((m) => m.label).join(", ")}`)}
         onViewChange={setViewReport}
         position={[0, 0.52, 0.15]}
@@ -313,7 +314,7 @@ export type SpatialGameMapProps<T = unknown> = {
   selectedId?: string | null;
   defaultSelectedId?: string | null;
   /** Called when a pin is pressed; the chosen pin pressed again is given as null, as the 2D component does. */
-  onMarkerSelect?: (marker: MapMarker<T> | null) => void;
+  onSelect?: (marker: MapMarker<T> | null) => void;
   /** Called when a bubble is pressed. The 2D component zooms into the cluster; this board has no view to zoom yet. */
   onClusterActivate?: (members: MapMarker<T>[]) => void;
   /** Pins nearer than this many screen px gather into one bubble. 0 turns gathering off. Default 34. */
@@ -325,6 +326,7 @@ export type SpatialGameMapProps<T = unknown> = {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
+  ref?: React.Ref<THREE.Group>;
   /** Physical width in metres; the height follows the map's own aspect. Default the 384px the kit's demos give a piece. */
   width?: number;
 };
@@ -808,7 +810,7 @@ function SpatialGameMap<T = unknown>({
   player,
   selectedId: selectedProp,
   defaultSelectedId = null,
-  onMarkerSelect,
+  onSelect,
   onClusterActivate,
   cluster = MAP_MARK.cluster.distance,
   lockedName = "???",
@@ -831,9 +833,11 @@ function SpatialGameMap<T = unknown>({
   hiddenKinds: hiddenProp,
   defaultHiddenKinds = [],
   onHiddenKindsChange,
+  ref,
 }: SpatialGameMapProps<T>) {
   const boardId = id ?? `spatial-game-map-${React.useId()}`;
   const boardAnchor = React.useRef<THREE.Group>(null);
+  React.useImperativeHandle(ref, () => boardAnchor.current as THREE.Group);
   const faceRef = React.useRef<THREE.Group>(null);
   const gl = useThree((state) => state.gl);
   const spatial = useOptionalSpatialContext();
@@ -940,7 +944,7 @@ function SpatialGameMap<T = unknown>({
   const select = (marker: MapMarkerLike) => {
     const next = selectedId === marker.id ? null : marker.id;
     if (selectedProp === undefined) setSelectedInner(next);
-    onMarkerSelect?.(next === null ? null : (marker as MapMarker<T>));
+    onSelect?.(next === null ? null : (marker as MapMarker<T>));
     // A pin the place sheet would cover is brought up above it, as the sheet opens over the bottom of the board.
     if (next !== null) {
       const revealed = mapRevealView(viewRef.current, marker, box, mapSheetHeight(faceHeight), mapSize, minZ, maxZ);
@@ -953,15 +957,15 @@ function SpatialGameMap<T = unknown>({
   const selected = shown.find((marker) => marker.id === selectedId) ?? null;
   const deselect = React.useCallback(() => {
     if (selectedProp === undefined) setSelectedInner(null);
-    onMarkerSelect?.(null);
-  }, [selectedProp, onMarkerSelect]);
+    onSelect?.(null);
+  }, [selectedProp, onSelect]);
   // The search: the visible places whose name holds the query, six at most; a chosen one is selected and flown to.
   const [query, setQuery] = React.useState("");
   const q = query.trim().toLowerCase();
   const results = q ? shown.filter((marker) => marker.label.toLowerCase().includes(q)).slice(0, 6) : [];
   const chooseSearch = (marker: MapMarkerLike) => {
     if (selectedProp === undefined) setSelectedInner(marker.id);
-    onMarkerSelect?.(marker as MapMarker<T>);
+    onSelect?.(marker as MapMarker<T>);
     setView({ x: marker.x, y: marker.y, zoom: Math.max(viewRef.current.zoom, focZ) });
     setQuery("");
   };
@@ -970,7 +974,7 @@ function SpatialGameMap<T = unknown>({
     onHiddenKindsChange?.(next);
     if (selected && selected.kind && next.includes(selected.kind)) {
       if (selectedProp === undefined) setSelectedInner(null);
-      onMarkerSelect?.(null);
+      onSelect?.(null);
     }
   };
   const selectedRegion = selected ? (mapRegionAt(regions, selected.x, selected.y) as MapRegion | undefined) : undefined;

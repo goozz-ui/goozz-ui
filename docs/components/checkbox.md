@@ -21,6 +21,9 @@ import { Checkbox } from "@/components/ui/checkbox"
 | checked / defaultChecked | `boolean or indeterminate` | – | Use indeterminate for partially selected groups. |
 | onCheckedChange | `(state) => void` | – | Handle both boolean and mixed states. |
 | disabled | `boolean` | – | Prevent keyboard and pointer changes. |
+| pending | `boolean` | – | Block interaction during an update. |
+| error | `boolean or string` | – | Mark a failed update. |
+| sound | `boolean` | – | Enable feedback inside the sound provider. |
 
 ### Example
 
@@ -46,10 +49,36 @@ import * as React from "react";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { CheckGlyph } from "./glyphs";
+import { useOptionalGoozzSound } from "./sound";
 
-function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
+  /** Blocks interaction with a busy indicator while an async action resolves. */
+  pending?: boolean;
+  /** Marks the control in an error state (danger rim + shake). A string is the tooltip. */
+  error?: boolean | string;
+  /** Play a tactile cue when toggled inside GoozzSoundProvider (default true). */
+  sound?: boolean;
+};
+
+function Checkbox({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: CheckboxProps) {
+  const sfx = useOptionalGoozzSound();
+  const hasError = Boolean(error);
   return (
-    <CheckboxPrimitive.Root data-slot="checkbox" className={cn("gz-checkbox", className)} {...props}>
+    <CheckboxPrimitive.Root
+      data-slot="checkbox"
+      data-pending={pending || undefined}
+      data-error={hasError || undefined}
+      aria-busy={pending || undefined}
+      aria-invalid={hasError || undefined}
+      title={typeof error === "string" ? error : props.title}
+      disabled={disabled || pending}
+      onCheckedChange={(checked) => {
+        if (sound) sfx?.play(checked ? "press" : "release");
+        onCheckedChange?.(checked);
+      }}
+      className={cn("gz-checkbox", className)}
+      {...props}
+    >
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator">
         <CheckGlyph />
       </CheckboxPrimitive.Indicator>

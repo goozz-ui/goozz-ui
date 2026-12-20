@@ -33,15 +33,16 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGrowthTimer } from "@goozz-u
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 | startedAt | `number` | `required` | When the timer started, epoch ms. |
 | endsAt | `number` | `required` | When it ends, epoch ms. Push it back by the paused time when you resume. |
 | variant | `"ring" \| "bar" \| "chip"` | `"ring"` | A round dial with the countdown in its centre, a progress track, or one pill. |
 | size | `"sm" \| "md" \| "lg"` | `"md"` | The ring 56, 72 or 104 px; the bar and the chip are 10, 14 or 20 px and 30, 36 or 44 px high. |
 | paused | `boolean` | `false` | Freezes the display where it was paused: the ring's arc is dashed. |
 | label | `string` | – | What is growing, e.g. "Rice paddy". Also names the timer for screen readers. |
-| ariaLabel | `string` | `the label` | Plain-text name for the mirror. |
+| aria-label | `string` | `the label` | Plain-text name for the mirror. |
 | icon | `ReactNode` | – | An icon of one svg, shown in the ring while it runs (not on sm). |
-| format | `(msLeft) => string` | `4:32, or 2d 4h over a day` | Your own text for the time left. |
+| formatTime | `(msLeft) => string` | `4:32, or 2d 4h over a day` | Your own text for the time left. |
 | onComplete | `() => void` | – | Called once when the timer reaches 0 while shown. Not called for a timer already over when it first appears. |
 | speedUp | `{ cost, label? }` | – | Offers to finish early for a price. Hidden when done. The button is disabled while the wallet cannot cover the cost. |
 | onSpeedUp | `() => void` | – | Called when the speed-up is pressed. Take the payment and move endsAt to now. |
@@ -146,6 +147,7 @@ export default function SpatialGrowthTimerDemo() {
 // with its price, that reads "not enough" (disabled) while the wallet cannot cover it. The timer is a `timer` group on the
 // mirror, named as the 2D one is ("Rice paddy: 4:32 left"). onComplete fires once per end time.
 import * as React from "react";
+import type { Group } from "three";
 import { BUTTON } from "../button-state";
 import { formatDuration } from "../game-time";
 import { SpatialGroupContext, useSpatialGroup } from "../input";
@@ -180,6 +182,8 @@ const BAR_WIDTH = 240;
 export type SpatialGrowthTimerProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The timer's root group. */
+  ref?: React.Ref<Group>;
   /** When the timer started, epoch ms (Date.now() scale). */
   startedAt: number;
   /** When it ends, epoch ms. */
@@ -193,11 +197,11 @@ export type SpatialGrowthTimerProps = {
   /** What is growing, e.g. "Rice paddy". Also names the timer for screen readers. */
   label?: string;
   /** Plain-text name for aria. Falls back to `label`. */
-  ariaLabel?: string;
+  "aria-label"?: string;
   /** An icon node (one <svg>) shown in the ring while running, or beside the label. */
   icon?: React.ReactNode;
   /** Custom text for the time. Default "4:32", or "2h 5m" over a day. Not used when done: that shows "Ready!". */
-  format?: (msLeft: number) => string;
+  formatTime?: (msLeft: number) => string;
   /** Called once when the timer reaches 0 while shown. Not called for a timer that was already over when it first appeared. */
   onComplete?: () => void;
   /** Offers to finish early for a price. Hidden when done. The button is disabled while `wallet` cannot cover the cost. */
@@ -249,15 +253,16 @@ function SpeedRow({ id, label, disabled, onPress, price, currencies, wallet, box
  */
 function SpatialGrowthTimer({
   id,
+  ref,
   startedAt,
   endsAt,
   variant = "ring",
   size = "md",
   paused = false,
   label,
-  ariaLabel,
+  "aria-label": ariaLabel,
   icon,
-  format,
+  formatTime,
   onComplete,
   speedUp,
   onSpeedUp,
@@ -296,7 +301,7 @@ function SpatialGrowthTimer({
   }, [done, endsAt]);
 
   const plain = ariaLabel ?? label;
-  const timeText = done ? L.ready : format ? format(left) : formatDuration(left, "clock");
+  const timeText = done ? L.ready : formatTime ? formatTime(left) : formatDuration(left, "clock");
   const spoken = timerSpoken(plain, { done, time: formatDuration(left, "short"), paused, ready: L.ready, timeLeft: L.timeLeft, pausedText: L.paused });
   const short = speedUp && wallet !== undefined && !canAfford(speedUp.cost, wallet);
   const group = useSpatialGroup(timerId, spoken, "timer");
@@ -320,7 +325,7 @@ function SpatialGrowthTimer({
     const cx = W / 2;
     const inset = ring * GROWTH_TIMER_DIAL.insetShare;
     return (
-      <group position={placed.at} rotation={rotation} scale={scale}>
+      <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
         <SpatialGroupContext.Provider value={group}>
           <SpatialSurface size={[W * px(1), H * px(1)]} finish="none" relief="flat" border={0} band={0} name={timerId} userData={{ spatialLabel: spoken }}>
             <DialAt side={ring} x={cx} y={ring / 2} fraction={fraction} done={done} paused={paused} material={material} />
@@ -345,7 +350,7 @@ function SpatialGrowthTimer({
     const y1 = headH + GROWTH_TIMER_GAP.column;
     const H = y1 + barH + (showSpeed ? GROWTH_TIMER_GAP.column + speedH : 0);
     return (
-      <group position={placed.at} rotation={rotation} scale={scale}>
+      <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
         <SpatialGroupContext.Provider value={group}>
           <SpatialSurface size={[W * px(1), H * px(1)]} finish="none" relief="flat" border={0} band={0} name={timerId} userData={{ spatialLabel: spoken }}>
             {label != null && <SpatialText variant="small" box={{ x: 0, y: 0, width: W - measure(timeText, "small").width - GROWTH_TIMER_GAP.head, height: headH }}>{label}</SpatialText>}
@@ -367,7 +372,7 @@ function SpatialGrowthTimer({
   const labelW = label != null ? measure(label, "small").width : 0;
   const W = GROWTH_TIMER_CHIP_PAD.left + mini + GROWTH_TIMER_CHIP_PAD.gap + labelW + (label != null ? GROWTH_TIMER_CHIP_PAD.gap : 0) + timeW + (showSpeed ? GROWTH_TIMER_CHIP_PAD.gap + rowW : 0) + GROWTH_TIMER_CHIP_PAD.right;
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialGroupContext.Provider value={group}>
         <SpatialSurface size={[W * px(1), chipH * px(1)]} finish="tag" relief="raised" radius={chipH / 2} border={0} band={0} name={timerId} userData={{ spatialLabel: spoken }}>
           <DialAt side={mini} x={GROWTH_TIMER_CHIP_PAD.left + mini / 2} y={chipH / 2} fraction={fraction} done={done} paused={paused} material={material} />

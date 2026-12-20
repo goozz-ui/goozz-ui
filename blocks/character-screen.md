@@ -88,7 +88,7 @@ export default function CharacterScreen() {
               onItemsChange={(next) => setBag(next)}
               slots={24}
               lockedFrom={18}
-              selected={selected}
+              selectedIndex={selected}
               onSelect={(_, i) => { setSelected(i); if (bag[i]) setDetailOpen(true); }}
               onActivate={(_, i) => equip(i)}
               categories={CATEGORIES.slice(0, 4)}
@@ -129,7 +129,7 @@ export default function CharacterScreen() {
                 onItemsChange={(next) => setBag(next)}
                 slots={24}
                 lockedFrom={18}
-                selected={selected}
+                selectedIndex={selected}
                 onSelect={(_, i) => setSelected(i)}
                 onActivate={(_, i) => equip(i)}
                 categories={CATEGORIES.slice(0, 4)}

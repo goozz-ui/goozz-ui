@@ -30,6 +30,7 @@ import { SpatialBreadcrumb, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| ref | `React.Ref<Group>` | – | Forwarded to the root group. |
 | crumbs | `{ label: string; onPress?: () => void }[]` | `[]` | The trail behind the current page, root first: each is a link of the trail, and a press on it walks back up. |
 | page | `string` | `required` | The page the user is on: the last crumb, which no press leaves. It announces itself on the mirror, as the 2D span's aria-disabled="true" does. |
 | label | `string` | `"Breadcrumb"` | The accessible name of the trail, as the 2D nav names itself. |
@@ -117,6 +118,7 @@ export default function SpatialBreadcrumbDemo() {
 // on the mirror a disabled control that announces the page in the trail's order, and nothing activates it.
 // The trail is a flat piece: it stands on the face it is laid on and casts no board of its own.
 import * as React from "react";
+import type { Group } from "three";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialGlyph } from "../glyph";
 import { BREADCRUMB, breadcrumbLayout, linkHeight, linkWidth, type BreadcrumbPiece } from "../breadcrumb-state";
@@ -126,6 +128,8 @@ import { spatialChoiceState } from "../state";
 import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
 
 export type SpatialBreadcrumbProps = {
+  /** Forwarded to the root group. */
+  ref?: React.Ref<Group>;
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
   /** The accessible name of the trail. Default: "Breadcrumb", as the 2D nav names itself. */
@@ -221,6 +225,7 @@ function BreadcrumbPage({ id, label, box }: { id: string; label: string; box?: S
  * the kit's chevron between neighbours, wrapped whole pieces when its room is narrow.
  */
 function SpatialBreadcrumb({
+  ref,
   id,
   label = "Breadcrumb",
   crumbs = [],
@@ -268,7 +273,7 @@ function SpatialBreadcrumb({
   );
 
   return (
-    <group position={at} rotation={rotation} scale={scale} name={trailId} userData={{ spatialLabel: label }}>
+    <group ref={ref} position={at} rotation={rotation} scale={scale} name={trailId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* The group stands round the pieces on the mirror: each is read inside it, without saying so. */}
         <SpatialGroupContext.Provider value={group}>
