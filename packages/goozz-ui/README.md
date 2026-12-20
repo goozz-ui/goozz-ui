@@ -272,3 +272,23 @@ MIT. The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under
 ## Atelier
 
 The package includes the Atelier lamp and time garden. To run the full example with Sierra Water, use `pnpm exec vite examples/atelier` from the repository root and open `/?world=sierra`. Resolve its entry with `require.resolve("@goozz-ui/ui/atelier/index.html")` in Node. Copy the containing directory including its assets and notices to your static site and serve it over HTTP. Loading the standard UI entry does not start the demo or load its Three.js runtime. No AI account is required.
+
+### Responsive layout
+
+Wrap a Grid in Container or GoozzProvider. Columns and gap accept a number
+or an object with base, md (40rem) and lg (64rem) measured against the
+nearest layout container. Missing values inherit the previous size.
+Container, Stack, Inline and Grid support asChild with a single child.
+
+```tsx
+<Container>
+  <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 2, md: 4 }}>
+    {cards}
+  </Grid>
+</Container>
+```
+
+GoozzProvider scopes palette, material, density, motion and sound.
+Enable haptics or gamepad explicitly. Focus a control inside the provider
+before using the D-pad to move and A to activate. Browser support varies.
+Try the [Studio](https://www.goozz.io/docs/studio/) to export a React starter and theme.

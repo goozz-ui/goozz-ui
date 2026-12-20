@@ -20,8 +20,15 @@ try {
       assert.equal(await inline.evaluate(el => getComputedStyle(el).gap), "8px");
       const grid = page.locator(".doc-stage .gz-grid").first();
       const columns = () => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
-      assert.equal(await grid.evaluate(el => getComputedStyle(el).gap), "12px");
-      assert.equal(await columns() > 1, width === 1280);
+      assert.equal(await stack.evaluate(el => el.tagName), "SECTION");
+      for (const [size, count, gap] of [[360, 1, "12px"], [680, 2, "16px"], [1100, 3, "16px"]]) {
+        await container.evaluate((el, px) => {
+          el.style.cssText = `min-width:${px}px;max-width:${px}px;padding:0`;
+        }, size);
+        assert.equal(await columns(), count);
+        assert.equal(await grid.evaluate(el => getComputedStyle(el).gap), gap);
+      }
+      await container.evaluate(el => el.removeAttribute("style"));
       await container.evaluate(el => {
         el.style.setProperty("--gz-layout-max", "240px");
         el.style.setProperty("--gz-layout-gutter", "10px");

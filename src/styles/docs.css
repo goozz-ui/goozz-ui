@@ -602,3 +602,11 @@ kbd { padding: 1px 6px; border: 1.5px solid color-mix(in srgb, var(--gz-outline)
 .doc-stage > span > [data-phone-layout] { flex: 1 1 auto; width: 100%; height: auto; min-height: 0; }
 .doc-preview[data-fullscreen] .doc-stage:has(> span > [data-phone-layout]),
 .pl-player__game .doc-stage:has(> span > [data-phone-layout]) { height: 100%; }
+
+.studio select, .studio input:is([type=color],[type=range]) { display:block; width:100%; min-height:44px; accent-color:var(--gz-primary); }
+.studio select { color:var(--gz-text); background:var(--gz-surface); border:var(--gz-border-thin) solid var(--gz-outline); border-radius:var(--gz-radius-md); padding-inline:var(--gz-space-2); }
+.studio .gz-inline { margin-block:var(--gz-space-4); }
+.studio-row { display:grid; grid-template-columns:minmax(0,1fr) repeat(3,auto); align-items:end; gap:var(--gz-space-1); margin-top:var(--gz-space-2); }
+.studio-row label { min-width:0; }
+.studio-preview { max-width:100%; margin:auto; background:var(--gz-page); color:var(--gz-text); padding:var(--gz-space-5); border:var(--gz-border-thick) solid var(--gz-outline); border-radius:var(--gz-radius-lg); overflow-wrap:anywhere; }
+.studio-preview .gz-button { white-space:normal; }

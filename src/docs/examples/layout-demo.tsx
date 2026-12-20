@@ -5,12 +5,12 @@ import { Badge } from "@/components/ui/badge";
 export default function LayoutDemo() {
   return (
     <Container>
-      <Stack>
+      <Stack asChild><section>
         <Inline>
           <strong>Greenhouse</strong>
           <Badge>3 beds</Badge>
         </Inline>
-        <Grid gap={3}>
+        <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 3, md: 4 }}>
           {["Mint", "Basil", "Thyme"].map((plant, index) => (
             <Card key={plant} className="p-4">
               <Stack gap={2}>
@@ -20,7 +20,7 @@ export default function LayoutDemo() {
             </Card>
           ))}
         </Grid>
-      </Stack>
+      </section></Stack>
     </Container>
   );
 }

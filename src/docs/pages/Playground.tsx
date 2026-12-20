@@ -3,6 +3,7 @@ import { blocks, demos, SPATIAL_DEMOS } from "../content";
 import { Link } from "../site/router";
 
 const EXTRA_PLAYGROUNDS = [
+  { to: "/docs/studio", title: "Goozz Studio", tag: "Builder", description: "Start from a template, edit the theme and export React code." },
   {
     to: "/docs/components/game-shell",
     title: "GameShell (LIFO Layers)",

@@ -258,8 +258,12 @@ Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING
 
 [MIT](LICENSE), including the [Atelier example](examples/atelier). See [Atelier asset credits](examples/atelier/textures/README.md). The fonts, Goozz Sans (made by Goozz from Inter) and Goozz Paper, are under the SIL Open Font License 1.1, see [Third-party notices](THIRD_PARTY_NOTICES.md).
 
+## Goozz Studio
+
+[Open Studio](https://www.goozz.io/docs/studio/) to compose controls, tune a theme and download React, CSS or JSON. [Layout](https://www.goozz.io/docs/components/layout/) supports responsive gaps and columns inside a Container or GoozzProvider.
+
 ## Benchmarks
 
-[Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v1.0.0 data](benchmarks/results/1.0.0.json)
+[Run in your browser](https://www.goozz.io/docs/benchmarks/) · [Method and budgets](benchmarks/README.md) · [Raw v0.31.0 data](benchmarks/results/0.31.0.json)
 
-The v1.0.0 production consumer build measured 13,101 bytes gzip for Button, 212,908 bytes for the full JS entry and 58,890 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.
+The v0.31.0 production consumer build measured 13,101 bytes gzip for Button, 213,528 bytes for the full JS entry and 59,141 bytes for the separate stylesheet. React and React DOM are external. Run `pnpm benchmark` to reproduce the suite.

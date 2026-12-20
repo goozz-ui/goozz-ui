@@ -16,3 +16,12 @@ Install the locked dependencies with `pnpm install --frozen-lockfile` and Chromi
 The CI job archives every run. It fails on an accessibility violation, broken Button tree shaking, an absolute gzip limit in budgets.json or growth above 15% from the newest published sample. Timings remain informational across different hardware.
 
 Review latest.json on the reference machine, then copy it into results/ using the package version as the filename. Keep previous versions, update the README summary and rebuild the docs. The dashboard reads all published JSON files at build time. Compare only like environments and workloads.
+
+### Studio quality checks
+
+After `pnpm build` and `pnpm build:package`, run `pnpm quality` with
+Playwright Chromium installed. Inspect the screenshots in `quality-output/`.
+Only matching OS, architecture and Chromium versions enforce pixel hashes.
+Review changes before updating references with `pnpm quality --record`.
+Other environments run the interaction, accessibility and export checks
+and emit images for review.

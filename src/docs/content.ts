@@ -175,7 +175,7 @@ export const components: ComponentDoc[] = [
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
   },
   {
-    slug: "layout", title: "Layout", file: "layout", dependencies: [],
+    slug: "layout", title: "Layout", file: "layout", dependencies: ["radix-ui"], extraFiles: ["sound", "lib/sound-engine", "lib/lotus-drops"],
     description: "Use Container for page gutters, Stack for vertical spacing, Inline for wrapping rows and Grid for columns that fit the available width.",
     examples: [{ id: "layout-demo", description: "Resize the preview to see the beds wrap. The grid fits its parent, including inside a sidebar." }],
     usage: `import { Container, Grid, Inline, Stack } from "@goozz-ui/ui"
@@ -183,10 +183,13 @@ export const components: ComponentDoc[] = [
 <Container>
   <Stack gap={6}>
     <Inline><strong>Greenhouse</strong><span>3 beds</span></Inline>
-    <Grid gap={3}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
+    <Grid columns={{ base: 1, md: 2, lg: 3 }} gap={{ base: 2, md: 4 }}><div>Mint</div><div>Basil</div><div>Thyme</div></Grid>
   </Stack>
 </Container>`,
     props: [
+      { name: "columns", type: "1 | 2 | 3 | 4 | 5 | 6 | 8 | 12 or { base, md?, lg? }", description: "Grid uses auto-fit by default. Both columns and gap accept responsive values. Wrap them in Container or GoozzProvider. The nearest wrapper supplies md at 40rem and lg at 64rem." },
+      { name: "asChild", type: "boolean", description: "Apply Container, Grid, Stack or Inline to a single child such as a nav or section." },
+      { name: "GoozzProvider", type: "palette, material, density, motion, sound, haptics, gamepad", description: "Scope a palette and material. Choose compact or comfortable density, system or reduced CSS motion. Enable sound, vibration on supported devices or D-pad navigation and A activation after focusing a control." },
       { name: "gap", type: "0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12", description: "Spacing token number. Stack and Grid default to 4, Inline to 2. Zero removes the gap." },
       { name: "Container", type: "div", description: "Centered with safe-area padding. Override --gz-layout-max and --gz-layout-gutter to fit your page." },
       { name: "Grid", type: "div", description: "Auto-fit columns start at --gz-layout-column (16rem) and shrink to fit narrow parents. Set gridTemplateColumns in style for a fixed layout." },
@@ -695,6 +698,7 @@ export const pages: Page[] = [
   gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
+  gs("studio", "Goozz Studio", "Build a theme, arrange controls and export a React starter, CSS and JSON."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
   gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
   gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
@@ -749,7 +753,7 @@ export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 export type NavGroup = { title: string; sections: { title?: string; paths: string[] }[] };
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
-  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/fundamentals", "/docs/benchmarks", "/docs/mcp"] }] },
+  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/fundamentals", "/docs/studio", "/docs/benchmarks", "/docs/mcp"] }] },
   { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {

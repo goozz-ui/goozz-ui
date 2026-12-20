@@ -22,6 +22,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/studio",
+      "title": "Goozz Studio",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/benchmarks",
       "title": "Benchmarks",
       "group": "Getting started"

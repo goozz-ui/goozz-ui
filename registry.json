@@ -261,9 +261,12 @@
       "type": "registry:ui",
       "title": "Layout",
       "description": "Container, Grid, Stack and Inline with responsive gutters and token spacing.",
-      "dependencies": [],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [
         "utils",
+        "goozz-ui/goozz-ui/sound",
         "goozz-ui/goozz-ui/goozz-theme"
       ],
       "files": [

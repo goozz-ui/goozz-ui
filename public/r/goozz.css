@@ -557,10 +557,41 @@
     padding-left: max(var(--gz-layout-gutter), env(safe-area-inset-left, 0px));
     padding-right: max(var(--gz-layout-gutter), env(safe-area-inset-right, 0px));
   }
-  .gz-stack, .gz-inline, .gz-grid { min-width: 0; gap: var(--gz-space-4); }
+  :where(.gz-container, [data-slot="goozz-provider"]) { container: gz-layout / inline-size; }
+  :where(.gz-stack, .gz-inline, .gz-grid) {
+    --gz-gap: var(--gz-space-4);
+    --gz-gap-md: var(--gz-gap);
+    --gz-gap-lg: var(--gz-gap-md);
+    min-width: 0;
+    gap: var(--gz-gap);
+  }
   .gz-stack { display: flex; flex-direction: column; }
-  .gz-inline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gz-space-2); }
-  .gz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gz-layout-column)), 1fr)); }
+  .gz-inline { display: flex; flex-wrap: wrap; align-items: center; --gz-gap: var(--gz-space-2); }
+  .gz-grid {
+    --gz-cols: repeat(auto-fit, minmax(min(100%, var(--gz-layout-column)), 1fr));
+    --gz-cols-md: var(--gz-cols);
+    --gz-cols-lg: var(--gz-cols-md);
+    display: grid;
+    grid-template-columns: var(--gz-cols);
+  }
+  @container gz-layout (min-width: 40rem) {
+    :where(.gz-stack, .gz-inline, .gz-grid) { gap: var(--gz-gap-md); }
+    .gz-grid { grid-template-columns: var(--gz-cols-md); }
+  }
+  @container gz-layout (min-width: 64rem) {
+    :where(.gz-stack, .gz-inline, .gz-grid) { gap: var(--gz-gap-lg); }
+    .gz-grid { grid-template-columns: var(--gz-cols-lg); }
+  }
+  [data-slot="goozz-provider"][data-density="compact"] {
+    --gz-space-4: 12px; --gz-space-5: 16px; --gz-space-6: 20px;
+    --gz-size-control-md: 44px;
+  }
+  [data-slot="goozz-provider"][data-motion="reduced"] *, [data-slot="goozz-provider"][data-motion="reduced"] *::before, [data-slot="goozz-provider"][data-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+  }
+  @media (pointer: coarse) {
+    [data-slot="goozz-provider"] :is(.gz-button,.gz-input,.gz-select) { min-height: var(--gz-size-touch); }
+  }
   :where(.gz-stack, .gz-inline, .gz-grid) > * { min-width: 0; }
 
 
