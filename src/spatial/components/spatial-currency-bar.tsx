@@ -4,10 +4,11 @@
 // heaviest weight, and — for a capped currency — "/ max" and a thin bar under the amount. An amount that changes counts
 // to its new value on an ease-out cubic while a delta pill rises off the chip (the rule's gz-currency-rise); a chip
 // that is hit ("not enough coins") turns danger and shakes (gz-currency-shake). A chip is a button when the app gives
-// onCurrencySelect, and carries a green "+" button when it gives onAdd. Every length is read once from the rule in
+// onActivate, and carries a green "+" button when it gives onAdd. Every length is read once from the rule in
 // currency-bar-state.ts, in em of the bar's own font size. To assistive technology a chip is a status that says its
 // amount (a button, when it can be pressed), the "+" a button, and what changed is said once it has settled.
 import * as React from "react";
+import type { Group } from "three";
 import { DEFAULT_CURRENCIES, type Currency } from "@/components/ui/economy-core";
 import {
   CURRENCY_FONT,
@@ -37,6 +38,8 @@ import { useGoozzSpatialTheme } from "../theme";
 export type SpatialCurrencyBarProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. Every chip takes `${id}-${currencyId}`. */
   id?: string;
+  /** The bar's root group: what a floating layer (SpatialLayer) anchors to. */
+  ref?: React.Ref<Group>;
   /** How much of each currency the player has: `{ coin: 1250, gem: 40 }`. */
   wallet: Record<string, number>;
   /** Currency definitions by id (label, icon, color), as the 2D `Currency`. Default: the kit's coin and gem. */
@@ -65,7 +68,7 @@ export type SpatialCurrencyBarProps = {
    */
   maxWidth?: number;
   /** Makes each chip a button (e.g. to open the shop on that currency). Gets the currency id. */
-  onCurrencySelect?: (currencyId: string) => void;
+  onActivate?: (currencyId: string) => void;
   /** Overrides any built-in string (for translation). */
   labels?: Partial<CurrencyBarLabels>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -148,6 +151,7 @@ function SelectableChip(props: ChipProps & { shown: number; deltas: CurrencyDelt
  */
 function SpatialCurrencyBar({
   id,
+  ref,
   wallet,
   currencies = DEFAULT_CURRENCIES,
   show,
@@ -160,7 +164,7 @@ function SpatialCurrencyBar({
   size = "md",
   orientation = "horizontal",
   maxWidth,
-  onCurrencySelect,
+  onActivate,
   labels: labelsProp,
   material,
   position = [0, 0, 0],
@@ -222,7 +226,7 @@ function SpatialCurrencyBar({
   const layouts = orientation === "vertical" ? inputs.map((input) => layoutChip({ ...input, stretch: flow.width })) : natural;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={barId}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={barId}>
       <SpatialGroupContext.Provider value={group}>
         {ids.map((key, i) => {
           const cell = flow.at[i];
@@ -241,7 +245,7 @@ function SpatialCurrencyBar({
               alert={alert?.id === key ? alert.n : null}
               canAdd={inputs[i].add}
               onAdd={onAdd}
-              onSelect={onCurrencySelect}
+              onSelect={onActivate}
               labels={labels}
               layout={layouts[i]}
               at={at}

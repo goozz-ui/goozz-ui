@@ -56,6 +56,8 @@ import { useSpatialFontsReady } from "../fonts";
 export type SpatialTimeSeriesChartProps = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The chart's root group: what a floating layer (SpatialLayer) anchors to. */
+  ref?: React.Ref<THREE.Group>;
   series: TimeSeries[];
   thresholds?: ChartThreshold[];
   /** The title of the head. The 2D component takes any node; this board sets one line of the kit's type. */
@@ -68,7 +70,9 @@ export type SpatialTimeSeriesChartProps = {
   height?: number;
   /** Controlled selected series/entity id; falls back to SelectionProvider. */
   selectedId?: string | null;
-  onSelectSeries?: (id: string) => void;
+  /** Initial selected id when uncontrolled and no SelectionProvider holds one. */
+  defaultSelectedId?: string | null;
+  onSelect?: (id: string) => void;
   formatTime?: (t: number) => string;
   formatValue?: (v: number) => string;
   pending?: boolean;
@@ -341,6 +345,7 @@ function BoardFace({
  */
 function SpatialTimeSeriesChart({
   id,
+  ref,
   series,
   thresholds,
   title,
@@ -349,7 +354,8 @@ function SpatialTimeSeriesChart({
   max,
   height = 220,
   selectedId: selectedIdProp,
-  onSelectSeries,
+  defaultSelectedId = null,
+  onSelect,
   formatTime = defaultFormatTime,
   formatValue = (v) => String(Math.round(v * 100) / 100),
   pending = false,
@@ -375,6 +381,7 @@ function SpatialTimeSeriesChart({
 
   const [hover, setHover] = React.useState<number | null>(null);
   const [plotFocused, setPlotFocused] = React.useState(false);
+  const [localSelected, setLocalSelected] = React.useState<string | null>(defaultSelectedId);
   const hasError = Boolean(error);
 
   // The ranges, the ticks and the times, as the 2D chart computes them (../chart-state).
@@ -387,8 +394,9 @@ function SpatialTimeSeriesChart({
 
   const selectRef = React.useRef<(id: string) => void>(() => {});
   selectRef.current = (seriesId: string) => {
+    if (selectedIdProp === undefined && !sel?.selectedId) setLocalSelected(seriesId);
     sel?.select(seriesId);
-    onSelectSeries?.(seriesId);
+    onSelect?.(seriesId);
   };
 
   const step = React.useCallback(
@@ -463,7 +471,7 @@ function SpatialTimeSeriesChart({
   const fit = React.useMemo(() => chartSvgFit(svgW, svgH), [svgW, svgH]);
   const svgBox: SpatialBox = { x: plotBorder + plotPad + fit.offsetX, y: plotBorder + plotPad + fit.offsetY, width: CHART.width * fit.scale, height: CHART.height * fit.scale };
 
-  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? null;
+  const activeSelected = selectedIdProp !== undefined ? selectedIdProp : sel?.selectedId ?? localSelected;
   const hasSelectionMatch = Boolean(activeSelected && series.some((s) => s.id === activeSelected));
 
   const seriesPaint = React.useMemo(
@@ -616,7 +624,7 @@ function SpatialTimeSeriesChart({
   }, [spatial, chartId, plotLabel, scrubValue, pending, hasError, stateText, step]);
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale} name={chartId} userData={{ spatialLabel: plotLabel }}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale} name={chartId} userData={{ spatialLabel: plotLabel }}>
       <SpatialSurface
         size={[boardW * each, boardH * each]}
         tone="surface"

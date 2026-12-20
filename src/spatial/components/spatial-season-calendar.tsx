@@ -6,6 +6,7 @@
 // Not carried: the arrow keys between days (the mirror's own Tab and Enter move through them), the dashed look of a
 // past day (it is dimmed, not dashed), and the selection ring (a selected day is drawn in the info tone).
 import * as React from "react";
+import type { Group } from "three";
 import { SeasonIcon } from "@/components/ui/day-clock";
 import {
   SEASON_CALENDAR_BOARD, SEASON_CALENDAR_DAY, SEASON_CALENDAR_GRID, SEASON_CALENDAR_HEAD, SEASON_CALENDAR_KIND_TONE, SEASON_CALENDAR_LABELS, SEASON_CALENDAR_LIST, SEASON_CALENDAR_MARK,
@@ -32,13 +33,15 @@ export type SpatialCalendarEvent<T = unknown> = {
   icon?: React.ReactNode | string;
   /** "festival", "birthday", "market" or "other" pick a colour; any other string uses "other". Default "other". */
   kind?: "festival" | "birthday" | "market" | "other" | (string & {});
-  /** Your own object; passed back in `onSelectDay` through the event. */
+  /** Your own object; passed back in `onSelect` through the event. */
   data?: T;
 };
 
 export type SpatialSeasonCalendarProps<T = unknown> = {
   /** Stable id for SpatialA11yMirror: automatic when omitted. */
   id?: string;
+  /** The calendar's root group: what a floating layer (SpatialLayer) anchors to. */
+  ref?: React.Ref<Group>;
   /** Today, 1 to `daysInSeason`. Earlier days are dimmed. */
   day: number;
   season?: "spring" | "summer" | "autumn" | "winter";
@@ -55,7 +58,7 @@ export type SpatialSeasonCalendarProps<T = unknown> = {
   /** Initial selected day when uncontrolled. Default: today. */
   defaultSelectedDay?: number | null;
   /** Called when a day is pressed, with the events of that day. */
-  onSelectDay?: (day: number, events: SpatialCalendarEvent<T>[]) => void;
+  onSelect?: (day: number, events: SpatialCalendarEvent<T>[]) => void;
   /** Heading above the grid, e.g. "Spring, Year 2". Default: the season name and year when `season` is set. */
   title?: React.ReactNode;
   /** Show the list of the selected day's events under the grid. Default true. */
@@ -206,6 +209,7 @@ function DayCell<T>({
  */
 function SpatialSeasonCalendar<T = unknown>({
   id,
+  ref,
   day,
   season,
   year,
@@ -215,7 +219,7 @@ function SpatialSeasonCalendar<T = unknown>({
   events = [],
   selectedDay: selectedProp,
   defaultSelectedDay,
-  onSelectDay,
+  onSelect,
   title,
   showList = true,
   labels: labelsProp,
@@ -245,7 +249,7 @@ function SpatialSeasonCalendar<T = unknown>({
   const rows = calendarRows(daysInSeason, startWeekday);
   const choose = (d: number) => {
     if (selectedProp === undefined) setInner(d);
-    onSelectDay?.(d, byDay.get(d) ?? []);
+    onSelect?.(d, byDay.get(d) ?? []);
   };
 
   const heading = title !== undefined ? title : season ? `${CL[season]}${year != null ? `, ${fill(CL.year ?? SEASON_WORDS.year, { year })}` : ""}` : null;
@@ -274,7 +278,7 @@ function SpatialSeasonCalendar<T = unknown>({
   const boardH = listH ? yList + listH + pad : yRows + rowsH + pad;
 
   return (
-    <group position={placed.at} rotation={rotation} scale={scale}>
+    <group ref={ref} position={placed.at} rotation={rotation} scale={scale}>
       <SpatialSurface size={[W * px(1), boardH * px(1)]} finish="card" relief="raised" radius={tokens.radius.lg} border={tokens.border.thick} band={0} name={calendarId} userData={{ spatialLabel: L.calendar }}>
         {heading != null && (
           <>

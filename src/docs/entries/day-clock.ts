@@ -8,7 +8,7 @@ export const doc: ComponentDoc = {
     { id: "day-clock-chip", title: "Chip, sizes and icons", description: "The compact chip, the dial at dawn, noon, dusk and night, and `SeasonIcon` and `WeatherIcon` on their own." },
     { id: "season-calendar-demo", title: "Season calendar", description: "A 28 day spring with festivals, markets and birthdays. Today is highlighted, past days are dimmed, and the selected day lists its events. Arrow keys move between days." },
   ],
-  usage: `import { DayClock, SeasonCalendar } from "@/components/ui/day-clock"\n\n<DayClock minutes={game.minutes} day={12} weekday="Mon" season="spring" weather="rain" year={2} />\n<DayClock variant="chip" minutes={game.minutes} day={12} season="spring" use24h />\n\n<SeasonCalendar\n  day={12}\n  season="spring"\n  year={2}\n  events={[{ day: 15, label: "Lantern night", kind: "festival", icon: <Lantern /> }]}\n  onSelectDay={(day, events) => game.showDay(day)}\n/>`,
+  usage: `import { DayClock, SeasonCalendar } from "@/components/ui/day-clock"\n\n<DayClock minutes={game.minutes} day={12} weekday="Mon" season="spring" weather="rain" year={2} />\n<DayClock variant="chip" minutes={game.minutes} day={12} season="spring" use24h />\n\n<SeasonCalendar\n  day={12}\n  season="spring"\n  year={2}\n  events={[{ day: 15, label: "Lantern night", kind: "festival", icon: <Lantern /> }]}\n  onSelect={(day, events) => game.showDay(day)}\n/>`,
   props: [
     { name: "minutes", type: "number", default: "", description: "Time of day, 0 to 1439 (450 is 7:30). Values outside wrap around." },
     { name: "day", type: "number", default: "", description: "Day number in the season." },
@@ -23,7 +23,7 @@ export const doc: ComponentDoc = {
     { name: "SeasonCalendar: day", type: "number", default: "", description: "Today. Earlier days are dimmed." },
     { name: "SeasonCalendar: daysInSeason", type: "number", default: "28", description: "Days in the grid, 7 columns." },
     { name: "SeasonCalendar: events", type: "{ day, label, icon?, kind?, data? }[]", default: "[]", description: "kind \"festival\" | \"birthday\" | \"market\" | \"other\" picks the colour. Without an icon a coloured dot marks the day." },
-    { name: "SeasonCalendar: onSelectDay", type: "(day, events) => void", default: "", description: "A click, tap, Enter or Space on a day." },
+    { name: "SeasonCalendar: onSelect", type: "(day, events) => void", default: "", description: "A click, tap, Enter or Space on a day." },
     { name: "SeasonCalendar: selectedDay / defaultSelectedDay", type: "number | null", default: "today", description: "Controlled and initial selection. The selected day's events list below the grid." },
     { name: "SeasonCalendar: weekdays / startWeekday", type: "string[] / number", default: "Mon to Sun / 0", description: "Column headings and the column day 1 falls in." },
     { name: "SeasonCalendar: season, year, title, showList, labels", type: "", default: "", description: "Heading (season name and year by default), the list under the grid, and text for translation (calendar, day, today, empty, events)." },
