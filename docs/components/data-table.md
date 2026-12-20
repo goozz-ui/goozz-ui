@@ -9,9 +9,9 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/data-table`
 ### Usage
 
 ```tsx
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter } from "@/components/ui/data-table"
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table"
 
-const columns: ColumnDef<Plot>[] = [
+const columns: DataTableColumnDef<Plot>[] = [
   { accessorKey: "id", size: 96, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
   { accessorKey: "status", filterFn: facetFilter, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" /> },
   { accessorKey: "yield", meta: { align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
@@ -36,7 +36,7 @@ const columns: ColumnDef<Plot>[] = [
 |---|---|---|---|
 | aria-label | `string` | – | Accessible name of the table, e.g. "Plots". |
 | labels | `Partial<DataTableLabels>` | `{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }` | Visible text: searchPlaceholder for the search field, error for the error state. |
-| columns / data | `ColumnDef<T>[] / T[]` | – | TanStack Table v8 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
+| columns / data | `DataTableColumnDef<T>[] / T[]` | – | TanStack Table v9 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
 | pin | `{ left?: string[]; right?: string[] }` | – | Columns frozen to the edges (ID/name left, actions right). The middle scrolls. |
 | facets | `{ column; title; options? }[]` | – | One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`. |
 | bulkActions | `(rows, clear) => ReactNode` | – | Turns on selection; shown in a bar inside the board when rows are selected. |
@@ -58,10 +58,9 @@ Table rules this component follows: full width; ID or name frozen left and actio
 ```tsx
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
@@ -99,7 +98,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
 export default function DataTableDemo() {
   const [open, setOpen] = useState<Plot | null>(null);
 
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     {
       accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" } satisfies DataTableColumnMeta, enableHiding: false,
       header: ({ column }) => <DataTableColumnHeader column={column} title="ID" />,
@@ -197,15 +196,36 @@ import {
   type Row,
   type RowSelectionState,
   type SortingState,
-  type VisibilityState,
+  type ColumnVisibilityState,
+  type RowData,
+  columnFacetingFeature,
+  columnFilteringFeature,
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createFacetedRowModel,
+  createFacetedUniqueValues,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_arrIncludes,
+  filterFn_equals,
+  filterFn_includesString,
+  filterFn_inNumberRange,
+  filterFn_weakEquals,
   flexRender,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { useControllable } from "@/lib/controllable";
 import { cn } from "@/lib/utils";
@@ -220,8 +240,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
 
+// Module level so the feature set keeps one identity across renders.
+const features = tableFeatures({
+  rowSortingFeature,
+  columnFilteringFeature,
+  globalFilteringFeature,
+  columnFacetingFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  columnVisibilityFeature,
+  columnPinningFeature,
+  columnOrderingFeature,
+  columnSizingFeature,
+  columnResizingFeature,
+  sortedRowModel: createSortedRowModel(),
+  filteredRowModel: createFilteredRowModel(),
+  facetedRowModel: createFacetedRowModel(),
+  facetedUniqueValues: createFacetedUniqueValues(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, datetime: sortFn_datetime, basic: sortFn_basic },
+  filterFns: {
+    includesString: filterFn_includesString,
+    arrIncludes: filterFn_arrIncludes,
+    equals: filterFn_equals,
+    weakEquals: filterFn_weakEquals,
+    inNumberRange: filterFn_inNumberRange,
+  },
+});
+export type DataTableFeatures = typeof features;
+export type DataTableColumnDef<T extends RowData> = ColumnDef<DataTableFeatures, T, any>;
+
 /* ==========================================================================
-   DataTable — a full data table on TanStack Table v8:
+   DataTable — a full data table on TanStack Table v9:
    - full width; chosen columns frozen left (id/name) and right (actions), the middle scrolls
    - sticky header; every column sorts (arrow on the active column only)
    - toolbar: search, one faceted filter per fixed-value column (with counts), Reset, the count
@@ -249,7 +299,7 @@ export type DataTableFacet = {
 };
 
 /** Filter function for faceted columns: keeps rows whose value is one of the chosen values. */
-export const facetFilter: FilterFn<unknown> = (row, id, value: string[]) =>
+export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: string[]) =>
   !value?.length || value.includes(String(row.getValue(id)));
 
 export type DataTableLabels = {
@@ -262,10 +312,10 @@ export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
   error: "Couldn’t load this list.",
 };
 
-type DataTableProps<T> = {
+type DataTableProps<T extends RowData> = {
   /** Accessible name of the table, e.g. "Plots". */
   "aria-label": string;
-  columns: ColumnDef<T, any>[];
+  columns: DataTableColumnDef<T>[];
   data: T[];
   getRowId?: (row: T, index: number) => string;
   /** Column ids frozen to the left and right edges. The selection column is added to the left automatically. */
@@ -382,7 +432,7 @@ export function IconAction({ label, children, className, variant = "ghost", ...p
 }
 
 /** Sortable header. Click cycles ascending → descending → off. */
-export function DataTableColumnHeader<T>({ column, title }: { column: Column<T, unknown>; title: string }) {
+export function DataTableColumnHeader<T extends RowData>({ column, title }: { column: Column<DataTableFeatures, T, unknown>; title: string }) {
   if (!column.getCanSort()) return <span>{title}</span>;
   const dir = column.getIsSorted();
   return (
@@ -399,7 +449,7 @@ export function DataTableColumnHeader<T>({ column, title }: { column: Column<T, 
   );
 }
 
-function FacetFilter<T>({ column, title, options }: { column: Column<T, unknown>; title: string; options?: DataTableFacet["options"] }) {
+function FacetFilter<T extends RowData>({ column, title, options }: { column: Column<DataTableFeatures, T, unknown>; title: string; options?: DataTableFacet["options"] }) {
   const counts = column.getFacetedUniqueValues();
   const opts = options ?? [...counts.keys()].map((v) => ({ label: String(v), value: String(v) })).sort((a, b) => a.label.localeCompare(b.label));
   const chosen = new Set((column.getFilterValue() as string[] | undefined) ?? []);
@@ -460,7 +510,7 @@ const isInteractive = (el: EventTarget | null) =>
 
 /* ---------- The table ---------- */
 
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   "aria-label": label,
   columns: userColumns,
   data,
@@ -497,7 +547,7 @@ export function DataTable<T>({
   const [sorting, setSortingValue] = useControllable<SortingState>(sortingProp, fromUrl.sorting ?? defaultSorting, onSortingChange);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(fromUrl.filters ?? []);
   const [globalFilter, setGlobalFilter] = React.useState(fromUrl.q ?? "");
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
   const [rowSelection, setRowSelectionValue] = useControllable<RowSelectionState>(rowSelectionProp, defaultRowSelection, onRowSelectionChange);
   const [pagination, setPaginationValue] = useControllable<PaginationState>(
     paginationProp,
@@ -518,9 +568,9 @@ export function DataTable<T>({
   }, []);
   const leftPins = [...(enableSelection ? ["select"] : []), ...(compact ? (pin?.left ?? []).slice(0, 1) : pin?.left ?? [])];
 
-  const columns = React.useMemo<ColumnDef<T, any>[]>(() => {
+  const columns = React.useMemo<DataTableColumnDef<T>[]>(() => {
     if (!enableSelection) return userColumns;
-    const select: ColumnDef<T, any> = {
+    const select: DataTableColumnDef<T> = {
       id: "select",
       size: 52,
       enableSorting: false,
@@ -539,7 +589,8 @@ export function DataTable<T>({
     return [select, ...userColumns];
   }, [enableSelection, userColumns]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     getRowId,
@@ -550,7 +601,7 @@ export function DataTable<T>({
       columnVisibility,
       rowSelection,
       pagination,
-      columnPinning: { left: leftPins, right: pin?.right ?? [] },
+      columnPinning: { start: leftPins, end: pin?.right ?? [] },
     },
     enableRowSelection: enableSelection,
     onSortingChange: (u) => setSortingValue(typeof u === "function" ? u(sorting) : u),
@@ -561,12 +612,6 @@ export function DataTable<T>({
     onPaginationChange: (u) => setPaginationValue(typeof u === "function" ? u(pagination) : u),
     globalFilterFn: "includesString",
     autoResetPageIndex: false,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    getPaginationRowModel: getPaginationRowModel(),
   });
 
   React.useEffect(() => {
@@ -584,23 +629,24 @@ export function DataTable<T>({
   const isFiltered = !!globalFilter || columnFilters.length > 0;
   const reset = () => { setGlobalFilter(""); setColumnFilters([]); };
   const visibleColumns = table.getVisibleLeafColumns().length;
-  const meta = (c: Column<T, unknown>) => (c.columnDef.meta ?? {}) as DataTableColumnMeta;
+  const meta = (c: Column<DataTableFeatures, T, unknown>) => (c.columnDef.meta ?? {}) as DataTableColumnMeta;
 
-  const pinStyle = (c: Column<T, unknown>): React.CSSProperties => {
+  const pinStyle = (c: Column<DataTableFeatures, T, unknown>): React.CSSProperties => {
     const side = c.getIsPinned();
     if (!side) return {};
+    const edge = side === "start" ? "left" : "right";
     return {
       position: "sticky",
-      [side]: side === "left" ? c.getStart("left") : c.getAfter("right"),
+      [edge]: side === "start" ? c.getStart("start") : c.getAfter("end"),
       width: c.getSize(),
       minWidth: c.getSize(),
     };
   };
-  const pinClass = (c: Column<T, unknown>) =>
+  const pinClass = (c: Column<DataTableFeatures, T, unknown>) =>
     cn(
       c.getIsPinned() && "is-pinned",
-      c.getIsPinned() === "left" && c.getIsLastColumn("left") && "is-pinned-edge-start",
-      c.getIsPinned() === "right" && c.getIsFirstColumn("right") && "is-pinned-edge-end",
+      c.getIsPinned() === "start" && c.getIsLastColumn("start") && "is-pinned-edge-start",
+      c.getIsPinned() === "end" && c.getIsFirstColumn("end") && "is-pinned-edge-end",
       meta(c).align === "end" && "is-num",
     );
 
@@ -665,7 +711,7 @@ export function DataTable<T>({
         </tr>
       );
     }
-    return <>{spacer(start)}{visible.map((row: Row<T>, index) => (
+    return <>{spacer(start)}{visible.map((row: Row<DataTableFeatures, T>, index) => (
       <tr
         key={row.id}
         aria-rowindex={height ? start + index + 2 : undefined}
@@ -685,7 +731,7 @@ export function DataTable<T>({
     ))}{spacer(rows.length - start - visible.length)}</>;
   };
 
-  const { pageIndex, pageSize } = table.getState().pagination;
+  const { pageIndex, pageSize } = pagination;
   const from = filtered === 0 ? 0 : pageIndex * pageSize + 1;
   const to = Math.min(filtered, (pageIndex + 1) * pageSize);
 
@@ -807,4 +853,4 @@ export function DataTable<T>({
 
 npm: `import { facetFilter, DEFAULT_DATA_TABLE_LABELS, IconAction, DataTableColumnHeader, DataTable } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { DataTableColumnMeta, DataTableFacet } from "@goozz-ui/ui"`
+Types: `import type { DataTableFeatures, DataTableColumnDef, DataTableColumnMeta, DataTableFacet } from "@goozz-ui/ui"`

@@ -212,7 +212,7 @@ The kit's menu in depth: a search that stands outside the window, rows that scro
 
 **SpatialAlert** 3D / XR
 
-The kit's notice board with real depth: four variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.
+The kit's notice board with real depth: five variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.
 
 `title`, `description`, `glyph`, `variant`
 

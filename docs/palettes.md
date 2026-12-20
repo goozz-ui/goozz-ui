@@ -90,11 +90,13 @@ my-palette.css:
   --gz-danger-text: #FFF8E7;
   --gz-info: #5D7486;
   --gz-info-text: #FFF8E7;
+  --gz-warning: #886014;
   --gz-accent: #BFE3EE;
   --gz-accent-text: #3B2618;
   --gz-tint-success: #EEF5DD;
   --gz-tint-info: #E3EBF0;
   --gz-tint-danger: #F7E1D8;
+  --gz-tint-warning: #F6E5C0;
   --gz-ring: #B04A2C;
   --gz-overlay: rgb(59 38 24 / 0.55);
   --gz-contact: rgb(59 38 24 / 0.38);
@@ -149,11 +151,13 @@ Default. Terracotta tiles, warm lime-washed walls, rice gold and bamboo green.
 - `--gz-danger-text`: #FFF8E7
 - `--gz-info`: #5D7486
 - `--gz-info-text`: #FFF8E7
+- `--gz-warning`: #886014
 - `--gz-accent`: #BFE3EE
 - `--gz-accent-text`: #3B2618
 - `--gz-tint-success`: #EEF5DD
 - `--gz-tint-info`: #E3EBF0
 - `--gz-tint-danger`: #F7E1D8
+- `--gz-tint-warning`: #F6E5C0
 - `--gz-ring`: #B04A2C
 - `--gz-overlay`: rgb(59 38 24 / 0.55)
 - `--gz-contact`: rgb(59 38 24 / 0.38)
@@ -198,11 +202,13 @@ Young rice and banana leaves after rain.
 - `--gz-danger-text`: #FFF6EE
 - `--gz-info`: #4F6E7E
 - `--gz-info-text`: #F4FBFF
+- `--gz-warning`: #836A10
 - `--gz-accent`: #CFE8D8
 - `--gz-accent-text`: #26301A
 - `--gz-tint-success`: #E2F2E6
 - `--gz-tint-info`: #E1EBEF
 - `--gz-tint-danger`: #F6E1D9
+- `--gz-tint-warning`: #F5F0CB
 - `--gz-ring`: #3F6E2A
 - `--gz-overlay`: rgb(38 48 26 / 0.55)
 - `--gz-contact`: rgb(38 48 26 / 0.36)
@@ -247,11 +253,13 @@ Lotus pond in early summer: petal pink, leaf green, warm cream.
 - `--gz-danger-text`: #FFF5F2
 - `--gz-info`: #5E6C8A
 - `--gz-info-text`: #F6F8FF
+- `--gz-warning`: #8E630D
 - `--gz-accent`: #CFE6D2
 - `--gz-accent-text`: #3D1F28
 - `--gz-tint-success`: #EAF4E4
 - `--gz-tint-info`: #E7EAF3
 - `--gz-tint-danger`: #F8DEDB
+- `--gz-tint-warning`: #FCEAD1
 - `--gz-ring`: #B2456A
 - `--gz-overlay`: rgb(61 31 40 / 0.55)
 - `--gz-contact`: rgb(61 31 40 / 0.36)
@@ -296,11 +304,13 @@ Morning river and sky: clear blues with sandy banks.
 - `--gz-danger-text`: #FFF6F4
 - `--gz-info`: #5A6F86
 - `--gz-info-text`: #F5F9FF
+- `--gz-warning`: #8D6411
 - `--gz-accent`: #C6E6D9
 - `--gz-accent-text`: #1C2C36
 - `--gz-tint-success`: #E1F2EA
 - `--gz-tint-info`: #E2EAF2
 - `--gz-tint-danger`: #F6E0DC
+- `--gz-tint-warning`: #F4EDD8
 - `--gz-ring`: #2D6A92
 - `--gz-overlay`: rgb(28 44 54 / 0.55)
 - `--gz-contact`: rgb(28 44 54 / 0.34)
@@ -345,11 +355,13 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-danger-text`: #24100A
 - `--gz-info`: #8FA6C9
 - `--gz-info-text`: #141A26
+- `--gz-warning`: #F2C25A
 - `--gz-accent`: #3D5470
 - `--gz-accent-text`: #F3E7C9
 - `--gz-tint-success`: #2F3B2E
 - `--gz-tint-info`: #2B3142
 - `--gz-tint-danger`: #3E2A2E
+- `--gz-tint-warning`: #3D3424
 - `--gz-ring`: #F2C25A
 - `--gz-overlay`: rgb(8 6 14 / 0.7)
 - `--gz-contact`: rgb(0 0 0 / 0.5)

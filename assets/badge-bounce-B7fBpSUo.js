@@ -1,0 +1,1 @@
+import{t as e}from"./badge-RalkDOWH.js";import{n as t}from"./art-DOKDMOw-.js";import{en as n}from"./index-B5PwtZRW.js";var r=n();function i(){return r.jsxs(e,{bounce:!0,variant:`outline`,children:[r.jsx(t,{}),` +120`]})}export{i as default};

@@ -5,8 +5,8 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.32.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.2.1 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.26 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.27 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -152,6 +152,114 @@ Goozz UI 1.0 brings tactile controls to web apps, games, simulations and immersi
 Goozz UI is MIT-licensed and can be used in commercial projects. The package includes Atelier, a standalone example of how to explain a physical interaction in context. It runs locally without an AI account.
 
 Docs: https://www.goozz.io/docs/
+
+## Migration guide
+
+What to change when you upgrade Goozz UI. Goozz UI is still 0.x, so a minor release can break the API. Each break is listed here, with the old and the new name. Old names are removed, with no deprecated aliases.
+
+### Upgrade steps
+
+1. Use React 19 and React DOM 19. React 18 is not supported since 0.32.
+2. Update the packages together, so `@goozz-ui/ui` and `@goozz-ui/icons` match.
+3. Run your type check (`tsc --noEmit`). Renamed and removed props show up as type errors. Fix them with the tables below, one release at a time.
+4. Projects that copied components from the shadcn registry: add them again (`npx shadcn@latest add`), or apply the same renames to your copies.
+
+Terminal:
+
+```bash
+npm install @goozz-ui/ui@latest @goozz-ui/icons@latest react@19 react-dom@19
+# Spatial (3D / VR / AR) also needs
+npm install three @react-three/fiber@9 @react-three/xr@6
+```
+
+### 0.32 → 0.33
+
+Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
+
+#### What breaks and how to migrate
+
+- `@goozz-ui/icons` 0.3.0 needs React 19 (peer `^19.0.0`, still optional). `@goozz-ui/ui` depends on `^0.3.0`.
+- DataTable uses `@tanstack/react-table` 9. Type `columns` with the new `DataTableColumnDef<T>` export instead of TanStack's `ColumnDef<T>`. Row types must satisfy TanStack's `RowData`. `facetFilter` is now `FilterFn<DataTableFeatures, any>`. The `pin` prop keeps `"left"` and `"right"`. Projects that copied `data-table` from the registry get `@tanstack/react-table@^9.3.1`.
+
+DataTable columns:
+
+```tsx
+// 0.32: TanStack Table 8
+import type { ColumnDef } from "@tanstack/react-table";
+const columns: ColumnDef<Plot>[] = [/* … */];
+
+// 0.33: TanStack Table 9
+import { DataTable, type DataTableColumnDef } from "@goozz-ui/ui";
+const columns: DataTableColumnDef<Plot>[] = [/* … */];
+<DataTable columns={columns} data={plots} pin={{ left: ["id"], right: ["actions"] }} />
+```
+
+### 0.31 → 0.32
+
+The API is cleaned up in one step: names match across 2D and Spatial, old names are removed with no deprecated aliases, and React 18 is no longer supported. Update the calls in the table before upgrading.
+
+#### What breaks and how to migrate
+
+| Old | New | Applies to |
+|---|---|---|
+| `loading` | `pending` | Button |
+| `label` | `aria-label` | DataTable, Inventory, SkillTree, Gallery, Shop, CharacterPortrait |
+| `searchPlaceholder`, `errorText` | `labels.searchPlaceholder`, `labels.error` | DataTable |
+| `empty` | `emptyText` | DataTable, SpatialDataTable, CommandPalette, Chart, NotificationCenter |
+| `initialSort` | `defaultSorting` | DataTable, SpatialDataTable |
+| `HeadCell` (export) | removed from the exports | DataTable |
+| `menuLabel`, `resizeLabel`, `unreadLabel` | `labels.menu`, `labels.resize`, `labels.unread` | AppShell, SplitPane, NotificationCenter |
+| `backLabel`, `nextLabel`, `finishLabel` | `labels.back`, `labels.next`, `labels.finish` | Onboarding |
+| `size` | `slotSize` | ItemSlot |
+| `hideSingleQuantity` | `showSingleQuantity` (default `false`) | ItemSlot |
+| `enabled` | `disabled` (inverted) | ItemTooltip |
+| `onSelectedChange`, `maxQty` | `onSelect`, `maxQuantity` | Crafting, SpatialCrafting |
+| `emptyText` | `labels.empty` | OrderBoard, SpatialOrderBoard |
+| `selected`, `defaultSelected` | `selectedIndex`, `defaultSelectedIndex` | Inventory, SpatialInventory |
+| `allLabel` | `labels.all` | Inventory, Gallery, Shop |
+| `selected`, `defaultSelected` | `selectedId`, `defaultSelectedId` | SkillTree, SpatialSkillTree |
+| `onOpenChange` | `onOpenIdChange` | Gallery, SpatialGallery |
+| `progressLabel`, `lockedName` | `labels.progress`, `labels.locked` | Gallery |
+| `onMarkerSelect` | `onSelect` | GameMap, SpatialGameMap |
+| `lockedName` | `labels.locked` | GameMap, MiniMap |
+| `onOpen` | `onActivate` | MiniMap |
+| `onSelectDay` | `onSelect` | SeasonCalendar, SpatialSeasonCalendar |
+| `onSelectSeries` | `onSelect` | TimeSeriesChart, SpatialTimeSeriesChart |
+| `onCurrencySelect` | `onActivate` | CurrencyBar, SpatialCurrencyBar |
+| `ariaLabel` | `aria-label` | GrowthTimer, SpatialGrowthTimer, SpatialKnob |
+| `format` | `formatTime` | GrowthTimer, SpatialGrowthTimer |
+| `format` | `formatValue` | MotionNumber |
+| `onSelect` (activation) | `onActivate` | Shop, Leaderboard, BuffBar, SpatialShop, SpatialLeaderboard, SpatialBuffBar |
+| `confirmLabel`, `skipLabel` | `labels.confirm`, `labels.skip` | PerkPicker, SpatialPerkPicker |
+| `freeLabel` | `labels.free` | PriceTag (Spatial PriceTag keeps `freeLabel`) |
+| `secondaryAction.onClick` | `secondaryAction.onPress` | SpatialRewardReveal |
+| `tone="danger"` | `variant="destructive"` | GameShellMenuItem |
+| `hideHeader` | `showHeader` (inverted) | Achievements |
+| `size` (tuple) | `dimensions` | SpatialPanel, SpatialPaperTear, SpatialParallax, SpatialSwitch |
+| `size` (number) | `side` | SpatialCheckbox, SpatialRadioGroupItem |
+| `onClose` | `open`, `defaultOpen`, `onOpenChange` | SpatialPanel |
+| `tone` | `variant` (`0 \` | 1 \ | 2`)` | SpatialTree |
+| `SpatialMenuItem` | `SpatialDropdownMenuItem` | Spatial menus |
+| `SpatialSelectOption` | `SpatialSelectItem` | Spatial select |
+| `ScoreboardSide` | `SpatialScoreSide` | Spatial scoreboard |
+| `MenuBoard` | `SpatialMenuBoard` (internal, not supported API) | Spatial select |
+| `onChoose` | `onSelect` | MainMenu, LevelSelect, CharacterSelect, TeamSelector |
+| `selected` | `selectedId` | MainMenu, LevelSelect, CharacterSelect, TeamSelector |
+| `onStep` | `onIndexChange` | TutorialOverlay |
+| `onChange` | `onValueChange` | SettingsPanel |
+| `onChange` | `onReadyChange` | ReadyCheck |
+| `onChange` | `onKeysChange` | InputMapper |
+| `onChange` | `onBagsChange` | TradingPanel |
+
+#### Behaviour changes
+
+- CardHand, CardGrid, Inventory and TimeSeriesChart show the highlight when uncontrolled. They keep their own selection.
+- ReadyCheck: a consumer `onClick` now runs before the toggle. Call `preventDefault()` to stop the toggle.
+- React 18 is no longer supported. The peer range is `^19.0.0`. `@goozz-ui/icons` keeps its own peer range, which still allows React 18.
+
+Everything else in each release, including what was added, is in the [changelog](https://github.com/goozz-ui/goozz-ui/blob/main/CHANGELOG.md).
+
+Docs: https://www.goozz.io/docs/migration/
 
 ## Fundamentals
 
@@ -502,11 +610,13 @@ my-palette.css:
   --gz-danger-text: #FFF8E7;
   --gz-info: #5D7486;
   --gz-info-text: #FFF8E7;
+  --gz-warning: #886014;
   --gz-accent: #BFE3EE;
   --gz-accent-text: #3B2618;
   --gz-tint-success: #EEF5DD;
   --gz-tint-info: #E3EBF0;
   --gz-tint-danger: #F7E1D8;
+  --gz-tint-warning: #F6E5C0;
   --gz-ring: #B04A2C;
   --gz-overlay: rgb(59 38 24 / 0.55);
   --gz-contact: rgb(59 38 24 / 0.38);
@@ -561,11 +671,13 @@ Default. Terracotta tiles, warm lime-washed walls, rice gold and bamboo green.
 - `--gz-danger-text`: #FFF8E7
 - `--gz-info`: #5D7486
 - `--gz-info-text`: #FFF8E7
+- `--gz-warning`: #886014
 - `--gz-accent`: #BFE3EE
 - `--gz-accent-text`: #3B2618
 - `--gz-tint-success`: #EEF5DD
 - `--gz-tint-info`: #E3EBF0
 - `--gz-tint-danger`: #F7E1D8
+- `--gz-tint-warning`: #F6E5C0
 - `--gz-ring`: #B04A2C
 - `--gz-overlay`: rgb(59 38 24 / 0.55)
 - `--gz-contact`: rgb(59 38 24 / 0.38)
@@ -610,11 +722,13 @@ Young rice and banana leaves after rain.
 - `--gz-danger-text`: #FFF6EE
 - `--gz-info`: #4F6E7E
 - `--gz-info-text`: #F4FBFF
+- `--gz-warning`: #836A10
 - `--gz-accent`: #CFE8D8
 - `--gz-accent-text`: #26301A
 - `--gz-tint-success`: #E2F2E6
 - `--gz-tint-info`: #E1EBEF
 - `--gz-tint-danger`: #F6E1D9
+- `--gz-tint-warning`: #F5F0CB
 - `--gz-ring`: #3F6E2A
 - `--gz-overlay`: rgb(38 48 26 / 0.55)
 - `--gz-contact`: rgb(38 48 26 / 0.36)
@@ -659,11 +773,13 @@ Lotus pond in early summer: petal pink, leaf green, warm cream.
 - `--gz-danger-text`: #FFF5F2
 - `--gz-info`: #5E6C8A
 - `--gz-info-text`: #F6F8FF
+- `--gz-warning`: #8E630D
 - `--gz-accent`: #CFE6D2
 - `--gz-accent-text`: #3D1F28
 - `--gz-tint-success`: #EAF4E4
 - `--gz-tint-info`: #E7EAF3
 - `--gz-tint-danger`: #F8DEDB
+- `--gz-tint-warning`: #FCEAD1
 - `--gz-ring`: #B2456A
 - `--gz-overlay`: rgb(61 31 40 / 0.55)
 - `--gz-contact`: rgb(61 31 40 / 0.36)
@@ -708,11 +824,13 @@ Morning river and sky: clear blues with sandy banks.
 - `--gz-danger-text`: #FFF6F4
 - `--gz-info`: #5A6F86
 - `--gz-info-text`: #F5F9FF
+- `--gz-warning`: #8D6411
 - `--gz-accent`: #C6E6D9
 - `--gz-accent-text`: #1C2C36
 - `--gz-tint-success`: #E1F2EA
 - `--gz-tint-info`: #E2EAF2
 - `--gz-tint-danger`: #F6E0DC
+- `--gz-tint-warning`: #F4EDD8
 - `--gz-ring`: #2D6A92
 - `--gz-overlay`: rgb(28 44 54 / 0.55)
 - `--gz-contact`: rgb(28 44 54 / 0.34)
@@ -757,11 +875,13 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-danger-text`: #24100A
 - `--gz-info`: #8FA6C9
 - `--gz-info-text`: #141A26
+- `--gz-warning`: #F2C25A
 - `--gz-accent`: #3D5470
 - `--gz-accent-text`: #F3E7C9
 - `--gz-tint-success`: #2F3B2E
 - `--gz-tint-info`: #2B3142
 - `--gz-tint-danger`: #3E2A2E
+- `--gz-tint-warning`: #3D3424
 - `--gz-ring`: #F2C25A
 - `--gz-overlay`: rgb(8 6 14 / 0.7)
 - `--gz-contact`: rgb(0 0 0 / 0.5)
@@ -1965,7 +2085,7 @@ The kit's menu in depth: a search that stands outside the window, rows that scro
 
 **SpatialAlert** 3D / XR
 
-The kit's notice board with real depth: four variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.
+The kit's notice board with real depth: five variants on their own tints, a glyph of the kit at the words' left, the title on a 1.35 line and the muted line under it.
 
 `title`, `description`, `glyph`, `variant`
 
@@ -2831,7 +2951,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, fundamentals, studio, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, migration, fundamentals, studio, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ### Tools
@@ -8798,9 +8918,9 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/data-table`
 ### Usage
 
 ```tsx
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter } from "@/components/ui/data-table"
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table"
 
-const columns: ColumnDef<Plot>[] = [
+const columns: DataTableColumnDef<Plot>[] = [
   { accessorKey: "id", size: 96, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
   { accessorKey: "status", filterFn: facetFilter, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" /> },
   { accessorKey: "yield", meta: { align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
@@ -8825,7 +8945,7 @@ const columns: ColumnDef<Plot>[] = [
 |---|---|---|---|
 | aria-label | `string` | – | Accessible name of the table, e.g. "Plots". |
 | labels | `Partial<DataTableLabels>` | `{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }` | Visible text: searchPlaceholder for the search field, error for the error state. |
-| columns / data | `ColumnDef<T>[] / T[]` | – | TanStack Table v8 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
+| columns / data | `DataTableColumnDef<T>[] / T[]` | – | TanStack Table v9 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
 | pin | `{ left?: string[]; right?: string[] }` | – | Columns frozen to the edges (ID/name left, actions right). The middle scrolls. |
 | facets | `{ column; title; options? }[]` | – | One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`. |
 | bulkActions | `(rows, clear) => ReactNode` | – | Turns on selection; shown in a bar inside the board when rows are selected. |
@@ -8847,10 +8967,9 @@ Table rules this component follows: full width; ID or name frozen left and actio
 ```tsx
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
@@ -8888,7 +9007,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
 export default function DataTableDemo() {
   const [open, setOpen] = useState<Plot | null>(null);
 
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     {
       accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" } satisfies DataTableColumnMeta, enableHiding: false,
       header: ({ column }) => <DataTableColumnHeader column={column} title="ID" />,
@@ -8986,15 +9105,36 @@ import {
   type Row,
   type RowSelectionState,
   type SortingState,
-  type VisibilityState,
+  type ColumnVisibilityState,
+  type RowData,
+  columnFacetingFeature,
+  columnFilteringFeature,
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createFacetedRowModel,
+  createFacetedUniqueValues,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_arrIncludes,
+  filterFn_equals,
+  filterFn_includesString,
+  filterFn_inNumberRange,
+  filterFn_weakEquals,
   flexRender,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { useControllable } from "@/lib/controllable";
 import { cn } from "@/lib/utils";
@@ -9009,8 +9149,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tooltip";
 
+// Module level so the feature set keeps one identity across renders.
+const features = tableFeatures({
+  rowSortingFeature,
+  columnFilteringFeature,
+  globalFilteringFeature,
+  columnFacetingFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  columnVisibilityFeature,
+  columnPinningFeature,
+  columnOrderingFeature,
+  columnSizingFeature,
+  columnResizingFeature,
+  sortedRowModel: createSortedRowModel(),
+  filteredRowModel: createFilteredRowModel(),
+  facetedRowModel: createFacetedRowModel(),
+  facetedUniqueValues: createFacetedUniqueValues(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, datetime: sortFn_datetime, basic: sortFn_basic },
+  filterFns: {
+    includesString: filterFn_includesString,
+    arrIncludes: filterFn_arrIncludes,
+    equals: filterFn_equals,
+    weakEquals: filterFn_weakEquals,
+    inNumberRange: filterFn_inNumberRange,
+  },
+});
+export type DataTableFeatures = typeof features;
+export type DataTableColumnDef<T extends RowData> = ColumnDef<DataTableFeatures, T, any>;
+
 /* ==========================================================================
-   DataTable — a full data table on TanStack Table v8:
+   DataTable — a full data table on TanStack Table v9:
    - full width; chosen columns frozen left (id/name) and right (actions), the middle scrolls
    - sticky header; every column sorts (arrow on the active column only)
    - toolbar: search, one faceted filter per fixed-value column (with counts), Reset, the count
@@ -9038,7 +9208,7 @@ export type DataTableFacet = {
 };
 
 /** Filter function for faceted columns: keeps rows whose value is one of the chosen values. */
-export const facetFilter: FilterFn<unknown> = (row, id, value: string[]) =>
+export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: string[]) =>
   !value?.length || value.includes(String(row.getValue(id)));
 
 export type DataTableLabels = {
@@ -9051,10 +9221,10 @@ export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
   error: "Couldn’t load this list.",
 };
 
-type DataTableProps<T> = {
+type DataTableProps<T extends RowData> = {
   /** Accessible name of the table, e.g. "Plots". */
   "aria-label": string;
-  columns: ColumnDef<T, any>[];
+  columns: DataTableColumnDef<T>[];
   data: T[];
   getRowId?: (row: T, index: number) => string;
   /** Column ids frozen to the left and right edges. The selection column is added to the left automatically. */
@@ -9171,7 +9341,7 @@ export function IconAction({ label, children, className, variant = "ghost", ...p
 }
 
 /** Sortable header. Click cycles ascending → descending → off. */
-export function DataTableColumnHeader<T>({ column, title }: { column: Column<T, unknown>; title: string }) {
+export function DataTableColumnHeader<T extends RowData>({ column, title }: { column: Column<DataTableFeatures, T, unknown>; title: string }) {
   if (!column.getCanSort()) return <span>{title}</span>;
   const dir = column.getIsSorted();
   return (
@@ -9188,7 +9358,7 @@ export function DataTableColumnHeader<T>({ column, title }: { column: Column<T, 
   );
 }
 
-function FacetFilter<T>({ column, title, options }: { column: Column<T, unknown>; title: string; options?: DataTableFacet["options"] }) {
+function FacetFilter<T extends RowData>({ column, title, options }: { column: Column<DataTableFeatures, T, unknown>; title: string; options?: DataTableFacet["options"] }) {
   const counts = column.getFacetedUniqueValues();
   const opts = options ?? [...counts.keys()].map((v) => ({ label: String(v), value: String(v) })).sort((a, b) => a.label.localeCompare(b.label));
   const chosen = new Set((column.getFilterValue() as string[] | undefined) ?? []);
@@ -9249,7 +9419,7 @@ const isInteractive = (el: EventTarget | null) =>
 
 /* ---------- The table ---------- */
 
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   "aria-label": label,
   columns: userColumns,
   data,
@@ -9286,7 +9456,7 @@ export function DataTable<T>({
   const [sorting, setSortingValue] = useControllable<SortingState>(sortingProp, fromUrl.sorting ?? defaultSorting, onSortingChange);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(fromUrl.filters ?? []);
   const [globalFilter, setGlobalFilter] = React.useState(fromUrl.q ?? "");
-  const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({});
   const [rowSelection, setRowSelectionValue] = useControllable<RowSelectionState>(rowSelectionProp, defaultRowSelection, onRowSelectionChange);
   const [pagination, setPaginationValue] = useControllable<PaginationState>(
     paginationProp,
@@ -9307,9 +9477,9 @@ export function DataTable<T>({
   }, []);
   const leftPins = [...(enableSelection ? ["select"] : []), ...(compact ? (pin?.left ?? []).slice(0, 1) : pin?.left ?? [])];
 
-  const columns = React.useMemo<ColumnDef<T, any>[]>(() => {
+  const columns = React.useMemo<DataTableColumnDef<T>[]>(() => {
     if (!enableSelection) return userColumns;
-    const select: ColumnDef<T, any> = {
+    const select: DataTableColumnDef<T> = {
       id: "select",
       size: 52,
       enableSorting: false,
@@ -9328,7 +9498,8 @@ export function DataTable<T>({
     return [select, ...userColumns];
   }, [enableSelection, userColumns]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     getRowId,
@@ -9339,7 +9510,7 @@ export function DataTable<T>({
       columnVisibility,
       rowSelection,
       pagination,
-      columnPinning: { left: leftPins, right: pin?.right ?? [] },
+      columnPinning: { start: leftPins, end: pin?.right ?? [] },
     },
     enableRowSelection: enableSelection,
     onSortingChange: (u) => setSortingValue(typeof u === "function" ? u(sorting) : u),
@@ -9350,12 +9521,6 @@ export function DataTable<T>({
     onPaginationChange: (u) => setPaginationValue(typeof u === "function" ? u(pagination) : u),
     globalFilterFn: "includesString",
     autoResetPageIndex: false,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
-    getPaginationRowModel: getPaginationRowModel(),
   });
 
   React.useEffect(() => {
@@ -9373,23 +9538,24 @@ export function DataTable<T>({
   const isFiltered = !!globalFilter || columnFilters.length > 0;
   const reset = () => { setGlobalFilter(""); setColumnFilters([]); };
   const visibleColumns = table.getVisibleLeafColumns().length;
-  const meta = (c: Column<T, unknown>) => (c.columnDef.meta ?? {}) as DataTableColumnMeta;
+  const meta = (c: Column<DataTableFeatures, T, unknown>) => (c.columnDef.meta ?? {}) as DataTableColumnMeta;
 
-  const pinStyle = (c: Column<T, unknown>): React.CSSProperties => {
+  const pinStyle = (c: Column<DataTableFeatures, T, unknown>): React.CSSProperties => {
     const side = c.getIsPinned();
     if (!side) return {};
+    const edge = side === "start" ? "left" : "right";
     return {
       position: "sticky",
-      [side]: side === "left" ? c.getStart("left") : c.getAfter("right"),
+      [edge]: side === "start" ? c.getStart("start") : c.getAfter("end"),
       width: c.getSize(),
       minWidth: c.getSize(),
     };
   };
-  const pinClass = (c: Column<T, unknown>) =>
+  const pinClass = (c: Column<DataTableFeatures, T, unknown>) =>
     cn(
       c.getIsPinned() && "is-pinned",
-      c.getIsPinned() === "left" && c.getIsLastColumn("left") && "is-pinned-edge-start",
-      c.getIsPinned() === "right" && c.getIsFirstColumn("right") && "is-pinned-edge-end",
+      c.getIsPinned() === "start" && c.getIsLastColumn("start") && "is-pinned-edge-start",
+      c.getIsPinned() === "end" && c.getIsFirstColumn("end") && "is-pinned-edge-end",
       meta(c).align === "end" && "is-num",
     );
 
@@ -9454,7 +9620,7 @@ export function DataTable<T>({
         </tr>
       );
     }
-    return <>{spacer(start)}{visible.map((row: Row<T>, index) => (
+    return <>{spacer(start)}{visible.map((row: Row<DataTableFeatures, T>, index) => (
       <tr
         key={row.id}
         aria-rowindex={height ? start + index + 2 : undefined}
@@ -9474,7 +9640,7 @@ export function DataTable<T>({
     ))}{spacer(rows.length - start - visible.length)}</>;
   };
 
-  const { pageIndex, pageSize } = table.getState().pagination;
+  const { pageIndex, pageSize } = pagination;
   const from = filtered === 0 ? 0 : pageIndex * pageSize + 1;
   const to = Math.min(filtered, (pageIndex + 1) * pageSize);
 
@@ -10708,13 +10874,13 @@ import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| variant | `"default" \| "success" \| "info" \| "destructive"` | `"default"` | Tint and glyph colour. |
+| variant | `"default" \| "success" \| "info" \| "warning" \| "destructive"` | `"default"` | Tint and glyph colour. |
 
 ### Example
 
 ```tsx
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { CloudRain, Info, Rice, X } from "@goozz-ui/icons";
+import { CloudRain, Droplet, Info, Rice, X } from "@goozz-ui/icons";
 
 export default function AlertDemo() {
   return (
@@ -10722,6 +10888,7 @@ export default function AlertDemo() {
       <Alert><Info /><AlertTitle>Market day tomorrow</AlertTitle><AlertDescription>Prices for bananas go up by 10%.</AlertDescription></Alert>
       <Alert variant="success"><Rice /><AlertTitle>Good harvest</AlertTitle><AlertDescription>Your paddies produced 20% more grain this season.</AlertDescription></Alert>
       <Alert variant="info"><CloudRain /><AlertTitle>Rain this afternoon</AlertTitle><AlertDescription>Bring the drying rice inside before 3 pm.</AlertDescription></Alert>
+      <Alert variant="warning"><Droplet /><AlertTitle>Low water</AlertTitle><AlertDescription>The paddies need watering before dusk.</AlertDescription></Alert>
       <Alert variant="destructive"><X /><AlertTitle>Couldn’t save</AlertTitle><AlertDescription>You’re offline. We’ll try again when you’re back.</AlertDescription></Alert>
     </div>
   );
@@ -10737,7 +10904,7 @@ import { cn } from "@/lib/utils";
 
 const alertVariants = cva("gz-alert", {
   variants: {
-    variant: { default: "", success: "gz-alert--success", info: "gz-alert--info", destructive: "gz-alert--destructive" },
+    variant: { default: "", success: "gz-alert--success", info: "gz-alert--info", warning: "gz-alert--warning", destructive: "gz-alert--destructive" },
   },
   defaultVariants: { variant: "default" },
 });
@@ -10949,10 +11116,9 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 ```tsx
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import type { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnMeta } from "@/components/ui/data-table";
+import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef, type DataTableColumnMeta } from "@/components/ui/data-table";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
@@ -10990,7 +11156,7 @@ function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
 export default function DataTableDemo() {
   const [open, setOpen] = useState<Plot | null>(null);
 
-  const columns = useMemo<ColumnDef<Plot, any>[]>(() => [
+  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     {
       accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" } satisfies DataTableColumnMeta, enableHiding: false,
       header: ({ column }) => <DataTableColumnHeader column={column} title="ID" />,
@@ -36563,7 +36729,7 @@ export { SpatialMenuBoard };
 
 ## Spatial Alert
 
-3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
+3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-warning, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
 
 Docs: https://www.goozz.io/docs/components/spatial-alert/
 
@@ -36591,7 +36757,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 | title | `string` | – | The title of the alert (.gz-alert__title), size-md on the rule's own 1.35 line. It names the alert for a screen reader. |
 | description | `string` | – | The line under the title (.gz-alert__description), size-sm in --gz-text-muted, on the second row of the rule's grid. |
 | glyph | `SpatialGlyphName` | – | One of the kit's glyphs, as the 2D alert is given an svg child: .gz-alert > svg, 28px, spanning the two rows, in the ink the variant names. |
-| variant | `"default" \| "success" \| "info" \| "destructive"` | `"default"` | The tint of the board and the ink of its glyph, the rule's own --tone and --icon. Default is the plain surface board with an outline glyph. |
+| variant | `"default" \| "success" \| "info" \| "warning" \| "destructive"` | `"default"` | The tint of the board and the ink of its glyph, the rule's own --tone and --icon. Default is the plain surface board with an outline glyph. |
 | width | `number` | `448` | The width of the board, in design px. The 2D alert fills its container; the docs page caps it at max-w-md, 448px. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a flat board tinted like the glass rule tints it, with the kit's sheen and rim. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
@@ -36599,7 +36765,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 Built from the same numbers as the 2D `.gz-alert`: `var(--gz-space-3)` and `var(--gz-space-4)` of padding, `var(--gz-border-thick)` of outline (none under Liquid Glass), `var(--gz-radius-lg)`, the 28px glyph past the words with the `var(--gz-space-3)` gap, the 2px between the title and the description, the 4px of outline under the board, and the 4px a stacked alert keeps below itself — which the app lays out, as a 2D page's flow does.
 
-Every colour is the rule's own: the four variants are the `--tone` and `--icon` their rules set, read through the theme, and the face is `var(--gz-shadow-plastic), var(--tone)` — the dome over the tint — painted from the rule's own words.
+Every colour is the rule's own: the five variants are the `--tone` and `--icon` their rules set, read through the theme, and the face is `var(--gz-shadow-plastic), var(--tone)` — the dome over the tint — painted from the rule's own words.
 
 Under Liquid Glass the board keeps `--gz-radius-lg` (glass.css takes only the border away), keeps its `--tone` at `--gz-glass-board`, and casts the two float shadows of the panels row behind itself; the blurred one of the rule is the shadow the scene's directional light really casts.
 
@@ -36618,19 +36784,20 @@ import { ALERT, alertHeight } from "@/spatial/alert-state";
 /** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
 
-/** The four alerts of the 2D demo, each with its own glyph. */
-const ALERTS: { variant: "default" | "success" | "info" | "destructive"; glyph: "info" | "rice" | "rain" | "close"; title: string; description?: string }[] = [
+/** The five alerts of the 2D demo, each with its own glyph. */
+const ALERTS: { variant: "default" | "success" | "info" | "warning" | "destructive"; glyph: "info" | "rice" | "rain" | "drop" | "close"; title: string; description?: string }[] = [
   { variant: "default", glyph: "info", title: "Market day tomorrow", description: "Prices for bananas go up by 10%." },
   { variant: "success", glyph: "rice", title: "Good harvest", description: "Your paddies produced 20% more grain this season." },
   { variant: "info", glyph: "rain", title: "Rain this afternoon", description: "Bring the drying rice inside before 3 pm." },
+  { variant: "warning", glyph: "drop", title: "Low water", description: "The paddies need watering before dusk." },
   { variant: "destructive", glyph: "close", title: "Couldn't save", description: "You're offline. We'll try again when you're back." },
 ];
 
-/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these four alerts. */
+/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these five alerts. */
 const CAMERA = { distance: 1.5, height: 0.55 };
 const STAND: [number, number, number] = [0, CAMERA.height, 0.01];
-/** The camera, its target and its orbit, for a stack of four alerts as the rule makes them (about 80px each). */
-const FRAME = fitStage(WIDTH, 320, { centre: STAND, distance: CAMERA.distance });
+/** The camera, its target and its orbit, for a stack of five alerts as the rule makes them (about 80px each). */
+const FRAME = fitStage(WIDTH, 400, { centre: STAND, distance: CAMERA.distance });
 
 /**
  * The stack, laid out the way the 2D demo's grid lays it out: each board as tall as its words and the rule's
@@ -36667,7 +36834,7 @@ function AlertStack() {
 export default function SpatialAlertDemo() {
   return (
     <SpatialDemoFrame
-      status="The notice board of the kit: its four variants, each with its glyph."
+      status="The notice board of the kit: its five variants, each with its glyph."
       camera={FRAME.camera}
       target={FRAME.target}
       orbit={FRAME.orbit}
@@ -36742,7 +36909,7 @@ export type SpatialAlertProps = {
 };
 
 /**
- * 3D alert, the .gz-alert of the kit with real depth: the four variants on their own tints, the glyph in
+ * 3D alert, the .gz-alert of the kit with real depth: the five variants on their own tints, the glyph in
  * --icon at the words' left, the 4px drop of outline under the board in plastic and a flat glass board under
  * Liquid Glass.
  */
@@ -36789,7 +36956,7 @@ function SpatialAlert({
   // The rule sets --tone on the board; the painter reads its words through it.
   const reads = withVars(read, { "--tone": ALERT_TONE_WORDS[variant] });
   // The ink the variant gives its glyph (.gz-alert > svg { color: var(--icon) }), as the theme names the colour.
-  const ink = { outline: colors.outline, success: colors.success, info: colors.info, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
+  const ink = { outline: colors.outline, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
 
   // The face the rule paints in plastic: the dome over --tone, and the glyph in --icon. Under Liquid Glass the
   // surface paints the tint, the sheen and the rim the glass rule gives, and the glyph is all this paints.

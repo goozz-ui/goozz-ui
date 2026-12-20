@@ -1,6 +1,6 @@
 # Spatial Alert
 
-3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
+3D alert, the .gz-alert of the kit with real depth: a board in --gz-border-thick and --gz-radius-lg on its 4px drop of outline, its face the satin dome over the variant's --tone (surface, tint-success, tint-info, tint-warning, tint-danger), one of the kit's glyphs at the words' left in the --icon the variant names, the title (size-md on the rule's own 1.35 line) and the description (size-sm in --gz-text-muted) beside it in the rule's own grid. Under Liquid Glass it is a flat board the glass rule tints at --gz-glass-board, its two float shadows cast behind it.
 
 Docs: https://www.goozz.io/docs/components/spatial-alert/
 
@@ -28,7 +28,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 | title | `string` | – | The title of the alert (.gz-alert__title), size-md on the rule's own 1.35 line. It names the alert for a screen reader. |
 | description | `string` | – | The line under the title (.gz-alert__description), size-sm in --gz-text-muted, on the second row of the rule's grid. |
 | glyph | `SpatialGlyphName` | – | One of the kit's glyphs, as the 2D alert is given an svg child: .gz-alert > svg, 28px, spanning the two rows, in the ink the variant names. |
-| variant | `"default" \| "success" \| "info" \| "destructive"` | `"default"` | The tint of the board and the ink of its glyph, the rule's own --tone and --icon. Default is the plain surface board with an outline glyph. |
+| variant | `"default" \| "success" \| "info" \| "warning" \| "destructive"` | `"default"` | The tint of the board and the ink of its glyph, the rule's own --tone and --icon. Default is the plain surface board with an outline glyph. |
 | width | `number` | `448` | The width of the board, in design px. The 2D alert fills its container; the docs page caps it at max-w-md, 448px. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: a flat board tinted like the glass rule tints it, with the kit's sheen and rim. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
@@ -36,7 +36,7 @@ import { SpatialAlert, SpatialProvider } from "@goozz-ui/ui/spatial"
 
 Built from the same numbers as the 2D `.gz-alert`: `var(--gz-space-3)` and `var(--gz-space-4)` of padding, `var(--gz-border-thick)` of outline (none under Liquid Glass), `var(--gz-radius-lg)`, the 28px glyph past the words with the `var(--gz-space-3)` gap, the 2px between the title and the description, the 4px of outline under the board, and the 4px a stacked alert keeps below itself — which the app lays out, as a 2D page's flow does.
 
-Every colour is the rule's own: the four variants are the `--tone` and `--icon` their rules set, read through the theme, and the face is `var(--gz-shadow-plastic), var(--tone)` — the dome over the tint — painted from the rule's own words.
+Every colour is the rule's own: the five variants are the `--tone` and `--icon` their rules set, read through the theme, and the face is `var(--gz-shadow-plastic), var(--tone)` — the dome over the tint — painted from the rule's own words.
 
 Under Liquid Glass the board keeps `--gz-radius-lg` (glass.css takes only the border away), keeps its `--tone` at `--gz-glass-board`, and casts the two float shadows of the panels row behind itself; the blurred one of the rule is the shadow the scene's directional light really casts.
 
@@ -55,19 +55,20 @@ import { ALERT, alertHeight } from "@/spatial/alert-state";
 /** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
 
-/** The four alerts of the 2D demo, each with its own glyph. */
-const ALERTS: { variant: "default" | "success" | "info" | "destructive"; glyph: "info" | "rice" | "rain" | "close"; title: string; description?: string }[] = [
+/** The five alerts of the 2D demo, each with its own glyph. */
+const ALERTS: { variant: "default" | "success" | "info" | "warning" | "destructive"; glyph: "info" | "rice" | "rain" | "drop" | "close"; title: string; description?: string }[] = [
   { variant: "default", glyph: "info", title: "Market day tomorrow", description: "Prices for bananas go up by 10%." },
   { variant: "success", glyph: "rice", title: "Good harvest", description: "Your paddies produced 20% more grain this season." },
   { variant: "info", glyph: "rain", title: "Rain this afternoon", description: "Bring the drying rice inside before 3 pm." },
+  { variant: "warning", glyph: "drop", title: "Low water", description: "The paddies need watering before dusk." },
   { variant: "destructive", glyph: "close", title: "Couldn't save", description: "You're offline. We'll try again when you're back." },
 ];
 
-/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these four alerts. */
+/** How far the camera stands from the stack, and where it stands: where the rule stands a stack of these five alerts. */
 const CAMERA = { distance: 1.5, height: 0.55 };
 const STAND: [number, number, number] = [0, CAMERA.height, 0.01];
-/** The camera, its target and its orbit, for a stack of four alerts as the rule makes them (about 80px each). */
-const FRAME = fitStage(WIDTH, 320, { centre: STAND, distance: CAMERA.distance });
+/** The camera, its target and its orbit, for a stack of five alerts as the rule makes them (about 80px each). */
+const FRAME = fitStage(WIDTH, 400, { centre: STAND, distance: CAMERA.distance });
 
 /**
  * The stack, laid out the way the 2D demo's grid lays it out: each board as tall as its words and the rule's
@@ -104,7 +105,7 @@ function AlertStack() {
 export default function SpatialAlertDemo() {
   return (
     <SpatialDemoFrame
-      status="The notice board of the kit: its four variants, each with its glyph."
+      status="The notice board of the kit: its five variants, each with its glyph."
       camera={FRAME.camera}
       target={FRAME.target}
       orbit={FRAME.orbit}
@@ -179,7 +180,7 @@ export type SpatialAlertProps = {
 };
 
 /**
- * 3D alert, the .gz-alert of the kit with real depth: the four variants on their own tints, the glyph in
+ * 3D alert, the .gz-alert of the kit with real depth: the five variants on their own tints, the glyph in
  * --icon at the words' left, the 4px drop of outline under the board in plastic and a flat glass board under
  * Liquid Glass.
  */
@@ -226,7 +227,7 @@ function SpatialAlert({
   // The rule sets --tone on the board; the painter reads its words through it.
   const reads = withVars(read, { "--tone": ALERT_TONE_WORDS[variant] });
   // The ink the variant gives its glyph (.gz-alert > svg { color: var(--icon) }), as the theme names the colour.
-  const ink = { outline: colors.outline, success: colors.success, info: colors.info, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
+  const ink = { outline: colors.outline, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
 
   // The face the rule paints in plastic: the dome over --tone, and the glyph in --icon. Under Liquid Glass the
   // surface paints the tint, the sheen and the rim the glass rule gives, and the glyph is all this paints.
