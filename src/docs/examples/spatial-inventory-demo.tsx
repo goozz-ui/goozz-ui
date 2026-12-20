@@ -133,7 +133,7 @@ export default function SpatialInventoryDemo() {
           movable={movable}
           tooltip={tips}
           lockedFrom={view === "bag" && lockedTail ? 18 : undefined}
-          selected={picked}
+          selectedIndex={picked}
           onSelect={(_, index) => setPicked(index)}
           height={view === "cellar" ? 208 : undefined}
           scale={stage.scale}

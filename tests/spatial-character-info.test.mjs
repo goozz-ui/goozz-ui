@@ -277,7 +277,7 @@ test("the bars are the kit's own progress bars, and the head around them is .gz-
 
 test("the status chips are the kit's own badges, and the row the layout makes is the row they draw", () => {
   // The 2D component renders a chip per status, its tone the badge variant of the same name.
-  assert.ok(twoDee.includes('cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone}`)'), "the 2D status is a badge of its tone");
+  assert.ok(twoDee.includes('cn("gz-badge", s.tone && s.tone !== "default" && `gz-badge--${s.tone === "danger" ? "destructive" : s.tone}`)'), "the 2D status is a badge of its tone");
   const m = characterMetrics("full", 56, 2);
   const layout = layoutCharacter(460, SHEET, m, measure);
   const labels = SHEET.status.map((chip) => measure(chip.label, "badge"));
@@ -421,7 +421,7 @@ test("the sheet is the rules composed: painted from their words, built from the 
   assert.ok(spatial.includes("<SpatialProgress"), "the bars are the kit's own progress bars");
   assert.ok(spatial.includes('size="sm"'), "the bars stand at the sm track .gz-statbar stands at");
   assert.ok(spatial.includes("<SpatialBadge"), "the status chips are the kit's own badges");
-  assert.ok(spatial.includes("variant={chip.tone ?? \"default\"}"), "a chip is the badge variant of its tone");
+  assert.ok(spatial.includes("variant={chip.tone === \"danger\" ? \"destructive\" : chip.tone ?? \"default\"}"), "a chip is the badge variant of its tone");
   // A slot is a control on the mirror, chosen in the ring, pressing back the slot as the 2D onClick does.
   assert.ok(spatial.includes("useSpatialControl({"), "a slot takes the pointer, the keyboard and the mirror");
   assert.ok(spatial.includes("onEquipmentSelect?.(data)"), "a press hands the slot back");

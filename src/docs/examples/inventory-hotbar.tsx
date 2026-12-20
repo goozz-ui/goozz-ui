@@ -7,12 +7,12 @@ export default function InventoryHotbar() {
   const [active, setActive] = useState(0);
   return (
     <Inventory
-      label="Hotbar"
+      aria-label="Hotbar"
       items={bar}
       onItemsChange={setBar}
       columns={8}
       slotSize={56}
-      selected={active}
+      selectedIndex={active}
       onSelect={(_, i) => setActive(i)}
       onActivate={(item) => console.log("use", item.name)}
       style={{ padding: 8 }}
