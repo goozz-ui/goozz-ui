@@ -229,6 +229,8 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const on = group?.selected === value;
   const off = disabled || Boolean(group?.disabled);
+  // As in 2D, the landing animation is for a hand's move, not for an option already chosen when it first shows.
+  const [acted, setActed] = React.useState(false);
   const { state, pointerHandlers } = useSpatialToggle({
     id: `spatial-radio-${React.useId()}`,
     label,
@@ -238,7 +240,10 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
     disabled: off,
     sound,
     // A radio only switches on: choosing the selected option again changes nothing.
-    onChange: () => group?.select(value),
+    onChange: () => {
+      setActed(true);
+      group?.select(value);
+    },
   });
 
   const side = size ?? px(RADIO.side);
@@ -246,7 +251,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const glass = colors.isGlass && !off;
   const dotAt: [number, number, number] = frame ? frame.place({ x: (RADIO.side - RADIO.dot) / 2, y: (RADIO.side - RADIO.dot) / 2 - RADIO.dotLift, width: RADIO.dot, height: RADIO.dot }) : [0, 0, 0];
   // gz-jelly carries the dot from the moment it is chosen.
-  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), true);
+  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
 
   return (
     <group position={position}>

@@ -5,8 +5,8 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.37 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.38 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI [v0.34.1](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI [v0.34.2](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -257,9 +257,168 @@ The API is cleaned up in one step: names match across 2D and Spatial, old names 
 - ReadyCheck: a consumer `onClick` now runs before the toggle. Call `preventDefault()` to stop the toggle.
 - React 18 is no longer supported. The peer range is `^19.0.0`. `@goozz-ui/icons` keeps its own peer range, which still allows React 18.
 
-Everything else in each release, including what was added, is in the [changelog](https://github.com/goozz-ui/goozz-ui/blob/main/CHANGELOG.md).
+Everything else in each release, including what was added, is in the [changelog](https://www.goozz.io/docs/changelog/).
 
 Docs: https://www.goozz.io/docs/migration/
+
+## Changelog
+
+What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.34.2
+
+December 22, 2026
+
+A feel pass over the core controls: every one answers a press, and none moves before you touch it.
+
+#### New
+
+- Docs: a changelog page with every release since 0.31, linked from the sidebar and the footer.
+
+#### Changed
+
+- Switch, Radio Group, Toggle, Tabs and Accordion answer a press. They changed nothing until it was released.
+- Checkbox, Switch, Radio Group and Calendar play their landing once a hand has moved them. They played it as the page or a dialog opened. The Spatial ones follow.
+- Tooltip: moving on to the next trigger shows its tag at once.
+- Table: tighter cells on a phone, and a shade at the side that has more columns.
+- DataTable: the toolbar keeps the column button on the line of the filters where there is room.
+
+#### Fixed
+
+- A tap no longer leaves a piece in its hover look on a touch screen, across the whole kit and every material.
+- Button, Toggle, Select, choice cards and interactive cards no longer flicker with the pointer on their lower edge. Their wall takes the click too.
+- Calendar names the weekdays apart in Vietnamese (T2 to CN; it read "Th" six times), and raises only the first letter of its title. Spatial Calendar too.
+- Calendar without a `locale` hydrates cleanly when the server that rendered it speaks another language.
+- Tabs on a phone: labels without an icon sit in the middle of their tile.
+- Switch: a disabled one that is on keeps its colour inside its dashed edge.
+
+### 0.34.1
+
+December 22, 2026
+
+A visual pass over Goozz Spatial: rounded corners that stay round, words that stay in their tiles, and an AR stage that sets boards down whole.
+
+#### New
+
+- `SpatialIcon` takes `radius`, which clips the corners of its art.
+
+#### Changed
+
+- Alert: the icon of the default variant takes the text colour. It was the outline colour, near black on Lantern.
+- Spatial Dialogue Box tints the name plate and portrait with the speaker's colour, and Next is a chevron.
+- Spatial Achievements: locked badges are sunken and dimmed, unlocked ones raised.
+- Spatial Skill Tree draws its links as a wall with an inner line, and names stand on a plate.
+- Spatial Day Clock frames its sky.
+- Spatial Game Map: the search, the filter chips and the zoom keys are thin pieces laid out as in 2D, so they stop crowding each other and hiding the places. The keys are named "Zoom in" and "Zoom out" to a screen reader.
+- Component demos stand on one wall and counter, and fill the width of a phone.
+- Docs: the home and kit pages drop the small labels above headings and the row of badges, and a phone shows the actions before the film. Motion Studio uses the kit's own controls, with the result beside them.
+
+#### Fixed
+
+- Spatial Alert, Accordion, Badge and other tinted faces painted square corners over their rounded border.
+- Hex colours with alpha and durations in seconds, as a minified `goozz.css` writes them, are read correctly.
+- Entering AR no longer mounts the scene anew, so what was open stays open. The invisible AR hit plane no longer hides the foot of a board.
+- Liquid Glass: a piece's shadow no longer shows through the piece.
+- Spatial Accordion: the last row keeps its lower edge.
+- Spatial Character Info, Order Board, Crafting and Inventory: long words and counts stay inside their tiles.
+- DataTable rows glide to their new order, and `MotionNumber` counts, with the minified `styles.css` too. They read `.22s` as 0.22 ms, so neither was ever seen. A sort clicked mid-glide starts from where the rows are.
+- Spatial Accordion: a closed row says `aria-expanded="false"`, as the 2D one does.
+- Skill Tree: the reason a skill cannot be learned has a full danger border instead of a bar on one side.
+
+### 0.34.0
+
+December 22, 2026
+
+Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.
+
+#### New
+
+- BossBar takes an `icon` and becomes a boss plate with phase marks and a notched bar.
+- TargetFrame takes `icon`, `level`, `shield`, `side="ally"` and children, so it also serves as the player's plate.
+- HealthBar takes `shield`, a striped length after the health, and turns to `--gz-game-low` at a quarter or less.
+- AbilityBar abilities take `icon`, `hotkey`, `cost`, `charges`, `color` and `total`: square tiles with a cooldown sweep. A tile keeps its size while it cools down.
+- DamageNumber is outlined, with `floating` to rise and fade once. CombatLog events can carry an icon.
+- MainMenu, LevelSelect, CharacterSelect and TeamSelector options take `icon`, `stars` and `color`; with an icon a choice is a card.
+- TeamSelector options take `players` and `seats`, drawn as team cards, with `onInvite` for the empty seats.
+- GamePlayer takes an `avatar`. SaveSlot takes `thumbnail`, `detail` and `current`. SettingsPanel takes `icons`.
+- BattlePass rewards take `icon` and `rarity`, and BattlePass takes `progress`. LootTable entries take `icon` and `rarity`.
+
+#### Changed
+
+- BattlePass is a horizontal track that scrolls sideways when it does not fit; it was a list of rows.
+- TargetFrame shows its value on the bar and hides the bar's label from view; screen readers still get it.
+- PlayerCard shows ready as a tick with a screen reader label, and PingIndicator adds signal bars.
+- FriendsList buttons read "Invite"; the friend's name stays in the accessible name.
+- Bloomguard uses TargetFrame for its hero plate.
+
+#### Fixed
+
+- Goozz Spatial failed to build with three 0.188, which removed `SSAOPass`. `SpatialEffects` now uses Goozz's own copy of that pass.
+- Lists, result stats, key caps, key bindings, the chat row and the selected option of a menu were styled only on the docs site. Their styles now ship in `goozz.css`.
+- BossBar and TargetFrame use the enemy colour (`--gz-game-enemy`) instead of the player's green. The damage trail is pale, so it stands out on a red bar.
+- The selected option of MainMenu, LevelSelect, CharacterSelect and TeamSelector is marked with a ring; the others are plain buttons.
+- Cooldown shows the time left, then "Ready", instead of raw milliseconds on a full red bar. New token: `--gz-game-ready`.
+- SettingsPanel uses the kit's Slider and Switch and shows each value. TradingPanel uses the kit's Input for the quantity.
+- Item Card: flavour text is no longer cut off; the picture gives up the space.
+- Skill Tree: the zoom buttons have their own strip on wide screens, and the last row's names are no longer clipped.
+- Daily Reward: today's tile no longer overlaps the next day.
+
+### 0.33.0
+
+December 20, 2026
+
+Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
+
+This release renames or removes parts of the API. [See what to change](https://www.goozz.io/docs/migration/#to-0-33).
+
+#### New
+
+- Alert `variant="warning"`, in 2D and Spatial, on the new `--gz-tint-warning` and `--gz-warning` tokens (Spatial roles `tintWarning` and `warning`). The warning ink passes 4.5:1 on its tint in every palette. Toast `warning` is unchanged.
+
+### 0.32.0
+
+December 20, 2026
+
+The API is cleaned up in one step: names match across 2D and Spatial, old names are removed with no deprecated aliases, and React 18 is no longer supported. Update the calls in the table before upgrading.
+
+This release renames or removes parts of the API. [See what to change](https://www.goozz.io/docs/migration/#to-0-32).
+
+#### Added
+
+- Button, Avatar, Progress, SpatialProgress: `size="md"`, the same as `default`. Button: `variant="primary"`, the same as `default`.
+- Progress, Switch, Slider, SpatialSwitch, SpatialSlider, SpatialProgress: `error` accepts a string, shown as the title text.
+- Checkbox, RadioGroupItem, Toggle: `pending`, `error`, `sound`, as Switch has them.
+- DataTable: controlled `sorting`, `rowSelection`, `pagination` with `default*` and `on*Change`.
+- AppShell: `sidebarOpen`, `defaultSidebarOpen`, `onSidebarOpenChange`. SplitPane: controlled `size`.
+- Onboarding: `step`, `defaultStep`, `onStepChange`. TutorialOverlay: `onIndexChange`.
+- CommandPalette: `defaultOpen`, optional `trigger`. Calendar: `defaultSelected`.
+- Crafting: `search` accepts a string. TimeSeriesChart: `height` accepts a string, `defaultSelectedId`.
+- CardHand, CardGrid: `defaultSelectedId`. Gallery: `defaultOpenId`. Inventory: `defaultSelectedIndex`.
+- CharacterStatus, ComboCounter: `tone="danger"`, the same as the destructive badge.
+- GameMenu, RewardReveal, GameShellPanel, GameShellOverlay: `open` is optional, with `defaultOpen`; `onOpenChange` is optional.
+- SpatialPanel: `open`, `defaultOpen`, `onOpenChange`.
+- Exported types: `ButtonProps`, `ProgressProps`, `SliderProps`, `SwitchProps`, `DataTableProps`, `SpatialDataTableProps`. Each component with `labels` exports its `<Name>Labels` type and `DEFAULT_<NAME>_LABELS`.
+- Game kit (game-combat, game-flow, game-input, game-economy): components accept rest props and `className`, forward `ref`, and take `labels` where they show text.
+- Placeable Spatial components accept `ref` for their root group. Compound parts and overlays do not.
+
+#### Not in 0.32.0
+
+- Alert `variant="warning"` is deferred until the Spatial palette has a warning colour.
+
+### 0.31.0
+
+December 20, 2026
+
+- Package declarations resolve without a repository alias. The 2D entry supports React 18.2 and 19. Spatial needs React 19, Fiber 9 and XR 6.
+- Studio exports CSS, JSON, TypeScript and React examples. The default material controls typography and elevation until edited.
+- DataTable adds optional fixed-height windowing for read-only pages. Existing tables keep pagination.
+- Game Studio starters support local save slots. SpatialStage adds performance samples and a fallback during WebGL context loss.
+- The mobile product menu returns focus on Escape in WebKit.
+- The package includes the goozz CLI. The MCP resource index publishes version and compatibility information.
+
+Older versions are listed as [tags on GitHub](https://github.com/goozz-ui/goozz-ui/tags).
+
+Docs: https://www.goozz.io/docs/changelog/
 
 ## Fundamentals
 
@@ -2986,7 +3145,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The five palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, migration, fundamentals, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, migration, changelog, fundamentals, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ### Tools
@@ -6527,9 +6686,12 @@ type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
 function Checkbox({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: CheckboxProps) {
   const sfx = useOptionalGoozzSound();
   const hasError = Boolean(error);
+  // the landing animation is for a hand's move, not for a control that is already on when it first shows
+  const [acted, setActed] = React.useState(false);
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
+      data-acted={acted || undefined}
       data-pending={pending || undefined}
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
@@ -6537,6 +6699,7 @@ function Checkbox({ className, pending = false, error = false, sound = true, dis
       title={typeof error === "string" ? error : props.title}
       disabled={disabled || pending}
       onCheckedChange={(checked) => {
+        setActed(true);
         if (sound) sfx?.play(checked ? "press" : "release");
         onCheckedChange?.(checked);
       }}
@@ -6618,9 +6781,12 @@ type SwitchProps = React.ComponentProps<typeof SwitchPrimitive.Root> & {
 function Switch({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: SwitchProps) {
   const sfx = useOptionalGoozzSound();
   const hasError = Boolean(error);
+  // the landing animation is for a hand's move, not for a control that is already on when it first shows
+  const [acted, setActed] = React.useState(false);
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
+      data-acted={acted || undefined}
       data-pending={pending || undefined}
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
@@ -6628,6 +6794,7 @@ function Switch({ className, pending = false, error = false, sound = true, disab
       title={typeof error === "string" ? error : props.title}
       disabled={disabled || pending}
       onCheckedChange={(checked) => {
+        setActed(true);
         if (sound) sfx?.play(checked ? "press" : "release");
         onCheckedChange?.(checked);
       }}
@@ -9971,7 +10138,7 @@ export default function CalendarDemo() {
     <div className="grid justify-items-center gap-3">
       <Calendar mode="single" selected={day} onSelect={setDay} marked={market} aria-label="Pick a day" />
       <p className="m-0 text-sm text-text-muted" aria-live="polite">
-        {day ? `Picked ${day.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}` : "No day picked"} · dots are market days
+        {day ? `Picked ${day.toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" })}` : "No day picked"} · dots are market days
       </p>
     </div>
   );
@@ -10020,8 +10187,13 @@ const addMonths = (d: Date, n: number) => {
 };
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
+const noStore = () => () => {};
+
 function Calendar(props: CalendarProps) {
-  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale, className } = props;
+  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, className } = props;
+  // the server does not know the reader's language: English until hydration, then the browser's, so the two renders agree
+  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false);
+  const locale = localeProp ?? (hydrated ? undefined : "en");
   const today = React.useMemo(() => day0(new Date()), []);
   const [picked, setPicked] = React.useState(props.defaultSelected);
   const chosen = props.selected !== undefined ? props.selected : picked;
@@ -10029,6 +10201,7 @@ function Calendar(props: CalendarProps) {
   const [monthState, setMonthState] = React.useState(() => new Date(initial.getFullYear(), initial.getMonth(), 1));
   const month = monthProp ? new Date(monthProp.getFullYear(), monthProp.getMonth(), 1) : monthState;
   const [focus, setFocus] = React.useState<Date>(() => day0(initial));
+  const [acted, setActed] = React.useState(false); // a day jumps when it is picked, not when the board first shows
   const [hover, setHover] = React.useState<Date | undefined>();
   const grid = React.useRef<HTMLDivElement>(null);
   const wantFocus = React.useRef(false);
@@ -10053,12 +10226,16 @@ function Calendar(props: CalendarProps) {
   const fmtMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   const fmtDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtWeekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
 
   const start = addDays(month, -((month.getDay() - weekStartsOn + 7) % 7));
   const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
   const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7));
   const weekdays = days.slice(0, 7);
+  // two letters tell the days apart in most languages; where they do not (Vietnamese: Th 2, Th 3), the narrow name does (T2, T3)
+  const two = weekdays.map((d) => fmtWeekday.format(d).slice(0, 2));
+  const heads = new Set(two).size === 7 ? two : weekdays.map((d) => fmtWeekdayNarrow.format(d));
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => key(d))), [marked]);
   // keep the roving tab stop inside the shown month
   const tabDay = focus.getMonth() === month.getMonth() && focus.getFullYear() === month.getFullYear() ? focus : month;
@@ -10075,6 +10252,7 @@ function Calendar(props: CalendarProps) {
 
   const choose = (d: Date) => {
     if (disabled?.(d)) return;
+    setActed(true);
     setFocus(d);
     if (props.mode === "range") {
       const r = (chosen as DateRange | undefined) ?? {};
@@ -10110,7 +10288,7 @@ function Calendar(props: CalendarProps) {
   };
 
   return (
-    <div className={cn("gz-calendar", className)} data-mode={props.mode ?? "single"}>
+    <div className={cn("gz-calendar", className)} data-acted={acted || undefined} data-mode={props.mode ?? "single"}>
       <div className="gz-calendar__head">
         <button type="button" className="gz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
           <ChevronGlyph style={{ rotate: "180deg" }} />
@@ -10122,8 +10300,8 @@ function Calendar(props: CalendarProps) {
       </div>
       <div ref={grid} role="grid" aria-labelledby={props["aria-label"] ? undefined : titleId} aria-label={props["aria-label"]} className="gz-calendar__grid" onKeyDown={onKeyDown} onMouseLeave={() => setHover(undefined)}>
         <div role="row" className="gz-calendar__row">
-          {weekdays.map((d) => (
-            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="gz-calendar__weekday">{fmtWeekday.format(d).slice(0, 2)}</div>
+          {weekdays.map((d, i) => (
+            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="gz-calendar__weekday">{heads[i]}</div>
           ))}
         </div>
         {weeks.map((w, i) => (
@@ -10768,9 +10946,12 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>
 function RadioGroupItem({ className, pending = false, error = false, sound = true, disabled, onClick, ...props }: RadioGroupItemProps) {
   const sfx = useOptionalGoozzSound();
   const hasError = Boolean(error);
+  // the landing animation is for a hand's move, not for the option that is already chosen when it first shows
+  const [acted, setActed] = React.useState(false);
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
+      data-acted={acted || undefined}
       data-pending={pending || undefined}
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
@@ -10778,6 +10959,7 @@ function RadioGroupItem({ className, pending = false, error = false, sound = tru
       title={typeof error === "string" ? error : props.title}
       disabled={disabled || pending}
       onClick={(event) => {
+        setActed(true);
         if (sound) sfx?.play("press");
         onClick?.(event);
       }}
@@ -30013,14 +30195,19 @@ function SpatialCheckbox({
   const controlId = id ?? `spatial-checkbox-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
-  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "checkbox", disabled, sound, onChange: setOn });
+  // As in 2D, the landing animation is for a hand's move, not for a control already on when it first shows.
+  const [acted, setActed] = React.useState(false);
+  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "checkbox", disabled, sound, onChange: (next) => {
+    setActed(true);
+    setOn(next);
+  } });
 
   const side = size ?? px(CHECKBOX.side);
   const glass = colors.isGlass && !disabled;
   const visual = spatialChoiceState(state, { disabled, hover: false });
   // gz-jelly carries the block each time it is chosen, gz-stamp the check mark as it appears.
-  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on);
-  const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on);
+  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
+  const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on, acted);
   return (
     <SpatialSurface
       ref={ref}
@@ -30241,7 +30428,12 @@ function SpatialSwitch({
   const controlId = id ?? `spatial-switch-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
-  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "switch", disabled, pending, sound, onChange: setOn });
+  // As in 2D, the landing animation is for a hand's move, not for a control already on when it first shows.
+  const [acted, setActed] = React.useState(false);
+  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "switch", disabled, pending, sound, onChange: (next) => {
+    setActed(true);
+    setOn(next);
+  } });
 
   const [width, height] = size ?? [px(SWITCH.width), px(SWITCH.height)];
   const thumb = px(SWITCH.thumb);
@@ -30253,7 +30445,7 @@ function SpatialSwitch({
   const thumbX = (left: number) => -width / 2 + left + thumb / 2;
   const slide = useSpatialTween(thumbLeft, tokens.motion.base, tokens.motion.easeBounce);
   // gz-squish carries the thumb each time it lands; gz-shake the track when it turns invalid.
-  const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on);
+  const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on, acted);
   const shake = useSpatialPose(resolveSpatialKeyframes("shake", tokens), Boolean(error), Boolean(error));
   // .gz-switch[data-pending="true"]: filter: saturate(0.85).
   const waiting: SpatialFeedback = { ...resolveSpatialFeedback(glass ? "glass" : "plastic", "rest", tokens), saturate: SWITCH.pendingSaturate };
@@ -30546,6 +30738,8 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const on = group?.selected === value;
   const off = disabled || Boolean(group?.disabled);
+  // As in 2D, the landing animation is for a hand's move, not for an option already chosen when it first shows.
+  const [acted, setActed] = React.useState(false);
   const { state, pointerHandlers } = useSpatialToggle({
     id: `spatial-radio-${React.useId()}`,
     label,
@@ -30555,7 +30749,10 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
     disabled: off,
     sound,
     // A radio only switches on: choosing the selected option again changes nothing.
-    onChange: () => group?.select(value),
+    onChange: () => {
+      setActed(true);
+      group?.select(value);
+    },
   });
 
   const side = size ?? px(RADIO.side);
@@ -30563,7 +30760,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const glass = colors.isGlass && !off;
   const dotAt: [number, number, number] = frame ? frame.place({ x: (RADIO.side - RADIO.dot) / 2, y: (RADIO.side - RADIO.dot) / 2 - RADIO.dotLift, width: RADIO.dot, height: RADIO.dot }) : [0, 0, 0];
   // gz-jelly carries the dot from the moment it is chosen.
-  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), true);
+  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
 
   return (
     <group position={position}>
@@ -31755,13 +31952,8 @@ type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day:
 type RangeProps = Common & { mode: "range"; selected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void };
 export type SpatialCalendarProps = SingleProps | RangeProps;
 
-/** text-transform: capitalize, as the 2D rules give the title and the weekday headers. */
-function capitalized(text: string): string {
-  return text
-    .split(/(\s+)/)
-    .map((word) => (word.trim() ? word.charAt(0).toUpperCase() + word.slice(1) : word))
-    .join("");
-}
+/** The first letter raised, as the 2D rules give the title (::first-letter) and the weekday headers. */
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Neither the hover nor the active rule of a nav button or a day writes a filter: no brightness, no saturation. */
 const NO_FILTER: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
@@ -31843,6 +32035,7 @@ function CalendarDay({
   disabled,
   box,
   material,
+  acted,
   onPress,
   onHover,
 }: {
@@ -31860,6 +32053,7 @@ function CalendarDay({
   disabled: boolean;
   box: SpatialBox;
   material: GoozzSpatialMaterial | undefined;
+  acted: boolean;
   onPress: () => void;
   onHover: (day: Date | undefined) => void;
 }) {
@@ -31873,7 +32067,7 @@ function CalendarDay({
   const glass = colors.isGlass && !disabled;
 
   // The chosen day is carried by the rule's own jelly (.gz-calendar__day[data-selected]).
-  const jelly = useSpatialPose(useKitAnimation(CALENDAR_ANIMATION.select), flags.selected, flags.selected);
+  const jelly = useSpatialPose(useKitAnimation(CALENDAR_ANIMATION.select), flags.selected, flags.selected && acted);
 
   // The tile, its drop and its states, read once through the theme.
   const size = cssPx(CALENDAR.daySize, read);
@@ -32083,8 +32277,10 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const [hover, setHover] = React.useState<Date | undefined>(undefined);
   const preview = mode === "range" && selection && !(selection instanceof Date) && selection.from && selection.to === undefined ? hover : undefined;
 
+  const [acted, setActed] = React.useState(false); // a day jumps when it is picked, not when the board first shows
   const choose = (day: Date) => {
     if (disabledProp?.(day)) return;
+    setActed(true);
     const next = chooseCalendarDay(mode, selection, day, false);
     if (props.mode === "range") props.onSelect?.(next as CalendarDateRange);
     else props.onSelect?.(next as Date | undefined);
@@ -32125,6 +32321,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const fmtMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   const fmtDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtWeekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   const title = capitalized(fmtMonth.format(shown));
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => calendarKey(d))), [marked]);
@@ -32152,6 +32349,8 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   // ---- the weeks, as a list in a window on the board
 
   const weeks = React.useMemo(() => monthWeeks(shown, weekStartsOn), [shown, weekStartsOn]);
+  const two = weeks[0].map((d) => fmtWeekday.format(d).slice(0, 2));
+  const heads = new Set(two).size === 7 ? two : weeks[0].map((d) => fmtWeekdayNarrow.format(d));
 
   return (
     <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId}>
@@ -32178,7 +32377,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
         {/* The row of weekday headers, muted at size-sm, over the six weeks. */}
         {weeks[0].map((d, c) => (
           <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
-            {capitalized(fmtWeekday.format(d).slice(0, 2))}
+            {capitalized(heads[c])}
           </SpatialText>
         ))}
         {/* The six weeks: a list of week rows in a window on the board, from the first row. The grid never
@@ -32205,6 +32404,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
                       marked={markedKeys.has(calendarKey(d))}
                       disabled={disabledProp?.(d) ?? false}
                       material={material}
+                      acted={acted}
                       onPress={() => choose(d)}
                       onHover={setHover}
                       box={{ x: c * column + (column - daySize) / 2, y: rowBox.y + (cellHeight - daySize) / 2, width: daySize, height: daySize }}

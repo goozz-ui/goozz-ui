@@ -1,0 +1,158 @@
+# Changelog
+
+What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+## 0.34.2
+
+December 22, 2026
+
+A feel pass over the core controls: every one answers a press, and none moves before you touch it.
+
+### New
+
+- Docs: a changelog page with every release since 0.31, linked from the sidebar and the footer.
+
+### Changed
+
+- Switch, Radio Group, Toggle, Tabs and Accordion answer a press. They changed nothing until it was released.
+- Checkbox, Switch, Radio Group and Calendar play their landing once a hand has moved them. They played it as the page or a dialog opened. The Spatial ones follow.
+- Tooltip: moving on to the next trigger shows its tag at once.
+- Table: tighter cells on a phone, and a shade at the side that has more columns.
+- DataTable: the toolbar keeps the column button on the line of the filters where there is room.
+
+### Fixed
+
+- A tap no longer leaves a piece in its hover look on a touch screen, across the whole kit and every material.
+- Button, Toggle, Select, choice cards and interactive cards no longer flicker with the pointer on their lower edge. Their wall takes the click too.
+- Calendar names the weekdays apart in Vietnamese (T2 to CN; it read "Th" six times), and raises only the first letter of its title. Spatial Calendar too.
+- Calendar without a `locale` hydrates cleanly when the server that rendered it speaks another language.
+- Tabs on a phone: labels without an icon sit in the middle of their tile.
+- Switch: a disabled one that is on keeps its colour inside its dashed edge.
+
+## 0.34.1
+
+December 22, 2026
+
+A visual pass over Goozz Spatial: rounded corners that stay round, words that stay in their tiles, and an AR stage that sets boards down whole.
+
+### New
+
+- `SpatialIcon` takes `radius`, which clips the corners of its art.
+
+### Changed
+
+- Alert: the icon of the default variant takes the text colour. It was the outline colour, near black on Lantern.
+- Spatial Dialogue Box tints the name plate and portrait with the speaker's colour, and Next is a chevron.
+- Spatial Achievements: locked badges are sunken and dimmed, unlocked ones raised.
+- Spatial Skill Tree draws its links as a wall with an inner line, and names stand on a plate.
+- Spatial Day Clock frames its sky.
+- Spatial Game Map: the search, the filter chips and the zoom keys are thin pieces laid out as in 2D, so they stop crowding each other and hiding the places. The keys are named "Zoom in" and "Zoom out" to a screen reader.
+- Component demos stand on one wall and counter, and fill the width of a phone.
+- Docs: the home and kit pages drop the small labels above headings and the row of badges, and a phone shows the actions before the film. Motion Studio uses the kit's own controls, with the result beside them.
+
+### Fixed
+
+- Spatial Alert, Accordion, Badge and other tinted faces painted square corners over their rounded border.
+- Hex colours with alpha and durations in seconds, as a minified `goozz.css` writes them, are read correctly.
+- Entering AR no longer mounts the scene anew, so what was open stays open. The invisible AR hit plane no longer hides the foot of a board.
+- Liquid Glass: a piece's shadow no longer shows through the piece.
+- Spatial Accordion: the last row keeps its lower edge.
+- Spatial Character Info, Order Board, Crafting and Inventory: long words and counts stay inside their tiles.
+- DataTable rows glide to their new order, and `MotionNumber` counts, with the minified `styles.css` too. They read `.22s` as 0.22 ms, so neither was ever seen. A sort clicked mid-glide starts from where the rows are.
+- Spatial Accordion: a closed row says `aria-expanded="false"`, as the 2D one does.
+- Skill Tree: the reason a skill cannot be learned has a full danger border instead of a bar on one side.
+
+## 0.34.0
+
+December 22, 2026
+
+Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.
+
+### New
+
+- BossBar takes an `icon` and becomes a boss plate with phase marks and a notched bar.
+- TargetFrame takes `icon`, `level`, `shield`, `side="ally"` and children, so it also serves as the player's plate.
+- HealthBar takes `shield`, a striped length after the health, and turns to `--gz-game-low` at a quarter or less.
+- AbilityBar abilities take `icon`, `hotkey`, `cost`, `charges`, `color` and `total`: square tiles with a cooldown sweep. A tile keeps its size while it cools down.
+- DamageNumber is outlined, with `floating` to rise and fade once. CombatLog events can carry an icon.
+- MainMenu, LevelSelect, CharacterSelect and TeamSelector options take `icon`, `stars` and `color`; with an icon a choice is a card.
+- TeamSelector options take `players` and `seats`, drawn as team cards, with `onInvite` for the empty seats.
+- GamePlayer takes an `avatar`. SaveSlot takes `thumbnail`, `detail` and `current`. SettingsPanel takes `icons`.
+- BattlePass rewards take `icon` and `rarity`, and BattlePass takes `progress`. LootTable entries take `icon` and `rarity`.
+
+### Changed
+
+- BattlePass is a horizontal track that scrolls sideways when it does not fit; it was a list of rows.
+- TargetFrame shows its value on the bar and hides the bar's label from view; screen readers still get it.
+- PlayerCard shows ready as a tick with a screen reader label, and PingIndicator adds signal bars.
+- FriendsList buttons read "Invite"; the friend's name stays in the accessible name.
+- Bloomguard uses TargetFrame for its hero plate.
+
+### Fixed
+
+- Goozz Spatial failed to build with three 0.188, which removed `SSAOPass`. `SpatialEffects` now uses Goozz's own copy of that pass.
+- Lists, result stats, key caps, key bindings, the chat row and the selected option of a menu were styled only on the docs site. Their styles now ship in `goozz.css`.
+- BossBar and TargetFrame use the enemy colour (`--gz-game-enemy`) instead of the player's green. The damage trail is pale, so it stands out on a red bar.
+- The selected option of MainMenu, LevelSelect, CharacterSelect and TeamSelector is marked with a ring; the others are plain buttons.
+- Cooldown shows the time left, then "Ready", instead of raw milliseconds on a full red bar. New token: `--gz-game-ready`.
+- SettingsPanel uses the kit's Slider and Switch and shows each value. TradingPanel uses the kit's Input for the quantity.
+- Item Card: flavour text is no longer cut off; the picture gives up the space.
+- Skill Tree: the zoom buttons have their own strip on wide screens, and the last row's names are no longer clipped.
+- Daily Reward: today's tile no longer overlaps the next day.
+
+## 0.33.0
+
+December 20, 2026
+
+Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
+
+This release renames or removes parts of the API. [See what to change](https://www.goozz.io/docs/migration/#to-0-33).
+
+### New
+
+- Alert `variant="warning"`, in 2D and Spatial, on the new `--gz-tint-warning` and `--gz-warning` tokens (Spatial roles `tintWarning` and `warning`). The warning ink passes 4.5:1 on its tint in every palette. Toast `warning` is unchanged.
+
+## 0.32.0
+
+December 20, 2026
+
+The API is cleaned up in one step: names match across 2D and Spatial, old names are removed with no deprecated aliases, and React 18 is no longer supported. Update the calls in the table before upgrading.
+
+This release renames or removes parts of the API. [See what to change](https://www.goozz.io/docs/migration/#to-0-32).
+
+### Added
+
+- Button, Avatar, Progress, SpatialProgress: `size="md"`, the same as `default`. Button: `variant="primary"`, the same as `default`.
+- Progress, Switch, Slider, SpatialSwitch, SpatialSlider, SpatialProgress: `error` accepts a string, shown as the title text.
+- Checkbox, RadioGroupItem, Toggle: `pending`, `error`, `sound`, as Switch has them.
+- DataTable: controlled `sorting`, `rowSelection`, `pagination` with `default*` and `on*Change`.
+- AppShell: `sidebarOpen`, `defaultSidebarOpen`, `onSidebarOpenChange`. SplitPane: controlled `size`.
+- Onboarding: `step`, `defaultStep`, `onStepChange`. TutorialOverlay: `onIndexChange`.
+- CommandPalette: `defaultOpen`, optional `trigger`. Calendar: `defaultSelected`.
+- Crafting: `search` accepts a string. TimeSeriesChart: `height` accepts a string, `defaultSelectedId`.
+- CardHand, CardGrid: `defaultSelectedId`. Gallery: `defaultOpenId`. Inventory: `defaultSelectedIndex`.
+- CharacterStatus, ComboCounter: `tone="danger"`, the same as the destructive badge.
+- GameMenu, RewardReveal, GameShellPanel, GameShellOverlay: `open` is optional, with `defaultOpen`; `onOpenChange` is optional.
+- SpatialPanel: `open`, `defaultOpen`, `onOpenChange`.
+- Exported types: `ButtonProps`, `ProgressProps`, `SliderProps`, `SwitchProps`, `DataTableProps`, `SpatialDataTableProps`. Each component with `labels` exports its `<Name>Labels` type and `DEFAULT_<NAME>_LABELS`.
+- Game kit (game-combat, game-flow, game-input, game-economy): components accept rest props and `className`, forward `ref`, and take `labels` where they show text.
+- Placeable Spatial components accept `ref` for their root group. Compound parts and overlays do not.
+
+### Not in 0.32.0
+
+- Alert `variant="warning"` is deferred until the Spatial palette has a warning colour.
+
+## 0.31.0
+
+December 20, 2026
+
+- Package declarations resolve without a repository alias. The 2D entry supports React 18.2 and 19. Spatial needs React 19, Fiber 9 and XR 6.
+- Studio exports CSS, JSON, TypeScript and React examples. The default material controls typography and elevation until edited.
+- DataTable adds optional fixed-height windowing for read-only pages. Existing tables keep pagination.
+- Game Studio starters support local save slots. SpatialStage adds performance samples and a fallback during WebGL context loss.
+- The mobile product menu returns focus on Escape in WebKit.
+- The package includes the goozz CLI. The MCP resource index publishes version and compatibility information.
+
+Older versions are listed as [tags on GitHub](https://github.com/goozz-ui/goozz-ui/tags).
+
+Docs: https://www.goozz.io/docs/changelog/

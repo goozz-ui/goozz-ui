@@ -180,7 +180,12 @@ function SpatialSwitch({
   const controlId = id ?? `spatial-switch-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
-  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "switch", disabled, pending, sound, onChange: setOn });
+  // As in 2D, the landing animation is for a hand's move, not for a control already on when it first shows.
+  const [acted, setActed] = React.useState(false);
+  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "switch", disabled, pending, sound, onChange: (next) => {
+    setActed(true);
+    setOn(next);
+  } });
 
   const [width, height] = size ?? [px(SWITCH.width), px(SWITCH.height)];
   const thumb = px(SWITCH.thumb);
@@ -192,7 +197,7 @@ function SpatialSwitch({
   const thumbX = (left: number) => -width / 2 + left + thumb / 2;
   const slide = useSpatialTween(thumbLeft, tokens.motion.base, tokens.motion.easeBounce);
   // gz-squish carries the thumb each time it lands; gz-shake the track when it turns invalid.
-  const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on);
+  const squish = useSpatialPose(resolveSpatialKeyframes("squish", tokens), on, acted);
   const shake = useSpatialPose(resolveSpatialKeyframes("shake", tokens), Boolean(error), Boolean(error));
   // .gz-switch[data-pending="true"]: filter: saturate(0.85).
   const waiting: SpatialFeedback = { ...resolveSpatialFeedback(glass ? "glass" : "plastic", "rest", tokens), saturate: SWITCH.pendingSaturate };

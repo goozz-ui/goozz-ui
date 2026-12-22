@@ -102,6 +102,6 @@ The API is cleaned up in one step: names match across 2D and Spatial, old names 
 - ReadyCheck: a consumer `onClick` now runs before the toggle. Call `preventDefault()` to stop the toggle.
 - React 18 is no longer supported. The peer range is `^19.0.0`. `@goozz-ui/icons` keeps its own peer range, which still allows React 18.
 
-Everything else in each release, including what was added, is in the [changelog](https://github.com/goozz-ui/goozz-ui/blob/main/CHANGELOG.md).
+Everything else in each release, including what was added, is in the [changelog](https://www.goozz.io/docs/changelog/).
 
 Docs: https://www.goozz.io/docs/migration/

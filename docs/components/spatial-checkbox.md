@@ -161,14 +161,19 @@ function SpatialCheckbox({
   const controlId = id ?? `spatial-checkbox-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const [on, setOn] = useSpatialValue(checked, defaultChecked, onCheckedChange);
-  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "checkbox", disabled, sound, onChange: setOn });
+  // As in 2D, the landing animation is for a hand's move, not for a control already on when it first shows.
+  const [acted, setActed] = React.useState(false);
+  const { state, pointerHandlers } = useSpatialToggle({ id: controlId, label, checked: on, role: "checkbox", disabled, sound, onChange: (next) => {
+    setActed(true);
+    setOn(next);
+  } });
 
   const side = size ?? px(CHECKBOX.side);
   const glass = colors.isGlass && !disabled;
   const visual = spatialChoiceState(state, { disabled, hover: false });
   // gz-jelly carries the block each time it is chosen, gz-stamp the check mark as it appears.
-  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on);
-  const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on);
+  const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
+  const stamp = useSpatialPose(resolveSpatialKeyframes("stamp", tokens), on, acted);
   return (
     <SpatialSurface
       ref={ref}
