@@ -81,12 +81,20 @@ export type SpatialLeaderboardProps<T = unknown> = {
 /** The board's width in design px, and the podium's step height and the avatar's side: layout choices of the kit's demo. */
 const BOARD = { width: 360, podiumStep: 150, avatar: 36, podiumAvatar: 44, gap: 8, skeletonPad: 6 } as const;
 
-/** The avatar of an entry at a point of the frame it stands in: its icon, or its initial as the text of the frame. */
+/** The avatar of an entry at a point of the frame it stands in (.gz-ranks__avatar): a sunken disc in the outline, with its icon or its initial in it. */
 function Avatar({ avatar, name, side, x, y }: { avatar: SpatialLeaderboardEntry["avatar"]; name: string; side: number; x: number; y: number }) {
-  if (avatar != null && typeof avatar !== "string") {
-    return <SpatialIcon icon={avatar} size={side} at={{ x: x + side / 2, y: y + side / 2 }} />;
-  }
-  return <SpatialText variant="label" align="center" box={{ x, y, width: side, height: side }}>{initialOf(name)}</SpatialText>;
+  const frame = useSpatialFrame();
+  const { px, tokens } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  return (
+    <SpatialSurface size={[side * px(1), side * px(1)]} position={frame.place({ x, y, width: side, height: side })} shape="circle" tone="sunken" finish="plain" relief="flat" depth={0} band={0} border={tokens.border.thick} animate={false}>
+      {avatar != null && typeof avatar !== "string" ? (
+        <SpatialIcon icon={avatar} size={side - 2 * tokens.border.thick} at={{ x: side / 2, y: side / 2 }} />
+      ) : (
+        <SpatialText variant="label" align="center" box={{ x: 0, y: 0, width: side, height: side }}>{initialOf(name)}</SpatialText>
+      )}
+    </SpatialSurface>
+  );
 }
 
 /** A plain note on the mirror (the rank change's words). */

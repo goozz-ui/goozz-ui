@@ -74,7 +74,7 @@ function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number
         }}
       >
         <SpatialIcon icon={item.icon} size={side - 16} />
-        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }} maxWidth={side}>
+        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }}>
           {label}
         </SpatialText>
       </SpatialSurface>

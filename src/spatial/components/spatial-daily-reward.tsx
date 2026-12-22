@@ -165,7 +165,7 @@ function DayFace<T>({ day, state, big, reward, currencies, rightLabels, box, cla
             reward={r}
             currencies={currencies as Record<string, RewardChipCurrency>}
             layout="stack"
-            at={{ x: cx - (rewards.length * 40) / 2 + i * 40, y: centreY + lift }}
+            at={{ x: cx + (i - (rewards.length - 1) / 2) * 40, y: centreY + lift }}
             lift={1}
             material={material}
           />

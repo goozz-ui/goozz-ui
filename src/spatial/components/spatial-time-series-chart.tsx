@@ -543,11 +543,11 @@ function SpatialTimeSeriesChart({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
       // .gz-chart's own background, over the padding box of the card face.
-      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k);
+      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k, (tokens.radius.lg - border) * k);
       // .gz-chart[data-error="true"]: the border is the danger.
       if (hasError) paintChartBoardBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, true);
     },
-    [glass, read, border, hasError],
+    [glass, read, border, tokens.radius.lg, hasError],
   );
 
   const paintState = React.useCallback(

@@ -51,7 +51,7 @@ export function paintTriggerStrip(
 /**
  * Paints a row's board over the plain surface face the rule gives it: the trigger strip of
  * `paintTriggerStrip`, kept inside the board's own rounding (`radius`, in canvas px) as the 2D item's
- * overflow: hidden keeps it. `face` is the whole board in canvas px, `rect` the strip inside it.
+ * overflow: hidden keeps it. `face` is the whole board in canvas px, `rect` the strip at its padding edge.
  */
 export function paintAccordionFace(
   ctx: CanvasRenderingContext2D,
@@ -65,7 +65,7 @@ export function paintAccordionFace(
   open: boolean,
 ): void {
   ctx.save();
-  pathRoundedRect(ctx, 0, 0, face.w, face.h, face.radius);
+  pathRoundedRect(ctx, rect.x, rect.y, face.w - 2 * rect.x, face.h - 2 * rect.y, face.radius);
   ctx.clip();
   paintTriggerStrip(ctx, k, read, glass, hovered, veil, rect, open);
   ctx.restore();

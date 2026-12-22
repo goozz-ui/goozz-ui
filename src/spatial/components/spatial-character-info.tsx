@@ -29,7 +29,6 @@ import {
   CHARACTER_SLOT,
   CHARACTER_SLOT_GLASS,
   GLASS_FLOAT,
-  LINE,
   XP_BAR,
   characterBonus,
   characterMetrics,
@@ -326,7 +325,7 @@ function EquipTile({
               tinyStyle(tokens),
               tokens.font.family,
               inkOf(CHARACTER_SLOT.cornerInk),
-              { x: (CHARACTER.cornerLeft + chipW / k / 2) * k, y: (CHARACTER.cornerTop + CHARACTER.cornerSide / 2) * k },
+              { x: CHARACTER.cornerLeft * k + (chipW - cornerBlock.width * k) / 2, y: (CHARACTER.cornerTop + (CHARACTER.cornerSide - cornerBlock.height) / 2) * k },
               "center",
               k,
             );
@@ -339,7 +338,7 @@ function EquipTile({
               sheetStyle(tokens),
               tokens.font.family,
               inkOf(CHARACTER_SLOT.qtyInk),
-              { x: (side - CHARACTER.qtyRight) * k, y: (side - CHARACTER.qtyBottom - LINE.title / 2) * k },
+              { x: (side - CHARACTER.qtyRight - qtyBlock.width) * k, y: (side - CHARACTER.qtyBottom - qtyBlock.height) * k },
               "right",
               k,
               { stroke: { width: CHARACTER_SLOT.qtyStrokeWidth, color: CHARACTER_SLOT.qtyStrokeColour } },
@@ -742,7 +741,7 @@ function SpatialCharacterInfo({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: layout.height * k - 2 * line };
-      paintBackground(ctx, CHARACTER_BOARD.background, read, face, k);
+      paintBackground(ctx, CHARACTER_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(CHARACTER_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "CHARACTER_BOARD.boxShadow" cannot be read as the light of the character board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);

@@ -318,10 +318,10 @@ function StageContent({
             return (
               <React.Fragment key={e.key}>
                 <group position={at(wall)} rotation={[0, 0, turn]}>
-                  <SpatialSurface size={[len * unit, wall * unit]} tone="sunken" finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
+                  <SpatialSurface size={[len * unit, wall * unit]} tone="sunken" border={wall / 2} opacity={SKILL_TREE.wallShare} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
                 </group>
                 <group position={[at(width)[0], at(width)[1], at(width)[2] + unit * 0.2]} rotation={[0, 0, turn]}>
-                  <SpatialSurface size={[len * unit, width * unit]} tone={tone} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
+                  <SpatialSurface size={[len * unit, width * unit]} tone={tone} border={0} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
                 </group>
               </React.Fragment>
             );
@@ -472,7 +472,10 @@ function SkillNodeFace({
   const iconSize = inner * (keystone ? SKILL_TREE.keystoneIcon : SKILL_TREE.icon);
   const ring: SpatialTone | null = status === "maxed" ? "reward" : status === "available" || status === "learned" ? tone : null;
   const labelW = Math.max(40, size * 1.6);
-  const nameH = measure(name, "label-sm", labelW).height;
+  const nameSize = measure(name, "label-sm", labelW);
+  const nameH = nameSize.height;
+  const nameTop = at.y + size / 2 + SKILL_TREE.nameTop;
+  const plateW = nameSize.width + 2 * SKILL_TREE.namePadX;
   const badgeW = SKILL_TREE.badgeMinWidth;
   const placedFace = frame.place(box, 1);
   // The art of the face sits in its middle: `at` is measured from the face's top-left corner.
@@ -507,7 +510,9 @@ function SkillNodeFace({
           </SpatialText>
         </SpatialSurface>
       )}
-      <SpatialText variant="label-sm" tone={status === "locked" ? "muted" : "auto"} align="center" lift={NAME_LIFT} box={{ x: at.x - labelW / 2, y: at.y + size / 2 + SKILL_TREE.nameTop, width: labelW, height: nameH }} maxWidth={labelW}>
+      {/* .gz-skill__name: a plate of the stage's own colour, so a line passing under a name does not cross it. */}
+      <SpatialSurface size={[plateW * unit, nameH * unit]} tone="sunken" finish="plain" relief="flat" depth={0} border={0} band={0} radius={SKILL_TREE.nameRadius} opacity={SKILL_TREE.nameShare} animate={false} position={frame.place({ x: at.x - plateW / 2, y: nameTop, width: plateW, height: nameH }, NAME_LIFT - 1)} />
+      <SpatialText variant="label-sm" tone={status === "locked" ? "muted" : "auto"} align="center" lift={NAME_LIFT} box={{ x: at.x - labelW / 2, y: nameTop, width: labelW, height: nameH }} maxWidth={labelW}>
         {name}
       </SpatialText>
     </>

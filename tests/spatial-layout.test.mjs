@@ -9,6 +9,7 @@ import {
   fitImage,
   fitDialMarks,
   fitDialRows,
+  ellipsize,
   fitText,
   inset,
   layoutCard,
@@ -424,4 +425,11 @@ test("an image draws at the order of the surface it lies on: above the face of a
   assert.ok(image.includes("const order = React.useContext(SpatialOrderContext);"), "SpatialImage reads the order of its surface");
   assert.ok(image.includes("renderOrder={renderOrder ?? order}>"), "and draws there unless told otherwise");
   assert.ok(paint.includes("const order = React.useContext(SpatialOrderContext);"), "as a paint plane does");
+});
+
+test("ellipsize keeps a line that fits and ends a long one in an ellipsis inside its width", () => {
+  const measure = (text) => text.length * 10;
+  assert.equal(ellipsize("3 Rice", 60, measure), "3 Rice");
+  assert.equal(ellipsize("3 Rice, 1 Water", 80, measure), "3 Rice,…");
+  assert.equal(ellipsize("Rice", 1, measure), "R…", "one letter always stays");
 });

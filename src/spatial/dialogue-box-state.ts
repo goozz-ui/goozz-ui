@@ -57,6 +57,8 @@ export const DIALOGUE = {
   skipHeight: 36,
   skipInset: 8,
   skipTop: 6,
+  /** .gz-dialogue:has(.gz-dialogue__skip) .gz-dialogue__main { padding-top: 22px }: the line starts under Skip. */
+  skipRoom: 22,
   /** .gz-dialogue__next: 44px round, 10px in from the right and 6px up from the bottom; its svg 28px. */
   nextSide: 44,
   nextRight: 10,
@@ -142,6 +144,13 @@ export function speakerColour(tone: string | undefined): string {
   const named = tone ?? "reward";
   return (DIALOGUE_TONES as readonly string[]).includes(named) ? `var(--gz-${named})` : named;
 }
+
+/** The name plate's background (.gz-dialogue__name) in the speaker's colour: a tint of it, so the name keeps the ink of the page. */
+export const plateBackground = (speaker: string): string => `var(--gz-shadow-plastic), color-mix(in srgb, ${speaker} 45%, var(--gz-surface-top))`;
+
+/** The portrait's background (.gz-dialogue__portrait) in the speaker's colour. */
+export const portraitBackground = (speaker: string): string =>
+  `radial-gradient(circle at 50% 35%, color-mix(in srgb, ${speaker} 40%, var(--gz-surface-top)), color-mix(in srgb, ${speaker} 16%, var(--gz-surface-sunken)) 80%)`;
 
 /** The characters of `text` shown after `elapsedMs` at `charsPerSecond`: the whole line when the speed is 0 or less, else the count reached so far. */
 export function visibleChars(text: string, elapsedMs: number, charsPerSecond: number, reduced = false): number {

@@ -69,9 +69,9 @@ export function contentHeight(content: AccordionText, padTop: number, padBottom:
 }
 
 /** How tall a row's board stands now, in design px: its trigger, and the share of its content the unfold has
- * opened (a closed row keeps none of it). */
-export function itemHeightOf(trigger: number, content: number, share: number): number {
-  return trigger + Math.max(0, Math.min(1, share)) * content;
+ * opened (a closed row keeps none of it), inside its border. */
+export function itemHeightOf(trigger: number, content: number, share: number, border = 0): number {
+  return 2 * border + trigger + Math.max(0, Math.min(1, share)) * content;
 }
 
 /** How far one row reaches down its list, in design px: its board and the gap of `.gz-accordion`
@@ -95,6 +95,8 @@ export type AccordionLaidRow = {
   /** The content measured as the rule sets it (sm on the body line). */
   content: AccordionText;
   full: number;
+  /** How wide the board's border is, in design px. */
+  border: number;
 };
 
 /** The room the rule gives the words of a row, in design px: the trigger's padding at the sides and above and below its title, the gap before its chevron, and the inner's padding above its words, at their sides and below them. */
@@ -114,14 +116,14 @@ export function layoutAccordionRows(rows: readonly AccordionRow[], width: number
   return rows.map((row) => {
     const title = measure(row.title, "body", wordsWidth);
     const content = measure(row.content, "small", Math.max(0, innerWidth - 2 * room.innerPadX));
-    return { row, title, content, trigger: triggerHeight(title, room.padY), full: contentHeight(content, room.innerPadTop, room.innerPadBottom) };
+    return { row, title, content, trigger: triggerHeight(title, room.padY), full: contentHeight(content, room.innerPadTop, room.innerPadBottom), border };
   });
 }
 
 /** How tall the stack stands with the rows in `open` open and the rest closed, in design px. */
 export function accordionHeight(laid: readonly AccordionLaidRow[], open: readonly string[], gap: number): number {
   return stackHeight(
-    laid.map((row) => rowSizeOf(itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0), gap)),
+    laid.map((row) => rowSizeOf(itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0, row.border), gap)),
     gap,
   );
 }

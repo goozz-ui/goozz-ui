@@ -439,8 +439,14 @@ export function layoutCharacter(width: number, spec: CharacterSpec, m: Character
   // ---- the grid of attribute tiles (.gz-character__attrs: repeat(auto-fill, minmax(118px, 1fr)))
   const attrs: CharacterAttrLayout[] = [];
   if (!compact && spec.attrs?.length) {
-    const track = trackWidth(inner, m.attrsMin, m.attrsGap);
-    const count = columns(inner, m.attrsMin, m.attrsGap);
+    // A tile holds its label, its value and its bonus side by side: the widest of them sets the least a column may be.
+    const words = spec.attrs.map((attr) => {
+      const bonus = attr.bonus != null && attr.bonus !== 0 ? m.bonusMargin + measure(characterBonus(attr.bonus).text, "meta").width : 0;
+      return 2 * m.attrPadX + (attr.icon ? CHARACTER.attrIconSide + m.attrGap : 0) + measure(attr.label, "title").width + m.attrGap + measure(attr.value, "title").width + bonus;
+    });
+    const least = Math.max(m.attrsMin, ...words);
+    const track = trackWidth(inner, least, m.attrsGap);
+    const count = columns(inner, least, m.attrsGap);
     const tileHeight = 2 * m.attrPadY + LINE.title;
     const rowsCount = Math.ceil(spec.attrs.length / count);
     const top = place(rowsCount * tileHeight + (rowsCount - 1) * m.attrsGap);

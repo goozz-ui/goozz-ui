@@ -6,7 +6,7 @@ import { Coin, Grain, Sprout } from "@/docs/art";
 import { BuffaloFace, CatFace, Gem, Hoe, RabbitFace } from "@/docs/art/game";
 
 /** The board's size in design px, and the camera that frames it as the rule frames a board. */
-const BOARD = { width: 600, height: 400 };
+const BOARD = { width: 660, height: 400 };
 const STAGE = fitStage(BOARD.width, BOARD.height);
 
 /** The items, with the 2D order board's art (`@/docs/art`). */

@@ -1,5 +1,32 @@
 # Goozz UI changelog
 
+## 0.34.1 · unreleased
+
+A visual pass over Goozz Spatial: rounded corners that stay round, words that stay in their tiles, and an AR stage that sets boards down whole.
+
+### New
+
+- `SpatialIcon` takes `radius`, which clips the corners of its art.
+
+### Changed
+
+- Alert: the icon of the default variant takes the text colour. It was the outline colour, near black on Lantern.
+- Spatial Dialogue Box tints the name plate and portrait with the speaker's colour, and Next is a chevron.
+- Spatial Achievements: locked badges are sunken and dimmed, unlocked ones raised.
+- Spatial Skill Tree draws its links as a wall with an inner line, and names stand on a plate.
+- Spatial Day Clock frames its sky.
+- Component demos stand on one wall and counter, and fill the width of a phone.
+
+### Fixed
+
+- Spatial Alert, Accordion, Badge and other tinted faces painted square corners over their rounded border.
+- Hex colours with alpha and durations in seconds, as a minified `goozz.css` writes them, are read correctly.
+- Entering AR no longer mounts the scene anew, so what was open stays open. The invisible AR hit plane no longer hides the foot of a board.
+- Liquid Glass: a piece's shadow no longer shows through the piece.
+- Spatial Accordion: the last row keeps its lower edge.
+- Spatial Character Info, Order Board, Crafting and Inventory: long words and counts stay inside their tiles.
+- Spatial Game Map: the controls no longer overlap, and "Find me" fits its words.
+
 ## 0.34.0 · unreleased
 
 Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.

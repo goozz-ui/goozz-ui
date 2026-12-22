@@ -35,9 +35,10 @@ export function parsePx(raw: string | null | undefined, fallback: number): numbe
   return numberOr(raw, /^(-?\d*\.?\d+)px$/, fallback);
 }
 
-/** "140ms" -> 140. */
+/** "140ms" -> 140, and ".14s", as a production build minifies it, -> 140. */
 export function parseMs(raw: string | null | undefined, fallback: number): number {
-  return numberOr(raw, /^(-?\d*\.?\d+)ms$/, fallback);
+  const seconds = numberOr(raw, /^(-?\d*\.?\d+)s$/, NaN);
+  return Number.isFinite(seconds) ? Math.round(seconds * 1000) : numberOr(raw, /^(-?\d*\.?\d+)ms$/, fallback);
 }
 
 /** "82%" -> 0.82, "1.45" -> 1.45. */

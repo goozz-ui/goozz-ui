@@ -49,7 +49,8 @@ cssGradient("linear-gradient(180deg, var(--gz-surface-top) 0%, …)", read)
 - `withVars(read, { "--rarity": "…", "--kc": "…" })` gives the rule the properties it sets on its own element.
 - `withContainer(read, width)` gives it the width its `cqw` are of.
 - What cannot be read is `null` (or, for a painter, an error that names the text): never a guess.
-- Paint a rule's `background` with `paintBackground(ctx, background, read, box, k)`: under the other material the
+- Paint a rule's `background` with `paintBackground(ctx, background, read, box, k, radius)`: `radius` (design px) keeps
+  the paint inside the piece's rounded corners. Under the other material the
   same property may be a plain colour or several layers where it is a gradient here. `paintGradient(ctx, text, read, box, k)`
   is for a text that is one gradient (a sheen, a dome, a catchlight); handed a readable background it paints it as
   `paintBackground` does, but say which one you mean.
@@ -74,7 +75,8 @@ component needs goes in a module of its own (`<name>-paint.ts`), which is a foun
 | A choice control, a group of them, a slider | `useSpatialToggle`, `useSpatialGroup`, `useSpatialSlider`; a knob is `useSpatialSlider` + `knobDragValue` |
 | Text | `SpatialText` (`variant`, `tone`, `align`, `maxWidth`, `box` or `position`, `stroke` and `shadow` as the rule writes them) |
 | A glyph of the kit | `SpatialGlyph glyph="chevron"` — every one of `components/ui/glyphs.tsx`: check, chevron, close, plus, search, rain, rice, info, spinner, arrow-up, dots, open, refresh, chevrons, filter, columns, drop, trash |
-| An icon the app gives | `SpatialIcon icon={<LucideIcon />} size={16}` |
+| An icon the app gives | `SpatialIcon icon={<LucideIcon />} size={16}` (`radius` clips the corners of its art) |
+| A round button with no face until it is hovered or focused | `SpatialGhostButton` |
 | An image | `SpatialImage` (`fit`, `radius`, `color`, `filter`) |
 | A place in a board, in design px | `useSpatialFrame()` → `frame.place(box, lift)`, or `useSpatialPlacement(box, lift, position, px(1))` (`surface.tsx`) |
 | Rows, columns, a grid | `layoutRow`, `layoutColumn`, `layoutGrid`, `autoFill`, `fitText`, `inset` (`layout.ts`, dependency-free) |

@@ -31,7 +31,7 @@ function Trails({ onWalk }: { onWalk: (where: string) => void }) {
       <SpatialBreadcrumb
         crumbs={behind.map((step) => ({ label: step.label, onPress: () => walk(step.label) }))}
         page={page}
-        position={[0, 0.42, 0.02]}
+        position={[0, 0.22, 0.02]}
         box={{ x: -75, y: 0, width: 150, height: 90 }}
       />
     </>

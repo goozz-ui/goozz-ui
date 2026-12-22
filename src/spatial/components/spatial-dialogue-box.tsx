@@ -15,6 +15,8 @@ import { innerFrame } from "../frame";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { useSpatialNow } from "../use-now";
 import { useGoozzSpatialTheme } from "../theme";
+import { paintBackground } from "../gradient";
+import { SpatialGhostButton } from "../ghost-button";
 import { SpatialButton } from "./spatial-button";
 import {
   DIALOGUE,
@@ -22,8 +24,11 @@ import {
   DIALOGUE_SPEED,
   boxMetrics,
   choiceLabel,
+  portraitBackground,
+  plateBackground,
   clickAct,
   keyAct,
+  speakerColour,
   speakerSide,
   splitText,
   visibleChars,
@@ -98,23 +103,22 @@ export type SpatialDialogueBoxProps<T = unknown> = {
 /** Every control the box has on the mirror is named after its 2D control. */
 type Labels = DialogueBoxLabels;
 
-/** The tone of a speaker's plate, as one of the kit's tones (any other colour is the reward tone). */
-function plateTone(tone: string | undefined): "reward" | "success" | "info" | "primary" | "danger" {
-  return tone === "success" || tone === "info" || tone === "primary" || tone === "danger" ? tone : "reward";
-}
+/** What a choice keeps beside its words: its padding, its key and the gap after it. */
+const CHOICE_WORDS = DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap + DIALOGUE.choicePadRight;
 
 /** One numbered choice of the line: a control on the mirror, a key disc and its label. */
-function ChoiceRow<T>({ choice, index, label, width, height, y, onPress }: { choice: SpatialDialogueChoice<T>; index: number; label: string; width: number; height: number; y: number; onPress: () => void }) {
+function ChoiceRow<T>({ choice, index, label, width, height, labelHeight, x, y, onPress }: { choice: SpatialDialogueChoice<T>; index: number; label: string; width: number; height: number; labelHeight: number; x: number; y: number; onPress: () => void }) {
   const { px } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const id = `dialogue-choice-${choice.id}`;
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled: !!choice.disabled, onPress });
   if (!frame) return null;
   // The choice is one box of the board: its face is placed by the board's frame, and what is inside it by the box's own.
-  const box = { x: 0, y, width, height };
+  const box = { x, y, width, height };
   const inner = innerFrame(frame, box);
   const keyBox = { x: DIALOGUE.choicePadLeft, y: (height - DIALOGUE.keySize) / 2, width: DIALOGUE.keySize, height: DIALOGUE.keySize };
-  const textBox = { x: DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap, y: DIALOGUE.choicePadY, width: width - DIALOGUE.choicePadLeft - DIALOGUE.keySize - DIALOGUE.choiceGap - DIALOGUE.choicePadRight, height: height - 2 * DIALOGUE.choicePadY };
+  const textBox = { x: DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap, y: DIALOGUE.choicePadY, width: width - CHOICE_WORDS, height: height - 2 * DIALOGUE.choicePadY };
+  const labelBox = choice.hint ? { ...textBox, height: labelHeight } : textBox;
   return (
     <>
       <group position={frame.place(box, 0)}>
@@ -147,9 +151,14 @@ function ChoiceRow<T>({ choice, index, label, width, height, y, onPress }: { cho
         <SpatialText variant="label" box={keyBox} align="center">
           {index < 9 ? String(index + 1) : "·"}
         </SpatialText>
-        <SpatialText variant="body" box={textBox} maxWidth={textBox.width}>
+        <SpatialText variant="body" box={labelBox} maxWidth={textBox.width}>
           {choice.label}
         </SpatialText>
+        {choice.hint && (
+          <SpatialText variant="tiny" tone="muted" box={{ ...textBox, y: textBox.y + labelHeight, height: textBox.height - labelHeight }} maxWidth={textBox.width}>
+            {choice.hint}
+          </SpatialText>
+        )}
       </SpatialSurfaceFrameContext.Provider>
     </>
   );
@@ -212,7 +221,7 @@ function SpatialDialogueBox<T = unknown>({
 }: SpatialDialogueBoxProps<T>) {
   const groupId = id ?? `spatial-dialogue-box-${React.useId()}`;
   const L: Labels = { ...DIALOGUE_BOX_LABELS, ...labelsProp };
-  const { tokens, px } = useGoozzSpatialTheme(material);
+  const { tokens, colors, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const text = line?.text ?? "";
   const lineKey = line?.id ?? "";
@@ -274,31 +283,37 @@ function SpatialDialogueBox<T = unknown>({
   const side = speakerSide(speaker?.side);
   const portraitSide = speaker?.portrait != null ? metrics.portrait : 0;
   const textX = portraitSide ? portraitSide + metrics.gap : 0;
-  const textW = Math.max(0, boxWidth - 2 * metrics.pad - textX - DIALOGUE.textPadRight);
+  // The rule's paddings are inside the frame's border.
+  const frameWidth = tokens.border.frame;
+  const padX = frameWidth + metrics.pad + 4;
+  const textW = Math.max(0, boxWidth - 2 * padX - textX - DIALOGUE.textPadRight);
   const fontSize = metrics.text;
   const bodyStyle = { size: fontSize, weight: tokens.font.weightRegular, lineHeight: DIALOGUE.line };
   const textHeight = measure(text || " ", bodyStyle, textW).height;
-  const choiceHeights = (choices ?? []).map((c) => Math.max(DIALOGUE.choiceMinHeight, measure(c.label, "body", textW).height + 2 * DIALOGUE.choicePadY));
+  const choiceLabels = (choices ?? []).map((c) => measure(c.label, "body", textW - CHOICE_WORDS).height);
+  const choiceHeights = (choices ?? []).map((c, i) => Math.max(DIALOGUE.choiceMinHeight, choiceLabels[i] + (c.hint ? measure(c.hint, "tiny", textW - CHOICE_WORDS).height : 0) + 2 * DIALOGUE.choicePadY));
   const choiceGap = DIALOGUE.choicesGap;
   const choicesTop = done && choices ? DIALOGUE.choicesTop : 0;
   const choicesHeight = done && choices ? choiceHeights.reduce((sum, h) => sum + h, 0) + choiceGap * Math.max(0, choices.length - 1) : 0;
   const mainMin = DIALOGUE.mainMinEm * fontSize;
   // The row is as tall as the taller of its two pieces: the text with its choices, or the portrait with its margin.
-  const mainH = Math.max(mainMin, textHeight + choicesTop + choicesHeight, portraitSide ? portraitSide + DIALOGUE.portraitTop : 0);
-  const padTop = metrics.pad + 8;
-  const padBottom = metrics.pad + 4;
+  const skipRoom = onSkip ? DIALOGUE.skipRoom : 0;
+  const mainH = Math.max(mainMin, skipRoom + textHeight + choicesTop + choicesHeight, portraitSide ? portraitSide + DIALOGUE.portraitTop : 0);
+  const padTop = frameWidth + metrics.pad + 8;
+  const padBottom = frameWidth + metrics.pad + 4;
   const boxHeight = padTop + mainH + padBottom;
-  const frameWidth = tokens.border.frame;
   const placed = useSpatialPlacement(box, 0, at, px(1));
   const plate = speaker ? measure(speaker.name, { size: 0.9 * fontSize, weight: tokens.font.weightStrong, lineHeight: DIALOGUE.nameLine }, boxWidth) : null;
 
   // The board's own tone: the rule's surface gradient, and the frame of the box.
-  // .gz-dialogue__name: top -(frame) - 16px, from the board's top edge; 28px in from the speaker's side.
+  // .gz-dialogue__name: top -(frame) - 16px from inside the frame, so 16px over the board's own edge; 28px in from the speaker's side.
   const plateBox: SpatialBox | null = plate
-    ? { x: side === "left" ? DIALOGUE.nameLeft : boxWidth - DIALOGUE.nameLeft - (plate.width + 2 * DIALOGUE.namePadX), y: -(frameWidth + DIALOGUE.nameTop), width: plate.width + 2 * DIALOGUE.namePadX, height: plate.height + 6 }
+    ? { x: side === "left" ? frameWidth + DIALOGUE.nameLeft : boxWidth - frameWidth - DIALOGUE.nameLeft - (plate.width + 2 * DIALOGUE.namePadX), y: -DIALOGUE.nameTop, width: plate.width + 2 * DIALOGUE.namePadX, height: plate.height + 6 }
     : null;
-  const portraitBox = speaker?.portrait != null ? { x: side === "left" ? metrics.pad + 4 : boxWidth - metrics.pad - 4 - portraitSide, y: padTop + DIALOGUE.portraitTop, width: portraitSide, height: portraitSide } : null;
-  const mainBox = { x: side === "left" ? metrics.pad + 4 + textX : metrics.pad + 4, y: padTop, width: textW, height: mainH };
+  const portraitBox = speaker?.portrait != null ? { x: side === "left" ? padX : boxWidth - padX - portraitSide, y: padTop + DIALOGUE.portraitTop, width: portraitSide, height: portraitSide } : null;
+  const mainBox = { x: side === "left" ? padX + textX : padX, y: padTop + skipRoom, width: textW, height: mainH - skipRoom };
+  const speakerTint = speakerColour(speaker?.tone);
+  const inside = (width: number, height: number, k: number) => ({ x: tokens.border.thick * k, y: tokens.border.thick * k, w: (width - 2 * tokens.border.thick) * k, h: (height - 2 * tokens.border.thick) * k });
 
   if (!line) return null;
   const skipWidth = measure(L.skip, "label").width + 2 * 12;
@@ -315,6 +330,7 @@ function SpatialDialogueBox<T = unknown>({
             border={tokens.border.thick}
             band={0}
             animate={false}
+            paint={(ctx, k) => paintBackground(ctx, portraitBackground(speakerTint), read, inside(portraitBox.width, portraitBox.height, k), k, (tokens.radius.lg - tokens.border.thick) * k)}
           >
             {typeof speaker.portrait === "string" ? (
               <SpatialImage src={speaker.portrait} size={{ width: portraitBox.width * 0.86, height: portraitBox.height * 0.86 }} fit="contain" radius={tokens.radius.md} />
@@ -328,7 +344,10 @@ function SpatialDialogueBox<T = unknown>({
           <Placed box={plateBox} lift={1}>
           <SpatialSurface
             size={[px(plate.width + 2 * DIALOGUE.namePadX), px(plate.height + 6)]}
-            tone={plateTone(speaker.tone)}
+            tone="surface"
+            finish="plain"
+            wall={colors.outline}
+            paint={colors.isGlass ? undefined : (ctx, k) => paintBackground(ctx, plateBackground(speakerTint), read, inside(plateBox.width, plateBox.height, k), k, (plateBox.height / 2 - tokens.border.thick) * k)}
             relief="raised"
             depth={3}
             band={0}
@@ -356,6 +375,8 @@ function SpatialDialogueBox<T = unknown>({
                 label={choiceLabel(c, i)}
                 width={textW}
                 height={choiceHeights[i]}
+                labelHeight={choiceLabels[i]}
+                x={mainBox.x}
                 y={y}
                 onPress={() => {
                   if (!c.disabled) run({ type: "choose", index: i });
@@ -364,10 +385,19 @@ function SpatialDialogueBox<T = unknown>({
             );
           })}
         {done && !choices && (
-          <SpatialButton id={`${groupId}-next`} label={L.next} variant="outline" size="sm" box={{ x: boxWidth - metrics.pad - 44, y: boxHeight - padBottom - 44 + 6, width: 44, height: 36 }} onPress={() => run(clickAct(true, false))} />
+          <SpatialGhostButton
+            id={`${groupId}-next`}
+            label={L.next}
+            glyph="chevron"
+            glyphSize={DIALOGUE.nextGlyph}
+            rotation={90}
+            box={{ x: boxWidth - frameWidth - DIALOGUE.nextRight - DIALOGUE.nextSide, y: boxHeight - frameWidth - DIALOGUE.nextBottom - DIALOGUE.nextSide, width: DIALOGUE.nextSide, height: DIALOGUE.nextSide }}
+            material={material}
+            onPress={() => run(clickAct(true, false))}
+          />
         )}
         {onSkip && (
-          <SpatialButton id={`${groupId}-skip`} label={L.skip} variant="outline" size="sm" box={{ x: boxWidth - DIALOGUE.skipInset - skipWidth, y: DIALOGUE.skipTop, width: skipWidth, height: DIALOGUE.skipHeight }} onPress={() => onSkip()} />
+          <SpatialButton id={`${groupId}-skip`} label={L.skip} variant="outline" size="sm" box={{ x: side === "left" ? boxWidth - frameWidth - DIALOGUE.skipInset - skipWidth : frameWidth + DIALOGUE.skipInset, y: frameWidth + DIALOGUE.skipTop, width: skipWidth, height: DIALOGUE.skipHeight }} onPress={() => onSkip()} />
         )}
       </DialogueBoard>
     </group>

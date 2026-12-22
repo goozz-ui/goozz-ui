@@ -19,7 +19,7 @@ test("the numbers are the ones .gz-alert is drawn with, in plastic and under Liq
   plastic.declares(
     ".gz-alert",
     "--tone: var(--gz-surface)",
-    "--icon: var(--gz-outline)",
+    "--icon: var(--gz-text)",
     "gap: 2px var(--gz-space-3)",
     "padding: var(--gz-space-3) var(--gz-space-4)",
     "border: var(--gz-border-thick) solid var(--gz-outline)",
@@ -69,7 +69,7 @@ test("every variant is the rule's own --tone and --icon", () => {
   assert.deepEqual(cssColor(ALERT_TONE_WORDS.warning, theme), cssColor(palette.tintWarning, theme), "and so does the warning tint");
   assert.deepEqual(cssColor(ALERT_TONE_WORDS.destructive, theme), cssColor(palette.tintDanger, theme), "and so does the danger tint");
   // And the ink each glyph is drawn in is the colour role its --icon names.
-  const roleOf = { default: "outline", success: "success", info: "info", warning: "warning", destructive: "danger" };
+  const roleOf = { default: "text", success: "success", info: "info", warning: "warning", destructive: "danger" };
   for (const variant of ALERT_VARIANTS) assert.equal(ALERT_ICON_ROLE[variant], roleOf[variant], `${variant} icon role`);
 });
 
@@ -98,7 +98,7 @@ test("the board is laid out as the rule's grid lays it out", () => {
 
 test("the face is the rule's own background, painted from its words, and the glyph is drawn in --icon", () => {
   // In plastic the dome lies over --tone, the words the rule sets on the board.
-  assert.ok(spatial.includes("paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k)"), "the face is the rule's own background");
+  assert.ok(spatial.includes("paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k,"), "the face is the rule's own background");
   assert.ok(spatial.includes('withVars(read, { "--tone": ALERT_TONE_WORDS[variant] })'), "the painter reads the rule's words through --tone");
   assert.ok(spatial.includes("if (!glass) {"), "under Liquid Glass the board paints no face of its own");
   // The glyph is a glyph of the kit at the rule's own 28px, in the ink the variant names — read through the

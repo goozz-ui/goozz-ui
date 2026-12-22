@@ -8,13 +8,13 @@ import * as React from "react";
 import type { Group } from "three";
 import type { Currency } from "@/components/ui/economy-core";
 import { cssColor, cssColorString } from "../css";
-import { SpatialGlyph } from "../glyph";
+import { SpatialGhostButton } from "../ghost-button";
 import { paintBackground } from "../gradient";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
-import { useSpatialControl, useSpatialGroup, useSpatialNote, SpatialGroupContext } from "../input";
+import { useSpatialGroup, useSpatialNote, SpatialGroupContext } from "../input";
+import { ellipsize } from "../layout";
 import { SpatialList } from "../list";
-import { drawRoundedRect } from "../paint";
 import { SpatialPaint } from "../paint-plane";
 import { PRICE_FONT, layoutPrice, priceParts, type PriceTagSize } from "../price-tag-state";
 import { SpatialPriceTag } from "../price-tag";
@@ -111,6 +111,7 @@ function priceWidth(price: { currency: string; amount: number }, measure: Return
 function OrderItemRow({ id, item, have, labels, box, material }: { id: string; item: OrderItemLike; have: Record<string, number>; labels: OrderBoardLabels; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const { tokens, px } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
   const got = have[item.id] ?? 0;
   const short = isShort(item, have);
   useSpatialNote(id, "listitem", itemLabel(item, have, labels));
@@ -118,6 +119,7 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
   const slot = ORDER_RULE.slot;
   const countText = `${got}/${item.qty}`;
   const nameX = slot + ORDER_RULE.itemGap;
+  const wide = (text: string) => measure(text, textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)).width;
   return (
     <>
       <group position={frame.place({ x: box.x, y: box.y, width: slot, height: slot }, 0)}>
@@ -126,7 +128,7 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
         </SpatialSurface>
       </group>
       <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: box.x + nameX, y: box.y + slot / 2 }} lift={1} material={material}>
-        {item.name}
+        {ellipsize(item.name, box.width - nameX - wide(countText) - ORDER_RULE.itemGap, wide)}
       </SpatialText>
       <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} tone={short ? "danger" : "muted"} align="right" box={{ x: box.x + box.width, y: box.y + slot / 2 }} lift={1} material={material}>
         {countText}
@@ -139,12 +141,9 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
 function notePaint(closed: boolean, width: number, height: number, border: number, radius: number, read: Parameters<typeof paintBackground>[2]) {
   return (ctx: CanvasRenderingContext2D, k: number) => {
     const pad = { x: border * k, y: border * k, w: (width - 2 * border) * k, h: (height - 2 * border) * k };
-    ctx.save();
-    drawRoundedRect(ctx, 0, 0, width * k, height * k, radius * k);
-    ctx.clip();
-    paintBackground(ctx, closed ? ORDER_PAINT.closed : ORDER_PAINT.note, read, pad, k);
-    paintInsetShadows(ctx, parseInsetShadows(ORDER_PAINT.noteLight), pad, k, Math.max(0, radius - border) * k);
-    ctx.restore();
+    const inner = Math.max(0, radius - border) * k;
+    paintBackground(ctx, closed ? ORDER_PAINT.closed : ORDER_PAINT.note, read, pad, k, inner);
+    paintInsetShadows(ctx, parseInsetShadows(ORDER_PAINT.noteLight), pad, k, inner);
   };
 }
 
@@ -179,19 +178,6 @@ function OrderStamp({ id, label, status, width, height, material }: { id: string
         </SpatialText>
       </SpatialSurface>
     </group>
-  );
-}
-
-/** A note's discard: a round button with a close glyph. Its `label` is the control's name (the mirror and the lookups read it). */
-function DiscardControl({ id, label, size, onPress, material }: { id: string; label: string; size: number; onPress: () => void; material?: GoozzSpatialMaterial }) {
-  const frame = useSpatialFrame();
-  const { tokens, px } = useGoozzSpatialTheme(material);
-  const discard = useSpatialControl({ id, label, onPress });
-  if (!frame) return null;
-  return (
-    <SpatialSurface size={[px(size), px(size)]} tone="surface" finish="plain" relief="flat" depth={0} border={0} radius={tokens.radius.full} band={0} animate={false} material={material} handlers={discard.pointerHandlers} focus={discard.state.focused}>
-      <SpatialGlyph glyph="close" size={ORDER_RULE.discardGlyph} tone="muted" at={{ x: size / 2, y: size / 2 }} lift={1} material={material} />
-    </SpatialSurface>
   );
 }
 
@@ -247,6 +233,7 @@ function NoteFace<T>({
     return { currency, amount, at };
   });
   const itemPrizeText = prizeItems.map((item) => `${item.qty > 1 ? `${item.qty}× ` : ""}${item.name}`).join(", ");
+  const prizeRoom = Math.max(0, innerW - (prizeX - padX) - ORDER_RULE.prizeIcon - ORDER_RULE.prizeGap);
   // The pin stands on the note's top edge, in the note's own frame (so it turns with the note, as the 2D pin does).
   const pinBox = { x: (width - ORDER_RULE.pin) / 2, y: ORDER_RULE.pinTop, width: ORDER_RULE.pin, height: ORDER_RULE.pin };
   return (
@@ -304,8 +291,8 @@ function NoteFace<T>({
       {prizeItems.length > 0 && (
         <>
           <OrderIcon icon={prizeItems[0].icon} size={ORDER_RULE.prizeIcon} at={{ x: prizeX + ORDER_RULE.prizeIcon / 2, y: prizeY + prizeHeight / 2 }} material={material} />
-          <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: prizeX + ORDER_RULE.prizeIcon + ORDER_RULE.prizeGap, y: prizeY + prizeHeight / 2, width: Math.max(0, innerW - (prizeX - padX) - ORDER_RULE.prizeIcon - ORDER_RULE.prizeGap) }} lift={1} material={material}>
-            {itemPrizeText}
+          <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: prizeX + ORDER_RULE.prizeIcon + ORDER_RULE.prizeGap, y: prizeY + prizeHeight / 2, width: prizeRoom }} lift={1} material={material}>
+            {ellipsize(itemPrizeText, prizeRoom, (text) => measure(text, textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)).width)}
           </SpatialText>
         </>
       )}
@@ -319,9 +306,16 @@ function NoteFace<T>({
         onPress={() => { if (ready) onDeliver?.(order); }}
       />
       {discardable && (
-        <group position={frame.place({ x: width - ORDER_RULE.discard - ORDER_RULE.discardInset, y: ORDER_RULE.discardInset, width: ORDER_RULE.discard, height: ORDER_RULE.discard }, 1)}>
-          <DiscardControl id={`${id}-discard`} label={fillOrderText(labels.discard, { name })} size={ORDER_RULE.discard} onPress={() => onDiscard?.(order)} material={material} />
-        </group>
+        <SpatialGhostButton
+          id={`${id}-discard`}
+          label={fillOrderText(labels.discard, { name })}
+          glyph="close"
+          glyphSize={ORDER_RULE.discardGlyph}
+          tone="muted"
+          box={{ x: width - ORDER_RULE.discard - ORDER_RULE.discardInset, y: ORDER_RULE.discardInset, width: ORDER_RULE.discard, height: ORDER_RULE.discard }}
+          onPress={() => onDiscard?.(order)}
+          material={material}
+        />
       )}
     </>
   );

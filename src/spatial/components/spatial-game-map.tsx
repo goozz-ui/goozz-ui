@@ -38,7 +38,7 @@ import { layoutColumn, type LayoutItem } from "../layout";
 import { SpatialUnlitMaterial } from "../materials";
 import { SpatialWindow } from "../window";
 import { SpatialLoop } from "../pose-group";
-import { SpatialText } from "../text";
+import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
@@ -516,16 +516,24 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
  * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
  * clouds and the sheen glass.css gives it.
  */
+/** Where the search field starts, from the water's top: 12px in, or clear of the chips' row and the block it stands on. */
+const SEARCH_TOP = (legend: boolean) => (legend ? 60 : 12);
+/** From one of the board's buttons to the next: 36px of face, and room for the block it stands on. */
+const CONTROL_STEP = 48;
+
 /** The board's own buttons: the zoom in and out, and find me, at its right edge, as the 2D controls stand. */
 function MapControls({ boardId, box, inset, canIn, canOut, hasPlayer, onIn, onOut, onFind }: { boardId: string; box: { w: number; h: number }; inset: number; canIn: boolean; canOut: boolean; hasPlayer: boolean; onIn: () => void; onOut: () => void; onFind: () => void }) {
   // Down the top-right corner, inside the water (12px in from its edge): a place sheet stands at the bottom of the board, so the buttons never sit under it.
+  const measure = useSpatialMeasure();
   const right = inset + box.w - 12 - 36;
+  const findLabel = hasPlayer ? "Find me" : "Show the whole map";
+  const findW = Math.max(36, measure(findLabel, "label-sm").width + 28);
   const top = inset + 12;
   return (
     <>
       <SpatialButton id={`${boardId}-zoom-in`} label="+" variant="outline" size="sm" disabled={!canIn} onPress={onIn} box={{ x: right, y: top, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-zoom-out`} label="−" variant="outline" size="sm" disabled={!canOut} onPress={onOut} box={{ x: right, y: top + 42, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-find`} label={hasPlayer ? "Find me" : "Show the whole map"} variant="outline" size="sm" onPress={onFind} box={{ x: right, y: top + 84, width: 36, height: 36 }} />
+      <SpatialButton id={`${boardId}-zoom-out`} label="−" variant="outline" size="sm" disabled={!canOut} onPress={onOut} box={{ x: right, y: top + CONTROL_STEP, width: 36, height: 36 }} />
+      <SpatialButton id={`${boardId}-find`} label={findLabel} variant="outline" size="sm" onPress={onFind} box={{ x: right + 36 - findW, y: top + 2 * CONTROL_STEP, width: findW, height: 36 }} />
     </>
   );
 }
@@ -822,10 +830,10 @@ function SpatialGameMap<T = unknown>({
 
   // The map's own controls, in the water's design px: a label that stands under one of them is not drawn.
   const hudRects: { x: number; y: number; w: number; h: number }[] = [];
-  if (controls) hudRects.push({ x: box.w - 60, y: 12, w: 48, h: 132 });
+  if (controls) hudRects.push({ x: box.w - 60, y: 12, w: 48, h: 2 * CONTROL_STEP + 36 });
   if (showLegend) hudRects.push({ x: 12, y: 12, w: box.w - 72, h: 34 });
   if (search) {
-    const inputTop = showLegend ? 12 + 40 : 12;
+    const inputTop = SEARCH_TOP(showLegend);
     hudRects.push({ x: 12, y: inputTop, w: Math.min(box.w - 24, 260), h: 34 });
     if (results.length) hudRects.push({ x: 12, y: inputTop + 40, w: Math.min(box.w - 24, 260), h: results.length * 34 });
   }
@@ -962,8 +970,8 @@ function SpatialGameMap<T = unknown>({
             query={query}
             results={results}
             kinds={kinds}
-            top={showLegend ? 12 + 40 + 40 : 12 + 40}
-            inputTop={showLegend ? 12 + 40 : 12}
+            top={SEARCH_TOP(showLegend) + 40}
+            inputTop={SEARCH_TOP(showLegend)}
             onQuery={setQuery}
             onPick={chooseSearch}
           />

@@ -125,6 +125,11 @@ export const SKILL_TREE = {
   /** .gz-skill__edge-walls line { stroke-width: 11 }, .gz-skill__edge { stroke-width: 6 }, .gz-skill__edge[data-any] { stroke-width: 7 } */
   wallWidth: 11,
   edgeWidth: 6,
+  /** The share of the outline the wall of a line is, and of the stage's colour the plate of a name is; the plate's padding and corner. */
+  wallShare: 0.65,
+  nameShare: 0.82,
+  namePadX: 4,
+  nameRadius: 7,
   anyEdgeWidth: 7,
   /** .gz-skill__points { border 2.5px; padding 5px 14px } strong 22px */
   pointsPadY: 5,

@@ -353,7 +353,7 @@ test("the keyboard map is the 2D grid's, held line for line and step for step", 
 test("the board and its tiles are the rule composed: painted from the rule's words, on the mirror as the 2D one is", () => {
   // The board: the gradient and the light read whole; the drop is the wall the raised block stands on; under
   // glass the board is the surface at --gz-glass-board and the soft drops are cast behind it.
-  assert.ok(spatial.includes("paintBackground(ctx, INVENTORY_BOARD.background, read, face, k)"), "the board is the rule's own background");
+  assert.ok(spatial.includes("paintBackground(ctx, INVENTORY_BOARD.background, read, face, k,"), "the board is the rule's own background");
   assert.ok(spatial.includes("cssInsetShadows(INVENTORY_BOARD.boxShadow, read)"), "the light along the top edge is the rule's own box-shadow");
   assert.ok(spatial.includes('relief={glass ? "flat" : "raised"}'), "the board is a raised block in plastic, a flat board under glass");
   assert.ok(spatial.includes("depth={glass ? undefined : tokens.depth.lift}"), "the drop is the wall the block stands on");

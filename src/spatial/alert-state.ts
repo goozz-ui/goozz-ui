@@ -28,7 +28,7 @@ export const ALERT_TONE: Record<AlertVariant, "surface" | "tint-success" | "tint
 
 /** --icon of each variant, as its rule sets it: the ink its glyph is drawn in. */
 export const ALERT_ICON_INK: Record<AlertVariant, string> = {
-  default: "var(--gz-outline)",
+  default: "var(--gz-text)",
   success: "var(--gz-success)",
   info: "var(--gz-info)",
   warning: "var(--gz-warning)",
@@ -36,8 +36,8 @@ export const ALERT_ICON_INK: Record<AlertVariant, string> = {
 };
 
 /** The colour role of the theme each variant's --icon names, for the painter that draws the glyph with it. */
-export const ALERT_ICON_ROLE: Record<AlertVariant, "outline" | "success" | "info" | "warning" | "danger"> = {
-  default: "outline",
+export const ALERT_ICON_ROLE: Record<AlertVariant, "text" | "success" | "info" | "warning" | "danger"> = {
+  default: "text",
   success: "success",
   info: "info",
   warning: "warning",

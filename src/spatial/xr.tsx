@@ -223,14 +223,12 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
     }
   });
 
-  if (mode !== "ar") {
-    return <group>{children}</group>;
-  }
-
+  // One tree in every mode: a second one would mount the scene anew on the way into AR, and lose what is open in it.
+  const table = mode === "ar";
   return (
     <group>
       {/* Tabletop hit-plane for desktop AR simulation and tap-to-place */}
-      <mesh
+      {table && <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0.002, 0]}
         onPointerMove={(e) => {
@@ -253,11 +251,12 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
         }}
       >
         <planeGeometry args={[6, 6]} />
-        <meshBasicMaterial transparent opacity={0} />
-      </mesh>
+        {/* It is only there to be hit: it must not hide what stands behind it. */}
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>}
 
       {/* Goozz AR reticle ring while previewing placement */}
-      {ar.status === "preview" && (
+      {table && ar.status === "preview" && (
         <mesh ref={ringRef} position={[ar.position[0], 0.015, ar.position[2]]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.78, 0.92, 48]} />
           <meshBasicMaterial color={colors.ring} transparent opacity={0.85} side={THREE.DoubleSide} />
@@ -265,7 +264,7 @@ function SpatialArPlacementRig({ children }: SpatialArPlacementRigProps) {
       )}
 
       {/* Anchored 3D UI + machine cluster */}
-      <group position={ar.position} rotation={[0, ar.rotationY, 0]} scale={ar.status === "preview" ? 0.96 : 1}>
+      <group position={table ? ar.position : [0, 0, 0]} rotation={[0, table ? ar.rotationY : 0, 0]} scale={table && ar.status === "preview" ? 0.96 : 1}>
         {children}
       </group>
     </group>

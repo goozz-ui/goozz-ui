@@ -244,6 +244,14 @@ export function fitText(text: { width: number; height: number }, box: { width: n
   return Math.max(0, Math.min(1, box.width / text.width, box.height / text.height));
 }
 
+/** `text` cut to `width` with an ellipsis at its end, as text-overflow: ellipsis cuts a line. */
+export function ellipsize(text: string, width: number, measure: (text: string) => number): string {
+  if (measure(text) <= width) return text;
+  const letters = [...text];
+  while (letters.length > 1 && measure(`${letters.join("").trimEnd()}…`) > width) letters.pop();
+  return `${letters.join("").trimEnd()}…`;
+}
+
 /* ------------------------------------------------------------------ cards */
 
 export type CardRole = "title" | "small";

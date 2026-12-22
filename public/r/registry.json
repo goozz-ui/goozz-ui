@@ -2778,6 +2778,11 @@
           "path": "src/spatial/button-board.tsx",
           "type": "registry:file",
           "target": "spatial/button-board.tsx"
+        },
+        {
+          "path": "src/spatial/ghost-button.tsx",
+          "type": "registry:file",
+          "target": "spatial/ghost-button.tsx"
         }
       ]
     },
