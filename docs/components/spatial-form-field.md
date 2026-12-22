@@ -24,7 +24,7 @@ import { SpatialFormField, SpatialInput } from "@goozz-ui/ui/spatial"
 | description | `string` | – | The hint under the control, size-sm in --gz-text-muted, read with it (aria-describedby). |
 | error | `string` | – | The message, size-sm in --gz-danger-ink, rising in with gz-rise. It is a role="alert" node, and marks the field invalid by itself. |
 | required / invalid / disabled | `boolean` | `false / from error / false` | Handed to the control. `required` also adds the mark to the label. |
-| children | `ReactElement` | `required` | The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. The field gives it its id, place, width and state. |
+| children | `ReactElement` | `required` | The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. The field gives it its id, place, width and state. |
 | width | `number` | `1.44` | Width in metres when `box` does not place it. The height is what the field holds, centred on `position`. |
 | box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
@@ -71,7 +71,7 @@ export default function SpatialFormFieldDemo() {
 // a hint and a message, wired to each other on the DOM mirror. It is not SpatialField, which is the well you write
 // in (../field) and kept that name first.
 import * as React from "react";
-import { FIELD } from "../field";
+import { FIELD, SpatialFieldGrowContext } from "../field";
 import { FORM_FIELD_ERROR_ANIMATION, formFieldRows } from "../form-field-state";
 import { SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialNote } from "../input";
 import { mirrorNoteDom } from "../mirror-state";
@@ -95,7 +95,7 @@ export type SpatialFormFieldProps = {
   disabled?: boolean;
   /** Adds the mark to the label and aria-required to the control. */
   required?: boolean;
-  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. It is given its place and its width. */
+  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. It is given its place and its width. */
   children: React.ReactElement<any>;
   material?: GoozzSpatialMaterial;
   /** Where the field stands on a board, in design px. Its height is what it holds. */
@@ -128,7 +128,9 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
   const rise = useSpatialPose(useKitAnimation(FORM_FIELD_ERROR_ANIMATION), error, Boolean(error));
 
   const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(FIELD.width)) / px(1);
-  const tall = children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
+  // A control that grows with what it holds says its own height (SpatialTagInput, SpatialFileUpload).
+  const [grown, setGrown] = React.useState<number | null>(null);
+  const tall = grown !== null ? grown : children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
   const star = required ? measure("*", "small").width : 0;
   const name = measure(label, "small", wide - (star ? star + tokens.space["1"] : 0));
   const hint = description ? measure(description, "small", wide).height : 0;
@@ -159,6 +161,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
         </SpatialText>
       )}
       <SpatialTriggerDescribedContext.Provider value={described}>
+        <SpatialFieldGrowContext.Provider value={setGrown}>
         {React.cloneElement(children, {
           id: controlId,
           label: children.props.label ?? label,
@@ -171,6 +174,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
           required: children.props.required ?? required,
           disabled: disabled || children.props.disabled,
         })}
+        </SpatialFieldGrowContext.Provider>
       </SpatialTriggerDescribedContext.Provider>
       {description && (
         <>

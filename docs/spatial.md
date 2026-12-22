@@ -68,6 +68,12 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 `label`, `variant`, `position`, `rotation`, `travel`, `pending`, `disabled`, `onPress`
 
+**SpatialCopyButton** 3D / XR
+
+Press it: a check for two seconds, and the text is on the clipboard.
+
+`value`, `label`, `labels`
+
 **SpatialLabel** 3D / XR
 
 High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.
@@ -105,6 +111,12 @@ The kit's switch with real depth: a jewel thumb sliding across its well, with pe
 Round wells in a row or a column, the chosen one holding the success jewel. One keyboard tab stop with arrow keys.
 
 `label`, `value`, `onValueChange`, `orientation`, `gap`, `disabled`
+
+**SpatialRating** 3D / XR
+
+Pick a star and the new ones land one after another.
+
+`label`, `value`, `onValueChange`, `readOnly`
 
 **SpatialToggleGroup** 3D / XR
 
@@ -159,6 +171,30 @@ A number in depth between two block buttons: step, hold, type or use the arrows.
 Type to filter, with or without accents; arrows and Enter choose.
 
 `label`, `options`, `value`, `onValueChange`
+
+**SpatialInputGroup** 3D / XR
+
+One well with addons and a button; a press on an addon goes to the text.
+
+`label`, `before`, `after`, `action`
+
+**SpatialTagInput** 3D / XR
+
+Enter, a comma or a pasted list makes tags; Backspace takes the last back.
+
+`label`, `value`, `onValueChange`, `maxTags`
+
+**SpatialDatePicker** 3D / XR
+
+Opens on the picked day; closes when the day or the range is complete.
+
+`label`, `mode`, `selected`, `onSelect`
+
+**SpatialFileUpload** 3D / XR
+
+Press or drop files; each row shows size, progress, a check or the error.
+
+`onFiles`, `accept`, `multiple`, `maxSize`
 
 ### Simulation & controls
 
@@ -220,6 +256,12 @@ The kit's popover in depth: a framed board that pops in under its control, with 
 
 `trigger`, `label`, `side`, `align`, `open`, `width`
 
+**SpatialHoverCard** 3D / XR
+
+Rest on the trigger and the card comes; move onto it and it stays.
+
+`trigger`, `label`, `openDelay`, `side`
+
 **SpatialTooltip** 3D / XR
 
 The kit's tooltip in depth: a wooden tag with a real pointer, standing off what it explains.
@@ -231,6 +273,12 @@ The kit's tooltip in depth: a wooden tag with a real pointer, standing off what 
 The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a flat row highlight.
 
 `label`, `children`, `open`, `width`
+
+**SpatialContextMenu** 3D / XR
+
+Right click, long press or the menu key: the menu opens where you are.
+
+`label`, `trigger`, `rows`
 
 ### Feedback
 
@@ -303,6 +351,12 @@ The pages around the current one as the kit's own square buttons, a step back an
 A sunken tray of triggers, the rule's one indicator sliding beneath the active one, the panel rising in as a tab takes its turn.
 
 `label`, `value`, `onValueChange`
+
+**SpatialStepper** 3D / XR
+
+Numbered discs on a line; a finished step takes you back.
+
+`label`, `steps`, `step`, `onStepChange`
 
 ### Motion & video
 

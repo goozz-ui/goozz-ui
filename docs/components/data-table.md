@@ -231,6 +231,7 @@ import { useControllable } from "@/lib/controllable";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "./data-table-core";
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "./dropdown-menu";
@@ -302,77 +303,7 @@ export type DataTableFacet = {
 export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: string[]) =>
   !value?.length || value.includes(String(row.getValue(id)));
 
-export type DataTableLabels = {
-  searchPlaceholder: string;
-  error: string;
-  /** `table` is the table's `aria-label`. */
-  search: (table: string) => string;
-  filters: (table: string) => string;
-  sortBy: (title: string, direction: "asc" | "desc" | false) => string;
-  find: (title: string) => string;
-  noMatch: string;
-  clearFilter: string;
-  /** The count of chosen filter values, and of selected rows. */
-  selected: (count: number) => string;
-  selectPage: string;
-  selectRow: string;
-  selectedRows: string;
-  clearSelection: string;
-  lastGood: (when: string) => string;
-  retry: string;
-  noResults: string;
-  empty: string;
-  reset: string;
-  resetFilters: string;
-  rows: (count: number) => string;
-  columns: string;
-  chooseColumns: string;
-  columnWidths: string;
-  resetWidths: string;
-  pixels: (width: number) => string;
-  range: (from: number, to: number, total: number) => string;
-  rowsPerPage: string;
-  page: (page: number, pages: number) => string;
-  firstPage: string;
-  previousPage: string;
-  nextPage: string;
-  lastPage: string;
-};
-
-export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
-  searchPlaceholder: "Search…",
-  error: "Couldn’t load this list.",
-  search: (table) => `Search ${table}`,
-  filters: (table) => `${table} filters`,
-  sortBy: (title, direction) => `Sort by ${title}${direction ? (direction === "asc" ? ", ascending" : ", descending") : ""}`,
-  find: (title) => `Find ${title.toLowerCase()}`,
-  noMatch: "No match.",
-  clearFilter: "Clear filter",
-  selected: (count) => `${count} selected`,
-  selectPage: "Select all rows on this page",
-  selectRow: "Select row",
-  selectedRows: "Selected rows",
-  clearSelection: "Clear selection",
-  lastGood: (when) => `Last good data: ${when}`,
-  retry: "Retry",
-  noResults: "Nothing matches these filters.",
-  empty: "Nothing here yet.",
-  reset: "Reset",
-  resetFilters: "Reset filters",
-  rows: (count) => `${count} ${count === 1 ? "row" : "rows"}`,
-  columns: "Columns",
-  chooseColumns: "Choose columns",
-  columnWidths: "Column widths",
-  resetWidths: "Reset widths",
-  pixels: (width) => `${width} pixels`,
-  range: (from, to, total) => `${from}–${to} of ${total}`,
-  rowsPerPage: "Rows per page",
-  page: (page, pages) => `Page ${page} of ${pages}`,
-  firstPage: "First page",
-  previousPage: "Previous page",
-  nextPage: "Next page",
-  lastPage: "Last page",
-};
+export { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels };
 
 // headers and filters are drawn by the caller's column definitions, out of reach of a prop
 const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
@@ -922,6 +853,6 @@ export function DataTable<T extends RowData>({
 }
 ```
 
-npm: `import { facetFilter, DEFAULT_DATA_TABLE_LABELS, IconAction, DataTableColumnHeader, DataTable } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { DEFAULT_DATA_TABLE_LABELS, facetFilter, IconAction, DataTableColumnHeader, DataTable } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { DataTableFeatures, DataTableColumnDef, DataTableColumnMeta, DataTableFacet } from "@goozz-ui/ui"`

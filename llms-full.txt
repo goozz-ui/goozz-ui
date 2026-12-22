@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 178 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.36.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.42 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 178 components (58 core UI and simulation, 38 Game Kit, 82 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.37.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.43 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 178 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 187 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -280,6 +280,30 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.37.0
+
+December 22, 2026
+
+The form and action parts of 0.36, now in 3D, VR and AR too.
+
+#### New
+
+- Spatial Input Group, Tag Input, Date Picker and File Upload.
+- Spatial Rating, Stepper, Copy Button, Hover Card and Context Menu.
+- Spatial Data Table takes `labels`: every word of the table in your language, the same ones the 2D table takes. Spatial Table takes `sortBy` for the name of its sort buttons.
+- Spatial Calendar takes `labels`, as Calendar does.
+
+#### Changed
+
+- Button: while `pending`, the spinner stands where the label was and the button keeps its width, so nothing beside it moves. Screen readers still hear the label. Spatial Button too.
+
+#### Fixed
+
+- Liquid Glass: a pending Button stays glass. It turned to plastic until the work was done.
+- Spatial text keeps its last letters on Windows and Linux, and after a change to Paper. Some words were cut off at the end.
+- Paper in 3D: the last letters of a label are as dark as the rest.
+- Spatial Calendar: the month stands in the middle of its board, and the band of a range takes its own colour. It was black.
 
 ### 0.36.1
 
@@ -660,7 +684,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.31.0
+### Rendering on v0.36.1
 
 Ready
 
@@ -668,13 +692,13 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic13.2 ms
+plastic21.3 ms
 
-glass12.6 ms
+glass15.3 ms
 
-paper12.3 ms
+paper15.9 ms
 
-business13.5 ms
+business18.4 ms
 
 **60 FPS**: during button transform
 
@@ -684,89 +708,91 @@ business13.5 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 2.8 | 0.1 |
-| Button | plastic | 500 | 13.2 | 0.2 |
-| Button | plastic | 1000 | 26.5 | 0.5 |
-| Card | plastic | 100 | 1.9 | 0 |
-| Card | plastic | 500 | 8.5 | 0.2 |
-| Card | plastic | 1000 | 17.9 | 0.4 |
-| Input | plastic | 100 | 2.2 | 0.1 |
-| Input | plastic | 500 | 10.8 | 0.3 |
-| Input | plastic | 1000 | 29 | 0.7 |
-| Button | glass | 100 | 2.7 | 0.1 |
-| Button | glass | 500 | 12.6 | 0.3 |
-| Button | glass | 1000 | 24.4 | 0.5 |
-| Card | glass | 100 | 1.8 | 0.1 |
-| Card | glass | 500 | 8.5 | 0.2 |
-| Card | glass | 1000 | 17.3 | 0.5 |
-| Input | glass | 100 | 2.2 | 0 |
-| Input | glass | 500 | 11.7 | 0.3 |
-| Input | glass | 1000 | 25.3 | 0.6 |
-| Button | paper | 100 | 2.7 | 0 |
-| Button | paper | 500 | 12.3 | 0.3 |
-| Button | paper | 1000 | 27.3 | 0.7 |
-| Card | paper | 100 | 1.8 | 0.1 |
-| Card | paper | 500 | 8.7 | 0.3 |
-| Card | paper | 1000 | 16.5 | 0.4 |
+| Button | plastic | 100 | 6.9 | 0.2 |
+| Button | plastic | 500 | 21.3 | 0.4 |
+| Button | plastic | 1000 | 35.4 | 0.8 |
+| Card | plastic | 100 | 2 | 0.1 |
+| Card | plastic | 500 | 9.2 | 0.2 |
+| Card | plastic | 1000 | 18.8 | 0.7 |
+| Input | plastic | 100 | 2.6 | 0.1 |
+| Input | plastic | 500 | 12 | 0.3 |
+| Input | plastic | 1000 | 29.9 | 0.6 |
+| Button | glass | 100 | 3.2 | 0.1 |
+| Button | glass | 500 | 15.3 | 0.3 |
+| Button | glass | 1000 | 30.8 | 0.6 |
+| Card | glass | 100 | 2 | 0.1 |
+| Card | glass | 500 | 9.6 | 0.2 |
+| Card | glass | 1000 | 23.7 | 0.6 |
+| Input | glass | 100 | 2.5 | 0.1 |
+| Input | glass | 500 | 12.4 | 0.3 |
+| Input | glass | 1000 | 29 | 0.7 |
+| Button | paper | 100 | 3.5 | 0.1 |
+| Button | paper | 500 | 15.9 | 0.3 |
+| Button | paper | 1000 | 31.7 | 0.7 |
+| Card | paper | 100 | 2 | 0.1 |
+| Card | paper | 500 | 9.5 | 0.3 |
+| Card | paper | 1000 | 20.1 | 0.6 |
 | Input | paper | 100 | 2.7 | 0.1 |
-| Input | paper | 500 | 13.3 | 0.3 |
-| Input | paper | 1000 | 28.8 | 0.6 |
-| Button | business | 100 | 2.9 | 0.1 |
-| Button | business | 500 | 13.5 | 0.2 |
-| Button | business | 1000 | 27.5 | 0.5 |
-| Card | business | 100 | 2.1 | 0.1 |
-| Card | business | 500 | 10 | 0.3 |
-| Card | business | 1000 | 21 | 0.4 |
-| Input | business | 100 | 2.6 | 0 |
-| Input | business | 500 | 12.9 | 0.2 |
-| Input | business | 1000 | 27.1 | 0.5 |
+| Input | paper | 500 | 14.7 | 0.3 |
+| Input | paper | 1000 | 30.4 | 0.5 |
+| Button | business | 100 | 3.4 | 0 |
+| Button | business | 500 | 18.4 | 0.4 |
+| Button | business | 1000 | 33.6 | 0.6 |
+| Card | business | 100 | 2.2 | 0 |
+| Card | business | 500 | 19.7 | 0.4 |
+| Card | business | 1000 | 22.1 | 0.5 |
+| Input | business | 100 | 3 | 0.1 |
+| Input | business | 500 | 13.7 | 0.2 |
+| Input | business | 1000 | 27.9 | 0.5 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**7.3 ms**: mount · 29.8 ms scroll · 21 DOM rows
+1,000 records**37.3 ms**: mount · 11 ms scroll · 21 DOM rows
 
-10,000 records**17.1 ms**: mount · 18.5 ms scroll · 21 DOM rows
+10,000 records**21.1 ms**: mount · 7.8 ms scroll · 21 DOM rows
 
-100,000 records**172.2 ms**: mount · 17.6 ms scroll · 21 DOM rows
+100,000 records**120.5 ms**: mount · 4.4 ms scroll · 21 DOM rows
 
 ### Release history
+
+2026-12-22[JSON](https://www.goozz.io/benchmarks/0.36.1.json)
 
 2026-12-20[JSON](https://www.goozz.io/benchmarks/0.31.0.json)
 
 2026-12-20[JSON](https://www.goozz.io/benchmarks/0.30.0.json)
 
-gumpbox-dev · darwin · arm64 · Apple M3 Max (Virtual) · Chromium 161.0.8219.4 · 1280×900 headless
+linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**1.21 ms**: Median of 7 warm runs
+Server render (100 buttons)**1.66 ms**: Median of 7 warm runs
 
-Heap delta after GC**356.5 kB**: Single run · not leak proof
+Heap delta after GC**329.4 kB**: Single run · not leak proof
 
-WebGL spatial**55 ms**: 57 draw calls · 44340 tris
+WebGL spatial**44.44 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
 | Asset | Minified | Gzip | Brotli |
 |---|---|---|---|
-| `Button` | 47.3 kB | 12.8 kB | 10.9 kB |
+| `Button` | 48.3 kB | 13.1 kB | 11.2 kB |
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
-| `Knob` | 45.7 kB | 12.3 kB | 10.5 kB |
-| `All` | 832.5 kB | 216.4 kB | 172.3 kB |
-| `Styles` | 402.1 kB | 60.0 kB | 46.7 kB |
+| `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
+| `All` | 958.1 kB | 246.9 kB | 195.7 kB |
+| `Styles` | 437.5 kB | 66.0 kB | 51.2 kB |
 
 #### Interaction to next animation callback
 
-Hover**17.2 ms**
+Hover**13.5 ms**
 
-Click**15.6 ms**
+Click**10.5 ms**
 
-Input**9.7 ms**
+Input**8 ms**
 
-Drag**11.4 ms**
+Drag**9.1 ms**
 
 ### Method
 
@@ -2213,6 +2239,12 @@ Try the 3D Test button mounted on the pump body, watch the 3D gauge needle and 2
 
 `label`, `variant`, `position`, `rotation`, `travel`, `pending`, `disabled`, `onPress`
 
+**SpatialCopyButton** 3D / XR
+
+Press it: a check for two seconds, and the text is on the clipboard.
+
+`value`, `label`, `labels`
+
 **SpatialLabel** 3D / XR
 
 High-DPI 3D anchor pill that either faces the camera (billboard) or keeps a fixed angle, with occlusion rules (depth, hide or fade) when scene geometry blocks the view.
@@ -2250,6 +2282,12 @@ The kit's switch with real depth: a jewel thumb sliding across its well, with pe
 Round wells in a row or a column, the chosen one holding the success jewel. One keyboard tab stop with arrow keys.
 
 `label`, `value`, `onValueChange`, `orientation`, `gap`, `disabled`
+
+**SpatialRating** 3D / XR
+
+Pick a star and the new ones land one after another.
+
+`label`, `value`, `onValueChange`, `readOnly`
 
 **SpatialToggleGroup** 3D / XR
 
@@ -2304,6 +2342,30 @@ A number in depth between two block buttons: step, hold, type or use the arrows.
 Type to filter, with or without accents; arrows and Enter choose.
 
 `label`, `options`, `value`, `onValueChange`
+
+**SpatialInputGroup** 3D / XR
+
+One well with addons and a button; a press on an addon goes to the text.
+
+`label`, `before`, `after`, `action`
+
+**SpatialTagInput** 3D / XR
+
+Enter, a comma or a pasted list makes tags; Backspace takes the last back.
+
+`label`, `value`, `onValueChange`, `maxTags`
+
+**SpatialDatePicker** 3D / XR
+
+Opens on the picked day; closes when the day or the range is complete.
+
+`label`, `mode`, `selected`, `onSelect`
+
+**SpatialFileUpload** 3D / XR
+
+Press or drop files; each row shows size, progress, a check or the error.
+
+`onFiles`, `accept`, `multiple`, `maxSize`
 
 #### Simulation & controls
 
@@ -2365,6 +2427,12 @@ The kit's popover in depth: a framed board that pops in under its control, with 
 
 `trigger`, `label`, `side`, `align`, `open`, `width`
 
+**SpatialHoverCard** 3D / XR
+
+Rest on the trigger and the card comes; move onto it and it stays.
+
+`trigger`, `label`, `openDelay`, `side`
+
 **SpatialTooltip** 3D / XR
 
 The kit's tooltip in depth: a wooden tag with a real pointer, standing off what it explains.
@@ -2376,6 +2444,12 @@ The kit's tooltip in depth: a wooden tag with a real pointer, standing off what 
 The kit's menu in depth: a search that stands outside the window, rows that scroll under it, a flat row highlight.
 
 `label`, `children`, `open`, `width`
+
+**SpatialContextMenu** 3D / XR
+
+Right click, long press or the menu key: the menu opens where you are.
+
+`label`, `trigger`, `rows`
 
 #### Feedback
 
@@ -2448,6 +2522,12 @@ The pages around the current one as the kit's own square buttons, a step back an
 A sunken tray of triggers, the rule's one indicator sliding beneath the active one, the panel rising in as a tab takes its turn.
 
 `label`, `value`, `onValueChange`
+
+**SpatialStepper** 3D / XR
+
+Numbered discs on a line; a finished step takes you back.
+
+`label`, `steps`, `step`, `onStepChange`
 
 #### Motion & video
 
@@ -6386,7 +6466,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 178 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 187 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -6442,7 +6522,7 @@ import { Button } from "@/components/ui/button"
 |---|---|---|---|
 | variant | `"default" \| "primary" \| "secondary" \| "success" \| "reward" \| "outline" \| "ghost" \| "destructive"` | `"default"` | Face and wall colours, from the active palette. `primary` is the same face as `default`. |
 | size | `"default" \| "md" \| "sm" \| "lg" \| "icon" \| "icon-sm"` | `"default"` | Every size keeps a 44 px touch target or more. `md` is the same as `default`. |
-| pending | `boolean` | `false` | Spinner, aria-busy, disabled while true. |
+| pending | `boolean` | `false` | Spinner in place of the label, aria-busy, disabled while true. The width does not change. |
 | error | `boolean \| string` | `false` | Danger ring; a string is the tooltip. |
 | sound | `boolean` | `true` | Press cue inside the sound provider. |
 | asChild | `boolean` | `false` | Render the child element (for example a link) with button styling. |
@@ -6503,7 +6583,7 @@ const buttonVariants = cva("gz-button", {
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
-    /** Shows a spinner and blocks clicks while true. */
+    /** Shows a spinner in place of the label and blocks clicks while true. The button keeps its width, whatever the label says meanwhile. */
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
@@ -6533,6 +6613,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       if (document.activeElement === document.body) node.current?.focus({ preventScroll: true });
     }
   }, [busy]);
+  // read while the old label is still on the page: a label that changes with `pending` would move what stands beside it
+  const width = React.useMemo(() => (busy && node.current ? getComputedStyle(node.current).width : undefined), [busy]);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
@@ -6554,6 +6636,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       onKeyDown={handleKeyDown}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
+      style={width ? { ...props.style, width } : props.style}
       {...(asChild && blocked && {
         "aria-disabled": true,
         tabIndex: -1,
@@ -10724,6 +10807,7 @@ import { useControllable } from "@/lib/controllable";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "./data-table-core";
 import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "./dropdown-menu";
@@ -10795,77 +10879,7 @@ export type DataTableFacet = {
 export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: string[]) =>
   !value?.length || value.includes(String(row.getValue(id)));
 
-export type DataTableLabels = {
-  searchPlaceholder: string;
-  error: string;
-  /** `table` is the table's `aria-label`. */
-  search: (table: string) => string;
-  filters: (table: string) => string;
-  sortBy: (title: string, direction: "asc" | "desc" | false) => string;
-  find: (title: string) => string;
-  noMatch: string;
-  clearFilter: string;
-  /** The count of chosen filter values, and of selected rows. */
-  selected: (count: number) => string;
-  selectPage: string;
-  selectRow: string;
-  selectedRows: string;
-  clearSelection: string;
-  lastGood: (when: string) => string;
-  retry: string;
-  noResults: string;
-  empty: string;
-  reset: string;
-  resetFilters: string;
-  rows: (count: number) => string;
-  columns: string;
-  chooseColumns: string;
-  columnWidths: string;
-  resetWidths: string;
-  pixels: (width: number) => string;
-  range: (from: number, to: number, total: number) => string;
-  rowsPerPage: string;
-  page: (page: number, pages: number) => string;
-  firstPage: string;
-  previousPage: string;
-  nextPage: string;
-  lastPage: string;
-};
-
-export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
-  searchPlaceholder: "Search…",
-  error: "Couldn’t load this list.",
-  search: (table) => `Search ${table}`,
-  filters: (table) => `${table} filters`,
-  sortBy: (title, direction) => `Sort by ${title}${direction ? (direction === "asc" ? ", ascending" : ", descending") : ""}`,
-  find: (title) => `Find ${title.toLowerCase()}`,
-  noMatch: "No match.",
-  clearFilter: "Clear filter",
-  selected: (count) => `${count} selected`,
-  selectPage: "Select all rows on this page",
-  selectRow: "Select row",
-  selectedRows: "Selected rows",
-  clearSelection: "Clear selection",
-  lastGood: (when) => `Last good data: ${when}`,
-  retry: "Retry",
-  noResults: "Nothing matches these filters.",
-  empty: "Nothing here yet.",
-  reset: "Reset",
-  resetFilters: "Reset filters",
-  rows: (count) => `${count} ${count === 1 ? "row" : "rows"}`,
-  columns: "Columns",
-  chooseColumns: "Choose columns",
-  columnWidths: "Column widths",
-  resetWidths: "Reset widths",
-  pixels: (width) => `${width} pixels`,
-  range: (from, to, total) => `${from}–${to} of ${total}`,
-  rowsPerPage: "Rows per page",
-  page: (page, pages) => `Page ${page} of ${pages}`,
-  firstPage: "First page",
-  previousPage: "Previous page",
-  nextPage: "Next page",
-  lastPage: "Last page",
-};
+export { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels };
 
 // headers and filters are drawn by the caller's column definitions, out of reach of a prop
 const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
@@ -30462,7 +30476,7 @@ import {
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | width / height | `number` | `0.42 / 0.18` | Physical button dimensions in scene units. |
 | travel | `number` | `lift - press` | How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it. |
-| pending | `boolean` | `false` | Holds the cap half-depressed, shows the kit's .gz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses. |
+| pending | `boolean` | `false` | Holds the cap half-depressed, shows the kit's .gz-spinner ring in place of the label, sets aria-busy on the DOM mirror and blocks presses. |
 | disabled | `boolean` | `false` | Flattens the face with a dashed outline and disables pointer, VR ray and keyboard activation. |
 | dwellMs | `number` | – | Opt in to a single action after uninterrupted hover, including a gaze ray. Minimum 350 ms. Leave off for destructive actions. |
 | haptics | `boolean` | `false` | Request a short pulse when an XR input source exposes an actuator. Suppressed under reduced motion. |
@@ -30480,9 +30494,9 @@ Press travel, glass press swell and spinner rotation automatically respect `pref
 
 The block is built from the same numbers as the 2D `.gz-button`: its outline band, the wall it stands on, the glint bar and the pressed squash all come from the tokens.
 
-A pending button shows the kit's `.gz-spinner` before its label: 1.1em across, a `--gz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.
+A pending button shows the kit's `.gz-spinner` in place of its label, and the DOM mirror still names the button: 1.1em across, a `--gz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.
 
-A label is set in the kit's font at `.gz-button` size and never wraps or squeezes. One too wide for the room the padding and the ring leave shrinks in both directions alike, so it keeps its letterforms.
+A label is set in the kit's font at `.gz-button` size and never wraps or squeezes. One too wide for the room the padding leaves shrinks in both directions alike, so it keeps its letterforms.
 
 ### Example
 
@@ -30712,10 +30726,9 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 }
 
 /**
- * The button's content on its face, as the 2D .gz-button lays it out: a pending ring before the label with
- * the button gap between, the two centred. A label never wraps. It has the width the padding and the ring
- * leave, and never less than half the face; one too wide, or too tall for the face, shrinks in both
- * directions alike, with its ring and gap, so it keeps the letterforms of the kit's font.
+ * The button's content on its face, as the 2D .gz-button lays it out: the label, or while pending the ring in
+ * its place. A label never wraps. It has the width the padding leaves, and never less than half the face; one
+ * too wide, or too tall for the face, shrinks in both directions alike, so it keeps the letterforms of the kit's font.
  */
 function ButtonFace({ label, pending, shadow, size }: { label: string; pending: boolean; shadow: string; size: ButtonSize }) {
   const frame = useSpatialFrame();
@@ -30723,27 +30736,20 @@ function ButtonFace({ label, pending, shadow, size }: { label: string; pending: 
   const ink = React.useContext(SpatialInkContext);
   const measure = useSpatialMeasure();
   if (!frame) return null;
-  const ring = pending ? SPINNER.diameterEm * tokens.font[size === "sm" ? "sizeSm" : "sizeMd"] : 0;
-  const gap = ring ? tokens.space["2"] : 0;
+  if (pending) {
+    const em = tokens.font[size === "sm" ? "sizeSm" : "sizeMd"];
+    const ring = SPINNER.diameterEm * em;
+    return <PendingSpinner box={{ x: (frame.width - ring) / 2, y: (frame.height - ring) / 2, width: ring, height: ring }} colour={ink ?? colors.text} em={em} />;
+  }
   // The label is set in its size's own type (.gz-button--sm: font-size var(--gz-font-size-sm)) and has the
   // padding of its size either side.
   const text = measure(label, LABEL_VARIANT[size]);
-  const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size] - ring - gap);
+  const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size]);
   const scale = fitText(text, { width: room, height: frame.height });
-  const x = (frame.width - (ring + gap + text.width) * scale) / 2;
   return (
-    <>
-      {pending && (
-        <PendingSpinner
-          box={{ x, y: (frame.height - ring * scale) / 2, width: ring * scale, height: ring * scale }}
-          colour={ink ?? colors.text}
-          em={size === "sm" ? tokens.font.sizeSm : tokens.font.sizeMd}
-        />
-      )}
-      <SpatialText variant={LABEL_VARIANT[size]} scale={scale} box={{ x: x + (ring + gap) * scale, y: 0, width: text.width * scale, height: frame.height }} shadow={shadow}>
-        {label}
-      </SpatialText>
-    </>
+    <SpatialText variant={LABEL_VARIANT[size]} scale={scale} box={{ x: (frame.width - text.width * scale) / 2, y: 0, width: text.width * scale, height: frame.height }} shadow={shadow}>
+      {label}
+    </SpatialText>
   );
 }
 
@@ -30841,6 +30847,181 @@ function SpatialButton({
 }
 
 export { SpatialButton };
+```
+
+## Spatial Copy Button
+
+3D twin of Copy Button: an outline small button that puts a text on the clipboard. Its icon turns into a check for two seconds, and a screen reader hears whether it worked.
+
+Docs: https://www.goozz.io/docs/components/spatial-copy-button/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-copy-button`
+
+### Usage
+
+```tsx
+import { SpatialCopyButton } from "@goozz-ui/ui/spatial"
+
+<SpatialCopyButton value={inviteCode} />
+<SpatialCopyButton value={link} label="Copy link" />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value | `string` | `required` | The text that goes to the clipboard. |
+| label | `string` | – | Words beside the icon. Without them the button is an icon named by labels.copy. |
+| labels | `{ copy, copied, failed }` | `Copy / Copied / Could not copy` | Built-in strings. |
+| disabled / sound | `boolean` | `false / true` | As on every Spatial button. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The clipboard needs a secure origin (https or localhost). Where it is refused the button shows its invalid ring and says so.
+
+### Example
+
+```tsx
+import { SpatialCopyButton, SpatialText } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialCopyButtonDemo() {
+  return (
+    <SpatialDemoFrame status="Press a button, then paste" camera={{ position: [0, 0.22, 1.8], fov: 38 }} target={[0, 0.22, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
+      <GoozzConsole />
+      <SpatialText position={[-0.1, 0.4, 0.04]}>CLOUD-VALE-2026</SpatialText>
+      <SpatialCopyButton id="demo-copy-code" value="CLOUD-VALE-2026" position={[0.34, 0.4, 0.04]} />
+      <SpatialCopyButton id="demo-copy-link" value="https://www.goozz.io" label="Copy link" position={[0, 0.12, 0.04]} />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-copy-button.tsx)
+
+```tsx
+// The kit's copy button (src/components/ui/copy-button.tsx: an outline small button, .gz-copy): copies a text and
+// says so. Built from the button's parts, since its face holds a glyph that turns into a check.
+import * as React from "react";
+import { Check, Copy } from "@goozz-ui/icons";
+import { BUTTON } from "../button-state";
+import { COPY, COPY_LABELS, copyText, type SpatialCopyButtonLabels } from "../copy-button-state";
+import { SpatialIcon } from "../icon";
+import { useOptionalSpatialContext, useSpatialControl } from "../input";
+import type { GoozzSpatialMaterial } from "../material";
+import { SpatialScaleGroup } from "../scale-group";
+import { offsetFrame, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme } from "../theme";
+
+export type SpatialCopyButtonProps = {
+  id?: string;
+  /** The text that goes to the clipboard. */
+  value: string;
+  /** The words beside the icon. Without them the button is an icon named by labels.copy. */
+  label?: string;
+  /** Built-in strings. */
+  labels?: Partial<SpatialCopyButtonLabels>;
+  disabled?: boolean;
+  sound?: boolean;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  material?: GoozzSpatialMaterial;
+};
+
+const COPY_ICON = <Copy size={COPY.icon} tint={false} />;
+const CHECK_ICON = <Check size={COPY.icon} tint={false} />;
+
+/** The two glyphs in one place: the one shown at full size, the other shrunk away. */
+function Glyphs({ copied, x, material }: { copied: boolean; x: number; material?: GoozzSpatialMaterial }) {
+  const frame = useSpatialFrame();
+  const { tokens } = useGoozzSpatialTheme(material);
+  if (!frame) return null;
+  const centre = { x, y: frame.height / 2 };
+  const at = frame.place({ x: x - COPY.icon / 2, y: centre.y - COPY.icon / 2, width: COPY.icon, height: COPY.icon });
+  return (
+    <group position={at}>
+      <SpatialSurfaceFrameContext.Provider value={offsetFrame(frame, at)}>
+        {[false, true].map((check) => (
+          <group key={String(check)} visible={check === copied}>
+            <SpatialScaleGroup to={check === copied ? 1 : COPY.hidden} durationMs={tokens.motion.base} ease={tokens.motion.easeOut}>
+              <SpatialIcon icon={check ? CHECK_ICON : COPY_ICON} size={COPY.icon} at={centre} lift={1} material={material} />
+            </SpatialScaleGroup>
+          </group>
+        ))}
+      </SpatialSurfaceFrameContext.Provider>
+    </group>
+  );
+}
+
+/** Copies a text and says so: a check for two seconds, and "Copied" to a screen reader. */
+function SpatialCopyButton({ id, value, label, labels, disabled = false, sound = true, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, material }: SpatialCopyButtonProps) {
+  const L = { ...COPY_LABELS, ...labels };
+  const autoId = React.useId();
+  const controlId = id ?? `spatial-copy-${autoId}`;
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const spatial = useOptionalSpatialContext();
+  const [copy, setCopy] = React.useState<"idle" | "copied" | "failed">("idle");
+  React.useEffect(() => {
+    if (copy === "idle") return;
+    const timer = setTimeout(() => setCopy("idle"), COPY.resetMs);
+    return () => clearTimeout(timer);
+  }, [copy]);
+  const { state, pointerHandlers } = useSpatialControl({
+    id: controlId,
+    label: label ?? L.copy,
+    disabled,
+    sound,
+    onPress: () =>
+      void copyText(typeof navigator === "undefined" ? undefined : navigator.clipboard, value).then((next) => {
+        setCopy(next);
+        spatial?.announce(L[next]);
+      }),
+  });
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  // .gz-button--sm: 36px tall, --gz-space-3 either side; .gz-button--icon.gz-button--sm: a square.
+  const text = label ? measure(label, "label-sm") : null;
+  const height = tokens.size.controlSm;
+  const width = text ? 2 * BUTTON.padX.sm + COPY.icon + tokens.space["2"] + text.width : height;
+  const extent: [number, number] = placed.size ?? [width * px(1), height * px(1)];
+  const inside = extent[0] / px(1);
+  const start = text ? (inside - (COPY.icon + tokens.space["2"] + text.width)) / 2 : (inside - COPY.icon) / 2;
+  const flat = colors.isGlass;
+  const pressed = state.phase === "pressed";
+  return (
+    <SpatialSurface
+      size={extent}
+      tone="surface"
+      state={disabled ? "disabled" : pressed ? "pressed" : state.phase === "hovered" ? "hover" : "rest"}
+      material={material}
+      animate
+      focus={state.focused && !disabled}
+      invalid={copy === "failed"}
+      depth={flat ? undefined : pressed ? tokens.depth.press : state.phase === "hovered" ? BUTTON.hoverLift.sm : BUTTON.lift.sm}
+      radius={flat ? undefined : tokens.radius.sm}
+      glint={flat ? undefined : BUTTON.glintSm}
+      handlers={pointerHandlers}
+      hitPadding={tokens.space["2"]}
+      position={placed.at}
+      rotation={rotation}
+      scale={scale}
+      name={controlId}
+    >
+      <Glyphs copied={copy === "copied"} x={start + COPY.icon / 2} material={material} />
+      {label && text && (
+        <SpatialText variant="label-sm" box={{ x: start + COPY.icon + tokens.space["2"], y: 0, width: text.width, height }} material={material}>
+          {label}
+        </SpatialText>
+      )}
+    </SpatialSurface>
+  );
+}
+
+export { SpatialCopyButton };
 ```
 
 ## Spatial Label
@@ -32911,6 +33092,263 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
 export { SpatialRadioGroup, SpatialRadioGroupItem };
 ```
 
+## Spatial Rating
+
+3D twin of Rating: stars that are a radio group. Point at one to light up to it, press it or use the arrow keys to pick it. With readOnly it is one picture with part-filled stars.
+
+Docs: https://www.goozz.io/docs/components/spatial-rating/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-rating`
+
+### Usage
+
+```tsx
+import { SpatialRating } from "@goozz-ui/ui/spatial"
+
+<SpatialRating label="Rate the soup" onValueChange={(score) => save(score)} />
+<SpatialRating readOnly label="Soup" value={4.3} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the rating. |
+| value / defaultValue | `number` | `0` | The score. 0 is not rated. |
+| onValueChange | `(value: number) => void` | – | Called when a star is picked. |
+| max | `number` | `5` | How many stars. |
+| readOnly | `boolean` | `false` | Shows a score nobody can change here. |
+| disabled | `boolean` | `false` | Dimmed, and picks nothing. |
+| labels | `{ score }` | `3 of 5` | The name of one score. |
+| sound | `boolean` | `true` | A cue on a pick, inside GoozzSoundProvider. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The stars have no face of their own, as in 2D: under both materials they stand on what is behind them.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialRating, SpatialText } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialRatingDemo() {
+  const [score, setScore] = React.useState(0);
+  const [disabled, setDisabled] = React.useState(false);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={score ? `You gave it ${score} of 5` : "Pick a star"}
+      camera={{ position: [0, 0.22, 2], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialText position={[0, 0.55, 0.04]}>Rate the pumpkin soup</SpatialText>
+      <SpatialRating id="demo-rating" label="Rate the pumpkin soup" value={score} onValueChange={setScore} disabled={disabled} position={[0, 0.34, 0.04]} />
+      <SpatialText position={[0, 0.12, 0.04]} tone="muted" variant="small">The village average: 4.3 of 5</SpatialText>
+      <SpatialRating id="demo-rating-average" label="Pumpkin soup" value={4.3} readOnly position={[0, -0.04, 0.04]} />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-rating.tsx)
+
+```tsx
+// The kit's rating (.gz-rating in components.css, src/components/ui/rating.tsx) in depth: stars that are a radio
+// group, or with `readOnly` one picture with part-filled stars. The stars are the kit's own Star icon.
+import * as React from "react";
+import { Star } from "@goozz-ui/icons";
+import { SpatialIcon } from "../icon";
+import { useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
+import { resolveSpatialKeyframes, type GoozzSpatialMaterial } from "../material";
+import { SpatialDimContext } from "../materials";
+import { SpatialPoseGroup } from "../pose-group";
+import { RATING, RATING_SCORE, ratingLanded, ratingName, ratingPart } from "../rating-state";
+import { SpatialScaleGroup } from "../scale-group";
+import { useSpatialValue } from "../state";
+import { offsetFrame, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { useGoozzSpatialTheme } from "../theme";
+import { useSpatialPose } from "../use-motion";
+
+export type SpatialRatingProps = {
+  id?: string;
+  /** The accessible name of the rating. */
+  label: string;
+  /** 0 is not rated. A read-only rating takes parts of a star too. */
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number) => void;
+  /** How many stars. Default 5. */
+  max?: number;
+  /** Shows a score nobody can change here. */
+  readOnly?: boolean;
+  disabled?: boolean;
+  /** Built-in strings: the name of one score. */
+  labels?: { score?: (value: number, max: number) => string };
+  sound?: boolean;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  material?: GoozzSpatialMaterial;
+};
+
+// One element each, held: SpatialIcon draws an icon again when it is given another one.
+const EMPTY = <Star size={16} tint={false} strokeWidth={RATING.stroke} fill="var(--gz-surface-sunken)" />;
+const HOVERED = <Star size={16} tint={false} strokeWidth={RATING.stroke} fill={RATING.tint} />;
+
+/** The lit part of a star: the same star, its box cut off at `part` of its width. */
+function Lit({ part, at, color }: { part: number; at: { x: number; y: number }; color: string }) {
+  const icon = React.useMemo(
+    () => <Star size={16} tint={false} strokeWidth={RATING.stroke} fill="var(--gz-reward)" viewBox={`0 0 ${24 * part} 24`} preserveAspectRatio="none" />,
+    [part],
+  );
+  if (part <= 0) return null;
+  const width = RATING.star * part;
+  return <SpatialIcon icon={icon} size={width} height={RATING.star} color={color} at={{ x: at.x - (RATING.star - width) / 2, y: at.y }} lift={2} />;
+}
+
+/** The empty star and what is lit of it, centred on `at`. */
+function Art({ part, at, hovered, material }: { part: number; at: { x: number; y: number }; hovered?: boolean; material?: GoozzSpatialMaterial }) {
+  const { colors } = useGoozzSpatialTheme(material);
+  return (
+    <>
+      <SpatialIcon icon={hovered ? HOVERED : EMPTY} size={RATING.star} color={colors.textMuted} at={at} lift={1} material={material} />
+      <Lit part={part} at={at} color={colors.outline} />
+    </>
+  );
+}
+
+type PickProps = {
+  group: string;
+  n: number;
+  name: string;
+  checked: boolean;
+  lit: boolean;
+  tinted: boolean;
+  /** How long after the pick this star lands, in ms; null when it does not. */
+  lands: number | null;
+  take: number;
+  box: SpatialBox;
+  disabled: boolean;
+  sound: boolean;
+  material?: GoozzSpatialMaterial;
+  onPick: (n: number) => void;
+  onHover: (n: number, on: boolean) => void;
+};
+
+function Pick({ group, n, name, checked, lit, tinted, lands, take, box, disabled, sound, material, onPick, onHover }: PickProps) {
+  const frame = useSpatialFrame();
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const { state, pointerHandlers } = useSpatialControl({ id: `${group}-${n}`, label: name, role: "radio", checked, group, disabled, sound, onPress: () => onPick(n) });
+  const hovered = state.phase !== "idle";
+  React.useEffect(() => onHover(n, hovered), [hovered]);
+  const squish = useSpatialPose(
+    lands === null ? null : { ...resolveSpatialKeyframes("squish", tokens), delayMs: lands, fill: "backwards" },
+    take,
+    lands !== null,
+  );
+  if (!frame) return null;
+  const at = frame.place(box);
+  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  return (
+    <group position={at}>
+      <SpatialSurface
+        size={[box.width * px(1), box.height * px(1)]}
+        tone="surface"
+        finish="none"
+        relief="flat"
+        depth={0}
+        band={0}
+        border={0}
+        radius={tokens.radius.sm}
+        animate={false}
+        focus={state.focused}
+        handlers={pointerHandlers}
+        hitPadding={0}
+        material={material}
+      />
+      <SpatialScaleGroup to={state.phase === "pressed" ? RATING.pressed : 1} durationMs={tokens.motion.fast} ease={tokens.motion.easeBounce}>
+        <SpatialPoseGroup pose={squish}>
+          <SpatialSurfaceFrameContext.Provider value={offsetFrame(frame, at)}>
+            <Art part={lit ? 1 : 0} at={centre} hovered={tinted} material={material} />
+          </SpatialSurfaceFrameContext.Provider>
+        </SpatialPoseGroup>
+      </SpatialScaleGroup>
+    </group>
+  );
+}
+
+/** The score as one picture: a node of role img and the stars, part-filled. */
+function ReadOnly({ id, name, value, stars, material }: { id: string; name: string; value: number; stars: number[]; material?: GoozzSpatialMaterial }) {
+  useSpatialNote(id, "img", name);
+  return stars.map((n) => <Art key={n} part={ratingPart(value, n)} at={{ x: (n - 0.5) * RATING.star, y: RATING.star / 2 }} material={material} />);
+}
+
+function Choice({ id, label, value, stars, max, score, disabled, sound, material, onPick }: { id: string; label: string; value: number; stars: number[]; max: number; score: (value: number, max: number) => string; disabled: boolean; sound: boolean; material?: GoozzSpatialMaterial; onPick: (n: number) => void }) {
+  const { tokens } = useGoozzSpatialTheme(material);
+  const [hover, setHover] = React.useState(0);
+  // The stars above the old score land one after another; going down is immediate.
+  const [moved, setMoved] = React.useState({ from: max, take: 0 });
+  useSpatialGroup(id, label, "radiogroup", disabled);
+  return stars.map((n) => (
+    <Pick
+      key={n}
+      group={id}
+      n={n}
+      name={score(n, max)}
+      checked={n === value}
+      lit={n <= value}
+      tinted={!disabled && n <= hover}
+      lands={ratingLanded(n, value, moved.from) ? (n - moved.from - 1) * tokens.motion.stagger : null}
+      take={moved.take}
+      box={{ x: (n - 1) * RATING.pick, y: 0, width: RATING.pick, height: tokens.size.touch }}
+      disabled={disabled}
+      sound={sound}
+      material={material}
+      onHover={(k, on) => setHover((last) => (on ? k : last === k ? 0 : last))}
+      onPick={(next) => {
+        if (next === value) return;
+        setMoved((last) => ({ from: value, take: last.take + 1 }));
+        onPick(next);
+      }}
+    />
+  ));
+}
+
+/** A score in stars: pick one with a press or the arrow keys, or show an average with `readOnly`. */
+function SpatialRating({ id, label, value: valueProp, defaultValue = 0, onValueChange, max = 5, readOnly = false, disabled = false, labels, sound = true, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, material }: SpatialRatingProps) {
+  const autoId = React.useId();
+  const controlId = id ?? `spatial-rating-${autoId}`;
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const [value, setValue] = useSpatialValue(valueProp, defaultValue, onValueChange);
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const score = labels?.score ?? RATING_SCORE;
+  const stars = Array.from({ length: max }, (_, i) => i + 1);
+  const width = max * (readOnly ? RATING.star : RATING.pick);
+  const height = readOnly ? RATING.star : tokens.size.touch;
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale} name={controlId} userData={{ spatialLabel: label }}>
+      <SpatialSurface size={[width * px(1), height * px(1)]} tone="surface" finish="none" relief="flat" depth={0} band={0} border={0} radius={0} animate={false} material={material}>
+        <SpatialDimContext.Provider value={disabled ? RATING.disabled : 1}>
+          {readOnly ? (
+            <ReadOnly id={controlId} name={ratingName(label, score(value, max))} value={value} stars={stars} material={material} />
+          ) : (
+            <Choice id={controlId} label={label} value={value} stars={stars} max={max} score={score} disabled={disabled} sound={sound} material={material} onPick={setValue} />
+          )}
+        </SpatialDimContext.Provider>
+      </SpatialSurface>
+    </group>
+  );
+}
+
+export { SpatialRating };
+```
+
 ## Spatial Toggle Group
 
 3D toggle group, the .gz-toggle-group of the kit with real depth: a sunken tray of keys, each a small block that stays pressed in and turns reward while it is chosen. One choice or several. Press a segment with the pointer, a touch or a controller ray; on the keyboard one choice is a radio group. Tactile plastic or Liquid Glass.
@@ -33882,6 +34320,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@goozz-ui/u
 | disabled | `(day: Date) => boolean` | – | Return true to disable a day: its number is the muted ink dimmed to the rule's 55% share, and it can be neither pressed nor chosen. |
 | weekStartsOn | `0 \| 1` | `1` | 0 = Sunday, 1 = Monday, as the 2D component is. |
 | locale | `string` | `the browser's` | BCP 47 locale for the month and weekday names. |
+| labels | `Partial<CalendarLabels>` | – | previousMonth, nextMonth and marked, for other languages: the same labels as the 2D Calendar. |
 | aria-label | `string` | `the month title` | The accessible name of the grid. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --gz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css). |
 | position, rotation, scale | `[x, y, z], [x, y, z], number` | `[0, 0, 0]` | Where the board stands, turned and sized. It is as big as the rule lays it out: 312 × 399 design px. |
@@ -33992,6 +34431,7 @@ export default function SpatialCalendarDemo() {
 // Enter or Space chooses, and the arrows step the weeks as a list's rows.
 import * as React from "react";
 import type { Group } from "three";
+import type { CalendarLabels } from "@/components/ui/calendar";
 import { colorWithAlpha, type GoozzSpatialMaterial, type SpatialFeedback } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx } from "../css";
@@ -34009,6 +34449,7 @@ import {
   CALENDAR_PADDING,
   CALENDAR_WEEKS,
   addCalendarMonths,
+  calendarBoardSize,
   calendarDay0,
   calendarDayFlags,
   calendarKey,
@@ -34047,6 +34488,8 @@ type Common = {
   weekStartsOn?: 0 | 1;
   /** BCP 47 locale for month and weekday names. Default: the browser's. */
   locale?: string;
+  /** Built-in strings, for other languages: the names of the month buttons, and "marked" as said after a marked day. */
+  labels?: Partial<CalendarLabels>;
   /** The accessible name of the grid. Default: the month and year the board shows. */
   "aria-label"?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -34059,6 +34502,8 @@ type Common = {
 type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day: Date | undefined) => void };
 type RangeProps = Common & { mode: "range"; selected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void };
 export type SpatialCalendarProps = SingleProps | RangeProps;
+
+const LABELS: CalendarLabels = { previousMonth: "Previous month", nextMonth: "Next month", marked: "marked" };
 
 /** The first letter raised, as the 2D rules give the title (::first-letter) and the weekday headers. */
 const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -34333,7 +34778,7 @@ function CalendarDay({
 
 /** The band of one week: the cells a range covers, each rounded where the rule rounds it. */
 function WeekBand({ week, month, selection, preview, top, column, cellHeight, radius, glass }: { week: Date[]; month: Date; selection: CalendarSelection; preview: Date | undefined; top: number; column: number; cellHeight: number; radius: number; glass: boolean }) {
-  const { px } = useGoozzSpatialTheme();
+  const { px, read } = useGoozzSpatialTheme();
   const cells = React.useMemo(
     () =>
       week.flatMap((d, c) => {
@@ -34345,7 +34790,8 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
       }),
     [week, month, selection, preview, column],
   );
-  const colour = glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange;
+  // The canvas cannot read a color-mix() of a var(): handed the rule's words it keeps its black.
+  const colour = cssColorText(glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange, read) ?? "transparent";
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintRangeBand(ctx, k, column, cellHeight, radius, cells, colour), [column, cellHeight, radius, cells, colour]);
   const placed = useSpatialPlacement({ x: 0, y: top, width: CALENDAR_COLUMNS * column, height: cellHeight }, 0, [0, 0, 0], px(1));
   if (!cells.length) return null;
@@ -34365,7 +34811,7 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
  * controller ray, or Enter and Space on its SpatialA11yMirror button; the arrows step the weeks.
  */
 function SpatialCalendar(props: SpatialCalendarProps) {
-  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, ref } = props;
+  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, labels, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, ref } = props;
   const groupId = id ?? `spatial-calendar-${React.useId()}`;
   const mode = props.mode ?? "single";
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
@@ -34421,8 +34867,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const weekdayTop = padding + headHeight + headGap;
   const gridTop = weekdayTop + weekdayHeight + gridGap;
   const gridHeight = CALENDAR_WEEKS * cellHeight + (CALENDAR_WEEKS - 1) * gridGap;
-  const boardWidth = gridWidth + 2 * padding;
-  const boardHeight = gridTop + gridHeight + padding;
+  const { width: boardWidth, height: boardHeight } = calendarBoardSize(length, glass);
 
   // ---- the names
 
@@ -34432,6 +34877,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   const title = capitalized(fmtMonth.format(shown));
+  const L = { ...LABELS, ...labels };
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => calendarKey(d))), [marked]);
 
   // The board is the grid's name for a screen reader, as the 2D one labels it with its title or the prop.
@@ -34477,20 +34923,20 @@ function SpatialCalendar(props: SpatialCalendarProps) {
         paint={glass ? undefined : paintBoardFace}
       >
         {/* The head: the month before and the month after, the title between them. */}
-        <CalendarNav id={`${groupId}-previous`} label="Previous month" back box={{ x: 0, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
-        <CalendarNav id={`${groupId}-next`} label="Next month" box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
-        <SpatialText variant="label" align="center" box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
+        <CalendarNav id={`${groupId}-previous`} label={L.previousMonth} back box={{ x: padding, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
+        <CalendarNav id={`${groupId}-next`} label={L.nextMonth} box={{ x: padding + gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
+        <SpatialText variant="label" align="center" box={{ x: padding + navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
           {title}
         </SpatialText>
         {/* The row of weekday headers, muted at size-sm, over the six weeks. */}
         {weeks[0].map((d, c) => (
-          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
+          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: padding + c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
             {capitalized(heads[c])}
           </SpatialText>
         ))}
         {/* The six weeks: a list of week rows in a window on the board, from the first row. The grid never
            scrolls — every row it holds is shown, as the 2D grid is. */}
-        <SpatialScroller box={{ x: 0, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
+        <SpatialScroller box={{ x: padding, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
         {/* The grid stands round its days on the mirror: the month before and the month after are not of it, as the 2D nav is outside the grid. */}
         <SpatialGroupContext.Provider value={grid}>
             <SpatialList items={weeks} itemSize={cellHeight + gridGap} itemAcross={gridWidth} keyOf={(week) => calendarKey(week[0])}>
@@ -34502,7 +34948,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
                     <CalendarDay
                       key={calendarKey(d)}
                       id={`${groupId}-day-${calendarKey(d)}`}
-                      label={fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? ", marked" : "")}
+                      label={fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? `, ${L.marked}` : "")}
                       text={String(d.getDate())}
                       day={d}
                       month={shown}
@@ -35058,7 +35504,7 @@ import { SpatialFormField, SpatialInput } from "@goozz-ui/ui/spatial"
 | description | `string` | – | The hint under the control, size-sm in --gz-text-muted, read with it (aria-describedby). |
 | error | `string` | – | The message, size-sm in --gz-danger-ink, rising in with gz-rise. It is a role="alert" node, and marks the field invalid by itself. |
 | required / invalid / disabled | `boolean` | `false / from error / false` | Handed to the control. `required` also adds the mark to the label. |
-| children | `ReactElement` | `required` | The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. The field gives it its id, place, width and state. |
+| children | `ReactElement` | `required` | The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. The field gives it its id, place, width and state. |
 | width | `number` | `1.44` | Width in metres when `box` does not place it. The height is what the field holds, centred on `position`. |
 | box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
 | material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
@@ -35105,7 +35551,7 @@ export default function SpatialFormFieldDemo() {
 // a hint and a message, wired to each other on the DOM mirror. It is not SpatialField, which is the well you write
 // in (../field) and kept that name first.
 import * as React from "react";
-import { FIELD } from "../field";
+import { FIELD, SpatialFieldGrowContext } from "../field";
 import { FORM_FIELD_ERROR_ANIMATION, formFieldRows } from "../form-field-state";
 import { SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialNote } from "../input";
 import { mirrorNoteDom } from "../mirror-state";
@@ -35129,7 +35575,7 @@ export type SpatialFormFieldProps = {
   disabled?: boolean;
   /** Adds the mark to the label and aria-required to the control. */
   required?: boolean;
-  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. It is given its place and its width. */
+  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. It is given its place and its width. */
   children: React.ReactElement<any>;
   material?: GoozzSpatialMaterial;
   /** Where the field stands on a board, in design px. Its height is what it holds. */
@@ -35162,7 +35608,9 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
   const rise = useSpatialPose(useKitAnimation(FORM_FIELD_ERROR_ANIMATION), error, Boolean(error));
 
   const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(FIELD.width)) / px(1);
-  const tall = children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
+  // A control that grows with what it holds says its own height (SpatialTagInput, SpatialFileUpload).
+  const [grown, setGrown] = React.useState<number | null>(null);
+  const tall = grown !== null ? grown : children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
   const star = required ? measure("*", "small").width : 0;
   const name = measure(label, "small", wide - (star ? star + tokens.space["1"] : 0));
   const hint = description ? measure(description, "small", wide).height : 0;
@@ -35193,6 +35641,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
         </SpatialText>
       )}
       <SpatialTriggerDescribedContext.Provider value={described}>
+        <SpatialFieldGrowContext.Provider value={setGrown}>
         {React.cloneElement(children, {
           id: controlId,
           label: children.props.label ?? label,
@@ -35205,6 +35654,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
           required: children.props.required ?? required,
           disabled: disabled || children.props.disabled,
         })}
+        </SpatialFieldGrowContext.Provider>
       </SpatialTriggerDescribedContext.Provider>
       {description && (
         <>
@@ -35848,6 +36298,1245 @@ function SpatialCombobox({ id, label, options, value: valueProp, defaultValue = 
 
 export { SpatialCombobox };
 export type { SpatialComboboxOption };
+```
+
+## Spatial Input Group
+
+3D twin of Input Group: an icon or a short text before and after the field, and one small button at its end, all in the same well.
+
+Docs: https://www.goozz.io/docs/components/spatial-input-group/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-input-group`
+
+### Usage
+
+```tsx
+import { SpatialInputGroup } from "@goozz-ui/ui/spatial"
+
+<SpatialInputGroup label="Price" after="coins / kg" value={price} onValueChange={setPrice} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the field. |
+| before / after | `string \| <svg> element` | – | An icon, which only decorates, or a short text, which describes the field to a screen reader. |
+| action | `{ label, icon?, onPress?, disabled? }` | – | One ghost button inside the well. With an icon the label is its name; without, it shows the label. |
+| value / defaultValue / onValueChange | `string` | – | As on SpatialInput. |
+| placeholder / disabled / readOnly / invalid / required / maxLength | `` | – | As on SpatialInput. |
+| width / height | `number` | `1.44 / 0.18` | Size in metres when `box` does not place it. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The 2D one takes its parts as children; here they are props, since a scene has no inline layout to place them.
+
+The button stands a little inside the border instead of stretching to it.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { Search, X } from "@goozz-ui/icons";
+import { SpatialFormField, SpatialInputGroup } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialInputGroupDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [search, setSearch] = React.useState("rice");
+  const [copied, setCopied] = React.useState(0);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`Search: ${search || "empty"} · Copied ${copied} times`}
+      camera={{ position: [0.16, 0.24, 2.1], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialInputGroup id="demo-group-search" label="Search crops" placeholder="Search crops" value={search} onValueChange={setSearch} disabled={disabled} before={<Search tint={false} />} action={{ label: "Clear", icon: <X tint={false} />, onPress: () => setSearch("") }} position={[0, 0.58, 0.03]} />
+      <SpatialFormField label="Price" disabled={disabled} position={[0, 0.3, 0.03]}>
+        <SpatialInputGroup id="demo-group-price" label="Price" defaultValue="12" after="coins / kg" />
+      </SpatialFormField>
+      <SpatialInputGroup id="demo-group-link" label="Village link" defaultValue="village.goozz.io" before="https://" action={{ label: "Copy", onPress: () => setCopied((n) => n + 1) }} disabled={disabled} position={[0, -0.02, 0.03]} />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-input-group.tsx)
+
+```tsx
+// The kit's input group (.gz-input-group in components.css, drawn in 2D by src/components/ui/input-group.tsx): one
+// .gz-input well with an addon before the text, one after it, and a small button at the end. The well is
+// SpatialField itself, so a press on an addon is a press on the field.
+import * as React from "react";
+import { FIELD, SpatialField, type SpatialFieldProps } from "../field";
+import { centredFrame } from "../frame";
+import { SpatialIcon } from "../icon";
+import { INPUT_GROUP, layoutInputGroup } from "../input-group-state";
+import { SpatialTriggerDescribedContext, useSpatialControl, useSpatialNote } from "../input";
+import { mirrorNoteDom } from "../mirror-state";
+import { spatialBorderPx, SpatialSurface, SpatialSurfaceFrameContext, useSpatialPlacement } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+
+/** An icon (one <svg>, which only decorates) or a short text, which a screen reader hears with the field. */
+export type SpatialInputGroupAddon = string | React.ReactElement;
+
+export type SpatialInputGroupAction = {
+  /** The button's text, and its accessible name. With an `icon` it is the name alone. */
+  label: string;
+  icon?: React.ReactElement;
+  onPress?: () => void;
+  disabled?: boolean;
+};
+
+export type SpatialInputGroupProps = Pick<
+  SpatialFieldProps,
+  "id" | "label" | "value" | "defaultValue" | "onValueChange" | "placeholder" | "disabled" | "readOnly" | "invalid" | "required" | "maxLength" | "material" | "box" | "lift" | "position" | "rotation" | "scale" | "width" | "height"
+> & {
+  before?: SpatialInputGroupAddon;
+  after?: SpatialInputGroupAddon;
+  /** One small button inside the well, at its end. */
+  action?: SpatialInputGroupAction;
+};
+
+/** How wide a text button is for each side of its label, in design px (.gz-button--sm: --gz-space-3). */
+const BUTTON_PAD = 12;
+/** The button stands this far in front of the well, in design px, so a press on it is its own. */
+const BUTTON_LIFT = 6;
+
+/** The small button: no face until it is pointed at or focused, as the kit's ghost button. */
+function Action({ id, action, size, material }: { id: string; action: SpatialInputGroupAction; size: [number, number]; material?: GoozzSpatialMaterial }) {
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const { state, pointerHandlers } = useSpatialControl({ id, label: action.label, disabled: action.disabled, onPress: action.onPress });
+  const frame = React.useMemo(() => centredFrame(size[0], size[1], px(1)), [size, px]);
+  return (
+    <>
+      <SpatialSurface
+        size={[px(size[0]), px(size[1])]}
+        tone="sunken"
+        finish="plain"
+        relief="flat"
+        depth={0}
+        border={0}
+        band={0}
+        radius={tokens.radius.full}
+        animate={false}
+        material={material}
+        opacity={state.focused || state.phase !== "idle" ? 1 : 0}
+        focus={state.focused}
+        handlers={pointerHandlers}
+        hitPadding={0}
+        name={id}
+      />
+      <SpatialSurfaceFrameContext.Provider value={frame}>
+        {action.icon ? (
+          <SpatialIcon icon={action.icon} size={16} color={action.disabled ? colors.textMuted : colors.text} lift={3} material={material} />
+        ) : (
+          <SpatialText variant="label-sm" tone={action.disabled ? "muted" : "auto"} align="center" material={material} lift={3} box={{ x: 0, y: 0, width: size[0], height: size[1] }}>
+            {action.label}
+          </SpatialText>
+        )}
+      </SpatialSurfaceFrameContext.Provider>
+    </>
+  );
+}
+
+/** A text addon on the mirror, so the field can name it in aria-describedby. */
+function AddonNote({ id, text }: { id: string; text: string }) {
+  useSpatialNote(id, "text", text);
+  return null;
+}
+
+/**
+ * One field made of several parts: an icon or a unit before and after the text, and a small button at the end, all
+ * in the same well. A press on an addon lands in the text.
+ */
+function SpatialInputGroup({ before, after, action, id, label, disabled = false, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width, height, ...field }: SpatialInputGroupProps) {
+  const auto = React.useId();
+  const controlId = id ?? `spatial-input-group-${auto}`;
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const outer = React.useContext(SpatialTriggerDescribedContext);
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(tokens.size[FIELD.height])];
+  const wide = size[0] / px(1);
+  const tall = size[1] / px(1);
+
+  const border = spatialBorderPx("field", colors.isGlass && !disabled, tokens);
+  const across = (addon: SpatialInputGroupAddon | undefined) => (typeof addon === "string" ? measure(addon, "small").width : addon ? INPUT_GROUP.icon : 0);
+  const buttonHeight = Math.max(0, Math.min(INPUT_GROUP.button, tall - 2 * (border + INPUT_GROUP.clear)));
+  const buttonWidth = !action ? 0 : action.icon ? buttonHeight : Math.ceil(measure(action.label, "label-sm").width) + 2 * BUTTON_PAD;
+  const layout = layoutInputGroup({ width: wide, border, padX: tokens.space[FIELD.padding.x], before: across(before), after: across(after), button: buttonWidth });
+
+  const notes = [["before", before], ["after", after]].flatMap(([side, addon]) => (typeof addon === "string" ? [{ id: `${controlId}-${side as string}`, text: addon }] : []));
+  const described = [outer, ...notes.map((note) => mirrorNoteDom(note.id))].filter(Boolean).join(" ") || undefined;
+
+  const addon = (value: SpatialInputGroupAddon | undefined, x: number) =>
+    typeof value === "string" ? (
+      <SpatialText variant="small" tone="muted" material={material} box={{ x, y: tall / 2 }}>
+        {value}
+      </SpatialText>
+    ) : value ? (
+      <SpatialIcon icon={value} size={INPUT_GROUP.icon} color={colors.textMuted} at={{ x: x + INPUT_GROUP.icon / 2, y: tall / 2 }} lift={1} material={material} />
+    ) : null;
+
+  const buttonAt: [number, number, number] = [(layout.buttonX + buttonWidth / 2 - wide / 2) * px(1), 0, px(BUTTON_LIFT)];
+
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale}>
+      {notes.map((note) => (
+        <AddonNote key={note.id} id={note.id} text={note.text} />
+      ))}
+      <SpatialTriggerDescribedContext.Provider value={described}>
+        <SpatialField {...field} id={controlId} label={label} disabled={disabled} material={material} width={size[0]} height={size[1]} inset={layout.inset}>
+          {addon(before, layout.beforeX)}
+          {addon(after, layout.afterX)}
+        </SpatialField>
+      </SpatialTriggerDescribedContext.Provider>
+      {action && (
+        <group position={buttonAt}>
+          <Action id={`${controlId}-action`} action={{ ...action, disabled: disabled || action.disabled }} size={[buttonWidth, buttonHeight]} material={material} />
+        </group>
+      )}
+    </group>
+  );
+}
+
+export { SpatialInputGroup };
+```
+
+## Spatial Tag Input
+
+3D twin of Tag Input: tags and the text share one well that grows as they wrap. A long tag is cut with an ellipsis, and each has a remove button.
+
+Docs: https://www.goozz.io/docs/components/spatial-tag-input/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-tag-input`
+
+### Usage
+
+```tsx
+import { SpatialTagInput } from "@goozz-ui/ui/spatial"
+
+<SpatialTagInput label="Labels" defaultValue={["rice"]} onValueChange={setTags} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the field. |
+| value / defaultValue | `string[]` | `[]` | The tags. |
+| onValueChange | `(tags: string[]) => void` | – | Called when tags are added or one is removed. |
+| maxTags | `number` | – | The most it takes. Then it only removes. |
+| labels | `{ remove, added, removed }` | – | What a screen reader hears. |
+| placeholder / disabled / readOnly / invalid / required | `` | – | As on the 2D one. The placeholder shows while there is no tag. |
+| width | `number` | `1.44` | Width in metres when `box` does not place it. The height follows the rows. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+A word that is already there is not added again. Capitals do not count as a difference; accents do.
+
+On the keyboard the field comes before the tags' remove buttons added after it, where the 2D order is tags first.
+
+There is no name prop: a scene has no HTML form to send.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialFormField, SpatialTagInput } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialTagInputDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [tags, setTags] = React.useState<string[]>(["rice", "terraces", "rainy season"]);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`${tags.length} of 8 tags`}
+      camera={{ position: [0.16, 0.24, 2.1], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFormField label="Labels" description="Enter or a comma makes a tag." disabled={disabled} position={[0, 0.32, 0.03]}>
+        <SpatialTagInput id="demo-tags" label="Labels" value={tags} onValueChange={setTags} maxTags={8} placeholder="Add a label" />
+      </SpatialFormField>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-tag-input.tsx)
+
+```tsx
+// The kit's tag input (.gz-tags in components.css, drawn in 2D by src/components/ui/tag-input.tsx): several short
+// words in one well. The well is SpatialField, grown to the rows its tags need, the text on the last of them; the
+// tags are outline badges with a remove button each (tag-input-state.ts lays them out).
+import * as React from "react";
+import { addTags } from "@/lib/tags";
+import { BADGE_TONE } from "../badge-state";
+import { FIELD, SpatialField, useSpatialFieldGrow } from "../field";
+import { SpatialGhostButton } from "../ghost-button";
+import { useOptionalSpatialContext } from "../input";
+import { ellipsize } from "../layout";
+import { spatialBorderPx, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { layoutTags, TAGS, type TagBox } from "../tag-input-state";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { DISABLED } from "../state";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { useKitAnimation, useSpatialPose } from "../use-motion";
+
+export type SpatialTagInputLabels = { remove: (tag: string) => string; added: (tag: string) => string; removed: (tag: string) => string };
+const LABELS: SpatialTagInputLabels = { remove: (tag) => `Remove ${tag}`, added: (tag) => `${tag} added`, removed: (tag) => `${tag} removed` };
+
+export type SpatialTagInputProps = {
+  id?: string;
+  /** The accessible name of the field. */
+  label: string;
+  value?: readonly string[];
+  defaultValue?: readonly string[];
+  onValueChange?: (tags: string[]) => void;
+  /** The most tags it takes. */
+  maxTags?: number;
+  /** Built-in strings (localisation). */
+  labels?: Partial<SpatialTagInputLabels>;
+  placeholder?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  required?: boolean;
+  material?: GoozzSpatialMaterial;
+  /** Where the well stands on a board, in design px. It takes the box's width and grows down from its top. */
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Width in metres when `box` does not place it. Default: 384px (max-w-sm). */
+  width?: number;
+};
+
+const NONE: readonly string[] = [];
+/** A tag stands this far off the well, in design px. */
+const TAG_LIFT = 2;
+
+/** One tag: its word, and its remove button. A tag a hand has just added pops in (.gz-tags__tag[data-fresh]). */
+function Tag({ id, text, at, fresh, dim, remove, onRemove, material }: { id: string; text: string; at: TagBox; fresh: boolean; dim: boolean; remove?: string; onRemove: () => void; material?: GoozzSpatialMaterial }) {
+  const frame = useSpatialFrame();
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const pose = useSpatialPose(useKitAnimation("gz-pop var(--gz-motion-base) var(--gz-motion-ease-out)"), text, fresh);
+  if (!frame) return null;
+  const glass = colors.isGlass;
+  const shown = ellipsize(text, at.textWidth, (word) => measure(word, "small").width);
+  return (
+    <SpatialSurface
+      size={[px(at.width), px(at.height)]}
+      tone={BADGE_TONE.outline}
+      finish="plain"
+      relief="flat"
+      depth={0}
+      band={0}
+      border={glass ? 0 : tokens.border.thin}
+      radius={glass ? tokens.radius.full : tokens.radius.sm}
+      animate={false}
+      material={material}
+      position={frame.place(at, TAG_LIFT)}
+      pose={fresh ? pose : undefined}
+      opacity={dim ? DISABLED.control : undefined}
+    >
+      <SpatialText variant="small" material={material} box={{ x: TAGS.padStart, y: at.height / 2 }}>
+        {shown}
+      </SpatialText>
+      {remove !== undefined && (
+        <SpatialGhostButton
+          id={id}
+          label={remove}
+          glyph="close"
+          glyphSize={TAGS.glyph}
+          tone="muted"
+          box={{ x: at.width - TAGS.remove - tokens.border.thin, y: (at.height - TAGS.remove) / 2, width: TAGS.remove, height: TAGS.remove }}
+          material={material}
+          onPress={onRemove}
+        />
+      )}
+    </SpatialSurface>
+  );
+}
+
+/**
+ * Several short words in one field. Enter, a comma, a pasted list or leaving the field makes a tag; Backspace in the
+ * empty text removes the last. The well grows a row at a time.
+ */
+function SpatialTagInput({ id, label, value, defaultValue = NONE, onValueChange, maxTags, labels, placeholder, disabled = false, readOnly = false, invalid, required, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width }: SpatialTagInputProps) {
+  const auto = React.useId();
+  const controlId = id ?? `spatial-tag-input-${auto}`;
+  const L = { ...LABELS, ...labels };
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const spatial = useOptionalSpatialContext();
+  const measure = useSpatialMeasure();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+
+  const [inner, setInner] = React.useState<readonly string[]>(defaultValue);
+  const tags = value ?? inner;
+  const [draft, setDraft] = React.useState("");
+  const [fresh, setFresh] = React.useState<readonly string[]>(NONE);
+  const off = disabled || readOnly;
+  const full = maxTags !== undefined && tags.length >= maxTags;
+  // The DOM field keeps the handlers it was given when it last registered: they read what is current from here.
+  const now = React.useRef({ tags, draft });
+  now.current = { tags, draft };
+
+  const set = (next: string[]) => {
+    now.current = { ...now.current, tags: next };
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+  /** Makes tags of `text` and leaves `rest` in the field. */
+  const add = (text: string, rest = "") => {
+    const held = now.current.tags;
+    const next = addTags(held, text, maxTags);
+    const added = next.slice(held.length);
+    now.current = { ...now.current, draft: rest };
+    setDraft(rest);
+    if (!added.length) return;
+    setFresh(added);
+    spatial?.announce(L.added(added.join(", ")));
+    set(next);
+  };
+  const remove = (tag: string) => {
+    spatial?.announce(L.removed(tag));
+    set(now.current.tags.filter((t) => t !== tag));
+  };
+  const handlers = React.useRef({ add, off, full });
+  handlers.current = { add, off, full };
+  const listen = React.useMemo(
+    () => ({
+      // A phone keyboard reports no key for the comma, so the text is read, before the field reports it.
+      onInput: (event: React.FormEvent<HTMLInputElement>) => {
+        const node = event.currentTarget;
+        const cut = node.value.lastIndexOf(",");
+        if (cut < 0) return;
+        const text = node.value.slice(0, cut);
+        node.value = node.value.slice(cut + 1).trimStart();
+        handlers.current.add(text, node.value);
+      },
+      onPaste: (event: React.ClipboardEvent<HTMLInputElement>) => {
+        const text = event.clipboardData.getData("text");
+        const { off, full, add } = handlers.current;
+        if (off || full || !text.trim().includes("\n")) return; // the field would run the lines together
+        event.preventDefault();
+        add(`${now.current.draft}\n${text}`);
+      },
+    }),
+    [],
+  );
+
+  const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(FIELD.width)) / px(1);
+  const border = spatialBorderPx("field", colors.isGlass && !disabled, tokens);
+  const padX = tokens.space[FIELD.padding.x];
+  const layout = layoutTags({
+    width: wide,
+    inset: border + padX,
+    border,
+    tagBorder: colors.isGlass ? 0 : tokens.border.thin,
+    texts: tags.map((tag) => measure(tag, "small").width),
+    removable: !off,
+    inputMin: measure("000000", "body").width,
+  });
+  useSpatialFieldGrow(layout.height);
+  // On a board it grows down from the top of its box.
+  const drop = box ? ((box.height - layout.height) / 2) * px(1) : 0;
+
+  return (
+    <group position={[placed.at[0], placed.at[1] + drop, placed.at[2]]} rotation={rotation} scale={scale}>
+      <SpatialField
+        id={controlId}
+        label={label}
+        value={draft}
+        onValueChange={setDraft}
+        placeholder={tags.length ? undefined : placeholder}
+        disabled={disabled}
+        readOnly={readOnly || full}
+        invalid={invalid}
+        required={required}
+        material={material}
+        width={px(wide)}
+        height={px(layout.height)}
+        inset={{ left: layout.input.x - border - padX, top: (layout.rows - 1) * (TAGS.row + TAGS.rowGap) }}
+        dom={{
+          ...listen,
+          onBlur: () => {
+            if (now.current.draft) add(now.current.draft);
+          },
+          onKeyDown: (event) => {
+            if (off || event.nativeEvent.isComposing) return;
+            const { draft, tags } = now.current;
+            if (event.key === "Enter" && draft.trim()) {
+              event.preventDefault();
+              add(draft);
+            } else if (event.key === "Backspace" && !draft && !event.repeat && tags.length) remove(tags[tags.length - 1]);
+          },
+        }}
+      >
+        {tags.map((tag, at) => (
+          <Tag
+            key={tag}
+            id={`${controlId}-tag-${tag}`}
+            text={tag}
+            at={layout.tags[at]}
+            fresh={fresh.includes(tag)}
+            dim={disabled}
+            remove={off ? undefined : L.remove(tag)}
+            material={material}
+            onRemove={() => {
+              remove(tag);
+              spatial?.focusMirror(controlId);
+            }}
+          />
+        ))}
+      </SpatialField>
+    </group>
+  );
+}
+
+export { SpatialTagInput };
+```
+
+## Spatial Date Picker
+
+3D twin of Date Picker: a trigger with the select's face that opens a Spatial Calendar, for one day or a range.
+
+Docs: https://www.goozz.io/docs/components/spatial-date-picker/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-date-picker`
+
+### Usage
+
+```tsx
+import { SpatialDatePicker } from "@goozz-ui/ui/spatial"
+
+<SpatialDatePicker label="Sowing day" selected={day} onSelect={setDay} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the trigger and its board. The picked day is its description. |
+| mode | `"single" \| "range"` | `"single"` | One day, or a from–to range. |
+| selected / defaultSelected / onSelect | `as on Spatial Calendar` | – | The picked day or range. Press the picked day again to clear it. |
+| disabledDays | `(day: Date) => boolean` | – | Return true to turn a day off. disabled turns off the whole picker. |
+| placeholder | `string` | `"Pick a date"` | Shown while no day is picked. |
+| month / defaultMonth / onMonthChange / marked / weekStartsOn / locale / labels | `` | – | Passed on to the calendar. |
+| width / height | `number` | `1.44 / 0.18` | Size of the trigger in metres when `box` does not place it. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+There is no name prop: a scene has no HTML form to send.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialDatePicker, SpatialFormField } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialDatePickerDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [day, setDay] = React.useState<Date | undefined>();
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`Sowing day: ${day ? day.toDateString() : "none"}`}
+      camera={{ position: [0.16, 0.24, 2.1], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFormField label="Sowing day" description="Sundays are off." disabled={disabled} position={[0, 0.5, 0.03]}>
+        <SpatialDatePicker id="demo-day" label="Sowing day" selected={day} onSelect={setDay} disabledDays={(d) => d.getDay() === 0} />
+      </SpatialFormField>
+      <SpatialDatePicker id="demo-range" label="Harvest week" mode="range" placeholder="Pick the harvest week" disabled={disabled} position={[0, 0.08, 0.03]} />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-date-picker.tsx)
+
+```tsx
+// The kit's date picker (.gz-datepicker, drawn in 2D by src/components/ui/date-picker.tsx): a trigger with the
+// select's face (.gz-select) and the calendar icon, and SpatialCalendar as the board under it. The board is a
+// floating layer of the menu's kind (side bottom, align start, no arrow) with no room of its own, the calendar
+// standing whole on it. A day, or the end of a range, closes it.
+import * as React from "react";
+import * as THREE from "three";
+import { Calendar as CalendarIcon } from "@goozz-ui/icons";
+import type { CalendarLabels } from "@/components/ui/calendar";
+import { calendarBoardSize, calendarKey, type CalendarDateRange } from "../calendar-state";
+import { cssPx } from "../css";
+import { DATE_PICKER, datePickerText } from "../date-picker-state";
+import { FIELD } from "../field";
+import { SpatialIcon } from "../icon";
+import { SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialControl, useSpatialNote } from "../input";
+import { SpatialLayer, useSpatialLayerSpace } from "../layer";
+import { ellipsize } from "../layout";
+import type { SpatialFeedback, SpatialSurfaceState } from "../material";
+import { mirrorLayerDom, mirrorNoteDom } from "../mirror-state";
+import { paintSelectTriggerFace } from "../select-paint";
+import { SELECT } from "../select-state";
+import { SPATIAL_PLANE_GAP, spatialBorderPx, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox, type SpatialSurfaceHandlers } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { SpatialCalendar } from "./spatial-calendar";
+
+/** The calendar whole on its board, drawn smaller where the view is not tall enough for the board (the layer stops it there). */
+function Fit({ height, border, onFit, children }: { height: number; border: number; onFit: (scale: number) => void; children: React.ReactNode }) {
+  const space = useSpatialLayerSpace();
+  const scale = space ? Math.min(1, (space.height + 2 * border) / height) : 1;
+  React.useLayoutEffect(() => onFit(scale), [onFit, scale]);
+  return (
+    <group position={[0, 0, SPATIAL_PLANE_GAP]} scale={scale}>
+      {children}
+    </group>
+  );
+}
+
+type Common = {
+  id?: string;
+  /** The accessible name of the trigger and of the board. */
+  label: string;
+  /** Shown while no day is picked. */
+  placeholder?: string;
+  /** Return true to turn a day off. `disabled` turns the whole picker off. */
+  disabledDays?: (day: Date) => boolean;
+  disabled?: boolean;
+  invalid?: boolean;
+  /** Accepted for SpatialFormField; a button has no aria-required. */
+  required?: boolean;
+  month?: Date;
+  defaultMonth?: Date;
+  onMonthChange?: (month: Date) => void;
+  marked?: Date[];
+  weekStartsOn?: 0 | 1;
+  locale?: string;
+  /** Built-in strings of the calendar, for other languages. */
+  labels?: Partial<CalendarLabels>;
+  material?: GoozzSpatialMaterial;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Size of the trigger in metres when `box` does not place it. Default: 384 by 48px. */
+  width?: number;
+  height?: number;
+};
+
+export type SpatialDatePickerProps = Common &
+  (
+    | { mode?: "single"; selected?: Date; defaultSelected?: Date; onSelect?: (day: Date | undefined) => void }
+    | { mode: "range"; selected?: CalendarDateRange; defaultSelected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void }
+  );
+
+type Picked = Date | CalendarDateRange | undefined;
+
+type TriggerProps = { id: string; label: string; text: string; empty: boolean; open: boolean; layer: string; disabled: boolean; invalid?: boolean; size: [number, number]; at: [number, number, number]; rotation: [number, number, number]; scale: number; material?: GoozzSpatialMaterial; anchor: React.Ref<THREE.Group>; onPress: () => void };
+
+/** The value on the trigger's face at the left, the calendar at the right. */
+function Face({ text, empty, material }: { text: string; empty: boolean; material?: GoozzSpatialMaterial }) {
+  const frame = useSpatialFrame();
+  const { tokens, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const icon = React.useMemo(() => <CalendarIcon tint={false} aria-hidden />, []);
+  if (!frame) return null;
+  const left = tokens.space["4"];
+  const right = tokens.space["3"];
+  const room = Math.max(0, frame.width - left - right - DATE_PICKER.icon - tokens.space["2"]);
+  return (
+    <>
+      <SpatialText variant="label" tone={empty ? "muted" : "auto"} material={material} box={{ x: left, y: frame.height / 2 }}>
+        {ellipsize(text, room, (word) => measure(word, "label").width)}
+      </SpatialText>
+      <SpatialIcon icon={icon} size={DATE_PICKER.icon} color={empty ? colors.textMuted : colors.text} at={{ x: frame.width - right - DATE_PICKER.icon / 2, y: frame.height / 2 }} lift={1} material={material} />
+    </>
+  );
+}
+
+/** .gz-select as the trigger: raised on its wall, pressed in on the well while the board is open. */
+function Trigger({ id, label, text, empty, open, layer, disabled, invalid, size, at, rotation, scale, material, anchor, onPress }: TriggerProps) {
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const glass = colors.isGlass;
+  const { state, pointerHandlers } = useSpatialControl({ id, label, disabled, haspopup: "dialog", expanded: open, controls: open ? mirrorLayerDom(layer) : undefined, onPress });
+  const pressed = !disabled && open;
+  const hovered = !disabled && !open && state.phase === "hovered";
+  const surface: SpatialSurfaceState = pressed ? "pressed" : hovered ? "hover" : "rest";
+  const drop = pressed ? SELECT.openDrop : hovered ? SELECT.restDrop + SELECT.hoverRise : SELECT.restDrop;
+  const feedback = React.useMemo<SpatialFeedback>(() => ({ brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: drop }), [drop]);
+  const wide = size[0] / px(1);
+  const tall = size[1] / px(1);
+  const paint = React.useCallback(
+    (ctx: CanvasRenderingContext2D, k: number) =>
+      paintSelectTriggerFace(ctx, k, {
+        width: wide,
+        height: tall,
+        radius: glass ? tokens.radius.full : tokens.radius.md,
+        border: tokens.border.thick,
+        face: glass ? null : colors.surface,
+        dome: glass ? null : tokens.shadow.plastic,
+        light: glass ? null : tokens.shadow.rim,
+        well: tokens.shadow.well,
+        wall: glass ? null : colors.outline,
+        open,
+        dashed: disabled,
+      }),
+    [wide, tall, glass, tokens, colors.surface, colors.outline, open, disabled],
+  );
+  return (
+    <SpatialSurface
+      ref={anchor}
+      size={size}
+      tone="surface"
+      state={surface}
+      material={material}
+      finish={glass ? "plastic" : "none"}
+      relief="raised"
+      radius={glass ? tokens.radius.full : tokens.radius.md}
+      border={tokens.border.thick}
+      wall={colors.surfaceWall}
+      depth={drop}
+      feedback={feedback}
+      instantPress={false}
+      animate
+      invalid={invalid}
+      invalidAlpha={FIELD.invalidAlpha}
+      opacity={disabled ? SELECT.disabledOpacity : undefined}
+      focus={state.focused && !disabled}
+      paint={paint}
+      handlers={pointerHandlers as SpatialSurfaceHandlers}
+      position={at}
+      rotation={rotation}
+      scale={scale}
+      name={id}
+    >
+      <Face text={text} empty={empty} material={material} />
+    </SpatialSurface>
+  );
+}
+
+/**
+ * A SpatialCalendar behind a trigger that shows the picked day or range. It opens with the focus on the day, closes
+ * when the choice is complete, and gives the focus back to the trigger.
+ */
+function SpatialDatePicker(props: SpatialDatePickerProps) {
+  const { id, label, placeholder = "Pick a date", disabledDays, disabled = false, invalid, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale, labels, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width, height } = props;
+  const auto = React.useId();
+  const controlId = id ?? `spatial-date-picker-${auto}`;
+  const layerId = `${controlId}-board`;
+  const calendarId = `${controlId}-calendar`;
+  const noteId = `${controlId}-value`;
+  const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
+  const spatial = useOptionalSpatialContext();
+  const outer = React.useContext(SpatialTriggerDescribedContext);
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(tokens.size[FIELD.height])];
+  const anchor = React.useRef<THREE.Group>(null);
+  const [open, setOpen] = React.useState(false);
+  const [fit, setFit] = React.useState(1); // how much smaller the view makes the calendar: the board narrows with it
+  const [inner, setInner] = React.useState<Picked>(props.defaultSelected);
+  const range = props.mode === "range";
+  const value: Picked = "selected" in props ? props.selected : inner;
+  const from = range ? (value as CalendarDateRange | undefined)?.from : (value as Date | undefined);
+  const text = datePickerText(value, range, placeholder, locale);
+  useSpatialNote(noteId, "text", text);
+
+  const length = (words: string) => {
+    const found = cssPx(words, read);
+    if (found === null) throw new Error(`Goozz Spatial: "${words}" cannot be read as a length of the calendar`);
+    return found;
+  };
+  const board = calendarBoardSize(length, colors.isGlass);
+  const border = spatialBorderPx("popover", colors.isGlass, tokens);
+
+  /** Closes and gives the focus back to the trigger. */
+  const close = () => {
+    setOpen(false);
+    spatial?.focusMirror(controlId);
+  };
+  const toggle = () => {
+    if (open) return close();
+    // The trigger first, so the board knows where the focus came from; then the day, as soon as it is drawn.
+    spatial?.focusMirror(controlId);
+    setOpen(true);
+    spatial?.focusMirror(`${calendarId}-day-${calendarKey(from ?? month ?? defaultMonth ?? new Date())}`);
+  };
+  const pick = (next: Picked) => {
+    setInner(next);
+    (props.onSelect as ((next: Picked) => void) | undefined)?.(next);
+    spatial?.announce(datePickerText(next, range, placeholder, locale));
+    if (range ? (next as CalendarDateRange).to : next) close();
+  };
+
+  return (
+    <>
+      <SpatialTriggerDescribedContext.Provider value={[mirrorNoteDom(noteId), outer].filter(Boolean).join(" ")}>
+        <Trigger id={controlId} label={label} text={text} empty={!from} open={open} layer={layerId} disabled={disabled} invalid={invalid} size={size} at={placed.at} rotation={rotation} scale={scale} material={material} anchor={anchor} onPress={toggle} />
+      </SpatialTriggerDescribedContext.Provider>
+      <SpatialLayer
+        kind="menu"
+        role="dialog"
+        id={layerId}
+        anchor={anchor}
+        open={open}
+        onOpenChange={(next) => {
+          // Escape leaves from inside the board; a press outside has its own place for the focus.
+          if (!next) document.getElementById(mirrorLayerDom(layerId))?.contains(document.activeElement) ? close() : setOpen(false);
+        }}
+        // "auto" so that the layer stops the board at the view's edges: it holds the calendar outside its window.
+        size={{ width: board.width * fit, height: "auto" }}
+        padding={{ top: 0, right: 0, bottom: 0, left: 0 }}
+        sideOffset={DATE_PICKER.sideOffset}
+        label={label}
+        material={material}
+        autoFocus={false}
+        unscrolledHeight={board.height - 2 * border}
+        unscrolled={
+          <Fit height={board.height} border={border} onFit={setFit}>
+            <SpatialCalendar
+              id={calendarId}
+              {...({ mode: props.mode ?? "single", selected: value, onSelect: pick } as { mode: "single"; selected?: Date; onSelect: (day: Date | undefined) => void })}
+              month={month}
+              defaultMonth={defaultMonth}
+              onMonthChange={onMonthChange}
+              disabled={disabledDays}
+              marked={marked}
+              weekStartsOn={weekStartsOn}
+              locale={locale}
+              labels={labels}
+              material={material}
+              aria-label={label}
+            />
+          </Fit>
+        }
+      >
+        {null}
+      </SpatialLayer>
+    </>
+  );
+}
+
+export { SpatialDatePicker };
+```
+
+## Spatial File Upload
+
+3D twin of File Upload: a dashed well to press or drop files on, and SpatialFileUploadItem rows with their size, progress, check or error.
+
+Docs: https://www.goozz.io/docs/components/spatial-file-upload/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-file-upload`
+
+### Usage
+
+```tsx
+import { SpatialFileUpload, SpatialFileUploadItem } from "@goozz-ui/ui/spatial"
+
+<SpatialFileUpload multiple accept="image/*" maxSize={5_000_000} onFiles={send}>
+  Pictures up to 5 MB
+</SpatialFileUpload>
+<SpatialFileUploadItem name="terrace.jpg" size={1_240_000} progress={40} onRemove={cancel} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| onFiles | `(files: File[]) => void` | `required` | The files that pass accept, maxSize and multiple. |
+| onReject | `(rejected: { file, reason }[]) => void` | – | The files turned away, for "type", "size" or "count". |
+| accept / multiple / maxSize | `string / boolean / number` | – | Which files, more than one, and the most bytes of one file. They hold for a drop too. |
+| invitation / children | `string` | `Drop files here, or choose them` | The words on the zone, and the small print under them. |
+| label | `string` | `the invitation` | The accessible name of the zone. |
+| SpatialFileUploadItem · name / size / progress / error | `string / number / number / string` | – | A bar until progress is 100, then a check. An error takes the place of the bar. |
+| SpatialFileUploadItem · onRemove / locale / labels | `` | – | The remove button, the locale of the size, and { remove, done }. |
+| width | `number` | `1.44` | Width in metres when `box` does not place it. The height follows the words. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+An immersive VR or AR session has no file chooser and nothing to drag from: choose files on a screen.
+
+accept is read from the name and the type the browser reports. Check the content of a file again on your server.
+
+A drop is taken where the ray through the pointer meets the zone, also if something stands in front of it.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialFileUpload, SpatialFileUploadItem } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+type Row = { name: string; size: number; progress?: number; error?: string };
+
+export default function SpatialFileUploadDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [rows, setRows] = React.useState<Row[]>([
+    { name: "terrace.jpg", size: 1_240_000, progress: 40 },
+    { name: "harvest-report-from-the-upper-terraces-2026.pdf", size: 320_000, progress: 100 },
+    { name: "drone.mp4", size: 82_000_000, error: "Larger than 5 MB" },
+  ]);
+  const add = (files: Row[]) => setRows((now) => [...now.filter((row) => !files.some((file) => file.name === row.name)), ...files].slice(-3));
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`${rows.length} files`}
+      camera={{ position: [0.16, 0.24, 2.1], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFileUpload
+        id="demo-upload"
+        multiple
+        accept="image/*,.pdf"
+        maxSize={5_000_000}
+        disabled={disabled}
+        onFiles={(files) => add(files.map((file) => ({ name: file.name, size: file.size, progress: 100 })))}
+        onReject={(rejected) => add(rejected.map(({ file, reason }) => ({ name: file.name, size: file.size, error: reason === "size" ? "Larger than 5 MB" : "Not a picture or a PDF" })))}
+        position={[0, 0.5, 0.03]}
+        scale={0.72}
+      >
+        Pictures and PDFs up to 5 MB
+      </SpatialFileUpload>
+      {rows.map((row, at) => (
+        <SpatialFileUploadItem key={row.name} {...row} onRemove={() => setRows((now) => now.filter((other) => other.name !== row.name))} position={[0, 0.22 - at * 0.155, 0.04]} scale={0.72} />
+      ))}
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-file-upload.tsx)
+
+```tsx
+// The kit's file upload (.gz-dropzone and .gz-files, drawn in 2D by src/components/ui/file-upload.tsx). The zone is a
+// dashed well that opens the browser's file chooser through a real <input type="file"> kept in the page, and takes
+// files dropped on the canvas over it. A row of the list has no face, as the 2D one has none.
+import * as React from "react";
+import * as THREE from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Check, File as FileGlyph, Upload, X } from "@goozz-ui/icons";
+import { formatBytes, sortFiles, type FileRejection } from "@/lib/file-accept";
+import { useSpatialFieldGrow } from "../field";
+import { paintDropzoneBorder } from "../file-upload-paint";
+import { DROPZONE, dropzoneRows, FILE_ITEM, fileItemColumns } from "../file-upload-state";
+import { centredFrame } from "../frame";
+import { SpatialIcon } from "../icon";
+import { useSpatialControl, useSpatialNote } from "../input";
+import { ellipsize } from "../layout";
+import type { SpatialFeedback, SpatialSurfaceState } from "../material";
+import { SpatialPoseGroup } from "../pose-group";
+import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { useKitAnimation, useSpatialPose, useSpatialTween } from "../use-motion";
+import { SpatialProgress } from "./spatial-progress";
+
+type Placed = {
+  id?: string;
+  material?: GoozzSpatialMaterial;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Width in metres when `box` does not place it. Default: 384px (max-w-sm). */
+  width?: number;
+};
+
+export type SpatialFileUploadProps = Placed & {
+  /** The files that pass `accept`, `maxSize` and `multiple`. */
+  onFiles: (files: File[]) => void;
+  /** The files turned away, each with its reason: "type", "size" or "count". */
+  onReject?: (rejected: FileRejection[]) => void;
+  accept?: string;
+  multiple?: boolean;
+  /** Largest size of one file, in bytes. */
+  maxSize?: number;
+  disabled?: boolean;
+  invalid?: boolean;
+  /** Accepted for SpatialFormField; a button has no aria-required. */
+  required?: boolean;
+  /** The words on the zone. */
+  invitation?: string;
+  /** The accessible name of the zone. Default: the invitation. */
+  label?: string;
+  /** The small print: which files, how large. */
+  children?: string;
+};
+
+const STILL: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
+
+/** A real file input kept out of sight in the page: the browser's chooser is opened by clicking it. */
+function useFileInput(accept: string | undefined, multiple: boolean, disabled: boolean, onChosen: (files: FileList) => void) {
+  const input = React.useRef<HTMLInputElement | null>(null);
+  const chosen = React.useRef(onChosen);
+  chosen.current = onChosen;
+  React.useEffect(() => {
+    const node = document.createElement("input");
+    node.type = "file";
+    node.tabIndex = -1;
+    node.setAttribute("aria-hidden", "true");
+    node.style.display = "none";
+    node.onchange = () => {
+      if (node.files) chosen.current(node.files);
+      node.value = ""; // the same file can be chosen again after it was removed
+    };
+    document.body.appendChild(node);
+    input.current = node;
+    return () => node.remove();
+  }, []);
+  React.useEffect(() => {
+    const node = input.current;
+    if (!node) return;
+    node.accept = accept ?? "";
+    node.multiple = multiple;
+    node.disabled = disabled;
+  }, [accept, multiple, disabled]);
+  return () => input.current?.click();
+}
+
+/** Files dragged over the canvas where the ray through the pointer meets `zone` are the zone's. */
+function useFileDrop(zone: React.RefObject<THREE.Group | null>, disabled: boolean, onDrop: (files: FileList) => void) {
+  const gl = useThree((state) => state.gl);
+  const get = useThree((state) => state.get);
+  const [over, setOver] = React.useState(false);
+  const now = React.useRef({ disabled, onDrop });
+  now.current = { disabled, onDrop };
+  React.useEffect(() => {
+    const canvas = gl.domElement;
+    const ray = new THREE.Raycaster();
+    const hits = (event: DragEvent) => {
+      const group = zone.current;
+      if (!group || !event.dataTransfer?.types.includes("Files")) return false;
+      const rect = canvas.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, 1 - ((event.clientY - rect.top) / rect.height) * 2), get().camera);
+      return ray.intersectObject(group, true).length > 0;
+    };
+    const dragover = (event: DragEvent) => {
+      const hit = hits(event);
+      setOver(hit && !now.current.disabled);
+      if (!hit) return;
+      event.preventDefault(); // also when disabled: the browser would open the file in place of the page
+      event.dataTransfer!.dropEffect = now.current.disabled ? "none" : "copy";
+    };
+    const drop = (event: DragEvent) => {
+      setOver(false);
+      if (!hits(event)) return;
+      event.preventDefault();
+      if (!now.current.disabled) now.current.onDrop(event.dataTransfer!.files);
+    };
+    const leave = () => setOver(false);
+    canvas.addEventListener("dragover", dragover);
+    canvas.addEventListener("drop", drop);
+    canvas.addEventListener("dragleave", leave);
+    return () => {
+      canvas.removeEventListener("dragover", dragover);
+      canvas.removeEventListener("drop", drop);
+      canvas.removeEventListener("dragleave", leave);
+    };
+  }, [gl, get, zone]);
+  return over;
+}
+
+/**
+ * A place to drop files, or to press and choose them. An immersive VR or AR session has no file chooser and no
+ * files to drag: it works on a screen.
+ */
+function SpatialFileUpload({ id, label, invitation = "Drop files here, or choose them", children, onFiles, onReject, accept, multiple = false, maxSize, disabled = false, invalid, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width }: SpatialFileUploadProps) {
+  const auto = React.useId();
+  const controlId = id ?? `spatial-file-upload-${auto}`;
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const zone = React.useRef<THREE.Group>(null);
+
+  const take = (files: FileList) => {
+    const { kept, rejected } = sortFiles([...files], { accept, maxSize, multiple });
+    if (kept.length) onFiles(kept);
+    if (rejected.length) onReject?.(rejected);
+  };
+  const choose = useFileInput(accept, multiple, disabled, take);
+  const over = useFileDrop(zone, disabled, take);
+  const { state, pointerHandlers } = useSpatialControl({ id: controlId, label: label ?? invitation, disabled, onPress: choose });
+
+  const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(DROPZONE.width)) / px(1);
+  const border = tokens.border.thick;
+  const room = wide - 2 * (border + DROPZONE.padX);
+  const words = measure(invitation, "body", room);
+  const hint = children ? measure(children, "small", room) : null;
+  const rows = dropzoneRows(words.height, hint?.height ?? 0, border);
+  useSpatialFieldGrow(rows.height);
+  const drop = box ? ((box.height - rows.height) / 2) * px(1) : 0;
+
+  // .gz-dropzone > svg: translate, on --gz-motion-base ease-bounce.
+  const pressed = state.phase === "pressed";
+  const moved = disabled ? 0 : over ? DROPZONE.over : pressed ? DROPZONE.active : state.phase === "hovered" ? DROPZONE.hover : 0;
+  const shift = useSpatialTween(moved, tokens.motion.base, tokens.motion.easeBounce);
+  const icon = React.useRef<THREE.Group>(null);
+  useFrame(() => {
+    if (icon.current) icon.current.position.y = -shift.current * px(1);
+  });
+  const art = React.useMemo(() => <Upload tint={false} aria-hidden />, []);
+
+  const lit = !disabled && (over || state.focused);
+  const color = invalid ? colors.danger : lit ? colors.text : colors.textMuted;
+  const dashed = !over || disabled;
+  const paint = React.useCallback(
+    (ctx: CanvasRenderingContext2D, k: number) => paintDropzoneBorder(ctx, k, { width: wide, height: rows.height, radius: tokens.radius.md, border, color, dashed }),
+    [wide, rows.height, tokens.radius.md, border, color, dashed],
+  );
+  const surface: SpatialSurfaceState = disabled ? "disabled" : lit || state.phase === "hovered" ? "hover" : "rest";
+
+  return (
+    <group position={[placed.at[0], placed.at[1] + drop, placed.at[2]]} rotation={rotation} scale={scale}>
+      {children && <Note id={`${controlId}-hint`} role="text" text={children} />}
+      <group ref={zone}>
+        <SpatialSurface
+          size={[px(wide), px(rows.height)]}
+          tone="sunken"
+          state={surface}
+          material={material}
+          finish="field"
+          relief={colors.isGlass ? "flat" : "sunken"}
+          radius={tokens.radius.md}
+          feedback={STILL}
+          animate={false}
+          border={0}
+          band={0}
+          opacity={disabled ? DROPZONE.disabledOpacity : undefined}
+          paint={paint}
+          handlers={pointerHandlers}
+          hitPadding={0}
+          name={controlId}
+        >
+          <group ref={icon}>
+            <SpatialIcon icon={art} size={DROPZONE.icon} color={over ? colors.text : colors.textMuted} at={{ x: wide / 2, y: rows.icon }} lift={2} material={material} />
+          </group>
+          <SpatialText variant="body" align="center" material={material} maxWidth={room} box={{ x: border + DROPZONE.padX, y: rows.label - words.height / 2, width: room, height: words.height }}>
+            {invitation}
+          </SpatialText>
+          {hint && (
+            <SpatialText variant="small" tone="muted" align="center" material={material} maxWidth={room} box={{ x: border + DROPZONE.padX, y: rows.hint - hint.height / 2, width: room, height: hint.height }}>
+              {children!}
+            </SpatialText>
+          )}
+        </SpatialSurface>
+      </group>
+    </group>
+  );
+}
+
+export type SpatialFileUploadItemLabels = { remove: (name: string) => string; done: string };
+const ITEM_LABELS: SpatialFileUploadItemLabels = { remove: (name) => `Remove ${name}`, done: "Uploaded" };
+
+export type SpatialFileUploadItemProps = Placed & {
+  name: string;
+  /** In bytes. */
+  size?: number;
+  /** 0 to 100. Shows a bar until it is 100, then a check. */
+  progress?: number;
+  /** Why this file failed. Takes the place of the bar. */
+  error?: string;
+  onRemove?: () => void;
+  /** Locale of the size. Default: the browser's. */
+  locale?: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<SpatialFileUploadItemLabels>;
+};
+
+/** The row's remove button: a ghost icon button. */
+function Remove({ id, label, size, onPress, material }: { id: string; label: string; size: number; onPress: () => void; material?: GoozzSpatialMaterial }) {
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const { state, pointerHandlers } = useSpatialControl({ id, label, onPress });
+  return (
+    <SpatialSurface size={[px(size), px(size)]} tone="sunken" finish="plain" relief="flat" depth={0} border={0} band={0} radius={tokens.radius.full} animate={false} material={material} opacity={state.focused || state.phase !== "idle" ? 1 : 0} focus={state.focused} handlers={pointerHandlers} hitPadding={0} name={id} />
+  );
+}
+
+/** A line of the mirror: a row's name and size, why it failed, its "Uploaded", the zone's small print. */
+function Note({ id, role, text }: { id: string; role: "text" | "alert" | "img"; text: string }) {
+  useSpatialNote(id, role, text);
+  return null;
+}
+
+/** One file of the list: its name, its size or how far it has got or why it failed, a check when done, a remove button. */
+function SpatialFileUploadItem({ id, name, size, progress, error, onRemove, locale, labels, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width }: SpatialFileUploadItemProps) {
+  const auto = React.useId();
+  const itemId = id ?? `spatial-file-${auto}`;
+  const L = { ...ITEM_LABELS, ...labels };
+  const { px, colors } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const done = !error && progress !== undefined && progress >= 100;
+  const bar = !error && progress !== undefined && !done;
+
+  const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(DROPZONE.width)) / px(1);
+  const columns = fileItemColumns(wide, done, Boolean(onRemove));
+  const title = measure(name, "small");
+  const note = error ?? (!bar && size !== undefined ? formatBytes(size, locale) : undefined);
+  const noted = note ? measure(note, "small", columns.textWidth).height : bar ? FILE_ITEM.barMargin + FILE_ITEM.barHeight : 0;
+  const stack = title.height + (noted ? FILE_ITEM.rowGap + noted : 0);
+  const tall = Math.max(FILE_ITEM.minHeight, stack);
+  const top = (tall - stack) / 2;
+  const frame = React.useMemo(() => centredFrame(wide, tall, px(1)), [wide, tall, px]);
+
+  const rise = useSpatialPose(useKitAnimation("gz-rise var(--gz-motion-enter) var(--gz-motion-ease-out)"), name, true);
+  const file = React.useMemo(() => <FileGlyph tint={false} aria-hidden />, []);
+  const check = React.useMemo(() => <Check tint={false} strokeWidth={3.2} aria-hidden />, []);
+  const cross = React.useMemo(() => <X tint={false} strokeWidth={3.2} aria-hidden />, []);
+  const removeBox = { x: columns.button, y: (tall - FILE_ITEM.button) / 2, width: FILE_ITEM.button, height: FILE_ITEM.button };
+
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale}>
+      <Note id={`${itemId}-name`} role="text" text={size === undefined ? name : `${name}, ${formatBytes(size, locale)}`} />
+      {error && <Note id={`${itemId}-error`} role="alert" text={error} />}
+      {done && <Note id={`${itemId}-done`} role="img" text={L.done} />}
+      <SpatialPoseGroup pose={rise}>
+        <SpatialSurfaceFrameContext.Provider value={frame}>
+          <SpatialIcon icon={file} size={FILE_ITEM.icon} color={colors.textMuted} at={{ x: FILE_ITEM.icon / 2, y: tall / 2 }} material={material} />
+          <SpatialText variant="small" material={material} box={{ x: columns.text, y: top + title.height / 2 }}>
+            {ellipsize(name, columns.textWidth, (word) => measure(word, "small").width)}
+          </SpatialText>
+          {note && (
+            <SpatialText variant="small" tone={error ? "danger" : "muted"} material={material} maxWidth={columns.textWidth} box={{ x: columns.text, y: top + title.height + FILE_ITEM.rowGap + noted / 2 }}>
+              {note}
+            </SpatialText>
+          )}
+          {bar && (
+            <SpatialProgress id={`${itemId}-progress`} label={name} value={progress} size="sm" material={material} box={{ x: columns.text, y: top + title.height + FILE_ITEM.rowGap + FILE_ITEM.barMargin, width: columns.textWidth, height: FILE_ITEM.barHeight }} />
+          )}
+          {done && <SpatialIcon icon={check} size={FILE_ITEM.done} color={colors.success} at={{ x: columns.done + FILE_ITEM.done / 2, y: tall / 2 }} material={material} />}
+          {onRemove && (
+            <>
+              <group position={frame.place(removeBox, 1)}>
+                <Remove id={`${itemId}-remove`} label={L.remove(name)} size={FILE_ITEM.button} onPress={onRemove} material={material} />
+              </group>
+              <SpatialIcon icon={cross} size={FILE_ITEM.glyph} color={colors.text} at={{ x: columns.button + FILE_ITEM.button / 2, y: tall / 2 }} lift={3} material={material} />
+            </>
+          )}
+        </SpatialSurfaceFrameContext.Provider>
+      </SpatialPoseGroup>
+    </group>
+  );
+}
+
+export { SpatialFileUpload, SpatialFileUploadItem };
 ```
 
 ## Spatial Knob
@@ -39429,6 +41118,190 @@ function SpatialPopover({
 export { SpatialPopover };
 ```
 
+## Spatial Hover Card
+
+3D twin of Hover Card: the popover's board and arrow with whatever you put on it. It opens 300 ms after the pointer or the keyboard comes to its trigger, stays while you are on it, and leaves the focus where it is.
+
+Docs: https://www.goozz.io/docs/components/spatial-hover-card/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-hover-card`
+
+### Usage
+
+```tsx
+import { SpatialButton, SpatialHoverCard, SpatialText } from "@goozz-ui/ui/spatial"
+
+<SpatialHoverCard trigger={<SpatialButton label="Mai of Cloudvale" />} label="Mai grows rice and luffa.">
+  <SpatialText box={{ x: 0, y: 0, width: 268, height: 40 }} maxWidth={268}>Mai grows rice and luffa.</SpatialText>
+</SpatialHoverCard>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| trigger | `ReactElement` | `required` | The one control the card previews. |
+| label | `string` | `required` | What the card says, read to a screen reader. |
+| children | `ReactNode` | – | What stands on the card, in design px inside its padding. |
+| openDelay / closeDelay | `number` | `300 / 150` | Milliseconds before it opens and closes. |
+| open / defaultOpen / onOpenChange | `` | – | Hold it open yourself, or be told. |
+| width | `number` | `300` | The card's width in design px. |
+| side / align | `"top" \| "right" \| "bottom" \| "left" / "start" \| "center" \| "end"` | `bottom / center` | Where it stands. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+As in 2D, a phone has no hover and the card cannot be reached by Tab: keep nothing on it that is not behind the trigger too.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialAvatar, SpatialButton, SpatialHoverCard, SpatialText, useSpatialMeasure } from "@/spatial";
+import { useSpatialFrame } from "@/spatial/surface";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+const ABOUT = "Grows rice and luffa on 12 plots by the river. Farmer since spring 2024.";
+
+function About() {
+  const frame = useSpatialFrame();
+  const measure = useSpatialMeasure();
+  if (!frame) return null;
+  const x = 52;
+  const width = frame.width - x;
+  const name = measure("Mai", "strong").height;
+  const about = measure(ABOUT, "small", width).height;
+  // The avatar is a group in metres from the centre of the card's content.
+  const centre = frame.place({ x: 0, y: 0, width: 40, height: 40 });
+  return (
+    <>
+      <group position={centre}>
+        <SpatialAvatar fallback="M" />
+      </group>
+      <SpatialText variant="strong" box={{ x, y: 0, width, height: name }}>Mai</SpatialText>
+      <SpatialText variant="small" tone="muted" box={{ x, y: name + 4, width, height: about }} maxWidth={width}>{ABOUT}</SpatialText>
+    </>
+  );
+}
+
+export default function SpatialHoverCardDemo() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <SpatialDemoFrame status={open ? "Card open" : "Point at the name, or Tab to it"} camera={{ position: [0, 0.2, 2.3], fov: 38 }} target={[0, 0.2, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
+      <GoozzConsole />
+      <SpatialText position={[0, 0.66, 0.04]}>The rice in this order was grown by</SpatialText>
+      <SpatialHoverCard trigger={<SpatialButton id="demo-hover-card" label="Mai of Cloudvale" variant="outline" width={0.8} position={[0, 0.48, 0.04]} />} label={`Mai. ${ABOUT}`} onOpenChange={setOpen}>
+        <About />
+      </SpatialHoverCard>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-hover-card.tsx)
+
+```tsx
+// The kit's hover card (src/components/ui/hover-card.tsx: .gz-popover.gz-hover-card on Radix HoverCard): the
+// popover's board and arrow, opened by resting on a control or by the keyboard reaching it, and never taking the
+// focus. When it opens and closes is hover-card-state.ts.
+import * as React from "react";
+import * as THREE from "three";
+import { HOVER_CARD, HOVER_CARD_CLOSED, hoverCardWait, reduceHoverCard } from "../hover-card-state";
+import { SpatialTriggerContext, useSpatialTrigger } from "../input";
+import { SPATIAL_HOLDS_TRIGGER, SpatialLayer } from "../layer";
+import type { SpatialLayerAlign, SpatialLayerSide } from "../layer-layout";
+import { LAYER_RULE } from "../layer-rule";
+import type { GoozzSpatialMaterial } from "../material";
+
+export type SpatialHoverCardProps = {
+  /** The one control the card previews (a SpatialButton standing for a link). */
+  trigger: React.ReactElement;
+  /** What the card says, in words, for the mirror. Keep nothing on a card that is not behind the trigger too. */
+  label: string;
+  /** What stands on the card, in design px of the room inside its padding (useSpatialFrame). */
+  children?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  openDelay?: number;
+  closeDelay?: number;
+  /** The card's width in design px. Default: the 300px of .gz-popover. */
+  width?: number;
+  side?: SpatialLayerSide;
+  align?: SpatialLayerAlign;
+  material?: GoozzSpatialMaterial;
+};
+
+function SpatialHoverCard({ trigger, label, children, open: controlled, defaultOpen = false, onOpenChange, openDelay = HOVER_CARD.openDelay, closeDelay = HOVER_CARD.closeDelay, width = LAYER_RULE.popover.width, side, align, material }: SpatialHoverCardProps) {
+  const told = useSpatialTrigger();
+  const anchor = React.useRef<THREE.Group>(null);
+  const [state, dispatch] = React.useReducer(reduceHoverCard, { ...HOVER_CARD_CLOSED, open: defaultOpen });
+  const hovered = told.state?.hovered || told.state?.pressed || false;
+  const focused = told.state?.focused ?? false;
+  React.useEffect(() => dispatch({ type: "trigger", on: hovered }), [hovered]);
+  React.useEffect(() => dispatch({ type: "focus", on: focused }), [focused]);
+  React.useEffect(() => {
+    const wait = hoverCardWait(state, openDelay, closeDelay);
+    if (wait === null) return;
+    const timer = setTimeout(() => dispatch({ type: "due" }), wait);
+    return () => clearTimeout(timer);
+    // The wait starts over only when what is wanted changes, which `wait` and `open` say.
+  }, [hoverCardWait(state, openDelay, closeDelay), state.open]);
+
+  // Told when it changes by itself, and not on the first render.
+  const was = React.useRef(state.open);
+  React.useEffect(() => {
+    if (was.current === state.open) return;
+    was.current = state.open;
+    onOpenChange?.(state.open);
+  }, [state.open]);
+  const open = controlled ?? state.open;
+
+  // Escape closes it wherever the focus is: it is on the trigger, not on the card.
+  React.useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      dispatch({ type: "dismiss" });
+      if (controlled) onOpenChange?.(false);
+    };
+    document.addEventListener("keydown", escape, true);
+    return () => document.removeEventListener("keydown", escape, true);
+  }, [open, controlled, onOpenChange]);
+
+  return (
+    <>
+      <group ref={anchor} userData={SPATIAL_HOLDS_TRIGGER}>
+        <SpatialTriggerContext.Provider value={told.context}>{trigger}</SpatialTriggerContext.Provider>
+      </group>
+      <SpatialLayer
+        kind="popover"
+        role="tooltip"
+        size={{ width, height: "auto" }}
+        anchor={anchor}
+        side={side}
+        align={align}
+        open={open}
+        onOpenChange={(next) => {
+          if (next) return;
+          dispatch({ type: "dismiss" });
+          if (controlled) onOpenChange?.(false);
+        }}
+        onHover={(on) => dispatch({ type: "card", on })}
+        autoFocus={false}
+        keepFocus
+        label={label}
+        material={material}
+      >
+        {children}
+      </SpatialLayer>
+    </>
+  );
+}
+
+export { SpatialHoverCard };
+```
+
 ## Spatial Tooltip
 
 3D tooltip, the `.gz-tooltip` of the kit with real depth: a little tag in `--gz-tooltip` on a 4px outline, with an arrow to the control it explains, that swings in (`gz-swing`, on `--gz-motion-slow`) when the pointer has rested on the control for 120ms, or at once when the keyboard focus comes to it, and fades out when the pointer leaves. Wrap one control in it and say what the tooltip says: the board, where it stands beside the control, how it is read and how it moves are the floating layer's, from the rule.
@@ -39847,6 +41720,7 @@ export default function SpatialDropdownMenuDemo() {
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
 import * as React from "react";
 import * as THREE from "three";
+import { CONTEXT_MENU } from "../context-menu-state";
 import { paintBackground } from "../gradient";
 import { useSpatialField } from "../field";
 import { SpatialTextEntry } from "../text-entry";
@@ -40525,6 +42399,8 @@ export type SpatialDropdownMenuProps = {
   onOpenChange?: (open: boolean) => void;
   /** The board's width, in design px. Default: the 200px min-width of .gz-menu. */
   width?: number;
+  /** @internal A point the board stands at instead of under a trigger, to its right (SpatialContextMenu). */
+  at?: React.RefObject<THREE.Object3D | null>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
 };
@@ -40535,7 +42411,7 @@ export type SpatialDropdownMenuProps = {
  * or with Enter on its mirror item, step through them with the arrows, Home and End and the typeahead, and
  * leave with Escape or a press outside, as the 2D one does.
  */
-function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpen = false, onOpenChange, width = LAYER_RULE.menu.width, material }: SpatialDropdownMenuProps) {
+function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpen = false, onOpenChange, width = LAYER_RULE.menu.width, at, material }: SpatialDropdownMenuProps) {
   const trigger = useSpatialTrigger();
   // The control's own group: what it draws is what the board stands under.
   const triggerAnchor = React.useRef<THREE.Group>(null);
@@ -40646,7 +42522,9 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
         kind="menu"
         id={boardId}
         size={{ width, height: "auto" }}
-        anchor={triggerChild ? triggerAnchor : "view"}
+        anchor={at ?? (triggerChild ? triggerAnchor : "view")}
+        side={at ? "right" : undefined}
+        sideOffset={at ? CONTEXT_MENU.offset : undefined}
         open={open}
         onOpenChange={(next) => setWanted({ open: next })}
         label={label}
@@ -40691,6 +42569,215 @@ export { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, 
 /** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
 export { SpatialMenuBoard };
 export { MenuEmpty as SpatialMenuEmpty };
+```
+
+## Spatial Context Menu
+
+3D twin of Context Menu: the dropdown menu's board and rows, opened at the point pressed. Right click, press and hold for 0.7 s with a finger or a controller trigger, or press the menu key or Shift+F10 on the focused thing.
+
+Docs: https://www.goozz.io/docs/components/spatial-context-menu/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-context-menu`
+
+### Usage
+
+```tsx
+import { SpatialContextMenu, SpatialDropdownMenuItem, SpatialPanel } from "@goozz-ui/ui/spatial"
+
+<SpatialContextMenu label="Plot 7" trigger={<SpatialPanel title="Plot 7, rice" />}>
+  <SpatialDropdownMenuItem label="Water" shortcut="W" onSelect={water} />
+</SpatialContextMenu>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the menu and of its trigger. |
+| trigger | `ReactNode \| ({ focused }) => ReactNode` | `required` | The thing the menu belongs to. It takes no pointer of its own. As a function it can show the keyboard focus. |
+| children | `ReactNode` | `required` | The dropdown menu's rows: SpatialDropdownMenuItem (destructive too), SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub and radio rows. |
+| onOpenChange | `(open: boolean) => void` | – | Called when the menu opens or closes. |
+| width | `number` | `200` | The board's width in design px. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+Escape, Tab, a chosen row and a press outside close it, and the focus goes back to the trigger.
+
+A held press is dropped when it strays more than 10 design px: a controller ray is never quite still.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialContextMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuSeparator, SpatialText } from "@/spatial";
+import { SpatialSurface } from "@/spatial/surface";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialContextMenuDemo() {
+  const [fence, setFence] = React.useState(true);
+  const [last, setLast] = React.useState("Right click the plot, or press and hold it.");
+  return (
+    <SpatialDemoFrame status={last} camera={{ position: [0, 0.22, 2.3], fov: 38 }} target={[0, 0.22, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
+      <GoozzConsole />
+      <group position={[0, 0.3, 0.04]}>
+        <SpatialContextMenu
+          id="demo-context"
+          label="Plot 7"
+          width={240}
+          trigger={({ focused }) => (
+            <SpatialSurface size={[1.4, 0.6]} tone="surface" finish="card" focus={focused}>
+              <SpatialText variant="strong">Plot 7, rice</SpatialText>
+            </SpatialSurface>
+          )}
+        >
+          <SpatialDropdownMenuItem label="Water" shortcut="W" onSelect={() => setLast("Watered just now.")} />
+          <SpatialDropdownMenuItem label="Copy to the next plot" onSelect={() => setLast("Copied to plot 8.")} />
+          <SpatialDropdownMenuItem label="Harvest (2 days left)" disabled />
+          <SpatialMenuCheckboxItem label="Show the fence" checked={fence} onCheckedChange={setFence} />
+          <SpatialMenuSeparator />
+          <SpatialDropdownMenuItem label="Clear the plot" variant="destructive" onSelect={() => setLast("Cleared.")} />
+        </SpatialContextMenu>
+      </group>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-context-menu.tsx)
+
+```tsx
+// The kit's context menu (.gz-menu--context, src/components/ui/context-menu.tsx on Radix): the dropdown menu's board
+// and rows, opened at the point pressed by the secondary button, a long press, or the menu key on the focused
+// trigger. This is how it is asked for and where it stands; everything else is SpatialDropdownMenu's.
+import * as React from "react";
+import * as THREE from "three";
+import { CONTEXT_MENU, holdsForMenu, isMenuKey } from "../context-menu-state";
+import { useOptionalSpatialContext, useSpatialControl, useSpatialPointerVoice } from "../input";
+import type { GoozzSpatialMaterial } from "../material";
+import { useGoozzSpatialTheme } from "../theme";
+import { SpatialDropdownMenu } from "./spatial-dropdown-menu";
+
+export type SpatialContextMenuProps = {
+  id?: string;
+  /** The accessible name of the menu and of its trigger. */
+  label: string;
+  /**
+   * The thing the menu belongs to. It takes no pointer of its own (a card, a picture, a mesh). Given as a
+   * function it is told when the keyboard is on it, to show its focus ring.
+   */
+  trigger: React.ReactNode | ((state: { focused: boolean }) => React.ReactNode);
+  /** The rows: the dropdown menu's own (SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuLabel, SpatialMenuSeparator, ...). */
+  children: React.ReactNode;
+  onOpenChange?: (open: boolean) => void;
+  /** The board's width in design px. Default: the 200px of .gz-menu. */
+  width?: number;
+  material?: GoozzSpatialMaterial;
+};
+
+type TriggerEvent = { stopPropagation: () => void; point: THREE.Vector3; pointerId?: number; nativeEvent?: unknown };
+
+function SpatialContextMenu({ id, label, trigger, children, onOpenChange, width, material }: SpatialContextMenuProps) {
+  const autoId = React.useId();
+  const controlId = id ?? `spatial-context-${autoId}`;
+  const { px } = useGoozzSpatialTheme(material);
+  const spatial = useOptionalSpatialContext();
+  const voice = useSpatialPointerVoice(controlId);
+  const root = React.useRef<THREE.Group>(null);
+  const holder = React.useRef<THREE.Group>(null);
+  // The point the board stands at: a mesh that draws nothing and can still be measured.
+  const point = React.useRef<THREE.Mesh>(null);
+  const [open, setOpen] = React.useState(false);
+  const change = (next: boolean) => {
+    setOpen(next);
+    onOpenChange?.(next);
+  };
+  const { state } = useSpatialControl({ id: controlId, label, haspopup: "menu", expanded: open, sound: false });
+
+  const openAt = (world: THREE.Vector3) => {
+    if (!root.current || !point.current) return;
+    point.current.position.copy(root.current.worldToLocal(world.clone()));
+    // As a press focuses the 2D trigger: the board gives the focus back to it when it closes.
+    spatial?.focusMirror(controlId);
+    change(true);
+  };
+
+  const press = React.useRef<{ timer: ReturnType<typeof setTimeout>; start: THREE.Vector3 } | null>(null);
+  const release = React.useCallback(() => {
+    if (!press.current) return;
+    clearTimeout(press.current.timer);
+    press.current = null;
+    window.removeEventListener("pointerup", release);
+    window.removeEventListener("pointercancel", release);
+  }, []);
+  React.useEffect(() => release, [release]);
+
+  React.useEffect(() => {
+    if (typeof document === "undefined") return;
+    const key = (event: KeyboardEvent) => {
+      if (!isMenuKey(event.key, event.shiftKey)) return;
+      if (document.activeElement?.getAttribute("data-spatial-mirror") !== controlId || !holder.current) return;
+      // Kept from the browser, whose own menu this key opens.
+      event.preventDefault();
+      const bounds = new THREE.Box3().setFromObject(holder.current);
+      const centre = bounds.getCenter(new THREE.Vector3());
+      openAt(centre.setZ(bounds.max.z));
+    };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  });
+
+  return (
+    <group ref={root}>
+      <group
+        ref={holder}
+        name={controlId}
+        onPointerDown={(event: TriggerEvent) => {
+          event.stopPropagation();
+          voice.down(event);
+          const native = event.nativeEvent as PointerEvent | undefined;
+          if (native?.button === 2) {
+            // The secondary button pans the camera; here it asks for the menu.
+            if (event.pointerId !== undefined) spatial?.holdNavigation(event.pointerId);
+            return;
+          }
+          if (!holdsForMenu(native?.pointerType)) return;
+          release();
+          if (event.pointerId !== undefined) spatial?.holdNavigation(event.pointerId);
+          const start = event.point.clone();
+          press.current = {
+            start,
+            timer: setTimeout(() => {
+              release();
+              openAt(start);
+            }, CONTEXT_MENU.longPressMs),
+          };
+          window.addEventListener("pointerup", release);
+          window.addEventListener("pointercancel", release);
+        }}
+        onPointerMove={(event: TriggerEvent) => {
+          if (press.current && press.current.start.distanceTo(event.point) > CONTEXT_MENU.slop * px(1)) release();
+        }}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onContextMenu={(event: TriggerEvent) => {
+          event.stopPropagation();
+          (event.nativeEvent as Event | undefined)?.preventDefault();
+          release();
+          openAt(event.point);
+        }}
+      >
+        {typeof trigger === "function" ? trigger({ focused: state.focused }) : trigger}
+      </group>
+      <mesh ref={point} visible={false}>
+        <planeGeometry args={[px(1), px(1)]} />
+      </mesh>
+      <SpatialDropdownMenu label={label} open={open} onOpenChange={change} at={point} width={width} material={material}>
+        {children}
+      </SpatialDropdownMenu>
+    </group>
+  );
+}
+
+export { SpatialContextMenu };
 ```
 
 ## Spatial Alert
@@ -42100,6 +44187,7 @@ import { SpatialProvider, SpatialTable } from "@goozz-ui/ui/spatial"
 | columns | `SpatialTableColumn[]` | `required` | One per column: `title`, `width` (design px, or "fill" to share what the scrollbar leaves), `align: "end"` for numbers and dates (.is-num), `sortable`. |
 | rows | `SpatialTableRow[]` | `required` | Plain rows: an `id` and one cell per column — the words the cell shows, with an ink of the kit where one reads in a status colour. |
 | sort / onSortChange | `SpatialTableSort \| null` | `null` | The column that sorts and the way it runs. Controlled with `sort`, kept by the table with `defaultSort`. Pressing a sortable head cycles ascending → descending → off. |
+| sortBy | `(title, direction) => string` | – | What a screen reader calls a sort button, in your language. |
 | selectedIds | `readonly string[]` | `[]` | The rows whose data-state is "selected" — the chosen tint of the rule (--gz-reward 26%) behind them. |
 | onRowPress | `(row: SpatialTableRow) => void` | – | Opens the row: the rows become controls that take their place on the mirror, named by their cells, with the kit's ring inside the row when the keyboard is there. |
 | footer / caption | `SpatialTableFooterCell[] / string` | – | The footer strip (.gz-table__footer: the sunken face with the rule's light line) and the caption (.gz-table__caption, under the body). |
@@ -42206,6 +44294,7 @@ export default function SpatialTableDemo() {
 import * as React from "react";
 import type { Group } from "three";
 import { useFrame } from "@react-three/fiber";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "@/components/ui/data-table-core";
 import { cssColor, cssColorString } from "../css";
 import { paintTableRow, type TableRowFace } from "../table-paint";
 import {
@@ -42296,6 +44385,7 @@ function SpatialTableSortButton({
   title,
   direction = "none",
   align = "start",
+  sortBy = DEFAULT_DATA_TABLE_LABELS.sortBy,
   onToggle,
   material,
 }: {
@@ -42304,6 +44394,8 @@ function SpatialTableSortButton({
   title: string;
   direction?: SortDirection;
   align?: SpatialTableAlign;
+  /** What a screen reader calls it (localisation). */
+  sortBy?: DataTableLabels["sortBy"];
   onToggle?: () => void;
   material?: GoozzSpatialMaterial;
 }) {
@@ -42313,7 +44405,7 @@ function SpatialTableSortButton({
   const { state, pointerHandlers } = useSpatialControl({
     id: `spatial-table-sort-${React.useId()}`,
     // The name the 2D data table gives its own sort button (data-table.tsx, DataTableColumnHeader).
-    label: `Sort by ${title}${direction === "none" ? "" : direction === "asc" ? ", ascending" : ", descending"}`,
+    label: sortBy(title, direction === "none" ? false : direction),
     onPress: onToggle,
   });
   // .gz-table__sort svg: transition rotate var(--gz-motion-base) var(--gz-motion-ease-bounce).
@@ -42391,6 +44483,7 @@ function SpatialTable({
   sort: sortProp,
   defaultSort,
   onSortChange,
+  sortBy,
   selectedIds,
   onRowPress,
   height: bodyHeight = 560,
@@ -42413,6 +44506,8 @@ function SpatialTable({
   sort?: SpatialTableSort | null;
   defaultSort?: SpatialTableSort | null;
   onSortChange?: (sort: SpatialTableSort | null) => void;
+  /** What a screen reader calls a sort button (localisation). Default "Sort by Area, ascending". */
+  sortBy?: DataTableLabels["sortBy"];
   /** The rows whose data-state is "selected" (the chosen tint of the rule). */
   selectedIds?: readonly string[];
   /** Opens the row: the rows become controls that take their place on the mirror, as the 2D is-clickable rows take their tab stop. */
@@ -42482,7 +44577,7 @@ function SpatialTable({
         {/* The grid stands round what the board holds on the mirror: its sort buttons and its rows are read inside it. */}
         <SpatialGroupContext.Provider value={grid}>
           {/* .gz-table__head: the strip of heads, and the 2px outline rule under it (glass.css takes a quarter of the outline there). */}
-          <TableHeads columns={columns} widths={widths} starts={starts} sort={sort} toggleOf={toggleOf} border={border} contentWidth={contentWidth} material={material} />
+          <TableHeads columns={columns} widths={widths} starts={starts} sort={sort} toggleOf={toggleOf} sortBy={sortBy} border={border} contentWidth={contentWidth} material={material} />
           {/* The rows: a window that scrolls, the header standing at its top where the 2D sticky header stands,
               and the rows a list that mounts only the ones the window shows. */}
           {/* The window is as wide as the board inside its border; the scrollbar stands in the room the rows leave
@@ -42544,6 +44639,7 @@ function TableHeads({
   starts,
   sort,
   toggleOf,
+  sortBy,
   border,
   contentWidth,
   material,
@@ -42553,6 +44649,7 @@ function TableHeads({
   starts: number[];
   sort: SpatialTableSort | null;
   toggleOf: (at: number) => () => void;
+  sortBy?: DataTableLabels["sortBy"];
   border: number;
   contentWidth: number;
   material?: GoozzSpatialMaterial;
@@ -42580,7 +44677,7 @@ function TableHeads({
         const box: SpatialBox = { x: starts[at], y: border, width: widths[at], height: TABLE.headHeight };
         const direction: SortDirection = sort?.column === at ? sort.dir : "none";
         if (column.sortable) {
-          return <SpatialTableSortButton key={column.title} box={box} title={column.title} direction={direction} align={column.align} onToggle={toggleOf(at)} material={material} />;
+          return <SpatialTableSortButton key={column.title} box={box} title={column.title} direction={direction} align={column.align} sortBy={sortBy} onToggle={toggleOf(at)} material={material} />;
         }
         // .gz-table__head: the words of a column that does not sort, in --gz-text-muted.
         return <HeadWords key={column.title} box={box} title={column.title} align={column.align} material={material} />;
@@ -42824,7 +44921,8 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 | columns | `SpatialDataTableColumn<T>[]` | `required` | One per column: `id`, `title`, `accessor` (the words of the cell), `width`, `align: "end"` (.is-num), `sortable` (default true), `hideable` (default true), `skeleton` (the loading bar's width). |
 | data / getRowId | `T[] / (row: T) => string` | `index` | Plain rows. The id identifies a row for the selection. |
 | facets | `{ column, title, options? }[]` | `[]` | One faceted filter per fixed-value column. The options default to the column's own values, counted over what the other filters leave. |
-| searchPlaceholder | `string` | `"Search…"` | The search field's placeholder. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does. |
+| labels | `Partial<DataTableLabels>` | – | Every word of the table, seen or read out: the same labels as the 2D Data Table takes. Pass the ones to change. |
+| searchPlaceholder | `string` | `"Search…"` | The search field's placeholder, as `labels.searchPlaceholder`. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does. |
 | bulkActions / enableSelection | `{ label, glyph, onPress(rows) }[] / boolean` | – | The bulk actions of the selection bar; giving any turns selection on, with the select-all and per-row checkboxes. |
 | onRowPress | `(row: T) => void` | – | Opens the row: the rows become controls named by their cells, with the kit's ring inside the row the keyboard is on. |
 | defaultSorting | `{ id, desc } \| null` | `null` | The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off. |
@@ -42925,6 +45023,7 @@ export default function SpatialDataTableDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "@/components/ui/data-table-core";
 import { cssColor, cssColorString, cssOuterShadows } from "../css";
 import { paintFacetFace, paintPopItemHover, paintSelectBar, paintStateBox, type FacetSkin } from "../data-table-paint";
 import {
@@ -43242,6 +45341,9 @@ function Chip({ box, words, material }: { box: SpatialBox; words: string; materi
   );
 }
 
+/** The words of the table, for its parts. */
+const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
+
 /** What a head cell of the strip is given: its box, its column, and the way its sort stands. */
 type HeadCell<T> = {
   box: SpatialBox;
@@ -43274,6 +45376,7 @@ function HeadStrip<T>({
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, colors, px, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const glass = colors.isGlass;
@@ -43296,7 +45399,7 @@ function HeadStrip<T>({
       {selectCol > 0 && (
         // .gz-table__head: padding 0 var(--gz-space-3): the checkbox stands a padding in from where the column starts.
         <group position={frame.place({ x: inset + pad, y: at + (TABLE.headHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label={L.selectPage} checked={allOn} onCheckedChange={onAll} material={material} />
         </group>
       )}
       {cells.map((cell) =>
@@ -43312,7 +45415,7 @@ function HeadStrip<T>({
             {cell.column.title}
           </SpatialText>
         ) : (
-          <SpatialTableSortButton key={cell.column.id} box={{ ...cell.box, x: cell.box.x + inset }} title={cell.column.title} direction={cell.direction} align={cell.column.align} onToggle={cell.onToggle} material={material} />
+          <SpatialTableSortButton key={cell.column.id} box={{ ...cell.box, x: cell.box.x + inset }} title={cell.column.title} direction={cell.direction} align={cell.column.align} sortBy={L.sortBy} onToggle={cell.onToggle} material={material} />
         ),
       )}
     </group>
@@ -43383,6 +45486,7 @@ function RowFace({
   read: (name: string) => string | undefined;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { px } = useGoozzSpatialTheme(material);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
@@ -43415,7 +45519,7 @@ function RowFace({
         {checkboxAt && checkbox && (
           <group position={checkboxAt}>
             {/* .gz-table--data .gz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
-            <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
+            <SpatialCheckbox side={px(1) * TABLE.checkbox} label={L.selectRow} checked={checked} onCheckedChange={onCheck} material={material} />
           </group>
         )}
       </SpatialSurface>
@@ -43510,6 +45614,7 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, read } = useGoozzSpatialTheme(material);
   const [finding, setFinding] = React.useState("");
   const measure = useSpatialMeasure();
@@ -43529,8 +45634,8 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
       {field && (
         <SpatialInput
           box={{ x: 0, y: 0, width: frame.width, height: DT.popSearchHeight }}
-          label={`Find ${title}`}
-          placeholder={`Find ${title.toLowerCase()}…`}
+          label={L.find(title)}
+          placeholder={`${L.find(title)}…`}
           value={finding}
           onValueChange={setFinding}
           material={material}
@@ -43544,8 +45649,8 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
         </SpatialScroller>
       ) : (
         // "No match.": <p class="m-0 px-2 py-3"> in the list's place, its words 12px under where the list began.
-        <SpatialText variant="small" tone="muted" box={{ x: tokens.space["2"], y: cursor + tokens.space["3"] + measure("No match.", "small").height / 2 }}>
-          No match.
+        <SpatialText variant="small" tone="muted" box={{ x: tokens.space["2"], y: cursor + tokens.space["3"] + measure(L.noMatch, "small").height / 2 }}>
+          {L.noMatch}
         </SpatialText>
       )}
       {chosen.length > 0 && (
@@ -43553,7 +45658,7 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
           <group position={frame.place({ x: 0, y: footAt, width: frame.width, height: DT.popFootBorder })}>
             <SpatialPaint size={{ width: frame.width, height: DT.popFootBorder }} paint={footRule(frame.width, read)} />
           </group>
-          <TextAction box={{ x: 0, y: footAt + DT.popFootBorder + tokens.space["2"], width: frame.width, height: tokens.size.controlSm }} words="Clear filter" onPress={onClear} material={material} />
+          <TextAction box={{ x: 0, y: footAt + DT.popFootBorder + tokens.space["2"], width: frame.width, height: tokens.size.controlSm }} words={L.clearFilter} onPress={onClear} material={material} />
         </group>
       )}
     </group>
@@ -43662,6 +45767,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame || !box) return null;
@@ -43672,7 +45778,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
   );
   // .gz-dt__select-bar: animation: gz-rise var(--gz-motion-base) var(--gz-motion-ease-out).
   const pose = useSpatialPose(useKitAnimation(DT_ANIMATION.selectBar), count, true);
-  const words = measure(`${count} selected`, "small");
+  const words = measure(L.selected(count), "small");
   const actionsAt = tokens.space["4"] + words.width + tokens.space["3"];
   // The bar's own line: inside its 2px of padding above and its 2px rule below, its pieces centred (.gz-dt__select-bar: align-items center).
   const line = box.height - DT.selectBarPadTop - DT.selectBarBorder;
@@ -43684,15 +45790,15 @@ function SelectBar({ box, count, actions, onClear, material }: {
     <SpatialPoseGroup pose={pose}>
       <group position={frame.place(box)}>
         <SpatialSurface size={[box.width * px(1), box.height * px(1)]} material={material} relief="flat" finish="none" border={0} band={0} depth={0} radius={0} animate={false} paint={paint} hitPadding={0}>
-          <SpatialText variant="small" box={{ x: tokens.space["4"], y: DT.selectBarPadTop + line / 2 }}>{`${count} selected`}</SpatialText>
+          <SpatialText variant="small" box={{ x: tokens.space["4"], y: DT.selectBarPadTop + line / 2 }}>{L.selected(count)}</SpatialText>
           {actions.map((action, index) => (
             <SpatialTooltip key={action.label} content={action.label}>
               {/* .gz-dt__row-actions: the icon actions on 4px of gap between them (.gz-button gap-1). */}
               <GlyphAction box={{ x: actionsAt + index * (DT.iconButton + 4), y: inLine(DT.iconButton), width: DT.iconButton, height: DT.iconButton }} label={action.label} glyph={action.glyph} onPress={action.onPress} material={material} />
             </SpatialTooltip>
           ))}
-          <SpatialTooltip content="Clear selection">
-            <GlyphAction box={{ x: box.width - tokens.space["2"] - DT.iconButton, y: clearTop, width: DT.iconButton, height: DT.iconButton }} label="Clear selection" glyph="close" onPress={onClear} material={material} />
+          <SpatialTooltip content={L.clearSelection}>
+            <GlyphAction box={{ x: box.width - tokens.space["2"] - DT.iconButton, y: clearTop, width: DT.iconButton, height: DT.iconButton }} label={L.clearSelection} glyph="close" onPress={onClear} material={material} />
           </SpatialTooltip>
         </SpatialSurface>
       </group>
@@ -43711,7 +45817,9 @@ export type SpatialDataTableProps<T> = {
   getRowId?: (row: T) => string;
   /** One faceted filter per fixed-value column, with counts, as the 2D one builds them. */
   facets?: SpatialDataTableFacet[];
-  /** The search field's placeholder. Default "Search…". */
+  /** The table's own words, seen and read out, the same as the 2D table's. Pass the ones to change. */
+  labels?: Partial<DataTableLabels>;
+  /** The search field's placeholder: `labels.searchPlaceholder`. */
   searchPlaceholder?: string;
   /** The bulk actions of the selection bar; giving any turns selection on. */
   bulkActions?: SpatialDataTableAction<T>[];
@@ -43725,6 +45833,7 @@ export type SpatialDataTableProps<T> = {
   pageSizes?: readonly number[];
   /** "loading" draws bars at the real cell sizes; "error" shows the error inside the frame, with its Retry. */
   status?: "ready" | "loading" | "error";
+  /** What an error says: `labels.error`. */
   errorText?: string;
   onRetry?: () => void;
   /** Replaces the default empty message. */
@@ -43754,14 +45863,15 @@ function SpatialDataTable<T>({
   data,
   getRowId,
   facets = [],
-  searchPlaceholder = "Search…",
+  labels,
+  searchPlaceholder,
   bulkActions,
   enableSelection,
   onRowPress,
   defaultSorting = null,
   pageSizes = DT.pageSizes,
   status = "ready",
-  errorText = "Couldn’t load this list.",
+  errorText,
   onRetry,
   emptyText,
   bodyHeight = DT.bodyHeight,
@@ -43771,6 +45881,7 @@ function SpatialDataTable<T>({
   rotation = [0, 0, 0],
   scale = 1,
 }: SpatialDataTableProps<T>) {
+  const L = { ...DEFAULT_DATA_TABLE_LABELS, ...(searchPlaceholder !== undefined && { searchPlaceholder }), ...(errorText !== undefined && { error: errorText }), ...labels };
   const dtId = `spatial-data-table-${React.useId()}`;
   const spatial = useOptionalSpatialContext();
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -43784,8 +45895,8 @@ function SpatialDataTable<T>({
   // The error is a live message on the mirror, as the 2D role="alert" is.
   React.useEffect(() => {
     if (status !== "error") return;
-    spatial?.announce(errorText);
-  }, [status, errorText, spatial]);
+    spatial?.announce(L.error);
+  }, [status, L.error, spatial]);
 
   // ---- what the table holds
 
@@ -43897,19 +46008,19 @@ function SpatialDataTable<T>({
   const searchBox: SpatialBox = { x: 0, y: toolbarY + toolbarTop(DT.searchFieldHeight), width: DT.searchWidth, height: DT.searchFieldHeight };
   let cursor = DT.searchWidth + TOOLBAR_GAP;
   const facetPieces = facets.map((facet, index) => {
-    const chips = facetChips(filters.get(facet.column) ?? []);
+    const chips = facetChips(filters.get(facet.column) ?? [], L.selected);
     const facetWidth =
       DT.facetPadX * 2 + DT.facetGlyph + DT.facetGap + measure(facet.title, "small").width + (chips.length ? DT.facetValuesBorder + DT.facetValuesPad + chipRowWidth(chips, measure) : 0);
     const box: SpatialBox = { x: cursor, y: toolbarY + toolbarTop(DT.facetHeight), width: facetWidth, height: DT.facetHeight };
     cursor += facetWidth + TOOLBAR_GAP;
     return { facet, index, chips, active: chips.length > 0, box };
   });
-  const resetWords = "Reset";
+  const resetWords = L.reset;
   // .gz-button--sm: 36px, and lift-sm + 3px under it; its padding 0 var(--gz-space-3).
   const resetBox: SpatialBox | null = isFiltered
     ? { x: cursor, y: toolbarY + toolbarTop(tokens.size.controlSm, lines.smallButtonMargin), width: 2 * tokens.space["3"] + measure(resetWords, "small").width, height: tokens.size.controlSm }
     : null;
-  const totalWords = `${sorted.length} ${sorted.length === 1 ? "row" : "rows"}`;
+  const totalWords = L.rows(sorted.length);
   // .gz-button--icon.gz-button--sm: 44px square, .gz-dt__action's 4px under it; the toolbar's line is its margin box.
   const columnsBox: SpatialBox = { x: width - DT.iconButton, y: toolbarY + toolbarTop(DT.iconButton, DT.actionMargin), width: DT.iconButton, height: DT.iconButton };
   const totalAt = { x: columnsBox.x - TOOLBAR_GAP - measure(totalWords, "small").width, y: toolbarY + toolbarHeight / 2 };
@@ -43981,10 +46092,10 @@ function SpatialDataTable<T>({
   // margin box (38px and 4px under it) is centred too.
   const pagerY = lines.pagerTop;
   const range = pagerRange(pageAt, pageSize, sorted.length);
-  const rangeWords = `${range.from}–${range.to} of ${sorted.length}`;
+  const rangeWords = L.range(range.from, range.to, sorted.length);
   const canPrevious = pageAt > 0;
   const canNext = pageAt < pages - 1;
-  const pageWords = `Page ${pageAt + 1} of ${pages}`;
+  const pageWords = L.page(pageAt + 1, pages);
   let right = width;
   const lastBox: SpatialBox = { x: right - DT.iconButton, y: pagerY, width: DT.iconButton, height: DT.iconButton };
   const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
@@ -43995,16 +46106,17 @@ function SpatialDataTable<T>({
   right -= measure(pageWords, "small").width + gap;
   const sizeBox: SpatialBox = { x: right - DT.sizeTriggerWidth, y: pagerY + lines.pager.top(DT.sizeTriggerHeight, DT.actionMargin), width: DT.sizeTriggerWidth, height: DT.sizeTriggerHeight };
   right -= DT.sizeTriggerWidth + gap;
-  const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
+  const rowsWordsAt = { x: right - measure(L.rowsPerPage, "small").width, y: pagerY + pagerHeight / 2 };
 
   return (
+    <LabelsContext.Provider value={L}>
     <group ref={ref} position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* .gz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
         <SpatialInput
           box={searchBox}
-          label={`Search ${label}`}
-          placeholder={searchPlaceholder}
+          label={L.search(label)}
+          placeholder={L.searchPlaceholder}
           value={query}
           onValueChange={ask}
           inset={{ left: DT.searchPadLeft }}
@@ -44033,11 +46145,11 @@ function SpatialDataTable<T>({
         <SpatialText variant="small" tone="muted" box={totalAt}>
           {totalWords}
         </SpatialText>
-        <SpatialDropdownMenu label="Columns">
-          <SpatialTooltip content="Choose columns">
-            <GlyphAction box={columnsBox} label="Choose columns" glyph="columns" variant="outline" material={material} />
+        <SpatialDropdownMenu label={L.columns}>
+          <SpatialTooltip content={L.chooseColumns}>
+            <GlyphAction box={columnsBox} label={L.chooseColumns} glyph="columns" variant="outline" material={material} />
           </SpatialTooltip>
-          <SpatialMenuLabel label="Columns" />
+          <SpatialMenuLabel label={L.columns} />
           <SpatialMenuSeparator />
           {columns
             .filter((column) => column.hideable !== false)
@@ -44069,15 +46181,15 @@ function SpatialDataTable<T>({
                 <SpatialScroller box={windowBox} scrollable={false}>
                   <StateBox
                     box={stateBox}
-                    words={status === "error" ? errorText : (emptyText ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
+                    words={status === "error" ? L.error : (emptyText ?? (isFiltered ? L.noResults : L.empty))}
                     error={status === "error"}
                     action={
                       status === "error"
                         ? onRetry
-                          ? { label: "Retry", glyph: "refresh", onPress: onRetry }
+                          ? { label: L.retry, glyph: "refresh", onPress: onRetry }
                           : undefined
                         : isFiltered
-                          ? { label: "Reset filters", glyph: "refresh", onPress: reset }
+                          ? { label: L.resetFilters, glyph: "refresh", onPress: reset }
                           : undefined
                     }
                     material={material}
@@ -44135,9 +46247,9 @@ function SpatialDataTable<T>({
           {rangeWords}
         </SpatialText>
         <SpatialText variant="small" tone="muted" box={rowsWordsAt}>
-          Rows per page
+          {L.rowsPerPage}
         </SpatialText>
-        <SpatialSelect label="Rows per page" box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
+        <SpatialSelect label={L.rowsPerPage} box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
           {pageSizes.map((size) => (
             <SpatialSelectItem key={size} value={String(size)} label={String(size)} material={material} />
           ))}
@@ -44145,20 +46257,21 @@ function SpatialDataTable<T>({
         <SpatialText variant="small" tone="muted" box={pageAt2}>
           {pageWords}
         </SpatialText>
-        <SpatialTooltip content="First page">
-          <GlyphAction box={firstBox} label="First page" glyph="chevrons" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(0)} material={material} />
+        <SpatialTooltip content={L.firstPage}>
+          <GlyphAction box={firstBox} label={L.firstPage} glyph="chevrons" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(0)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Previous page">
-          <GlyphAction box={prevBox} label="Previous page" glyph="chevron" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(pageAt - 1)} material={material} />
+        <SpatialTooltip content={L.previousPage}>
+          <GlyphAction box={prevBox} label={L.previousPage} glyph="chevron" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(pageAt - 1)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Next page">
-          <GlyphAction box={nextBox} label="Next page" glyph="chevron" variant="outline" disabled={!canNext} onPress={() => setPage(pageAt + 1)} material={material} />
+        <SpatialTooltip content={L.nextPage}>
+          <GlyphAction box={nextBox} label={L.nextPage} glyph="chevron" variant="outline" disabled={!canNext} onPress={() => setPage(pageAt + 1)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Last page">
-          <GlyphAction box={lastBox} label="Last page" glyph="chevrons" variant="outline" disabled={!canNext} onPress={() => setPage(pages - 1)} material={material} />
+        <SpatialTooltip content={L.lastPage}>
+          <GlyphAction box={lastBox} label={L.lastPage} glyph="chevrons" variant="outline" disabled={!canNext} onPress={() => setPage(pages - 1)} material={material} />
         </SpatialTooltip>
       </SpatialSurfaceFrameContext.Provider>
     </group>
+    </LabelsContext.Provider>
   );
 }
 
@@ -45705,6 +47818,278 @@ function SpatialTabsContent(_props: SpatialTabsContentProps) {
 }
 
 export { SpatialTabs, SpatialTabsTrigger, SpatialTabsContent };
+```
+
+## Spatial Stepper
+
+3D twin of Stepper: discs on a line, green up to where you are. From 32rem of width the steps stand in a row, below that under each other. With onStepChange a finished step is a button.
+
+Docs: https://www.goozz.io/docs/components/spatial-stepper/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-stepper`
+
+### Usage
+
+```tsx
+import { SpatialStepper } from "@goozz-ui/ui/spatial"
+
+<SpatialStepper label="Order" step={1} steps={[{ title: "Basket" }, { title: "Delivery" }, { title: "Payment" }]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the list of steps. |
+| steps | `{ title: string, description?: string }[]` | `required` | The steps in order. |
+| step | `number` | `required` | The current one, from 0. Give steps.length when all are done. |
+| onStepChange | `(step: number) => void` | – | Makes the finished steps buttons that go back. |
+| labels | `{ done }` | `done` | Said after a finished step. |
+| width | `number` | `2` | Width in metres when `box` does not place it. A row from 512 design px (1.92 m). |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The mirror is a list: each step is an item, the current one says aria-current="step", and a finished one says done.
+
+The title and the line under it are text in the scene, so they are plain strings.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialButton, SpatialStepper } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+const steps = [
+  { title: "Basket", description: "3 sacks of rice" },
+  { title: "Delivery", description: "Where the cart goes" },
+  { title: "Payment", description: "Coins or barter" },
+  { title: "Done" },
+];
+
+export default function SpatialStepperDemo() {
+  const [step, setStep] = React.useState(1);
+  const [narrow, setNarrow] = React.useState(false);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "narrow", label: "Narrow place", checked: narrow, onChange: setNarrow }]}
+      status={step < steps.length ? `Step ${step + 1} of ${steps.length}` : "All done"}
+      camera={{ position: [0, 0.24, 2.5], fov: 38 }}
+      target={[0, 0.24, 0]}
+      orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      {/* In a column the steps stand beside the buttons, not over them: the stage is wider than it is tall. */}
+      <SpatialStepper id="demo-stepper" label="Order" steps={steps} step={step} onStepChange={setStep} width={narrow ? 1 : 2} position={[0, narrow ? 0.34 : 0.42, 0.04]} />
+      <SpatialButton id="demo-stepper-back" label="Back" variant="outline" disabled={step === 0} onPress={() => setStep(step - 1)} position={[narrow ? -0.78 : -0.27, narrow ? 0.34 : 0, 0.08]} />
+      <SpatialButton id="demo-stepper-next" label={step < steps.length - 1 ? "Continue" : "Finish"} disabled={step === steps.length} onPress={() => setStep(step + 1)} position={[narrow ? 0.78 : 0.27, narrow ? 0.34 : 0, 0.08]} />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-stepper.tsx)
+
+```tsx
+// The kit's stepper (.gz-stepper in components.css, src/components/ui/stepper.tsx) in depth: numbered discs on a
+// line, in a row where there is 32rem of width and in a column where there is not.
+import * as React from "react";
+import { SpatialGlyph } from "../glyph";
+import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
+import type { GoozzSpatialMaterial } from "../material";
+import { SpatialPaint } from "../paint-plane";
+import { SpatialScaleGroup } from "../scale-group";
+import { STEPPER, STEPPER_DONE, stepName, stepperLayout, stepState, type StepperStep } from "../stepper-state";
+import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme } from "../theme";
+
+export type SpatialStepperProps = {
+  id?: string;
+  /** The accessible name of the list of steps. */
+  label: string;
+  steps: readonly { title: string; description?: string }[];
+  /** 0-based index of the current step. Give `steps.length` when all are done. */
+  step: number;
+  /** Makes the finished steps buttons that go back. */
+  onStepChange?: (step: number) => void;
+  /** Built-in strings. */
+  labels?: { done?: string };
+  /** Width in metres when `box` does not place it. From 32rem (512 design px) the steps stand in a row. Default 2 m. */
+  width?: number;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  material?: GoozzSpatialMaterial;
+};
+
+const TONE = { done: "success", current: "primary", next: "surface" } as const;
+
+/** The line on to the next step: green once its step is done. */
+function Line({ box, color }: { box: SpatialBox; color: string }) {
+  const frame = useSpatialFrame();
+  const paint = React.useCallback(
+    (ctx: CanvasRenderingContext2D, k: number) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, box.width * k, box.height * k);
+    },
+    [color, box.width, box.height],
+  );
+  if (!frame) return null;
+  return (
+    <group position={frame.place(box)}>
+      <SpatialPaint size={{ width: box.width, height: box.height }} paint={paint} />
+    </group>
+  );
+}
+
+/** A finished step that can be gone back to: a button on the mirror and under the pointer. */
+function Back({ id, name, box, onPress, onState, material }: { id: string; name: string; box: SpatialBox; onPress: () => void; onState: (state: { hovered: boolean; pressed: boolean }) => void; material?: GoozzSpatialMaterial }) {
+  const frame = useSpatialFrame();
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const { state, pointerHandlers } = useSpatialControl({ id, label: name, onPress });
+  React.useEffect(() => onState({ hovered: state.phase !== "idle", pressed: state.phase === "pressed" }), [state.phase]);
+  React.useEffect(() => () => onState({ hovered: false, pressed: false }), []);
+  if (!frame) return null;
+  return (
+    <group position={frame.place(box)}>
+      <SpatialSurface
+        size={[box.width * px(1), box.height * px(1)]}
+        tone="surface"
+        finish="none"
+        relief="flat"
+        depth={0}
+        band={0}
+        border={0}
+        radius={tokens.radius.sm}
+        animate={false}
+        focus={state.focused}
+        handlers={pointerHandlers}
+        hitPadding={0}
+        material={material}
+      />
+    </group>
+  );
+}
+
+function Said({ id, name }: { id: string; name: string }) {
+  useSpatialNote(id, "text", name);
+  return null;
+}
+
+type StepProps = {
+  id: string;
+  index: number;
+  title: string;
+  description?: string;
+  step: number;
+  place: StepperStep;
+  row: boolean;
+  heights: { title: { width: number; height: number }; description: number };
+  done: string;
+  onStepChange?: (step: number) => void;
+  material?: GoozzSpatialMaterial;
+};
+
+function Step({ id, index, title, description, step, place, row, heights, done, onStepChange, material }: StepProps) {
+  const frame = useSpatialFrame();
+  const { tokens, px, colors } = useGoozzSpatialTheme(material);
+  const [pointer, setPointer] = React.useState({ hovered: false, pressed: false });
+  const state = stepState(index, step);
+  // The list item on the mirror, which says which step is the current one (aria-current="step").
+  const group = useSpatialGroup(id, title, "listitem", false, state === "current" ? "step" : undefined);
+  if (!frame) return null;
+  const name = stepName(title, state === "done" ? done : null, description);
+  const { marker, text, line } = place;
+  const at = frame.place(marker, 2);
+  const align = row ? "center" : "left";
+  const titleY = text.y + heights.title.height / 2;
+  const underline = { x: row ? text.x - heights.title.width / 2 : text.x, y: titleY + tokens.font.sizeMd / 2 + STEPPER.underline, width: heights.title.width, height: 1 };
+  return (
+    <SpatialGroupContext.Provider value={group}>
+      {line && <Line box={line} color={state === "done" ? colors.success : colors.outlineSoft} />}
+      {state === "done" && onStepChange ? (
+        <Back id={`${id}-back`} name={name} box={place.box} onPress={() => onStepChange(index)} onState={setPointer} material={material} />
+      ) : (
+        <Said id={`${id}-said`} name={name} />
+      )}
+      <group position={at}>
+        <SpatialScaleGroup to={pointer.pressed ? STEPPER.pressed : 1} durationMs={tokens.motion.fast} ease={tokens.motion.easeBounce}>
+          <SpatialSurface size={[marker.width * px(1), marker.height * px(1)]} shape="circle" tone={TONE[state]} finish="plain" relief="flat" sheen={false} depth={0} band={0} border={tokens.border.thin} animate={false} material={material}>
+            {state === "done" ? (
+              <SpatialGlyph glyph="check" size={16} material={material} />
+            ) : (
+              <SpatialText variant="small" tone={state === "next" ? "muted" : "auto"} align="center" box={{ x: marker.width / 2, y: marker.height / 2 }} material={material}>
+                {String(index + 1)}
+              </SpatialText>
+            )}
+          </SpatialSurface>
+        </SpatialScaleGroup>
+      </group>
+      <SpatialText variant="label" tone={state === "next" ? "muted" : "auto"} align={align} maxWidth={text.width} box={{ x: text.x, y: titleY }} lift={1} material={material}>
+        {title}
+      </SpatialText>
+      {description && (
+        <SpatialText variant="small" tone="muted" align={align} maxWidth={text.width} box={{ x: text.x, y: text.y + heights.title.height + STEPPER.textGap + heights.description / 2 }} lift={1} material={material}>
+          {description}
+        </SpatialText>
+      )}
+      {pointer.hovered && <Line box={underline} color={colors.text} />}
+    </SpatialGroupContext.Provider>
+  );
+}
+
+/** Where you are in a task of several steps. In a narrow place the steps stand under each other. */
+function SpatialStepper({ id, label, steps, step, onStepChange, labels, width: metres = 2, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, material }: SpatialStepperProps) {
+  const autoId = React.useId();
+  const listId = id ?? `spatial-stepper-${autoId}`;
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const group = useSpatialGroup(listId, label, "list");
+  const width = box?.width ?? metres / px(1);
+  const heights: StepProps["heights"][] = [];
+  const layout = stepperLayout(
+    width,
+    steps.length,
+    { column: tokens.space["1"], side: tokens.space["2"], row: tokens.space["3"], below: tokens.space["5"] },
+    (i, textWidth) => {
+      const title = measure(steps[i].title, "label", textWidth);
+      const description = steps[i].description ? measure(steps[i].description!, "small", textWidth).height : 0;
+      heights[i] = { title, description };
+      return { title: title.height, description };
+    },
+  );
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale} name={listId} userData={{ spatialLabel: label }}>
+      <SpatialSurface size={[width * px(1), layout.height * px(1)]} tone="surface" finish="none" relief="flat" depth={0} band={0} border={0} radius={0} animate={false} material={material}>
+        <SpatialGroupContext.Provider value={group}>
+          {steps.map((s, i) => (
+            <Step
+              // A new layout is a new step: a line's plane and a hit box are cut for their size.
+              key={`${i}-${layout.row}`}
+              id={`${listId}-${i}`}
+              index={i}
+              title={s.title}
+              description={s.description}
+              step={step}
+              place={layout.steps[i]}
+              row={layout.row}
+              heights={heights[i]}
+              done={labels?.done ?? STEPPER_DONE}
+              onStepChange={onStepChange}
+              material={material}
+            />
+          ))}
+        </SpatialGroupContext.Provider>
+      </SpatialSurface>
+    </group>
+  );
+}
+
+export { SpatialStepper };
 ```
 
 ## Spatial Display Text

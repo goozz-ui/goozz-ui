@@ -42,7 +42,8 @@ import { SpatialProvider, SpatialDataTable } from "@goozz-ui/ui/spatial"
 | columns | `SpatialDataTableColumn<T>[]` | `required` | One per column: `id`, `title`, `accessor` (the words of the cell), `width`, `align: "end"` (.is-num), `sortable` (default true), `hideable` (default true), `skeleton` (the loading bar's width). |
 | data / getRowId | `T[] / (row: T) => string` | `index` | Plain rows. The id identifies a row for the selection. |
 | facets | `{ column, title, options? }[]` | `[]` | One faceted filter per fixed-value column. The options default to the column's own values, counted over what the other filters leave. |
-| searchPlaceholder | `string` | `"Search…"` | The search field's placeholder. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does. |
+| labels | `Partial<DataTableLabels>` | – | Every word of the table, seen or read out: the same labels as the 2D Data Table takes. Pass the ones to change. |
+| searchPlaceholder | `string` | `"Search…"` | The search field's placeholder, as `labels.searchPlaceholder`. The search keeps the rows whose words hold the query whole, as the 2D one's includesString does. |
 | bulkActions / enableSelection | `{ label, glyph, onPress(rows) }[] / boolean` | – | The bulk actions of the selection bar; giving any turns selection on, with the select-all and per-row checkboxes. |
 | onRowPress | `(row: T) => void` | – | Opens the row: the rows become controls named by their cells, with the kit's ring inside the row the keyboard is on. |
 | defaultSorting | `{ id, desc } \| null` | `null` | The column that sorts when the table arrives. Pressing a sortable head cycles ascending → descending → off. |
@@ -143,6 +144,7 @@ export default function SpatialDataTableDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "@/components/ui/data-table-core";
 import { cssColor, cssColorString, cssOuterShadows } from "../css";
 import { paintFacetFace, paintPopItemHover, paintSelectBar, paintStateBox, type FacetSkin } from "../data-table-paint";
 import {
@@ -460,6 +462,9 @@ function Chip({ box, words, material }: { box: SpatialBox; words: string; materi
   );
 }
 
+/** The words of the table, for its parts. */
+const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
+
 /** What a head cell of the strip is given: its box, its column, and the way its sort stands. */
 type HeadCell<T> = {
   box: SpatialBox;
@@ -492,6 +497,7 @@ function HeadStrip<T>({
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, colors, px, read } = useGoozzSpatialTheme(material);
   if (!frame) return null;
   const glass = colors.isGlass;
@@ -514,7 +520,7 @@ function HeadStrip<T>({
       {selectCol > 0 && (
         // .gz-table__head: padding 0 var(--gz-space-3): the checkbox stands a padding in from where the column starts.
         <group position={frame.place({ x: inset + pad, y: at + (TABLE.headHeight - TABLE.checkbox) / 2, width: TABLE.checkbox, height: TABLE.checkbox })}>
-          <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select all rows on this page" checked={allOn} onCheckedChange={onAll} material={material} />
+          <SpatialCheckbox side={px(1) * TABLE.checkbox} label={L.selectPage} checked={allOn} onCheckedChange={onAll} material={material} />
         </group>
       )}
       {cells.map((cell) =>
@@ -530,7 +536,7 @@ function HeadStrip<T>({
             {cell.column.title}
           </SpatialText>
         ) : (
-          <SpatialTableSortButton key={cell.column.id} box={{ ...cell.box, x: cell.box.x + inset }} title={cell.column.title} direction={cell.direction} align={cell.column.align} onToggle={cell.onToggle} material={material} />
+          <SpatialTableSortButton key={cell.column.id} box={{ ...cell.box, x: cell.box.x + inset }} title={cell.column.title} direction={cell.direction} align={cell.column.align} sortBy={L.sortBy} onToggle={cell.onToggle} material={material} />
         ),
       )}
     </group>
@@ -601,6 +607,7 @@ function RowFace({
   read: (name: string) => string | undefined;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { px } = useGoozzSpatialTheme(material);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
@@ -633,7 +640,7 @@ function RowFace({
         {checkboxAt && checkbox && (
           <group position={checkboxAt}>
             {/* .gz-table--data .gz-checkbox: 24px square (svg 15px, the checkbox's own rule gives it). */}
-            <SpatialCheckbox side={px(1) * TABLE.checkbox} label="Select row" checked={checked} onCheckedChange={onCheck} material={material} />
+            <SpatialCheckbox side={px(1) * TABLE.checkbox} label={L.selectRow} checked={checked} onCheckedChange={onCheck} material={material} />
           </group>
         )}
       </SpatialSurface>
@@ -728,6 +735,7 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, read } = useGoozzSpatialTheme(material);
   const [finding, setFinding] = React.useState("");
   const measure = useSpatialMeasure();
@@ -747,8 +755,8 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
       {field && (
         <SpatialInput
           box={{ x: 0, y: 0, width: frame.width, height: DT.popSearchHeight }}
-          label={`Find ${title}`}
-          placeholder={`Find ${title.toLowerCase()}…`}
+          label={L.find(title)}
+          placeholder={`${L.find(title)}…`}
           value={finding}
           onValueChange={setFinding}
           material={material}
@@ -762,8 +770,8 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
         </SpatialScroller>
       ) : (
         // "No match.": <p class="m-0 px-2 py-3"> in the list's place, its words 12px under where the list began.
-        <SpatialText variant="small" tone="muted" box={{ x: tokens.space["2"], y: cursor + tokens.space["3"] + measure("No match.", "small").height / 2 }}>
-          No match.
+        <SpatialText variant="small" tone="muted" box={{ x: tokens.space["2"], y: cursor + tokens.space["3"] + measure(L.noMatch, "small").height / 2 }}>
+          {L.noMatch}
         </SpatialText>
       )}
       {chosen.length > 0 && (
@@ -771,7 +779,7 @@ function FacetBoard({ title, options, counts, chosen, onToggle, onClear, materia
           <group position={frame.place({ x: 0, y: footAt, width: frame.width, height: DT.popFootBorder })}>
             <SpatialPaint size={{ width: frame.width, height: DT.popFootBorder }} paint={footRule(frame.width, read)} />
           </group>
-          <TextAction box={{ x: 0, y: footAt + DT.popFootBorder + tokens.space["2"], width: frame.width, height: tokens.size.controlSm }} words="Clear filter" onPress={onClear} material={material} />
+          <TextAction box={{ x: 0, y: footAt + DT.popFootBorder + tokens.space["2"], width: frame.width, height: tokens.size.controlSm }} words={L.clearFilter} onPress={onClear} material={material} />
         </group>
       )}
     </group>
@@ -880,6 +888,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
   material?: GoozzSpatialMaterial;
 }) {
   const frame = useSpatialFrame();
+  const L = React.useContext(LabelsContext);
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   if (!frame || !box) return null;
@@ -890,7 +899,7 @@ function SelectBar({ box, count, actions, onClear, material }: {
   );
   // .gz-dt__select-bar: animation: gz-rise var(--gz-motion-base) var(--gz-motion-ease-out).
   const pose = useSpatialPose(useKitAnimation(DT_ANIMATION.selectBar), count, true);
-  const words = measure(`${count} selected`, "small");
+  const words = measure(L.selected(count), "small");
   const actionsAt = tokens.space["4"] + words.width + tokens.space["3"];
   // The bar's own line: inside its 2px of padding above and its 2px rule below, its pieces centred (.gz-dt__select-bar: align-items center).
   const line = box.height - DT.selectBarPadTop - DT.selectBarBorder;
@@ -902,15 +911,15 @@ function SelectBar({ box, count, actions, onClear, material }: {
     <SpatialPoseGroup pose={pose}>
       <group position={frame.place(box)}>
         <SpatialSurface size={[box.width * px(1), box.height * px(1)]} material={material} relief="flat" finish="none" border={0} band={0} depth={0} radius={0} animate={false} paint={paint} hitPadding={0}>
-          <SpatialText variant="small" box={{ x: tokens.space["4"], y: DT.selectBarPadTop + line / 2 }}>{`${count} selected`}</SpatialText>
+          <SpatialText variant="small" box={{ x: tokens.space["4"], y: DT.selectBarPadTop + line / 2 }}>{L.selected(count)}</SpatialText>
           {actions.map((action, index) => (
             <SpatialTooltip key={action.label} content={action.label}>
               {/* .gz-dt__row-actions: the icon actions on 4px of gap between them (.gz-button gap-1). */}
               <GlyphAction box={{ x: actionsAt + index * (DT.iconButton + 4), y: inLine(DT.iconButton), width: DT.iconButton, height: DT.iconButton }} label={action.label} glyph={action.glyph} onPress={action.onPress} material={material} />
             </SpatialTooltip>
           ))}
-          <SpatialTooltip content="Clear selection">
-            <GlyphAction box={{ x: box.width - tokens.space["2"] - DT.iconButton, y: clearTop, width: DT.iconButton, height: DT.iconButton }} label="Clear selection" glyph="close" onPress={onClear} material={material} />
+          <SpatialTooltip content={L.clearSelection}>
+            <GlyphAction box={{ x: box.width - tokens.space["2"] - DT.iconButton, y: clearTop, width: DT.iconButton, height: DT.iconButton }} label={L.clearSelection} glyph="close" onPress={onClear} material={material} />
           </SpatialTooltip>
         </SpatialSurface>
       </group>
@@ -929,7 +938,9 @@ export type SpatialDataTableProps<T> = {
   getRowId?: (row: T) => string;
   /** One faceted filter per fixed-value column, with counts, as the 2D one builds them. */
   facets?: SpatialDataTableFacet[];
-  /** The search field's placeholder. Default "Search…". */
+  /** The table's own words, seen and read out, the same as the 2D table's. Pass the ones to change. */
+  labels?: Partial<DataTableLabels>;
+  /** The search field's placeholder: `labels.searchPlaceholder`. */
   searchPlaceholder?: string;
   /** The bulk actions of the selection bar; giving any turns selection on. */
   bulkActions?: SpatialDataTableAction<T>[];
@@ -943,6 +954,7 @@ export type SpatialDataTableProps<T> = {
   pageSizes?: readonly number[];
   /** "loading" draws bars at the real cell sizes; "error" shows the error inside the frame, with its Retry. */
   status?: "ready" | "loading" | "error";
+  /** What an error says: `labels.error`. */
   errorText?: string;
   onRetry?: () => void;
   /** Replaces the default empty message. */
@@ -972,14 +984,15 @@ function SpatialDataTable<T>({
   data,
   getRowId,
   facets = [],
-  searchPlaceholder = "Search…",
+  labels,
+  searchPlaceholder,
   bulkActions,
   enableSelection,
   onRowPress,
   defaultSorting = null,
   pageSizes = DT.pageSizes,
   status = "ready",
-  errorText = "Couldn’t load this list.",
+  errorText,
   onRetry,
   emptyText,
   bodyHeight = DT.bodyHeight,
@@ -989,6 +1002,7 @@ function SpatialDataTable<T>({
   rotation = [0, 0, 0],
   scale = 1,
 }: SpatialDataTableProps<T>) {
+  const L = { ...DEFAULT_DATA_TABLE_LABELS, ...(searchPlaceholder !== undefined && { searchPlaceholder }), ...(errorText !== undefined && { error: errorText }), ...labels };
   const dtId = `spatial-data-table-${React.useId()}`;
   const spatial = useOptionalSpatialContext();
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
@@ -1002,8 +1016,8 @@ function SpatialDataTable<T>({
   // The error is a live message on the mirror, as the 2D role="alert" is.
   React.useEffect(() => {
     if (status !== "error") return;
-    spatial?.announce(errorText);
-  }, [status, errorText, spatial]);
+    spatial?.announce(L.error);
+  }, [status, L.error, spatial]);
 
   // ---- what the table holds
 
@@ -1115,19 +1129,19 @@ function SpatialDataTable<T>({
   const searchBox: SpatialBox = { x: 0, y: toolbarY + toolbarTop(DT.searchFieldHeight), width: DT.searchWidth, height: DT.searchFieldHeight };
   let cursor = DT.searchWidth + TOOLBAR_GAP;
   const facetPieces = facets.map((facet, index) => {
-    const chips = facetChips(filters.get(facet.column) ?? []);
+    const chips = facetChips(filters.get(facet.column) ?? [], L.selected);
     const facetWidth =
       DT.facetPadX * 2 + DT.facetGlyph + DT.facetGap + measure(facet.title, "small").width + (chips.length ? DT.facetValuesBorder + DT.facetValuesPad + chipRowWidth(chips, measure) : 0);
     const box: SpatialBox = { x: cursor, y: toolbarY + toolbarTop(DT.facetHeight), width: facetWidth, height: DT.facetHeight };
     cursor += facetWidth + TOOLBAR_GAP;
     return { facet, index, chips, active: chips.length > 0, box };
   });
-  const resetWords = "Reset";
+  const resetWords = L.reset;
   // .gz-button--sm: 36px, and lift-sm + 3px under it; its padding 0 var(--gz-space-3).
   const resetBox: SpatialBox | null = isFiltered
     ? { x: cursor, y: toolbarY + toolbarTop(tokens.size.controlSm, lines.smallButtonMargin), width: 2 * tokens.space["3"] + measure(resetWords, "small").width, height: tokens.size.controlSm }
     : null;
-  const totalWords = `${sorted.length} ${sorted.length === 1 ? "row" : "rows"}`;
+  const totalWords = L.rows(sorted.length);
   // .gz-button--icon.gz-button--sm: 44px square, .gz-dt__action's 4px under it; the toolbar's line is its margin box.
   const columnsBox: SpatialBox = { x: width - DT.iconButton, y: toolbarY + toolbarTop(DT.iconButton, DT.actionMargin), width: DT.iconButton, height: DT.iconButton };
   const totalAt = { x: columnsBox.x - TOOLBAR_GAP - measure(totalWords, "small").width, y: toolbarY + toolbarHeight / 2 };
@@ -1199,10 +1213,10 @@ function SpatialDataTable<T>({
   // margin box (38px and 4px under it) is centred too.
   const pagerY = lines.pagerTop;
   const range = pagerRange(pageAt, pageSize, sorted.length);
-  const rangeWords = `${range.from}–${range.to} of ${sorted.length}`;
+  const rangeWords = L.range(range.from, range.to, sorted.length);
   const canPrevious = pageAt > 0;
   const canNext = pageAt < pages - 1;
-  const pageWords = `Page ${pageAt + 1} of ${pages}`;
+  const pageWords = L.page(pageAt + 1, pages);
   let right = width;
   const lastBox: SpatialBox = { x: right - DT.iconButton, y: pagerY, width: DT.iconButton, height: DT.iconButton };
   const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
@@ -1213,16 +1227,17 @@ function SpatialDataTable<T>({
   right -= measure(pageWords, "small").width + gap;
   const sizeBox: SpatialBox = { x: right - DT.sizeTriggerWidth, y: pagerY + lines.pager.top(DT.sizeTriggerHeight, DT.actionMargin), width: DT.sizeTriggerWidth, height: DT.sizeTriggerHeight };
   right -= DT.sizeTriggerWidth + gap;
-  const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
+  const rowsWordsAt = { x: right - measure(L.rowsPerPage, "small").width, y: pagerY + pagerHeight / 2 };
 
   return (
+    <LabelsContext.Provider value={L}>
     <group ref={ref} position={position} rotation={rotation} scale={scale} name={dtId} userData={{ spatialLabel: label }}>
       <SpatialSurfaceFrameContext.Provider value={frame}>
         {/* .gz-dt__toolbar: the search, the facets, the Reset of a filtered table, the count, "Columns". */}
         <SpatialInput
           box={searchBox}
-          label={`Search ${label}`}
-          placeholder={searchPlaceholder}
+          label={L.search(label)}
+          placeholder={L.searchPlaceholder}
           value={query}
           onValueChange={ask}
           inset={{ left: DT.searchPadLeft }}
@@ -1251,11 +1266,11 @@ function SpatialDataTable<T>({
         <SpatialText variant="small" tone="muted" box={totalAt}>
           {totalWords}
         </SpatialText>
-        <SpatialDropdownMenu label="Columns">
-          <SpatialTooltip content="Choose columns">
-            <GlyphAction box={columnsBox} label="Choose columns" glyph="columns" variant="outline" material={material} />
+        <SpatialDropdownMenu label={L.columns}>
+          <SpatialTooltip content={L.chooseColumns}>
+            <GlyphAction box={columnsBox} label={L.chooseColumns} glyph="columns" variant="outline" material={material} />
           </SpatialTooltip>
-          <SpatialMenuLabel label="Columns" />
+          <SpatialMenuLabel label={L.columns} />
           <SpatialMenuSeparator />
           {columns
             .filter((column) => column.hideable !== false)
@@ -1287,15 +1302,15 @@ function SpatialDataTable<T>({
                 <SpatialScroller box={windowBox} scrollable={false}>
                   <StateBox
                     box={stateBox}
-                    words={status === "error" ? errorText : (emptyText ?? (isFiltered ? "Nothing matches these filters." : "Nothing here yet."))}
+                    words={status === "error" ? L.error : (emptyText ?? (isFiltered ? L.noResults : L.empty))}
                     error={status === "error"}
                     action={
                       status === "error"
                         ? onRetry
-                          ? { label: "Retry", glyph: "refresh", onPress: onRetry }
+                          ? { label: L.retry, glyph: "refresh", onPress: onRetry }
                           : undefined
                         : isFiltered
-                          ? { label: "Reset filters", glyph: "refresh", onPress: reset }
+                          ? { label: L.resetFilters, glyph: "refresh", onPress: reset }
                           : undefined
                     }
                     material={material}
@@ -1353,9 +1368,9 @@ function SpatialDataTable<T>({
           {rangeWords}
         </SpatialText>
         <SpatialText variant="small" tone="muted" box={rowsWordsAt}>
-          Rows per page
+          {L.rowsPerPage}
         </SpatialText>
-        <SpatialSelect label="Rows per page" box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
+        <SpatialSelect label={L.rowsPerPage} box={sizeBox} value={String(pageSize)} onValueChange={(value) => { setPageSize(Number(value)); setPage(0); }} material={material}>
           {pageSizes.map((size) => (
             <SpatialSelectItem key={size} value={String(size)} label={String(size)} material={material} />
           ))}
@@ -1363,20 +1378,21 @@ function SpatialDataTable<T>({
         <SpatialText variant="small" tone="muted" box={pageAt2}>
           {pageWords}
         </SpatialText>
-        <SpatialTooltip content="First page">
-          <GlyphAction box={firstBox} label="First page" glyph="chevrons" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(0)} material={material} />
+        <SpatialTooltip content={L.firstPage}>
+          <GlyphAction box={firstBox} label={L.firstPage} glyph="chevrons" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(0)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Previous page">
-          <GlyphAction box={prevBox} label="Previous page" glyph="chevron" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(pageAt - 1)} material={material} />
+        <SpatialTooltip content={L.previousPage}>
+          <GlyphAction box={prevBox} label={L.previousPage} glyph="chevron" rotation={180} variant="outline" disabled={!canPrevious} onPress={() => setPage(pageAt - 1)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Next page">
-          <GlyphAction box={nextBox} label="Next page" glyph="chevron" variant="outline" disabled={!canNext} onPress={() => setPage(pageAt + 1)} material={material} />
+        <SpatialTooltip content={L.nextPage}>
+          <GlyphAction box={nextBox} label={L.nextPage} glyph="chevron" variant="outline" disabled={!canNext} onPress={() => setPage(pageAt + 1)} material={material} />
         </SpatialTooltip>
-        <SpatialTooltip content="Last page">
-          <GlyphAction box={lastBox} label="Last page" glyph="chevrons" variant="outline" disabled={!canNext} onPress={() => setPage(pages - 1)} material={material} />
+        <SpatialTooltip content={L.lastPage}>
+          <GlyphAction box={lastBox} label={L.lastPage} glyph="chevrons" variant="outline" disabled={!canNext} onPress={() => setPage(pages - 1)} material={material} />
         </SpatialTooltip>
       </SpatialSurfaceFrameContext.Provider>
     </group>
+    </LabelsContext.Provider>
   );
 }
 

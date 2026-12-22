@@ -1,0 +1,1 @@
+function e(e,t,n=1/0){let r=[...e],i=new Set(e.map(e=>e.toLowerCase()));for(let e of t.split(/[,\n]/).map(e=>e.trim()))!e||i.has(e.toLowerCase())||r.length>=n||(i.add(e.toLowerCase()),r.push(e));return r}export{e as t};

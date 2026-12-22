@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button"
 |---|---|---|---|
 | variant | `"default" \| "primary" \| "secondary" \| "success" \| "reward" \| "outline" \| "ghost" \| "destructive"` | `"default"` | Face and wall colours, from the active palette. `primary` is the same face as `default`. |
 | size | `"default" \| "md" \| "sm" \| "lg" \| "icon" \| "icon-sm"` | `"default"` | Every size keeps a 44 px touch target or more. `md` is the same as `default`. |
-| pending | `boolean` | `false` | Spinner, aria-busy, disabled while true. |
+| pending | `boolean` | `false` | Spinner in place of the label, aria-busy, disabled while true. The width does not change. |
 | error | `boolean \| string` | `false` | Danger ring; a string is the tooltip. |
 | sound | `boolean` | `true` | Press cue inside the sound provider. |
 | asChild | `boolean` | `false` | Render the child element (for example a link) with button styling. |
@@ -81,7 +81,7 @@ const buttonVariants = cva("gz-button", {
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
-    /** Shows a spinner and blocks clicks while true. */
+    /** Shows a spinner in place of the label and blocks clicks while true. The button keeps its width, whatever the label says meanwhile. */
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
@@ -111,6 +111,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       if (document.activeElement === document.body) node.current?.focus({ preventScroll: true });
     }
   }, [busy]);
+  // read while the old label is still on the page: a label that changes with `pending` would move what stands beside it
+  const width = React.useMemo(() => (busy && node.current ? getComputedStyle(node.current).width : undefined), [busy]);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
@@ -132,6 +134,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       onKeyDown={handleKeyDown}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
+      style={width ? { ...props.style, width } : props.style}
       {...(asChild && blocked && {
         "aria-disabled": true,
         tabIndex: -1,
