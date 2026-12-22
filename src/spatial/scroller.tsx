@@ -280,6 +280,8 @@ function cutToWindow(window: SpatialWindow, content: THREE.Object3D): Reach {
 const NDC = new THREE.Vector2();
 const RAY = new THREE.Raycaster();
 const PLANE = new THREE.Plane();
+/** How far a raised piece may stand past the edge of its window, in design px: its wall, its band and what perspective adds. */
+const SPILL = 10;
 const NORMAL = new THREE.Vector3();
 const WORLD = new THREE.Vector3();
 const CHAIN = new THREE.Matrix4();
@@ -686,6 +688,11 @@ function SpatialScroller({
     CUT.right.set(e[0], e[1], e[2]);
     CUT.up.set(e[4], e[5], e[6]);
     CUT.centre.set(e[12], e[13], e[14]);
+    // Room for the raised edge of a piece that ends where the window does; none on a side the content scrolls past.
+    const lead = at <= 0.5 ? SPILL * unit : 0;
+    const trail = !scrollable || at >= content - view - 0.5 ? SPILL * unit : 0;
+    const beside = SPILL * unit;
+    const spill = alongX ? { left: lead, right: trail, top: beside, bottom: beside } : { left: beside, right: beside, top: lead, bottom: trail };
     // A plane keeps what stands on the side its normal points to, the window's own side.
     if ((camera as THREE.OrthographicCamera).isOrthographicCamera) {
       // Seen without perspective, an edge is a line wherever the viewer stands: the planes are the edge itself, moved out.
@@ -693,10 +700,10 @@ function SpatialScroller({
       const ky = CUT.up.length();
       const right = CUT.right.dot(CUT.centre);
       const up = CUT.up.dot(CUT.centre);
-      plane(window.own[0], CUT.right, window.halfWidth * kx - right);
-      plane(window.own[1], CUT.flip.copy(CUT.right).negate(), window.halfWidth * kx + right);
-      plane(window.own[2], CUT.up, window.halfHeight * ky - up);
-      plane(window.own[3], CUT.flip.copy(CUT.up).negate(), window.halfHeight * ky + up);
+      plane(window.own[0], CUT.right, (window.halfWidth + spill.left) * kx - right);
+      plane(window.own[1], CUT.flip.copy(CUT.right).negate(), (window.halfWidth + spill.right) * kx + right);
+      plane(window.own[2], CUT.up, (window.halfHeight + spill.bottom) * ky - up);
+      plane(window.own[3], CUT.flip.copy(CUT.up).negate(), (window.halfHeight + spill.top) * ky + up);
     } else {
       // Seen in perspective, the window cuts what it shows where its edge is seen from: each plane runs from the
       // eye through an edge, so that a row standing off the face does not show past the edge. In a headset the
@@ -710,10 +717,10 @@ function SpatialScroller({
       } else {
         CUT.eye.setFromMatrixPosition(camera.matrixWorld);
       }
-      edge(window.own[0], CUT.right, CUT.up, window.halfWidth);
-      edge(window.own[1], CUT.right, CUT.up, -window.halfWidth);
-      edge(window.own[2], CUT.up, CUT.right, window.halfHeight);
-      edge(window.own[3], CUT.up, CUT.right, -window.halfHeight);
+      edge(window.own[0], CUT.right, CUT.up, window.halfWidth + spill.right);
+      edge(window.own[1], CUT.right, CUT.up, -window.halfWidth - spill.left);
+      edge(window.own[2], CUT.up, CUT.right, window.halfHeight + spill.top);
+      edge(window.own[3], CUT.up, CUT.right, -window.halfHeight - spill.bottom);
     }
 
     // How far the content goes, to half a design px: what the frame laid out. What a list says of the rows it

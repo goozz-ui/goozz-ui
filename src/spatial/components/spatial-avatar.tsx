@@ -8,12 +8,11 @@ import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { cssColorText } from "../css";
-import { drawRoundedRect } from "../paint";
 import { SpatialCast } from "../cast";
 import { SpatialImage } from "../image";
 import { AVATAR, AVATAR_FALLBACK, AVATAR_GLASS, AVATAR_HOVER, AVATAR_SIZE_RULE, type AvatarSize } from "../avatar-state";
 import { paintBackground } from "../gradient";
-import { SpatialInkContext, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialInkContext, SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
@@ -56,7 +55,6 @@ function SpatialAvatar({
   lift = 0,
 }: SpatialAvatarProps) {
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
-  const frame = useSpatialFrame();
   const each = px(1);
   const glass = colors.isGlass;
   // .gz-avatar: border var(--gz-border-thick) solid var(--gz-outline); the small one a thin one.
@@ -91,18 +89,14 @@ function SpatialAvatar({
       // .gz-avatar { overflow: hidden }: the gem is cut to the round padding box, as the 2D one is.
       const wide = (width - 2 * border) * k;
       const tall = (height - 2 * border) * k;
-      ctx.save();
-      drawRoundedRect(ctx, border * k, border * k, wide, tall, (Math.min(width, height) - 2 * border) / 2 * k);
-      ctx.clip();
-      paintBackground(ctx, AVATAR_FALLBACK.background, read, { x: border * k, y: border * k, w: wide, h: tall }, k);
-      ctx.restore();
+      paintBackground(ctx, AVATAR_FALLBACK.background, read, { x: border * k, y: border * k, w: wide, h: tall }, k, Math.min(wide, tall) / 2);
     },
     [border, width, height, read],
   );
 
   const initials = (
     <SpatialInkContext.Provider value={cssColorText(AVATAR_FALLBACK.ink, read)}>
-      <SpatialText variant={AVATAR_SIZE_RULE[size].initials} box={{ x: border, y: border, width: inner, height: height - 2 * border }}>
+      <SpatialText variant={AVATAR_SIZE_RULE[size].initials} align="center" box={{ x: border, y: border, width: inner, height: height - 2 * border }}>
         {fallback}
       </SpatialText>
     </SpatialInkContext.Provider>
@@ -138,14 +132,8 @@ function SpatialAvatar({
             onPointerOut: () => setHovered(false),
           }}
         >
-          {frame &&
-            (src ? (
-              <group position={frame.place({ x: border, y: border, width: inner, height: height - 2 * border })}>
-                <SpatialImage src={src} fit="cover" size={{ width: inner, height: height - 2 * border }} radius={inner / 2} fallback={initials} />
-              </group>
-            ) : (
-              initials
-            ))}
+          {/* The picture stands on the disc's own centre, so it needs no frame around the avatar. */}
+          {src ? <SpatialImage src={src} fit="cover" size={{ width: inner, height: height - 2 * border }} radius={inner / 2} fallback={initials} /> : initials}
         </SpatialSurface>
       </group>
     </group>

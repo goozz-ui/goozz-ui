@@ -115,10 +115,10 @@ test("the rule frames the stage StageLens keeps, and the demos frame with it", (
   assert.equal(STAGE_FOV, 38);
   // The console's wall: its centre is where a board stands.
   const stage = source("../src/docs/spatial/demo-stage.tsx");
-  assert.ok(stage.includes("<mesh position={[0, 0.25, -0.06]} receiveShadow castShadow>"), "the console's wall is where the rule puts a board");
-  // Its top, and the desk's, are the console's own numbers: 0.92 m of wall from the desk's top, 0.92 m up from its centre.
-  assert.ok(stage.includes("<boxGeometry args={[2.15, 0.92, 0.14]} />") && stage.includes("<boxGeometry args={[2.4, 0.1, 0.72]} />") && stage.includes("<mesh position={[0, -0.26, 0.04]} receiveShadow>"), "the console is the wall and the desk the rule reads");
-  assert.ok(Math.abs(STAGE_WALL_TOP - (STAGE_WALL[1] + 0.92 / 2)) < 1e-12 && Math.abs(STAGE_DESK_TOP - (-0.26 + 0.1 / 2)) < 1e-12, "the wall ends 0.46 m above its centre, the desk's top is 0.05 m above its own");
+  assert.ok(stage.includes("<planeGeometry args={[12, 6]} />") && stage.includes("<shadowMaterial"), "the wall is the page itself, wider than any view, and only takes shadows");
+  // The counter's top, half its height over its centre, stays under the line the rule keeps the boards above.
+  assert.ok(stage.includes("<mesh position={[0, -1.81, 0.34]}") && stage.includes("<boxGeometry args={[12, 3, 0.7]} />") && -1.81 + 3 / 2 <= STAGE_DESK_TOP, "the counter hides nothing the rule places");
+  assert.ok(Math.abs(STAGE_WALL_TOP - (STAGE_WALL[1] + 0.92 / 2)) < 1e-12, "the band a demo shows its pieces in ends 0.46 m above its centre");
 });
 
 test("the camera of loose pieces shows the wall from the desk's line to its top, and no page beyond the wall", () => {

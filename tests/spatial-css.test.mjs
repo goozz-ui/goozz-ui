@@ -18,6 +18,7 @@ import {
   cssReadFrom,
   cssShadows,
   cssTextShadows,
+  readCssVar,
   cssTextStroke,
   withContainer,
   withScheme,
@@ -428,4 +429,20 @@ test("scene lighting reads both gradients with each preset", async () => {
     const read = withVars(theme, sceneLightVars(preset));
     assert.equal(cssBackground(plastic.declaration(".gz-light-rig", "background"), read)?.length, 2);
   }
+});
+
+test("a hex colour with an alpha, as a production build minifies one, reads as the rgb() the rule wrote", () => {
+  const style = { getPropertyValue: () => " inset 0 2px 3px #0000002e, inset 0 -1px 0 #fff0, 0 0 0 #3b2618 " };
+  assert.equal(readCssVar(style, "--gz-shadow-well"), "inset 0 2px 3px rgb(0 0 0 / 0.18), inset 0 -1px 0 rgb(255 255 255 / 0), 0 0 0 #3b2618");
+});
+
+test("a background inside a rounded border is cut to the border's inner corners before it is filled", () => {
+  const calls = [];
+  const ctx = new Proxy({}, { get: (_, name) => (...args) => calls.push([name, ...args]), set: () => true });
+  paintBackground(ctx, "#fff", () => undefined, { x: 3, y: 3, w: 40, h: 20 }, 1, 9);
+  const at = (name) => calls.findIndex(([called]) => called === name);
+  assert.ok(at("clip") >= 0 && at("clip") < at("fillRect"), "clipped, then filled");
+  calls.length = 0;
+  paintBackground(ctx, "#fff", () => undefined, { x: 3, y: 3, w: 40, h: 20 });
+  assert.equal(at("clip"), -1, "a square box is not clipped");
 });

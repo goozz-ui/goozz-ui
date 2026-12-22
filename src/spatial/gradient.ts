@@ -4,7 +4,7 @@
 // radial one as a circle or an ellipse about its centre, a conic one round its centre, each repeating when its
 // rule says so, and a background layer by layer, the last of the rule first, so the first lies on top.
 import { cssBackground, cssGradient, type CssGradient, type CssLayer, type CssPlace, type CssRead, type CssStop } from "./css";
-import { createCanvas } from "./paint";
+import { createCanvas, drawRoundedRect } from "./paint";
 import { premultipliedStops } from "./shadows";
 
 /** A box in canvas px. */
@@ -284,11 +284,18 @@ function paintLayer(ctx: CanvasRenderingContext2D, layer: CssLayer, box: PaintBo
 /**
  * Fills `box` with the background of a rule, as the rule writes it: its layers from the last to the first, so
  * the first lies on top, as CSS paints them. Throws where the text cannot be read (a custom property nothing
- * defines, a colour the kit's painters do not take): nothing is left out in silence.
+ * defines, a colour the kit's painters do not take): nothing is left out in silence. `radius` (canvas px) rounds
+ * the corners of the box: inside a rounded border, the border's radius less its width.
  */
-export function paintBackground(ctx: CanvasRenderingContext2D, background: string, read: CssRead, box: PaintBox, k = 1): void {
+export function paintBackground(ctx: CanvasRenderingContext2D, background: string, read: CssRead, box: PaintBox, k = 1, radius = 0): void {
   if (!(box.w > 0) || !(box.h > 0)) return;
   const layers = cssBackground(background, read);
   if (!layers) throw new Error(`Goozz Spatial: "${background}" cannot be read as a background`);
+  if (radius > 0) {
+    ctx.save();
+    drawRoundedRect(ctx, box.x, box.y, box.w, box.h, radius);
+    ctx.clip();
+  }
   for (const layer of [...layers].reverse()) paintLayer(ctx, layer, box, k);
+  if (radius > 0) ctx.restore();
 }

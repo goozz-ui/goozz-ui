@@ -333,18 +333,9 @@ function VrRayHint({ target, inSession }: { target: THREE.Vector3; inSession: bo
   );
 }
 
-/** The widest view a demo's camera is framed for; on a narrower stage (a phone in portrait) it backs off along its line. */
-const FRAMED_ASPECT = 1.45;
-
-/** The orbit, with the camera pulled back on a stage narrower than the demo was framed for, so nothing is cut at the sides. */
+/** The orbit from where the demo's camera stands. On a narrow stage StageLens widens the view, so the camera keeps its distance and a board its size. */
 function FramedOrbit({ target, position, minDistance, maxDistance = 4.8, enabled }: { target: [number, number, number]; position: [number, number, number]; minDistance?: number; maxDistance?: number; enabled: boolean }) {
-  const { size } = useThree();
-  const bucket = Math.round((size.width / Math.max(1, size.height)) * 10) / 10;
-  const k = Math.min(2.3, Math.max(1, FRAMED_ASPECT / Math.max(0.2, bucket)) ** 0.85);
-  const framed = React.useMemo(
-    () => [0, 1, 2].map((i) => target[i] + (position[i] - target[i]) * k) as [number, number, number],
-    [k, target[0], target[1], target[2], position[0], position[1], position[2]], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const framed = React.useMemo<[number, number, number]>(() => [...position], [position[0], position[1], position[2]]); // eslint-disable-line react-hooks/exhaustive-deps
   const reach = Math.hypot(framed[0] - target[0], framed[1] - target[1], framed[2] - target[2]);
   return <SpatialOrbitControls target={target} cameraPosition={framed} minDistance={minDistance} maxDistance={Math.max(maxDistance, reach + 0.5)} enabled={enabled} />;
 }
@@ -383,11 +374,15 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
   React.useLayoutEffect(() => {
     const scene = cluster.current;
     if (!table || !scene) return;
-    // The lowest point of the scene, in world space so its tabletop scale is already in it. The lift the group
-    // has from an earlier visit to the tabletop is taken back out.
-    scene.updateWorldMatrix(true, false);
-    const box = new THREE.Box3().setFromObject(scene);
-    const base = box.min.y - scene.position.y;
+    // The lowest point of the scene as the placement rig around it sees it, so its tabletop scale is already in it.
+    // The lift the group has from an earlier visit to the tabletop is taken back out.
+    scene.updateWorldMatrix(true, true);
+    // The room is left out: it stays behind when the scene is set down.
+    const box = new THREE.Box3();
+    scene.traverse((piece) => {
+      if ((piece as THREE.Mesh).isMesh && !piece.userData.room) box.expandByObject(piece);
+    });
+    const base = scene.parent!.worldToLocal(box.min).y - scene.position.y;
     if (Number.isFinite(base) && Math.abs(base) > 1e-3) setFoot(-base);
   }, [table]);
 
@@ -430,9 +425,10 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
   );
 }
 
-/** The lights and the console the form controls are demonstrated on. */
+/** The room the demos stand in: its lights, a wall in the page's own colour that only takes the shadows, and a counter. In AR the room is the visitor's own. */
 export function GoozzConsole() {
   const colors = useGoozzSpatialColors();
+  const { mode } = useSpatialContext();
   return (
     <>
       <color attach="background" args={[colors.page]} />
@@ -440,14 +436,19 @@ export function GoozzConsole() {
       <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
       <directionalLight position={[2.8, 4.2, 3.6]} color="#fff1dd" intensity={1.42} castShadow />
       <directionalLight position={[-2.4, 2.0, -2.0]} color="#d8eaff" intensity={0.68} />
-      <mesh position={[0, 0.25, -0.06]} receiveShadow castShadow>
-        <boxGeometry args={[2.15, 0.92, 0.14]} />
-        <meshStandardMaterial color={colors.surface} roughness={0.55} />
-      </mesh>
-      <mesh position={[0, -0.26, 0.04]} receiveShadow>
-        <boxGeometry args={[2.4, 0.1, 0.72]} />
-        <meshStandardMaterial color={colors.surfaceSunken} roughness={0.75} />
-      </mesh>
+      {mode !== "ar" && (
+        <>
+          <mesh position={[0, 1, 0]} receiveShadow userData={{ room: true }}>
+            <planeGeometry args={[12, 6]} />
+            <shadowMaterial opacity={0.2} />
+          </mesh>
+          {/* Its top at -0.31 m; it goes down past the foot of any view, so a phone's tall stage never sees under it. */}
+          <mesh position={[0, -1.81, 0.34]} receiveShadow castShadow userData={{ room: true }}>
+            <boxGeometry args={[12, 3, 0.7]} />
+            <meshStandardMaterial color={colors.surfaceWall} roughness={0.75} />
+          </mesh>
+        </>
+      )}
     </>
   );
 }

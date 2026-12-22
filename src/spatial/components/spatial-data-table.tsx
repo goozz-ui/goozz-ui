@@ -470,10 +470,10 @@ function RowFace({
   const { px } = useGoozzSpatialTheme(material);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
-  // The list's window placed the row; the row's own face places what it holds, so the checkbox stands at its
-  // box from the centre of the row and not from the centre of the window.
+  // The list's window placed the row; the checkbox's box is the row's own (the same for every row), told here
+  // from the centre of the row's face.
   const checkboxAt: [number, number, number] | null = checkbox
-    ? [(checkbox.x - box.x + checkbox.width / 2 - box.width / 2) * px(1), (box.height / 2 - (checkbox.y - box.y) - checkbox.height / 2) * px(1), 0]
+    ? [(checkbox.x + checkbox.width / 2 - box.width / 2) * px(1), (box.height / 2 - checkbox.y - checkbox.height / 2) * px(1), 0]
     : null;
   return (
     <group position={frame.place(box)}>

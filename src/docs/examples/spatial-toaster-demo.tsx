@@ -4,8 +4,8 @@ import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of the buttons of the demo, in metres, and the two rows they stand on. */
 const WIDTH = 0.42;
-const ROWS = [0.12, -0.08];
-const COLUMNS = [-0.46, 0, 0.46];
+const ROWS = [0.22, -0.02];
+const COLUMNS = [-0.5, 0, 0.5];
 
 /** One button of the demo: it says its toast, and the toolbar keeps what was said last. */
 function SayButton({ id, label, variant, at, say, onSaid }: { id: string; label: string; variant: "primary" | "success" | "secondary" | "destructive" | "outline"; at: [number, number, number]; say: () => string; onSaid: (said: string) => void }) {

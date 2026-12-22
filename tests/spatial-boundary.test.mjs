@@ -77,3 +77,11 @@ test("the registry carries each foundation file, and every Spatial page is insta
     assert.ok(item.registryDependencies.includes("goozz-ui/goozz-ui/spatial-core"), `${name} does not depend on spatial-core`);
   }
 });
+
+test("the AR placement rig keeps one tree in every mode, and its hit plane hides nothing", () => {
+  const source = read("../src/spatial/xr.tsx");
+  const rig = source.slice(source.indexOf("function SpatialArPlacementRig("), source.indexOf("export type SpatialSessionOriginProps"));
+  // A second return for another mode would mount the scene anew on the way into AR, and lose what is open in it.
+  assert.equal(rig.match(/\{children\}/g).length, 1);
+  assert.match(rig, /opacity=\{0\} depthWrite=\{false\}/);
+});

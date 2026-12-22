@@ -1146,7 +1146,7 @@
   .gz-sheet__close { position: absolute; top: 10px; right: 10px; }
 
   /* ---------- Alert: an inline notice board ---------- */
-  .gz-alert { --tone: var(--gz-surface); --icon: var(--gz-outline); display: grid; grid-template-columns: auto 1fr; gap: 2px var(--gz-space-3); align-items: start; padding: var(--gz-space-3) var(--gz-space-4); border: var(--gz-border-thick) solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-shadow-plastic), var(--tone); color: var(--gz-text); box-shadow: 0 4px 0 var(--gz-outline); margin-bottom: 4px; }
+  .gz-alert { --tone: var(--gz-surface); --icon: var(--gz-text); display: grid; grid-template-columns: auto 1fr; gap: 2px var(--gz-space-3); align-items: start; padding: var(--gz-space-3) var(--gz-space-4); border: var(--gz-border-thick) solid var(--gz-outline); border-radius: var(--gz-radius-lg); background: var(--gz-shadow-plastic), var(--tone); color: var(--gz-text); box-shadow: 0 4px 0 var(--gz-outline); margin-bottom: 4px; }
   .gz-alert > svg, .gz-alert > img { grid-row: span 2; width: 28px; height: 28px; color: var(--icon); }
   .gz-alert__title { font-size: var(--gz-font-size-md); line-height: 1.35; }
   .gz-alert__description { grid-column: 2; color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
@@ -2222,7 +2222,7 @@
   .gz-skill__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .gz-skill__actions .gz-button { min-height: 44px; }
   .gz-skill__btn-cost { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: rgb(0 0 0 / 0.2); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .gz-skill__hint { margin: 0; padding: 6px 10px; border-left: 4px solid var(--gz-danger); border-radius: 4px 10px 10px 4px; background: var(--gz-surface-sunken); color: var(--gz-text); font-size: 13.5px; font-weight: 700; }
+  .gz-skill__hint { margin: 0; padding: 6px 10px; border: 2px solid var(--gz-danger); border-radius: 10px; background: var(--gz-surface-sunken); color: var(--gz-text); font-size: 13.5px; font-weight: 700; }
   .gz-skill__desc { padding-top: 10px; border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent); font-size: 14.5px; line-height: 1.45; }
   .gz-skill__effects { display: grid; gap: 6px; margin: 0; }
   .gz-skill__effects > div { display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; background: var(--gz-surface-sunken); }

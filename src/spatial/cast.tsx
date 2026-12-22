@@ -6,7 +6,7 @@
 import * as React from "react";
 import { castLayout, parseOuterShadows, paintOuterShadows } from "./shadows";
 import { canvasSizeFor } from "./units";
-import { createCanvas } from "./paint";
+import { createCanvas, drawRoundedRect } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SpatialUnlitMaterial } from "./materials";
 import { SPATIAL_PLANE_GAP, SpatialOrderContext, type SpatialFaceShape } from "./surface";
@@ -29,7 +29,7 @@ export type SpatialCastProps = {
 };
 
 function SpatialCast({ size, radius = 0, shape = "rect", shadow, position = [0, 0, SPATIAL_PLANE_GAP / 2] }: SpatialCastProps) {
-  const { px, scale } = useGoozzSpatialTheme();
+  const { px, scale, colors } = useGoozzSpatialTheme();
   const order = React.useContext(SpatialOrderContext);
   const shadows = React.useMemo(() => parseOuterShadows(shadow), [shadow]);
   const [width, height] = size;
@@ -46,8 +46,14 @@ function SpatialCast({ size, radius = 0, shape = "rect", shadow, position = [0, 
     const k = (canvasWidth / plane[0]) * px(1);
     const { x, y, w, h } = layout.box;
     paintOuterShadows(made.ctx, shadows, { x: x * k, y: y * k, w: w * k, h: h * k }, k, layout.radius * k, shape);
+    if (colors.isGlass) {
+      // A box-shadow is never drawn inside its own box. An opaque piece covers that part; a glass one would show it through.
+      made.ctx.globalCompositeOperation = "destination-out";
+      drawRoundedRect(made.ctx, x * k, y * k, w * k, h * k, (shape === "circle" ? Math.min(w, h) / 2 : layout.radius) * k);
+      made.ctx.fill();
+    }
     return makeCanvasTexture(made.canvas);
-  }, [shadows, width, height, plane, layout, px, scale, shape]);
+  }, [shadows, width, height, plane, layout, px, scale, shape, colors.isGlass]);
   React.useEffect(() => () => texture?.dispose(), [texture]);
 
   if (!texture) return null;

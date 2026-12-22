@@ -141,8 +141,8 @@ test("the board is framed by its position, rotation and scale (fitStage), and ea
   const part = source("../src/spatial/components/spatial-order-board.tsx");
   assert.ok(/position\?: \[number, number, number\]/.test(part) && /scale\?: number/.test(part), "the board takes position and scale, as the inventory does");
   assert.ok(part.includes("<group ref={ref} position={position} rotation={rotation} scale={scale}>"), "the outer group carries the frame's position, turn and scale");
-  assert.ok(part.includes("const discard = useSpatialControl") || part.includes("useSpatialControl({ id, label, onPress })"), "a discard is a control with a name");
-  assert.ok(part.includes("<DiscardControl id={`${id}-discard`} label={fillOrderText(labels.discard, { name })}"), "the discard carries its label, so the mirror and the lookups find it");
+  assert.ok(source("../src/spatial/ghost-button.tsx").includes("useSpatialControl({ id, label, onPress })"), "a discard is a control with a name");
+  assert.ok(/<SpatialGhostButton\s+id=\{`\$\{id\}-discard`\}\s+label=\{fillOrderText\(labels\.discard, \{ name \}\)\}/.test(part), "the discard carries its label, so the mirror and the lookups find it");
   assert.ok(/<SpatialText[^>]*box=\{\{ x: prizeX[^}]*\}\}/.test(part) && !/prizeX[^}]*height: prizeHeight/.test(part), "the prize's text has no height: it is centred on its line, not below it");
 });
 

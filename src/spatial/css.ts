@@ -15,6 +15,18 @@ import { SPATIAL_TOKEN_ENTRIES, type SpatialPalette, type SpatialTokenKind, type
  */
 export type CssRead = { (name: string): string | undefined; cqw?: number; scheme?: "light" | "dark" };
 
+/**
+ * A custom property as the page has it, its hex colours with an alpha written out: a production build minifies
+ * rgb(0 0 0 / 0.18) to #0000002e, and the painters read the alpha of the first form only.
+ */
+export function readCssVar(style: { getPropertyValue(name: string): string }, name: string): string {
+  return style.getPropertyValue(name).trim().replace(/#([0-9a-f]{8}|[0-9a-f]{4})\b/gi, (_, raw: string) => {
+    const full = raw.length === 4 ? [...raw].map((c) => c + c).join("") : raw;
+    const [r, g, b, a] = [0, 2, 4, 6].map((i) => parseInt(full.slice(i, i + 2), 16));
+    return `rgb(${r} ${g} ${b} / ${Number((a / 255).toFixed(3))})`;
+  });
+}
+
 /** A colour as [red, green, blue, alpha]: channels 0..255, alpha 0..1. Transparent is black at no alpha, as CSS reads it. */
 export type CssColor = [number, number, number, number];
 

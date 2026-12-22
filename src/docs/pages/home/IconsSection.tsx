@@ -25,7 +25,6 @@ export function IconsSection() {
     <section id="icons" className="home-section" aria-labelledby="icons-title">
       <div className="home-use">
         <div className="home-use__copy">
-          <p className="home-kit__eyebrow">Goozz Icons</p>
           <h2 id="icons-title" className="home-use__title">{ICON_COUNT} cozy line icons, tinted in your palette.</h2>
           <p className="home-p">
             Original icons drawn on Lucide's grid with lucide-react names and props, so moving over is one import line. A soft tint sits

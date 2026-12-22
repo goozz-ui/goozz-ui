@@ -23,7 +23,6 @@ export function Home() {
         <Hero />
         <section className="home-kits-band" aria-labelledby="kits-title">
           <div className="home-section__head">
-            <p className="home-kit__eyebrow">Four kits · One design system</p>
             <h2 id="kits-title" className="home-h2">Pick the kit your project needs.</h2>
             <p className="home-p">Every surface shares the same tokens, materials, palettes and accessibility guarantees.</p>
           </div>
@@ -34,7 +33,6 @@ export function Home() {
 
         <section className="home-install-band" id="install-with-ai" aria-labelledby="install-title">
           <div className="home-install-band__head">
-            <p className="home-kit__eyebrow">Zero-friction setup</p>
             <h2 id="install-title" className="home-h2">Install it in one prompt.</h2>
             <p className="home-p">Paste this into Claude Code, Cursor or Copilot. Your agent picks npm, the shadcn registry or plain CSS, wires the imports and checks the build. Prefer doing it yourself? It is one command.</p>
           </div>
@@ -45,7 +43,6 @@ export function Home() {
         <CommunityQuest />
 
         <section className="home-faq" aria-labelledby="faq">
-          <p className="home-kit__eyebrow">FAQ</p>
           <h2 id="faq" className="home-h2">Questions</h2>
           <Accordion type="multiple" defaultValue={["q0"]}>
             {faq.map((f, i) => (

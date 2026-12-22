@@ -6,8 +6,8 @@
 import * as React from "react";
 import type { GoozzSpatialMaterial } from "./material";
 import { iconSvg, inlineClassPaint, resolveSvgVars, svgIn } from "./icon-source";
-import { withVars, type CssRead } from "./css";
-import { createCanvas } from "./paint";
+import { readCssVar, withVars, type CssRead } from "./css";
+import { createCanvas, drawRoundedRect } from "./paint";
 import { makeCanvasTexture } from "./texture";
 import { SpatialInkContext, SpatialOrderContext, useSpatialFrame } from "./surface";
 import { useGoozzSpatialTheme } from "./theme";
@@ -21,6 +21,8 @@ export type SpatialIconProps = {
   size: number;
   /** Height of the box in design px when it is not square (a sky of 5 by 3): the <svg> is fitted to it as its own preserveAspectRatio says. `size` by default. */
   height?: number;
+  /** Corner radius of the box in design px, for art that fills it (a sky in its frame). None by default. */
+  radius?: number;
   /** "auto" is the ink of the surface the icon sits on; otherwise the colour its currentColor is drawn in. */
   color?: "auto" | string;
   /** Turn about the centre, in degrees, clockwise as a 2D transform: a chevron points down while a list is open. */
@@ -67,7 +69,7 @@ function kitVar(kit: string, name: string): string | undefined {
     (document.body ?? document.documentElement).append(probe);
     kitProbes.set(kit, probe);
   }
-  return window.getComputedStyle(probe).getPropertyValue(name).trim() || undefined;
+  return readCssVar(window.getComputedStyle(probe), name) || undefined;
 }
 
 /** The icons already rasterised, by the document they were rasterised from. */
@@ -91,7 +93,7 @@ function rasterise(svg: string): Promise<HTMLImageElement | null> {
 }
 
 /** An icon fitted to a box of `size` design px, centred where `at` says on the nearest surface: the 2D `<svg>` of the kit with its currentColor in the ink of the surface. */
-function SpatialIcon({ icon, size, height, color = "auto", rotation = 0, at, lift = 0, material, renderOrder, classes, kit, vars }: SpatialIconProps) {
+function SpatialIcon({ icon, size, height, radius = 0, color = "auto", rotation = 0, at, lift = 0, material, renderOrder, classes, kit, vars }: SpatialIconProps) {
   const theme = useGoozzSpatialTheme(material);
   const { colors, px, scale, read: themeRead } = theme;
   // The theme's words, and the kit's own custom properties of the art where the art names its class, each overridden by the icon's vars.
@@ -137,9 +139,13 @@ function SpatialIcon({ icon, size, height, color = "auto", rotation = 0, at, lif
     const made = createCanvas(side * k, sideTall * k);
     if (!made) return null;
     // The icon's box in the middle of the canvas; the margin round it keeps in a stroke that overhangs the box.
+    if (radius > 0) {
+      drawRoundedRect(made.ctx, ICON_MARGIN * k, ICON_MARGIN * k, size * k, tall * k, radius * k);
+      made.ctx.clip();
+    }
     made.ctx.drawImage(image, ICON_MARGIN * k, ICON_MARGIN * k, size * k, tall * k);
     return makeCanvasTexture(made.canvas);
-  }, [image, side, sideTall, size, tall, k]);
+  }, [image, side, sideTall, size, tall, k, radius]);
   React.useEffect(() => () => texture?.dispose(), [texture]);
 
   if (!frame || !texture) return null;

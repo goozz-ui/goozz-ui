@@ -1,7 +1,7 @@
 import { SpatialAlert, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
-import { ALERT, alertHeight } from "@/spatial/alert-state";
+import { ALERT, alertBoxes, alertHeight } from "@/spatial/alert-state";
 
 /** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
@@ -29,11 +29,14 @@ const FRAME = fitStage(WIDTH, 400, { centre: STAND, distance: CAMERA.distance })
  * under it.
  */
 function AlertStack() {
-  const { tokens, px } = useGoozzSpatialTheme();
+  const { tokens, colors, px } = useGoozzSpatialTheme();
+  const border = colors.isGlass ? 0 : tokens.border.thick;
   const measure = useSpatialMeasure();
+  // The words wrap in the room the board leaves beside its glyph, as the board itself measures them.
+  const room = alertBoxes(WIDTH, { width: 0, height: 0 }, null, true, tokens.space["3"], tokens.space["4"], tokens.space["3"], border).title.width;
   const rows = ALERTS.map((alert) => ({
     ...alert,
-    height: alertHeight(measure(alert.title, "alert"), alert.description ? measure(alert.description, "small") : null, tokens.space["3"], tokens.border.thick),
+    height: alertHeight(measure(alert.title, "alert", room), alert.description ? measure(alert.description, "small", room) : null, tokens.space["3"], border),
   }));
   const gap = tokens.space["3"] + ALERT.marginBottom;
   const total = rows.reduce((sum, row) => sum + row.height, 0) + gap * (rows.length - 1);

@@ -139,17 +139,19 @@ function SpatialRewardChip({ reward, currencies = {}, layout = "inline", at, lif
   const id = `spatial-reward-chip-${React.useId()}`;
   useSpatialNote(id, "img", rewardLabel(reward, currencies));
   if (!frame) return null;
-  // `at` is the left edge and the vertical centre; frame.place takes the centre of the box.
-  const centre = frame.place({ x: at.x, y: at.y - box.height / 2, width: box.width, height: box.height }, lift);
+  // `at` is the vertical centre, and the left edge of an inline chip or the middle of a stacked one.
+  const stack = layout === "stack";
+  const centre = frame.place({ x: stack ? at.x - box.width / 2 : at.x, y: at.y - box.height / 2, width: box.width, height: box.height }, lift);
   return (
     <group position={centre}>
       <SpatialSurface
         size={[theme.px(box.width), theme.px(box.height)]}
         tone="sunken"
-        finish="plain"
+        // .gz-rwd[data-layout="stack"]: border 0, background none.
+        finish={stack ? "none" : "plain"}
         relief="flat"
         depth={0}
-        border={glass ? 0 : RWD_RULE.borderPx}
+        border={glass || stack ? 0 : RWD_RULE.borderPx}
         radius={theme.tokens.radius.full}
         band={0}
         animate={false}

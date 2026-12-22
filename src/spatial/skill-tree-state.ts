@@ -125,6 +125,11 @@ export const SKILL_TREE = {
   /** .gz-skill__edge-walls line { stroke-width: 11 }, .gz-skill__edge { stroke-width: 6 }, .gz-skill__edge[data-any] { stroke-width: 7 } */
   wallWidth: 11,
   edgeWidth: 6,
+  /** The share of the outline the wall of a line is, and of the stage's colour the plate of a name is; the plate's padding and corner. */
+  wallShare: 0.65,
+  nameShare: 0.82,
+  namePadX: 4,
+  nameRadius: 7,
   anyEdgeWidth: 7,
   /** .gz-skill__points { border 2.5px; padding 5px 14px } strong 22px */
   pointsPadY: 5,
@@ -243,7 +248,7 @@ export const SKILL_TREE_RULE = {
   pipOn: ["background: var(--sk)"],
   actions: ["display: flex", "flex-wrap: wrap", "gap: 8px"],
   actionButton: ["min-height: 44px"],
-  hint: ["border-left: 4px solid var(--gz-danger)", "background: var(--gz-surface-sunken)", "color: var(--gz-text)", "font-size: 13.5px", "font-weight: 700"],
+  hint: ["border: 2px solid var(--gz-danger)", "background: var(--gz-surface-sunken)", "color: var(--gz-text)", "font-size: 13.5px", "font-weight: 700"],
   desc: ["padding-top: 10px", "border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent)", "font-size: 14.5px", "line-height: 1.45"],
   effect: ["display: grid", "gap: 1px", "padding: 7px 10px", "border-radius: 10px", "background: var(--gz-surface-sunken)"],
   effectNext: ["border: 2px dashed color-mix(in srgb, var(--gz-outline) 40%, transparent)", "background: transparent"],

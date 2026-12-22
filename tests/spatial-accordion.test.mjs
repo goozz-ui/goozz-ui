@@ -137,6 +137,7 @@ test("a row stands as the rule lays it out, and the stack stands where its rows 
   assert.equal(itemHeightOf(52, 68, 0), 52);
   assert.equal(itemHeightOf(52, 68, 0.5), 86);
   assert.equal(itemHeightOf(52, 68, 1), 120);
+  assert.equal(itemHeightOf(52, 68, 0, 3), 58, "a closed board keeps its border round the trigger");
   assert.equal(itemHeightOf(52, 68, 2), 120, "the unfold passes 1 no more than the content's full");
   // Each row carries the grid gap and its own 4px below it; the stack is its rows less the trailing gap.
   assert.equal(rowSizeOf(120, tokens.space["3"] + ACCORDION.margin), 120 + 16);
@@ -174,8 +175,8 @@ test("the rows are measured once, for the stack and for whoever frames it: the t
   assert.equal(laid[0].full, room.innerPadTop + laid[0].content.height + room.innerPadBottom, "the content's full is the inner's padding round its words");
   assert.ok(laid[1].trigger > ACCORDION.triggerMin, "a title that wraps makes its trigger taller than the floor");
   // The stack's height: the closed rows' triggers and the open rows' whole boards, a gap between neighbours.
-  const closed = stackHeight(laid.map((row) => rowSizeOf(row.trigger, gap)), gap);
-  const tallest = stackHeight(laid.map((row) => rowSizeOf(itemHeightOf(row.trigger, row.full, 1), gap)), gap);
+  const closed = stackHeight(laid.map((row) => rowSizeOf(row.trigger + 2 * tokens.border.thick, gap)), gap);
+  const tallest = stackHeight(laid.map((row) => rowSizeOf(itemHeightOf(row.trigger, row.full, 1, row.border), gap)), gap);
   assert.equal(accordionHeight(laid, [], gap), closed);
   assert.equal(accordionHeight(laid, ["a", "b", "c"], gap), tallest);
   for (const open of [[], ["a"], ["b"], ["c"]]) {

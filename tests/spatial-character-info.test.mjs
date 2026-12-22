@@ -361,8 +361,9 @@ test("the board is laid out as .gz-character lays its grid out, full and compact
   // The blocks stand a grid gap apart; the sheet is as tall as its content and its padding.
   assert.equal(layout.desc.width, inner);
   assert.ok(layout.height > m.padding * 2 + layout.top.height);
-  // The attribute tiles: 3 columns of (428 - 12) / 3, each 2*6 + the head's line tall, 6px apart.
-  const track = (inner - 2 * 6) / 3;
+  // The attribute tiles: 118px at least, and never narrower than their words side by side: 2 columns of (428 - 6) / 2, each 2*6 + the head's line tall.
+  const track = (inner - 6) / 2;
+  for (const attr of layout.attrs) assert.ok(attr.label.x + attr.label.width <= attr.value.x, "a tile's label never runs into its value");
   assert.deepEqual([layout.attrs[0].tile.width, layout.attrs[0].tile.height], [track, 2 * 6 + LINE.title]);
   assert.equal(layout.attrs[1].tile.x, layout.attrs[0].tile.x + track + 6);
   const [str] = layout.attrs;
@@ -400,7 +401,7 @@ test("the gear's +/- is the 2D component's own, in the inks the rule names", () 
 
 test("the sheet is the rules composed: painted from their words, built from the kit's own parts", () => {
   // The board paints the shared game board's own background and light; the drop is the wall of the block.
-  assert.ok(spatial.includes("paintBackground(ctx, CHARACTER_BOARD.background, read, face, k)"), "the board is the rule's own background");
+  assert.ok(spatial.includes("paintBackground(ctx, CHARACTER_BOARD.background, read, face, k,"), "the board is the rule's own background");
   assert.ok(spatial.includes("cssInsetShadows(CHARACTER_BOARD.boxShadow, read)"), "the light along the top edge is the rule's own box-shadow");
   assert.ok(spatial.includes("depth={glass ? undefined : tokens.depth.lift}"), "the drop stands at --gz-depth-lift");
   assert.ok(spatial.includes("wall={colors.surfaceWall}"), "the wall is the board's own --gz-surface-wall");

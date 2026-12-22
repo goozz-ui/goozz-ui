@@ -94,7 +94,7 @@ test("the face of the chip is the rule's own background, painted from its words"
     ],
   );
   // The component paints the rule's words, in plastic alone.
-  assert.ok(spatial.includes('paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k)'), "the face is the rule's own background");
+  assert.ok(spatial.includes('paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k,'), "the face is the rule's own background");
   assert.ok(spatial.includes("paintInsetShadows(ctx, parseInsetShadows("), "the two inset lines are the rule's own box-shadow");
   assert.ok(spatial.includes("if (glass) return;"), "under Liquid Glass the chip paints no face of its own");
 });

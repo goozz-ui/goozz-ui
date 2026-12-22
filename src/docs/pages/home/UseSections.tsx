@@ -15,13 +15,12 @@ import { Link } from "../../site/router";
 import { StageLoading } from "../../site/StageLoading";
 
 /** One kind of project: words and one next step on one side, a live demo on the other. */
-function UseBlock({ id, eyebrow, title, text, action, more, flip, flush, children }: {
-  id: string; eyebrow: string; title: string; text: ReactNode; action: ReactNode; more?: ReactNode; flip?: boolean; flush?: boolean; children: ReactNode;
+function UseBlock({ id, title, text, action, more, flip, flush, children }: {
+  id: string; title: string; text: ReactNode; action: ReactNode; more?: ReactNode; flip?: boolean; flush?: boolean; children: ReactNode;
 }) {
   return (
     <div id={id} className="home-use" data-flip={flip || undefined}>
       <div className="home-use__copy">
-        <p className="home-kit__eyebrow">{eyebrow}</p>
         <h3 className="home-use__title">{title}</h3>
         <p className="home-p">{text}</p>
         <div className="home-cta">{action}</div>
@@ -45,7 +44,7 @@ function MiniTable() {
 export function UseApp() {
   return (
     <UseBlock
-      id="web-app" eyebrow="Web application" title="Dashboards and tools people enjoy using."
+      id="web-app" title="Dashboards and tools people enjoy using."
       text="Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and Radix: keyboard, screen readers and every palette included."
       action={<Button asChild><Link to="/docs/components/button"><NavIcon name="Grid3x3"/>Browse components</Link></Button>}
     >
@@ -68,7 +67,7 @@ const KIT_LINKS: [string, string][] = [["inventory", "Inventory"], ["shop", "Sho
 export function UseGame() {
   return (
     <UseBlock
-      id="web-game" eyebrow="Web game" flip flush title="The UI of your game, already built."
+      id="web-game" flip flush title="The UI of your game, already built."
       text={<>{GAME_COMPONENTS.length} game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.</>}
       action={<Button asChild variant="reward"><Link to="/docs/game-ui"><NavIcon name="Gamepad2"/>Build game UI</Link></Button>}
       more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<a href="/play/tiny-farm/">Play Tiny Farm</a><a href="/play/">All games on goozz.io/play →</a></p>}
@@ -95,7 +94,7 @@ function LazyStage({ Stage, label }: { Stage: ComponentType; label: string }) {
 export function Use3d() {
   return (
     <UseBlock
-      id="web-3d" eyebrow="3D" title="Turn a 3D surface into a working panel."
+      id="web-3d" title="Turn a 3D surface into a working panel."
       text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.</>}
       action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Activity"/>Open the Pump Station</Link></Button>}
       more={<p className="home-use__links"><Link to="/docs/spatial">Goozz Spatial docs</Link><Link to="/docs/installation#spatial">Install Spatial</Link></p>}
@@ -131,7 +130,7 @@ function XrRow({ name, mode, text }: { name: string; mode: "immersive-vr" | "imm
 export function UseXr() {
   return (
     <UseBlock
-      id="web-xr" eyebrow="AR / VR" flip title="The same controls, in a headset or on a table."
+      id="web-xr" flip title="The same controls, in a headset or on a table."
       text="One input model drives Desktop 3D, VR controller rays and AR placement, with keyboard and screen reader mirrors. This panel asks your browser what it can do."
       action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Globe"/>Try VR and AR modes</Link></Button>}
     >
@@ -148,7 +147,6 @@ export function UsesSection() {
   return (
     <section id="uses" className="home-section" aria-labelledby="uses-title">
       <div className="home-section__head">
-        <p className="home-kit__eyebrow">Uses</p>
         <h2 id="uses-title" className="home-h2">Made for what you build.</h2>
         <p className="home-p">Web apps, web games, 3D scenes and AR / VR: one kit, one look, each with a live demo.</p>
       </div>

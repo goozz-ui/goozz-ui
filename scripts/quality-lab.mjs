@@ -113,7 +113,7 @@ try {
   const entries=preview.locator(".gz-motion-stagger > *");
   const timings={};
   for (const profile of ["core","game","spatial","business"]){
-    await press(profile);
+    await motion.getByRole("radio",{name:profile[0].toUpperCase()+profile.slice(1),exact:true}).click();
     assert.equal(await preview.getAttribute("data-motion-profile"),profile);
     const preset=await motion.locator("a[download='motion.json']").evaluate(a=>JSON.parse(decodeURIComponent(a.href.split(",")[1])));
     assert.equal(preset.profile,profile);
@@ -128,6 +128,15 @@ try {
     assert.equal(await entries.count(),3);
     await press("Reverse");
     assert.equal(await entries.first().innerText(),"Overview");
+    // The built stylesheet writes 220ms as .22s: a glide read as 0.22 ms is over before it is seen.
+    const glide=await motion.getByRole("button",{name:"Reverse",exact:true}).evaluate(async button=>{
+      button.click();
+      await new Promise(requestAnimationFrame);
+      const row=document.querySelector("#studio [data-motion-profile] .gz-motion-stagger > *");
+      return Math.max(0,...row.getAnimations().filter(a=>!(a instanceof CSSAnimation)).map(a=>a.effect.getTiming().duration));
+    });
+    assert.equal(glide,preset.values.layout);
+    await press("Reverse");
   }
   writeFileSync(folder+"/motion.json",JSON.stringify(timings,null,2));
   await motion.getByLabel("Reduce motion").check();

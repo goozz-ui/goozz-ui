@@ -91,8 +91,9 @@ function SpatialAlert({
   // .gz-alert: `gap: 2px var(--gz-space-3)` — the words begin past the glyph with the rule's gap between.
   const columnGap = tokens.space["3"];
   // .gz-alert__title: font-size var(--gz-font-size-md), line-height 1.35; .gz-alert__description: sm.
-  const titleBlock = measure(title, "alert");
-  const descriptionBlock = description ? measure(description, "small") : null;
+  const wordsWidth = alertBoxes(box?.width ?? width, { width: 0, height: 0 }, null, Boolean(glyph), padY, padX, columnGap, border).title.width;
+  const titleBlock = measure(title, "alert", wordsWidth);
+  const descriptionBlock = description ? measure(description, "small", wordsWidth) : null;
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const each = px(1);
   const size: [number, number] = placed.size ?? [px(width), px(alertHeight(titleBlock, descriptionBlock, padY, border))];
@@ -105,7 +106,7 @@ function SpatialAlert({
   // The rule sets --tone on the board; the painter reads its words through it.
   const reads = withVars(read, { "--tone": ALERT_TONE_WORDS[variant] });
   // The ink the variant gives its glyph (.gz-alert > svg { color: var(--icon) }), as the theme names the colour.
-  const ink = { outline: colors.outline, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
+  const ink = { text: colors.text, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
 
   // The face the rule paints in plastic: the dome over --tone, and the glyph in --icon. Under Liquid Glass the
   // surface paints the tint, the sheen and the rim the glass rule gives, and the glyph is all this paints.
@@ -113,11 +114,11 @@ function SpatialAlert({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (!glass) {
         const pad = { x: border * k, y: border * k, w: (boardWidth - 2 * border) * k, h: (boardHeight - 2 * border) * k };
-        paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k);
+        paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k, (tokens.radius.lg - border) * k);
       }
       if (glyph) paintGlyph(ctx, k, glyph, at.glyph.x + ALERT.icon / 2, at.glyph.y + ALERT.icon / 2, ALERT.icon, ink);
     },
-    [glass, border, boardWidth, boardHeight, reads, glyph, at.glyph.x, at.glyph.y, ink],
+    [glass, border, tokens.radius.lg, boardWidth, boardHeight, reads, glyph, at.glyph.x, at.glyph.y, ink],
   );
 
   // The board is read the moment it is there, as the 2D role="alert" is: its title, and the line under it.

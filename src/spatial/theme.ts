@@ -8,7 +8,7 @@ import {
   type GoozzSpatialScheme,
 } from "./material";
 import { SPATIAL_DEFAULT_PALETTE, SPATIAL_DEFAULT_SCHEME, SPATIAL_PALETTE_ROLES, SPATIAL_TOKEN_DEFAULTS, type SpatialPalette } from "./tokens";
-import { cssReadFrom, withScheme, type CssRead } from "./css";
+import { cssReadFrom, readCssVar, withScheme, type CssRead } from "./css";
 import { pxToMeters, readSpatialTokens } from "./units";
 import { spatialFontChoice, spatialTypeface, type GoozzSpatialFont } from "./typeface";
 import type { SpatialTokens } from "./tokens";
@@ -46,8 +46,7 @@ export const SpatialMaterialContext = React.createContext<GoozzSpatialMaterial |
 export const SpatialScaleContext = React.createContext(1);
 
 function readCssColor(style: CSSStyleDeclaration, name: string, fallback: string): string {
-  const v = style.getPropertyValue(name).trim();
-  return v || fallback;
+  return readCssVar(style, name) || fallback;
 }
 
 function readDomMaterial(el?: Element | null): GoozzSpatialMaterial {
@@ -102,7 +101,7 @@ function readPaletteFor(el: Element | null): SpatialPaletteState {
 export function readGoozzSpatialTokens(el?: Element | null): SpatialTokens {
   if (typeof window === "undefined" || typeof document === "undefined") return SPATIAL_TOKEN_DEFAULTS;
   const style = window.getComputedStyle(el ?? document.documentElement);
-  return readSpatialTokens((property) => style.getPropertyValue(property));
+  return readSpatialTokens((property) => readCssVar(style, property));
 }
 
 function withMaterial(
@@ -230,8 +229,8 @@ function glassWords(): Element | null {
 /** What the stylesheet says of a custom property neither the palette nor the tokens hold (--gz-rarity-epic): asked of the document, where there is one — of its glass words too, whatever <html> itself is. */
 function readFromDocument(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
-  const ofGlass = window.getComputedStyle(glassWords() ?? document.documentElement).getPropertyValue(name).trim();
-  return ofGlass || window.getComputedStyle(document.documentElement).getPropertyValue(name).trim() || undefined;
+  const ofGlass = readCssVar(window.getComputedStyle(glassWords() ?? document.documentElement), name);
+  return ofGlass || readCssVar(window.getComputedStyle(document.documentElement), name) || undefined;
 }
 
 /** One subscription for everything a surface paints with: the palette, the tokens and the scale. */

@@ -21,7 +21,8 @@ test("token parsers accept the unit they name and fall back otherwise", () => {
   assert.equal(parsePx("1.5rem", 12), 12);
   assert.equal(parsePx(undefined, 12), 12);
   assert.equal(parseMs("140ms", 0), 140);
-  assert.equal(parseMs("1s", 80), 80);
+  assert.equal(parseMs(".14s", 0), 140); // as a production build minifies it
+  assert.equal(parseMs("1x", 80), 80);
   assert.equal(parseRatio("82%", 0), 0.82);
   assert.equal(parseRatio("1.45", 0), 1.45);
   assert.equal(parseRatio("thin", 1), 1);

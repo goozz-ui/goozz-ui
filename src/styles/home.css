@@ -19,36 +19,8 @@
   gap: 10px 14px;
   margin-bottom: 14px;
 }
-.home-preview__label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gz-text-muted);
-}
 .home-preview__switch { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.home-meta--chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.home-meta--chips > * {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border: 1.5px solid color-mix(in srgb, var(--gz-outline) 22%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--gz-surface) 78%, transparent);
-  color: var(--gz-text-muted);
-  font-size: 12.5px;
-  line-height: 1.35;
-  text-decoration: none;
-  font-variant-numeric: tabular-nums;
-}
-.home-meta--chips > a { color: var(--gz-text); font-weight: 600; }
-.home-meta--chips > .site-version { margin: 0; vertical-align: baseline; }
-.home-meta--chips > a:hover { border-color: var(--gz-outline); }
 
 /* Kits band + mini visual covers */
 .home-kits-band { margin: 20px 0 84px; }
@@ -164,19 +136,6 @@
 .kit-art__dash-foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--gz-text-muted); padding-top: 4px; border-top: 1px solid color-mix(in srgb, var(--gz-outline) 16%, transparent); }
 
 /* Product pages (/core-ui, /game-kit, /3d-kit, /business) */
-.kit-eyebrow-pill {
-  order: -1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border: 1.5px solid color-mix(in srgb, var(--gz-outline) 26%, transparent);
-  border-radius: 999px;
-  background: var(--gz-surface);
-  font-size: 12px !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
 .kit-cover-frame {
   overflow: hidden;
   border: 2px solid color-mix(in srgb, var(--gz-outline) 35%, transparent);
@@ -187,7 +146,8 @@
 .kit-cover-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .kit-cover-frame .kit-art { border-bottom: 0; padding: 28px; }
 .kit-cover-frame .kit-art__card,
-.kit-cover-frame .kit-art__dash { width: min(100%, 340px); padding: 18px 20px; }
+.kit-cover-frame .kit-art__dash { width: 250px; zoom: 1.7; }
+@media (max-width: 640px) { .kit-cover-frame .kit-art__card { zoom: 1.15; } }
 
 .kit-try-section {
   padding-top: 40px;

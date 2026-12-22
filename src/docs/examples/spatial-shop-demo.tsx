@@ -2,12 +2,13 @@ import * as React from "react";
 import { SpatialShop, type SpatialShopItem } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
+import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Coin, Grain } from "@/docs/art";
 import { Lantern, Teapot } from "@/docs/art/game";
 import { CURRENCIES, START_WALLET } from "@/docs/examples/economy-data";
 
-/** The shop is three cards to a row (120 design px each) and its tabs and header: about 400 by 460 design px, framed as the rule frames a board. */
-const FRAME = fitStage(400, 460);
+/** The camera: 1.5 m in front of the board's centre; the board is fitted by the stage rule for what it draws (MeasuredBoard). */
+const FRAME = fitStage(1, 1, { centre: MEASURED_STAND, distance: 1.5 });
 
 const ITEMS: SpatialShopItem[] = [
   { id: "lantern", name: "Paper lantern", icon: <Lantern />, category: "decor", price: { currency: "coin", amount: 45 } },
@@ -20,8 +21,9 @@ export default function SpatialShopDemo() {
   const [wallet, setWallet] = React.useState(START_WALLET);
   const [status, setStatus] = React.useState("Choose a tab, then buy something");
   return (
-    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
+    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
+      <MeasuredBoard distance={1.5}>
       <SpatialShop
         id="demo-shop"
         title="Village shop"
@@ -31,8 +33,6 @@ export default function SpatialShopDemo() {
         categories={[{ id: "decor", label: "Decor" }, { id: "seeds", label: "Seeds" }]}
         cardSize={120}
         columns={3}
-        position={FRAME.position}
-        scale={FRAME.scale}
         onCategoryChange={(id) => setStatus(`Showing ${id === "all" ? "everything" : id}`)}
         onBuy={(item) => {
           const cost = typeof item.price === "object" && "amount" in item.price ? item.price.amount : 0;
@@ -40,6 +40,7 @@ export default function SpatialShopDemo() {
           setStatus(`Bought ${item.name}`);
         }}
       />
+      </MeasuredBoard>
     </SpatialDemoFrame>
   );
 }

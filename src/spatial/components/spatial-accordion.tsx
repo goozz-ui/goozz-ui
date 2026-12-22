@@ -106,7 +106,7 @@ function AccordionBoard({
   // The rows below stand where the fold has reached: the row tells how tall its board is, every frame it moves.
   const reported = React.useRef<number | null>(null);
   useFrame(() => {
-    const height = itemHeightOf(laid.trigger, laid.full, share.current);
+    const height = itemHeightOf(laid.trigger, laid.full, share.current, laid.border);
     if (reported.current === null || Math.abs(height - reported.current) > 1e-3) {
       reported.current = height;
       onLive(laid.row.value, height);
@@ -116,7 +116,7 @@ function AccordionBoard({
   if (!frame) return null;
 
   const { width, border, padX, chevronGap, innerPadTop, innerPadX } = rule;
-  const boardHeight = itemHeightOf(laid.trigger, laid.full, share.current);
+  const boardHeight = itemHeightOf(laid.trigger, laid.full, share.current, laid.border);
   const boardBox: SpatialBox = { x: box.x, y: box.y, width, height: boardHeight };
   const innerWidth = Math.max(0, width - 2 * border);
   const wordsWidth = Math.max(0, innerWidth - 2 * padX - ACCORDION.chevron - chevronGap);
@@ -214,12 +214,12 @@ function AccordionBoard({
             name={controlId}
           >
             {/* .gz-accordion__trigger: font: inherit, font-size var(--gz-font-size-md), on its centre line. */}
-            <SpatialText variant="body" box={{ x: padX, y: laid.trigger / 2, width: wordsWidth, height: laid.title.height }} maxWidth={wordsWidth}>
+            <SpatialText variant="body" box={{ x: padX, y: 0, width: wordsWidth, height: laid.trigger }} maxWidth={wordsWidth}>
               {laid.row.title}
             </SpatialText>
-            <group ref={chevron}>
-              {/* .gz-accordion__trigger svg: 18px, at the right, turned on the rule's own transition. */}
-              <SpatialGlyph glyph="chevron" size={ACCORDION.chevron} at={{ x: innerWidth - padX - ACCORDION.chevron / 2, y: laid.trigger / 2 }} material={material} />
+            {/* .gz-accordion__trigger svg: 18px, at the right, turned about its own centre on the rule's own transition. */}
+            <group ref={chevron} position={[(innerWidth / 2 - padX - ACCORDION.chevron / 2) * each, 0, 0]}>
+              <SpatialGlyph glyph="chevron" size={ACCORDION.chevron} material={material} />
             </group>
           </SpatialSurface>
         </group>
@@ -308,7 +308,7 @@ function SpatialAccordion({
 
   // What a row stands at now, while its unfold or fold is on the way: its board tells the stack, frame by frame.
   const [live, setLive] = React.useState<Readonly<Record<string, number>>>({});
-  const heightOf = (row: LaidRow) => live[row.row.value] ?? itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0);
+  const heightOf = (row: LaidRow) => live[row.row.value] ?? itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0, row.border);
   // The window is the whole stack: the 2D rule never scrolls an accordion, so this one cuts nothing away
   // (scrollable false), less the trailing gap no row shows.
   const tall = stackHeight(laid.map((row) => rowSizeOf(heightOf(row), rowGap)), rowGap);
