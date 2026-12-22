@@ -38,7 +38,7 @@ export type SpatialGaugeProps = {
 
 /**
  * The dial of the 2D gauge, in the 200 x 176 viewBox units of components/ui/gauge.tsx: a 72-unit track
- * 14 wide, 5 ticks 2 wide, tick numbers 22 units inside the track, a needle reaching to r - 10 and a
+ * 14 wide, 5 ticks 2 wide, tick numbers 25 units inside the track, a needle reaching to r - 10 and a
  * 9-unit hub. One unit is radius * 0.96 / 100 metres here.
  */
 const DIAL = {
@@ -49,7 +49,7 @@ const DIAL = {
   valueWidth: 8,
   ticks: 5,
   tick: { inner: 61, outer: 69, width: 2 },
-  tickText: 50,
+  tickText: 47,
   needle: { halfBase: 4, base: 8, tip: 62 },
   hub: { radius: 9, ring: 2.5, dot: 3.5 },
   /** How much of the drum the dial fills. */
@@ -91,7 +91,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
 
   const clear = tokens.border.thin;
   // Scale numbers sit where the 2D dial puts them. On a small dial the type is large for that room, so they
-  // shrink about their own centres until none touches the track or its neighbour.
+  // shrink about their own centres until none touches its mark or its neighbour.
   const ticks = tickValues.map((tick) => {
     const rad = toRad(tick.deg);
     const block = measure(tick.text, "caption");
@@ -99,7 +99,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
   });
   const tickFit = fitDialMarks(
     ticks.map(({ block, x, y }) => ({ at: { x, y }, width: block.width, height: block.height })),
-    { centre: { x: c, y: c }, radius: (DIAL.track.radius - DIAL.track.width / 2) * unit - clear, margin: clear },
+    { centre: { x: c, y: c }, radius: DIAL.tick.inner * unit - clear, margin: clear },
   );
   const tickBoxes = ticks.map(({ block, x, y }) => ({
     x: x - (block.width * tickFit) / 2,
@@ -116,7 +116,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
     radius: c - tokens.border.thick - tokens.border.thin / 2,
     top,
     gap: tokens.space["1"],
-    margin: clear,
+    margin: tokens.space["1"],
     obstacles: tickBoxes,
   });
 

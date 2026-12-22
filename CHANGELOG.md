@@ -17,7 +17,7 @@ The Business material, gone over part by part, and four new starters to go with 
 - Business at night: shadows no longer glow, and gauge marks, the Offline lamp and today's date are visible.
 - Command Palette: the pointer and the arrow keys share one highlight.
 - Popovers, menus, tooltips and hover cards keep 8px from the edge of the screen.
-- Gauge: tick labels no longer touch their marks.
+- Gauge, 2D and 3D: tick labels no longer touch their marks, and the 3D readout keeps clear of them.
 
 ## 0.37.1 · 2026-12-22
 

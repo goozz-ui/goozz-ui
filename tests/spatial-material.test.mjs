@@ -407,7 +407,7 @@ test("the numbers the surfaces and the dial restate are still the 2D kit's", () 
     "const r = 72;",
     "const p1 = polar(cx, cy, r - 11, deg);",
     "const p2 = polar(cx, cy, r - 3, deg);",
-    "const pt = polar(cx, cy, r - 22, deg);",
+    "const pt = polar(cx, cy, r - 25, deg);",
     '<polygon points={`${cx - 4},${cy + 8} ${cx + 4},${cy + 8} ${cx},${cy - r + 10}`} className="gz-gauge__needle-blade" />',
     '<circle cx={cx} cy={cy} r="9" className="gz-gauge__hub" />',
     '<circle cx={cx} cy={cy} r="3.5" className="gz-gauge__hub-dot" />',
