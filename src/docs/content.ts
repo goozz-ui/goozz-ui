@@ -140,6 +140,30 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: "field", title: "Field", file: "field", extraFiles: ["label"], dependencies: ["radix-ui"],
+    description: "One form row: a label, a control, a hint and a message. Field gives them ids and wires them together, so a click on the label, a screen reader and the invalid look all find the same control.",
+    examples: [
+      { id: "field-demo", description: "Send it empty to see the message arrive and the control follow." },
+      { id: "field-controls", title: "Around other controls", description: "FieldControl takes Input, Textarea, SelectTrigger, NumberField or Combobox." },
+    ],
+    usage: `import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+<Field required>
+  <FieldLabel>Village name</FieldLabel>
+  <FieldControl><Input name="village" /></FieldControl>
+  <FieldDescription>Up to 12 letters.</FieldDescription>
+  <FieldError>{errors.village}</FieldError>
+</Field>`,
+    props: [
+      { name: "invalid", type: "boolean", description: "Marks the control. A FieldError with a message does it by itself." },
+      { name: "required", type: "boolean", description: "Adds the mark to the label and aria-required to the control. Checking stays in your form." },
+      { name: "disabled", type: "boolean", description: "Disables the control in FieldControl. Radix Select takes disabled on its root." },
+      { name: "id", type: "string", description: "Id of the control. A generated one is used when left out." },
+    ],
+    notes: ["FieldError without children draws nothing, so it can stay in the form.", "Works with any form library: pass its props to the control, and its message to FieldError."],
+  },
+  {
     slug: "input", title: "Input", file: "input", dependencies: [],
     props: [
       { name: "type", type: "string", description: "Choose a native input type such as email." },
@@ -155,6 +179,20 @@ export const components: ComponentDoc[] = [
     ],
     usage: `import { Input } from "@/components/ui/input"\n\n<Input placeholder="Name your village…" />`,
     notes: ["Set aria-invalid=\"true\" for errors and always pair it with text; colour alone is never the only signal."],
+  },
+  {
+    slug: "number-field", title: "Number Field", file: "number-field", extraFiles: ["button", "input", "lib/controllable", "lib/number-step"], dependencies: ["@goozz-ui/icons"],
+    description: "A number in a well between two keys. Press a key for one step or hold it to keep going, type the number, or use the arrows.",
+    examples: [{ id: "number-field-demo" }, { id: "number-field-steps", title: "Decimals, negatives, disabled" }],
+    usage: `import { NumberField } from "@/components/ui/number-field"\n\n<NumberField aria-label="Sacks" defaultValue={3} min={0} max={99} onValueChange={(n) => setSacks(n)} />`,
+    props: [
+      { name: "value / defaultValue", type: "number | null", description: "The number, or null while the field is empty." },
+      { name: "onValueChange", type: "(value: number | null) => void", description: "Called by a step at once, and by typing on Enter or when the field is left." },
+      { name: "min / max", type: "number", description: "The range. A typed number outside it moves to the nearest edge." },
+      { name: "step", type: "number", description: "Size of one step. Default 1. Page Up and Page Down take ten." },
+      { name: "labels", type: "Partial<NumberFieldLabels>", description: "Names of the two buttons, for other languages." },
+    ],
+    notes: ["A comma or a point both work as the decimal mark.", "Name it with Field, a Label, or aria-label."],
   },
   {
     slug: "textarea", title: "Textarea", file: "textarea", dependencies: [],
@@ -285,7 +323,7 @@ export const components: ComponentDoc[] = [
     notes: ["EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry."],
   },
   {
-    slug: "command-palette", title: "Command Palette", file: "command-palette", extraFiles: ["lib/controllable"], dependencies: [],
+    slug: "command-palette", title: "Command Palette", file: "command-palette", extraFiles: ["lib/controllable", "lib/fold"], dependencies: [],
     description: "Search local commands by label and keywords, including Vietnamese text without accents. Try don hang in the example.",
     examples: [{ id: "command-palette-demo" }],
     usage: `import { Button, CommandPalette } from "@goozz-ui/ui"
@@ -411,8 +449,24 @@ export const components: ComponentDoc[] = [
       { name: "children", type: "ReactNode", description: "Pair DialogTrigger with DialogContent and give it a DialogTitle." },
     ],
     description: "A framed board that bounces in over a warm dimmed backdrop, and drops away on close.",
-    examples: [{ id: "dialog-demo" }, { id: "dialog-confirm", title: "Confirm a destructive action" }],
+    examples: [{ id: "dialog-demo" }],
+    notes: ["To ask before an act that cannot be undone, use Alert Dialog: it starts on the safe answer and stays open until there is one."],
     usage: `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog"`,
+  },
+  {
+    slug: "alert-dialog", title: "Alert Dialog", file: "alert-dialog", extraFiles: ["button"], dependencies: ["radix-ui"],
+    description: "A question that needs an answer: before a delete, a purchase or anything that cannot be undone. Focus starts on the safe answer, and a click outside does not close it.",
+    examples: [
+      { id: "alert-dialog-demo" },
+      { id: "alert-dialog-pending", title: "Work before it closes", description: "Keep it open and pending until the act is done." },
+    ],
+    usage: `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"`,
+    props: [
+      { name: "open / defaultOpen / onOpenChange", type: "boolean / boolean / (open: boolean) => void", description: "Control or initialize visibility." },
+      { name: "AlertDialogAction", type: "ButtonProps", description: "The button that does it. Red unless you pass variant." },
+      { name: "AlertDialogCancel", type: "ButtonProps", description: "The way out. It takes the focus when the dialog opens." },
+    ],
+    notes: ["Name the act on its button (Remove coop), never OK or Yes.", "Always give it an AlertDialogDescription that says what will happen."],
   },
   {
     slug: "toast", title: "Toast", file: "sonner", extraFiles: ["glyphs"], dependencies: ["sonner"],
@@ -527,7 +581,28 @@ const columns: DataTableColumnDef<Plot>[] = [
     usage: `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"`,
   },
   {
-    slug: "dropdown-menu", title: "Dropdown Menu", file: "dropdown-menu", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
+    slug: "combobox", title: "Combobox", file: "combobox", extraFiles: ["input", "lib/controllable", "lib/fold"], dependencies: ["radix-ui", "@goozz-ui/icons"],
+    description: "A select you can type in, for lists too long to scan. Accents do not matter: jalapeno finds Jalapeño.",
+    examples: [{ id: "combobox-demo" }],
+    usage: `import { Combobox } from "@/components/ui/combobox"
+
+<Combobox
+  aria-label="Crop"
+  placeholder="Type a crop"
+  options={[{ value: "rice", label: "Rice", keywords: ["paddy"] }, { value: "corn", label: "Corn" }]}
+  onValueChange={(value) => setCrop(value)}
+/>`,
+    props: [
+      { name: "options", type: "ComboboxOption[]", description: "Each has a unique value and a label, with optional keywords, group and disabled." },
+      { name: "value / defaultValue", type: "string | null", description: "The value of the chosen option." },
+      { name: "onValueChange", type: "(value: string | null) => void", description: "Receives the chosen value, or null when the text is cleared." },
+      { name: "name", type: "string", description: "Sends the chosen value, not the text, with a form." },
+      { name: "labels", type: "Partial<ComboboxLabels>", description: "The name of the chevron button and the text shown when nothing matches." },
+    ],
+    notes: ["Text that matches no option is not kept: leaving the field brings the last choice back.", "For up to about ten options, Select is quicker."],
+  },
+  {
+    slug: "dropdown-menu", title: "Dropdown Menu", file: "dropdown-menu", extraFiles: ["glyphs", "lib/fold"], dependencies: ["radix-ui"],
     description: "Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items, and an optional full-text search.",
     examples: [
       { id: "dropdown-menu-demo" },
@@ -886,11 +961,11 @@ export const pages: Page[] = [
 
 /** Sidebar and index sections for components, in reading order. */
 export const COMPONENT_SECTIONS: [string, string[]][] = [
-  ["Forms", ["button", "input", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "toggle-group", "calendar"]],
+  ["Forms", ["button", "field", "input", "number-field", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "combobox", "toggle-group", "calendar"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
-  ["Overlays", ["dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
+  ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],

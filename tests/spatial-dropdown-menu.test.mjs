@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { glass, kitPlays, plastic } from "./kit-css.mjs";
 import { LAYER_RULE } from "../src/spatial/layer-rule.ts";
+import { fold } from "../src/lib/fold.ts";
 import { MENU, MENU_ANIMATION, MENU_BOARD_BACKGROUND, MENU_CLOSED, MENU_SEARCH, foldMenuText, menuMatches, menuNextMatch, menuTypeaheadSearch, MENU_TYPEAHEAD_RESET_MS, reduceMenuOpen } from "../src/spatial/menu-state.ts";
 import { MENU_RADIO_DOT } from "../src/spatial/menu-paint.ts";
 import { resolveTextStyle } from "../src/spatial/text-style.ts";
@@ -225,9 +226,8 @@ test("the search row stands outside the board's window, and the query filters th
   assert.ok(layer.includes("+ unscrolledHeight"), "the board grows with what stands outside the window too");
   assert.ok(spatial.includes("unscrolled={search ? React.cloneElement(search, { onValueChange: setQuery }) : null}"), "the search row is the layer's, and its field reports to the board's state");
   // The matching is the 2D search's: every word of the query, folded, in the label and the keywords.
-  assert.ok(twoD.includes("normalize(\"NFD\")") && twoD.includes('replace(/[đĐ]/g, "d")'), "the 2D search folds case, accents and đ");
-  assert.equal(foldMenuText("Café"), "cafe");
-  assert.equal(foldMenuText("Đắp"), "dap");
+  assert.match(twoD, /import \{ fold \} from "@\/lib\/fold"/, "the 2D search folds its text with lib/fold");
+  for (const [text, folded] of [["Café", "cafe"], ["Đắp", "dap"]]) assert.deepEqual([foldMenuText(text), fold(text)], [folded, folded]);
   // Every word must stand: "dec furn" is not Decorate, though both words are near it.
   assert.equal(menuMatches("", "Decorate"), true, "an empty query matches everything");
   assert.equal(menuMatches("dec", "Decorate"), true);

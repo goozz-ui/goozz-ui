@@ -919,6 +919,16 @@
   .gz-hint { color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
   .gz-hint--error { color: var(--gz-danger-ink); }
 
+  /* ---------- Field: a label, a control, its hint and its message ---------- */
+  .gz-field { display: grid; align-content: start; gap: var(--gz-space-2); min-width: 0; }
+  .gz-field__hint, .gz-field__error { margin: 0; }
+  .gz-field__required { margin-inline-start: calc(var(--gz-space-1) * -1); color: var(--gz-danger-ink); }
+  .gz-field__error { animation: gz-rise var(--gz-motion-enter) var(--gz-motion-ease-out); }
+
+  /* ---------- Number field: the well between two keys ---------- */
+  .gz-number { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--gz-space-2); }
+  .gz-number .gz-input { min-width: 4ch; padding-inline: var(--gz-space-2); text-align: center; font-variant-numeric: tabular-nums; }
+
   /* ---------- Checkbox ---------- */
   .gz-checkbox {
     display: inline-grid;
@@ -1434,9 +1444,10 @@
     .gz-overlay { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   .gz-overlay[data-state="closed"] { animation: gz-fade-out var(--gz-motion-base) ease-in forwards; }
+  /* One layer (50) for all that floats: what opens last lies on top, a menu over the dialog it is in. */
   .gz-dialog {
     position: fixed;
-    z-index: 51;
+    z-index: 50;
     left: 50%;
     top: 50%;
     display: grid;
@@ -1708,6 +1719,19 @@
   .gz-select:disabled { opacity: 0.55; border-style: dashed; cursor: not-allowed; }
   .gz-menu--select { width: var(--radix-select-trigger-width); min-width: max(var(--radix-select-trigger-width), 180px); }
 
+  /* ---------- Combobox: a well you type in, with the select's chevron and board ---------- */
+  .gz-combobox { position: relative; }
+  .gz-combobox .gz-input { padding-right: var(--gz-size-touch); text-overflow: ellipsis; }
+  .gz-combobox__toggle {
+    position: absolute; inset-block: 0; right: 0; display: grid; place-items: center; width: var(--gz-size-touch); padding: 0;
+    border: 0; background: none; color: var(--gz-text); cursor: pointer;
+  }
+  .gz-combobox__toggle svg { width: 18px; height: 18px; rotate: 90deg; transition: rotate var(--gz-motion-base) var(--gz-motion-ease-bounce); }
+  .gz-combobox[data-state="open"] .gz-combobox__toggle svg { rotate: -90deg; }
+  .gz-combobox__toggle:active:not(:disabled) svg { scale: 0.86; }
+  .gz-combobox__toggle:disabled { color: var(--gz-text-muted); cursor: not-allowed; }
+  .gz-menu--combobox { width: max(var(--radix-popover-trigger-width), 180px); max-height: min(var(--radix-popover-content-available-height), 320px); overscroll-behavior: contain; }
+
   /* ---------- Radio group: marbles in sunken cups ---------- */
   .gz-radio {
     display: inline-grid;
@@ -1793,7 +1817,7 @@
   /* ---------- Sheet: a board that slides in from an edge ---------- */
   .gz-sheet {
     position: fixed;
-    z-index: 51;
+    z-index: 50;
     display: flex;
     flex-direction: column;
     gap: var(--gz-space-4);

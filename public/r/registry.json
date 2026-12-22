@@ -211,6 +211,49 @@
       ]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A label, a control, its hint and its message, wired together.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/label"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number between two keys: press, hold, type or use the arrows.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/number-step"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -342,7 +385,8 @@
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/dialog",
         "goozz-ui/goozz-ui/input",
-        "goozz-ui/goozz-ui/controllable"
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/fold"
       ],
       "files": [
         {
@@ -451,6 +495,30 @@
       "files": [
         {
           "path": "src/lib/controllable.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fold",
+      "type": "registry:lib",
+      "title": "Fold",
+      "description": "Text for matching: no accents, lower case, and Vietnamese đ as d.",
+      "files": [
+        {
+          "path": "src/lib/fold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "number-step",
+      "type": "registry:lib",
+      "title": "Number step",
+      "description": "Read a typed number, and step it inside a range without rounding noise.",
+      "files": [
+        {
+          "path": "src/lib/number-step.ts",
           "type": "registry:lib"
         }
       ]
@@ -882,6 +950,27 @@
       ]
     },
     {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A question that needs an answer before anything else.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/portal-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sonner",
       "type": "registry:ui",
       "title": "Sonner",
@@ -1019,6 +1108,30 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A select you can type in, with or without accents.",
+      "dependencies": [
+        "radix-ui",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/fold",
+        "goozz-ui/goozz-ui/portal-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
@@ -1031,7 +1144,8 @@
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/glyphs",
-        "goozz-ui/goozz-ui/portal-theme"
+        "goozz-ui/goozz-ui/portal-theme",
+        "goozz-ui/goozz-ui/fold"
       ],
       "files": [
         {

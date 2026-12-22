@@ -132,8 +132,18 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/field",
+      "title": "Field",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/input",
       "title": "Input",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/number-field",
+      "title": "Number Field",
       "group": "Components"
     },
     {
@@ -227,6 +237,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/alert-dialog",
+      "title": "Alert Dialog",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/toast",
       "title": "Toast",
       "group": "Components"
@@ -254,6 +269,11 @@
     {
       "path": "/docs/components/select",
       "title": "Select",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/combobox",
+      "title": "Combobox",
       "group": "Components"
     },
     {

@@ -27,37 +27,27 @@ export function IconsSection() {
         <div className="home-use__copy">
           <h2 id="icons-title" className="home-use__title">{ICON_COUNT} cozy line icons, tinted in your palette.</h2>
           <p className="home-p">
-            Original icons drawn on Lucide's grid with lucide-react names and props, so moving over is one import line. A soft tint sits
-            under the line by default, in four colour roles that follow your palette or take your own colours. Small details drop out
-            below 20 px, and Goozz Spatial paints the same paths in 3D.
+            Drawn on Lucide's grid with lucide-react names and props, so moving over is one import line. The soft tint follows your
+            palette, takes your own colours, or turns off.
           </p>
-          <ul className="home-icons__facts">
-            <li>Lucide-compatible names and props</li>
-            <li>Tint on by default, or <code className="doc-inline">tint={"{false}"}</code></li>
-            <li>4 roles: <code className="doc-inline">--gz-icon-primary</code>, secondary, accent, soft</li>
-            <li>Details from 20 px (<code className="doc-inline">minSize</code>)</li>
-            <li>3D-ready in Goozz Spatial</li>
-          </ul>
+          <CodeBlock code={`npm install @goozz-ui/icons\n\n- import { House } from "lucide-react";\n+ import { House } from "@goozz-ui/icons";`} />
           <div className="home-cta">
             <Button asChild><Link to="/docs/icons">Browse the icons</Link></Button>
           </div>
         </div>
-        <div className="home-use__demo home-icons__demo">
-          <div className="doc-stage home-use__stage home-icons__stage">
-            <ToggleGroup type="single" value={look} onValueChange={(v) => v && setLook(v as Look)} aria-label="Icon tint">
-              <ToggleGroupItem value="palette">Palette</ToggleGroupItem>
-              <ToggleGroupItem value="one">One colour</ToggleGroupItem>
-              <ToggleGroupItem value="line">Line only</ToggleGroupItem>
-            </ToggleGroup>
-            <div className="home-icons__grid" role="img" aria-label={`${STRIP.length} Goozz Icons: ${STRIP.map((Icon) => Icon.displayName?.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase()).join(", ")}`}>
-              {STRIP.map((Icon) => (
-                <span key={Icon.displayName}>
-                  <Icon size={32} tint={look !== "line"} colors={look === "one" ? ONE : undefined} />
-                </span>
-              ))}
-            </div>
+        <div className="doc-stage home-use__demo home-use__stage home-icons__stage">
+          <ToggleGroup type="single" value={look} onValueChange={(v) => v && setLook(v as Look)} aria-label="Icon tint">
+            <ToggleGroupItem value="palette">Palette</ToggleGroupItem>
+            <ToggleGroupItem value="one">One colour</ToggleGroupItem>
+            <ToggleGroupItem value="line">Line only</ToggleGroupItem>
+          </ToggleGroup>
+          <div className="home-icons__grid" role="img" aria-label={`${STRIP.length} Goozz Icons: ${STRIP.map((Icon) => Icon.displayName?.replace(/([a-z])([A-Z0-9])/g, "$1 $2").toLowerCase()).join(", ")}`}>
+            {STRIP.map((Icon) => (
+              <span key={Icon.displayName}>
+                <Icon size={32} tint={look !== "line"} colors={look === "one" ? ONE : undefined} />
+              </span>
+            ))}
           </div>
-          <CodeBlock code={`npm install @goozz-ui/icons\n\n- import { House, Heart } from "lucide-react";\n+ import { House, Heart } from "@goozz-ui/icons";`} />
         </div>
       </div>
     </section>

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fold",
+  "title": "Fold",
+  "description": "Text for matching: no accents, lower case, and Vietnamese đ as d.",
+  "files": [
+    {
+      "path": "src/lib/fold.ts",
+      "content": "/** Text for matching: no accents, lower case, and Vietnamese đ as d. \"Đơn hàng\" is found by \"don hang\". */\nexport const fold = (text: string) => text.normalize(\"NFD\").replace(/\\p{M}/gu, \"\").toLowerCase().replaceAll(\"đ\", \"d\");\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}
