@@ -20,10 +20,11 @@ import { SpatialListRowContext, type SpatialListRow } from "./list-context";
 import type { SpatialListStep } from "./list-state";
 import { MENU_TYPEAHEAD_RESET_MS, menuNextMatch, menuTypeaheadSearch } from "./menu-state";
 import { gridRows, insideLayer, listSetOf, membersOf, menuKeyAction, mirrorLayerDom, mirrorMarks, noteView, rowOf, subTriggerOf, type MirrorNoteRole } from "./mirror-state";
+import { mirrorNoteDom } from "./mirror-state";
 import type { SpatialCaret } from "./text-state";
 
 /** What a floating layer is to a screen reader, as the 2D overlays are: a dialog, a menu, a listbox (select content) or a tooltip. */
-export type SpatialLayerRole = "dialog" | "menu" | "listbox" | "tooltip";
+export type SpatialLayerRole = "dialog" | "alertdialog" | "menu" | "listbox" | "tooltip";
 
 /**
  * For a tooltip round a control: the DOM id of the tag's node while the tag is open, which the control names in
@@ -72,6 +73,8 @@ export type SpatialMirrorItem = (
       onActivate: () => void;
       onFocusChange?: (focused: boolean) => void;
       list?: SpatialListRow;
+      /** Reached by a pointer and by a screen reader, not by Tab (tabIndex={-1}): the steps of a number field. */
+      skipTab?: boolean;
     }
   | {
       id: string;
@@ -150,6 +153,9 @@ export type SpatialMirrorItem = (
       onActivate: () => void;
       onFocusChange?: (focused: boolean) => void;
       list?: SpatialListRow;
+      skipTab?: boolean;
+      /** The DOM id of the node, for a field that names it in aria-activedescendant. */
+      domId?: string;
     }
   | {
       id: string;
@@ -182,6 +188,8 @@ export type SpatialMirrorItem = (
       onClose?: () => void;
       /** Whether the focus comes into the layer when it opens. A tooltip cannot take it; everything else can. */
       autoFocus?: boolean;
+      /** The DOM id of the node that describes the layer (an alert dialog's question). */
+      describedby?: string;
     }
   | {
       id: string;
@@ -198,6 +206,10 @@ export type SpatialMirrorItem = (
       invalid?: boolean;
       required?: boolean;
       maxLength?: number;
+      /** The DOM ids of the hint and the message of the field around it: aria-describedby. */
+      describedby?: string;
+      /** What else the DOM field wears and hears (a combobox, a spin button): its role and ARIA, its keys, its blur. */
+      dom?: React.InputHTMLAttributes<HTMLInputElement>;
       /** Gives the value of the field as the user edits it. */
       onChange: (value: string) => void;
       /** Says where the caret and the selection stand, whenever they move. */
@@ -665,6 +677,10 @@ export type UseSpatialControlOptions = {
   current?: boolean;
   /** The group the control is an option of (useSpatialGroup). */
   group?: string;
+  /** Out of the tab order on the mirror. */
+  skipTab?: boolean;
+  /** The DOM id of the mirror node. */
+  domId?: string;
 };
 
 /**
@@ -725,6 +741,8 @@ export function useSpatialControl({
   controls,
   current,
   group,
+  skipTab,
+  domId,
 }: UseSpatialControlOptions) {
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -794,6 +812,8 @@ export function useSpatialControl({
       describedby: described,
       current,
       group: group ?? scope?.id,
+      skipTab,
+      domId,
       disabled,
       pending,
       layer,
@@ -808,7 +828,7 @@ export function useSpatialControl({
     } as SpatialMirrorItem);
     // A list that mounts only some of its rows hears that this control is in one of them.
     if (row) rowControl?.(row.list, row.row, id);
-  }, [id, label, role, checked, expanded, haspopup, controls, described, current, opens, scope, group, disabled, pending, sound, playSfx, tellActivated, registerMirror, dispatch, layer, row, rowControl]);
+  }, [id, label, role, checked, expanded, haspopup, controls, described, current, opens, scope, group, disabled, pending, sound, playSfx, tellActivated, registerMirror, dispatch, layer, row, rowControl, skipTab, domId]);
 
   const dwell=React.useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   const clearDwell=React.useCallback(()=>clearTimeout(dwell.current),[]);
@@ -1202,19 +1222,22 @@ function LayerNode({ item, children, intent }: { item: LayerItem; children?: Rea
   // holding the focus the first one gave it.
   const hadFocus = React.useRef<HTMLElement | null>(null);
   const mine = React.useRef(false);
+  // A layer that does not take the focus may hold it before its own effect runs (the alert dialog's Cancel
+  // takes it), so what opened it is read at the first render.
+  const [opener] = React.useState(() => (typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null)));
 
   React.useEffect(() => {
     const node = ref.current;
     // A tooltip is read, not entered.
     if (!node || item.role === "tooltip") return;
-    if (node.contains(document.activeElement) && !mine.current) return; // a layer that opens under the pointer already inside it is left alone
+    if (node.contains(document.activeElement) && !mine.current && item.autoFocus !== false) return; // a layer that opens under the pointer already inside it is left alone
     if (!node.contains(document.activeElement)) {
       hadFocus.current = document.activeElement as HTMLElement | null;
       if (item.autoFocus !== false) {
         node.focus({ preventScroll: true });
         mine.current = true;
       }
-    }
+    } else if (item.autoFocus === false) hadFocus.current = opener;
     // A menu or a listbox opened from the keyboard (menuKeyAction) puts the focus on its first row, or its last for ArrowUp.
     // Its rows register after the layer does (and are drawn once it is placed), so the focus waits for them: a frame at a time, up to 3 s.
     const want = intent.current;
@@ -1242,7 +1265,7 @@ function LayerNode({ item, children, intent }: { item: LayerItem; children?: Rea
       const letGo = active === null || active === document.body || !active.isConnected;
       if (gone && before?.isConnected && letGo) before.focus({ preventScroll: true });
     };
-  }, [item.role, item.autoFocus]);
+  }, [item.role, item.autoFocus, opener]);
 
   if (item.role === "tooltip") {
     return (
@@ -1260,7 +1283,24 @@ function LayerNode({ item, children, intent }: { item: LayerItem; children?: Rea
       role={item.role}
       aria-label={item.label}
       aria-modal={item.modal || undefined}
+      aria-describedby={item.describedby}
       tabIndex={-1}
+      // A press on the scene, or a button going disabled, drops the focus on the body; a question that must be answered takes it back.
+      onBlur={
+        item.role === "alertdialog"
+          ? (e) => {
+              const held = e.target as HTMLElement;
+              const board = e.currentTarget;
+              if (e.relatedTarget) return;
+              window.setTimeout(() => {
+                if (!held.isConnected || document.activeElement !== document.body) return;
+                held.focus({ preventScroll: true });
+                // A button the pending act has disabled cannot take it back: the board holds it.
+                if (document.activeElement === document.body) board.focus({ preventScroll: true });
+              });
+            }
+          : undefined
+      }
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           if (!close.current) return;
@@ -1384,6 +1424,8 @@ function MirrorField({ item }: { item: TextBoxItem }) {
     spatial?.reportFocus(item.id);
   };
   const shared = {
+    ...item.dom,
+    "aria-describedby": item.describedby,
     "data-spatial-mirror": item.id,
     "aria-label": item.label,
     "aria-invalid": item.invalid || undefined,
@@ -1398,12 +1440,18 @@ function MirrorField({ item }: { item: TextBoxItem }) {
     onSelect: read,
     onKeyUp: read,
     onFocus: focusCame,
-    onBlur: () => live.current.onFocusChange?.(false),
-    onKeyDown: (event: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => live.current.onKeyDown?.(event),
+    onBlur: (event: React.FocusEvent<HTMLInputElement>) => {
+      live.current.dom?.onBlur?.(event);
+      live.current.onFocusChange?.(false);
+    },
+    onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => {
+      live.current.dom?.onKeyDown?.(event);
+      if (!event.defaultPrevented) live.current.onKeyDown?.(event);
+    },
   } as const;
 
   return item.multiline ? (
-    <textarea ref={ref as React.RefObject<HTMLTextAreaElement>} rows={1} {...shared} />
+    <textarea ref={ref as React.RefObject<HTMLTextAreaElement>} rows={1} {...(shared as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement>)} />
   ) : (
     <input ref={ref as React.RefObject<HTMLInputElement>} type={item.masked ? "password" : "text"} {...shared} />
   );
@@ -1446,6 +1494,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
       key={m.id}
       type="button"
       data-spatial-mirror={m.id}
+      id={"domId" in m ? m.domId : undefined}
       role={m.kind !== "toggle" ? m.kind : undefined}
       onKeyDown={(e) => {
         // The arrows of a trigger and of a sub-menu's row open what they name, as Radix's handlers do; Enter and Space
@@ -1483,7 +1532,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
   const note = (m: Extract<SpatialMirrorItem, { kind: "note" }>) => {
     const view = noteView(m);
     return (
-      <div key={m.id} data-spatial-mirror={m.id} role={view.role} aria-label={view.ariaLabel}>
+      <div key={m.id} id={mirrorNoteDom(m.id)} data-spatial-mirror={m.id} role={view.role} aria-label={view.ariaLabel}>
         {view.text}
       </div>
     );
@@ -1558,8 +1607,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
         );
       }
       if (m.kind === "textbox") return <MirrorField key={m.id} item={m} />;
-      if (m.kind === "button") return option(m, 0);
-      if ("onActivate" in m) return option(m, 0);
+      if ("onActivate" in m) return option(m, "skipTab" in m && m.skipTab ? -1 : 0);
       if (m.kind === "slider") {
         return (
           <div

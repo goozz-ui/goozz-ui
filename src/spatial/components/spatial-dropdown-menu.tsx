@@ -71,6 +71,14 @@ type MenuRowProps = {
   open?: boolean;
 };
 
+/**
+ * A row whose highlight a text field holds (a combobox): the field keeps the focus, says which row is lit, hears
+ * where the pointer rests, and names the row's node in aria-activedescendant.
+ */
+export type SpatialMenuRowHeld = { highlighted: boolean; domId: string; onHover: () => void };
+/** What the field around a board holds of each of its rows, by the row's id. Null on a menu's own board. */
+export const SpatialMenuHeldContext = React.createContext<((id: string) => SpatialMenuRowHeld | undefined) | null>(null);
+
 /** Where the indicator square sits on a row, in design px from its top-left corner: .gz-menu__indicator, left 9px, 18px square. */
 const indicatorBox = (rowHeight: number): SpatialBox => ({
   x: MENU.indicatorAt,
@@ -92,10 +100,14 @@ const indicatorCentre = (box: SpatialMenuRowBox, px: (value: number) => number):
 function MenuRow({ id, label, group, box, material, disabled = false, danger = false, shortcut, onPress, role = "menuitem", checked, indicator, chevron = false, open = false }: MenuRowProps) {
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
+  const held = React.useContext(SpatialMenuHeldContext)?.(id);
   // A row that opens a sub-menu is Radix's sub-trigger: a menuitem that says what it opens and whether it is open.
   // A sub-menu row names the board it opens (its id is the board's), as Radix's sub-trigger names its content while open.
-  const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });
-  const highlighted = !disabled && (open || state.focused || state.phase === "hovered" || state.phase === "pressed");
+  const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined, skipTab: held ? true : undefined, domId: held?.domId });
+  const highlighted = !disabled && (held ? held.highlighted : open || state.focused || state.phase === "hovered" || state.phase === "pressed");
+  useOnChange(state.phase === "hovered", (hovered) => {
+    if (hovered && !disabled) held?.onHover();
+  });
 
   if (!frame || !box) return null;
 
@@ -118,7 +130,18 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
         veil={highlighted && glass ? "hover" : undefined}
         animate={false}
         opacity={disabled ? MENU.disabledOpacity : undefined}
-        handlers={pointerHandlers}
+        handlers={
+          held
+            ? {
+                ...pointerHandlers,
+                // The press is the row's, and the focus stays in the field (the 2D board prevents mousedown).
+                onPointerDown: (event) => {
+                  (event.nativeEvent as Event | undefined)?.preventDefault();
+                  pointerHandlers.onPointerDown(event);
+                },
+              }
+            : pointerHandlers
+        }
         hitPadding={0}
       >
         {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
@@ -832,3 +855,4 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
 export { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
 /** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
 export { SpatialMenuBoard };
+export { MenuEmpty as SpatialMenuEmpty };
