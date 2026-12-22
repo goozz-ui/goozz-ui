@@ -3791,7 +3791,8 @@
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "goozz-ui/goozz-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/data-table-core"
       ],
       "files": [
         {
@@ -3819,7 +3820,8 @@
         "goozz-ui/goozz-ui/spatial-select",
         "goozz-ui/goozz-ui/spatial-skeleton",
         "goozz-ui/goozz-ui/spatial-table",
-        "goozz-ui/goozz-ui/spatial-tooltip"
+        "goozz-ui/goozz-ui/spatial-tooltip",
+        "goozz-ui/goozz-ui/data-table-core"
       ],
       "files": [
         {

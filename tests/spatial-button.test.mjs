@@ -44,7 +44,7 @@ test("the numbers are .gz-button's and .gz-button--sm's, in the tokens the rules
   plastic.declares(".gz-button::before", "position: absolute", "top: 4px", "left: 10px", "width: min(38%, 38px)", "height: 4px");
   plastic.declares(".gz-button--sm::before", "top: 3px", "left: 6px", "height: 3px");
   // A capsule under Liquid Glass has no border and no glint, and is round at either size.
-  glass.declares('.gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"]))', "border-width: 0", "border-radius: var(--gz-radius-full)");
+  glass.declares('.gz-button:where(:not(.gz-button--ghost, :is(:disabled, [aria-disabled="true"]):not([data-pending="true"])))', "border-width: 0", "border-radius: var(--gz-radius-full)");
   glass.declares(".gz-button::before", "display: none");
   // The 2D Button's own sizes: the default one is the md rule, and sm is .gz-button--sm.
   const sizes = twoDee.slice(twoDee.indexOf("size: {"), twoDee.indexOf("},", twoDee.indexOf("size: {")));
@@ -87,8 +87,9 @@ test("SpatialButton draws its small size as .gz-button--sm does", () => {
   assert.ok(spatial.includes("size?: ButtonSize;"), "the button takes the 2D Button's size");
   assert.ok(spatial.includes('const LABEL_VARIANT = { md: "label", sm: "label-sm" } as const;'), "its label is set in its size's own type");
   assert.ok(spatial.includes("const text = measure(label, LABEL_VARIANT[size]);"), "and measured as it will be drawn");
-  assert.ok(spatial.includes("const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size] - ring - gap);"), "in the padding of its size either side");
+  assert.ok(spatial.includes("const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size]);"), "in the padding of its size either side");
   assert.ok(spatial.includes('<SpatialText variant={LABEL_VARIANT[size]}'), "and drawn in it");
+  assert.ok(spatial.includes("x: (frame.width - ring) / 2, y: (frame.height - ring) / 2"), "a pending ring stands in the middle, where the label was");
   // A small button in plastic is the one whose wall is its size's own; under glass a capsule is a slab of the
   // thickness the material gives it, at either size.
   assert.ok(spatial.includes('const small = size === "sm" && !colors.isGlass;'), "the small wall is plastic's alone");

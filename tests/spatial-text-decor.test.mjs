@@ -76,7 +76,7 @@ test("the shadows of a rule's letters are read as a box-shadow's are: never insi
     assert.deepEqual(cssTextShadows(written, theme), [{ x: 0, y: 1, blur: 0, spread: 0, color: palette[wall].toLowerCase(), alpha: 1 }]);
   }
   for (const variant of ["secondary", "reward"]) assert.ok(!/-webkit-text-stroke|text-shadow/.test(plastic.rulesOf(`.gz-button--${variant}`)[0]), `.gz-button--${variant}'s label throws no shade`);
-  const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"]))', "text-shadow");
+  const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :is(:disabled, [aria-disabled="true"]):not([data-pending="true"])))', "text-shadow");
   assert.equal(underGlass, "none");
   assert.deepEqual(cssTextShadows(underGlass, theme), []);
   plastic.declares('.gz-button:disabled:not([data-pending="true"])', "text-shadow: none");

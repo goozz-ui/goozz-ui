@@ -202,6 +202,10 @@
     cursor: progress;
     filter: saturate(var(--gz-feedback-pending-saturate));
   }
+  /* The ring stands where the label was, and the label keeps its room and its name for a screen reader. */
+  .gz-button[data-pending="true"]:has(> .gz-spinner) { overflow: clip; color: transparent; text-shadow: none; }
+  .gz-button[data-pending="true"] > .gz-spinner { position: absolute; inset: 0; margin: auto; color: var(--fg); }
+  .gz-button[data-pending="true"] > .gz-spinner ~ * { opacity: 0; }
   .gz-button[data-error="true"] {
     border-color: var(--gz-danger);
     box-shadow:

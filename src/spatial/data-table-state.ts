@@ -205,9 +205,9 @@ export function facetCounts<T>(
   return facetOptions(filterRows(rows, query, facets.filter((facet) => facet.column !== except), read, cells), (row) => read(row, except));
 }
 
-/** The chips a facet button shows (data-table.tsx): up to two chosen values, then "N selected". */
-export function facetChips(chosen: readonly string[]): string[] {
-  return chosen.length > 2 ? [`${chosen.length} selected`] : [...chosen];
+/** The chips a facet button shows (data-table.tsx): up to two chosen values, then their count in the table's words ("3 selected"). */
+export function facetChips(chosen: readonly string[], selected: (count: number) => string): string[] {
+  return chosen.length > 2 ? [selected(chosen.length)] : [...chosen];
 }
 
 /** What checking or unchecking one value leaves chosen (a facet's value, a row's checkbox): `on` is the state the checkbox turns to. */

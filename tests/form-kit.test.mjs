@@ -65,6 +65,16 @@ test("DataTable writes no English outside its default labels", () => {
   const source = readFileSync(new URL("../src/components/ui/data-table.tsx", import.meta.url), "utf8");
   const body = source.slice(source.indexOf("const LabelsContext"));
   assert.deepEqual(body.match(/(?:label|placeholder|valuetext)=(?:"|\{`)[A-Z][^"`]*|>\s*[A-Z][a-z]+[^<>{}()=;]*</g) ?? [], []);
+  // The 3D table takes the same words: each one it has a place for is read from the labels.
+  const spatial = readFileSync(new URL("../src/spatial/components/spatial-data-table.tsx", import.meta.url), "utf8");
+  assert.deepEqual(spatial.match(/(?:label|placeholder|content|words|title)(?:=|: )\{?["`][A-Z][^"`]*/g) ?? [], []);
+});
+
+test("a pending Button keeps its width and the name of its label", () => {
+  const source = readFileSync(new URL("../src/components/ui/button.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes("getComputedStyle(node.current).width"), "the width is held from the last frame with the old label");
+  const css = readFileSync(new URL("../src/styles/components.css", import.meta.url), "utf8");
+  assert.ok(css.includes('.gz-button[data-pending="true"]:has(> .gz-spinner) { overflow: clip; color: transparent; text-shadow: none; }'), "the label is unseen, not taken out");
 });
 
 test("a range of days reads the same from the server and in the browser", () => {

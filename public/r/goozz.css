@@ -821,6 +821,10 @@
     cursor: progress;
     filter: saturate(var(--gz-feedback-pending-saturate));
   }
+  /* The ring stands where the label was, and the label keeps its room and its name for a screen reader. */
+  .gz-button[data-pending="true"]:has(> .gz-spinner) { overflow: clip; color: transparent; text-shadow: none; }
+  .gz-button[data-pending="true"] > .gz-spinner { position: absolute; inset: 0; margin: auto; color: var(--fg); }
+  .gz-button[data-pending="true"] > .gz-spinner ~ * { opacity: 0; }
   .gz-button[data-error="true"] {
     border-color: var(--gz-danger);
     box-shadow:
@@ -5069,6 +5073,8 @@
     color: GrayText !important;
     border-color: GrayText !important;
   }
+  .gz-button[data-pending="true"]:has(> .gz-spinner) { forced-color-adjust: none; color: transparent !important; }
+  .gz-button[data-pending="true"] > .gz-spinner { color: GrayText; }
   .gz-button[aria-pressed="true"], .gz-button:focus-visible, .gz-input:focus-visible {
     outline: 2px solid Highlight !important;
     outline-offset: 2px;
@@ -5113,7 +5119,7 @@
 
   @scope ([data-material="glass"]) to ([data-material="plastic"], [data-material="business"]) {
     /* ---------- Controls: clear glass capsules ---------- */
-    .gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"])) {
+    .gz-button:where(:not(.gz-button--ghost, :is(:disabled, [aria-disabled="true"]):not([data-pending="true"]))) {
       --face-glass: var(--gz-glass-fill);
       border-width: 0;
       border-radius: var(--gz-radius-full);

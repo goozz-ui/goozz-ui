@@ -52,7 +52,7 @@ import {
     { name: "position / rotation / scale", type: "[number, number, number] / number", default: "[0, 0, 0] / 1", description: "3D transform in scene units (meters)." },
     { name: "width / height", type: "number", default: "0.42 / 0.18", description: "Physical button dimensions in scene units." },
     { name: "travel", type: "number", default: "lift - press", description: "How far the pressed block sinks along the button's local -Z axis, in scene units. Default: --gz-depth-lift minus --gz-depth-press, so a pressed block keeps exactly the wall the kit leaves it." },
-    { name: "pending", type: "boolean", default: "false", description: "Holds the cap half-depressed, shows the kit's .gz-spinner ring before the label, sets aria-busy on the DOM mirror and blocks presses." },
+    { name: "pending", type: "boolean", default: "false", description: "Holds the cap half-depressed, shows the kit's .gz-spinner ring in place of the label, sets aria-busy on the DOM mirror and blocks presses." },
     { name: "disabled", type: "boolean", default: "false", description: "Flattens the face with a dashed outline and disables pointer, VR ray and keyboard activation." },
     { name: "dwellMs", type: "number", description: "Opt in to a single action after uninterrupted hover, including a gaze ray. Minimum 350 ms. Leave off for destructive actions." },
     { name: "haptics", type: "boolean", default: "false", description: "Request a short pulse when an XR input source exposes an actuator. Suppressed under reduced motion." },
@@ -66,7 +66,7 @@ import {
     "Supports Liquid Glass automatically via `data-material=\"glass\"` or `material=\"glass\"` (falling back to solid opaque surfaces under `prefers-reduced-transparency: reduce`).",
     "Press travel, glass press swell and spinner rotation automatically respect `prefers-reduced-motion`.",
     "The block is built from the same numbers as the 2D `.gz-button`: its outline band, the wall it stands on, the glint bar and the pressed squash all come from the tokens.",
-    "A pending button shows the kit's `.gz-spinner` before its label: 1.1em across, a `--gz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.",
-    "A label is set in the kit's font at `.gz-button` size and never wraps or squeezes. One too wide for the room the padding and the ring leave shrinks in both directions alike, so it keeps its letterforms.",
+    "A pending button shows the kit's `.gz-spinner` in place of its label, and the DOM mirror still names the button: 1.1em across, a `--gz-border-thick` line, three quarters of a turn in 0.8s, its head round and its tail running out.",
+    "A label is set in the kit's font at `.gz-button` size and never wraps or squeezes. One too wide for the room the padding leaves shrinks in both directions alike, so it keeps its letterforms.",
   ],
 };
