@@ -255,6 +255,8 @@ const MIN_FIT = 0.8;
 const MIN_ZOOM = 0.6;
 const MAX_ZOOM = 2.5;
 const EDGE_PAD = 24;
+/** The strip the zoom keys stand in, kept clear of nodes, and the room the last row's names need below it. */
+const ZOOM_GUTTER = 62, NAME_PAD = 20;
 const DRAG_START = 6;
 
 const nodeText = (n: SkillNode<any>) => n.label ?? (typeof n.name === "string" ? n.name : n.id);
@@ -366,7 +368,7 @@ function SkillTree<T = unknown>({
     const minX = Math.min(...xs), minY = Math.min(...ys);
     return { minX, minY, cols: Math.max(...xs) - minX + 1, rows: Math.max(...ys) - minY + 1 };
   }, [nodes]);
-  const W = bounds.cols * cell, H = bounds.rows * cell;
+  const W = bounds.cols * cell, H = bounds.rows * cell + NAME_PAD;
   const centre = (n: SkillNode<any>) => ({ x: (n.x - bounds.minX + 0.5) * cell, y: (n.y - bounds.minY + 0.5) * cell });
 
   // measure the box and the root
@@ -382,16 +384,17 @@ function SkillTree<T = unknown>({
   }, []);
 
   // scale and position (always clamped, so a resize can never leave the tree out of reach)
-  const base = box.w <= 0 ? 1 : pannable ? clamp(box.w / W, MIN_FIT, 1) : Math.min(1, box.w / W, box.h > 0 ? box.h / H : 1);
+  const area = { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
+  const base = area.w <= 0 ? 1 : pannable ? clamp(area.w / W, MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
   const z = pannable ? zoom : 1;
   const s = base * z;
-  const pos = { x: clampAxis(pan.x, W * s, box.w), y: clampAxis(pan.y, H * s, box.h) };
-  const canX = pannable && W * s > box.w + 0.5, canY = pannable && H * s > box.h + 0.5;
+  const pos = { x: clampAxis(pan.x, W * s, area.w), y: clampAxis(pan.y, H * s, area.h) };
+  const canX = pannable && W * s > area.w + 0.5, canY = pannable && H * s > area.h + 0.5;
   const canPan = canX || canY;
   const touchAction = canX && canY ? "none" : canX ? "pan-y" : canY ? "pan-x" : "auto";
 
-  const view = React.useRef({ s, pos, z, box });
-  view.current = { s, pos, z, box };
+  const view = React.useRef({ s, pos, z, box: area });
+  view.current = { s, pos, z, box: area };
 
   const setZoomAt = (factor: number, cx = view.current.box.w / 2, cy = view.current.box.h / 2) => {
     const v = view.current;

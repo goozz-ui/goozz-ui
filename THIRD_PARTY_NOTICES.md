@@ -24,6 +24,12 @@ the MIT code. It ships a true italic for every weight (version 0.500). Its amper
 Goozz Paper also carries "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)". The full license text ships next to the fonts: `src/fonts/OFL.txt`,
 `scripts/fonts/OFL.txt`, and `fonts/OFL.txt` in the `@goozz-ui/ui` npm package.
 
+## three.js ambient occlusion
+
+`src/spatial/ssao-pass.ts` (shipped in `@goozz-ui/ui` and the shadcn registry) is derived from `SSAOPass` and `SSAOShader`
+of three.js r187, which three 0.188 removed. MIT License, Copyright © 2010-2026 three.js authors
+(https://github.com/mrdoob/three.js/blob/r187/LICENSE).
+
 ## Lucide (test only, not shipped)
 
 `lucide` is a devDependency of the repository, used only by the anti-copy test of Goozz Icons

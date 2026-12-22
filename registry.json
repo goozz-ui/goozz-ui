@@ -2750,6 +2750,11 @@
           "target": "spatial/world-effects.tsx"
         },
         {
+          "path": "src/spatial/ssao-pass.ts",
+          "type": "registry:file",
+          "target": "spatial/ssao-pass.ts"
+        },
+        {
           "path": "src/spatial/stage-layout-react.tsx",
           "type": "registry:file",
           "target": "spatial/stage-layout-react.tsx"
@@ -4475,10 +4480,14 @@
       "type": "registry:ui",
       "title": "Game Economy",
       "description": "Controlled game economy components for Goozz Game Kit.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/item-info"
+        "goozz-ui/goozz-ui/item-info",
+        "goozz-ui/goozz-ui/input"
       ],
       "files": [
         {
@@ -4492,10 +4501,15 @@
       "type": "registry:ui",
       "title": "Game Flow",
       "description": "Controlled game flow components for Goozz Game Kit.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/input"
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/slider",
+        "goozz-ui/goozz-ui/switch"
       ],
       "files": [
         {

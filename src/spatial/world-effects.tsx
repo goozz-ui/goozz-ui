@@ -3,9 +3,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Vector2 } from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { SSAOPass } from "three/examples/jsm/postprocessing/SSAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { SsaoPass } from "./ssao-pass";
 import { WorldContext } from "./world-render";
 
 /** Mount once in a desktop canvas. Owns the render pass while mounted. */
@@ -29,7 +29,7 @@ export function SpatialEffects({
     // SSAO multiplies the colour buffer, so the scene must be drawn first.
     fx.addPass(new RenderPass(scene, camera));
     if (occlusion) {
-      const ao = new SSAOPass(scene, camera, size.width, size.height, 12);
+      const ao = new SsaoPass(scene, camera, size.width, size.height, 12);
       ao.kernelRadius = 5;
       ao.minDistance = 0.003;
       ao.maxDistance = 0.12;

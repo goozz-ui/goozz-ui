@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Bell, Gamepad2, MessageCircle, Volume2 } from "@goozz-ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,7 +13,6 @@ import {
   MainMenu,
   MatchResult,
   Matchmaking,
-  PlayerLobby,
   ReadyCheck,
   SaveSlot,
   SettingsPanel,
@@ -20,20 +20,22 @@ import {
   TutorialOverlay,
   type GamePlayer,
 } from "@/components/ui/game-flow";
+import { Scene } from "../art";
+import { BuffaloFace, CatFace, DuckFace, Lantern, RabbitFace, StrawHat, WateringCan } from "../art/game";
 
 const HEROES = [
-  { id: "lan", label: "Lan", detail: "Harvester" },
-  { id: "koi", label: "Koi", detail: "Angler" },
-  { id: "minh", label: "Minh", detail: "Blacksmith" },
+  { id: "lan", label: "Lan", detail: "Harvester", icon: <CatFace /> },
+  { id: "koi", label: "Koi", detail: "Angler", icon: <DuckFace /> },
+  { id: "minh", label: "Minh", detail: "Blacksmith", icon: <BuffaloFace /> },
 ];
 const LEVELS = [
-  { id: "pond", label: "Lotus Pond", detail: "Easy" },
-  { id: "bend", label: "River Bend", detail: "Normal" },
-  { id: "peak", label: "Lantern Peak", detail: "Hard" },
+  { id: "pond", label: "Lotus Pond", detail: "Easy", icon: <WateringCan />, stars: 3 },
+  { id: "bend", label: "River Bend", detail: "Normal", icon: <StrawHat />, stars: 1 },
+  { id: "peak", label: "Lantern Peak", detail: "Locked", icon: <Lantern />, stars: 0, disabled: true },
 ];
 const TUTORIAL = [
-  "Pick Blue or Red team and invite a friend into your squad.",
-  "Toggle Ready up so all players are ready to launch.",
+  "Pick a team and invite a friend into your squad.",
+  "Press Ready up when your squad is set.",
   "Use GameChat or Start match to preview the Victory screen.",
 ];
 
@@ -74,14 +76,15 @@ export default function Demo() {
   }, [searching]);
 
   const players: GamePlayer[] = [
-    { id: "1", name: "You", ready },
-    { id: "2", name: "Sam", ready: true, ping: 32 },
-    { id: "3", name: "Linh", ready: true, ping: 18 },
-    ...(invited.includes("mai") ? [{ id: "4", name: "Mai", ready: true, ping: 24 }] : []),
+    { id: "1", name: "You", ready, ping: 12, avatar: <CatFace /> },
+    { id: "2", name: "Sam", ready: true, ping: 96, avatar: <DuckFace /> },
+    ...(invited.includes("mai") ? [{ id: "mai", name: "Mai", ready: true, ping: 24, avatar: <RabbitFace /> }] : []),
   ];
+  const rivals: GamePlayer[] = [{ id: "r1", name: "Linh", ready: true, ping: 182, avatar: <BuffaloFace /> }];
+  const invite = () => setInvited(["mai"]);
   const friends: GamePlayer[] = [
-    { id: "mai", name: "Mai", online: true, ping: 24, ready: invited.includes("mai") },
-    { id: "bao", name: "Bao", online: false },
+    { id: "mai", name: "Mai", online: true, ping: 24, ready: invited.includes("mai"), avatar: <RabbitFace /> },
+    { id: "bao", name: "Bao", online: false, avatar: <BuffaloFace /> },
   ];
 
   if (done) {
@@ -106,38 +109,26 @@ export default function Demo() {
         </TabsList>
 
         <TabsContent value="lobby" className="mt-4 grid gap-4">
-          <div className="gz-card gsys-bar">
-            <div className="gsys-bar__group">
-              <span className="gsys-label">Team</span>
-              <TeamSelector
-                options={[{ id: "blue", label: "Blue" }, { id: "red", label: "Red" }]}
-                selectedId={team}
-                onSelect={setTeam}
-              />
-              <Badge variant={team === "blue" ? "info" : "destructive"}>{team === "blue" ? "Blue squad" : "Red squad"}</Badge>
-            </div>
-            <div className="gsys-bar__end">
-              {searching ? (
-                <Matchmaking elapsed={elapsed} onCancel={() => setSearching(false)} />
-              ) : (
-                <Button size="sm" variant="outline" onClick={() => setSearching(true)}>Find match</Button>
-              )}
-            </div>
+          <TeamSelector
+            options={[
+              { id: "blue", label: "Blue squad", color: "var(--gz-game-ally)", seats: 3, players: team === "blue" ? players : rivals },
+              { id: "red", label: "Red squad", color: "var(--gz-game-enemy)", seats: 3, players: team === "red" ? players : rivals },
+            ]}
+            selectedId={team}
+            onSelect={setTeam}
+            onInvite={invite}
+          />
+          <div className="gsys-ready-row">
+            <ReadyCheck ready={ready} onReadyChange={setReady} />
+            <Button variant="reward" disabled={!ready} onClick={() => setDone(true)}>Start match</Button>
+            {searching ? (
+              <Matchmaking elapsed={elapsed} onCancel={() => setSearching(false)} />
+            ) : (
+              <Button variant="outline" onClick={() => setSearching(true)}>Find match</Button>
+            )}
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="grid content-start gap-3">
-              <div className="gsys-subhead">
-                <strong>Squad lobby</strong>
-                <Badge variant={ready ? "success" : "outline"}>{ready ? "All ready" : "Waiting for you"}</Badge>
-              </div>
-              <PlayerLobby players={players} onStart={() => setDone(true)} />
-              <div className="gsys-ready-row">
-                <ReadyCheck ready={ready} onReadyChange={setReady} />
-                <span className="text-xs text-[var(--gz-text-muted)]">Toggle Ready up to unlock Start match.</span>
-              </div>
-            </div>
-
             <div className="grid content-start gap-3">
               <div className="gsys-subhead">
                 <strong>Friends</strong>
@@ -146,11 +137,11 @@ export default function Demo() {
               <div className="gz-card gsys-list-card">
                 <FriendsList
                   friends={friends}
-                  onInvite={(id) => setInvited((prev) => (prev.includes(id) ? prev : [...prev, id]))}
+                  onInvite={invite}
                 />
               </div>
-              <GameChat messages={messages} onSend={(text) => setMessages((m) => [...m, { name: "You", text }])} />
             </div>
+            <GameChat messages={messages} onSend={(text) => setMessages((m) => [...m, { name: "You", text }])} />
           </div>
         </TabsContent>
 
@@ -206,16 +197,21 @@ export default function Demo() {
                 <span className="text-xs text-[var(--gz-text-muted)]">{slotNote}</span>
               </div>
               <SaveSlot
-                label="Slot 1"
+                label="Village"
+                detail="Mai, level 12"
+                thumbnail={<Scene />}
+                current
                 savedAt={slots[0]}
-                onSave={() => { setSlots(["Just now", slots[1]]); setSlotNote("Saved Slot 1"); }}
-                onLoad={() => setSlotNote("Loaded Slot 1")}
+                onSave={() => { setSlots(["Just now", slots[1]]); setSlotNote("Saved Village"); }}
+                onLoad={() => setSlotNote("Loaded Village")}
               />
               <SaveSlot
-                label="Slot 2"
+                label="New game"
+                detail="Mai, level 1"
+                thumbnail={<Scene />}
                 savedAt={slots[1]}
-                onSave={() => { setSlots([slots[0], "Just now"]); setSlotNote("Saved Slot 2"); }}
-                onLoad={() => setSlotNote("Loaded Slot 2")}
+                onSave={() => { setSlots([slots[0], "Just now"]); setSlotNote("Saved the new game"); }}
+                onLoad={() => setSlotNote("Loaded the new game")}
               />
             </div>
 
@@ -240,6 +236,7 @@ export default function Demo() {
 
             <SettingsPanel
               values={settings}
+              icons={{ Music: <Volume2 />, SFX: <Bell />, Subtitles: <MessageCircle />, Crossplay: <Gamepad2 /> }}
               onValueChange={(k, v) => setSettings((s) => ({ ...s, [k]: v }))}
             />
           </div>

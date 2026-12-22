@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Button } from "./button";
-import { ItemSlot, StatBar, type GameItem } from "./game-core";
+import { Check, Gift, Lock } from "@goozz-ui/icons";
+import { ItemSlot, StatBar, rarityStyle, type GameItem, type Rarity } from "./game-core";
+import { Input } from "./input";
 import { ItemInfo } from "./item-info";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +48,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
     onBagsChange(next);pick(null);announce(L.moved+" "+count);
   }
   return <div {...props} ref={panel} className={cn("gz-card",className)}>
-    {bags.map((bag,index)=><fieldset key={index}><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
+    {bags.map((bag,index)=><fieldset key={index} className="gz-game-fields"><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
       {bag.map((item,j)=>{
         const slot:Slot=[index===0?0:1,j];
         const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
@@ -66,7 +68,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
           }}/>;
       })}
     </div></fieldset>)}
-    {source&&<label>{L.quantity} <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
+    {source&&<label className="gz-game-setting">{L.quantity} <Input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
     <span role="status">{message}</span>
   </div>
 }
@@ -78,16 +80,32 @@ export function ItemUpgrade({item,next,durability,onUpgrade,disabled,labels:labe
   return <div className={cn("gz-card",className)} {...props}><ItemInfo item={next} compareTo={item}/><StatBar label={L.durability} value={durability} max={100}/>
     <Button disabled={disabled} onClick={onUpgrade}>{L.upgrade} {item.name}</Button></div>
 }
-export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number}[]};
+export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number;icon?:React.ReactNode;rarity?:Rarity}[]};
 export function LootTable({entries,className,...props}:LootTableProps){
   const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
-  return <ul className={cn(className)} {...props}>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
+  return <ul className={cn("gz-game-list gz-loot",className)} {...props}>{entries.map((e,i)=>{
+    const chance=(total?Math.max(0,e.weight)/total*100:0).toFixed(1)+"%";
+    return <li key={i} style={{"--chance":chance,...rarityStyle(e.rarity)} as React.CSSProperties}><span className="gz-loot__name">{e.icon}{e.name}</span><strong>{chance}</strong></li>})}</ul>
 }
 export type BattlePassLabels = {level:string;claimed:string;locked:string;claim:string};
 export const DEFAULT_BATTLE_PASS_LABELS: BattlePassLabels = {level:"Level",claimed:"Claimed",locked:"Locked",claim:"Claim"};
-export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
-export function BattlePass({level,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
+/** `progress` (0 to 1) is how far the player is from `level` to the next one. */
+export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;progress?:number;rewards:{name:string;level:number;claimed:boolean;icon?:React.ReactNode;rarity?:Rarity}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
+export function BattlePass({level,progress=0,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
   const L={...DEFAULT_BATTLE_PASS_LABELS,...labelsProp};
-  return <ol className={cn(className)} {...props} aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">{L.level} {r.level} · {r.name}
-    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?L.claimed:level<r.level?L.locked:L.claim}</Button></li>)}</ol>
+  const at=level+Math.max(0,Math.min(1,progress));
+  const current=React.useRef<HTMLLIElement>(null);
+  React.useEffect(()=>{ // the row opens on the player's level; only the row scrolls, never the page
+    const li=current.current,row=li?.parentElement;
+    if(li&&row)row.scrollLeft=li.offsetLeft-(row.clientWidth-li.offsetWidth)/2;
+  },[level]);
+  return <ol className={cn("gz-pass",className)} tabIndex={0} {...props} aria-label={season}>{rewards.map((r,i)=>{
+    const state=r.claimed?"claimed":level<r.level?"locked":"ready",next=rewards[i+1]?.level??r.level+1;
+    const fill=Math.max(0,Math.min(1,(at-r.level)/Math.max(1,next-r.level)))*100;
+    return <li key={r.level} ref={r.level<=level&&next>level?current:undefined} data-state={state} style={{"--fill":fill+"%",...rarityStyle(r.rarity)} as React.CSSProperties}>
+      <span className="gz-pass__tile" aria-hidden="true">{r.icon??<Gift/>}{state==="locked"&&<Lock className="gz-pass__lock" tint={false}/>}</span>
+      <span className="gz-pass__node"><span className="gz-sr-only">{L.level} {r.level}</span>{state==="claimed"?<Check strokeWidth={4} tint={false}/>:<span aria-hidden="true">{r.level}</span>}</span>
+      <span className="gz-pass__name">{r.name}</span>
+      {state==="ready"?<Button size="sm" variant="reward" aria-label={L.claim+" "+r.name} onClick={()=>onClaim(r.level)}>{L.claim}</Button>:<span className="gz-sr-only">{state==="claimed"?L.claimed:L.locked}</span>}
+    </li>})}</ol>
 }

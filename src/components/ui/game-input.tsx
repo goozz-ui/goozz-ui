@@ -14,14 +14,14 @@ const padButtons: Record<GameAction,number>={up:12,down:13,left:14,right:15,conf
 export type ControllerHintProps = React.ComponentProps<"kbd"> & {action:GameAction;layout?:"xbox"|"playstation"|"generic"};
 export function ControllerHint({action,layout="generic",className,...props}:ControllerHintProps){
   const labels={xbox:["A","B","LT","RT"],playstation:["×","○","L2","R2"],generic:["0","1","6","7"]};
-  return <kbd aria-label={action} className={cn(className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
+  return <kbd aria-label={action} className={cn("gz-game-key",className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
 }
 export type KeyHintProps = React.ComponentProps<"kbd"> & {code:string};
-export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn(className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
+export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn("gz-game-key",className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
 
 export type InputMapperProps = React.ComponentProps<"div"> & {keys:Record<GameAction,string>;onKeysChange:(next:Record<GameAction,string>)=>void};
 export function InputMapper({keys,onKeysChange,className,...props}:InputMapperProps){
-  return <div className={cn("gz-game-actions",className)} {...props}>{(Object.keys(keys) as GameAction[]).map(action=>
+  return <div className={cn("gz-game-bindings",className)} {...props}>{(Object.keys(keys) as GameAction[]).map(action=>
     <Button key={action} variant="outline" onKeyDown={e=>{
       if(!e.code || e.repeat || arrows.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
       e.preventDefault();e.stopPropagation();

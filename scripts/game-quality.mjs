@@ -42,6 +42,20 @@ export async function checkGames(browser,base,folder){
   await page.getByText("Moved 3",{exact:true}).first().waitFor();
   await button(page,"Bag 1 Mint M 5").first().dragTo(button(page,"Chest 1 Mint M 3").first());
   await button(page,"Bag 1 Empty").first().waitFor();
+  // The systems must hold up without the docs' own styles, which people who install them do not have.
+  for(const slug of ["game-combat","game-flow","game-economy"]){
+    await go("components/"+slug+"/");
+    const bare=await page.locator(".gsys-demo").first().evaluate(demo=>{
+      demo.classList.remove("gsys-demo");
+      const lists=[...demo.querySelectorAll("ul,ol")].filter(list=>list.className.includes("gz-"));
+      return {lists:lists.length,marked:lists.filter(list=>getComputedStyle(list).listStyleType!=="none").length,wide:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert.ok(bare.lists>0,slug);assert.equal(bare.marked,0,slug);assert.ok(bare.wide<=0,slug+" is wider than the phone");
+    if(slug==="game-flow"){
+      const teams=await page.locator(".gz-team").evaluateAll(all=>all.map(team=>getComputedStyle(team).outlineStyle));
+      assert.deepEqual(teams.slice(0,2),["solid","none"]);
+    }
+  }
   await go("game-ui/");
   const links=await page.locator("#kit + div tbody a").evaluateAll(nodes=>nodes.map(a=>a.pathname));
   assert.ok(links.length>30&&new Set(links).size===links.length);

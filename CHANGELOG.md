@@ -1,5 +1,41 @@
 # Goozz UI changelog
 
+## 0.34.0 · unreleased
+
+Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.
+
+### New
+
+- BossBar takes an `icon` and becomes a boss plate with phase marks and a notched bar.
+- TargetFrame takes `icon`, `level`, `shield`, `side="ally"` and children, so it also serves as the player's plate.
+- HealthBar takes `shield`, a striped length after the health, and turns to `--gz-game-low` at a quarter or less.
+- AbilityBar abilities take `icon`, `hotkey`, `cost`, `charges`, `color` and `total`: square tiles with a cooldown sweep. A tile keeps its size while it cools down.
+- DamageNumber is outlined, with `floating` to rise and fade once. CombatLog events can carry an icon.
+- MainMenu, LevelSelect, CharacterSelect and TeamSelector options take `icon`, `stars` and `color`; with an icon a choice is a card.
+- TeamSelector options take `players` and `seats`, drawn as team cards, with `onInvite` for the empty seats.
+- GamePlayer takes an `avatar`. SaveSlot takes `thumbnail`, `detail` and `current`. SettingsPanel takes `icons`.
+- BattlePass rewards take `icon` and `rarity`, and BattlePass takes `progress`. LootTable entries take `icon` and `rarity`.
+
+### Changed
+
+- BattlePass is a horizontal track that scrolls sideways when it does not fit; it was a list of rows.
+- TargetFrame shows its value on the bar and hides the bar's label from view; screen readers still get it.
+- PlayerCard shows ready as a tick with a screen reader label, and PingIndicator adds signal bars.
+- FriendsList buttons read "Invite"; the friend's name stays in the accessible name.
+- Bloomguard uses TargetFrame for its hero plate.
+
+### Fixed
+
+- Goozz Spatial failed to build with three 0.188, which removed `SSAOPass`. `SpatialEffects` now uses Goozz's own copy of that pass.
+- Lists, result stats, key caps, key bindings, the chat row and the selected option of a menu were styled only on the docs site. Their styles now ship in `goozz.css`.
+- BossBar and TargetFrame use the enemy colour (`--gz-game-enemy`) instead of the player's green. The damage trail is pale, so it stands out on a red bar.
+- The selected option of MainMenu, LevelSelect, CharacterSelect and TeamSelector is marked with a ring; the others are plain buttons.
+- Cooldown shows the time left, then "Ready", instead of raw milliseconds on a full red bar. New token: `--gz-game-ready`.
+- SettingsPanel uses the kit's Slider and Switch and shows each value. TradingPanel uses the kit's Input for the quantity.
+- Item Card: flavour text is no longer cut off; the picture gives up the space.
+- Skill Tree: the zoom buttons have their own strip on wide screens, and the last row's names are no longer clipped.
+- Daily Reward: today's tile no longer overlaps the next day.
+
 ## 0.33.0 · unreleased
 
 Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
