@@ -34,6 +34,7 @@ export const PLAIN = {
   "gz-plot__grid": "the soil bed: scenery under the drawn plot tiles", "gz-plot__furrows": "soil lines, scenery", "gz-plot__crop": "a crop on a plot: an illustration",
   "gz-skill__viewport": "the pannable canvas the skill nodes sit on", "gz-confetti__bit": "a particle of the confetti effect",
   "gz-gameshell": "the game shell is the stage a game draws in; its panels and HUD are drawn", "gz-gameshell__panel-head": "ruled head of a drawn panel", "gz-orders__reward": "dashed rule above the reward on a drawn note",
+  "gz-stepper__marker": "the number of a step, a disc on its line", "gz-stepper__step": "the line between two steps",
   "gz-status__spin": "the spinner's ring, a glyph",
 };
 

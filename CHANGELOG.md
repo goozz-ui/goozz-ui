@@ -1,5 +1,36 @@
 # Goozz UI changelog
 
+## 0.36.0 · 2026-12-22
+
+Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
+
+### New
+
+- Input Group: an icon, a unit or a button inside the same well as the text. A click on the icon goes to the field.
+- Date Picker: one day or a range, with days you can switch off. A form receives the date as `2026-12-22`.
+- Tag Input: Enter or a comma adds a tag, a pasted list adds them all, and Backspace takes the last one back.
+- File Upload: drop files or pick them, with type and size limits, progress and a plain reason for each file it refuses.
+- Rating: stars to pick with a pointer or the arrow keys, and part-filled stars to show an average.
+- Stepper: where you are in a few steps. It turns vertical when its own box is narrow, and can lead back to finished steps.
+- Copy Button: copies a value and says so, to screen readers too.
+- Hover Card: a preview of what is behind a link, on hover and on keyboard focus.
+- Context Menu: the actions of a thing on right click, a long press or the menu key.
+- Sheet: a bottom sheet closes with a drag or a flick on its bar. The bar was only drawn before.
+- EmptyState takes `art` and a `title`.
+- PaginationLink takes `asChild`, for your router's link.
+- Words you can translate: `labels` on Calendar, `closeLabel` on Dialog and Sheet, `thumbLabels` on Slider, and the text of the Pagination steps.
+
+### Changed
+
+- Pagination: more room between the pages on a wide screen. Spatial Pagination too.
+- Table and DataTable: the sort buttons and the row checkboxes are easier to hit with a finger.
+- Menus: a long item that wraps keeps its distance from the next one.
+
+### Fixed
+
+- Button: the keyboard focus comes back when `pending` ends. It was lost with the button switched off.
+- Calendar: a day that the app clears no longer stays selected on screen.
+
 ## 0.35.0 · 2026-12-22
 
 Four parts a form was missing, and product pages that show them at work.

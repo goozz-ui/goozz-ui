@@ -26,7 +26,7 @@ const code = (text) => text.replace(/\/\/.*$/gm, "").replace(/\/\*[^]*?\*\//g, "
 
 test("the rows are cut from .gz-menu and its rows, in plastic and under Liquid Glass", () => {
   // .gz-menu__item: min-height 40px, its label from 34px in with --gz-space-3 at the right.
-  plastic.declares(".gz-menu__item", "min-height: 40px", "padding: 0 var(--gz-space-3) 0 34px", "gap: var(--gz-space-2)", "border: var(--gz-border-thin) solid transparent", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
+  plastic.declares(".gz-menu__item", "min-height: 40px", "padding: var(--gz-space-1) var(--gz-space-3) var(--gz-space-1) 34px", "gap: var(--gz-space-2)", "border: var(--gz-border-thin) solid transparent", "border-radius: var(--gz-radius-md)", "font-size: var(--gz-font-size-sm)");
   assert.deepEqual([MENU.itemHeight, MENU.labelLeft], [40, 34]);
   plastic.declares(".gz-menu__item[data-highlighted]", "background: color-mix(in srgb, var(--gz-text) 10%, transparent)");
   plastic.declares(".gz-menu__item", "transition: background-color var(--gz-motion-fast) ease-out");

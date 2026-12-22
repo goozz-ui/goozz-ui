@@ -7,7 +7,7 @@
 export const MENU = {
   /** .gz-menu__item: min-height 40px — every interactive row stands 40px tall. */
   itemHeight: 40,
-  /** .gz-menu__item padding: 0 var(--gz-space-3) 0 34px — where the row's label begins. Its right is the --gz-space-3 of the rule, read from the theme. */
+  /** .gz-menu__item padding: var(--gz-space-1) var(--gz-space-3) var(--gz-space-1) 34px — where the row's label begins. Its right is the --gz-space-3 of the rule, read from the theme. */
   labelLeft: 34,
   /** .gz-menu__indicator: left 9px, an 18px square, its svg 16px. */
   indicatorAt: 9,

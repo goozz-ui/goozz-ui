@@ -158,6 +158,26 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies a text and says so.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -170,6 +190,92 @@
       "files": [
         {
           "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An icon, a unit, the text and a button in one well.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Several short words in one field.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/input-group",
+        "goozz-ui/goozz-ui/badge",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/tags"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "Drop files or choose them, with a row for each.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/progress",
+        "goozz-ui/goozz-ui/file-accept",
+        "goozz-ui/goozz-ui/use-locale"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Pick a score in stars, or show an average.",
+      "dependencies": [
+        "radix-ui",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/sound"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/rating.tsx",
           "type": "registry:ui"
         }
       ]
@@ -507,6 +613,42 @@
       "files": [
         {
           "path": "src/lib/fold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tags",
+      "type": "registry:lib",
+      "title": "Tags",
+      "description": "Splits a typed text into tags without repeats.",
+      "files": [
+        {
+          "path": "src/lib/tags.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-accept",
+      "type": "registry:lib",
+      "title": "File accept",
+      "description": "Sorts dropped files by kind, size and count.",
+      "files": [
+        {
+          "path": "src/lib/file-accept.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-locale",
+      "type": "registry:lib",
+      "title": "Use locale",
+      "description": "The locale to format with, the same on the server and the first client render.",
+      "files": [
+        {
+          "path": "src/lib/use-locale.ts",
           "type": "registry:lib"
         }
       ]
@@ -876,6 +1018,25 @@
       ]
     },
     {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Where you are in a task of several steps.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -1076,11 +1237,36 @@
       "registryDependencies": [
         "utils",
         "goozz-ui/goozz-ui/goozz-theme",
-        "goozz-ui/goozz-ui/glyphs"
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/use-locale"
       ],
       "files": [
         {
           "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A calendar behind a button that shows the day or range.",
+      "dependencies": [
+        "radix-ui",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/select",
+        "goozz-ui/goozz-ui/calendar",
+        "goozz-ui/goozz-ui/portal-theme",
+        "goozz-ui/goozz-ui/use-locale"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1155,6 +1341,27 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "The actions of a thing, at the pointer.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/portal-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1170,6 +1377,26 @@
       "files": [
         {
           "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of what a link leads to.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/portal-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1275,7 +1502,8 @@
       "title": "Pagination",
       "description": "Page links as blocks.",
       "dependencies": [
-        "@goozz-ui/icons"
+        "@goozz-ui/icons",
+        "radix-ui"
       ],
       "registryDependencies": [
         "utils",

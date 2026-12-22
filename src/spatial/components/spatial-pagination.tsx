@@ -2,7 +2,7 @@
 // src/components/ui/pagination.tsx on the kit's button): a row of page links that are SpatialButton pieces —
 // the square .gz-button--icon .gz-button--sm of the 2D one, outline until it is the page the user is on and
 // then the primary face — the kit's chevron and dots between them, and a step to the page before and after.
-// The row is laid out on the --gz-space-2 gap of .gz-pagination__list, from the window of pages the state
+// The row is laid out on the --gz-space-3 gap of .gz-pagination__list, from the window of pages the state
 // module shows. A step is a button with a glyph, built the way .gz-calendar__nav is (SpatialButton's face
 // carries a label alone), with the states of the button it is; the dots of an ellipsis are aria-hidden, as
 // the 2D one is. The pager is a flat piece: it stands on the face it is laid on and casts no board of its own.
@@ -161,7 +161,7 @@ function SpatialPagination({
   const group = useSpatialGroup(pagerId, label, "navigation");
   const windowOf = paginationPages(page, pageCount);
 
-  // The row, laid out on the --gz-space-2 gap of .gz-pagination__list: the step back, the ellipses and the
+  // The row, laid out on the --gz-space-3 gap of .gz-pagination__list: the step back, the ellipses and the
   // pages the window shows, the step forward.
   const link = pageLinkSize(tokens);
   const previousText = measure(PAGINATION.previousText, "small");
@@ -174,7 +174,7 @@ function SpatialPagination({
   if (windowOf.trailing) pieces.push({ kind: "ellipsis", width: PAGINATION.ellipsis, height: PAGINATION.ellipsis });
   pieces.push({ kind: "next", width: step.width, height: step.height });
 
-  const boxes = layoutRow({ width: 1, height: 1 }, pieces, { gap: tokens.space["2"], align: "start" });
+  const boxes = layoutRow({ width: 1, height: 1 }, pieces, { gap: tokens.space["3"], align: "start" });
   const rowWidth = boxes.length ? boxes[boxes.length - 1].x + boxes[boxes.length - 1].width : 0;
   const rowHeight = Math.max(0, ...pieces.map((piece) => piece.height));
 

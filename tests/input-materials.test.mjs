@@ -22,7 +22,8 @@ test("a search icon laid before its field sits above the face the field paints (
 test("paper: an invalid field is one frame, with no solid outline stacked around the drawing", () => {
   assert.doesNotMatch(paper, /aria-invalid="true"\][^{]*\{[^}]*outline: [\d.]+px solid/);
   assert.match(paper, /\[aria-invalid="true"\]:is\(:focus-visible, \[data-force="focus"\]\) \{ outline-color: var\(--gz-danger\)/);
-  assert.match(painter, /aria-invalid"\) === "true"\) line = mix\(line, resolveVar\(el, "--gz-danger"/);
+  assert.match(painter, /\[aria-invalid="true"\], :has\(> \[aria-invalid="true"\]\)'\)\) line = mix\(line, resolveVar\(el, "--gz-danger"/, "the field itself, or the control in a well of parts");
+  assert.match(painter, /attributeFilter: \[[^\]]*"aria-invalid"/, "a field that turns invalid is drawn again");
 });
 
 test("paper: a disabled field fades", () => {

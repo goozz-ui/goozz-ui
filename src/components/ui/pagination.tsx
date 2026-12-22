@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button";
 import { ChevronGlyph, DotsGlyph } from "./glyphs";
@@ -13,11 +14,12 @@ function PaginationItem(props: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
-type PaginationLinkProps = { isActive?: boolean } & React.ComponentProps<"a">;
+type PaginationLinkProps = { isActive?: boolean; /** Put your router's link inside: `<PaginationLink asChild><Link to="?page=2">2</Link></PaginationLink>`. */ asChild?: boolean } & React.ComponentProps<"a">;
 
-function PaginationLink({ className, isActive, ...props }: PaginationLinkProps) {
+function PaginationLink({ className, isActive, asChild, ...props }: PaginationLinkProps) {
+  const Comp = asChild ? Slot.Root : "a";
   return (
-    <a
+    <Comp
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}
@@ -26,18 +28,22 @@ function PaginationLink({ className, isActive, ...props }: PaginationLinkProps) 
     />
   );
 }
-function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
+/** The text beside the arrow. On a phone only the arrow stays, so name the link with aria-label when you translate it. */
+const word = (children: React.ReactNode, asChild?: boolean) =>
+  asChild ? <Slot.Slottable>{children}</Slot.Slottable> : <span className="hidden sm:inline">{children}</span>;
+
+function PaginationPrevious({ className, children = "Previous", ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink aria-label="Previous page" className={cn("w-auto gap-1 px-3", className)} {...props}>
       <ChevronGlyph style={{ rotate: "180deg" }} />
-      <span className="hidden sm:inline">Previous</span>
+      {word(children, props.asChild)}
     </PaginationLink>
   );
 }
-function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
+function PaginationNext({ className, children = "Next", ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink aria-label="Next page" className={cn("w-auto gap-1 px-3", className)} {...props}>
-      <span className="hidden sm:inline">Next</span>
+      {word(children, props.asChild)}
       <ChevronGlyph />
     </PaginationLink>
   );

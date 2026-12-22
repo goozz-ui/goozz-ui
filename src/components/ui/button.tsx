@@ -50,6 +50,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   const busy = pending;
   const blocked = disabled || busy;
   const hasError = Boolean(error);
+  // a disabled button drops the keyboard focus: give it back when the work ends, unless it has gone elsewhere
+  const node = React.useRef<HTMLButtonElement>(null);
+  React.useImperativeHandle(ref, () => node.current!, []);
+  const held = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (busy) held.current = document.activeElement === node.current;
+    else if (held.current) {
+      held.current = false;
+      if (document.activeElement === document.body) node.current?.focus({ preventScroll: true });
+    }
+  }, [busy]);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
@@ -59,7 +70,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     onKeyDown?.(e);
   };
   return (
-    <Comp ref={ref}
+    <Comp ref={node}
       data-slot="button"
       data-pending={busy || undefined}
       data-error={hasError || undefined}

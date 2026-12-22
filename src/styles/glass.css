@@ -162,6 +162,7 @@
       box-shadow: var(--gz-glass-rim);
       opacity: 0.6;
     }
+    .gz-dropzone { border-width: 2px; }
     .gz-input:where(:focus-visible, [data-force="focus"]), .gz-menu__search:focus-within { border-color: var(--gz-text); background: color-mix(in srgb, var(--gz-surface-top) 88%, transparent); }
     .gz-select {
       border-width: 0;

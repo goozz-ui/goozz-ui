@@ -127,6 +127,7 @@
     :is(.gz-input, .gz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; }
     /* the drawing has no state: focus, invalid and disabled are told by the outline around it */
     .gz-input:focus-visible, .gz-input[data-force="focus"], .gz-textarea:focus-visible { outline: 1px dashed var(--gz-text); outline-offset: -4px; }
+    .gz-input-group:has(.gz-input-group__control:focus-visible), .gz-dropzone:is([data-over], :has(:focus-visible)) { outline: 1px dashed var(--gz-text); outline-offset: -4px; }
     /* invalid: one frame. The painter draws the field's pencil line in the danger colour (src/paper/painter.ts), so no
        outline is added around it (that read as a double border); undrawn, components.css already turns the border red.
        Focus on an invalid field keeps the one dashed ring, in the danger colour, so the states never stack. */

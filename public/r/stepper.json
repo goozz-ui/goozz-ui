@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "title": "Stepper",
+  "description": "Where you are in a task of several steps.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/stepper.tsx",
+      "content": "import * as React from \"react\";\nimport { Check } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StepperLabels = { /** Said after a finished step. */ done: string };\nexport const DEFAULT_STEPPER_LABELS: StepperLabels = { done: \"done\" };\n\ntype StepperProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  steps: readonly { title: React.ReactNode; description?: React.ReactNode }[];\n  /** 0-based index of the current step. Give `steps.length` when all are done. */\n  step: number;\n  /** Makes the finished steps buttons that go back. */\n  onStepChange?: (step: number) => void;\n  /** Built-in strings (localisation). */\n  labels?: Partial<StepperLabels>;\n};\n\n/** Where you are in a task of several steps. In a narrow place the steps stand under each other. */\nfunction Stepper({ steps, step, onStepChange, labels, className, ...props }: StepperProps) {\n  const L = { ...DEFAULT_STEPPER_LABELS, ...labels };\n  return (\n    <div data-slot=\"stepper\" className={cn(\"gz-stepper\", className)} {...props}>\n      <ol className=\"gz-stepper__list\">\n        {steps.map((s, i) => {\n          const done = i < step;\n          const Row = done && onStepChange ? \"button\" : \"span\";\n          return (\n            <li key={i} className=\"gz-stepper__step\" data-state={done ? \"done\" : i === step ? \"current\" : \"next\"} aria-current={i === step ? \"step\" : undefined}>\n              <Row className=\"gz-stepper__row\" {...(Row === \"button\" && { type: \"button\" as const, onClick: () => onStepChange?.(i) })}>\n                <span className=\"gz-stepper__marker\" aria-hidden>{done ? <Check tint={false} strokeWidth={3.2} /> : i + 1}</span>\n                <span className=\"gz-stepper__text\">\n                  <span className=\"gz-stepper__title\">{s.title}</span>\n                  {done && <span className=\"gz-sr-only\">, {L.done}</span>}\n                  {s.description && <span className=\"gz-hint\">{s.description}</span>}\n                </span>\n              </Row>\n            </li>\n          );\n        })}\n      </ol>\n    </div>\n  );\n}\n\nexport { Stepper };\nexport type { StepperProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

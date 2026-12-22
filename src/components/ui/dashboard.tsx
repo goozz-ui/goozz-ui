@@ -43,16 +43,29 @@ export function MetricCard({
     </div>
   );
 }
+export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** What is missing, in a few words. */
+  title?: React.ReactNode;
+  art?: React.ReactNode;
+};
+/** Nothing here yet: say what will be, and give the first step as a button in `children`. */
 export function EmptyState({
   className,
+  title,
+  art,
+  children,
   ...props
-}: React.ComponentProps<"div">) {
+}: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"
       className={cn("gz-empty-state", className)}
       {...props}
-    />
+    >
+      {art && <span aria-hidden="true" className="gz-empty-state__art">{art}</span>}
+      {title && <strong>{title}</strong>}
+      {children}
+    </div>
   );
 }
 export type ChartProps = {

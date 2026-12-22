@@ -334,9 +334,9 @@ test("a delay holds the piece back, and a fill shows a keyframe outside the run"
 });
 
 test("every animation the kit plays is read from its own rule, and the few things a pose cannot carry are these", () => {
-  assert.equal(played(css).length, 123, "animations components.css plays");
+  assert.equal(played(css).length, 128, "animations components.css plays");
   assert.equal(played(glass).length, 0, "animations glass.css plays");
-  assert.equal(shorthands.length, 96, "of them apart");
+  assert.equal(shorthands.length, 97, "of them apart");
   const missed = new Map();
   for (const shorthand of shorthands) {
     const read = kitAnimation(shorthand);
@@ -345,6 +345,7 @@ test("every animation the kit plays is read from its own rule, and the few thing
   assert.deepEqual(
     missed,
     new Map([
+      ["gz-squish var(--gz-motion-base) var(--gz-motion-ease-out) calc(var(--gz-index, 0) * var(--gz-motion-stagger)) backwards", ["animation: calc(var(--gz-index, 0) * var(--gz-motion-stagger))"]],
       ["gz-unfold var(--gz-motion-slow) var(--gz-motion-ease-out)", ["height: 0", "height: var(--radix-accordion-content-height)"]],
       ["gz-fold var(--gz-motion-base) ease-in", ["height: var(--radix-accordion-content-height)", "height: 0"]],
       ["gz-map-march 1.2s linear infinite", ["stroke-dashoffset: -28"]],
