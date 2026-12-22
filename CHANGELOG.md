@@ -19,6 +19,7 @@ The form and action parts of 0.36, now in 3D, VR and AR too.
 
 - Liquid Glass: a pending Button stays glass. It turned to plastic until the work was done.
 - Spatial text keeps its last letters on Windows and Linux, and after a change to Paper. Some words were cut off at the end.
+- Paper in 3D: the last letters of a label are as dark as the rest.
 - Spatial Calendar: the month stands in the middle of its board, and the band of a range takes its own colour. It was black.
 
 ## 0.36.1 · 2026-12-22

@@ -17,6 +17,8 @@ The CI job archives every run. It fails on an accessibility violation, broken Bu
 
 Review latest.json on the reference machine, then copy it into results/ using the package version as the filename. Keep previous versions, update the README summary and rebuild the docs. The dashboard reads all published JSON files at build time. Compare only like environments and workloads.
 
+The reference machine is `linux-dev` since 0.36.1 (`BENCH_MACHINE=linux-dev pnpm benchmark`); it was `gumpbox-dev` before. Byte sizes compare across the two, timings do not. Take a new sample from the released version when a size comes near 15% growth.
+
 ### Studio quality checks
 
 After `pnpm build` and `pnpm build:package`, run `pnpm quality` with
