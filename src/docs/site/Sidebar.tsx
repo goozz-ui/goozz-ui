@@ -5,6 +5,7 @@ import { Link, useRouter } from "./router";
 import { NavIcon } from "./nav-icons";
 import { activeNavId, isNavMenu, SITE_NAV, sidebarIcon, siteArea, type NavGroupMenu } from "./site-nav";
 import { scrollTopToReveal } from "./scroll-lock";
+import { useSlidingMark } from "./sliding-mark";
 
 function visibleGroups(path: string, nav: NavGroup[]): NavGroup[] {
   const area = siteArea(path, GAME_COMPONENTS);
@@ -70,6 +71,7 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () =>
   const { path } = useRouter();
   const groups = visibleGroups(path, NAV);
   const ref = useRef<HTMLElement>(null);
+  useSlidingMark(ref, '.doc-side__groups a[aria-current="page"]', path, groups.map((g) => g.title).join());
 
   // The current page's link is brought into view inside the sidebar (never by scrolling the page): on desktop when
   // the page changes, in the drawer each time it opens.

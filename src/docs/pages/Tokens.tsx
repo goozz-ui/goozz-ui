@@ -22,7 +22,7 @@ export function Tokens() {
         <section key={group}>
           <h2 className="doc-h2" id={`t-${group}`}>{group[0].toUpperCase() + group.slice(1)}</h2>
           <div className="doc-table-wrap">
-            <table className="doc-table">
+            <table className="doc-table doc-table--fit">
               <thead><tr><th>Variable</th><th>Value</th><th>Note</th></tr></thead>
               <tbody>
                 {Object.entries(entries as Record<string, Entry>).map(([k, v]) => (

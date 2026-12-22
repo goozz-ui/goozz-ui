@@ -1,5 +1,4 @@
 import { Activity, Camera, Code, Droplet, FileText, Gamepad2, Globe, InventoryBag, Monitor, Palette, Pencil, Play, QuestScroll, Sparkles, Terminal, Volume2, Wrench, type GoozzIcon } from "@goozz-ui/icons";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PLAY_BASE } from "../../play/config";
@@ -104,7 +103,7 @@ export function Showcase() {
                           <span className="showcase-card__icon" aria-hidden="true"><Icon size={22} /></span>
                           <div className="showcase-card__meta">
                             <h3 className="showcase-card__title" id={`lib-${i.id}`}>{i.title}</h3>
-                            <Badge variant="outline" className="showcase-card__badge">{i.tagline}</Badge>
+                            <span className="showcase-card__badge">{i.tagline}</span>
                           </div>
                         </div>
                         <p className="showcase-card__text">

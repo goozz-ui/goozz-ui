@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { FONT_FAMILIES, familyCharacterCount, familyFaces, fontZipPath } from "../fonts";
 import { Link, withBase } from "../site/router";
 
@@ -24,14 +23,9 @@ export function Fonts() {
             <h3 className="fonts-card__name" id={`font-${f.slug}`} style={{ fontFamily: display }}>{f.name}</h3>
             <p className="fonts-card__line" style={{ fontFamily: text }} lang="vi">{f.samples.vietnamese}</p>
             <p className="fonts-card__summary">{f.summary}</p>
-            <div className="fonts-facts">
-              <Badge variant="primary">{f.kind}</Badge>
-              {faces.length > 1 && <Badge>{faces.length} optical sizes</Badge>}
-              <Badge>{f.weights.length} weights</Badge>
-              {f.italic && <Badge>with italics</Badge>}
-              <Badge>{familyCharacterCount(f)} characters</Badge>
-              <Badge variant="success">OFL 1.1</Badge>
-            </div>
+            <p className="fonts-facts">
+              {[f.kind, faces.length > 1 && `${faces.length} optical sizes`, `${f.weights.length} weights`, f.italic && "with italics", `${familyCharacterCount(f)} characters`, "OFL 1.1"].filter(Boolean).join(" · ")}
+            </p>
             <div className="fonts-actions">
               <Button asChild><Link to={`/docs/fonts/${f.slug}`}>Open {f.name}</Link></Button>
               <Button asChild variant="outline"><a href={withBase(fontZipPath(f))} download>Download .zip</a></Button>
