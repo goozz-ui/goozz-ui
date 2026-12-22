@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.37.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.44 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.38.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.45 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -280,6 +280,27 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.38.0
+
+December 22, 2026
+
+The Business material, gone over part by part, and four new starters to go with it.
+
+#### Changed
+
+- Business: a filled button is the main action. Destructive buttons and badges are now a light tint with a clear edge.
+- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in all five palettes. Focus and error rims are 2px.
+- Business: disabled controls, tracks, Stepper, Rating, File Upload, Number Field, Time Series Chart, Gauge and Data Table are calmer, and chart text is easier to read.
+- Business Studio: CRM, Analytics, Admin and Operations each open with their own overview. Records are added and edited in a sheet, and every change can be undone.
+- A selected interactive Card (`aria-checked`, `aria-pressed` or `aria-selected`) shows its own ring.
+
+#### Fixed
+
+- Business at night: shadows no longer glow, and gauge marks, the Offline lamp and today's date are visible.
+- Command Palette: the pointer and the arrow keys share one highlight.
+- Popovers, menus, tooltips and hover cards keep 8px from the edge of the screen.
+- Gauge, 2D and 3D: tick labels no longer touch their marks, and the 3D readout keeps clear of them.
 
 ### 0.37.1
 
@@ -9274,6 +9295,7 @@ export function CommandPalette({
               role="option"
               aria-selected={i === active}
               onMouseDown={(e) => e.preventDefault()}
+              onPointerMove={() => i !== active && move(i)}
               onClick={() => choose(c)}
             >
               {c.icon}
@@ -10125,7 +10147,7 @@ function TooltipContent({ className, sideOffset = 6, children, ...props }: React
   return (
     <PortalTheme>{(theme) => (
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
+        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} collisionPadding={8} className={cn("gz-tooltip", className)} {...props}>
           {children}
           <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
         </TooltipPrimitive.Content>
@@ -10726,7 +10748,7 @@ export default function DataTableDemo() {
           <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis tint={false} strokeWidth={4} /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>
@@ -12104,6 +12126,7 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
           data-slot="select-content"
           position={position}
           sideOffset={sideOffset}
+          collisionPadding={8}
           className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
           {...props}
         >
@@ -12562,6 +12585,7 @@ function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.Comp
           <DropdownMenuPrimitive.Content {...theme}
             data-slot="dropdown-menu-content"
             sideOffset={sideOffset}
+            collisionPadding={8}
             className={cn("gz-menu", className)}
             {...props}
           />
@@ -12815,7 +12839,7 @@ function PopoverContent({ className, align = "center", sideOffset = 8, children,
   return (
     <PortalTheme>{(theme) => (
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
+        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} collisionPadding={8} className={cn("gz-popover", className)} {...props}>
           {children}
           <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
         </PopoverPrimitive.Content>
@@ -12898,7 +12922,7 @@ function HoverCardContent({ className, align = "center", sideOffset = 8, childre
   return (
     <PortalTheme>{(theme) => (
       <HoverCardPrimitive.Portal>
-        <HoverCardPrimitive.Content {...theme} data-slot="hover-card-content" align={align} sideOffset={sideOffset} className={cn("gz-popover gz-hover-card", className)} {...props}>
+        <HoverCardPrimitive.Content {...theme} data-slot="hover-card-content" align={align} sideOffset={sideOffset} collisionPadding={8} className={cn("gz-popover gz-hover-card", className)} {...props}>
           {children}
           <HoverCardPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
         </HoverCardPrimitive.Content>
@@ -13463,128 +13487,19 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 ### Example
 
 ```tsx
-import { useMemo, useState } from "react";
-import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { DataTable, DataTableColumnHeader, IconAction, facetFilter, type DataTableColumnDef, type DataTableColumnMeta } from "@/components/ui/data-table";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { ArrowUpRight, Droplet, Ellipsis, Rice, Trash } from "@goozz-ui/icons";
-import { Button } from "@/components/ui/button";
-import { plots, statusTone, type Plot } from "./data-table-plots";
 
-const fmt = new Intl.NumberFormat("en");
-
-function PlotDetail({ plot, onBack }: { plot: Plot; onBack: () => void }) {
-  const fields: [string, string][] = [
-    ["Crop", plot.crop], ["Owner", plot.owner], ["Area", `${plot.area} tiles`], ["Planted", plot.planted], ["Yield", `${fmt.format(plot.yield)} coins`],
-  ];
+export default function BreadcrumbDemo() {
   return (
-    <div className="gz-motion-rise grid gap-4">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={onBack}>Plots</button></BreadcrumbLink></BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem><BreadcrumbPage>{plot.id}</BreadcrumbPage></BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-      <div className="flex flex-wrap items-center gap-3">
-        <h3 className="m-0 text-2xl font-normal">{plot.name}</h3>
-        <Badge variant={statusTone[plot.status]}>{plot.status}</Badge>
-      </div>
-      <dl className="gz-card m-0 grid grid-cols-2 gap-4 sm:grid-cols-5">
-        {fields.map(([k, v]) => (
-          <div key={k} className="grid gap-1"><dt className="text-xs text-text-muted">{k}</dt><dd className="m-0">{v}</dd></div>
-        ))}
-      </dl>
-      <div><Button variant="outline" size="sm" onClick={onBack}>Back to plots</Button></div>
-    </div>
-  );
-}
-
-export default function DataTableDemo() {
-  const [open, setOpen] = useState<Plot | null>(null);
-
-  const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
-    {
-      accessorKey: "id", size: 96, meta: { title: "ID", skeleton: "48px" } satisfies DataTableColumnMeta, enableHiding: false,
-      header: ({ column }) => <DataTableColumnHeader column={column} title="ID" />,
-    },
-    {
-      accessorKey: "name", size: 170, meta: { title: "Plot" }, enableHiding: false,
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Plot" />,
-    },
-    {
-      accessorKey: "crop", meta: { title: "Crop" }, filterFn: facetFilter as never,
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Crop" />,
-    },
-    {
-      accessorKey: "owner", meta: { title: "Owner" }, filterFn: facetFilter as never,
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Owner" />,
-    },
-    {
-      accessorKey: "status", meta: { title: "Status", skeleton: "64px" }, filterFn: facetFilter as never,
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />,
-      cell: ({ row }) => <Badge variant={statusTone[row.original.status]}>{row.original.status}</Badge>,
-    },
-    {
-      accessorKey: "area", meta: { title: "Area", align: "end", skeleton: "40px" },
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Area" />,
-      cell: ({ getValue }) => `${getValue()} tiles`,
-    },
-    {
-      accessorKey: "planted", meta: { title: "Planted", align: "end", skeleton: "84px" },
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Planted" />,
-    },
-    {
-      accessorKey: "yield", meta: { title: "Yield", align: "end", skeleton: "56px" },
-      header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" />,
-      cell: ({ getValue }) => fmt.format(getValue() as number),
-    },
-    {
-      id: "actions", size: 100, enableSorting: false, enableHiding: false, meta: { title: "Actions", align: "end", skeleton: "60px" },
-      header: () => <span className="sr-only">Actions</span>,
-      cell: ({ row }) => (
-        <div className="gz-dt__row-actions">
-          <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toast.success(`Harvested ${row.original.name}`)}><Rice className="size-4" /> Harvest</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => toast.error(`Cleared ${row.original.name}`)}><Trash className="size-4" /> Clear plot</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      ),
-    },
-  ], []);
-
-  if (open) return <div className="w-full"><PlotDetail plot={open} onBack={() => setOpen(null)} /></div>;
-
-  return (
-    <DataTable
-      aria-label="Plots"
-      className="w-full"
-      columns={columns}
-      data={plots}
-      getRowId={(p) => p.id}
-      pin={{ left: ["id", "name"], right: ["actions"] }}
-      facets={[{ column: "status", title: "Status" }, { column: "crop", title: "Crop" }, { column: "owner", title: "Owner" }]}
-      labels={{ searchPlaceholder: "Search plots, crops, owners…" }}
-      defaultSorting={[{ id: "yield", desc: true }]}
-      urlKey="plots"
-      onRowClick={setOpen}
-      bulkActions={(rows, clear) => (
-        <>
-          <IconAction label="Water selected" onClick={() => { toast(`Watered ${rows.length} plots`); clear(); }}><Droplet /></IconAction>
-          <IconAction label="Harvest selected" onClick={() => { toast.success(`Harvested ${rows.length} plots`); clear(); }}><Rice /></IconAction>
-        </>
-      )}
-    />
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#village">Village</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="#plots">Plots</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>River plot 2</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
   );
 }
 ```
@@ -28627,7 +28542,7 @@ function Gauge({
         {tickItems.map(({ deg, val }, i) => {
           const p1 = polar(cx, cy, r - 11, deg);
           const p2 = polar(cx, cy, r - 3, deg);
-          const pt = polar(cx, cy, r - 22, deg);
+          const pt = polar(cx, cy, r - 25, deg);
           return (
             <g key={i}>
               <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className="gz-gauge__tick" />
@@ -28726,7 +28641,7 @@ export default function Demo() {
         <StatusIndicator variant="dot" status="error" label="Error dot" />
       </div>
 
-      <div className="grid gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
+      <div className="gz-inspector">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <strong className="text-sm">Standardized control states</strong>
           <div className="flex flex-wrap gap-1.5">
@@ -32048,7 +31963,7 @@ export type SpatialGaugeProps = {
 
 /**
  * The dial of the 2D gauge, in the 200 x 176 viewBox units of components/ui/gauge.tsx: a 72-unit track
- * 14 wide, 5 ticks 2 wide, tick numbers 22 units inside the track, a needle reaching to r - 10 and a
+ * 14 wide, 5 ticks 2 wide, tick numbers 25 units inside the track, a needle reaching to r - 10 and a
  * 9-unit hub. One unit is radius * 0.96 / 100 metres here.
  */
 const DIAL = {
@@ -32059,7 +31974,7 @@ const DIAL = {
   valueWidth: 8,
   ticks: 5,
   tick: { inner: 61, outer: 69, width: 2 },
-  tickText: 50,
+  tickText: 47,
   needle: { halfBase: 4, base: 8, tip: 62 },
   hub: { radius: 9, ring: 2.5, dot: 3.5 },
   /** How much of the drum the dial fills. */
@@ -32101,7 +32016,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
 
   const clear = tokens.border.thin;
   // Scale numbers sit where the 2D dial puts them. On a small dial the type is large for that room, so they
-  // shrink about their own centres until none touches the track or its neighbour.
+  // shrink about their own centres until none touches its mark or its neighbour.
   const ticks = tickValues.map((tick) => {
     const rad = toRad(tick.deg);
     const block = measure(tick.text, "caption");
@@ -32109,7 +32024,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
   });
   const tickFit = fitDialMarks(
     ticks.map(({ block, x, y }) => ({ at: { x, y }, width: block.width, height: block.height })),
-    { centre: { x: c, y: c }, radius: (DIAL.track.radius - DIAL.track.width / 2) * unit - clear, margin: clear },
+    { centre: { x: c, y: c }, radius: DIAL.tick.inner * unit - clear, margin: clear },
   );
   const tickBoxes = ticks.map(({ block, x, y }) => ({
     x: x - (block.width * tickFit) / 2,
@@ -32126,7 +32041,7 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
     radius: c - tokens.border.thick - tokens.border.thin / 2,
     top,
     gap: tokens.space["1"],
-    margin: clear,
+    margin: tokens.space["1"],
     obstacles: tickBoxes,
   });
 

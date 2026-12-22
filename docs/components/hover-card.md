@@ -69,7 +69,7 @@ function HoverCardContent({ className, align = "center", sideOffset = 8, childre
   return (
     <PortalTheme>{(theme) => (
       <HoverCardPrimitive.Portal>
-        <HoverCardPrimitive.Content {...theme} data-slot="hover-card-content" align={align} sideOffset={sideOffset} className={cn("gz-popover gz-hover-card", className)} {...props}>
+        <HoverCardPrimitive.Content {...theme} data-slot="hover-card-content" align={align} sideOffset={sideOffset} collisionPadding={8} className={cn("gz-popover gz-hover-card", className)} {...props}>
           {children}
           <HoverCardPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
         </HoverCardPrimitive.Content>

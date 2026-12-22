@@ -2,6 +2,27 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.38.0
+
+December 22, 2026
+
+The Business material, gone over part by part, and four new starters to go with it.
+
+### Changed
+
+- Business: a filled button is the main action. Destructive buttons and badges are now a light tint with a clear edge.
+- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in all five palettes. Focus and error rims are 2px.
+- Business: disabled controls, tracks, Stepper, Rating, File Upload, Number Field, Time Series Chart, Gauge and Data Table are calmer, and chart text is easier to read.
+- Business Studio: CRM, Analytics, Admin and Operations each open with their own overview. Records are added and edited in a sheet, and every change can be undone.
+- A selected interactive Card (`aria-checked`, `aria-pressed` or `aria-selected`) shows its own ring.
+
+### Fixed
+
+- Business at night: shadows no longer glow, and gauge marks, the Offline lamp and today's date are visible.
+- Command Palette: the pointer and the arrow keys share one highlight.
+- Popovers, menus, tooltips and hover cards keep 8px from the edge of the screen.
+- Gauge, 2D and 3D: tick labels no longer touch their marks, and the 3D readout keeps clear of them.
+
 ## 0.37.1
 
 December 22, 2026

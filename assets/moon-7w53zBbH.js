@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-Bx0Sason.js";var t=e(`chevron-up`,[`M6 15l6-6 6 6`]),n=e(`moon`,[`M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10Z`,[`M16.5 4.5v2`,20],[`M15.5 5.5h2`,20]],[[`secondary`,`#F4D98B`,`M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10Z`]]);export{t as n,n as t};

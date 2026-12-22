@@ -275,7 +275,7 @@ function Gauge({
         {tickItems.map(({ deg, val }, i) => {
           const p1 = polar(cx, cy, r - 11, deg);
           const p2 = polar(cx, cy, r - 3, deg);
-          const pt = polar(cx, cy, r - 22, deg);
+          const pt = polar(cx, cy, r - 25, deg);
           return (
             <g key={i}>
               <line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} className="gz-gauge__tick" />

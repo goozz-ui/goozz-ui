@@ -162,6 +162,7 @@ export function CommandPalette({
               role="option"
               aria-selected={i === active}
               onMouseDown={(e) => e.preventDefault()}
+              onPointerMove={() => i !== active && move(i)}
               onClick={() => choose(c)}
             >
               {c.icon}
