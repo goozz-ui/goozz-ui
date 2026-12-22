@@ -509,3 +509,23 @@ export function fitDialRows(rows: { width: number; height: number }[], { centre,
     return true;
   });
 }
+
+export type DialReadoutOptions = DialRowsOptions & {
+  /** The caption never starts higher than this far below the centre, in px: under the ends of the track. */
+  under: number;
+};
+
+/**
+ * The number and the caption in the lower half of a dial, each at its own scale: the number between the last
+ * marks, the caption under the track. At one scale for both, a long caption shrank the number with it, and a
+ * dial a few px smaller could drop the pair to a fifth of its size. `y` is the centre of each row.
+ */
+export function fitDialReadout(value: { width: number; height: number }, caption: { width: number; height: number }, { under, ...dial }: DialReadoutOptions) {
+  const valueScale = fitDialRows([value], dial);
+  const top = Math.max(under, dial.top + value.height * valueScale + dial.gap);
+  const captionScale = fitDialRows([caption], { ...dial, top });
+  return {
+    value: { scale: valueScale, y: dial.centre.y + dial.top + (value.height * valueScale) / 2 },
+    caption: { scale: captionScale, y: dial.centre.y + top + (caption.height * captionScale) / 2 },
+  };
+}
