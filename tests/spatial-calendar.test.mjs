@@ -355,8 +355,8 @@ test("the days speak to the mirror as the 2D grid does, as far as the mirror car
   // rows of the list.
   assert.ok(spatial.includes('useSpatialGroup(groupId, gridLabel, "grid")'), "the board is a grid group");
   assert.ok(spatial.includes('const gridLabel = props["aria-label"] ?? title;'), "named by the prop, or by the month");
-  assert.ok(spatial.includes('label="Previous month"') && spatial.includes('label="Next month"'), "the nav buttons say what they do");
-  assert.ok(spatial.includes('fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? ", marked" : "")'), "a day is read with its date, and `, marked` where it is one");
+  assert.ok(spatial.includes('previousMonth: "Previous month", nextMonth: "Next month", marked: "marked"') && spatial.includes("label={L.previousMonth}") && spatial.includes("label={L.nextMonth}"), "the nav buttons say what they do");
+  assert.ok(spatial.includes('fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? `, ${L.marked}` : "")'), "a day is read with its date, and `, marked` where it is one");
   assert.ok(spatial.includes(`id={\`\${groupId}-day-\${calendarKey(d)}\`}`), "a day is known by its date, as the 2D one is by data-day");
 
   // The mirror steps a grid's rows by the list: a grid steps no options of its own.
@@ -388,8 +388,9 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   // a --gz-size-control-sm square either end, and the 3px the drop stands on below it.
   plastic.declares(".gz-calendar__head", "align-items: center", "justify-content: space-between");
   assert.ok(spatial.includes("const headHeight = navSize + navMargin;"), "the head is as tall as a nav and its drop room");
-  assert.ok(spatial.includes('box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}'), "the title is centred between the navs");
-  assert.ok(spatial.includes('box={{ x: 0, y: padding, width: navSize, height: navSize }}') && spatial.includes('box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }}'), "a nav at each end of the head");
+  // .gz-calendar pads all four sides: the head stands in by the padding across as well as down.
+  assert.ok(spatial.includes('box={{ x: padding + navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}'), "the title is centred between the navs");
+  assert.ok(spatial.includes('box={{ x: padding, y: padding, width: navSize, height: navSize }}') && spatial.includes('box={{ x: padding + gridWidth - navSize, y: padding, width: navSize, height: navSize }}'), "a nav at each end of the head");
 
   // The navs: a thin outline on the small radius, the rim and a 3px drop in plastic — 4px and a rise of one
   // while hovered, the well and 3px down while held; under Liquid Glass a clear pill of the hover fill on the
@@ -429,7 +430,7 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   assert.ok(twoD.includes("onClick={() => setMonth(addMonths(month, -1))}") && twoD.includes("onClick={() => setMonth(addMonths(month, 1))}"), "as the 2D navs step them");
   // The labels the 2D buttons give assistive technology.
   assert.ok(twoD.includes('previousMonth: "Previous month", nextMonth: "Next month"') && twoD.includes("aria-label={L.previousMonth}") && twoD.includes("aria-label={L.nextMonth}"), "the 2D navs are named");
-  assert.ok(spatial.includes('label="Previous month"') && spatial.includes('label="Next month"'), "and so are the Spatial ones");
+  assert.ok(spatial.includes('previousMonth: "Previous month", nextMonth: "Next month", marked: "marked"') && spatial.includes("label={L.previousMonth}") && spatial.includes("label={L.nextMonth}"), "and so are the Spatial ones");
 
   // The row of weekdays: the first two letters of the short name, capitalised, muted at size-sm, over the
   // month's first week — the long name said to assistive technology by the 2D one.

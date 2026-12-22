@@ -612,6 +612,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-copy-button",
+      "title": "Spatial Copy Button",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-label",
       "title": "Spatial Label",
       "group": "Components"
@@ -639,6 +644,11 @@
     {
       "path": "/docs/components/spatial-radio-group",
       "title": "Spatial Radio Group",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-rating",
+      "title": "Spatial Rating",
       "group": "Components"
     },
     {
@@ -687,6 +697,26 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-input-group",
+      "title": "Spatial Input Group",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-tag-input",
+      "title": "Spatial Tag Input",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-date-picker",
+      "title": "Spatial Date Picker",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-file-upload",
+      "title": "Spatial File Upload",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-knob",
       "title": "Spatial Knob",
       "group": "Components"
@@ -732,6 +762,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-hover-card",
+      "title": "Spatial Hover Card",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-tooltip",
       "title": "Spatial Tooltip",
       "group": "Components"
@@ -739,6 +774,11 @@
     {
       "path": "/docs/components/spatial-dropdown-menu",
       "title": "Spatial Dropdown Menu",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-context-menu",
+      "title": "Spatial Context Menu",
       "group": "Components"
     },
     {
@@ -794,6 +834,11 @@
     {
       "path": "/docs/components/spatial-tabs",
       "title": "Spatial Tabs",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-stepper",
+      "title": "Spatial Stepper",
       "group": "Components"
     },
     {

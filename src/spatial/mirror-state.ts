@@ -15,8 +15,8 @@ export type MirrorMarked = {
   expanded?: boolean;
   /** What the control opens, where its kind does not already say it. */
   haspopup?: SpatialHaspopup;
-  /** The page the user is on. */
-  current?: boolean;
+  /** The page the user is on, or the current step of a list of steps. */
+  current?: boolean | "step";
   /** The DOM id of the layer the control opens, while it is open (mirrorLayerDom): what Radix's trigger names in aria-controls. */
   controls?: string;
   /** The DOM ids of the nodes that describe the control, while a tooltip of it is open: aria-describedby. */
@@ -30,7 +30,7 @@ export type MirrorMarks = {
   "aria-pressed"?: "true" | "false";
   "aria-expanded"?: "true" | "false";
   "aria-haspopup"?: SpatialHaspopup;
-  "aria-current"?: "page";
+  "aria-current"?: "page" | "step";
   "aria-controls"?: string;
   "aria-describedby"?: string;
 };
@@ -104,7 +104,7 @@ export function mirrorMarks(item: MirrorMarked): MirrorMarks {
     ...(item.kind === "toggle" ? { "aria-pressed": on } : {}),
     ...(item.expanded !== undefined && item.kind !== "gauge" ? { "aria-expanded": item.expanded ? "true" : "false" } : {}),
     ...(item.haspopup ? { "aria-haspopup": item.haspopup } : {}),
-    ...(item.current ? { "aria-current": "page" } : {}),
+    ...(item.current ? { "aria-current": item.current === "step" ? "step" : "page" } : {}),
     ...(item.controls ? { "aria-controls": item.controls } : {}),
     ...(item.describedby ? { "aria-describedby": item.describedby } : {}),
   };

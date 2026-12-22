@@ -127,13 +127,13 @@ export const components: ComponentDoc[] = [
       { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled keeps its shape and sinks toward the surface (muted text, no glow, no contrasting wall), so it is quieter than any enabled button on light and dark palettes." },
       { id: "button-sizes", title: "Sizes" },
       { id: "button-icon", title: "With an icon", description: "Any icon from `@goozz-ui/icons` sits beside the label at 1.15em and takes the text colour. Browse all of them in the [icons gallery](/docs/icons)." },
-      { id: "button-loading", title: "Loading", description: "`pending` shows a spinner, sets aria-busy and blocks clicks." },
+      { id: "button-loading", title: "Loading", description: "`pending` shows a spinner where the label was, sets aria-busy and blocks clicks. The button keeps its width, and a screen reader still hears the label." },
     ],
     usage: `import { Button } from "@/components/ui/button"\n\n<Button variant="reward">Claim reward</Button>`,
     props: [
       { name: "variant", type: '"default" | "primary" | "secondary" | "success" | "reward" | "outline" | "ghost" | "destructive"', default: '"default"', description: "Face and wall colours, from the active palette. `primary` is the same face as `default`." },
       { name: "size", type: '"default" | "md" | "sm" | "lg" | "icon" | "icon-sm"', default: '"default"', description: "Every size keeps a 44 px touch target or more. `md` is the same as `default`." },
-      { name: "pending", type: "boolean", default: "false", description: "Spinner, aria-busy, disabled while true." },
+      { name: "pending", type: "boolean", default: "false", description: "Spinner in place of the label, aria-busy, disabled while true. The width does not change." },
       { name: "error", type: "boolean | string", default: "false", description: "Danger ring; a string is the tooltip." },
       { name: "sound", type: "boolean", default: "true", description: "Press cue inside the sound provider." },
       { name: "asChild", type: "boolean", default: "false", description: "Render the child element (for example a link) with button styling." },
@@ -572,7 +572,7 @@ import { Input } from "@/components/ui/input"
     notes: ["For sorting, filtering, selection and paging use Data Table. Add `is-num` to numeric cells and their head."],
   },
   {
-    slug: "data-table", title: "Data Table", file: "data-table", extraFiles: ["lib/controllable"], dependencies: ["@tanstack/react-table@^9.3.1"],
+    slug: "data-table", title: "Data Table", file: "data-table", extraFiles: ["data-table-core", "lib/controllable"], dependencies: ["@tanstack/react-table@^9.3.1"],
     description: "A full list screen on TanStack Table: frozen ID and action columns, sticky header, sort on every column, search and faceted filters, selection with bulk actions, paging, column choice, URL state and honest loading, empty and error states.",
     examples: [
       { id: "data-table-demo", description: "Click a row (or press Enter) to open it; the breadcrumb leads back. Sort, search, filters and page are written to the URL (`?plots.sort=yield.desc`), so a view can be shared." },

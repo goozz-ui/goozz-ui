@@ -38,6 +38,7 @@ import { SpatialProvider, SpatialA11yMirror, SpatialCalendar } from "@goozz-ui/u
     { name: "disabled", type: "(day: Date) => boolean", default: "", description: "Return true to disable a day: its number is the muted ink dimmed to the rule's 55% share, and it can be neither pressed nor chosen." },
     { name: "weekStartsOn", type: "0 | 1", default: "1", description: "0 = Sunday, 1 = Monday, as the 2D component is." },
     { name: "locale", type: "string", default: "the browser's", description: "BCP 47 locale for the month and weekday names." },
+    { name: "labels", type: "Partial<CalendarLabels>", default: "", description: "previousMonth, nextMonth and marked, for other languages: the same labels as the 2D Calendar." },
     { name: "aria-label", type: "string", default: "the month title", description: "The accessible name of the grid." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic: the board on a thick outline with its top light, days that lift on their walls. Liquid Glass: a clear slab of the surface at --gz-glass-board, navs and chosen days as clear drops with the rule's soft shadows cast under them, the band at 22% (glass.css)." },
     { name: "position, rotation, scale", type: "[x, y, z], [x, y, z], number", default: "[0, 0, 0]", description: "Where the board stands, turned and sized. It is as big as the rule lays it out: 312 × 399 design px." },

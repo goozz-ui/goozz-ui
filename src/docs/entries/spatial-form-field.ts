@@ -27,7 +27,7 @@ export const doc: ComponentDoc = {
     { name: "description", type: "string", default: "", description: "The hint under the control, size-sm in --gz-text-muted, read with it (aria-describedby)." },
     { name: "error", type: "string", default: "", description: "The message, size-sm in --gz-danger-ink, rising in with gz-rise. It is a role=\"alert\" node, and marks the field invalid by itself." },
     { name: "required / invalid / disabled", type: "boolean", default: "false / from error / false", description: "Handed to the control. `required` also adds the mark to the label." },
-    { name: "children", type: "ReactElement", default: "required", description: "The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. The field gives it its id, place, width and state." },
+    { name: "children", type: "ReactElement", default: "required", description: "The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. The field gives it its id, place, width and state." },
     { name: "width", type: "number", default: "1.44", description: "Width in metres when `box` does not place it. The height is what the field holds, centred on `position`." },
     { name: "box / lift / position / rotation / scale", type: "", default: "", description: "As on every Spatial control." },
     { name: "material", type: '"plastic" | "glass"', default: "inherits data-material", description: "Tactile plastic or Liquid Glass." },

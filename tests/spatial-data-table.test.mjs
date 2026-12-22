@@ -35,6 +35,7 @@ import { SPATIAL_TOKEN_DEFAULTS as tokens } from "../src/spatial/tokens.ts";
 
 const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const twoDee = source("../src/components/ui/data-table.tsx");
+const words = source("../src/components/ui/data-table-core.ts");
 const spatial = source("../src/spatial/components/spatial-data-table.tsx");
 const demo = source("../src/docs/examples/spatial-data-table-demo.tsx");
 /** A component's source without its comments: what it says is what it does. */
@@ -186,10 +187,11 @@ test("what the search and the facets leave on the rows", () => {
   assert.deepEqual(facetCounts(rows, "", [{ column: 1, chosen: ["Ripe"] }], 1, read, cells), [{ value: "Growing", count: 1 }, { value: "Ripe", count: 2 }, { value: "Wilted", count: 1 }], "the status facet's own counts do not see its own filter");
   assert.deepEqual(facetCounts(rows, "north", [], 1, read, cells).map((option) => option.value), ["Ripe"], "they see the search");
   // The chips of a facet button: up to two values, then "N selected".
-  assert.deepEqual(facetChips([]), []);
-  assert.deepEqual(facetChips(["Ripe"]), ["Ripe"]);
-  assert.deepEqual(facetChips(["Ripe", "Growing"]), ["Ripe", "Growing"]);
-  assert.deepEqual(facetChips(["Ripe", "Growing", "Wilted"]), ["3 selected"]);
+  const count = (chosen) => `${chosen} selected`;
+  assert.deepEqual(facetChips([], count), []);
+  assert.deepEqual(facetChips(["Ripe"], count), ["Ripe"]);
+  assert.deepEqual(facetChips(["Ripe", "Growing"], count), ["Ripe", "Growing"]);
+  assert.deepEqual(facetChips(["Ripe", "Growing", "Wilted"], count), ["3 selected"]);
   // Choosing and clearing one value.
   assert.deepEqual(toggleValue([], "Ripe", true), ["Ripe"]);
   assert.deepEqual(toggleValue(["Ripe", "Growing"], "Ripe", false), ["Growing"]);
@@ -271,8 +273,8 @@ test("the 3D data table is the kit's parts, on plain columns and rows", () => {
   const imports = [...spatial.matchAll(/from "([^"]+)"/g)].map(([, specifier]) => specifier);
   assert.deepEqual(
     imports.filter((specifier) => specifier.startsWith("@") || specifier === "react" || specifier === "three"),
-    ["react", "three", "@react-three/fiber"],
-    "nothing beyond react, three, fiber and the foundation",
+    ["react", "three", "@react-three/fiber", "@/components/ui/data-table-core"],
+    "nothing beyond react, three, fiber, the foundation and the words of the 2D table",
   );
   // The kit's own parts play the 2D roles.
   assert.ok(spatial.includes("<SpatialInput"), "the search is the kit's field");
@@ -285,7 +287,7 @@ test("the 3D data table is the kit's parts, on plain columns and rows", () => {
   assert.ok(spatial.includes("<SpatialTooltip"), "every icon action is named by its tooltip");
   assert.ok(spatial.includes("<SpatialTableSortButton"), "the heads sort by the table package's sort button");
   assert.ok(spatial.includes("paintTableRow("), "the rows wear the table package's face");
-  assert.ok(spatial.includes("SpatialTooltip content=\"First page\""), "the pager's steps are the 2D IconActions");
+  assert.ok(spatial.includes("SpatialTooltip content={L.firstPage}"), "the pager's steps are the 2D IconActions");
   // The rows are a SpatialList in the board's own window, from the first row.
   assert.ok(spatial.includes("<SpatialList"), "the rows are a SpatialList");
   assert.ok(spatial.includes("<SpatialScroller"), "the body is a window");
@@ -301,7 +303,7 @@ test("the 3D data table is the kit's parts, on plain columns and rows", () => {
   assert.ok(spatial.includes("pagerRange("), "the pager's range is the state module's");
   assert.ok(spatial.includes("allSelected(selection, rowIds)") && spatial.includes("togglePage(prev, rowIds, on)"), "the bulk selection runs by the state module's arithmetic");
   assert.ok(spatial.includes('useSpatialGroup(dtId, label, "grid")'), "the table reads as one set");
-  assert.ok(spatial.includes("spatial?.announce(errorText)"), "the error is a live message on the mirror, as role=alert is");
+  assert.ok(spatial.includes("spatial?.announce(L.error)"), "the error is a live message on the mirror, as role=alert is");
   assert.ok(spatial.includes('role: "button"'), "a row that opens is a control");
   assert.ok(spatial.includes("rowLabel(shownColumns.map"), "the row is named by its cells");
 });
@@ -311,8 +313,8 @@ test("the facet board, the Columns menu, and the loading and error states are th
   assert.ok(twoDee.includes('<PopoverContent align="start" className="gz-dt__pop">'), "the 2D board leans on its trigger's left edge");
   assert.ok(spatial.includes('align="start"'), "the 3D board leans there too");
   assert.ok(spatial.includes("options.length > 6"), "the find field stands only over six options, as data-table.tsx puts it");
-  assert.ok(spatial.includes("No match."), "an empty board says No match., as the 2D one does");
-  assert.ok(spatial.includes('words="Clear filter"'), "a choice brings the clear at its foot (.gz-dt__pop-foot)");
+  assert.ok(spatial.includes("{L.noMatch}"), "an empty board says No match., as the 2D one does");
+  assert.ok(spatial.includes('words={L.clearFilter}'), "a choice brings the clear at its foot (.gz-dt__pop-foot)");
   // The facet options default to the column's own values, counted (data-table.tsx: [...counts.keys()]).
   assert.ok(twoDee.includes("[...counts.keys()].map"), "the 2D options come from the faceted counts");
   assert.ok(spatial.includes("facet.options ?? countsOf(at(facet.column)).map"), "the 3D options fall back to the column's own");
@@ -331,8 +333,8 @@ test("the facet board, the Columns menu, and the loading and error states are th
   paintPopItemHover(hovered.ctx, 2, 260, 40, tokens.radius.sm, DT_PAINT.popItemHover, theme);
   assert.deepEqual(hovered.calls.at(-1), { kind: "fillPath", style: cssColorString(cssColor(DT_PAINT.popItemHover, theme)) }, "in the rule's own colour, read whole");
   // The Columns menu: a label, a separator, a checkbox row per hideable column.
-  assert.ok(twoDee.includes("<DropdownMenuLabel>{L.columns}</DropdownMenuLabel>") && twoDee.includes('columns: "Columns"'), "the 2D menu names itself");
-  assert.ok(spatial.includes('<SpatialMenuLabel label="Columns" />') && spatial.includes("<SpatialMenuSeparator />"), "the 3D menu does too");
+  assert.ok(twoDee.includes("<DropdownMenuLabel>{L.columns}</DropdownMenuLabel>") && words.includes('columns: "Columns"'), "the 2D menu names itself");
+  assert.ok(spatial.includes('<SpatialMenuLabel label={L.columns} />') && spatial.includes("<SpatialMenuSeparator />"), "the 3D menu does too");
   assert.ok(twoDee.includes(".getCanHide()"), "the 2D menu lists the columns that can hide");
   assert.ok(spatial.includes("column.hideable !== false"), "the 3D one lists them by hideable");
   assert.ok(spatial.includes("!hidden.includes(column.id)"), "a row is checked while its column is visible");
@@ -345,8 +347,8 @@ test("the facet board, the Columns menu, and the loading and error states are th
   // The error state: the rule's dashed box in --gz-danger, the 24px close glyph, the Retry beside the words.
   assert.ok(spatial.includes("DT_PAINT.stateBorderError"), "the error box wears --gz-danger");
   assert.ok(spatial.includes('glyph="close"'), "the error carries the kit's close glyph");
-  assert.ok(spatial.includes('label: "Retry", glyph: "refresh"'), "the Retry is the 2D IconAction's own name and glyph");
-  assert.ok(spatial.includes('label: "Reset filters", glyph: "refresh"'), "an empty, filtered board offers Reset filters");
+  assert.ok(spatial.includes('label: L.retry, glyph: "refresh"'), "the Retry is the 2D IconAction's own name and glyph");
+  assert.ok(spatial.includes('label: L.resetFilters, glyph: "refresh"'), "an empty, filtered board offers Reset filters");
 });
 
 test("the toolbar, the board and the pager stand on the lines .gz-dt lays them out on", () => {

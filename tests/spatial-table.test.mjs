@@ -179,5 +179,5 @@ test("the 3D table is the kit's parts: the rows a list in a window, the header a
   // No TanStack Table: the app gives plain columns and rows.
   assert.ok(!spatial.includes("tanstack"), "the Spatial table imports no TanStack Table");
   const imports = [...spatial.matchAll(/from "([^"]+)"/g)].map(([, specifier]) => specifier);
-  assert.deepEqual(imports.filter((specifier) => specifier.startsWith("@") || specifier === "react" || specifier === "three"), ["react", "three", "@react-three/fiber"], "nothing beyond react, three, fiber and the foundation");
+  assert.deepEqual(imports.filter((specifier) => specifier.startsWith("@") || specifier === "react" || specifier === "three"), ["react", "three", "@react-three/fiber", "@/components/ui/data-table-core"], "nothing beyond react, three, fiber, the foundation and the words of the 2D table");
 });

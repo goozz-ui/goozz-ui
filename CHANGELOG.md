@@ -1,5 +1,27 @@
 # Goozz UI changelog
 
+## 0.37.0 · 2026-12-22
+
+The form and action parts of 0.36, now in 3D, VR and AR too.
+
+### New
+
+- Spatial Input Group, Tag Input, Date Picker and File Upload.
+- Spatial Rating, Stepper, Copy Button, Hover Card and Context Menu.
+- Spatial Data Table takes `labels`: every word of the table in your language, the same ones the 2D table takes. Spatial Table takes `sortBy` for the name of its sort buttons.
+- Spatial Calendar takes `labels`, as Calendar does.
+
+### Changed
+
+- Button: while `pending`, the spinner stands where the label was and the button keeps its width, so nothing beside it moves. Screen readers still hear the label. Spatial Button too.
+
+### Fixed
+
+- Liquid Glass: a pending Button stays glass. It turned to plastic until the work was done.
+- Spatial text keeps its last letters on Windows and Linux, and after a change to Paper. Some words were cut off at the end.
+- Paper in 3D: the last letters of a label are as dark as the rest.
+- Spatial Calendar: the month stands in the middle of its board, and the band of a range takes its own colour. It was black.
+
 ## 0.36.1 · 2026-12-22
 
 ### Fixed

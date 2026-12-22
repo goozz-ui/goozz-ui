@@ -117,10 +117,9 @@ function PendingSpinner({ box, colour, em }: { box: LayoutBox; colour: string; e
 }
 
 /**
- * The button's content on its face, as the 2D .gz-button lays it out: a pending ring before the label with
- * the button gap between, the two centred. A label never wraps. It has the width the padding and the ring
- * leave, and never less than half the face; one too wide, or too tall for the face, shrinks in both
- * directions alike, with its ring and gap, so it keeps the letterforms of the kit's font.
+ * The button's content on its face, as the 2D .gz-button lays it out: the label, or while pending the ring in
+ * its place. A label never wraps. It has the width the padding leaves, and never less than half the face; one
+ * too wide, or too tall for the face, shrinks in both directions alike, so it keeps the letterforms of the kit's font.
  */
 function ButtonFace({ label, pending, shadow, size }: { label: string; pending: boolean; shadow: string; size: ButtonSize }) {
   const frame = useSpatialFrame();
@@ -128,27 +127,20 @@ function ButtonFace({ label, pending, shadow, size }: { label: string; pending: 
   const ink = React.useContext(SpatialInkContext);
   const measure = useSpatialMeasure();
   if (!frame) return null;
-  const ring = pending ? SPINNER.diameterEm * tokens.font[size === "sm" ? "sizeSm" : "sizeMd"] : 0;
-  const gap = ring ? tokens.space["2"] : 0;
+  if (pending) {
+    const em = tokens.font[size === "sm" ? "sizeSm" : "sizeMd"];
+    const ring = SPINNER.diameterEm * em;
+    return <PendingSpinner box={{ x: (frame.width - ring) / 2, y: (frame.height - ring) / 2, width: ring, height: ring }} colour={ink ?? colors.text} em={em} />;
+  }
   // The label is set in its size's own type (.gz-button--sm: font-size var(--gz-font-size-sm)) and has the
   // padding of its size either side.
   const text = measure(label, LABEL_VARIANT[size]);
-  const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size] - ring - gap);
+  const room = Math.max(frame.width / 2, frame.width - 2 * BUTTON.padX[size]);
   const scale = fitText(text, { width: room, height: frame.height });
-  const x = (frame.width - (ring + gap + text.width) * scale) / 2;
   return (
-    <>
-      {pending && (
-        <PendingSpinner
-          box={{ x, y: (frame.height - ring * scale) / 2, width: ring * scale, height: ring * scale }}
-          colour={ink ?? colors.text}
-          em={size === "sm" ? tokens.font.sizeSm : tokens.font.sizeMd}
-        />
-      )}
-      <SpatialText variant={LABEL_VARIANT[size]} scale={scale} box={{ x: x + (ring + gap) * scale, y: 0, width: text.width * scale, height: frame.height }} shadow={shadow}>
-        {label}
-      </SpatialText>
-    </>
+    <SpatialText variant={LABEL_VARIANT[size]} scale={scale} box={{ x: (frame.width - text.width * scale) / 2, y: 0, width: text.width * scale, height: frame.height }} shadow={shadow}>
+      {label}
+    </SpatialText>
   );
 }
 

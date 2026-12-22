@@ -76,7 +76,7 @@ test("the shadows of a rule's letters are read as a box-shadow's are: never insi
     assert.deepEqual(cssTextShadows(written, theme), [{ x: 0, y: 1, blur: 0, spread: 0, color: palette[wall].toLowerCase(), alpha: 1 }]);
   }
   for (const variant of ["secondary", "reward"]) assert.ok(!/-webkit-text-stroke|text-shadow/.test(plastic.rulesOf(`.gz-button--${variant}`)[0]), `.gz-button--${variant}'s label throws no shade`);
-  const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"]))', "text-shadow");
+  const underGlass = glass.declaration('.gz-button:where(:not(.gz-button--ghost, :is(:disabled, [aria-disabled="true"]):not([data-pending="true"])))', "text-shadow");
   assert.equal(underGlass, "none");
   assert.deepEqual(cssTextShadows(underGlass, theme), []);
   plastic.declares('.gz-button:disabled:not([data-pending="true"])', "text-shadow: none");
@@ -183,4 +183,30 @@ test("SpatialText and SpatialButton take the stroke and the shadow as their rule
   }
   assert.ok(button.includes('const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");'), "the shade is thrown in plastic alone, and not by a disabled button");
   assert.ok(button.includes("<ButtonFace label={label} pending={pending} shadow={labelShadow} size={size} />"), "the label is given its shade");
+});
+
+test("canvas text waits for the font of the material it is in, not only for the first one asked for", () => {
+  const fonts = readFileSync(new URL("../src/spatial/fonts.ts", import.meta.url), "utf8");
+  assert.ok(fonts.includes("() => fonts.get(fontKey(family, weights)) ?? false"), "ready is said of a family: Paper's words were measured in the font before it");
+});
+
+test("canvas text is measured large, where a browser does not round its letters to whole pixels", async () => {
+  // A browser that rounds: 0.52em a letter is 8.32px at 16px, and it says 8.
+  const seen = [];
+  const ctx = { font: "", measureText(text) { const size = Number(this.font.match(/([\d.]+)px/)[1]); seen.push(size); return { width: text.length * Math.round(size * 0.52) }; } };
+  const had = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  try {
+    const { measureCanvasText } = await import("../src/spatial/paint.ts?measured-large");
+    assert.ok(Math.abs(measureCanvasText('400 16px "Goozz Sans Text"', "a".repeat(30)) - 30 * 16 * 0.52) < 1);
+    assert.deepEqual(seen, [256]);
+  } finally {
+    globalThis.document = had;
+  }
+});
+
+test("Paper writes a label whole: its last letters are as dark as its first once the drawing ends", () => {
+  const paper = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+  const [, start, across, fade] = paper.match(/written = clamp\(\(ppReveal - ([\d.]+) - ([\d.]+) \* rel\.x\) \/ ([\d.]+)/).map(Number);
+  assert.ok((1 - start - across) / fade >= 1 - 1e-9, "at the right edge too");
 });

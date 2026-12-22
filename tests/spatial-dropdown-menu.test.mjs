@@ -68,7 +68,7 @@ test("the board is the rule's own (already the floating layer's): the rows are a
   assert.ok(spatial.includes('<SpatialLayer\n            key={subId}') || spatial.includes("<SpatialLayer"), "the boards are SpatialLayers");
   assert.ok(spatial.includes('kind="menu"'), "of the menu kind");
   assert.ok(spatial.includes('size={{ width, height: "auto" }}'), "as tall as its rows, no taller than the view");
-  assert.ok(spatial.includes('anchor={triggerChild ? triggerAnchor : "view"}'), "stood under the trigger, or in the middle of the view");
+  assert.ok(spatial.includes('anchor={at ?? (triggerChild ? triggerAnchor : "view")}'), "stood under the trigger, or in the middle of the view");
   assert.ok(spatial.includes("width = LAYER_RULE.menu.width"), "as wide as the rule's min-width by default");
   // The rows are a SpatialList from the first row, as wide as the window's content frame.
   assert.ok(spatial.includes("<SpatialList"), "the rows are a SpatialList");

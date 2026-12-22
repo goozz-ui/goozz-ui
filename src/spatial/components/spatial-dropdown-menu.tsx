@@ -13,6 +13,7 @@
 // (.gz-menu--select is .gz-menu), so it writes no row of its own.
 import * as React from "react";
 import * as THREE from "three";
+import { CONTEXT_MENU } from "../context-menu-state";
 import { paintBackground } from "../gradient";
 import { useSpatialField } from "../field";
 import { SpatialTextEntry } from "../text-entry";
@@ -691,6 +692,8 @@ export type SpatialDropdownMenuProps = {
   onOpenChange?: (open: boolean) => void;
   /** The board's width, in design px. Default: the 200px min-width of .gz-menu. */
   width?: number;
+  /** @internal A point the board stands at instead of under a trigger, to its right (SpatialContextMenu). */
+  at?: React.RefObject<THREE.Object3D | null>;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
 };
@@ -701,7 +704,7 @@ export type SpatialDropdownMenuProps = {
  * or with Enter on its mirror item, step through them with the arrows, Home and End and the typeahead, and
  * leave with Escape or a press outside, as the 2D one does.
  */
-function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpen = false, onOpenChange, width = LAYER_RULE.menu.width, material }: SpatialDropdownMenuProps) {
+function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpen = false, onOpenChange, width = LAYER_RULE.menu.width, at, material }: SpatialDropdownMenuProps) {
   const trigger = useSpatialTrigger();
   // The control's own group: what it draws is what the board stands under.
   const triggerAnchor = React.useRef<THREE.Group>(null);
@@ -812,7 +815,9 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
         kind="menu"
         id={boardId}
         size={{ width, height: "auto" }}
-        anchor={triggerChild ? triggerAnchor : "view"}
+        anchor={at ?? (triggerChild ? triggerAnchor : "view")}
+        side={at ? "right" : undefined}
+        sideOffset={at ? CONTEXT_MENU.offset : undefined}
         open={open}
         onOpenChange={(next) => setWanted({ open: next })}
         label={label}

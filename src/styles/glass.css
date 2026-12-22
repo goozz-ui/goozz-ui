@@ -31,7 +31,7 @@
 
   @scope ([data-material="glass"]) to ([data-material="plastic"], [data-material="business"]) {
     /* ---------- Controls: clear glass capsules ---------- */
-    .gz-button:where(:not(.gz-button--ghost, :disabled, [aria-disabled="true"])) {
+    .gz-button:where(:not(.gz-button--ghost, :is(:disabled, [aria-disabled="true"]):not([data-pending="true"]))) {
       --face-glass: var(--gz-glass-fill);
       border-width: 0;
       border-radius: var(--gz-radius-full);

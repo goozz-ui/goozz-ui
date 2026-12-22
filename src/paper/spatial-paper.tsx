@@ -171,7 +171,7 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
           // the content is written in last, left to right (same schedule as 2D: colouring by 0.8, content 0.7-1)
           vec2 rel = ${painted ? "vMapUv" : "clamp((vPPloc.xy - ppBoxMin.xy) / max(ppBoxMax.xy - ppBoxMin.xy, vec2(1e-4)), 0.0, 1.0)"};
           float drawT = 0.05 + 0.7 * (0.55 * clamp((rel.x + 1.0 - rel.y) * 0.5, 0.0, 1.0) + 0.45 * clk);
-          float shown = clamp((ppReveal - drawT) / 0.06, 0.0, 1.0), written = clamp((ppReveal - 0.7 - 0.28 * rel.x) / 0.04, 0.0, 1.0);
+          float shown = clamp((ppReveal - drawT) / 0.06, 0.0, 1.0), written = clamp((ppReveal - 0.7 - 0.26 * rel.x) / 0.04, 0.0, 1.0);
           ${painted ? `
           ${search ? `vec4 mk = texture2D(ppMask, vMapUv);                           // baked once per canvas: the ring ~12 texels out (mean colour, how far it differs) ...
           vec3 around = mk.rgb; float far = mk.a * ${MASK_FAR_MAX.toFixed(4)}, near = max(texture2D(ppNear, vMapUv).r * ${MASK_FAR_MAX.toFixed(4)}, far);   // ... and ~26 texels out

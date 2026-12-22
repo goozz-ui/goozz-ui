@@ -437,12 +437,18 @@ const measuringContext = () => {
   return measuring;
 };
 
+/**
+ * Text is measured this many times larger than it is set. On Windows and Linux a browser rounds each letter of a small
+ * font to a whole pixel, and the words painted large on their texture would be wider than their measure and be cut off.
+ */
+const MEASURE_SCALE = 16;
+
 /** Width of `text` set in `font`, in the same unit as the font size. Falls back to an estimate without a canvas. */
 export function measureCanvasText(font: string, text: string): number {
   const ctx = measuringContext();
   if (!ctx) return text.length * 0.6 * Number(font.match(/([\d.]+)px/)?.[1] ?? 16);
-  ctx.font = font;
-  return ctx.measureText(text).width;
+  ctx.font = font.replace(/([\d.]+)px/, (_, size) => `${Number(size) * MEASURE_SCALE}px`);
+  return ctx.measureText(text).width / MEASURE_SCALE;
 }
 
 /**

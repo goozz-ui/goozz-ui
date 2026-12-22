@@ -9,6 +9,8 @@
     color: GrayText !important;
     border-color: GrayText !important;
   }
+  .gz-button[data-pending="true"]:has(> .gz-spinner) { forced-color-adjust: none; color: transparent !important; }
+  .gz-button[data-pending="true"] > .gz-spinner { color: GrayText; }
   .gz-button[aria-pressed="true"], .gz-button:focus-visible, .gz-input:focus-visible {
     outline: 2px solid Highlight !important;
     outline-offset: 2px;

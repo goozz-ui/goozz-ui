@@ -10,6 +10,7 @@
 import * as React from "react";
 import type { Group } from "three";
 import { useFrame } from "@react-three/fiber";
+import { DEFAULT_DATA_TABLE_LABELS, type DataTableLabels } from "@/components/ui/data-table-core";
 import { cssColor, cssColorString } from "../css";
 import { paintTableRow, type TableRowFace } from "../table-paint";
 import {
@@ -100,6 +101,7 @@ function SpatialTableSortButton({
   title,
   direction = "none",
   align = "start",
+  sortBy = DEFAULT_DATA_TABLE_LABELS.sortBy,
   onToggle,
   material,
 }: {
@@ -108,6 +110,8 @@ function SpatialTableSortButton({
   title: string;
   direction?: SortDirection;
   align?: SpatialTableAlign;
+  /** What a screen reader calls it (localisation). */
+  sortBy?: DataTableLabels["sortBy"];
   onToggle?: () => void;
   material?: GoozzSpatialMaterial;
 }) {
@@ -117,7 +121,7 @@ function SpatialTableSortButton({
   const { state, pointerHandlers } = useSpatialControl({
     id: `spatial-table-sort-${React.useId()}`,
     // The name the 2D data table gives its own sort button (data-table.tsx, DataTableColumnHeader).
-    label: `Sort by ${title}${direction === "none" ? "" : direction === "asc" ? ", ascending" : ", descending"}`,
+    label: sortBy(title, direction === "none" ? false : direction),
     onPress: onToggle,
   });
   // .gz-table__sort svg: transition rotate var(--gz-motion-base) var(--gz-motion-ease-bounce).
@@ -195,6 +199,7 @@ function SpatialTable({
   sort: sortProp,
   defaultSort,
   onSortChange,
+  sortBy,
   selectedIds,
   onRowPress,
   height: bodyHeight = 560,
@@ -217,6 +222,8 @@ function SpatialTable({
   sort?: SpatialTableSort | null;
   defaultSort?: SpatialTableSort | null;
   onSortChange?: (sort: SpatialTableSort | null) => void;
+  /** What a screen reader calls a sort button (localisation). Default "Sort by Area, ascending". */
+  sortBy?: DataTableLabels["sortBy"];
   /** The rows whose data-state is "selected" (the chosen tint of the rule). */
   selectedIds?: readonly string[];
   /** Opens the row: the rows become controls that take their place on the mirror, as the 2D is-clickable rows take their tab stop. */
@@ -286,7 +293,7 @@ function SpatialTable({
         {/* The grid stands round what the board holds on the mirror: its sort buttons and its rows are read inside it. */}
         <SpatialGroupContext.Provider value={grid}>
           {/* .gz-table__head: the strip of heads, and the 2px outline rule under it (glass.css takes a quarter of the outline there). */}
-          <TableHeads columns={columns} widths={widths} starts={starts} sort={sort} toggleOf={toggleOf} border={border} contentWidth={contentWidth} material={material} />
+          <TableHeads columns={columns} widths={widths} starts={starts} sort={sort} toggleOf={toggleOf} sortBy={sortBy} border={border} contentWidth={contentWidth} material={material} />
           {/* The rows: a window that scrolls, the header standing at its top where the 2D sticky header stands,
               and the rows a list that mounts only the ones the window shows. */}
           {/* The window is as wide as the board inside its border; the scrollbar stands in the room the rows leave
@@ -348,6 +355,7 @@ function TableHeads({
   starts,
   sort,
   toggleOf,
+  sortBy,
   border,
   contentWidth,
   material,
@@ -357,6 +365,7 @@ function TableHeads({
   starts: number[];
   sort: SpatialTableSort | null;
   toggleOf: (at: number) => () => void;
+  sortBy?: DataTableLabels["sortBy"];
   border: number;
   contentWidth: number;
   material?: GoozzSpatialMaterial;
@@ -384,7 +393,7 @@ function TableHeads({
         const box: SpatialBox = { x: starts[at], y: border, width: widths[at], height: TABLE.headHeight };
         const direction: SortDirection = sort?.column === at ? sort.dir : "none";
         if (column.sortable) {
-          return <SpatialTableSortButton key={column.title} box={box} title={column.title} direction={direction} align={column.align} onToggle={toggleOf(at)} material={material} />;
+          return <SpatialTableSortButton key={column.title} box={box} title={column.title} direction={direction} align={column.align} sortBy={sortBy} onToggle={toggleOf(at)} material={material} />;
         }
         // .gz-table__head: the words of a column that does not sort, in --gz-text-muted.
         return <HeadWords key={column.title} box={box} title={column.title} align={column.align} material={material} />;

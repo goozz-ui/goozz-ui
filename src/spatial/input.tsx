@@ -166,6 +166,8 @@ export type SpatialMirrorItem = (
       disabled?: boolean;
       /** The group this one is held by, when it is inside one (a list item in a list, a timer's button in the timer). */
       group?: string;
+      /** The current step of a list of steps: aria-current="step". */
+      current?: "step";
     }
   | {
       id: string;
@@ -979,7 +981,7 @@ export const SpatialGroupContext = React.createContext<{ id: string } | null>(nu
  * arrow keys move inside it, and screen readers read the set under its name. Returns what the component gives
  * the controls of the set through SpatialGroupContext, so that the group holds them.
  */
-export function useSpatialGroup(id: string, label: string, role: SpatialGroupRole, disabled = false) {
+export function useSpatialGroup(id: string, label: string, role: SpatialGroupRole, disabled = false, current?: "step") {
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
   const unregisterMirror = spatial?.unregisterMirror;
@@ -988,8 +990,8 @@ export function useSpatialGroup(id: string, label: string, role: SpatialGroupRol
   const parent = React.useContext(SpatialGroupContext)?.id;
   React.useEffect(() => () => unregisterMirror?.(id), [id, unregisterMirror]);
   React.useEffect(() => {
-    registerMirror?.({ id, kind: "group", role, label, disabled, layer, group: parent });
-  }, [id, role, label, disabled, layer, parent, registerMirror]);
+    registerMirror?.({ id, kind: "group", role, label, disabled, current, layer, group: parent });
+  }, [id, role, label, disabled, current, layer, parent, registerMirror]);
   return React.useMemo(() => ({ id }), [id]);
 }
 
@@ -1563,6 +1565,7 @@ function SpatialA11yMirror({ className }: { className?: string }) {
             data-spatial-mirror={m.id}
             role={m.role === "navigation" ? undefined : m.role}
             aria-label={m.label}
+            {...mirrorMarks(m)}
             onKeyDown={(e) => {
               // A list that mounts only the rows it shows is stepped through by the list itself, row by row.
               if (stepList(spatial, e.key, m.role !== "grid", true)) {

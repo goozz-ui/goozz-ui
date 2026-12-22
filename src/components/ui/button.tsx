@@ -31,7 +31,7 @@ const buttonVariants = cva("gz-button", {
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
-    /** Shows a spinner and blocks clicks while true. */
+    /** Shows a spinner in place of the label and blocks clicks while true. The button keeps its width, whatever the label says meanwhile. */
     pending?: boolean;
     /** Marks the control as failed / invalid with a danger ring and optional tooltip/title hint. */
     error?: boolean | string;
@@ -61,6 +61,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       if (document.activeElement === document.body) node.current?.focus({ preventScroll: true });
     }
   }, [busy]);
+  // read while the old label is still on the page: a label that changes with `pending` would move what stands beside it
+  const width = React.useMemo(() => (busy && node.current ? getComputedStyle(node.current).width : undefined), [busy]);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
@@ -82,6 +84,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       onKeyDown={handleKeyDown}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
+      style={width ? { ...props.style, width } : props.style}
       {...(asChild && blocked && {
         "aria-disabled": true,
         tabIndex: -1,

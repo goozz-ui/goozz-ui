@@ -10,6 +10,7 @@
 // Enter or Space chooses, and the arrows step the weeks as a list's rows.
 import * as React from "react";
 import type { Group } from "three";
+import type { CalendarLabels } from "@/components/ui/calendar";
 import { colorWithAlpha, type GoozzSpatialMaterial, type SpatialFeedback } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { cssColorText, cssInsetShadows, cssOuterShadows, cssPx } from "../css";
@@ -27,6 +28,7 @@ import {
   CALENDAR_PADDING,
   CALENDAR_WEEKS,
   addCalendarMonths,
+  calendarBoardSize,
   calendarDay0,
   calendarDayFlags,
   calendarKey,
@@ -65,6 +67,8 @@ type Common = {
   weekStartsOn?: 0 | 1;
   /** BCP 47 locale for month and weekday names. Default: the browser's. */
   locale?: string;
+  /** Built-in strings, for other languages: the names of the month buttons, and "marked" as said after a marked day. */
+  labels?: Partial<CalendarLabels>;
   /** The accessible name of the grid. Default: the month and year the board shows. */
   "aria-label"?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -77,6 +81,8 @@ type Common = {
 type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day: Date | undefined) => void };
 type RangeProps = Common & { mode: "range"; selected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void };
 export type SpatialCalendarProps = SingleProps | RangeProps;
+
+const LABELS: CalendarLabels = { previousMonth: "Previous month", nextMonth: "Next month", marked: "marked" };
 
 /** The first letter raised, as the 2D rules give the title (::first-letter) and the weekday headers. */
 const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -351,7 +357,7 @@ function CalendarDay({
 
 /** The band of one week: the cells a range covers, each rounded where the rule rounds it. */
 function WeekBand({ week, month, selection, preview, top, column, cellHeight, radius, glass }: { week: Date[]; month: Date; selection: CalendarSelection; preview: Date | undefined; top: number; column: number; cellHeight: number; radius: number; glass: boolean }) {
-  const { px } = useGoozzSpatialTheme();
+  const { px, read } = useGoozzSpatialTheme();
   const cells = React.useMemo(
     () =>
       week.flatMap((d, c) => {
@@ -363,7 +369,8 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
       }),
     [week, month, selection, preview, column],
   );
-  const colour = glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange;
+  // The canvas cannot read a color-mix() of a var(): handed the rule's words it keeps its black.
+  const colour = cssColorText(glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange, read) ?? "transparent";
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintRangeBand(ctx, k, column, cellHeight, radius, cells, colour), [column, cellHeight, radius, cells, colour]);
   const placed = useSpatialPlacement({ x: 0, y: top, width: CALENDAR_COLUMNS * column, height: cellHeight }, 0, [0, 0, 0], px(1));
   if (!cells.length) return null;
@@ -383,7 +390,7 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
  * controller ray, or Enter and Space on its SpatialA11yMirror button; the arrows step the weeks.
  */
 function SpatialCalendar(props: SpatialCalendarProps) {
-  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, ref } = props;
+  const { id, month, defaultMonth, onMonthChange, disabled: disabledProp, marked, weekStartsOn = 1, locale, labels, material, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, ref } = props;
   const groupId = id ?? `spatial-calendar-${React.useId()}`;
   const mode = props.mode ?? "single";
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
@@ -439,8 +446,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const weekdayTop = padding + headHeight + headGap;
   const gridTop = weekdayTop + weekdayHeight + gridGap;
   const gridHeight = CALENDAR_WEEKS * cellHeight + (CALENDAR_WEEKS - 1) * gridGap;
-  const boardWidth = gridWidth + 2 * padding;
-  const boardHeight = gridTop + gridHeight + padding;
+  const { width: boardWidth, height: boardHeight } = calendarBoardSize(length, glass);
 
   // ---- the names
 
@@ -450,6 +456,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   const title = capitalized(fmtMonth.format(shown));
+  const L = { ...LABELS, ...labels };
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => calendarKey(d))), [marked]);
 
   // The board is the grid's name for a screen reader, as the 2D one labels it with its title or the prop.
@@ -495,20 +502,20 @@ function SpatialCalendar(props: SpatialCalendarProps) {
         paint={glass ? undefined : paintBoardFace}
       >
         {/* The head: the month before and the month after, the title between them. */}
-        <CalendarNav id={`${groupId}-previous`} label="Previous month" back box={{ x: 0, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
-        <CalendarNav id={`${groupId}-next`} label="Next month" box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
-        <SpatialText variant="label" align="center" box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
+        <CalendarNav id={`${groupId}-previous`} label={L.previousMonth} back box={{ x: padding, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
+        <CalendarNav id={`${groupId}-next`} label={L.nextMonth} box={{ x: padding + gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
+        <SpatialText variant="label" align="center" box={{ x: padding + navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
           {title}
         </SpatialText>
         {/* The row of weekday headers, muted at size-sm, over the six weeks. */}
         {weeks[0].map((d, c) => (
-          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
+          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: padding + c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
             {capitalized(heads[c])}
           </SpatialText>
         ))}
         {/* The six weeks: a list of week rows in a window on the board, from the first row. The grid never
            scrolls — every row it holds is shown, as the 2D grid is. */}
-        <SpatialScroller box={{ x: 0, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
+        <SpatialScroller box={{ x: padding, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
         {/* The grid stands round its days on the mirror: the month before and the month after are not of it, as the 2D nav is outside the grid. */}
         <SpatialGroupContext.Provider value={grid}>
             <SpatialList items={weeks} itemSize={cellHeight + gridGap} itemAcross={gridWidth} keyOf={(week) => calendarKey(week[0])}>
@@ -520,7 +527,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
                     <CalendarDay
                       key={calendarKey(d)}
                       id={`${groupId}-day-${calendarKey(d)}`}
-                      label={fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? ", marked" : "")}
+                      label={fmtDay.format(d) + (markedKeys.has(calendarKey(d)) ? `, ${L.marked}` : "")}
                       text={String(d.getDate())}
                       day={d}
                       month={shown}
