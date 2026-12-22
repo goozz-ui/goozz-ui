@@ -7,10 +7,13 @@ export const doc: ComponentDoc = {
   "description": "Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.",
   "extraFiles": [
     "button",
+    "input",
     "item-info",
     "game-core"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
   "examples": [
     {
       "id": "game-economy-demo",
@@ -19,8 +22,10 @@ export const doc: ComponentDoc = {
   ],
   "usage": "import { TradingPanel } from \"@/components/ui/game-economy\"\n\n<TradingPanel bags={[[null],[null]]} onBagsChange={bags => console.log(bags)} />",
   "props": [
+    {"name":"progress","type":"number","description":"BattlePass: how far the player is from level to the next one, 0 to 1. It fills the line between the two."},
+    {"name":"entries","type":"{ name, weight, icon?, rarity? }[]","description":"LootTable: the chance is worked out from the weights and drawn behind each row."},
     {"name":"season","type":"string","description":"Accessible label for the current BattlePass reward list."},
-    {"name":"rewards","type":"{name:string; level:number; claimed:boolean}[]","description":"Use one entry per level and update claimed after confirmation."},
+    {"name":"rewards","type":"{ name, level, claimed, icon?, rarity? }[]","description":"Use one entry per level and update claimed after confirmation. rarity colours the tile border; without an icon the tile shows a gift."},
     {"name":"onClaim","type":"(level:number) => void","description":"Request the reward for an unlocked level."},
     {"name":"durability","type":"number","description":"Remaining equipment durability from 0 to 100."},
     {

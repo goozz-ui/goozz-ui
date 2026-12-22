@@ -8,9 +8,13 @@ export const doc: ComponentDoc = {
   "extraFiles": [
     "button",
     "input",
+    "slider",
+    "switch",
     "game-core"
   ],
-  "dependencies": [],
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
   "examples": [
     {
       "id": "game-flow-demo",
@@ -33,8 +37,32 @@ export const doc: ComponentDoc = {
     },
     {
       "name": "MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId",
-      "type": "{ id, label, disabled?, detail? }[] / (id: string) => void / string",
-      "description": "onSelect receives the chosen id. selectedId marks the pressed choice; the component keeps no selection state of its own.",
+      "type": "{ id, label, disabled?, detail?, icon?, stars?, color? }[] / (id: string) => void / string",
+      "description": "onSelect receives the chosen id. selectedId marks the pressed choice; the component keeps no selection state of its own. An icon turns the choice into a card; stars is a score out of three; color tints the selected choice.",
+      "default": ""
+    },
+    {
+      "name": "TeamSelector: options.players / options.seats / onInvite",
+      "type": "GamePlayer[] / number / (teamId: string) => void",
+      "description": "Give a team players to show it as a card with its seats. Empty seats are Invite buttons when onInvite is set.",
+      "default": ""
+    },
+    {
+      "name": "GamePlayer: avatar",
+      "type": "ReactNode",
+      "description": "A picture for PlayerCard, PartyPanel, PlayerLobby, FriendsList and TeamSelector.",
+      "default": ""
+    },
+    {
+      "name": "SaveSlot: thumbnail / detail / current",
+      "type": "ReactNode / string / boolean",
+      "description": "A picture of the save, a second line, and a ring on the slot in play.",
+      "default": ""
+    },
+    {
+      "name": "SettingsPanel: icons",
+      "type": "Record<string, ReactNode>",
+      "description": "An icon for each key of values.",
       "default": ""
     },
     {

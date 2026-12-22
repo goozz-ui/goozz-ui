@@ -374,6 +374,8 @@ const RULE_OWN = [
   "--frame",
   "--glow",
   "--gauge-tone",
+  // Game Combat and Game Flow (2D only): the side, choice and signal colours, the phase count and the cooldown angle.
+  "--gz-game-enemy", "--gz-game-shield", "--gz-phases", "--gz-sweep", "--side", "--choice", "--bar",
   "--kc",
   "--k",
   "--lamp",

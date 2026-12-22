@@ -882,6 +882,22 @@ kbd:not(.gz-game-key) { padding: 1px 6px; border: 1.5px solid color-mix(in srgb,
 .gsys-ready-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .gsys-list-card { padding: 12px 14px; }
 .gsys-demo div.gz-card.gsys-bar { display: flex; flex-flow: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.gsys-arena { position: relative; display: grid; grid-template-rows: auto minmax(190px, 1fr) auto; gap: 14px; padding: 16px; overflow: hidden; border: 3px solid var(--gz-outline); border-radius: var(--gz-radius-xl); }
+.gsys-arena__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gsys-arena > :not(.gsys-arena__scene) { position: relative; }
+.gsys-arena__boss { justify-self: center; width: min(100%, 440px); }
+.gsys-arena__field { display: grid; place-items: center; padding-right: 110px; }
+.gsys-arena__enemy { position: relative; width: 132px; }
+.gsys-arena__enemy > svg { width: 100%; height: auto; filter: drop-shadow(0 8px 0 rgb(0 0 0 / 0.18)); }
+.gsys-arena__enemy[data-down] > svg { rotate: 90deg; opacity: 0.6; }
+.gsys-arena__hit { position: absolute; left: 88%; top: 6%; }
+.gsys-arena__hit[data-side="left"] { left: auto; right: 88%; top: 26%; }
+.gsys-arena__log { position: absolute !important; right: 0; top: 0; width: 176px; }
+.gsys-arena__log > li { background: rgb(36 22 16 / 0.78); color: #fff; font-weight: 700; }
+.gsys-arena__log > li:nth-child(n + 3) { opacity: 0.85; }
+.gsys-arena__dock { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 14px; }
+.gsys-arena__dock > :first-child { flex: 1 1 190px; max-width: 280px; }
+@media (max-width: 720px) { .gsys-arena__field { padding-right: 0; } .gsys-arena .gz-abilities { --gz-ability-size: 50px; gap: 12px 8px; } .gsys-arena__log { position: static !important; width: 100%; margin-top: 12px; } }
 .gsys-pad-deck { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 24px 28px; padding: 12px 8px; }
 .gsys-pad-group { display: grid; justify-items: center; gap: 10px; }
 .gsys-caption { font-size: 12px; font-weight: 600; color: var(--gz-text-muted); }

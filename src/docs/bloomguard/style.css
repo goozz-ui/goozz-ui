@@ -78,28 +78,9 @@
     position: absolute;
     top: var(--top);
     left: calc(var(--left) + 18px);
-    padding: 7px 13px 11px 72px;
+    margin: 0;
     width: 252px;
   }
-  .portrait {
-    position: absolute;
-    left: -21px;
-    top: -5px;
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    border: 4px solid var(--ink);
-    background: linear-gradient(#62d8e8, #c2f1e2);
-    box-shadow:
-      inset 0 0 0 4px #fff0bd,
-      0 3px var(--ink);
-    display: grid;
-    place-items: center;
-  }
-  .portrait svg {
-    width: 92%;
-  }
-  .portrait b,
   .orb b {
     position: absolute;
     border: 2px solid var(--ink);
@@ -113,50 +94,6 @@
     height: 26px;
     bottom: -5px;
     right: 0;
-  }
-  .name {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 20px;
-    line-height: 1.15;
-  }
-  .name small {
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #866045;
-  }
-  .hp,
-  .xp {
-    position: relative;
-    background: #76493b;
-    border-radius: 12px;
-    border: 2px solid var(--ink);
-    height: 19px;
-    overflow: hidden;
-    margin-top: 3px;
-  }
-  .hp i,
-  .xp i {
-    display: block;
-    height: 100%;
-    background: linear-gradient(#b7f878, #61c448 60%, #43ae40);
-    transition: width 0.2s;
-  }
-  .hp span {
-    color: white;
-    text-shadow: 0 1px 2px #224d24;
-    position: absolute;
-    inset: 0;
-    text-align: center;
-    font-size: 12px;
-    line-height: 15px;
-  }
-  .xp {
-    height: 8px;
-  }
-  .xp i {
-    background: #fcbc3f;
   }
   .score,
   .logo,
@@ -823,8 +760,8 @@
     display: none;
   }
   .profile {
-    top: 9px;
-    left: calc(2.55 * var(--u) + 33px);
+    top: calc(1.58 * var(--u) + 12px);
+    left: 118px;
     transform: none;
     transform-origin: left top;
     scale: 0.66;

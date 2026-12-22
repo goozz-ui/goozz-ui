@@ -4475,6 +4475,9 @@
       "type": "registry:ui",
       "title": "Game Economy",
       "description": "Controlled game economy components for Goozz Game Kit.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
@@ -4493,6 +4496,9 @@
       "type": "registry:ui",
       "title": "Game Flow",
       "description": "Controlled game flow components for Goozz Game Kit.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",

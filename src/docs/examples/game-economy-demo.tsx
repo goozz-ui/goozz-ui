@@ -1,10 +1,19 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { BattlePass, ItemUpgrade, LootTable, TradingPanel, type TradeBags } from "@/components/ui/game-economy";
-import { Pumpkin, Sprout, Tools } from "../art";
-import { Gem } from "../art/game";
+import { Coin, Pumpkin, Sprout, Tools } from "../art";
+import { Gem, Lantern, StrawHat } from "../art/game";
 
 const art = (Icon: typeof Sprout) => <Icon width="100%" height="100%" />;
+
+const REWARDS = [
+  { level: 1, name: "Seed pouch", icon: <Sprout />, rarity: "common" },
+  { level: 2, name: "200 coins", icon: <Coin />, rarity: "uncommon" },
+  { level: 3, name: "Straw hat", icon: <StrawHat />, rarity: "rare" },
+  { level: 4, name: "Moon gem", icon: <Gem />, rarity: "epic" },
+  { level: 5, name: "Lantern skin", icon: <Lantern />, rarity: "legendary" },
+];
 
 export default function Demo() {
   const [bags, set] = useState<TradeBags>([
@@ -20,7 +29,10 @@ export default function Demo() {
     ],
   ]);
   const [level, upgrade] = useState(1);
-  const [claimed, setClaimed] = useState<number[]>([1]);
+  const [claimed, setClaimed] = useState<number[]>([1, 2]);
+  const [total, setTotal] = useState(3640);
+  const season = Math.floor(total / 1000);
+  const xp = total % 1000;
   const blade = (n: number) => ({
     id: String(n),
     name: "Blade +" + n,
@@ -31,6 +43,20 @@ export default function Demo() {
 
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4 md:grid-cols-2">
+      <div className="gz-card gsys-panel md:col-span-2">
+        <div className="gsys-subhead">
+          <strong>Season pass</strong>
+          <Badge variant="outline">Level {season} · {xp} / 1000 XP</Badge>
+        </div>
+        <BattlePass
+          season="Autumn season"
+          level={season}
+          progress={xp / 1000}
+          rewards={REWARDS.map((r) => ({ ...r, claimed: claimed.includes(r.level) }))}
+          onClaim={(lv) => setClaimed((c) => [...c, lv])}
+        />
+        <div><Button size="sm" variant="outline" onClick={() => setTotal((v) => Math.min(5000, v + 360))}>Earn 360 XP</Button></div>
+      </div>
       <div className="grid content-start gap-4">
         <div className="grid gap-2">
           <div className="gsys-subhead">
@@ -47,9 +73,9 @@ export default function Demo() {
           </div>
           <LootTable
             entries={[
-              { name: "Mint", weight: 8 },
-              { name: "Blade", weight: 2 },
-              { name: "Moon gem", weight: 1 },
+              { name: "Mint", weight: 8, icon: <Sprout />, rarity: "uncommon" },
+              { name: "Blade", weight: 2, icon: <Tools />, rarity: "rare" },
+              { name: "Moon gem", weight: 1, icon: <Gem />, rarity: "legendary" },
             ]}
           />
         </div>
@@ -62,22 +88,6 @@ export default function Demo() {
             <Badge variant="default">Lv {level}</Badge>
           </div>
           <ItemUpgrade item={blade(level)} next={blade(level + 1)} durability={90} onUpgrade={() => upgrade(level + 1)} />
-        </div>
-
-        <div className="gz-card gsys-panel">
-          <div className="gsys-subhead">
-            <strong>Season pass</strong>
-            <Badge variant="reward">Level {level}</Badge>
-          </div>
-          <BattlePass
-            level={level}
-            rewards={[
-              { name: "Seed pouch", level: 1, claimed: claimed.includes(1) },
-              { name: "Spring chest", level: 2, claimed: claimed.includes(2) },
-              { name: "Lantern skin", level: 3, claimed: claimed.includes(3) },
-            ]}
-            onClaim={(lv) => setClaimed((c) => (c.includes(lv) ? c : [...c, lv]))}
-          />
         </div>
       </div>
     </div>

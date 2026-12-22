@@ -14,6 +14,8 @@ import {
   GameShellOverlay,
   GoozzSoundProvider,
   Button,
+  ResourceBar,
+  TargetFrame,
   createLotusDrops,
 } from "@/index";
 import {
@@ -425,24 +427,18 @@ export default function Bloomguard() {
           <canvas ref={labels} className="labels" />
           <div className="shade" />
           <div className={"hud " + (view === "play" ? "battle" : "")}>
-            <section className="profile frame">
-              <div className="portrait">
-                <Fox color={g.hero.color} />
-                <b>{g.level}</b>
-              </div>
-              <div className="name">
-                {p.name} <small>{g.hero.role.toUpperCase()}</small>
-              </div>
-              <div className="hp">
-                <i style={{ width: (p.hp / p.max) * 100 + "%" }} />
-                <span>
-                  {Math.ceil(p.hp)} / {p.max}
-                </span>
-              </div>
-              <div className="xp">
-                <i style={{ width: g.xp + "%" }} />
-              </div>
-            </section>
+            <TargetFrame
+              className="profile"
+              data-palette="village"
+              side="ally"
+              icon={<Fox color={g.hero.color} />}
+              name={p.name + " · " + g.hero.role}
+              level={g.level}
+              value={Math.ceil(p.hp)}
+              max={p.max}
+            >
+              <ResourceBar label="XP" resource="stamina" value={Math.floor(g.xp)} max={100} />
+            </TargetFrame>
             <div className="score frame">
               <b>{g.score[0]}</b>
               <span>{clock(g.time)}</span>
