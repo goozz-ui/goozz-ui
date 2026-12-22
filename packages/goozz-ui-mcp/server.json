@@ -8,12 +8,12 @@
     "subfolder": "packages/goozz-ui-mcp"
   },
   "websiteUrl": "https://www.goozz.io/docs/mcp/",
-  "version": "0.2.41",
+  "version": "0.2.42",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@goozz-ui/mcp",
-      "version": "0.2.41",
+      "version": "0.2.42",
       "transport": {
         "type": "stdio"
       }
