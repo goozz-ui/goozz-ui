@@ -672,6 +672,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-form-field",
+      "title": "Spatial Form Field",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-number-field",
+      "title": "Spatial Number Field",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-combobox",
+      "title": "Spatial Combobox",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-knob",
       "title": "Spatial Knob",
       "group": "Components"
@@ -699,6 +714,11 @@
     {
       "path": "/docs/components/spatial-dialog",
       "title": "Spatial Dialog",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-alert-dialog",
+      "title": "Spatial Alert Dialog",
       "group": "Components"
     },
     {

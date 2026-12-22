@@ -10,4 +10,4 @@ Accepted, 2026-12-22
 - Search in every list goes through `lib/fold`, so accents never hide a match.
 - `AlertDialog` is Radix's, on the Dialog's look. A confirmation uses it, not Dialog.
 
-**Consequences.** The four have no Spatial twin yet: text entry in a headset needs its own design. `tests/form-kit.test.mjs` holds the number steps and the folding.
+**Consequences.** The Spatial twins came in 0.36. The Field twin is `SpatialFormField`, because `SpatialField` was already the text well. `tests/form-kit.test.mjs` holds the number steps and the folding.

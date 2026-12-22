@@ -895,12 +895,13 @@ export type SpatialGlassVeil = SpatialGlassFill & { meshOpacity: number };
  * A clear glass veil: --gz-glass-fill, or --gz-glass-fill-hover for "hover" (glass.css). White over the backdrop
  * in a light palette; in a dark one --gz-glass-fill is the ink that dims instead, and the hover veil a faint
  * white. With transparency reduced both are the opaque surfaces the 2D rule falls back to. The 3D body keeps the
- * veil's own share: a clear control stays clear.
+ * veil's own share: a clear control stays clear. "ink" is the 10% of --gz-text a highlighted menu row wears.
  */
-export function resolveSpatialGlassVeil(colors: GoozzSpatialColors, veil: "fill" | "hover", tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS): SpatialGlassVeil {
+export function resolveSpatialGlassVeil(colors: GoozzSpatialColors, veil: "fill" | "hover" | "ink", tokens: SpatialTokens = SPATIAL_TOKEN_DEFAULTS): SpatialGlassVeil {
   if (colors.reducedTransparency) {
-    return { tintHex: veil === "fill" ? colors.surface : colors.surfaceTop, alpha: 1, fg: colors.text, meshOpacity: 1 };
+    return { tintHex: veil === "fill" ? colors.surface : veil === "ink" ? colors.surfaceSunken : colors.surfaceTop, alpha: 1, fg: colors.text, meshOpacity: 1 };
   }
+  if (veil === "ink") return { tintHex: colors.text, alpha: 0.1, fg: colors.text, meshOpacity: 0.1 };
   const g = tokens.glass;
   const dark = colors.scheme === "dark";
   const alpha = veil === "fill" ? (dark ? g.fillAlphaDark : g.fillAlpha) : dark ? g.fillHoverAlphaDark : g.fillHoverAlpha;

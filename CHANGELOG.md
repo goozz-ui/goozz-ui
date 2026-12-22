@@ -13,6 +13,7 @@ Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
 - Rating: stars to pick with a pointer or the arrow keys, and part-filled stars to show an average.
 - Stepper: where you are in a few steps. It turns vertical when its own box is narrow, and can lead back to finished steps.
 - Copy Button: copies a value and says so, to screen readers too.
+- Spatial Form Field, Number Field, Combobox and Alert Dialog: the four form parts of 0.35, in 3D, VR and AR.
 - Hover Card: a preview of what is behind a link, on hover and on keyboard focus.
 - Context Menu: the actions of a thing on right click, a long press or the menu key.
 - Sheet: a bottom sheet closes with a drag or a flick on its bar. The bar was only drawn before.
@@ -29,6 +30,7 @@ Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
 ### Fixed
 
 - Button: the keyboard focus comes back when `pending` ends. It was lost with the button switched off.
+- Liquid Glass: the row you are on in a Select, a menu or a Combobox shows on light palettes. Spatial menus too.
 - Paper: EmptyState, Inspector and the bar chart are drawn in pencil. They kept the plastic shadow.
 - Calendar: a day that the app clears no longer stays selected on screen.
 

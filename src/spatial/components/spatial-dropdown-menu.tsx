@@ -126,8 +126,9 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
         band={0}
         border={0}
         radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
-        finish={highlighted && !glass ? "plain" : "none"}
-        veil={highlighted && glass ? "hover" : undefined}
+        finish={highlighted ? "plain" : "none"}
+        sheen={false}
+        veil={highlighted && glass ? "ink" : undefined}
         animate={false}
         opacity={disabled ? MENU.disabledOpacity : undefined}
         handlers={

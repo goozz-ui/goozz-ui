@@ -50,7 +50,7 @@ test("the rows are cut from .gz-menu and its rows, in plastic and under Liquid G
   plastic.declares(".gz-menu__shortcut", "margin-left: auto", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-xs)");
   plastic.declares(".gz-menu__item[data-highlighted] .gz-menu__shortcut", "color: inherit");
   // Under Liquid Glass a highlighted row is a clear capsule with the glass rim, and no border.
-  glass.declares(".gz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--gz-radius-full)", "background: var(--gz-glass-fill-hover)", "color: var(--gz-text)", "box-shadow: none");
+  glass.declares(".gz-menu__item[data-highlighted]", "border-width: 0", "border-radius: var(--gz-radius-full)", "color: var(--gz-text)", "box-shadow: none");
   glass.declares(".gz-menu__item--danger[data-highlighted]", "color: var(--gz-danger)");
   // The dot of a radio row: the 2D component draws it as an inline span, in both materials.
   assert.ok(twoD.includes('className="block size-3 rounded-full border-2 border-[var(--gz-outline)] bg-[var(--gz-success-bright)]"'), "the 2D radio indicator, as its span is written");
@@ -170,7 +170,7 @@ test("the component decides no look of its own", () => {
   assert.ok(!/<mesh\b|<planeGeometry|<canvasGeometry|getContext\(|createLinearGradient\(|rgba?\(|"#[0-9a-fA-F]{3,8}"/.test(code(spatial)), "no mesh, no canvas, no colour literal");
   assert.ok(spatial.includes('tone={highlighted ? "sunken" : "surface"}'));
   // The look of the rows is the surface's, with what the rules make of each material.
-  assert.ok(spatial.includes('veil={highlighted && glass ? "hover" : undefined}'), "the glass highlight is the clear hover veil");
+  assert.ok(spatial.includes('veil={highlighted && glass ? "ink" : undefined}'), "the glass highlight is the ink tint of the 2D rule");
   assert.ok(spatial.includes("radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}"), "a capsule under glass, --gz-radius-md in plastic");
 });
 

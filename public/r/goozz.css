@@ -5198,7 +5198,7 @@
       backdrop-filter: var(--gz-glass-board-filter);
       box-shadow: var(--gz-glass-rim), 0 24px 48px -16px rgb(0 0 0 / 0.35), 0 4px 10px rgb(0 0 0 / 0.08);
     }
-    .gz-menu__item[data-highlighted] { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill-hover); color: var(--gz-text); box-shadow: none; }
+    .gz-menu__item[data-highlighted] { border-width: 0; border-radius: var(--gz-radius-full); color: var(--gz-text); box-shadow: none; } /* the fill is the plain rule's ink tint: white on a pale frosted board cannot be seen */
     .gz-menu__item--danger[data-highlighted] { color: var(--gz-danger); }
     .gz-overlay { background: color-mix(in srgb, var(--gz-overlay) 70%, transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .gz-tooltip { border-width: 0; border-radius: var(--gz-radius-full); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
