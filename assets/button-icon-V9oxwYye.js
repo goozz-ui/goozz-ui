@@ -1,1 +1,0 @@
-import{Kn as e,Qn as t,S as n,en as r}from"./index-BpyeltDS.js";var i=r();function a(){return i.jsxs(`div`,{className:`flex flex-wrap justify-center gap-3`,children:[i.jsxs(n,{variant:`success`,children:[i.jsx(t,{}),` Ready`]}),i.jsxs(n,{variant:`outline`,children:[i.jsx(e,{}),` Find a friend`]})]})}export{a as default};

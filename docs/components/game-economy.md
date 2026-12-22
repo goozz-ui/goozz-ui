@@ -18,8 +18,10 @@ import { TradingPanel } from "@/components/ui/game-economy"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| progress | `number` | – | BattlePass: how far the player is from level to the next one, 0 to 1. It fills the line between the two. |
+| entries | `{ name, weight, icon?, rarity? }[]` | – | LootTable: the chance is worked out from the weights and drawn behind each row. |
 | season | `string` | – | Accessible label for the current BattlePass reward list. |
-| rewards | `{name:string; level:number; claimed:boolean}[]` | – | Use one entry per level and update claimed after confirmation. |
+| rewards | `{ name, level, claimed, icon?, rarity? }[]` | – | Use one entry per level and update claimed after confirmation. rarity colours the tile border; without an icon the tile shows a gift. |
 | onClaim | `(level:number) => void` | – | Request the reward for an unlocked level. |
 | durability | `number` | – | Remaining equipment durability from 0 to 100. |
 | bags | `TradeBags` | – | Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server. Controlled only: pass bags and update it in onBagsChange. |
@@ -34,11 +36,20 @@ Choose the source, quantity and destination with touch or keyboard. Drag moves t
 ```tsx
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { BattlePass, ItemUpgrade, LootTable, TradingPanel, type TradeBags } from "@/components/ui/game-economy";
-import { Pumpkin, Sprout, Tools } from "../art";
-import { Gem } from "../art/game";
+import { Coin, Pumpkin, Sprout, Tools } from "../art";
+import { Gem, Lantern, StrawHat } from "../art/game";
 
 const art = (Icon: typeof Sprout) => <Icon width="100%" height="100%" />;
+
+const REWARDS = [
+  { level: 1, name: "Seed pouch", icon: <Sprout />, rarity: "common" },
+  { level: 2, name: "200 coins", icon: <Coin />, rarity: "uncommon" },
+  { level: 3, name: "Straw hat", icon: <StrawHat />, rarity: "rare" },
+  { level: 4, name: "Moon gem", icon: <Gem />, rarity: "epic" },
+  { level: 5, name: "Lantern skin", icon: <Lantern />, rarity: "legendary" },
+];
 
 export default function Demo() {
   const [bags, set] = useState<TradeBags>([
@@ -54,7 +65,10 @@ export default function Demo() {
     ],
   ]);
   const [level, upgrade] = useState(1);
-  const [claimed, setClaimed] = useState<number[]>([1]);
+  const [claimed, setClaimed] = useState<number[]>([1, 2]);
+  const [total, setTotal] = useState(3640);
+  const season = Math.floor(total / 1000);
+  const xp = total % 1000;
   const blade = (n: number) => ({
     id: String(n),
     name: "Blade +" + n,
@@ -65,6 +79,20 @@ export default function Demo() {
 
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4 md:grid-cols-2">
+      <div className="gz-card gsys-panel md:col-span-2">
+        <div className="gsys-subhead">
+          <strong>Season pass</strong>
+          <Badge variant="outline">Level {season} · {xp} / 1000 XP</Badge>
+        </div>
+        <BattlePass
+          season="Autumn season"
+          level={season}
+          progress={xp / 1000}
+          rewards={REWARDS.map((r) => ({ ...r, claimed: claimed.includes(r.level) }))}
+          onClaim={(lv) => setClaimed((c) => [...c, lv])}
+        />
+        <div><Button size="sm" variant="outline" onClick={() => setTotal((v) => Math.min(5000, v + 360))}>Earn 360 XP</Button></div>
+      </div>
       <div className="grid content-start gap-4">
         <div className="grid gap-2">
           <div className="gsys-subhead">
@@ -81,9 +109,9 @@ export default function Demo() {
           </div>
           <LootTable
             entries={[
-              { name: "Mint", weight: 8 },
-              { name: "Blade", weight: 2 },
-              { name: "Moon gem", weight: 1 },
+              { name: "Mint", weight: 8, icon: <Sprout />, rarity: "uncommon" },
+              { name: "Blade", weight: 2, icon: <Tools />, rarity: "rare" },
+              { name: "Moon gem", weight: 1, icon: <Gem />, rarity: "legendary" },
             ]}
           />
         </div>
@@ -97,22 +125,6 @@ export default function Demo() {
           </div>
           <ItemUpgrade item={blade(level)} next={blade(level + 1)} durability={90} onUpgrade={() => upgrade(level + 1)} />
         </div>
-
-        <div className="gz-card gsys-panel">
-          <div className="gsys-subhead">
-            <strong>Season pass</strong>
-            <Badge variant="reward">Level {level}</Badge>
-          </div>
-          <BattlePass
-            level={level}
-            rewards={[
-              { name: "Seed pouch", level: 1, claimed: claimed.includes(1) },
-              { name: "Spring chest", level: 2, claimed: claimed.includes(2) },
-              { name: "Lantern skin", level: 3, claimed: claimed.includes(3) },
-            ]}
-            onClaim={(lv) => setClaimed((c) => (c.includes(lv) ? c : [...c, lv]))}
-          />
-        </div>
       </div>
     </div>
   );
@@ -124,7 +136,9 @@ export default function Demo() {
 ```tsx
 import * as React from "react";
 import { Button } from "./button";
-import { ItemSlot, StatBar, type GameItem } from "./game-core";
+import { Check, Gift, Lock } from "@goozz-ui/icons";
+import { ItemSlot, StatBar, rarityStyle, type GameItem, type Rarity } from "./game-core";
+import { Input } from "./input";
 import { ItemInfo } from "./item-info";
 import { cn } from "@/lib/utils";
 
@@ -170,7 +184,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
     onBagsChange(next);pick(null);announce(L.moved+" "+count);
   }
   return <div {...props} ref={panel} className={cn("gz-card",className)}>
-    {bags.map((bag,index)=><fieldset key={index}><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
+    {bags.map((bag,index)=><fieldset key={index} className="gz-game-fields"><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
       {bag.map((item,j)=>{
         const slot:Slot=[index===0?0:1,j];
         const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
@@ -190,7 +204,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
           }}/>;
       })}
     </div></fieldset>)}
-    {source&&<label>{L.quantity} <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
+    {source&&<label className="gz-game-setting">{L.quantity} <Input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
     <span role="status">{message}</span>
   </div>
 }
@@ -202,18 +216,34 @@ export function ItemUpgrade({item,next,durability,onUpgrade,disabled,labels:labe
   return <div className={cn("gz-card",className)} {...props}><ItemInfo item={next} compareTo={item}/><StatBar label={L.durability} value={durability} max={100}/>
     <Button disabled={disabled} onClick={onUpgrade}>{L.upgrade} {item.name}</Button></div>
 }
-export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number}[]};
+export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number;icon?:React.ReactNode;rarity?:Rarity}[]};
 export function LootTable({entries,className,...props}:LootTableProps){
   const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
-  return <ul className={cn(className)} {...props}>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
+  return <ul className={cn("gz-game-list gz-loot",className)} {...props}>{entries.map((e,i)=>{
+    const chance=(total?Math.max(0,e.weight)/total*100:0).toFixed(1)+"%";
+    return <li key={i} style={{"--chance":chance,...rarityStyle(e.rarity)} as React.CSSProperties}><span className="gz-loot__name">{e.icon}{e.name}</span><strong>{chance}</strong></li>})}</ul>
 }
 export type BattlePassLabels = {level:string;claimed:string;locked:string;claim:string};
 export const DEFAULT_BATTLE_PASS_LABELS: BattlePassLabels = {level:"Level",claimed:"Claimed",locked:"Locked",claim:"Claim"};
-export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
-export function BattlePass({level,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
+/** `progress` (0 to 1) is how far the player is from `level` to the next one. */
+export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;progress?:number;rewards:{name:string;level:number;claimed:boolean;icon?:React.ReactNode;rarity?:Rarity}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
+export function BattlePass({level,progress=0,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
   const L={...DEFAULT_BATTLE_PASS_LABELS,...labelsProp};
-  return <ol className={cn(className)} {...props} aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">{L.level} {r.level} · {r.name}
-    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?L.claimed:level<r.level?L.locked:L.claim}</Button></li>)}</ol>
+  const at=level+Math.max(0,Math.min(1,progress));
+  const current=React.useRef<HTMLLIElement>(null);
+  React.useEffect(()=>{ // the row opens on the player's level; only the row scrolls, never the page
+    const li=current.current,row=li?.parentElement;
+    if(li&&row)row.scrollLeft=li.offsetLeft-(row.clientWidth-li.offsetWidth)/2;
+  },[level]);
+  return <ol className={cn("gz-pass",className)} tabIndex={0} {...props} aria-label={season}>{rewards.map((r,i)=>{
+    const state=r.claimed?"claimed":level<r.level?"locked":"ready",next=rewards[i+1]?.level??r.level+1;
+    const fill=Math.max(0,Math.min(1,(at-r.level)/Math.max(1,next-r.level)))*100;
+    return <li key={r.level} ref={r.level<=level&&next>level?current:undefined} data-state={state} style={{"--fill":fill+"%",...rarityStyle(r.rarity)} as React.CSSProperties}>
+      <span className="gz-pass__tile" aria-hidden="true">{r.icon??<Gift/>}{state==="locked"&&<Lock className="gz-pass__lock" tint={false}/>}</span>
+      <span className="gz-pass__node"><span className="gz-sr-only">{L.level} {r.level}</span>{state==="claimed"?<Check strokeWidth={4} tint={false}/>:<span aria-hidden="true">{r.level}</span>}</span>
+      <span className="gz-pass__name">{r.name}</span>
+      {state==="ready"?<Button size="sm" variant="reward" aria-label={L.claim+" "+r.name} onClick={()=>onClaim(r.level)}>{L.claim}</Button>:<span className="gz-sr-only">{state==="claimed"?L.claimed:L.locked}</span>}
+    </li>})}</ol>
 }
 ```
 

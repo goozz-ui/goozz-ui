@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.33.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.35 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.36 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI [v0.33.1](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI [v0.34.0](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -2699,9 +2699,9 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 | Component | What it does | Wire it with |
 |---|---|---|
 | [Game controls](https://www.goozz.io/docs/components/game-input/) | Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement. | `onDirection`, `onKeysChange`, `labels`, `className` |
-| [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `effect`, `combo`, `lowPower`, `haptics`, `className`, `...props` |
-| [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `SettingsPanel: values / onValueChange`, `ReadyCheck: ready / onReadyChange`, `TutorialOverlay: index / onIndexChange` |
-| [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `season`, `rewards`, `onClaim`, `durability`, `bags`, `onBagsChange` |
+| [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `BossBar: icon`, `TargetFrame: icon / level / shield / side / children`, `HealthBar: shield`, `AbilityBar: abilities`, `DamageNumber: floating`, `CombatLog: events` |
+| [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `TeamSelector: options.players / options.seats / onInvite`, `GamePlayer: avatar`, `SaveSlot: thumbnail / detail / current` |
+| [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `progress`, `entries`, `season`, `rewards`, `onClaim`, `durability` |
 | [Inventory](https://www.goozz.io/docs/components/inventory/) | A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled. | `items / defaultItems`, `onItemsChange`, `slots`, `lockedFrom`, `columns / slotSize`, `selectedIndex / defaultSelectedIndex / onSelect` |
 | [Item Info](https://www.goozz.io/docs/components/item-info/) | The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel. | `item`, `compareTo`, `actions`, `variant`, `formatValue`, `renderStats / children` |
 | [Item Card](https://www.goozz.io/docs/components/item-card/) | Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder. | `card`, `size`, `onSelect / selected / disabled`, `flipped / defaultFlipped / onFlippedChange`, `flipped / defaultFlipped / onFlippedChange / flipOnClick`, `back` |
@@ -16333,6 +16333,8 @@ const MIN_FIT = 0.8;
 const MIN_ZOOM = 0.6;
 const MAX_ZOOM = 2.5;
 const EDGE_PAD = 24;
+/** The strip the zoom keys stand in, kept clear of nodes, and the room the last row's names need below it. */
+const ZOOM_GUTTER = 62, NAME_PAD = 20;
 const DRAG_START = 6;
 
 const nodeText = (n: SkillNode<any>) => n.label ?? (typeof n.name === "string" ? n.name : n.id);
@@ -16444,7 +16446,7 @@ function SkillTree<T = unknown>({
     const minX = Math.min(...xs), minY = Math.min(...ys);
     return { minX, minY, cols: Math.max(...xs) - minX + 1, rows: Math.max(...ys) - minY + 1 };
   }, [nodes]);
-  const W = bounds.cols * cell, H = bounds.rows * cell;
+  const W = bounds.cols * cell, H = bounds.rows * cell + NAME_PAD;
   const centre = (n: SkillNode<any>) => ({ x: (n.x - bounds.minX + 0.5) * cell, y: (n.y - bounds.minY + 0.5) * cell });
 
   // measure the box and the root
@@ -16460,16 +16462,17 @@ function SkillTree<T = unknown>({
   }, []);
 
   // scale and position (always clamped, so a resize can never leave the tree out of reach)
-  const base = box.w <= 0 ? 1 : pannable ? clamp(box.w / W, MIN_FIT, 1) : Math.min(1, box.w / W, box.h > 0 ? box.h / H : 1);
+  const area = { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
+  const base = area.w <= 0 ? 1 : pannable ? clamp(area.w / W, MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
   const z = pannable ? zoom : 1;
   const s = base * z;
-  const pos = { x: clampAxis(pan.x, W * s, box.w), y: clampAxis(pan.y, H * s, box.h) };
-  const canX = pannable && W * s > box.w + 0.5, canY = pannable && H * s > box.h + 0.5;
+  const pos = { x: clampAxis(pan.x, W * s, area.w), y: clampAxis(pan.y, H * s, area.h) };
+  const canX = pannable && W * s > area.w + 0.5, canY = pannable && H * s > area.h + 0.5;
   const canPan = canX || canY;
   const touchAction = canX && canY ? "none" : canX ? "pan-y" : canY ? "pan-x" : "auto";
 
-  const view = React.useRef({ s, pos, z, box });
-  view.current = { s, pos, z, box };
+  const view = React.useRef({ s, pos, z, box: area });
+  view.current = { s, pos, z, box: area };
 
   const setZoomAt = (factor: number, cx = view.current.box.w / 2, cy = view.current.box.h / 2) => {
     const v = view.current;
@@ -20423,8 +20426,10 @@ import { TradingPanel } from "@/components/ui/game-economy"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| progress | `number` | – | BattlePass: how far the player is from level to the next one, 0 to 1. It fills the line between the two. |
+| entries | `{ name, weight, icon?, rarity? }[]` | – | LootTable: the chance is worked out from the weights and drawn behind each row. |
 | season | `string` | – | Accessible label for the current BattlePass reward list. |
-| rewards | `{name:string; level:number; claimed:boolean}[]` | – | Use one entry per level and update claimed after confirmation. |
+| rewards | `{ name, level, claimed, icon?, rarity? }[]` | – | Use one entry per level and update claimed after confirmation. rarity colours the tile border; without an icon the tile shows a gift. |
 | onClaim | `(level:number) => void` | – | Request the reward for an unlocked level. |
 | durability | `number` | – | Remaining equipment durability from 0 to 100. |
 | bags | `TradeBags` | – | Choose the source, quantity and destination with touch or keyboard. Drag moves the full stack. Incompatible merges leave both bags unchanged. Validate all transfers and reward claims on the server. Controlled only: pass bags and update it in onBagsChange. |
@@ -20439,11 +20444,20 @@ Choose the source, quantity and destination with touch or keyboard. Drag moves t
 ```tsx
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { BattlePass, ItemUpgrade, LootTable, TradingPanel, type TradeBags } from "@/components/ui/game-economy";
-import { Pumpkin, Sprout, Tools } from "../art";
-import { Gem } from "../art/game";
+import { Coin, Pumpkin, Sprout, Tools } from "../art";
+import { Gem, Lantern, StrawHat } from "../art/game";
 
 const art = (Icon: typeof Sprout) => <Icon width="100%" height="100%" />;
+
+const REWARDS = [
+  { level: 1, name: "Seed pouch", icon: <Sprout />, rarity: "common" },
+  { level: 2, name: "200 coins", icon: <Coin />, rarity: "uncommon" },
+  { level: 3, name: "Straw hat", icon: <StrawHat />, rarity: "rare" },
+  { level: 4, name: "Moon gem", icon: <Gem />, rarity: "epic" },
+  { level: 5, name: "Lantern skin", icon: <Lantern />, rarity: "legendary" },
+];
 
 export default function Demo() {
   const [bags, set] = useState<TradeBags>([
@@ -20459,7 +20473,10 @@ export default function Demo() {
     ],
   ]);
   const [level, upgrade] = useState(1);
-  const [claimed, setClaimed] = useState<number[]>([1]);
+  const [claimed, setClaimed] = useState<number[]>([1, 2]);
+  const [total, setTotal] = useState(3640);
+  const season = Math.floor(total / 1000);
+  const xp = total % 1000;
   const blade = (n: number) => ({
     id: String(n),
     name: "Blade +" + n,
@@ -20470,6 +20487,20 @@ export default function Demo() {
 
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4 md:grid-cols-2">
+      <div className="gz-card gsys-panel md:col-span-2">
+        <div className="gsys-subhead">
+          <strong>Season pass</strong>
+          <Badge variant="outline">Level {season} · {xp} / 1000 XP</Badge>
+        </div>
+        <BattlePass
+          season="Autumn season"
+          level={season}
+          progress={xp / 1000}
+          rewards={REWARDS.map((r) => ({ ...r, claimed: claimed.includes(r.level) }))}
+          onClaim={(lv) => setClaimed((c) => [...c, lv])}
+        />
+        <div><Button size="sm" variant="outline" onClick={() => setTotal((v) => Math.min(5000, v + 360))}>Earn 360 XP</Button></div>
+      </div>
       <div className="grid content-start gap-4">
         <div className="grid gap-2">
           <div className="gsys-subhead">
@@ -20486,9 +20517,9 @@ export default function Demo() {
           </div>
           <LootTable
             entries={[
-              { name: "Mint", weight: 8 },
-              { name: "Blade", weight: 2 },
-              { name: "Moon gem", weight: 1 },
+              { name: "Mint", weight: 8, icon: <Sprout />, rarity: "uncommon" },
+              { name: "Blade", weight: 2, icon: <Tools />, rarity: "rare" },
+              { name: "Moon gem", weight: 1, icon: <Gem />, rarity: "legendary" },
             ]}
           />
         </div>
@@ -20502,22 +20533,6 @@ export default function Demo() {
           </div>
           <ItemUpgrade item={blade(level)} next={blade(level + 1)} durability={90} onUpgrade={() => upgrade(level + 1)} />
         </div>
-
-        <div className="gz-card gsys-panel">
-          <div className="gsys-subhead">
-            <strong>Season pass</strong>
-            <Badge variant="reward">Level {level}</Badge>
-          </div>
-          <BattlePass
-            level={level}
-            rewards={[
-              { name: "Seed pouch", level: 1, claimed: claimed.includes(1) },
-              { name: "Spring chest", level: 2, claimed: claimed.includes(2) },
-              { name: "Lantern skin", level: 3, claimed: claimed.includes(3) },
-            ]}
-            onClaim={(lv) => setClaimed((c) => (c.includes(lv) ? c : [...c, lv]))}
-          />
-        </div>
       </div>
     </div>
   );
@@ -20529,7 +20544,9 @@ export default function Demo() {
 ```tsx
 import * as React from "react";
 import { Button } from "./button";
-import { ItemSlot, StatBar, type GameItem } from "./game-core";
+import { Check, Gift, Lock } from "@goozz-ui/icons";
+import { ItemSlot, StatBar, rarityStyle, type GameItem, type Rarity } from "./game-core";
+import { Input } from "./input";
 import { ItemInfo } from "./item-info";
 import { cn } from "@/lib/utils";
 
@@ -20575,7 +20592,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
     onBagsChange(next);pick(null);announce(L.moved+" "+count);
   }
   return <div {...props} ref={panel} className={cn("gz-card",className)}>
-    {bags.map((bag,index)=><fieldset key={index}><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
+    {bags.map((bag,index)=><fieldset key={index} className="gz-game-fields"><legend>{index?L.chest:L.bag}</legend><div className="gz-game-actions">
       {bag.map((item,j)=>{
         const slot:Slot=[index===0?0:1,j];
         const corner = typeof item?.corner === "string" || typeof item?.corner === "number" ? item.corner : "";
@@ -20595,7 +20612,7 @@ export function TradingPanel({bags,onBagsChange,labels:labelsProp,className,ref,
           }}/>;
       })}
     </div></fieldset>)}
-    {source&&<label>{L.quantity} <input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
+    {source&&<label className="gz-game-setting">{L.quantity} <Input type="number" min={1} max={bags[source[0]][source[1]]?.quantity??1} value={count} onChange={e=>set(Number(e.target.value))}/></label>}
     <span role="status">{message}</span>
   </div>
 }
@@ -20607,18 +20624,34 @@ export function ItemUpgrade({item,next,durability,onUpgrade,disabled,labels:labe
   return <div className={cn("gz-card",className)} {...props}><ItemInfo item={next} compareTo={item}/><StatBar label={L.durability} value={durability} max={100}/>
     <Button disabled={disabled} onClick={onUpgrade}>{L.upgrade} {item.name}</Button></div>
 }
-export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number}[]};
+export type LootTableProps = React.ComponentProps<"ul"> & {entries:{name:string;weight:number;icon?:React.ReactNode;rarity?:Rarity}[]};
 export function LootTable({entries,className,...props}:LootTableProps){
   const total=entries.reduce((sum,e)=>sum+Math.max(0,e.weight),0);
-  return <ul className={cn(className)} {...props}>{entries.map((e,i)=><li key={i}>{e.name} · {total?(Math.max(0,e.weight)/total*100).toFixed(1):0}%</li>)}</ul>
+  return <ul className={cn("gz-game-list gz-loot",className)} {...props}>{entries.map((e,i)=>{
+    const chance=(total?Math.max(0,e.weight)/total*100:0).toFixed(1)+"%";
+    return <li key={i} style={{"--chance":chance,...rarityStyle(e.rarity)} as React.CSSProperties}><span className="gz-loot__name">{e.icon}{e.name}</span><strong>{chance}</strong></li>})}</ul>
 }
 export type BattlePassLabels = {level:string;claimed:string;locked:string;claim:string};
 export const DEFAULT_BATTLE_PASS_LABELS: BattlePassLabels = {level:"Level",claimed:"Claimed",locked:"Locked",claim:"Claim"};
-export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;rewards:{name:string;level:number;claimed:boolean}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
-export function BattlePass({level,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
+/** `progress` (0 to 1) is how far the player is from `level` to the next one. */
+export type BattlePassProps = React.ComponentProps<"ol"> & {season?:string;level:number;progress?:number;rewards:{name:string;level:number;claimed:boolean;icon?:React.ReactNode;rarity?:Rarity}[];onClaim:(level:number)=>void;labels?:Partial<BattlePassLabels>};
+export function BattlePass({level,progress=0,rewards,onClaim,season="Season rewards",labels:labelsProp,className,...props}:BattlePassProps){
   const L={...DEFAULT_BATTLE_PASS_LABELS,...labelsProp};
-  return <ol className={cn(className)} {...props} aria-label={season}>{rewards.map(r=><li key={r.level} className="gz-game-actions">{L.level} {r.level} · {r.name}
-    <Button disabled={r.claimed||level<r.level} onClick={()=>onClaim(r.level)}>{r.claimed?L.claimed:level<r.level?L.locked:L.claim}</Button></li>)}</ol>
+  const at=level+Math.max(0,Math.min(1,progress));
+  const current=React.useRef<HTMLLIElement>(null);
+  React.useEffect(()=>{ // the row opens on the player's level; only the row scrolls, never the page
+    const li=current.current,row=li?.parentElement;
+    if(li&&row)row.scrollLeft=li.offsetLeft-(row.clientWidth-li.offsetWidth)/2;
+  },[level]);
+  return <ol className={cn("gz-pass",className)} tabIndex={0} {...props} aria-label={season}>{rewards.map((r,i)=>{
+    const state=r.claimed?"claimed":level<r.level?"locked":"ready",next=rewards[i+1]?.level??r.level+1;
+    const fill=Math.max(0,Math.min(1,(at-r.level)/Math.max(1,next-r.level)))*100;
+    return <li key={r.level} ref={r.level<=level&&next>level?current:undefined} data-state={state} style={{"--fill":fill+"%",...rarityStyle(r.rarity)} as React.CSSProperties}>
+      <span className="gz-pass__tile" aria-hidden="true">{r.icon??<Gift/>}{state==="locked"&&<Lock className="gz-pass__lock" tint={false}/>}</span>
+      <span className="gz-pass__node"><span className="gz-sr-only">{L.level} {r.level}</span>{state==="claimed"?<Check strokeWidth={4} tint={false}/>:<span aria-hidden="true">{r.level}</span>}</span>
+      <span className="gz-pass__name">{r.name}</span>
+      {state==="ready"?<Button size="sm" variant="reward" aria-label={L.claim+" "+r.name} onClick={()=>onClaim(r.level)}>{L.claim}</Button>:<span className="gz-sr-only">{state==="claimed"?L.claimed:L.locked}</span>}
+    </li>})}</ol>
 }
 ```
 
@@ -20644,7 +20677,11 @@ import { ReadyCheck } from "@/components/ui/game-flow"
 |---|---|---|---|
 | className / rest props / ref | `string / HTML attributes / ref` | – | Every component: className is merged into its root element; other props, including ref, go to that root element. |
 | labels | `Partial<XLabels>` | – | Every component with built-in text. Override any string; each component exports its XLabels type and DEFAULT_X_LABELS (for example MainMenuLabels and DEFAULT_MAIN_MENU_LABELS). |
-| MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId | `{ id, label, disabled?, detail? }[] / (id: string) => void / string` | – | onSelect receives the chosen id. selectedId marks the pressed choice; the component keeps no selection state of its own. |
+| MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId | `{ id, label, disabled?, detail?, icon?, stars?, color? }[] / (id: string) => void / string` | – | onSelect receives the chosen id. selectedId marks the pressed choice; the component keeps no selection state of its own. An icon turns the choice into a card; stars is a score out of three; color tints the selected choice. |
+| TeamSelector: options.players / options.seats / onInvite | `GamePlayer[] / number / (teamId: string) => void` | – | Give a team players to show it as a card with its seats. Empty seats are Invite buttons when onInvite is set. |
+| GamePlayer: avatar | `ReactNode` | – | A picture for PlayerCard, PartyPanel, PlayerLobby, FriendsList and TeamSelector. |
+| SaveSlot: thumbnail / detail / current | `ReactNode / string / boolean` | – | A picture of the save, a second line, and a ring on the slot in play. |
+| SettingsPanel: icons | `Record<string, ReactNode>` | – | An icon for each key of values. |
 | SettingsPanel: values / onValueChange | `Record<string, boolean \| number> / (key: string, value: boolean \| number) => void` | – | Replaces onChange. |
 | ReadyCheck: ready / onReadyChange | `boolean / (ready: boolean) => void` | – | All events are local. Supply authenticated actions, remote state, matchmaking, persistence and message moderation in your application. Replaces onChange. |
 | TutorialOverlay: index / onIndexChange | `number / (index: number) => void` | – | The current step is controlled by index. Replaces onStep. |
@@ -20656,6 +20693,7 @@ All events are local. Supply authenticated actions, remote state, matchmaking, p
 
 ```tsx
 import { useEffect, useState } from "react";
+import { Bell, Gamepad2, MessageCircle, Volume2 } from "@goozz-ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -20669,7 +20707,6 @@ import {
   MainMenu,
   MatchResult,
   Matchmaking,
-  PlayerLobby,
   ReadyCheck,
   SaveSlot,
   SettingsPanel,
@@ -20677,20 +20714,22 @@ import {
   TutorialOverlay,
   type GamePlayer,
 } from "@/components/ui/game-flow";
+import { Scene } from "../art";
+import { BuffaloFace, CatFace, DuckFace, Lantern, RabbitFace, StrawHat, WateringCan } from "../art/game";
 
 const HEROES = [
-  { id: "lan", label: "Lan", detail: "Harvester" },
-  { id: "koi", label: "Koi", detail: "Angler" },
-  { id: "minh", label: "Minh", detail: "Blacksmith" },
+  { id: "lan", label: "Lan", detail: "Harvester", icon: <CatFace /> },
+  { id: "koi", label: "Koi", detail: "Angler", icon: <DuckFace /> },
+  { id: "minh", label: "Minh", detail: "Blacksmith", icon: <BuffaloFace /> },
 ];
 const LEVELS = [
-  { id: "pond", label: "Lotus Pond", detail: "Easy" },
-  { id: "bend", label: "River Bend", detail: "Normal" },
-  { id: "peak", label: "Lantern Peak", detail: "Hard" },
+  { id: "pond", label: "Lotus Pond", detail: "Easy", icon: <WateringCan />, stars: 3 },
+  { id: "bend", label: "River Bend", detail: "Normal", icon: <StrawHat />, stars: 1 },
+  { id: "peak", label: "Lantern Peak", detail: "Locked", icon: <Lantern />, stars: 0, disabled: true },
 ];
 const TUTORIAL = [
-  "Pick Blue or Red team and invite a friend into your squad.",
-  "Toggle Ready up so all players are ready to launch.",
+  "Pick a team and invite a friend into your squad.",
+  "Press Ready up when your squad is set.",
   "Use GameChat or Start match to preview the Victory screen.",
 ];
 
@@ -20731,14 +20770,15 @@ export default function Demo() {
   }, [searching]);
 
   const players: GamePlayer[] = [
-    { id: "1", name: "You", ready },
-    { id: "2", name: "Sam", ready: true, ping: 32 },
-    { id: "3", name: "Linh", ready: true, ping: 18 },
-    ...(invited.includes("mai") ? [{ id: "4", name: "Mai", ready: true, ping: 24 }] : []),
+    { id: "1", name: "You", ready, ping: 12, avatar: <CatFace /> },
+    { id: "2", name: "Sam", ready: true, ping: 96, avatar: <DuckFace /> },
+    ...(invited.includes("mai") ? [{ id: "mai", name: "Mai", ready: true, ping: 24, avatar: <RabbitFace /> }] : []),
   ];
+  const rivals: GamePlayer[] = [{ id: "r1", name: "Linh", ready: true, ping: 182, avatar: <BuffaloFace /> }];
+  const invite = () => setInvited(["mai"]);
   const friends: GamePlayer[] = [
-    { id: "mai", name: "Mai", online: true, ping: 24, ready: invited.includes("mai") },
-    { id: "bao", name: "Bao", online: false },
+    { id: "mai", name: "Mai", online: true, ping: 24, ready: invited.includes("mai"), avatar: <RabbitFace /> },
+    { id: "bao", name: "Bao", online: false, avatar: <BuffaloFace /> },
   ];
 
   if (done) {
@@ -20763,38 +20803,26 @@ export default function Demo() {
         </TabsList>
 
         <TabsContent value="lobby" className="mt-4 grid gap-4">
-          <div className="gz-card gsys-bar">
-            <div className="gsys-bar__group">
-              <span className="gsys-label">Team</span>
-              <TeamSelector
-                options={[{ id: "blue", label: "Blue" }, { id: "red", label: "Red" }]}
-                selectedId={team}
-                onSelect={setTeam}
-              />
-              <Badge variant={team === "blue" ? "info" : "destructive"}>{team === "blue" ? "Blue squad" : "Red squad"}</Badge>
-            </div>
-            <div className="gsys-bar__end">
-              {searching ? (
-                <Matchmaking elapsed={elapsed} onCancel={() => setSearching(false)} />
-              ) : (
-                <Button size="sm" variant="outline" onClick={() => setSearching(true)}>Find match</Button>
-              )}
-            </div>
+          <TeamSelector
+            options={[
+              { id: "blue", label: "Blue squad", color: "var(--gz-game-ally)", seats: 3, players: team === "blue" ? players : rivals },
+              { id: "red", label: "Red squad", color: "var(--gz-game-enemy)", seats: 3, players: team === "red" ? players : rivals },
+            ]}
+            selectedId={team}
+            onSelect={setTeam}
+            onInvite={invite}
+          />
+          <div className="gsys-ready-row">
+            <ReadyCheck ready={ready} onReadyChange={setReady} />
+            <Button variant="reward" disabled={!ready} onClick={() => setDone(true)}>Start match</Button>
+            {searching ? (
+              <Matchmaking elapsed={elapsed} onCancel={() => setSearching(false)} />
+            ) : (
+              <Button variant="outline" onClick={() => setSearching(true)}>Find match</Button>
+            )}
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="grid content-start gap-3">
-              <div className="gsys-subhead">
-                <strong>Squad lobby</strong>
-                <Badge variant={ready ? "success" : "outline"}>{ready ? "All ready" : "Waiting for you"}</Badge>
-              </div>
-              <PlayerLobby players={players} onStart={() => setDone(true)} />
-              <div className="gsys-ready-row">
-                <ReadyCheck ready={ready} onReadyChange={setReady} />
-                <span className="text-xs text-[var(--gz-text-muted)]">Toggle Ready up to unlock Start match.</span>
-              </div>
-            </div>
-
             <div className="grid content-start gap-3">
               <div className="gsys-subhead">
                 <strong>Friends</strong>
@@ -20803,11 +20831,11 @@ export default function Demo() {
               <div className="gz-card gsys-list-card">
                 <FriendsList
                   friends={friends}
-                  onInvite={(id) => setInvited((prev) => (prev.includes(id) ? prev : [...prev, id]))}
+                  onInvite={invite}
                 />
               </div>
-              <GameChat messages={messages} onSend={(text) => setMessages((m) => [...m, { name: "You", text }])} />
             </div>
+            <GameChat messages={messages} onSend={(text) => setMessages((m) => [...m, { name: "You", text }])} />
           </div>
         </TabsContent>
 
@@ -20863,16 +20891,21 @@ export default function Demo() {
                 <span className="text-xs text-[var(--gz-text-muted)]">{slotNote}</span>
               </div>
               <SaveSlot
-                label="Slot 1"
+                label="Village"
+                detail="Mai, level 12"
+                thumbnail={<Scene />}
+                current
                 savedAt={slots[0]}
-                onSave={() => { setSlots(["Just now", slots[1]]); setSlotNote("Saved Slot 1"); }}
-                onLoad={() => setSlotNote("Loaded Slot 1")}
+                onSave={() => { setSlots(["Just now", slots[1]]); setSlotNote("Saved Village"); }}
+                onLoad={() => setSlotNote("Loaded Village")}
               />
               <SaveSlot
-                label="Slot 2"
+                label="New game"
+                detail="Mai, level 1"
+                thumbnail={<Scene />}
                 savedAt={slots[1]}
-                onSave={() => { setSlots([slots[0], "Just now"]); setSlotNote("Saved Slot 2"); }}
-                onLoad={() => setSlotNote("Loaded Slot 2")}
+                onSave={() => { setSlots([slots[0], "Just now"]); setSlotNote("Saved the new game"); }}
+                onLoad={() => setSlotNote("Loaded the new game")}
               />
             </div>
 
@@ -20897,6 +20930,7 @@ export default function Demo() {
 
             <SettingsPanel
               values={settings}
+              icons={{ Music: <Volume2 />, SFX: <Bell />, Subtitles: <MessageCircle />, Crossplay: <Gamepad2 /> }}
               onValueChange={(k, v) => setSettings((s) => ({ ...s, [k]: v }))}
             />
           </div>
@@ -20915,12 +20949,22 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { StatBar,formatDuration,type StatBarProps } from "./game-core";
 import { Input } from "./input";
+import { Slider } from "./slider";
+import { Switch } from "./switch";
+import { Check, Flag, Plus, Star } from "@goozz-ui/icons";
 
-type Choice={id:string;label:string;disabled?:boolean;detail?:string};
-type ChoicesProps=Omit<React.ComponentProps<"div">,"onSelect"> & {options:Choice[];onSelect:(id:string)=>void;selectedId?:string};
+/** An `icon` (any picture) turns the choice into a card. `stars` is a score out of three. */
+export type GameChoice={id:string;label:string;disabled?:boolean;detail?:string;icon?:React.ReactNode;stars?:number;
+  /** Any CSS colour: the ring and tint of the selected choice. */
+  color?:string};
+type ChoicesProps=Omit<React.ComponentProps<"div">,"onSelect"> & {options:GameChoice[];onSelect:(id:string)=>void;selectedId?:string};
 function Choices({title,options,onSelect,selectedId,className,...props}:ChoicesProps&{title:string}){
-  return <div className={cn("gz-game-actions",className)} role="group" aria-label={title} {...props}>{options.map(o=>
-    <Button key={o.id} disabled={o.disabled} aria-pressed={selectedId===undefined?undefined:selectedId===o.id} onClick={()=>onSelect(o.id)}>{o.label}{o.detail&&" · "+o.detail}</Button>)}</div>
+  return <div className={cn("gz-game-actions",className)} role="group" aria-label={title} data-cards={options.some(o=>o.icon!=null)||undefined} {...props}>{options.map(o=>
+    <Button key={o.id} variant={selectedId===undefined&&o.icon==null?"default":"outline"} className="gz-game-choice" data-card={o.icon!=null||undefined} style={o.color?{"--choice":o.color} as React.CSSProperties:undefined}
+      disabled={o.disabled} aria-pressed={selectedId===undefined?undefined:selectedId===o.id} onClick={()=>onSelect(o.id)}>
+      {o.icon==null?<>{o.label}{o.detail&&" · "+o.detail}</>:<><span className="gz-game-choice__art" aria-hidden="true">{o.icon}</span><strong>{o.label}</strong>{o.detail&&<small>{o.detail}</small>}
+        {o.stars!=null&&<span className="gz-game-stars" role="img" aria-label={o.stars+" / 3"}>{[1,2,3].map(n=><Star key={n} data-off={n>o.stars!||undefined}/>)}</span>}</>}
+    </Button>)}</div>
 }
 /** Built-in text for MainMenu. */
 export type MainMenuLabels={title:string};
@@ -20938,23 +20982,41 @@ export const DEFAULT_CHARACTER_SELECT_LABELS:CharacterSelectLabels={title:"Choos
 export type CharacterSelectProps=ChoicesProps & {labels?:Partial<CharacterSelectLabels>};
 export function CharacterSelect({labels,...props}:CharacterSelectProps){const L={...DEFAULT_CHARACTER_SELECT_LABELS,...labels};return <Choices title={L.title} {...props}/>}
 /** Built-in text for TeamSelector. */
-export type TeamSelectorLabels={title:string};
-export const DEFAULT_TEAM_SELECTOR_LABELS:TeamSelectorLabels={title:"Choose team"};
-export type TeamSelectorProps=ChoicesProps & {labels?:Partial<TeamSelectorLabels>};
-export function TeamSelector({labels,...props}:TeamSelectorProps){const L={...DEFAULT_TEAM_SELECTOR_LABELS,...labels};return <Choices title={L.title} {...props}/>}
+export type TeamSelectorLabels={title:string;yourTeam:string;invite:string;open:string};
+export const DEFAULT_TEAM_SELECTOR_LABELS:TeamSelectorLabels={title:"Choose team",yourTeam:"Your team",invite:"Invite",open:"Open seat"};
+/** Give a team `players` to show it as a card with its seats; `seats` adds the empty ones. */
+export type GameTeam=GameChoice & {players?:GamePlayer[];seats?:number};
+export type TeamSelectorProps=Omit<ChoicesProps,"options"> & {options:GameTeam[];onInvite?:(teamId:string)=>void;labels?:Partial<TeamSelectorLabels>};
+export function TeamSelector({labels,onInvite,...props}:TeamSelectorProps){
+  const L={...DEFAULT_TEAM_SELECTOR_LABELS,...labels};
+  if(!props.options.some(team=>team.players))return <Choices title={L.title} {...props}/>;
+  const {options,onSelect,selectedId,className,...rest}=props;
+  return <div className={cn("gz-teams",className)} role="group" aria-label={L.title} {...rest}>{options.map(team=>{
+    const players=team.players??[],seats=Math.max(players.length,team.seats??0),selected=team.id===selectedId;
+    return <section key={team.id} className="gz-team" data-selected={selected||undefined} aria-label={team.label} style={team.color?{"--choice":team.color} as React.CSSProperties:undefined}>
+      <button type="button" className="gz-team__head" aria-pressed={selected} disabled={team.disabled} onClick={()=>onSelect(team.id)}>{team.icon??<Flag/>}<span>{team.label}</span><span>{selected?L.yourTeam:players.length+" / "+seats}</span></button>
+      <ul className="gz-game-list">{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}
+        {Array.from({length:seats-players.length},(_,i)=><li key={"seat-"+i} data-bare="">{onInvite
+          ?<button type="button" className="gz-team__seat" onClick={()=>onInvite(team.id)}><Plus/>{L.invite}</button>:<span className="gz-team__seat">{L.open}</span>}</li>)}</ul>
+    </section>})}</div>
+}
 /** Built-in text for SplashScreen. */
 export type SplashScreenLabels={start:string};
 export const DEFAULT_SPLASH_SCREEN_LABELS:SplashScreenLabels={start:"Start"};
 export type SplashScreenProps=Omit<React.ComponentProps<"section">,"title"> & {title:string;onStart:()=>void;labels?:Partial<SplashScreenLabels>};
-export function SplashScreen({title,onStart,labels:labelsProp,className,...props}:SplashScreenProps){const L={...DEFAULT_SPLASH_SCREEN_LABELS,...labelsProp};return <section className={cn("gz-card",className)} {...props}><h2>{title}</h2><Button onClick={onStart}>{L.start}</Button></section>}
+export function SplashScreen({title,onStart,labels:labelsProp,className,...props}:SplashScreenProps){const L={...DEFAULT_SPLASH_SCREEN_LABELS,...labelsProp};return <section className={cn("gz-card",className)} {...props}><h2 className="gz-game-title">{title}</h2><Button onClick={onStart}>{L.start}</Button></section>}
 export type LoadingScreenProps=Omit<StatBarProps,"label"|"value"|"max"|"valueText"> & {progress:number;label?:string};
 export function LoadingScreen({progress,label="Loading",...props}:LoadingScreenProps){return <StatBar {...props} label={label} value={Math.min(100,Math.max(0,progress))} max={100} valueText={Math.round(progress)+"%"}/>}
 /** Built-in text for SaveSlot. */
 export type SaveSlotLabels={save:string;load:string;empty:string};
 export const DEFAULT_SAVE_SLOT_LABELS:SaveSlotLabels={save:"Save",load:"Load",empty:"Empty"};
-export type SaveSlotProps=React.ComponentProps<"div"> & {label:string;savedAt?:string;onSave:()=>void;onLoad:()=>void;labels?:Partial<SaveSlotLabels>};
-export function SaveSlot({label,savedAt,onSave,onLoad,labels:labelsProp,className,...props}:SaveSlotProps){const L={...DEFAULT_SAVE_SLOT_LABELS,...labelsProp};
-  return <div className={cn("gz-game-actions",className)} {...props}>{label} · {savedAt??L.empty}<Button onClick={onSave}>{L.save}</Button><Button disabled={!savedAt} onClick={onLoad}>{L.load}</Button></div>
+/** `thumbnail` is any picture of the save; an empty slot shows a dashed frame. `current` rings the slot in play. */
+export type SaveSlotProps=React.ComponentProps<"div"> & {label:string;savedAt?:string;detail?:string;thumbnail?:React.ReactNode;current?:boolean;onSave:()=>void;onLoad:()=>void;labels?:Partial<SaveSlotLabels>};
+export function SaveSlot({label,savedAt,detail,thumbnail,current,onSave,onLoad,labels:labelsProp,className,...props}:SaveSlotProps){const L={...DEFAULT_SAVE_SLOT_LABELS,...labelsProp};
+  return <div className={cn("gz-save",className)} data-empty={!savedAt||undefined} data-current={current||undefined} {...props}>
+    {thumbnail!=null&&<span className="gz-save__thumb" aria-hidden="true">{savedAt?thumbnail:<Plus/>}</span>}
+    <div className="gz-save__text"><strong>{label}</strong>{savedAt&&detail&&<span>{detail}</span>}<span>{savedAt??L.empty}</span></div>
+    <div className="gz-save__actions"><Button size="sm" variant="outline" onClick={onSave}>{L.save}</Button><Button size="sm" disabled={!savedAt} onClick={onLoad}>{L.load}</Button></div></div>
 }
 /** Built-in text for TutorialOverlay. */
 export type TutorialOverlayLabels={tutorial:string;back:string;next:string;finish:string;skip:string};
@@ -20962,15 +21024,15 @@ export const DEFAULT_TUTORIAL_OVERLAY_LABELS:TutorialOverlayLabels={tutorial:"Tu
 export type TutorialOverlayProps=React.ComponentProps<"aside"> & {steps:string[];index:number;onIndexChange:(index:number)=>void;onFinish:()=>void;labels?:Partial<TutorialOverlayLabels>};
 export function TutorialOverlay({steps,index,onIndexChange,onFinish,labels:labelsProp,className,...props}:TutorialOverlayProps){const L={...DEFAULT_TUTORIAL_OVERLAY_LABELS,...labelsProp};
   return <aside className={cn("gz-card",className)} aria-label={L.tutorial} {...props}><p aria-live="polite">{steps[index]}</p>
-    <div className="gz-game-actions"><Button disabled={!index} onClick={()=>onIndexChange(index-1)}>{L.back}</Button>
-    {index<steps.length-1?<Button onClick={()=>onIndexChange(index+1)}>{L.next}</Button>:null}<Button onClick={onFinish}>{index===steps.length-1?L.finish:L.skip}</Button></div></aside>
+    <div className="gz-game-actions"><Button variant="outline" disabled={!index} onClick={()=>onIndexChange(index-1)}>{L.back}</Button>
+    {index<steps.length-1?<Button onClick={()=>onIndexChange(index+1)}>{L.next}</Button>:null}<Button variant={index===steps.length-1?"default":"ghost"} onClick={onFinish}>{index===steps.length-1?L.finish:L.skip}</Button></div></aside>
 }
 /** Built-in text for ResultSummary, GameOver, LevelComplete and MatchResult. */
 export type ResultSummaryLabels={continue:string;gameOver:string;levelComplete:string;victory:string;defeat:string};
 export const DEFAULT_RESULT_SUMMARY_LABELS:ResultSummaryLabels={continue:"Continue",gameOver:"Game over",levelComplete:"Level complete",victory:"Victory",defeat:"Defeat"};
 export type ResultSummaryProps=Omit<React.ComponentProps<"section">,"title"> & {title:string;stats:Record<string,number|string>;onContinue:()=>void;labels?:Partial<ResultSummaryLabels>};
 export function ResultSummary({title,stats,onContinue,labels:labelsProp,className,...props}:ResultSummaryProps){const L={...DEFAULT_RESULT_SUMMARY_LABELS,...labelsProp};
-  return <section className={cn("gz-card",className)} {...props}><h2>{title}</h2><dl>{Object.entries(stats).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><Button onClick={onContinue}>{L.continue}</Button></section>
+  return <section className={cn("gz-card",className)} {...props}><h2 className="gz-game-title">{title}</h2><dl className="gz-game-stats">{Object.entries(stats).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><Button onClick={onContinue}>{L.continue}</Button></section>
 }
 export type GameOverProps=Omit<ResultSummaryProps,"title">;
 export function GameOver({labels,...props}:GameOverProps){const L={...DEFAULT_RESULT_SUMMARY_LABELS,...labels};return <ResultSummary {...props} title={L.gameOver} labels={L}/>}
@@ -20981,25 +21043,33 @@ export function MatchResult({won,labels,...props}:MatchResultProps){const L={...
 /** Built-in text for SettingsPanel. */
 export type SettingsPanelLabels={title:string};
 export const DEFAULT_SETTINGS_PANEL_LABELS:SettingsPanelLabels={title:"Settings"};
-export type SettingsPanelProps=React.ComponentProps<"fieldset"> & {values:Record<string,boolean|number>;onValueChange:(key:string,value:boolean|number)=>void;labels?:Partial<SettingsPanelLabels>};
-export function SettingsPanel({values,onValueChange,labels:labelsProp,className,...props}:SettingsPanelProps){const L={...DEFAULT_SETTINGS_PANEL_LABELS,...labelsProp};
-  return <fieldset className={cn("gz-card",className)} {...props}><legend>{L.title}</legend>{Object.entries(values).map(([k,v])=><label key={k}>{k} {typeof v==="boolean"?<input type="checkbox" checked={v} onChange={e=>onValueChange(k,e.target.checked)}/>:<input type="range" min={0} max={100} value={v} onChange={e=>onValueChange(k,e.target.valueAsNumber)}/>}</label>)}</fieldset>
+export type SettingsPanelProps=React.ComponentProps<"fieldset"> & {values:Record<string,boolean|number>;onValueChange:(key:string,value:boolean|number)=>void;icons?:Record<string,React.ReactNode>;labels?:Partial<SettingsPanelLabels>};
+export function SettingsPanel({values,onValueChange,icons,labels:labelsProp,className,...props}:SettingsPanelProps){const L={...DEFAULT_SETTINGS_PANEL_LABELS,...labelsProp};
+  return <fieldset className={cn("gz-card gz-game-fields",className)} {...props}><legend>{L.title}</legend>{Object.entries(values).map(([k,v])=>typeof v==="boolean"
+    ?<label key={k} className="gz-game-setting"><span className="gz-game-setting__name">{icons?.[k]}{k}</span><Switch checked={v} onCheckedChange={next=>onValueChange(k,next)}/></label>
+    :<div key={k} className="gz-game-setting"><span className="gz-game-setting__name">{icons?.[k]}{k}</span><Slider aria-label={k} value={[v]} onValueChange={([next])=>onValueChange(k,next)}/><output>{v}</output></div>)}</fieldset>
 }
-export type GamePlayer={id:string;name:string;ready?:boolean;ping?:number;online?:boolean};
+export type GamePlayer={id:string;name:string;ready?:boolean;ping?:number;online?:boolean;avatar?:React.ReactNode};
 /** Built-in text for PingIndicator. */
 export type PingIndicatorLabels={unit:string};
 export const DEFAULT_PING_INDICATOR_LABELS:PingIndicatorLabels={unit:"ms"};
 export type PingIndicatorProps=React.ComponentProps<"span"> & {ms:number;labels?:Partial<PingIndicatorLabels>};
-export function PingIndicator({ms,labels:labelsProp,className,...props}:PingIndicatorProps){const L={...DEFAULT_PING_INDICATOR_LABELS,...labelsProp};return <span className={cn("gz-badge",className)} data-lag={ms>150||undefined} {...props}>{ms} {L.unit}</span>}
+export function PingIndicator({ms,labels:labelsProp,className,...props}:PingIndicatorProps){const L={...DEFAULT_PING_INDICATOR_LABELS,...labelsProp};
+  const level=ms>150?1:ms>80?2:3;
+  return <span className={cn("gz-ping",className)} data-lag={ms>150||undefined} data-level={level} {...props}><span className="gz-ping__bars" aria-hidden="true">{[1,2,3].map(n=><i key={n} data-on={n<=level||undefined}/>)}</span>{ms} {L.unit}</span>}
 /** Built-in text for PlayerCard. */
 export type PlayerCardLabels={offline:string;ready:string;waiting:string};
 export const DEFAULT_PLAYER_CARD_LABELS:PlayerCardLabels={offline:"Offline",ready:"Ready",waiting:"Waiting"};
 export type PlayerCardProps=React.ComponentProps<"div"> & {player:GamePlayer;labels?:Partial<PlayerCardLabels>};
 export function PlayerCard({player,labels:labelsProp,className,...props}:PlayerCardProps){const L={...DEFAULT_PLAYER_CARD_LABELS,...labelsProp};
-  return <div className={cn("gz-game-actions",className)} {...props}><strong>{player.name}</strong>{player.online===false?L.offline:player.ready?L.ready:L.waiting}{player.ping!=null&&<PingIndicator ms={player.ping}/>}</div>
+  const offline=player.online===false,state=offline?L.offline:player.ready?L.ready:L.waiting;
+  return <div className={cn("gz-player",className)} data-offline={offline||undefined} {...props}>
+    {player.avatar!=null&&<span className="gz-player__face" aria-hidden="true">{player.avatar}</span>}
+    <strong>{player.name}</strong>{!offline&&player.ping!=null&&<PingIndicator ms={player.ping}/>}
+    {offline?<span className="gz-player__state">{state}</span>:<span className="gz-player__ready" data-on={player.ready||undefined} role="img" aria-label={state} title={state}>{player.ready&&<Check strokeWidth={4} tint={false}/>}</span>}</div>
 }
 export type PartyPanelProps=React.ComponentProps<"ul"> & {players:GamePlayer[]};
-export function PartyPanel({players,className,...props}:PartyPanelProps){return <ul aria-label="Party" className={cn(className)} {...props}>{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}</ul>}
+export function PartyPanel({players,className,...props}:PartyPanelProps){return <ul aria-label="Party" className={cn("gz-game-list",className)} {...props}>{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}</ul>}
 /** Built-in text for ReadyCheck. */
 export type ReadyCheckLabels={ready:string;unready:string};
 export const DEFAULT_READY_CHECK_LABELS:ReadyCheckLabels={ready:"Ready up",unready:"Unready"};
@@ -21022,17 +21092,17 @@ export type FriendsListLabels={invite:string};
 export const DEFAULT_FRIENDS_LIST_LABELS:FriendsListLabels={invite:"Invite"};
 export type FriendsListProps=React.ComponentProps<"ul"> & {friends:GamePlayer[];onInvite:(id:string)=>void;labels?:Partial<FriendsListLabels>};
 export function FriendsList({friends,onInvite,labels:labelsProp,className,...props}:FriendsListProps){const L={...DEFAULT_FRIENDS_LIST_LABELS,...labelsProp};
-  return <ul className={cn(className)} {...props}>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button disabled={p.online===false} onClick={()=>onInvite(p.id)}>{L.invite} {p.name}</Button></li>)}</ul>
+  return <ul className={cn("gz-game-list gz-friends",className)} {...props}>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button size="sm" variant="outline" aria-label={L.invite+" "+p.name} disabled={p.online===false} onClick={()=>onInvite(p.id)}>{L.invite}</Button></li>)}</ul>
 }
 export type KillFeedProps=React.ComponentProps<"ol"> & {events:{actor:string;target:string}[]};
-export function KillFeed({events,className,...props}:KillFeedProps){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions" className={cn(className)} {...props}>{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
+export function KillFeed({events,className,...props}:KillFeedProps){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions" className={cn("gz-game-list",className)} {...props}>{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
 /** Built-in text for GameChat. */
 export type GameChatLabels={chat:string;message:string;send:string};
 export const DEFAULT_GAME_CHAT_LABELS:GameChatLabels={chat:"Chat",message:"Message",send:"Send"};
 export type GameChatProps=React.ComponentProps<"section"> & {messages:{name:string;text:string}[];onSend:(message:string)=>void;labels?:Partial<GameChatLabels>};
 export function GameChat({messages,onSend,labels:labelsProp,className,...props}:GameChatProps){const L={...DEFAULT_GAME_CHAT_LABELS,...labelsProp};
-  return <section className={cn("gz-card",className)} {...props}><ol aria-live="polite" aria-relevant="additions" aria-label={L.chat}>{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
-    <form className="gz-game-actions" onSubmit={e=>{
+  return <section className={cn("gz-card",className)} {...props}><ol className="gz-game-list gz-game-chat-log" aria-live="polite" aria-relevant="additions" aria-label={L.chat}>{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
+    <form className="gz-game-chat" onSubmit={e=>{
       e.preventDefault();const text=String(new FormData(e.currentTarget).get("message")).trim();
       if(text){onSend(text);e.currentTarget.reset()}
     }}><Input aria-label={L.message} name="message" maxLength={300} required/><Button type="submit">{L.send}</Button></form></section>
@@ -21059,6 +21129,12 @@ import { HealthBar } from "@/components/ui/game-combat"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| BossBar: icon | `ReactNode` | – | A portrait. It turns the bar into a boss plate with the name, phase marks and a notched bar. Without it BossBar stays a plain bar. |
+| TargetFrame: icon / level / shield / side / children | `ReactNode / number / number / "enemy" \| "ally" / ReactNode` | – | side="ally" makes the player's own plate. Children are extra bars, such as a mana ResourceBar. |
+| HealthBar: shield | `number` | – | Drawn as a striped length after the health. At a quarter or less the bar takes --gz-game-low. |
+| AbilityBar: abilities | `{ id, label, icon?, hotkey?, cost?, charges?, color?, remaining?, total?, disabled? }[]` | – | With an icon each ability is a square tile. total draws the cooldown as a sweep. hotkey is only a label: bind the key yourself. Set --gz-ability-size to change the tile size (60px). |
+| DamageNumber: floating | `boolean` | – | Rises and fades once. Give each hit its own React key and place it over the target. With reduced motion it stays still, so remove it yourself. |
+| CombatLog: events | `(string \| { text, icon? })[]` | – | Newest first or last, in the order you pass them. |
 | effect | `GameEffect` | – | Use damage, hit, health-loss, critical, flash, shake, xp, coin, loot, level, combo or rarity. Give each game event a unique React key. |
 | combo | `number` | – | Combo text grows to a maximum of 1.5em. |
 | lowPower | `boolean` | – | Suppress decorative animation and vibration but keep text and audio. |
@@ -21074,7 +21150,7 @@ Pass remaining and total cooldown time in milliseconds. Key GameFX by event ID. 
 
 ```tsx
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { Droplets, FlaskRound, Flame, Heart, ShieldCheck, Sword } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   AbilityBar,
@@ -21082,145 +21158,113 @@ import {
   BossBar,
   CombatLog,
   Cooldown,
-  Crosshair,
   DamageNumber,
-  GameFX,
   HealthBar,
   ResourceBar,
   RespawnTimer,
   ShieldBar,
   TargetFrame,
+  type CombatEvent,
 } from "@/components/ui/game-combat";
+import { Scene } from "../art";
+import { BuffaloFace, CatFace } from "../art/game";
+
+type Hit = { id: number; amount: number; critical?: boolean };
+const START = { boss: 100, hp: 60, shield: 35, mana: 60, potions: 3, ammo: 6 };
+const FIREBALL = 3000;
+const HEAL = 5000;
 
 export default function Demo() {
-  const [bossHp, setBossHp] = useState(100);
-  const [hp, setHp] = useState(80);
-  const [shield, setShield] = useState(35);
-  const [mana, setMana] = useState(40);
-  const [ammo, setAmmo] = useState(6);
-  const [reloading, setReloading] = useState(false);
-  const [cooldown, setCooldown] = useState(0);
+  const [s, set] = useState(START);
+  const [fireball, setFireball] = useState(0);
+  const [heal, setHeal] = useState(0);
   const [respawn, setRespawn] = useState(0);
-  const [hit, setHit] = useState<{ id: number; amount: number; crit: boolean } | null>(null);
-  const [log, setLog] = useState<string[]>([
-    "Encounter started · Forest Guardian",
-    "Shield barrier active (+35)",
-  ]);
+  const [reloading, setReloading] = useState(false);
+  const [hits, setHits] = useState<Hit[]>([]);
+  const [log, setLog] = useState<CombatEvent[]>([{ icon: <ShieldCheck />, text: "Shield +35" }]);
 
+  const running = fireball > 0 || heal > 0 || respawn > 0;
   useEffect(() => {
-    if (!cooldown) return;
-    const id = setTimeout(() => setCooldown((c) => Math.max(0, c - 250)), 250);
-    return () => clearTimeout(id);
-  }, [cooldown]);
+    if (!running) return;
+    const tick = (ms: number) => Math.max(0, ms - 250);
+    const id = setInterval(() => { setFireball(tick); setHeal(tick); setRespawn(tick); }, 250);
+    return () => clearInterval(id);
+  }, [running]);
 
-  useEffect(() => {
-    if (!respawn) return;
-    const id = setTimeout(() => setRespawn((r) => Math.max(0, r - 1000)), 1000);
-    return () => clearTimeout(id);
-  }, [respawn]);
+  const note = (event: CombatEvent) => setLog((prev) => [event, ...prev].slice(0, 4));
+  const strike = (amount: number, critical = false) => {
+    set((v) => ({ ...v, boss: Math.max(0, v.boss - amount) }));
+    setHits((prev) => [...prev, { id: (prev.at(-1)?.id ?? 0) + 1, amount: -amount, critical }].slice(-2));
+  };
 
-  function addLog(entry: string) {
-    setLog((prev) => [entry, ...prev].slice(0, 5));
+  function use(id: string) {
+    if (id === "strike") { strike(8); note({ icon: <Sword />, text: "Strike 8" }); }
+    if (id === "fireball") { strike(25, true); set((v) => ({ ...v, mana: v.mana - 15 })); setFireball(FIREBALL); note({ icon: <Flame />, text: "Fireball 25" }); }
+    if (id === "heal") { set((v) => ({ ...v, hp: Math.min(100, v.hp + 20), mana: v.mana - 10 })); setHeal(HEAL); note({ icon: <Heart />, text: "Heal +20" }); }
+    if (id === "flood") { strike(40, true); set((v) => ({ ...v, mana: v.mana - 40 })); note({ icon: <Droplets />, text: "Flood 40" }); }
+    if (id === "potion") { set((v) => ({ ...v, mana: Math.min(60, v.mana + 30), potions: v.potions - 1 })); note({ icon: <FlaskRound />, text: "Mana +30" }); }
   }
-
-  function onUse(action: string) {
-    if (action === "strike") {
-      const dmg = ammo > 0 ? 20 : 10;
-      setBossHp((v) => Math.max(0, v - dmg));
-      if (ammo > 0) setAmmo((a) => a - 1);
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -dmg, crit: dmg >= 20 }));
-      addLog(`Strike dealt −${dmg} to Forest Guardian`);
-    } else if (action === "fireball") {
-      if (mana < 15) return addLog("Not enough mana for Fireball");
-      setMana((m) => m - 15);
-      setBossHp((v) => Math.max(0, v - 35));
-      setCooldown(3000);
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -35, crit: true }));
-      addLog("Fireball crit −35 (3s cooldown)");
-    } else if (action === "heal") {
-      setHp((v) => Math.min(100, v + 20));
-      setShield((s) => Math.min(50, s + 15));
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: 20, crit: false }));
-      addLog("Restored +20 HP and +15 Shield");
-    } else if (action === "reset") {
-      setBossHp(100);
-      setHp(80);
-      setShield(35);
-      setMana(60);
-      setAmmo(6);
-      setCooldown(0);
-      setRespawn(0);
-      setHit(null);
-      setLog(["Encounter reset · Forest Guardian"]);
-    }
+  function takeHit() {
+    set((v) => { const past = Math.max(0, 30 - v.shield); return { ...v, shield: Math.max(0, v.shield - 30), hp: Math.max(0, v.hp - past) }; });
+    note("You take 30");
   }
+  function reset() { set(START); setFireball(0); setHeal(0); setRespawn(0); setHits([]); setLog([]); }
 
+  const over = s.boss === 0 || s.hp === 0;
+  const dead = s.hp === 0;
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4">
-      <div className="gz-card gsys-panel">
-        <div className="gsys-subhead">
-          <span className="inline-flex items-center gap-2 font-semibold">
-            <Crosshair size={20} />
-            Boss encounter
-          </span>
-          <div className="inline-flex items-center gap-2">
-            {hit && (
-              <GameFX key={hit.id} effect={hit.amount > 0 ? "level" : hit.crit ? "critical" : "damage"}>
-                <DamageNumber amount={hit.amount} critical={hit.crit} />
-              </GameFX>
-            )}
-            <Badge variant={bossHp === 0 ? "success" : "destructive"}>{bossHp === 0 ? "Defeated" : "Active"}</Badge>
+      <div className="gsys-arena">
+        <Scene className="gsys-arena__scene" />
+        <BossBar className="gsys-arena__boss" icon={<BuffaloFace />} label="Forest Guardian" value={s.boss} max={100} phases={3} />
+        <div className="gsys-arena__field">
+          <div className="gsys-arena__enemy" data-down={s.boss === 0 || undefined}>
+            <BuffaloFace />
+            {hits.map((hit) => (
+              <span key={hit.id} className="gsys-arena__hit" data-side={hit.id % 2 ? undefined : "left"}>
+                <DamageNumber floating amount={hit.amount} critical={hit.critical} />
+              </span>
+            ))}
           </div>
+          <CombatLog className="gsys-arena__log" events={log} />
         </div>
-        <BossBar label="Forest guardian" value={bossHp} max={100} phases={3} />
+        <div className="gsys-arena__dock">
+          <TargetFrame side="ally" icon={<CatFace />} name="Mai" level={12} value={s.hp} max={100} shield={s.shield}>
+            <ResourceBar label="Mana" resource="mana" value={s.mana} max={60} />
+          </TargetFrame>
+          <AbilityBar
+            onUse={use}
+            abilities={[
+              { id: "strike", label: "Strike", icon: <Sword />, hotkey: "1", disabled: over },
+              { id: "fireball", label: "Fireball", icon: <Flame />, hotkey: "2", cost: 15, color: "var(--gz-game-fire)", remaining: fireball, total: FIREBALL, disabled: over || s.mana < 15 },
+              { id: "heal", label: "Heal", icon: <Heart />, hotkey: "3", cost: 10, color: "var(--gz-game-buff)", remaining: heal, total: HEAL, disabled: over || s.mana < 10 },
+              { id: "flood", label: "Flood", icon: <Droplets />, hotkey: "4", cost: 40, color: "var(--gz-game-water)", disabled: over || s.mana < 40 },
+              { id: "potion", label: "Mana potion", icon: <FlaskRound />, hotkey: "Q", charges: s.potions, color: "var(--gz-rarity-epic)", disabled: over || s.potions === 0 },
+            ]}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="gz-card gsys-panel">
           <div className="gsys-subhead">
-            <strong>Player vitals</strong>
-            <AmmoCounter
-              value={ammo}
-              max={6}
-              reloading={reloading}
-              onReload={() => {
-                setReloading(true);
-                setTimeout(() => { setAmmo(6); setReloading(false); addLog("Reloaded 6/6"); }, 500);
-              }}
-            />
+            <strong>Bars on their own</strong>
+            <AmmoCounter value={s.ammo} max={6} reloading={reloading} onReload={() => { setReloading(true); setTimeout(() => { set((v) => ({ ...v, ammo: 6 })); setReloading(false); }, 600); }} />
           </div>
-          <HealthBar value={hp} max={100} />
-          <ShieldBar value={shield} max={50} />
-          <ResourceBar label="Mana" resource="mana" value={mana} max={60} />
-          <Cooldown remaining={cooldown} total={3000} />
+          <HealthBar value={s.hp} max={100} />
+          <ShieldBar value={s.shield} max={50} />
+          <Cooldown remaining={fireball} total={FIREBALL} />
         </div>
-
         <div className="grid content-start gap-3">
-          <TargetFrame name="Briar wolf" value={Math.max(0, Math.round(bossHp * 0.6))} max={60} />
-          <div className="gz-card gsys-panel">
-            <div className="gsys-subhead">
-              <strong>Combat log</strong>
-              {hp > 0 ? (
-                <Button size="sm" variant="outline" onClick={() => { setHp(0); setRespawn(3000); addLog("Knocked out — respawning"); }}>Test KO</Button>
-              ) : (
-                <RespawnTimer remaining={respawn} onRespawn={() => { setHp(100); setMana(60); addLog("Respawned at camp"); }} />
-              )}
-            </div>
-            <CombatLog events={log} />
+          <TargetFrame name="Briar wolf" level={8} value={42} max={60} />
+          <div className="flex flex-wrap items-center gap-2">
+            {dead
+              ? <RespawnTimer remaining={respawn} onRespawn={reset} />
+              : <Button variant="outline" onClick={() => { takeHit(); if (s.shield + s.hp <= 30) setRespawn(3000); }}>Take a hit</Button>}
+            <Button variant="outline" onClick={() => set((v) => ({ ...v, ammo: Math.max(0, v.ammo - 1) }))}>Fire a shot</Button>
+            <Button variant="ghost" onClick={reset}>Reset</Button>
           </div>
         </div>
-      </div>
-
-      <div className="gz-card gsys-bar">
-        <AbilityBar
-          abilities={[
-            { id: "strike", label: "Strike", disabled: bossHp === 0 || hp === 0 },
-            { id: "fireball", label: "Fireball", remaining: cooldown, disabled: bossHp === 0 || hp === 0 },
-            { id: "heal", label: "Heal", disabled: hp === 0 },
-          ]}
-          onUse={onUse}
-        />
-        <Button size="sm" variant="outline" onClick={() => onUse("reset")}>Reset</Button>
       </div>
     </div>
   );
@@ -21238,49 +21282,96 @@ import { useOptionalGoozzSound } from "./sound";
 import { useReducedMotion } from "./motion";
 
 type Meter={value:number;max:number;label?:string};
-export type ResourceBarProps=React.ComponentProps<"div"> & Meter & {resource?:"health"|"mana"|"stamina"|"shield"|"cooldown"};
+export type ResourceBarProps=React.ComponentProps<"div"> & Meter & {resource?:"health"|"mana"|"stamina"|"shield"|"cooldown";valueText?:React.ReactNode};
 export function ResourceBar({value,max,label="Mana",resource="mana",...props}:ResourceBarProps){
   return <StatBar {...props} value={Math.max(0,Math.min(max,value))} max={Math.max(1,max)} label={label} tone={"var(--gz-game-"+resource+")"}/>;
 }
-export type HealthBarProps=Omit<ResourceBarProps,"resource">;
-export function HealthBar(props:HealthBarProps){
-  return <div className="gz-health" style={{"--gz-damage-trail": Math.max(0,Math.min(100,100*props.value/Math.max(1,props.max)))+"%"} as React.CSSProperties}><ResourceBar {...props} label={props.label??"Health"} resource="health"/></div>
+const share=(value:number,max:number)=>Math.max(0,Math.min(100,100*value/Math.max(1,max)));
+/** `shield` is drawn as a striped length after the health. At a quarter or less the bar turns to the warning colour. */
+export type HealthBarProps=Omit<ResourceBarProps,"resource"> & {shield?:number};
+export function HealthBar({shield=0,...props}:HealthBarProps){
+  const full=Math.max(props.max,props.value+shield),health=share(props.value,full);
+  return <div className="gz-health" data-low={share(props.value,props.max)<=25||undefined} style={{"--gz-damage-trail":health+"%","--gz-shield":share(shield,full)+"%"} as React.CSSProperties}>
+    <ResourceBar {...props} {...(shield>0&&{max:full,valueText:props.value+" +"+shield})} label={props.label??"Health"} resource="health"/></div>
 }
-export function ShieldBar(props:HealthBarProps){return <ResourceBar label="Shield" {...props} resource="shield"/>}
+/** Someone else's health: the enemy colour, never the player's green. */
+const ENEMY={"--gz-game-health":"var(--gz-game-enemy)"} as React.CSSProperties;
+export function ShieldBar(props:Omit<HealthBarProps,"shield">){return <ResourceBar label="Shield" {...props} resource="shield"/>}
+
+type PlateProps=React.ComponentProps<"div"> & {icon?:React.ReactNode;level?:number;side:"enemy"|"ally"};
+/** A name plate: a round portrait that overlaps its card, a level pill and the bars beside it. */
+function Plate({icon,level,side,className,children,...props}:PlateProps){
+  return <div {...props} className={cn("gz-card gz-plate",className)} data-side={side} data-portrait={icon!=null||undefined}>
+    {icon!=null&&<span className="gz-plate__face" aria-hidden="true">{icon}</span>}
+    <div className="gz-plate__body">{children}</div>
+    {level!=null&&<span className="gz-plate__level">{level}</span>}
+  </div>
+}
 export type BossBarLabels={phase:string};
 export const DEFAULT_BOSS_BAR_LABELS:BossBarLabels={phase:"Phase"};
-export type BossBarProps=HealthBarProps & {phases?:number;labels?:Partial<BossBarLabels>};
-export function BossBar({phases=1,labels,...props}:BossBarProps){
+/** With an `icon` the bar becomes a boss plate: portrait, name, phase marks and a notched bar. */
+export type BossBarProps=Omit<HealthBarProps,"shield"> & {phases?:number;icon?:React.ReactNode;labels?:Partial<BossBarLabels>};
+export function BossBar({phases=1,icon,labels,...props}:BossBarProps){
   const L={...DEFAULT_BOSS_BAR_LABELS,...labels};
   const phase=Math.min(phases,Math.max(1,Math.floor((1-props.value/Math.max(1,props.max))*phases)+1));
-  return <HealthBar {...props} label={(props.label??"Boss")+" · "+L.phase+" "+phase+"/"+phases}/>
+  const name=props.label??"Boss",label=name+" · "+L.phase+" "+phase+"/"+phases;
+  if(icon==null)return <HealthBar {...props} style={{...ENEMY,...props.style}} label={label}/>;
+  const {value,max,label:_label,...rest}=props;
+  return <Plate {...rest} icon={icon} side="enemy" data-boss="">
+    <div className="gz-plate__head"><strong>{name}</strong>{phases>1&&<span className="gz-plate__phases" aria-hidden="true">
+      {Array.from({length:phases},(_,i)=><i key={i} data-state={i+1<phase?"past":i+1===phase?"now":undefined}/>)}</span>}</div>
+    <div style={{"--gz-phases":phases} as React.CSSProperties}><HealthBar value={value} max={max} label={label} style={ENEMY}/></div>
+  </Plate>
 }
-export type TargetFrameProps=Omit<React.ComponentProps<"div">,"children"> & Meter & {name:string};
-export function TargetFrame({name,value,max,label,className,...props}:TargetFrameProps){return <div {...props} className={cn("gz-card",className)}><strong>{name}</strong><HealthBar value={value} max={max} label={label}/></div>}
+/** `side="ally"` makes it the player's or a teammate's plate. Extra bars (mana, stamina) go in as children. */
+export type TargetFrameProps=React.ComponentProps<"div"> & Meter & {name:string;icon?:React.ReactNode;level?:number;shield?:number;side?:"enemy"|"ally"};
+export function TargetFrame({name,value,max,label,shield,side="enemy",children,...props}:TargetFrameProps){
+  return <Plate {...props} side={side}><div className="gz-plate__head"><strong>{name}</strong></div>
+    <HealthBar value={value} max={max} label={label} shield={shield} style={side==="enemy"?ENEMY:undefined}/>{children}</Plate>
+}
 export type CooldownLabels={ready:string};
 export const DEFAULT_COOLDOWN_LABELS:CooldownLabels={ready:"Ready"};
 export type CooldownProps=React.ComponentProps<"div"> & {remaining:number;total:number;labels?:Partial<CooldownLabels>};
 export function Cooldown({remaining,total,labels,...props}:CooldownProps){
   const L={...DEFAULT_COOLDOWN_LABELS,...labels};
-  return <ResourceBar {...props} label={remaining>0?formatDuration(remaining):L.ready} value={total-remaining} max={total} resource="cooldown"/>
+  return <StatBar {...props} label={remaining>0?formatDuration(remaining):L.ready} valueText="" value={Math.max(0,total-remaining)} max={Math.max(1,total)} tone={remaining>0?"var(--gz-game-cooldown)":"var(--gz-game-ready)"}/>
 }
 export type AbilityBarLabels={seconds:string};
 export const DEFAULT_ABILITY_BAR_LABELS:AbilityBarLabels={seconds:"s"};
-export type AbilityBarProps=React.ComponentProps<"div"> & {abilities:{id:string;label:string;remaining?:number;disabled?:boolean}[];onUse:(id:string)=>void;labels?:Partial<AbilityBarLabels>};
+/** Times are in milliseconds. `total` draws the cooldown as a sweep; `cost` and `charges` are the pill in the corner. */
+export type Ability={id:string;label:string;remaining?:number;total?:number;disabled?:boolean;icon?:React.ReactNode;hotkey?:string;cost?:number;charges?:number;
+  /** Any CSS colour for the tile, e.g. `var(--gz-game-fire)`. */
+  color?:string};
+export type AbilityBarProps=React.ComponentProps<"div"> & {abilities:Ability[];onUse:(id:string)=>void;labels?:Partial<AbilityBarLabels>};
 export function AbilityBar({abilities,onUse,labels,className,...props}:AbilityBarProps){
   const L={...DEFAULT_ABILITY_BAR_LABELS,...labels};
-  return <div {...props} className={cn("gz-game-actions",className)}>{abilities.map(a=><Button key={a.id} disabled={a.disabled||(a.remaining??0)>0} onClick={()=>onUse(a.id)}>
-    {a.label}{a.remaining && a.remaining>0?" "+Math.ceil(a.remaining/1000)+L.seconds:""}</Button>)}</div>
+  return <div {...props} className={cn("gz-abilities",className)}>{abilities.map(a=>{
+    const left=Math.max(0,a.remaining??0),seconds=Math.ceil(left/1000),pill=a.charges!=null?"×"+a.charges:a.cost;
+    return <Button key={a.id} variant="outline" className="gz-ability" title={a.icon!=null?a.label:undefined} aria-label={a.label+(left?" "+seconds+L.seconds:"")+(pill!=null?", "+pill:"")} aria-keyshortcuts={a.hotkey}
+      data-icon={a.icon!=null||undefined} data-cooling={left>0||undefined} disabled={a.disabled||left>0} onClick={()=>onUse(a.id)}
+      style={{"--gz-ability":a.color,"--gz-sweep":(left?a.total?Math.min(1,left/a.total)*360:360:0)+"deg"} as React.CSSProperties}>
+      <span className="gz-ability__art" aria-hidden="true">{a.icon??a.label}</span>
+      {left>0&&<span className="gz-ability__sweep" aria-hidden="true" data-text={seconds}/>}
+      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={a.hotkey}/>}
+      {pill!=null&&<span className="gz-ability__pill" aria-hidden="true" data-text={pill}/>}
+    </Button>})}</div>
 }
 export type DamageNumberLabels={critical:string};
 export const DEFAULT_DAMAGE_NUMBER_LABELS:DamageNumberLabels={critical:"Critical"};
-export type DamageNumberProps=React.ComponentProps<"strong"> & {amount:number;critical?:boolean;labels?:Partial<DamageNumberLabels>};
-export function DamageNumber({amount,critical=false,labels,className,...props}:DamageNumberProps){
+/** `floating` makes it rise and fade once: give each hit its own React key and place it over the target. */
+export type DamageNumberProps=React.ComponentProps<"strong"> & {amount:number;critical?:boolean;floating?:boolean;labels?:Partial<DamageNumberLabels>};
+export function DamageNumber({amount,critical=false,floating=false,labels,className,...props}:DamageNumberProps){
   const L={...DEFAULT_DAMAGE_NUMBER_LABELS,...labels};
-  return <strong {...props} className={cn("gz-damage",className)} data-critical={critical||undefined}>{critical?L.critical+" ":""}{amount>0?"+":""}{amount}</strong>
+  return <strong {...props} className={cn("gz-damage",className)} data-critical={critical||undefined} data-heal={amount>0||undefined} data-floating={floating||undefined}>
+    {critical&&<small>{L.critical} </small>}{amount>0?"+":""}{amount}</strong>
 }
-export type CombatLogProps=React.ComponentProps<"ol"> & {events:string[]};
-export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){return <ol {...props} className={cn(className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
+export type CombatEvent=string|{text:string;icon?:React.ReactNode};
+export type CombatLogProps=React.ComponentProps<"ol"> & {events:CombatEvent[]};
+export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){
+  return <ol {...props} className={cn("gz-game-list gz-combat-log",className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((event,i)=>{
+    const e=typeof event==="string"?{text:event}:event;
+    return <li key={i}>{e.icon!=null&&<span className="gz-combat-log__icon" aria-hidden="true">{e.icon}</span>}{e.text}</li>})}</ol>
+}
 export type CrosshairProps=React.ComponentProps<"svg"> & {size?:number};
 export function Crosshair({size=32,className,...props}:CrosshairProps){return <svg {...props} className={cn(className)} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><circle cx={16} cy={16} r={9}/><path d="M16 0v11m0 10v11M0 16h11m10 0h11"/></svg>}
 export type AmmoCounterLabels={reload:string;reloading:string};
@@ -21391,7 +21482,7 @@ export default function Demo() {
             <Button size="sm" variant="outline" onClick={() => remap(defaultGameKeys)}>Reset</Button>
           </div>
         </div>
-        <div className="gsys-bindings"><InputMapper keys={keys} onKeysChange={remap} /></div>
+        <InputMapper keys={keys} onKeysChange={remap} />
       </div>
     </div>
   );
@@ -21417,14 +21508,14 @@ const padButtons: Record<GameAction,number>={up:12,down:13,left:14,right:15,conf
 export type ControllerHintProps = React.ComponentProps<"kbd"> & {action:GameAction;layout?:"xbox"|"playstation"|"generic"};
 export function ControllerHint({action,layout="generic",className,...props}:ControllerHintProps){
   const labels={xbox:["A","B","LT","RT"],playstation:["×","○","L2","R2"],generic:["0","1","6","7"]};
-  return <kbd aria-label={action} className={cn(className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
+  return <kbd aria-label={action} className={cn("gz-game-key",className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
 }
 export type KeyHintProps = React.ComponentProps<"kbd"> & {code:string};
-export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn(className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
+export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn("gz-game-key",className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
 
 export type InputMapperProps = React.ComponentProps<"div"> & {keys:Record<GameAction,string>;onKeysChange:(next:Record<GameAction,string>)=>void};
 export function InputMapper({keys,onKeysChange,className,...props}:InputMapperProps){
-  return <div className={cn("gz-game-actions",className)} {...props}>{(Object.keys(keys) as GameAction[]).map(action=>
+  return <div className={cn("gz-game-bindings",className)} {...props}>{(Object.keys(keys) as GameAction[]).map(action=>
     <Button key={action} variant="outline" onKeyDown={e=>{
       if(!e.code || e.repeat || arrows.includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || ["Tab","Escape"].includes(e.key))return;
       e.preventDefault();e.stopPropagation();

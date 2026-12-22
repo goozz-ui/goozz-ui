@@ -18,6 +18,12 @@ import { HealthBar } from "@/components/ui/game-combat"
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| BossBar: icon | `ReactNode` | – | A portrait. It turns the bar into a boss plate with the name, phase marks and a notched bar. Without it BossBar stays a plain bar. |
+| TargetFrame: icon / level / shield / side / children | `ReactNode / number / number / "enemy" \| "ally" / ReactNode` | – | side="ally" makes the player's own plate. Children are extra bars, such as a mana ResourceBar. |
+| HealthBar: shield | `number` | – | Drawn as a striped length after the health. At a quarter or less the bar takes --gz-game-low. |
+| AbilityBar: abilities | `{ id, label, icon?, hotkey?, cost?, charges?, color?, remaining?, total?, disabled? }[]` | – | With an icon each ability is a square tile. total draws the cooldown as a sweep. hotkey is only a label: bind the key yourself. Set --gz-ability-size to change the tile size (60px). |
+| DamageNumber: floating | `boolean` | – | Rises and fades once. Give each hit its own React key and place it over the target. With reduced motion it stays still, so remove it yourself. |
+| CombatLog: events | `(string \| { text, icon? })[]` | – | Newest first or last, in the order you pass them. |
 | effect | `GameEffect` | – | Use damage, hit, health-loss, critical, flash, shake, xp, coin, loot, level, combo or rarity. Give each game event a unique React key. |
 | combo | `number` | – | Combo text grows to a maximum of 1.5em. |
 | lowPower | `boolean` | – | Suppress decorative animation and vibration but keep text and audio. |
@@ -33,7 +39,7 @@ Pass remaining and total cooldown time in milliseconds. Key GameFX by event ID. 
 
 ```tsx
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { Droplets, FlaskRound, Flame, Heart, ShieldCheck, Sword } from "@goozz-ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   AbilityBar,
@@ -41,145 +47,113 @@ import {
   BossBar,
   CombatLog,
   Cooldown,
-  Crosshair,
   DamageNumber,
-  GameFX,
   HealthBar,
   ResourceBar,
   RespawnTimer,
   ShieldBar,
   TargetFrame,
+  type CombatEvent,
 } from "@/components/ui/game-combat";
+import { Scene } from "../art";
+import { BuffaloFace, CatFace } from "../art/game";
+
+type Hit = { id: number; amount: number; critical?: boolean };
+const START = { boss: 100, hp: 60, shield: 35, mana: 60, potions: 3, ammo: 6 };
+const FIREBALL = 3000;
+const HEAL = 5000;
 
 export default function Demo() {
-  const [bossHp, setBossHp] = useState(100);
-  const [hp, setHp] = useState(80);
-  const [shield, setShield] = useState(35);
-  const [mana, setMana] = useState(40);
-  const [ammo, setAmmo] = useState(6);
-  const [reloading, setReloading] = useState(false);
-  const [cooldown, setCooldown] = useState(0);
+  const [s, set] = useState(START);
+  const [fireball, setFireball] = useState(0);
+  const [heal, setHeal] = useState(0);
   const [respawn, setRespawn] = useState(0);
-  const [hit, setHit] = useState<{ id: number; amount: number; crit: boolean } | null>(null);
-  const [log, setLog] = useState<string[]>([
-    "Encounter started · Forest Guardian",
-    "Shield barrier active (+35)",
-  ]);
+  const [reloading, setReloading] = useState(false);
+  const [hits, setHits] = useState<Hit[]>([]);
+  const [log, setLog] = useState<CombatEvent[]>([{ icon: <ShieldCheck />, text: "Shield +35" }]);
 
+  const running = fireball > 0 || heal > 0 || respawn > 0;
   useEffect(() => {
-    if (!cooldown) return;
-    const id = setTimeout(() => setCooldown((c) => Math.max(0, c - 250)), 250);
-    return () => clearTimeout(id);
-  }, [cooldown]);
+    if (!running) return;
+    const tick = (ms: number) => Math.max(0, ms - 250);
+    const id = setInterval(() => { setFireball(tick); setHeal(tick); setRespawn(tick); }, 250);
+    return () => clearInterval(id);
+  }, [running]);
 
-  useEffect(() => {
-    if (!respawn) return;
-    const id = setTimeout(() => setRespawn((r) => Math.max(0, r - 1000)), 1000);
-    return () => clearTimeout(id);
-  }, [respawn]);
+  const note = (event: CombatEvent) => setLog((prev) => [event, ...prev].slice(0, 4));
+  const strike = (amount: number, critical = false) => {
+    set((v) => ({ ...v, boss: Math.max(0, v.boss - amount) }));
+    setHits((prev) => [...prev, { id: (prev.at(-1)?.id ?? 0) + 1, amount: -amount, critical }].slice(-2));
+  };
 
-  function addLog(entry: string) {
-    setLog((prev) => [entry, ...prev].slice(0, 5));
+  function use(id: string) {
+    if (id === "strike") { strike(8); note({ icon: <Sword />, text: "Strike 8" }); }
+    if (id === "fireball") { strike(25, true); set((v) => ({ ...v, mana: v.mana - 15 })); setFireball(FIREBALL); note({ icon: <Flame />, text: "Fireball 25" }); }
+    if (id === "heal") { set((v) => ({ ...v, hp: Math.min(100, v.hp + 20), mana: v.mana - 10 })); setHeal(HEAL); note({ icon: <Heart />, text: "Heal +20" }); }
+    if (id === "flood") { strike(40, true); set((v) => ({ ...v, mana: v.mana - 40 })); note({ icon: <Droplets />, text: "Flood 40" }); }
+    if (id === "potion") { set((v) => ({ ...v, mana: Math.min(60, v.mana + 30), potions: v.potions - 1 })); note({ icon: <FlaskRound />, text: "Mana +30" }); }
   }
-
-  function onUse(action: string) {
-    if (action === "strike") {
-      const dmg = ammo > 0 ? 20 : 10;
-      setBossHp((v) => Math.max(0, v - dmg));
-      if (ammo > 0) setAmmo((a) => a - 1);
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -dmg, crit: dmg >= 20 }));
-      addLog(`Strike dealt −${dmg} to Forest Guardian`);
-    } else if (action === "fireball") {
-      if (mana < 15) return addLog("Not enough mana for Fireball");
-      setMana((m) => m - 15);
-      setBossHp((v) => Math.max(0, v - 35));
-      setCooldown(3000);
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: -35, crit: true }));
-      addLog("Fireball crit −35 (3s cooldown)");
-    } else if (action === "heal") {
-      setHp((v) => Math.min(100, v + 20));
-      setShield((s) => Math.min(50, s + 15));
-      setHit((h) => ({ id: (h?.id ?? 0) + 1, amount: 20, crit: false }));
-      addLog("Restored +20 HP and +15 Shield");
-    } else if (action === "reset") {
-      setBossHp(100);
-      setHp(80);
-      setShield(35);
-      setMana(60);
-      setAmmo(6);
-      setCooldown(0);
-      setRespawn(0);
-      setHit(null);
-      setLog(["Encounter reset · Forest Guardian"]);
-    }
+  function takeHit() {
+    set((v) => { const past = Math.max(0, 30 - v.shield); return { ...v, shield: Math.max(0, v.shield - 30), hp: Math.max(0, v.hp - past) }; });
+    note("You take 30");
   }
+  function reset() { set(START); setFireball(0); setHeal(0); setRespawn(0); setHits([]); setLog([]); }
 
+  const over = s.boss === 0 || s.hp === 0;
+  const dead = s.hp === 0;
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4">
-      <div className="gz-card gsys-panel">
-        <div className="gsys-subhead">
-          <span className="inline-flex items-center gap-2 font-semibold">
-            <Crosshair size={20} />
-            Boss encounter
-          </span>
-          <div className="inline-flex items-center gap-2">
-            {hit && (
-              <GameFX key={hit.id} effect={hit.amount > 0 ? "level" : hit.crit ? "critical" : "damage"}>
-                <DamageNumber amount={hit.amount} critical={hit.crit} />
-              </GameFX>
-            )}
-            <Badge variant={bossHp === 0 ? "success" : "destructive"}>{bossHp === 0 ? "Defeated" : "Active"}</Badge>
+      <div className="gsys-arena">
+        <Scene className="gsys-arena__scene" />
+        <BossBar className="gsys-arena__boss" icon={<BuffaloFace />} label="Forest Guardian" value={s.boss} max={100} phases={3} />
+        <div className="gsys-arena__field">
+          <div className="gsys-arena__enemy" data-down={s.boss === 0 || undefined}>
+            <BuffaloFace />
+            {hits.map((hit) => (
+              <span key={hit.id} className="gsys-arena__hit" data-side={hit.id % 2 ? undefined : "left"}>
+                <DamageNumber floating amount={hit.amount} critical={hit.critical} />
+              </span>
+            ))}
           </div>
+          <CombatLog className="gsys-arena__log" events={log} />
         </div>
-        <BossBar label="Forest guardian" value={bossHp} max={100} phases={3} />
+        <div className="gsys-arena__dock">
+          <TargetFrame side="ally" icon={<CatFace />} name="Mai" level={12} value={s.hp} max={100} shield={s.shield}>
+            <ResourceBar label="Mana" resource="mana" value={s.mana} max={60} />
+          </TargetFrame>
+          <AbilityBar
+            onUse={use}
+            abilities={[
+              { id: "strike", label: "Strike", icon: <Sword />, hotkey: "1", disabled: over },
+              { id: "fireball", label: "Fireball", icon: <Flame />, hotkey: "2", cost: 15, color: "var(--gz-game-fire)", remaining: fireball, total: FIREBALL, disabled: over || s.mana < 15 },
+              { id: "heal", label: "Heal", icon: <Heart />, hotkey: "3", cost: 10, color: "var(--gz-game-buff)", remaining: heal, total: HEAL, disabled: over || s.mana < 10 },
+              { id: "flood", label: "Flood", icon: <Droplets />, hotkey: "4", cost: 40, color: "var(--gz-game-water)", disabled: over || s.mana < 40 },
+              { id: "potion", label: "Mana potion", icon: <FlaskRound />, hotkey: "Q", charges: s.potions, color: "var(--gz-rarity-epic)", disabled: over || s.potions === 0 },
+            ]}
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="gz-card gsys-panel">
           <div className="gsys-subhead">
-            <strong>Player vitals</strong>
-            <AmmoCounter
-              value={ammo}
-              max={6}
-              reloading={reloading}
-              onReload={() => {
-                setReloading(true);
-                setTimeout(() => { setAmmo(6); setReloading(false); addLog("Reloaded 6/6"); }, 500);
-              }}
-            />
+            <strong>Bars on their own</strong>
+            <AmmoCounter value={s.ammo} max={6} reloading={reloading} onReload={() => { setReloading(true); setTimeout(() => { set((v) => ({ ...v, ammo: 6 })); setReloading(false); }, 600); }} />
           </div>
-          <HealthBar value={hp} max={100} />
-          <ShieldBar value={shield} max={50} />
-          <ResourceBar label="Mana" resource="mana" value={mana} max={60} />
-          <Cooldown remaining={cooldown} total={3000} />
+          <HealthBar value={s.hp} max={100} />
+          <ShieldBar value={s.shield} max={50} />
+          <Cooldown remaining={fireball} total={FIREBALL} />
         </div>
-
         <div className="grid content-start gap-3">
-          <TargetFrame name="Briar wolf" value={Math.max(0, Math.round(bossHp * 0.6))} max={60} />
-          <div className="gz-card gsys-panel">
-            <div className="gsys-subhead">
-              <strong>Combat log</strong>
-              {hp > 0 ? (
-                <Button size="sm" variant="outline" onClick={() => { setHp(0); setRespawn(3000); addLog("Knocked out — respawning"); }}>Test KO</Button>
-              ) : (
-                <RespawnTimer remaining={respawn} onRespawn={() => { setHp(100); setMana(60); addLog("Respawned at camp"); }} />
-              )}
-            </div>
-            <CombatLog events={log} />
+          <TargetFrame name="Briar wolf" level={8} value={42} max={60} />
+          <div className="flex flex-wrap items-center gap-2">
+            {dead
+              ? <RespawnTimer remaining={respawn} onRespawn={reset} />
+              : <Button variant="outline" onClick={() => { takeHit(); if (s.shield + s.hp <= 30) setRespawn(3000); }}>Take a hit</Button>}
+            <Button variant="outline" onClick={() => set((v) => ({ ...v, ammo: Math.max(0, v.ammo - 1) }))}>Fire a shot</Button>
+            <Button variant="ghost" onClick={reset}>Reset</Button>
           </div>
         </div>
-      </div>
-
-      <div className="gz-card gsys-bar">
-        <AbilityBar
-          abilities={[
-            { id: "strike", label: "Strike", disabled: bossHp === 0 || hp === 0 },
-            { id: "fireball", label: "Fireball", remaining: cooldown, disabled: bossHp === 0 || hp === 0 },
-            { id: "heal", label: "Heal", disabled: hp === 0 },
-          ]}
-          onUse={onUse}
-        />
-        <Button size="sm" variant="outline" onClick={() => onUse("reset")}>Reset</Button>
       </div>
     </div>
   );
@@ -197,49 +171,96 @@ import { useOptionalGoozzSound } from "./sound";
 import { useReducedMotion } from "./motion";
 
 type Meter={value:number;max:number;label?:string};
-export type ResourceBarProps=React.ComponentProps<"div"> & Meter & {resource?:"health"|"mana"|"stamina"|"shield"|"cooldown"};
+export type ResourceBarProps=React.ComponentProps<"div"> & Meter & {resource?:"health"|"mana"|"stamina"|"shield"|"cooldown";valueText?:React.ReactNode};
 export function ResourceBar({value,max,label="Mana",resource="mana",...props}:ResourceBarProps){
   return <StatBar {...props} value={Math.max(0,Math.min(max,value))} max={Math.max(1,max)} label={label} tone={"var(--gz-game-"+resource+")"}/>;
 }
-export type HealthBarProps=Omit<ResourceBarProps,"resource">;
-export function HealthBar(props:HealthBarProps){
-  return <div className="gz-health" style={{"--gz-damage-trail": Math.max(0,Math.min(100,100*props.value/Math.max(1,props.max)))+"%"} as React.CSSProperties}><ResourceBar {...props} label={props.label??"Health"} resource="health"/></div>
+const share=(value:number,max:number)=>Math.max(0,Math.min(100,100*value/Math.max(1,max)));
+/** `shield` is drawn as a striped length after the health. At a quarter or less the bar turns to the warning colour. */
+export type HealthBarProps=Omit<ResourceBarProps,"resource"> & {shield?:number};
+export function HealthBar({shield=0,...props}:HealthBarProps){
+  const full=Math.max(props.max,props.value+shield),health=share(props.value,full);
+  return <div className="gz-health" data-low={share(props.value,props.max)<=25||undefined} style={{"--gz-damage-trail":health+"%","--gz-shield":share(shield,full)+"%"} as React.CSSProperties}>
+    <ResourceBar {...props} {...(shield>0&&{max:full,valueText:props.value+" +"+shield})} label={props.label??"Health"} resource="health"/></div>
 }
-export function ShieldBar(props:HealthBarProps){return <ResourceBar label="Shield" {...props} resource="shield"/>}
+/** Someone else's health: the enemy colour, never the player's green. */
+const ENEMY={"--gz-game-health":"var(--gz-game-enemy)"} as React.CSSProperties;
+export function ShieldBar(props:Omit<HealthBarProps,"shield">){return <ResourceBar label="Shield" {...props} resource="shield"/>}
+
+type PlateProps=React.ComponentProps<"div"> & {icon?:React.ReactNode;level?:number;side:"enemy"|"ally"};
+/** A name plate: a round portrait that overlaps its card, a level pill and the bars beside it. */
+function Plate({icon,level,side,className,children,...props}:PlateProps){
+  return <div {...props} className={cn("gz-card gz-plate",className)} data-side={side} data-portrait={icon!=null||undefined}>
+    {icon!=null&&<span className="gz-plate__face" aria-hidden="true">{icon}</span>}
+    <div className="gz-plate__body">{children}</div>
+    {level!=null&&<span className="gz-plate__level">{level}</span>}
+  </div>
+}
 export type BossBarLabels={phase:string};
 export const DEFAULT_BOSS_BAR_LABELS:BossBarLabels={phase:"Phase"};
-export type BossBarProps=HealthBarProps & {phases?:number;labels?:Partial<BossBarLabels>};
-export function BossBar({phases=1,labels,...props}:BossBarProps){
+/** With an `icon` the bar becomes a boss plate: portrait, name, phase marks and a notched bar. */
+export type BossBarProps=Omit<HealthBarProps,"shield"> & {phases?:number;icon?:React.ReactNode;labels?:Partial<BossBarLabels>};
+export function BossBar({phases=1,icon,labels,...props}:BossBarProps){
   const L={...DEFAULT_BOSS_BAR_LABELS,...labels};
   const phase=Math.min(phases,Math.max(1,Math.floor((1-props.value/Math.max(1,props.max))*phases)+1));
-  return <HealthBar {...props} label={(props.label??"Boss")+" · "+L.phase+" "+phase+"/"+phases}/>
+  const name=props.label??"Boss",label=name+" · "+L.phase+" "+phase+"/"+phases;
+  if(icon==null)return <HealthBar {...props} style={{...ENEMY,...props.style}} label={label}/>;
+  const {value,max,label:_label,...rest}=props;
+  return <Plate {...rest} icon={icon} side="enemy" data-boss="">
+    <div className="gz-plate__head"><strong>{name}</strong>{phases>1&&<span className="gz-plate__phases" aria-hidden="true">
+      {Array.from({length:phases},(_,i)=><i key={i} data-state={i+1<phase?"past":i+1===phase?"now":undefined}/>)}</span>}</div>
+    <div style={{"--gz-phases":phases} as React.CSSProperties}><HealthBar value={value} max={max} label={label} style={ENEMY}/></div>
+  </Plate>
 }
-export type TargetFrameProps=Omit<React.ComponentProps<"div">,"children"> & Meter & {name:string};
-export function TargetFrame({name,value,max,label,className,...props}:TargetFrameProps){return <div {...props} className={cn("gz-card",className)}><strong>{name}</strong><HealthBar value={value} max={max} label={label}/></div>}
+/** `side="ally"` makes it the player's or a teammate's plate. Extra bars (mana, stamina) go in as children. */
+export type TargetFrameProps=React.ComponentProps<"div"> & Meter & {name:string;icon?:React.ReactNode;level?:number;shield?:number;side?:"enemy"|"ally"};
+export function TargetFrame({name,value,max,label,shield,side="enemy",children,...props}:TargetFrameProps){
+  return <Plate {...props} side={side}><div className="gz-plate__head"><strong>{name}</strong></div>
+    <HealthBar value={value} max={max} label={label} shield={shield} style={side==="enemy"?ENEMY:undefined}/>{children}</Plate>
+}
 export type CooldownLabels={ready:string};
 export const DEFAULT_COOLDOWN_LABELS:CooldownLabels={ready:"Ready"};
 export type CooldownProps=React.ComponentProps<"div"> & {remaining:number;total:number;labels?:Partial<CooldownLabels>};
 export function Cooldown({remaining,total,labels,...props}:CooldownProps){
   const L={...DEFAULT_COOLDOWN_LABELS,...labels};
-  return <ResourceBar {...props} label={remaining>0?formatDuration(remaining):L.ready} value={total-remaining} max={total} resource="cooldown"/>
+  return <StatBar {...props} label={remaining>0?formatDuration(remaining):L.ready} valueText="" value={Math.max(0,total-remaining)} max={Math.max(1,total)} tone={remaining>0?"var(--gz-game-cooldown)":"var(--gz-game-ready)"}/>
 }
 export type AbilityBarLabels={seconds:string};
 export const DEFAULT_ABILITY_BAR_LABELS:AbilityBarLabels={seconds:"s"};
-export type AbilityBarProps=React.ComponentProps<"div"> & {abilities:{id:string;label:string;remaining?:number;disabled?:boolean}[];onUse:(id:string)=>void;labels?:Partial<AbilityBarLabels>};
+/** Times are in milliseconds. `total` draws the cooldown as a sweep; `cost` and `charges` are the pill in the corner. */
+export type Ability={id:string;label:string;remaining?:number;total?:number;disabled?:boolean;icon?:React.ReactNode;hotkey?:string;cost?:number;charges?:number;
+  /** Any CSS colour for the tile, e.g. `var(--gz-game-fire)`. */
+  color?:string};
+export type AbilityBarProps=React.ComponentProps<"div"> & {abilities:Ability[];onUse:(id:string)=>void;labels?:Partial<AbilityBarLabels>};
 export function AbilityBar({abilities,onUse,labels,className,...props}:AbilityBarProps){
   const L={...DEFAULT_ABILITY_BAR_LABELS,...labels};
-  return <div {...props} className={cn("gz-game-actions",className)}>{abilities.map(a=><Button key={a.id} disabled={a.disabled||(a.remaining??0)>0} onClick={()=>onUse(a.id)}>
-    {a.label}{a.remaining && a.remaining>0?" "+Math.ceil(a.remaining/1000)+L.seconds:""}</Button>)}</div>
+  return <div {...props} className={cn("gz-abilities",className)}>{abilities.map(a=>{
+    const left=Math.max(0,a.remaining??0),seconds=Math.ceil(left/1000),pill=a.charges!=null?"×"+a.charges:a.cost;
+    return <Button key={a.id} variant="outline" className="gz-ability" title={a.icon!=null?a.label:undefined} aria-label={a.label+(left?" "+seconds+L.seconds:"")+(pill!=null?", "+pill:"")} aria-keyshortcuts={a.hotkey}
+      data-icon={a.icon!=null||undefined} data-cooling={left>0||undefined} disabled={a.disabled||left>0} onClick={()=>onUse(a.id)}
+      style={{"--gz-ability":a.color,"--gz-sweep":(left?a.total?Math.min(1,left/a.total)*360:360:0)+"deg"} as React.CSSProperties}>
+      <span className="gz-ability__art" aria-hidden="true">{a.icon??a.label}</span>
+      {left>0&&<span className="gz-ability__sweep" aria-hidden="true" data-text={seconds}/>}
+      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={a.hotkey}/>}
+      {pill!=null&&<span className="gz-ability__pill" aria-hidden="true" data-text={pill}/>}
+    </Button>})}</div>
 }
 export type DamageNumberLabels={critical:string};
 export const DEFAULT_DAMAGE_NUMBER_LABELS:DamageNumberLabels={critical:"Critical"};
-export type DamageNumberProps=React.ComponentProps<"strong"> & {amount:number;critical?:boolean;labels?:Partial<DamageNumberLabels>};
-export function DamageNumber({amount,critical=false,labels,className,...props}:DamageNumberProps){
+/** `floating` makes it rise and fade once: give each hit its own React key and place it over the target. */
+export type DamageNumberProps=React.ComponentProps<"strong"> & {amount:number;critical?:boolean;floating?:boolean;labels?:Partial<DamageNumberLabels>};
+export function DamageNumber({amount,critical=false,floating=false,labels,className,...props}:DamageNumberProps){
   const L={...DEFAULT_DAMAGE_NUMBER_LABELS,...labels};
-  return <strong {...props} className={cn("gz-damage",className)} data-critical={critical||undefined}>{critical?L.critical+" ":""}{amount>0?"+":""}{amount}</strong>
+  return <strong {...props} className={cn("gz-damage",className)} data-critical={critical||undefined} data-heal={amount>0||undefined} data-floating={floating||undefined}>
+    {critical&&<small>{L.critical} </small>}{amount>0?"+":""}{amount}</strong>
 }
-export type CombatLogProps=React.ComponentProps<"ol"> & {events:string[]};
-export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){return <ol {...props} className={cn(className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
+export type CombatEvent=string|{text:string;icon?:React.ReactNode};
+export type CombatLogProps=React.ComponentProps<"ol"> & {events:CombatEvent[]};
+export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){
+  return <ol {...props} className={cn("gz-game-list gz-combat-log",className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((event,i)=>{
+    const e=typeof event==="string"?{text:event}:event;
+    return <li key={i}>{e.icon!=null&&<span className="gz-combat-log__icon" aria-hidden="true">{e.icon}</span>}{e.text}</li>})}</ol>
+}
 export type CrosshairProps=React.ComponentProps<"svg"> & {size?:number};
 export function Crosshair({size=32,className,...props}:CrosshairProps){return <svg {...props} className={cn(className)} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><circle cx={16} cy={16} r={9}/><path d="M16 0v11m0 10v11M0 16h11m10 0h11"/></svg>}
 export type AmmoCounterLabels={reload:string;reloading:string};
@@ -275,4 +296,4 @@ export function GameFX({effect,children,haptics=false,lowPower=false,combo=1,cla
 
 npm: `import { ResourceBar, HealthBar, ShieldBar, DEFAULT_BOSS_BAR_LABELS, BossBar, TargetFrame, DEFAULT_COOLDOWN_LABELS, Cooldown, DEFAULT_ABILITY_BAR_LABELS, AbilityBar, DEFAULT_DAMAGE_NUMBER_LABELS, DamageNumber, CombatLog, Crosshair, DEFAULT_AMMO_COUNTER_LABELS, AmmoCounter, DEFAULT_RESPAWN_TIMER_LABELS, RespawnTimer, GameFX } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
-Types: `import type { GameEffect } from "@goozz-ui/ui"`
+Types: `import type { Ability, CombatEvent, GameEffect } from "@goozz-ui/ui"`
