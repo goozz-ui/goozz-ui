@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy Button",
+  "description": "Copies a text and says so.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/button"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/copy-button.tsx",
+      "content": "import * as React from \"react\";\nimport { Check, Copy } from \"@goozz-ui/icons\";\nimport { Button, type ButtonProps } from \"./button\";\n\nexport type CopyButtonLabels = { copy: string; copied: string; failed: string };\nexport const DEFAULT_COPY_BUTTON_LABELS: CopyButtonLabels = { copy: \"Copy\", copied: \"Copied\", failed: \"Could not copy\" };\n\ntype CopyButtonProps = Omit<ButtonProps, \"value\" | \"asChild\" | \"error\" | \"pending\"> & {\n  /** The text that goes to the clipboard. */\n  value: string;\n  /** Built-in strings (localisation). */\n  labels?: Partial<CopyButtonLabels>;\n};\n\n/** Copies a text and says so. With children it is a button with a label, without them an icon. */\nconst CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(function CopyButton(\n  { value, labels, variant = \"outline\", size, onClick, children, ...props }, ref,\n) {\n  const L = { ...DEFAULT_COPY_BUTTON_LABELS, ...labels };\n  const [state, setState] = React.useState<\"idle\" | \"copied\" | \"failed\">(\"idle\");\n  React.useEffect(() => {\n    if (state === \"idle\") return;\n    const timer = setTimeout(() => setState(\"idle\"), 2000);\n    return () => clearTimeout(timer);\n  }, [state]);\n  return (\n    <>\n      <Button\n        ref={ref}\n        type=\"button\"\n        variant={variant}\n        size={size ?? (children ? \"sm\" : \"icon-sm\")}\n        aria-label={children ? undefined : L.copy}\n        data-copied={state === \"copied\" || undefined}\n        error={state === \"failed\" && L.failed}\n        onClick={async (e) => {\n          onClick?.(e);\n          if (e.defaultPrevented) return;\n          try {\n            await navigator.clipboard.writeText(value); // absent on an insecure origin: that fails too\n            setState(\"copied\");\n          } catch {\n            setState(\"failed\");\n          }\n        }}\n        {...props}\n      >\n        <span className=\"gz-copy\" aria-hidden><Copy tint={false} /><Check tint={false} /></span>\n        {children}\n      </Button>\n      <span role=\"status\" className=\"gz-sr-only\">{state !== \"idle\" && L[state]}</span>\n    </>\n  );\n});\n\nexport { CopyButton };\nexport type { CopyButtonProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

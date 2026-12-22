@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "An icon, a unit, the text and a button in one well.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/input"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input-group.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** One field made of several parts: an icon, a unit, the text and a button in the same well. */\nfunction InputGroup({ className, onClick, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      role=\"group\"\n      data-slot=\"input-group\"\n      className={cn(\"gz-input gz-input-group\", className)}\n      onClick={(e) => {\n        onClick?.(e);\n        // the icon and the unit look like part of the field: a click on them lands in it\n        if (!(e.target as Element).closest(\"button, a, input, select, label\")) e.currentTarget.querySelector<HTMLInputElement>(\".gz-input-group__control\")?.focus();\n      }}\n      {...props}\n    />\n  );\n}\nconst InputGroupInput = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<\"input\">>(function InputGroupInput({ className, ...props }, ref) {\n  return <input ref={ref} data-slot=\"input-group-input\" className={cn(\"gz-input-group__control\", className)} {...props} />;\n});\n/** An icon or a short text beside the input. Hide a decorative one from screen readers with aria-hidden. */\nfunction InputGroupAddon({ className, ...props }: React.ComponentProps<\"span\">) {\n  return <span data-slot=\"input-group-addon\" className={cn(\"gz-input-group__addon\", className)} {...props} />;\n}\n\nexport { InputGroup, InputGroupInput, InputGroupAddon };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

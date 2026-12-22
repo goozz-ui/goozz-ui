@@ -26,7 +26,7 @@ import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboardin
 | NotificationCenter · items | `{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]` | – | Provide a section label. Translate with labels.unread and emptyText. |
 | Onboarding · steps | `{ title: string, content: ReactNode }[]` | – | Provide onFinish. labels sets back, next and finish; step, defaultStep and onStepChange control the shown step. No steps renders nothing. |
 
-EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry.
+EmptyState takes art, a title, and the words and buttons as children. Use Time Series Chart for live telemetry.
 
 ### Example
 
@@ -186,16 +186,29 @@ export function MetricCard({
     </div>
   );
 }
+export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** What is missing, in a few words. */
+  title?: React.ReactNode;
+  art?: React.ReactNode;
+};
+/** Nothing here yet: say what will be, and give the first step as a button in `children`. */
 export function EmptyState({
   className,
+  title,
+  art,
+  children,
   ...props
-}: React.ComponentProps<"div">) {
+}: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"
       className={cn("gz-empty-state", className)}
       {...props}
-    />
+    >
+      {art && <span aria-hidden="true" className="gz-empty-state__art">{art}</span>}
+      {title && <strong>{title}</strong>}
+      {children}
+    </div>
   );
 }
 export type ChartProps = {

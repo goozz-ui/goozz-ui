@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-locale",
+  "title": "Use locale",
+  "description": "The locale to format with, the same on the server and the first client render.",
+  "files": [
+    {
+      "path": "src/lib/use-locale.ts",
+      "content": "import * as React from \"react\";\n\nconst noStore = () => () => {};\n\n/** The locale to format with. The server does not know the reader's language: English until hydration, then the browser's, so the two renders agree. */\nexport function useLocale(locale?: string) {\n  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false);\n  return locale ?? (hydrated ? undefined : \"en\");\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

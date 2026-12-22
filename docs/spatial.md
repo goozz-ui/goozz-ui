@@ -142,6 +142,24 @@ The kit's select in depth: a trigger pressed in on the well while its board of m
 
 `label`, `children`, `value`, `multiple`, `placeholder`
 
+**SpatialFormField** 3D / XR
+
+A labelled control in depth: the label over it, the hint under it, the message rising in red.
+
+`label`, `description`, `error`, `required`, `invalid`, `disabled`
+
+**SpatialNumberField** 3D / XR
+
+A number in depth between two block buttons: step, hold, type or use the arrows.
+
+`label`, `value`, `min`, `max`, `step`, `onValueChange`
+
+**SpatialCombobox** 3D / XR
+
+Type to filter, with or without accents; arrows and Enter choose.
+
+`label`, `options`, `value`, `onValueChange`
+
 ### Simulation & controls
 
 **SpatialKnob** 3D / XR
@@ -183,6 +201,12 @@ The kit's groove with real depth: 2px of --gz-outline-soft and the light line it
 The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.
 
 `trigger`, `title`, `description`, `open`
+
+**SpatialAlertDialog** 3D / XR
+
+The dialog's board asking to confirm an act, with the focus on Cancel.
+
+`trigger`, `title`, `actionLabel`, `onAction`, `pending`
 
 **SpatialSheet** 3D / XR
 

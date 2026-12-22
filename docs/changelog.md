@@ -2,6 +2,42 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.36.0
+
+December 22, 2026
+
+Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
+
+### New
+
+- Input Group: an icon, a unit or a button inside the same well as the text. A click on the icon goes to the field.
+- Date Picker: one day or a range, with days you can switch off. A form receives the date as `2026-12-22`.
+- Tag Input: Enter or a comma adds a tag, a pasted list adds them all, and Backspace takes the last one back.
+- File Upload: drop files or pick them, with type and size limits, progress and a plain reason for each file it refuses.
+- Rating: stars to pick with a pointer or the arrow keys, and part-filled stars to show an average.
+- Stepper: where you are in a few steps. It turns vertical when its own box is narrow, and can lead back to finished steps.
+- Copy Button: copies a value and says so, to screen readers too.
+- Spatial Form Field, Number Field, Combobox and Alert Dialog: the four form parts of 0.35, in 3D, VR and AR.
+- Hover Card: a preview of what is behind a link, on hover and on keyboard focus.
+- Context Menu: the actions of a thing on right click, a long press or the menu key.
+- Sheet: a bottom sheet closes with a drag or a flick on its bar. The bar was only drawn before.
+- EmptyState takes `art` and a `title`.
+- PaginationLink takes `asChild`, for your router's link.
+- Words you can translate: `labels` on Calendar, every word of DataTable through its `labels`, `closeLabel` on Dialog and Sheet, `thumbLabels` on Slider, and the text of the Pagination steps.
+
+### Changed
+
+- Pagination and DataTable: more room between the page buttons, in Spatial too.
+- Table and DataTable: the sort buttons and the row checkboxes are easier to hit with a finger.
+- Menus: a long item that wraps keeps its distance from the next one.
+
+### Fixed
+
+- Button: the keyboard focus comes back when `pending` ends. It was lost with the button switched off.
+- Liquid Glass: the row you are on in a Select, a menu or a Combobox shows on light palettes. Spatial menus too.
+- Paper: EmptyState, Inspector and the bar chart are drawn in pencil. They kept the plastic shadow.
+- Calendar: a day that the app clears no longer stays selected on screen.
+
 ## 0.35.0
 
 December 22, 2026

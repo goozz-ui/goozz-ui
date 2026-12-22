@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 165 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 178 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.35.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.40 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 165 components (49 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.36.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.41 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 178 components (58 core UI and simulation, 38 Game Kit, 82 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 165 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 178 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -280,6 +280,42 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.36.0
+
+December 22, 2026
+
+Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
+
+#### New
+
+- Input Group: an icon, a unit or a button inside the same well as the text. A click on the icon goes to the field.
+- Date Picker: one day or a range, with days you can switch off. A form receives the date as `2026-12-22`.
+- Tag Input: Enter or a comma adds a tag, a pasted list adds them all, and Backspace takes the last one back.
+- File Upload: drop files or pick them, with type and size limits, progress and a plain reason for each file it refuses.
+- Rating: stars to pick with a pointer or the arrow keys, and part-filled stars to show an average.
+- Stepper: where you are in a few steps. It turns vertical when its own box is narrow, and can lead back to finished steps.
+- Copy Button: copies a value and says so, to screen readers too.
+- Spatial Form Field, Number Field, Combobox and Alert Dialog: the four form parts of 0.35, in 3D, VR and AR.
+- Hover Card: a preview of what is behind a link, on hover and on keyboard focus.
+- Context Menu: the actions of a thing on right click, a long press or the menu key.
+- Sheet: a bottom sheet closes with a drag or a flick on its bar. The bar was only drawn before.
+- EmptyState takes `art` and a `title`.
+- PaginationLink takes `asChild`, for your router's link.
+- Words you can translate: `labels` on Calendar, every word of DataTable through its `labels`, `closeLabel` on Dialog and Sheet, `thumbLabels` on Slider, and the text of the Pagination steps.
+
+#### Changed
+
+- Pagination and DataTable: more room between the page buttons, in Spatial too.
+- Table and DataTable: the sort buttons and the row checkboxes are easier to hit with a finger.
+- Menus: a long item that wraps keeps its distance from the next one.
+
+#### Fixed
+
+- Button: the keyboard focus comes back when `pending` ends. It was lost with the button switched off.
+- Liquid Glass: the row you are on in a Select, a menu or a Combobox shows on light palettes. Spatial menus too.
+- Paper: EmptyState, Inspector and the bar chart are drawn in pencil. They kept the plastic shadow.
+- Calendar: a day that the app clears no longer stays selected on screen.
 
 ### 0.35.0
 
@@ -2243,6 +2279,24 @@ The kit's select in depth: a trigger pressed in on the well while its board of m
 
 `label`, `children`, `value`, `multiple`, `placeholder`
 
+**SpatialFormField** 3D / XR
+
+A labelled control in depth: the label over it, the hint under it, the message rising in red.
+
+`label`, `description`, `error`, `required`, `invalid`, `disabled`
+
+**SpatialNumberField** 3D / XR
+
+A number in depth between two block buttons: step, hold, type or use the arrows.
+
+`label`, `value`, `min`, `max`, `step`, `onValueChange`
+
+**SpatialCombobox** 3D / XR
+
+Type to filter, with or without accents; arrows and Enter choose.
+
+`label`, `options`, `value`, `onValueChange`
+
 #### Simulation & controls
 
 **SpatialKnob** 3D / XR
@@ -2284,6 +2338,12 @@ The kit's groove with real depth: 2px of --gz-outline-soft and the light line it
 The kit's dialog in depth: a framed board centred in the view, bouncing in over the scene it dims.
 
 `trigger`, `title`, `description`, `open`
+
+**SpatialAlertDialog** 3D / XR
+
+The dialog's board asking to confirm an act, with the focus on Cancel.
+
+`trigger`, `title`, `actionLabel`, `onAction`, `pending`
 
 **SpatialSheet** 3D / XR
 
@@ -2767,15 +2827,15 @@ Active effects on the HUD. Each buff or debuff is a round icon with a countdown 
 
 #### Quests and goals
 
-Quest Log New
+Quest Log
 
 A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status.
 
-Achievements New
+Achievements
 
 A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge.
 
-Daily Reward New
+Daily Reward
 
 A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim.
 
@@ -2787,71 +2847,71 @@ A world map and a HUD minimap that share one set of data, laid out like a maps a
 
 #### Farm and time
 
-Plot Grid New
+Plot Grid
 
 A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots.
 
-Growth Timer New
+Growth Timer
 
 A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar.
 
-Day Clock New
+Day Clock
 
 In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it.
 
 #### Story and screens
 
-Game Shell New
+Game Shell
 
 Desktop and mobile shell for games and simulations: a full-bleed stage, floating HUD slots that let clicks pass through, side panels that turn into touch bottom sheets on phones, and stacked overlays with LIFO Escape dismissal and focus restoration. On a phone it gives the screen to the game: a compact one-row HUD, one "⋯" pause menu for everything secondary, and a thumb-zone action bar.
 
-Dialogue Box New
+Dialogue Box
 
 An NPC conversation box. The game owns the script and passes one `line` at a time; the box types it out, shows a name plate and portrait, then waits. The first click, Enter or Space finishes the line, the next one calls `onAdvance`. Choices appear after the text and are picked by click, tap or the number keys 1 to 9.
 
-Reward Reveal New
+Reward Reveal
 
 A celebration modal for chests, level-ups and quest rewards. A hero animation sits on top (a chest that pops open, a level badge, or sparkles), then the rewards pop in one by one with a rarity glow. Claim is the primary button, with an optional second one such as "Claim ×2".
 
-Game Menu New
+Game Menu
 
 The pause menu: big buttons for Resume, Settings, Save and Quit over a dimmed, blurred game, and a settings screen built from plain data (sliders, switches, selects and segmented choices). Sections become tabs on wide screens and a single list on phones. Destructive items can ask first.
 
 #### Moments
 
-Game Moments New
+Game Moments
 
 Short, loud pieces of a game or a video: a cut-in banner, a combo counter, a skill charge, a victory banner with confetti. Each is a pure function of a clock: inside a GoozzFrame the same time always draws the same picture, and outside one they run live.
 
-Cut-in New
+Cut-in
 
 A diagonal manga-style banner for a game moment: a tilted band with a wall under it, a portrait in a ring at one end, a row of badges and a big title. It slides in from one side, holds, and slides out. Use it for a combo, a skill name or a level-up call-out.
 
-Skill charge New
+Skill charge
 
 A full-panel special-move moment: an iris opens over a palette-coloured radial gradient with speed lines, a framed portrait, the move's name and a power bar that fills to 100%. The panel shakes more as the bar nears full. Use it for a special move, a super attack or a charged skill.
 
-Victory banner New
+Victory banner
 
 A victory banner: big letters that rise, pop and bob in one after another, alternating cream and gold faces, with a confetti burst behind them and a slot under them for a result card. Confetti is also exported on its own: a burst of outlined paper bits that flies up and falls off the box. Use them for a level up, a round clear or a win screen.
 
-Combo counter New
+Combo counter
 
 A badge that pops each time a combo count rises: it swells, then settles at normal size. It shows COMBO ×3 in the primary colour from 3 up, and nothing at 0. Use it for a hit streak, a chain or a multiplier.
 
-Scoreboard New
+Scoreboard
 
 A compact HUD score card: two names and two scores. Each score bumps, swelling by about 30% and returning, when it changes. Use it for a round score, a race lap or a points tally.
 
-Character Portrait New
+Character Portrait
 
 A toy-style SVG face for a character: a big round head, cheeks and simple eyes, with four moods and five toppers (ears, sprout, beanie, cap). Optionally sit it in a round plastic badge. Use it for cut-ins, charge panels and result cards.
 
-Speed Lines New
+Speed Lines
 
 Action lines for a game moment: radial lines that fan out from the centre, or horizontal streaks that run across. They fill the nearest positioned parent and are drawn from a clock, so a GoozzFrame can render any moment exactly.
 
-Screen Flash New
+Screen Flash
 
 A full-frame impact flash for a game moment, such as a hit, a critical or a reward. It peaks at one or more times and fades either side. It fills the nearest positioned parent and draws nothing between its peaks.
 
@@ -2869,17 +2929,17 @@ Purchase Dialog
 
 The confirm step of any purchase. It shows the item, a quantity stepper for bundles, the total, and "Balance 1,250 → 1,130" for each in-game currency. If the wallet falls short, Buy is disabled and the dialog says "Need 70 more Coins" with an optional Get more button. onConfirm can return a Promise: the button spins, then a success view pops up (or the error appears with a retry). Free items say Claim; real-money prices are shown as given.
 
-Crafting New
+Crafting
 
 A recipe book with a workbench. The list has category tabs and search and marks what can be made now; the selected recipe shows its ingredients as slots with have / need (missing in red), the output, the time, a quantity stepper capped at the most the player can make, and a Craft button. An optional queue lists running jobs with progress bars and a Collect button. Stacks into one column on phones.
 
-Order Board New
+Order Board
 
 A board of delivery orders pinned like paper notes. Each note shows who asked, the items they need with have / need (missing in red), the reward in currencies and items, and the time left (it turns urgent and blinks under a threshold). Deliver is enabled only when everything is in stock. Delivered orders get a stamp. An optional header counts down to the next batch of orders.
 
 #### Social
 
-Leaderboard New
+Leaderboard
 
 A ranking with a podium for the top three, rows for the rest, rank changes, and the current player highlighted. When the player's row is out of view (or not in the list at all) it is pinned to the bottom. Period tabs, skeleton rows while loading and a load more button are built in.
 
@@ -6318,7 +6378,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 165 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 178 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -6454,6 +6514,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   const busy = pending;
   const blocked = disabled || busy;
   const hasError = Boolean(error);
+  // a disabled button drops the keyboard focus: give it back when the work ends, unless it has gone elsewhere
+  const node = React.useRef<HTMLButtonElement>(null);
+  React.useImperativeHandle(ref, () => node.current!, []);
+  const held = React.useRef(false);
+  React.useLayoutEffect(() => {
+    if (busy) held.current = document.activeElement === node.current;
+    else if (held.current) {
+      held.current = false;
+      if (document.activeElement === document.body) node.current?.focus({ preventScroll: true });
+    }
+  }, [busy]);
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (sound && !disabled && !busy && e.button === 0) sfx?.play("press", e.currentTarget);
     onPointerDown?.(e);
@@ -6463,7 +6534,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     onKeyDown?.(e);
   };
   return (
-    <Comp ref={ref}
+    <Comp ref={node}
       data-slot="button"
       data-pending={busy || undefined}
       data-error={hasError || undefined}
@@ -6501,6 +6572,112 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 
 export { Button, buttonVariants };
 export type { ButtonProps };
+```
+
+## Copy Button
+
+Copies a text and says so: the icon turns into a check for two seconds, and a screen reader hears it.
+
+Docs: https://www.goozz.io/docs/components/copy-button/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/copy-button`
+
+### Usage
+
+```tsx
+import { CopyButton } from "@/components/ui/copy-button"
+
+<CopyButton value={inviteCode} />
+<CopyButton value={link}>Copy link</CopyButton>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value | `string` | – | The text that goes to the clipboard. |
+| children | `ReactNode` | – | A label beside the icon. Without it the button is an icon named by labels.copy. |
+| labels | `Partial<CopyButtonLabels>` | – | copy, copied and failed, for other languages. |
+
+When the browser refuses, the button turns red and says so. Browsers allow copying on https and localhost only.
+
+variant and size work as on Button.
+
+### Example
+
+```tsx
+import { CopyButton } from "@/components/ui/copy-button";
+
+export default function CopyButtonDemo() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-6">
+      <span className="flex items-center gap-3"><code>CLOUD-VALE-2026</code><CopyButton value="CLOUD-VALE-2026" /></span>
+      <CopyButton value="https://www.goozz.io">Copy link</CopyButton>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/copy-button.tsx)
+
+```tsx
+import * as React from "react";
+import { Check, Copy } from "@goozz-ui/icons";
+import { Button, type ButtonProps } from "./button";
+
+export type CopyButtonLabels = { copy: string; copied: string; failed: string };
+export const DEFAULT_COPY_BUTTON_LABELS: CopyButtonLabels = { copy: "Copy", copied: "Copied", failed: "Could not copy" };
+
+type CopyButtonProps = Omit<ButtonProps, "value" | "asChild" | "error" | "pending"> & {
+  /** The text that goes to the clipboard. */
+  value: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<CopyButtonLabels>;
+};
+
+/** Copies a text and says so. With children it is a button with a label, without them an icon. */
+const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(function CopyButton(
+  { value, labels, variant = "outline", size, onClick, children, ...props }, ref,
+) {
+  const L = { ...DEFAULT_COPY_BUTTON_LABELS, ...labels };
+  const [state, setState] = React.useState<"idle" | "copied" | "failed">("idle");
+  React.useEffect(() => {
+    if (state === "idle") return;
+    const timer = setTimeout(() => setState("idle"), 2000);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return (
+    <>
+      <Button
+        ref={ref}
+        type="button"
+        variant={variant}
+        size={size ?? (children ? "sm" : "icon-sm")}
+        aria-label={children ? undefined : L.copy}
+        data-copied={state === "copied" || undefined}
+        error={state === "failed" && L.failed}
+        onClick={async (e) => {
+          onClick?.(e);
+          if (e.defaultPrevented) return;
+          try {
+            await navigator.clipboard.writeText(value); // absent on an insecure origin: that fails too
+            setState("copied");
+          } catch {
+            setState("failed");
+          }
+        }}
+        {...props}
+      >
+        <span className="gz-copy" aria-hidden><Copy tint={false} /><Check tint={false} /></span>
+        {children}
+      </Button>
+      <span role="status" className="gz-sr-only">{state !== "idle" && L[state]}</span>
+    </>
+  );
+});
+
+export { CopyButton };
+export type { CopyButtonProps };
 ```
 
 ## Field
@@ -6708,6 +6885,473 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<
 });
 
 export { Input };
+```
+
+## Input Group
+
+An icon, a unit, the text and a button in one well. A click on any quiet part lands in the text.
+
+Docs: https://www.goozz.io/docs/components/input-group/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/input-group`
+
+### Usage
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+
+<InputGroup>
+  <InputGroupInput aria-label="Price" inputMode="decimal" />
+  <InputGroupAddon>coins / kg</InputGroupAddon>
+</InputGroup>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| InputGroupInput | `input props` | – | The text itself. Its focus, aria-invalid and disabled dress the whole well. |
+| InputGroupAddon | `span props` | – | An icon or a unit. Add aria-hidden to an icon that only decorates. |
+| Button | `variant="ghost" size="icon-sm"` | – | Any Button of the kit fits in the well: clear, show, copy. |
+
+Inside a Field, wrap InputGroupInput with FieldControl, not the group.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Eye, EyeOff, Search, X } from "@goozz-ui/icons";
+import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/ui/copy-button";
+import { Field, FieldControl, FieldError, FieldLabel } from "@/components/ui/field";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+
+export default function InputGroupDemo() {
+  const [query, setQuery] = useState("Luffa");
+  const [price, setPrice] = useState("12");
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="grid w-full gap-5 sm:grid-cols-2">
+      <Field>
+        <FieldLabel>Find a crop</FieldLabel>
+        <InputGroup>
+          <InputGroupAddon aria-hidden><Search tint={false} /></InputGroupAddon>
+          <FieldControl><InputGroupInput type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rice, corn…" /></FieldControl>
+          {query && <Button variant="ghost" size="icon-sm" aria-label="Clear" onClick={() => setQuery("")}><X tint={false} /></Button>}
+        </InputGroup>
+      </Field>
+      <Field invalid={Number(price) > 10}>
+        <FieldLabel>Price of a sack</FieldLabel>
+        <InputGroup>
+          <FieldControl><InputGroupInput inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} /></FieldControl>
+          <InputGroupAddon>coins / kg</InputGroupAddon>
+        </InputGroup>
+        {Number(price) > 10 && <FieldError>The market pays 10 coins at most.</FieldError>}
+      </Field>
+      <Field>
+        <FieldLabel>Password</FieldLabel>
+        <InputGroup>
+          <FieldControl><InputGroupInput type={shown ? "text" : "password"} defaultValue="water-at-dawn" autoComplete="off" /></FieldControl>
+          <Button variant="ghost" size="icon-sm" aria-label="Show password" aria-pressed={shown} onClick={() => setShown(!shown)}>{shown ? <EyeOff tint={false} /> : <Eye tint={false} />}</Button>
+        </InputGroup>
+      </Field>
+      <Field>
+        <FieldLabel>Your village link</FieldLabel>
+        <InputGroup>
+          <InputGroupAddon>goozz.io/</InputGroupAddon>
+          <FieldControl><InputGroupInput readOnly value="cloudvale" /></FieldControl>
+          <CopyButton variant="ghost" value="goozz.io/cloudvale" />
+        </InputGroup>
+      </Field>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/input-group.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+/** One field made of several parts: an icon, a unit, the text and a button in the same well. */
+function InputGroup({ className, onClick, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      role="group"
+      data-slot="input-group"
+      className={cn("gz-input gz-input-group", className)}
+      onClick={(e) => {
+        onClick?.(e);
+        // the icon and the unit look like part of the field: a click on them lands in it
+        if (!(e.target as Element).closest("button, a, input, select, label")) e.currentTarget.querySelector<HTMLInputElement>(".gz-input-group__control")?.focus();
+      }}
+      {...props}
+    />
+  );
+}
+const InputGroupInput = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<"input">>(function InputGroupInput({ className, ...props }, ref) {
+  return <input ref={ref} data-slot="input-group-input" className={cn("gz-input-group__control", className)} {...props} />;
+});
+/** An icon or a short text beside the input. Hide a decorative one from screen readers with aria-hidden. */
+function InputGroupAddon({ className, ...props }: React.ComponentProps<"span">) {
+  return <span data-slot="input-group-addon" className={cn("gz-input-group__addon", className)} {...props} />;
+}
+
+export { InputGroup, InputGroupInput, InputGroupAddon };
+```
+
+## Tag Input
+
+Several short words in one field. Enter, a comma, a pasted list or leaving the field makes a tag; Backspace takes the last one back.
+
+Docs: https://www.goozz.io/docs/components/tag-input/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/tag-input`
+
+### Usage
+
+```tsx
+import { TagInput } from "@/components/ui/tag-input"
+
+<TagInput aria-label="Labels" defaultValue={["rice"]} onValueChange={setTags} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string[]` | – | The tags. |
+| onValueChange | `(tags: string[]) => void` | – | Called when tags are added or one is removed. |
+| maxTags | `number` | – | The most it takes. Then it only removes. |
+| name | `string` | – | Sends one form value for each tag. |
+| labels | `Partial<TagInputLabels>` | – | remove, added and removed: what a screen reader hears. |
+
+A word that is already there is not added again. Capitals do not count as a difference; accents do.
+
+To choose from a known list, use Combobox.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { TagInput } from "@/components/ui/tag-input";
+
+export default function TagInputDemo() {
+  const [tags, setTags] = useState(["rice", "terrace", "needs water"]);
+  return (
+    <div className="w-full max-w-md">
+      <Field>
+        <FieldLabel>Labels of this field</FieldLabel>
+        <FieldControl><TagInput value={tags} onValueChange={setTags} maxTags={6} placeholder="Add a label" /></FieldControl>
+        <FieldDescription>Enter or a comma adds one. {tags.length} of 6 used.</FieldDescription>
+      </Field>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/tag-input.tsx)
+
+```tsx
+import * as React from "react";
+import { X } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { addTags } from "@/lib/tags";
+
+export type TagInputLabels = { remove: (tag: string) => string; added: (tag: string) => string; removed: (tag: string) => string };
+export const DEFAULT_TAG_INPUT_LABELS: TagInputLabels = { remove: (tag) => `Remove ${tag}`, added: (tag) => `${tag} added`, removed: (tag) => `${tag} removed` };
+
+type TagInputProps = Omit<React.ComponentPropsWithoutRef<"input">, "value" | "defaultValue" | "type" | "onChange" | "max"> & {
+  value?: readonly string[];
+  defaultValue?: readonly string[];
+  onValueChange?: (tags: string[]) => void;
+  /** The most tags it takes. */
+  maxTags?: number;
+  /** Built-in strings (localisation). */
+  labels?: Partial<TagInputLabels>;
+};
+
+const NONE: readonly string[] = [];
+
+/** Several short words in one field. Enter, a comma or leaving the field makes a tag; Backspace in the empty text removes the last. */
+const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(function TagInput(
+  { value, defaultValue = NONE, onValueChange, maxTags, labels, name, disabled, readOnly, placeholder, className, onBlur, onKeyDown, onPaste, ...props }, ref,
+) {
+  const L = { ...DEFAULT_TAG_INPUT_LABELS, ...labels };
+  const [tags, setTags] = useControllable<readonly string[]>(value, defaultValue, onValueChange as (tags: readonly string[]) => void);
+  const [draft, setDraft] = React.useState("");
+  const [fresh, setFresh] = React.useState<readonly string[]>(NONE); // what a hand just added pops in; the tags it starts with do not
+  const [said, setSaid] = React.useState("");
+  const well = React.useRef<HTMLDivElement>(null);
+  const off = disabled || readOnly;
+  const full = maxTags !== undefined && tags.length >= maxTags;
+
+  /** Makes tags of `text` and leaves `rest` in the field. */
+  const add = (text: string, rest = "") => {
+    const next = addTags(tags, text, maxTags);
+    const added = next.slice(tags.length);
+    setDraft(rest);
+    if (!added.length) return;
+    setFresh(added);
+    setSaid(L.added(added.join(", ")));
+    setTags(next);
+  };
+  const remove = (tag: string) => {
+    setSaid(L.removed(tag));
+    setTags(tags.filter((t) => t !== tag));
+  };
+
+  return (
+    <div
+      ref={well}
+      data-slot="tag-input"
+      className={cn("gz-input gz-input-group gz-tags", className)}
+      onClick={(e) => { if (!(e.target as Element).closest("button")) well.current?.querySelector<HTMLInputElement>(".gz-input-group__control")?.focus(); }}
+    >
+      {tags.map((tag) => (
+        <span key={tag} className="gz-badge gz-badge--outline gz-tags__tag" data-fresh={fresh.includes(tag) || undefined}>
+          <span className="gz-tags__text">{tag}</span>
+          {!off && (
+            <button type="button" className="gz-tags__remove" aria-label={L.remove(tag)} onClick={() => { remove(tag); well.current?.querySelector<HTMLInputElement>(".gz-input-group__control")?.focus(); }}>
+              <X tint={false} strokeWidth={3.2} />
+            </button>
+          )}
+          {name && <input type="hidden" name={name} value={tag} disabled={disabled} />}
+        </span>
+      ))}
+      <input
+        ref={ref}
+        autoComplete="off"
+        {...props}
+        className="gz-input-group__control"
+        placeholder={tags.length ? undefined : placeholder}
+        disabled={disabled}
+        readOnly={readOnly || full}
+        value={draft}
+        onChange={(e) => {
+          const text = e.target.value;
+          const cut = text.lastIndexOf(","); // a phone keyboard reports no key for the comma, so the text is read
+          if (cut < 0) setDraft(text);
+          else add(text.slice(0, cut), text.slice(cut + 1).trimStart());
+        }}
+        onPaste={(e) => {
+          onPaste?.(e);
+          const text = e.clipboardData.getData("text");
+          if (e.defaultPrevented || off || full || !text.trim().includes("\n")) return; // the field would run the lines together
+          e.preventDefault();
+          add(`${draft}\n${text}`);
+        }}
+        onKeyDown={(e) => {
+          onKeyDown?.(e);
+          if (e.defaultPrevented || off || e.nativeEvent.isComposing) return;
+          if (e.key === "Enter" && draft.trim()) {
+            e.preventDefault(); // it makes a tag; the next Enter sends the form
+            add(draft);
+          } else if (e.key === "Backspace" && !draft && !e.repeat && tags.length) remove(tags[tags.length - 1]);
+        }}
+        onBlur={(e) => { if (draft) add(draft); onBlur?.(e); }}
+      />
+      <span role="status" className="gz-sr-only">{said}</span>
+    </div>
+  );
+});
+
+export { TagInput };
+export type { TagInputProps };
+```
+
+## File Upload
+
+Drop files or press to choose them, with a row for each: its size, its progress, its check or what went wrong.
+
+Docs: https://www.goozz.io/docs/components/file-upload/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/file-upload`
+
+### Usage
+
+```tsx
+import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file-upload"
+
+<FileUpload multiple accept="image/*" maxSize={5_000_000} onFiles={send} onReject={explain}>
+  Pictures up to 5 MB
+</FileUpload>
+<FileUploadList>
+  <FileUploadItem name="terrace.jpg" size={1_240_000} progress={40} onRemove={cancel} />
+</FileUploadList>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| onFiles | `(files: File[]) => void` | – | The files that pass accept, maxSize and multiple. You keep and send them. |
+| onReject | `(rejected: { file, reason }[]) => void` | – | The files turned away, for "type", "size" or "count". |
+| accept / multiple / maxSize | `string / boolean / number` | – | Which files, more than one, and the most bytes of one file. They hold for a drop too. |
+| label / children | `ReactNode` | – | The invitation, and the small print under it. |
+| FileUploadItem · progress | `number` | – | 0 to 100. A bar until it is 100, then a check. |
+| FileUploadItem · error | `ReactNode` | – | Why this file failed. Takes the place of the bar. |
+
+accept is read from the name and the type the browser reports. Check the content of a file again on your server.
+
+### Example
+
+```tsx
+import { useEffect, useState } from "react";
+import { FileUpload, FileUploadItem, FileUploadList } from "@/components/ui/file-upload";
+
+type Upload = { id: number; name: string; size: number; progress: number; error?: string };
+
+export default function FileUploadDemo() {
+  const [files, setFiles] = useState<Upload[]>([
+    { id: 1, name: "rice-terrace-north.jpg", size: 1_240_000, progress: 100 },
+    { id: 2, name: "harvest-video.mov", size: 88_400_000, progress: 0, error: "Larger than 5 MB." },
+  ]);
+  const busy = files.some((f) => !f.error && f.progress < 100);
+
+  // Nothing is sent here: a timer moves the bars. Put your upload in its place.
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setInterval(() => setFiles((all) => all.map((f) => (f.error ? f : { ...f, progress: Math.min(100, f.progress + 12) }))), 250);
+    return () => clearInterval(timer);
+  }, [busy]);
+
+  const add = (more: File[], error?: (file: File) => string) =>
+    setFiles((all) => [...all, ...more.map((f, i) => ({ id: Date.now() + i + (error ? 0.5 : 0), name: f.name, size: f.size, progress: 0, error: error?.(f) }))]);
+
+  return (
+    <div className="grid w-full max-w-md gap-4">
+      <FileUpload
+        multiple accept="image/*" maxSize={5_000_000}
+        onFiles={(kept) => add(kept)}
+        onReject={(rejected) => add(rejected.map((r) => r.file), (f) => (rejected.find((r) => r.file === f)?.reason === "size" ? "Larger than 5 MB." : "Not a picture."))}
+      >
+        Pictures up to 5 MB
+      </FileUpload>
+      <FileUploadList>
+        {files.map((f) => <FileUploadItem key={f.id} name={f.name} size={f.size} progress={f.progress} error={f.error} onRemove={() => setFiles((all) => all.filter((x) => x.id !== f.id))} />)}
+      </FileUploadList>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/file-upload.tsx)
+
+```tsx
+import * as React from "react";
+import { Check, File as FileIcon, Upload, X } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { formatBytes, sortFiles, type FileRejection } from "@/lib/file-accept";
+import { useLocale } from "@/lib/use-locale";
+import { Button } from "./button";
+import { Progress } from "./progress";
+
+type FileUploadProps = Omit<React.ComponentPropsWithoutRef<"input">, "type" | "value" | "defaultValue" | "onChange" | "size" | "name"> & {
+  /** The files that pass `accept`, `maxSize` and `multiple`. Keep them in your state and send them. */
+  onFiles: (files: File[]) => void;
+  /** The files turned away, each with its reason: "type", "size" or "count". */
+  onReject?: (rejected: FileRejection[]) => void;
+  /** Largest size of one file, in bytes. */
+  maxSize?: number;
+  /** The invitation. Default "Drop files here, or choose them". */
+  label?: React.ReactNode;
+};
+
+/** A place to drop files, or to press and choose them. `children` is the small print: which files, how large. */
+const FileUpload = React.forwardRef<HTMLInputElement, FileUploadProps>(function FileUpload(
+  { onFiles, onReject, maxSize, accept, multiple, disabled, label = "Drop files here, or choose them", className, children, ...props }, ref,
+) {
+  const [over, setOver] = React.useState(false);
+  const take = (files: FileList) => {
+    const { kept, rejected } = sortFiles([...files], { accept, maxSize, multiple });
+    if (kept.length) onFiles(kept);
+    if (rejected.length) onReject?.(rejected);
+  };
+  return (
+    <label
+      data-slot="file-upload"
+      data-over={over || undefined}
+      className={cn("gz-input gz-dropzone", className)}
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault(); // also when disabled: the browser would open the file in place of the page
+        e.dataTransfer.dropEffect = disabled ? "none" : "copy";
+        if (!disabled) setOver(true);
+      }}
+      onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        if (!disabled) take(e.dataTransfer.files);
+      }}
+    >
+      <Upload tint={false} aria-hidden />
+      <span>{label}</span>
+      {children && <span className="gz-hint">{children}</span>}
+      <input
+        ref={ref}
+        type="file"
+        className="gz-sr-only"
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        {...props}
+        onChange={(e) => {
+          if (e.target.files) take(e.target.files);
+          e.target.value = ""; // the same file can be chosen again after it was removed
+        }}
+      />
+    </label>
+  );
+});
+
+function FileUploadList({ className, ...props }: React.ComponentProps<"ul">) {
+  return <ul data-slot="file-upload-list" className={cn("gz-files", className)} {...props} />;
+}
+
+export type FileUploadItemLabels = { remove: (name: string) => string; done: string };
+export const DEFAULT_FILE_UPLOAD_ITEM_LABELS: FileUploadItemLabels = { remove: (name) => `Remove ${name}`, done: "Uploaded" };
+
+type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
+  name: string;
+  /** In bytes. */
+  size?: number;
+  /** 0 to 100. Shows a bar until it is 100, then a check. */
+  progress?: number;
+  /** Why this file failed. Takes the place of the bar. */
+  error?: React.ReactNode;
+  onRemove?: () => void;
+  /** Locale of the size. Default: the browser's. */
+  locale?: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<FileUploadItemLabels>;
+};
+
+function FileUploadItem({ name, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
+  const L = { ...DEFAULT_FILE_UPLOAD_ITEM_LABELS, ...labels };
+  const locale = useLocale(localeProp);
+  const done = !error && progress !== undefined && progress >= 100;
+  return (
+    <li data-slot="file-upload-item" data-error={error ? true : undefined} className={cn("gz-files__item", className)} {...props}>
+      <FileIcon tint={false} aria-hidden />
+      <span className="gz-files__name" title={name}>{name}</span>
+      {error
+        ? <span role="alert" className="gz-files__note gz-hint gz-hint--error">{error}</span>
+        : progress !== undefined && !done
+          ? <Progress className="gz-files__note" size="sm" value={progress} aria-label={name} />
+          : size !== undefined && <span className="gz-files__note gz-hint">{formatBytes(size, locale)}</span>}
+      {done && <span role="img" aria-label={L.done} className="gz-files__done"><Check tint={false} strokeWidth={3.2} /></span>}
+      {onRemove && <Button type="button" variant="ghost" size="icon-sm" aria-label={L.remove(name)} onClick={onRemove}><X tint={false} strokeWidth={3.2} /></Button>}
+    </li>
+  );
+}
+
+export { FileUpload, FileUploadItem, FileUploadList };
+export type { FileRejection, FileUploadItemProps, FileUploadProps };
 ```
 
 ## Number Field
@@ -7245,6 +7889,8 @@ type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   pending?: boolean;
   /** Marks the slider in an error state. */
   error?: boolean | string;
+  /** Name of each thumb of a range, e.g. ["From", "To"]. */
+  thumbLabels?: readonly string[];
   /** Play a soft detent tick while sliding inside GoozzSoundProvider (default true). */
   sound?: boolean;
 };
@@ -7258,6 +7904,7 @@ function Slider({
   max = 100,
   pending = false,
   error = false,
+  thumbLabels,
   sound = true,
   disabled,
   onValueChange,
@@ -7306,7 +7953,7 @@ function Slider({
           data-slot="slider-thumb"
           key={i}
           className="gz-slider__thumb"
-          aria-label={ariaLabel ? (values.length > 1 ? `${ariaLabel} (${i + 1} of ${values.length})` : ariaLabel) : undefined}
+          aria-label={thumbLabels?.[i] ? [ariaLabel, thumbLabels[i]].filter(Boolean).join(": ") : ariaLabel ? (values.length > 1 ? `${ariaLabel} (${i + 1} of ${values.length})` : ariaLabel) : undefined}
           aria-labelledby={ariaLabelledby}
         />
       ))}
@@ -7316,6 +7963,139 @@ function Slider({
 
 export { Slider };
 export type { SliderProps };
+```
+
+## Rating
+
+A score in stars. Pick one with a click or the arrow keys, or show an average down to a part of a star.
+
+Docs: https://www.goozz.io/docs/components/rating/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/rating`
+
+### Usage
+
+```tsx
+import { Rating } from "@/components/ui/rating"
+
+<Rating aria-label="Rate the soup" onValueChange={(score) => save(score)} />
+<Rating readOnly aria-label="Soup" value={4.6} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `number` | `0` | The score. 0 is not rated. |
+| onValueChange | `(value: number) => void` | – | Called when a star is picked. |
+| max | `number` | `5` | How many stars. |
+| readOnly | `boolean` | `false` | Shows a score nobody can change here. |
+| labels | `Partial<RatingLabels>` | – | score: the name of a score, for other languages. |
+
+Set --star for another size: style={{ "--star": "20px" }}.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Rating } from "@/components/ui/rating";
+
+export default function RatingDemo() {
+  const [score, setScore] = useState(0);
+  return (
+    <div className="grid justify-items-center gap-2">
+      <Rating aria-label="Rate the pumpkin soup" value={score} onValueChange={setScore} />
+      <span className="gz-hint">{score ? `You gave it ${score} of 5.` : "Pick a star."}</span>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/rating.tsx)
+
+```tsx
+import * as React from "react";
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
+import { Star } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { useOptionalGoozzSound } from "./sound";
+
+export type RatingLabels = { /** Name of one score. Default "3 of 5". */ score: (value: number, max: number) => string };
+export const DEFAULT_RATING_LABELS: RatingLabels = { score: (value, max) => `${value} of ${max}` };
+
+type RatingProps = Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "value" | "defaultValue" | "onValueChange" | "asChild" | "children"> & {
+  /** 0 is not rated. A read-only rating takes parts of a star too. */
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number) => void;
+  /** How many stars. */
+  max?: number;
+  /** Shows a score, such as an average, that nobody can change here. */
+  readOnly?: boolean;
+  /** Built-in strings (localisation). */
+  labels?: Partial<RatingLabels>;
+  /** Play a tactile cue when a star is picked inside GoozzSoundProvider (default true). */
+  sound?: boolean;
+};
+
+/** `part` of the star is lit: 0 to 1. */
+const Shape = ({ part }: { part: number }) => (
+  <>
+    <Star size={16} tint={false} aria-hidden />
+    <span className="gz-rating__lit" style={{ clipPath: `inset(0 ${(1 - Math.min(1, Math.max(0, part))) * 100}% 0 0)` }} aria-hidden><Star size={16} tint={false} /></span>
+  </>
+);
+
+/** A score in stars: pick one with a click or the arrow keys, or show an average with `readOnly`. */
+function Rating({ value: valueProp, defaultValue = 0, onValueChange, max = 5, readOnly, labels, sound = true, className, ...props }: RatingProps) {
+  const L = { ...DEFAULT_RATING_LABELS, ...labels };
+  const sfx = useOptionalGoozzSound();
+  const [value, setValue] = useControllable<number>(valueProp, defaultValue, onValueChange);
+  // the stars above the old score land one after another; going down is immediate
+  const [from, setFrom] = React.useState(max);
+  const stars = Array.from({ length: max }, (_, i) => i + 1);
+
+  if (readOnly) {
+    const { "aria-label": name, id, style } = props;
+    return (
+      <span role="img" data-slot="rating" id={id} style={style} aria-label={[name, L.score(value, max)].filter(Boolean).join(": ")} className={cn("gz-rating", className)}>
+        {stars.map((n) => <span key={n} className="gz-rating__star"><Shape part={value - n + 1} /></span>)}
+      </span>
+    );
+  }
+  return (
+    <RadioGroupPrimitive.Root
+      data-slot="rating"
+      orientation="horizontal"
+      className={cn("gz-rating", className)}
+      value={value ? String(value) : ""}
+      onValueChange={(next) => {
+        if (sound) sfx?.play("press");
+        setFrom(value);
+        setValue(Number(next));
+      }}
+      {...props}
+    >
+      {stars.map((n) => (
+        <RadioGroupPrimitive.Item
+          key={n}
+          value={String(n)}
+          aria-label={L.score(n, max)}
+          className="gz-rating__star"
+          data-lit={n <= value || undefined}
+          data-landed={(n <= value && n > from) || undefined}
+          style={{ "--gz-index": n - from - 1 } as React.CSSProperties}
+        >
+          <Shape part={n <= value ? 1 : 0} />
+        </RadioGroupPrimitive.Item>
+      ))}
+    </RadioGroupPrimitive.Root>
+  );
+}
+
+export { Rating };
+export type { RatingProps };
 ```
 
 ## Layout
@@ -7895,7 +8675,7 @@ import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboardin
 | NotificationCenter · items | `{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]` | – | Provide a section label. Translate with labels.unread and emptyText. |
 | Onboarding · steps | `{ title: string, content: ReactNode }[]` | – | Provide onFinish. labels sets back, next and finish; step, defaultStep and onStepChange control the shown step. No steps renders nothing. |
 
-EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry.
+EmptyState takes art, a title, and the words and buttons as children. Use Time Series Chart for live telemetry.
 
 ### Example
 
@@ -8055,16 +8835,29 @@ export function MetricCard({
     </div>
   );
 }
+export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> & {
+  /** What is missing, in a few words. */
+  title?: React.ReactNode;
+  art?: React.ReactNode;
+};
+/** Nothing here yet: say what will be, and give the first step as a button in `children`. */
 export function EmptyState({
   className,
+  title,
+  art,
+  children,
   ...props
-}: React.ComponentProps<"div">) {
+}: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"
       className={cn("gz-empty-state", className)}
       {...props}
-    />
+    >
+      {art && <span aria-hidden="true" className="gz-empty-state__art">{art}</span>}
+      {title && <strong>{title}</strong>}
+      {children}
+    </div>
   );
 }
 export type ChartProps = {
@@ -9001,6 +9794,112 @@ export { Progress };
 export type { ProgressProps };
 ```
 
+## Stepper
+
+Where you are in a task of several steps. In a narrow place the steps stand under each other by themselves.
+
+Docs: https://www.goozz.io/docs/components/stepper/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/stepper`
+
+### Usage
+
+```tsx
+import { Stepper } from "@/components/ui/stepper"
+
+<Stepper step={1} steps={[{ title: "Basket" }, { title: "Delivery" }, { title: "Payment" }]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| steps | `{ title: ReactNode, description?: ReactNode }[]` | – | The steps in order. |
+| step | `number` | – | The current one, from 0. Give steps.length when all are done. |
+| onStepChange | `(step: number) => void` | – | Makes the finished steps buttons that go back. |
+| labels | `Partial<StepperLabels>` | – | done: said after a finished step. |
+
+It shows the way; the content of a step and its Back and Next are yours. For a short tour with both, use Onboarding from the App kit.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Stepper } from "@/components/ui/stepper";
+
+const steps = [
+  { title: "Basket", description: "3 sacks of rice" },
+  { title: "Delivery", description: "Where the cart goes" },
+  { title: "Payment", description: "Coins or barter" },
+  { title: "Done" },
+];
+
+export default function StepperDemo() {
+  const [step, setStep] = useState(1);
+  return (
+    <div className="grid w-full gap-6">
+      <Stepper steps={steps} step={step} onStepChange={setStep} aria-label="Order" />
+      <div className="flex justify-center gap-3">
+        <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</Button>
+        <Button disabled={step === steps.length} onClick={() => setStep(step + 1)}>{step < steps.length - 1 ? "Continue" : "Finish"}</Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/stepper.tsx)
+
+```tsx
+import * as React from "react";
+import { Check } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+
+export type StepperLabels = { /** Said after a finished step. */ done: string };
+export const DEFAULT_STEPPER_LABELS: StepperLabels = { done: "done" };
+
+type StepperProps = Omit<React.ComponentProps<"div">, "children"> & {
+  steps: readonly { title: React.ReactNode; description?: React.ReactNode }[];
+  /** 0-based index of the current step. Give `steps.length` when all are done. */
+  step: number;
+  /** Makes the finished steps buttons that go back. */
+  onStepChange?: (step: number) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<StepperLabels>;
+};
+
+/** Where you are in a task of several steps. In a narrow place the steps stand under each other. */
+function Stepper({ steps, step, onStepChange, labels, className, ...props }: StepperProps) {
+  const L = { ...DEFAULT_STEPPER_LABELS, ...labels };
+  return (
+    <div data-slot="stepper" className={cn("gz-stepper", className)} {...props}>
+      <ol className="gz-stepper__list">
+        {steps.map((s, i) => {
+          const done = i < step;
+          const Row = done && onStepChange ? "button" : "span";
+          return (
+            <li key={i} className="gz-stepper__step" data-state={done ? "done" : i === step ? "current" : "next"} aria-current={i === step ? "step" : undefined}>
+              <Row className="gz-stepper__row" {...(Row === "button" && { type: "button" as const, onClick: () => onStepChange?.(i) })}>
+                <span className="gz-stepper__marker" aria-hidden>{done ? <Check tint={false} strokeWidth={3.2} /> : i + 1}</span>
+                <span className="gz-stepper__text">
+                  <span className="gz-stepper__title">{s.title}</span>
+                  {done && <span className="gz-sr-only">, {L.done}</span>}
+                  {s.description && <span className="gz-hint">{s.description}</span>}
+                </span>
+              </Row>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+export { Stepper };
+export type { StepperProps };
+```
+
 ## Avatar
 
 Round token with a wall. Tilts on hover.
@@ -9226,9 +10125,10 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
   onOpenAutoFocus,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean; /** Name of the close button (localisation). */ closeLabel?: string }) {
   return (
     <PortalTheme>{(theme) => (
       <DialogPortal>
@@ -9245,7 +10145,7 @@ function DialogContent({
           {children}
           {showCloseButton && (
             <DialogPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label={closeLabel}>
                 <CloseGlyph />
               </Button>
             </DialogPrimitive.Close>
@@ -9620,7 +10520,7 @@ const columns: DataTableColumnDef<Plot>[] = [
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | aria-label | `string` | – | Accessible name of the table, e.g. "Plots". |
-| labels | `Partial<DataTableLabels>` | `{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }` | Visible text: searchPlaceholder for the search field, error for the error state. |
+| labels | `Partial<DataTableLabels>` | `{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }` | Every word the table says, visible or for screen readers: search, filters, sorting, selection, paging, empty and error. Pass the ones to change; those that hold a number or a name are functions. |
 | columns / data | `DataTableColumnDef<T>[] / T[]` | – | TanStack Table v9 columns and rows. `meta: { title, align: "end", skeleton }` per column. |
 | pin | `{ left?: string[]; right?: string[] }` | – | Columns frozen to the edges (ID/name left, actions right). The middle scrolls. |
 | facets | `{ column; title; options? }[]` | – | One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`. |
@@ -9890,12 +10790,77 @@ export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: st
 export type DataTableLabels = {
   searchPlaceholder: string;
   error: string;
+  /** `table` is the table's `aria-label`. */
+  search: (table: string) => string;
+  filters: (table: string) => string;
+  sortBy: (title: string, direction: "asc" | "desc" | false) => string;
+  find: (title: string) => string;
+  noMatch: string;
+  clearFilter: string;
+  /** The count of chosen filter values, and of selected rows. */
+  selected: (count: number) => string;
+  selectPage: string;
+  selectRow: string;
+  selectedRows: string;
+  clearSelection: string;
+  lastGood: (when: string) => string;
+  retry: string;
+  noResults: string;
+  empty: string;
+  reset: string;
+  resetFilters: string;
+  rows: (count: number) => string;
+  columns: string;
+  chooseColumns: string;
+  columnWidths: string;
+  resetWidths: string;
+  pixels: (width: number) => string;
+  range: (from: number, to: number, total: number) => string;
+  rowsPerPage: string;
+  page: (page: number, pages: number) => string;
+  firstPage: string;
+  previousPage: string;
+  nextPage: string;
+  lastPage: string;
 };
 
 export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
   searchPlaceholder: "Search…",
   error: "Couldn’t load this list.",
+  search: (table) => `Search ${table}`,
+  filters: (table) => `${table} filters`,
+  sortBy: (title, direction) => `Sort by ${title}${direction ? (direction === "asc" ? ", ascending" : ", descending") : ""}`,
+  find: (title) => `Find ${title.toLowerCase()}`,
+  noMatch: "No match.",
+  clearFilter: "Clear filter",
+  selected: (count) => `${count} selected`,
+  selectPage: "Select all rows on this page",
+  selectRow: "Select row",
+  selectedRows: "Selected rows",
+  clearSelection: "Clear selection",
+  lastGood: (when) => `Last good data: ${when}`,
+  retry: "Retry",
+  noResults: "Nothing matches these filters.",
+  empty: "Nothing here yet.",
+  reset: "Reset",
+  resetFilters: "Reset filters",
+  rows: (count) => `${count} ${count === 1 ? "row" : "rows"}`,
+  columns: "Columns",
+  chooseColumns: "Choose columns",
+  columnWidths: "Column widths",
+  resetWidths: "Reset widths",
+  pixels: (width) => `${width} pixels`,
+  range: (from, to, total) => `${from}–${to} of ${total}`,
+  rowsPerPage: "Rows per page",
+  page: (page, pages) => `Page ${page} of ${pages}`,
+  firstPage: "First page",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  lastPage: "Last page",
 };
+
+// headers and filters are drawn by the caller's column definitions, out of reach of a prop
+const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
 
 type DataTableProps<T extends RowData> = {
   /** Accessible name of the table, e.g. "Plots". */
@@ -9906,7 +10871,7 @@ type DataTableProps<T extends RowData> = {
   /** Column ids frozen to the left and right edges. The selection column is added to the left automatically. */
   pin?: { left?: string[]; right?: string[] };
   facets?: DataTableFacet[];
-  /** Visible text: `searchPlaceholder` (the search field), `error` (the error state). */
+  /** The table's own words, visible and for screen readers. Pass the ones to change. */
   labels?: Partial<DataTableLabels>;
   /** Turns on row selection; renders bulk actions for the selected rows. */
   bulkActions?: (rows: T[], clear: () => void) => React.ReactNode;
@@ -10018,6 +10983,7 @@ export function IconAction({ label, children, className, variant = "ghost", ...p
 
 /** Sortable header. Click cycles ascending → descending → off. */
 export function DataTableColumnHeader<T extends RowData>({ column, title }: { column: Column<DataTableFeatures, T, unknown>; title: string }) {
+  const L = React.useContext(LabelsContext);
   if (!column.getCanSort()) return <span>{title}</span>;
   const dir = column.getIsSorted();
   return (
@@ -10026,7 +10992,7 @@ export function DataTableColumnHeader<T extends RowData>({ column, title }: { co
       className="gz-table__sort"
       data-dir={dir || "none"}
       onClick={column.getToggleSortingHandler()}
-      aria-label={`Sort by ${title}${dir ? (dir === "asc" ? ", ascending" : ", descending") : ""}`}
+      aria-label={L.sortBy(title, dir)}
     >
       {title}
       {dir && <ArrowUpGlyph />}
@@ -10035,6 +11001,7 @@ export function DataTableColumnHeader<T extends RowData>({ column, title }: { co
 }
 
 function FacetFilter<T extends RowData>({ column, title, options }: { column: Column<DataTableFeatures, T, unknown>; title: string; options?: DataTableFacet["options"] }) {
+  const L = React.useContext(LabelsContext);
   const counts = column.getFacetedUniqueValues();
   const opts = options ?? [...counts.keys()].map((v) => ({ label: String(v), value: String(v) })).sort((a, b) => a.label.localeCompare(b.label));
   const chosen = new Set((column.getFilterValue() as string[] | undefined) ?? []);
@@ -10050,7 +11017,7 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
           {chosen.size > 0 && (
             <span className="gz-dt__facet-values">
               {chosen.size > 2 ? (
-                <span className="gz-dt__chip">{chosen.size} selected</span>
+                <span className="gz-dt__chip">{L.selected(chosen.size)}</span>
               ) : (
                 [...chosen].map((v) => <span key={v} className="gz-dt__chip">{opts.find((o) => o.value === v)?.label ?? v}</span>)
               )}
@@ -10059,7 +11026,7 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="gz-dt__pop">
-        {opts.length > 6 && <input className="gz-input gz-dt__pop-search" placeholder={`Find ${title.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Find ${title}`} />}
+        {opts.length > 6 && <input className="gz-input gz-dt__pop-search" placeholder={`${L.find(title)}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={L.find(title)} />}
         <div className="gz-dt__pop-list" role="group" aria-label={title}>
           {shown.map((o) => {
             const on = chosen.has(o.value);
@@ -10078,11 +11045,11 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
               </label>
             );
           })}
-          {shown.length === 0 && <p className="m-0 px-2 py-3 text-sm text-text-muted">No match.</p>}
+          {shown.length === 0 && <p className="m-0 px-2 py-3 text-sm text-text-muted">{L.noMatch}</p>}
         </div>
         {chosen.size > 0 && (
           <div className="gz-dt__pop-foot">
-            <Button size="sm" variant="ghost" className="w-full" onClick={() => set(new Set())}>Clear filter</Button>
+            <Button size="sm" variant="ghost" className="w-full" onClick={() => set(new Set())}>{L.clearFilter}</Button>
           </div>
         )}
       </PopoverContent>
@@ -10127,7 +11094,7 @@ export function DataTable<T extends RowData>({
   resizable = false,
   className,
 }: DataTableProps<T>) {
-  const { searchPlaceholder, error: errorText } = { ...DEFAULT_DATA_TABLE_LABELS, ...labelsProp };
+  const L = { ...DEFAULT_DATA_TABLE_LABELS, ...labelsProp };
   const fromUrl = React.useMemo(() => readUrl(urlKey), [urlKey]);
   const [sorting, setSortingValue] = useControllable<SortingState>(sortingProp, fromUrl.sorting ?? defaultSorting, onSortingChange);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(fromUrl.filters ?? []);
@@ -10164,15 +11131,15 @@ export function DataTable<T extends RowData>({
         <Checkbox
           checked={table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? "indeterminate" : false}
           onCheckedChange={(v) => table.toggleAllPageRowsSelected(!!v)}
-          aria-label="Select all rows on this page"
+          aria-label={L.selectPage}
         />
       ),
       cell: ({ row }) => (
-        <Checkbox checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(!!v)} aria-label="Select row" />
+        <Checkbox checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(!!v)} aria-label={L.selectRow} />
       ),
     };
     return [select, ...userColumns];
-  }, [enableSelection, userColumns]);
+  }, [enableSelection, userColumns, L.selectPage, L.selectRow]);
 
   const table = useTable({
     features,
@@ -10271,10 +11238,10 @@ export function DataTable<T extends RowData>({
             <div className="gz-dt__state gz-dt__state--error" role="alert">
               <CloseGlyph />
               <div className="grid">
-                <span>{errorText}</span>
-                {lastGood && <span className="text-sm text-text-muted">Last good data: {lastGood}</span>}
+                <span>{L.error}</span>
+                {lastGood && <span className="text-sm text-text-muted">{L.lastGood(lastGood)}</span>}
               </div>
-              {onRetry && <IconAction label="Retry" variant="outline" onClick={onRetry}><RefreshGlyph /></IconAction>}
+              {onRetry && <IconAction label={L.retry} variant="outline" onClick={onRetry}><RefreshGlyph /></IconAction>}
             </div>
           </td>
         </tr>
@@ -10287,8 +11254,8 @@ export function DataTable<T extends RowData>({
             <div className="gz-dt__state">
               {emptyText ?? (
                 <>
-                  <span>{isFiltered ? "Nothing matches these filters." : "Nothing here yet."}</span>
-                  {isFiltered && <IconAction label="Reset filters" variant="outline" onClick={reset}><RefreshGlyph /></IconAction>}
+                  <span>{isFiltered ? L.noResults : L.empty}</span>
+                  {isFiltered && <IconAction label={L.resetFilters} variant="outline" onClick={reset}><RefreshGlyph /></IconAction>}
                 </>
               )}
             </div>
@@ -10321,37 +11288,38 @@ export function DataTable<T extends RowData>({
   const to = Math.min(filtered, (pageIndex + 1) * pageSize);
 
   return (
+    <LabelsContext.Provider value={L}>
     <TooltipProvider>
       <div data-slot="data-table" className={cn("gz-dt", className)}>
-        <div className="gz-dt__toolbar" role="toolbar" aria-label={`${label} filters`}>
+        <div className="gz-dt__toolbar" role="toolbar" aria-label={L.filters(label)}>
           <label className="gz-dt__search">
             <SearchGlyph aria-hidden />
             <input
               className="gz-input"
-              placeholder={searchPlaceholder}
+              placeholder={L.searchPlaceholder}
               value={globalFilter}
               onChange={(e) => setGlobalFilter(e.target.value)}
-              aria-label={`Search ${label}`}
+              aria-label={L.search(label)}
             />
           </label>
           {facets.map((f) => {
             const col = table.getColumn(f.column);
             return col ? <FacetFilter key={f.column} column={col} title={f.title} options={f.options} /> : null;
           })}
-          {isFiltered && <Button variant="ghost" size="sm" onClick={reset}>Reset</Button>}
-          <span className="gz-dt__total">{filtered} {filtered === 1 ? "row" : "rows"}</span>
+          {isFiltered && <Button variant="ghost" size="sm" onClick={reset}>{L.reset}</Button>}
+          <span className="gz-dt__total">{L.rows(filtered)}</span>
           {toolbarEnd}
           <DropdownMenu>
             <Tooltip>
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="icon-sm" aria-label="Choose columns" className="gz-dt__action"><ColumnsGlyph /></Button>
+                  <Button variant="outline" size="icon-sm" aria-label={L.chooseColumns} className="gz-dt__action"><ColumnsGlyph /></Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent>Choose columns</TooltipContent>
+              <TooltipContent>{L.chooseColumns}</TooltipContent>
             </Tooltip>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Columns</DropdownMenuLabel>
+              <DropdownMenuLabel>{L.columns}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {table.getAllLeafColumns().filter((c) => c.getCanHide()).map((c) => (
                 <DropdownMenuCheckboxItem key={c.id} checked={c.getIsVisible()} onCheckedChange={(v) => c.toggleVisibility(!!v)} onSelect={(e) => e.preventDefault()}>
@@ -10363,7 +11331,7 @@ export function DataTable<T extends RowData>({
         </div>
 
         {resizable && <details className="gz-dt__widths">
-          <summary>Column widths</summary>
+          <summary>{L.columnWidths}</summary>
           <div className="gz-dt__widths-grid">
             {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
               const min = Math.max(1, c.columnDef.minSize ?? 20);
@@ -10372,21 +11340,21 @@ export function DataTable<T extends RowData>({
                 <span>{meta(c).title ?? c.id}</span>
                 <span className="gz-dt__width-val">{c.getSize()} px</span>
                 <input type="range" min={min} max={max} value={c.getSize()}
-                  aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                  aria-valuetext={L.pixels(c.getSize())} onChange={e=>{
                     const size=e.currentTarget.valueAsNumber;
                     table.setColumnSizing(current=>({...current,[c.id]:size}));
                   }}/>
               </label>;
             })}
           </div>
-          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
+          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>{L.resetWidths}</Button>
         </details>}
         <div className="gz-dt__board">
           {selected.length > 0 && bulkActions && (
-            <div className="gz-dt__select-bar" role="region" aria-label="Selected rows">
-              <span>{selected.length} selected</span>
+            <div className="gz-dt__select-bar" role="region" aria-label={L.selectedRows}>
+              <span>{L.selected(selected.length)}</span>
               <div className="flex items-center gap-1">{bulkActions(selected, () => table.resetRowSelection())}</div>
-              <IconAction label="Clear selection" className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
+              <IconAction label={L.clearSelection} className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
             </div>
           )}
           <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
@@ -10414,26 +11382,27 @@ export function DataTable<T extends RowData>({
         </div>
 
         <div className="gz-dt__pager">
-          <span className="gz-dt__range">{from}–{to} of {filtered}</span>
+          <span className="gz-dt__range">{L.range(from, to, filtered)}</span>
           <div className="gz-dt__pager-controls">
             <span className="gz-dt__size">
-              <span className="hidden sm:inline">Rows per page</span>
+              <span className="hidden sm:inline">{L.rowsPerPage}</span>
               <Select value={String(pageSize)} onValueChange={(v) => table.setPageSize(Number(v))}>
-                <SelectTrigger aria-label="Rows per page" className="gz-dt__size-trigger"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={L.rowsPerPage} className="gz-dt__size-trigger"><SelectValue /></SelectTrigger>
                 <SelectContent>{pageSizes.map((s) => <SelectItem key={s} value={String(s)}>{s}</SelectItem>)}</SelectContent>
               </Select>
             </span>
-            <span className="tabular-nums whitespace-nowrap">Page {pageIndex + 1} of {pageCount}</span>
-            <div className="flex gap-1">
-              <IconAction label="First page" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsGlyph style={{ rotate: "180deg" }} /></IconAction>
-              <IconAction label="Previous page" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronGlyph style={{ rotate: "180deg" }} /></IconAction>
-              <IconAction label="Next page" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronGlyph /></IconAction>
-              <IconAction label="Last page" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsGlyph /></IconAction>
+            <span className="tabular-nums whitespace-nowrap">{L.page(pageIndex + 1, pageCount)}</span>
+            <div className="flex gap-3">
+              <IconAction label={L.firstPage} variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsGlyph style={{ rotate: "180deg" }} /></IconAction>
+              <IconAction label={L.previousPage} variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronGlyph style={{ rotate: "180deg" }} /></IconAction>
+              <IconAction label={L.nextPage} variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronGlyph /></IconAction>
+              <IconAction label={L.lastPage} variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsGlyph /></IconAction>
             </div>
           </div>
         </div>
       </div>
     </TooltipProvider>
+    </LabelsContext.Provider>
   );
 }
 ```
@@ -10458,7 +11427,8 @@ import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescri
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| side | `"top" \| "right" \| "bottom" \| "left"` | `"right"` | Edge it slides from. |
+| side | `"top" \| "right" \| "bottom" \| "left"` | `"right"` | Edge it slides from. The bottom one has a bar to pull it closed. |
+| closeLabel | `string` | `"Close"` | Name of the close button, for other languages. |
 
 ### Example
 
@@ -10513,14 +11483,58 @@ function SheetTrigger(props: React.ComponentProps<typeof SheetPrimitive.Trigger>
 function SheetClose(props: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
+/** The bar at the top of a bottom sheet. Pull it down, or flick it, to close the sheet; let go early and the sheet springs back. */
+function SheetHandle() {
+  const drag = React.useRef<{ from: number; at: number; time: number; speed: number } | null>(null);
+  const closing = React.useRef(false);
+  const board = (e: React.PointerEvent) => e.currentTarget.parentElement as HTMLElement;
+  const end = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const held = drag.current;
+    if (!held) return;
+    drag.current = null;
+    const sheet = board(e);
+    delete sheet.dataset.dragging;
+    const pulled = held.at - held.from;
+    // past a third of the board, or a flick (0.6 px a millisecond) that still moves when the finger lifts
+    if (e.type === "pointerup" && pulled > 0 && (pulled > sheet.offsetHeight / 3 || (held.speed > 0.6 && e.timeStamp - held.time < 100))) {
+      closing.current = true;
+      e.currentTarget.click();
+      closing.current = false;
+    } else sheet.style.translate = "";
+  };
+  return (
+    <SheetPrimitive.Close
+      data-slot="sheet-handle" className="gz-sheet__handle" tabIndex={-1} aria-hidden
+      onClick={(e) => { if (!closing.current) e.preventDefault(); }} // a tap on the bar is not a pull
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        drag.current = { from: e.clientY, at: e.clientY, time: e.timeStamp, speed: 0 };
+        board(e).dataset.dragging = "";
+      }}
+      onPointerMove={(e) => {
+        const held = drag.current;
+        if (!held) return;
+        held.speed = (e.clientY - held.at) / Math.max(1, e.timeStamp - held.time);
+        held.at = e.clientY;
+        held.time = e.timeStamp;
+        const pulled = held.at - held.from;
+        board(e).style.translate = `0 ${pulled < 0 ? pulled / 5 : pulled}px`; // upward it only gives a little
+      }}
+      onPointerUp={end}
+      onPointerCancel={end}
+    />
+  );
+}
 function SheetContent({
   className,
   children,
   side = "right",
   showCloseButton = true,
+  closeLabel = "Close",
   onOpenAutoFocus,
   ...props
-}: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean }) {
+}: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: "top" | "right" | "bottom" | "left"; showCloseButton?: boolean; /** Name of the close button (localisation). */ closeLabel?: string }) {
   return (
     <PortalTheme>{(theme) => (
       <SheetPrimitive.Portal>
@@ -10534,10 +11548,11 @@ function SheetContent({
           }}
           tabIndex={-1}
           data-slot="sheet-content" className={cn("gz-sheet", `gz-sheet--${side}`, className)} {...props}>
+          {side === "bottom" && <SheetHandle />}
           {children}
           {showCloseButton && (
             <SheetPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label="Close">
+              <Button variant="outline" size="icon-sm" className="gz-sheet__close" aria-label={closeLabel}>
                 <CloseGlyph />
               </Button>
             </SheetPrimitive.Close>
@@ -10624,6 +11639,7 @@ export default function CalendarDemo() {
 ```tsx
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/use-locale";
 import { ChevronGlyph } from "@/components/ui/glyphs";
 
 /* A month of chunky date tiles. No date library: plain Date in local time.
@@ -10631,6 +11647,9 @@ import { ChevronGlyph } from "@/components/ui/glyphs";
    (with Shift: the year), Enter or Space selects. */
 
 export type DateRange = { from?: Date; to?: Date };
+
+export type CalendarLabels = { previousMonth: string; nextMonth: string; marked: string };
+export const DEFAULT_CALENDAR_LABELS: CalendarLabels = { previousMonth: "Previous month", nextMonth: "Next month", marked: "marked" };
 
 type Common = {
   /** Month shown (controlled). */
@@ -10645,6 +11664,8 @@ type Common = {
   weekStartsOn?: 0 | 1;
   /** BCP 47 locale for month and weekday names. Default: the browser's. */
   locale?: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<CalendarLabels>;
   className?: string;
   "aria-label"?: string;
 };
@@ -10661,16 +11682,14 @@ const addMonths = (d: Date, n: number) => {
 };
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
-const noStore = () => () => {};
-
 function Calendar(props: CalendarProps) {
-  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, className } = props;
-  // the server does not know the reader's language: English until hydration, then the browser's, so the two renders agree
-  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false);
-  const locale = localeProp ?? (hydrated ? undefined : "en");
+  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, labels, className } = props;
+  const L = { ...DEFAULT_CALENDAR_LABELS, ...labels };
+  const locale = useLocale(localeProp);
   const today = React.useMemo(() => day0(new Date()), []);
   const [picked, setPicked] = React.useState(props.defaultSelected);
-  const chosen = props.selected !== undefined ? props.selected : picked;
+  const controlled = "selected" in props; // undefined is a value too: nothing is picked
+  const chosen = controlled ? props.selected : picked;
   const initial = monthProp ?? defaultMonth ?? (props.mode === "range" ? (chosen as DateRange | undefined)?.from : chosen as Date | undefined) ?? today;
   const [monthState, setMonthState] = React.useState(() => new Date(initial.getFullYear(), initial.getMonth(), 1));
   const month = monthProp ? new Date(monthProp.getFullYear(), monthProp.getMonth(), 1) : monthState;
@@ -10734,11 +11753,11 @@ function Calendar(props: CalendarProps) {
       if (!r.from || r.to) next = { from: d, to: undefined };
       else if (same(d, r.from)) next = { from: undefined, to: undefined };
       else next = d < r.from ? { from: d, to: r.from } : { from: r.from, to: d };
-      if (props.selected === undefined) setPicked(next);
+      if (!controlled) setPicked(next);
       props.onSelect?.(next);
     } else {
       const next = same(d, chosen as Date | undefined) ? undefined : d;
-      if (props.selected === undefined) setPicked(next);
+      if (!controlled) setPicked(next);
       props.onSelect?.(next);
     }
     if (d.getMonth() !== month.getMonth()) setMonth(d);
@@ -10764,11 +11783,11 @@ function Calendar(props: CalendarProps) {
   return (
     <div className={cn("gz-calendar", className)} data-acted={acted || undefined} data-mode={props.mode ?? "single"}>
       <div className="gz-calendar__head">
-        <button type="button" className="gz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
+        <button type="button" className="gz-calendar__nav" aria-label={L.previousMonth} onClick={() => setMonth(addMonths(month, -1))}>
           <ChevronGlyph style={{ rotate: "180deg" }} />
         </button>
         <div id={titleId} className="gz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>
-        <button type="button" className="gz-calendar__nav" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>
+        <button type="button" className="gz-calendar__nav" aria-label={L.nextMonth} onClick={() => setMonth(addMonths(month, 1))}>
           <ChevronGlyph />
         </button>
       </div>
@@ -10798,7 +11817,7 @@ function Calendar(props: CalendarProps) {
                     data-today={same(d, today) || undefined}
                     data-outside={outside || undefined}
                     data-marked={markedKeys.has(key(d)) || undefined}
-                    aria-label={fmtDay.format(d) + (markedKeys.has(key(d)) ? ", marked" : "")}
+                    aria-label={fmtDay.format(d) + (markedKeys.has(key(d)) ? `, ${L.marked}` : "")}
                     aria-current={same(d, today) ? "date" : undefined}
                     onClick={() => choose(d)}
                     onFocus={() => setFocus(d)}
@@ -10817,6 +11836,149 @@ function Calendar(props: CalendarProps) {
 }
 
 export { Calendar };
+```
+
+## Date Picker
+
+A Calendar behind a button that shows the picked day, or the range. It opens on that day and closes when the choice is complete.
+
+Docs: https://www.goozz.io/docs/components/date-picker/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/date-picker`
+
+### Usage
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker"
+
+const [day, setDay] = useState<Date>()
+<DatePicker aria-label="Sowing day" selected={day} onSelect={setDay} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| mode | `"single" \| "range"` | `"single"` | One day, or a from–to range. |
+| selected / defaultSelected / onSelect | `as on Calendar` | – | The picked day or range. Press the picked day again to clear it. |
+| disabledDays | `(day: Date) => boolean` | – | Return true to turn a day off. disabled turns off the whole picker. |
+| placeholder | `string` | `"Pick a date"` | Shown while no day is picked. |
+| name | `string` | – | Sends 2026-12-22 with a form, or 2026-12-22/2026-12-25 for a range. |
+| locale / weekStartsOn / marked / labels | `as on Calendar` | – | Passed on to the Calendar. |
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "@/components/ui/field";
+
+export default function DatePickerDemo() {
+  const [day, setDay] = useState<Date | undefined>();
+  const today = new Date(new Date().toDateString());
+  return (
+    <div className="w-full max-w-xs">
+      <Field>
+        <FieldLabel>Sowing day</FieldLabel>
+        <FieldControl><DatePicker selected={day} onSelect={setDay} disabledDays={(d) => d < today} /></FieldControl>
+        <FieldDescription>Days that have passed are off.</FieldDescription>
+      </Field>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/date-picker.tsx)
+
+```tsx
+import { PortalTheme } from "./portal-theme";
+import * as React from "react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { Calendar as CalendarIcon } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/use-locale";
+import { Calendar, type CalendarProps, type DateRange } from "./calendar";
+
+type Own = Omit<React.ComponentPropsWithoutRef<"button">, "onSelect" | "value" | "defaultValue" | "children"> & {
+  /** Shown while no day is picked. */
+  placeholder?: string;
+  /** Return true to turn a day off. `disabled` turns the whole picker off. */
+  disabledDays?: (day: Date) => boolean;
+};
+type WithOwn<P> = P extends unknown ? Omit<P, "disabled" | "className" | "aria-label"> & Own : never;
+export type DatePickerProps = WithOwn<CalendarProps>;
+
+const iso = (d: Date) => [String(d.getFullYear()).padStart(4, "0"), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+
+/** A Calendar behind a button that shows the picked day or range. In a form, `name` sends 2026-12-22, or 2026-12-22/2026-12-25 for a range. */
+function DatePicker(props: DatePickerProps) {
+  const {
+    mode, selected, defaultSelected, onSelect, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale: localeProp, labels,
+    placeholder = "Pick a date", disabled, disabledDays, name, className, "aria-describedby": describedBy, ...trigger
+  } = props;
+  const locale = useLocale(localeProp);
+  const [open, setOpen] = React.useState(false);
+  const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultSelected);
+  const value = "selected" in props ? selected : inner;
+  const range = mode === "range" ? (value as DateRange | undefined) ?? {} : undefined;
+  const from = range ? range.from : (value as Date | undefined);
+  const textId = React.useId();
+
+  const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
+  // Node writes thin spaces round the dash and Chrome plain ones: one of them, or hydration fails
+  const text = !from ? placeholder : !range ? fmt.format(from) : range.to ? fmt.formatRange(from, range.to).replace(/\u2009/g, " ") : `${fmt.format(from)} –`;
+  const calendar = {
+    mode, selected: value, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale: localeProp, labels,
+    disabled: disabledDays,
+    "aria-label": trigger["aria-label"] ?? placeholder,
+    onSelect: (next: Date | DateRange | undefined) => {
+      setInner(next);
+      (onSelect as ((next: Date | DateRange | undefined) => void) | undefined)?.(next);
+      if (range ? (next as DateRange).to : next) setOpen(false);
+    },
+  } as CalendarProps;
+
+  return (
+    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+      <PopoverPrimitive.Trigger asChild>
+        <button
+          type="button"
+          data-slot="date-picker"
+          data-placeholder={from ? undefined : ""}
+          disabled={disabled}
+          className={cn("gz-select gz-datepicker", className)}
+          aria-describedby={cn(textId, describedBy)} // a label names the button in place of its text, so the day is said after it
+          {...trigger}
+        >
+          <span id={textId}>{text}</span>
+          <CalendarIcon tint={false} aria-hidden />
+        </button>
+      </PopoverPrimitive.Trigger>
+      {name && <input type="hidden" name={name} disabled={disabled} value={!from ? "" : !range ? iso(from) : range.to ? `${iso(from)}/${iso(range.to)}` : ""} />}
+      <PortalTheme>{(theme) => (
+        <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Content
+            {...theme}
+            data-slot="date-picker-content"
+            aria-label={trigger["aria-label"] ?? placeholder}
+            align="start"
+            sideOffset={6}
+            collisionPadding={8}
+            className="gz-datepicker__board"
+            onOpenAutoFocus={(e) => {
+              e.preventDefault();
+              (e.currentTarget as HTMLElement).querySelector<HTMLElement>('.gz-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
+            }}
+          >
+            <Calendar {...calendar} />
+          </PopoverPrimitive.Content>
+        </PopoverPrimitive.Portal>
+      )}</PortalTheme>
+    </PopoverPrimitive.Root>
+  );
+}
+
+export { DatePicker };
 ```
 
 ## Select
@@ -11438,6 +12600,119 @@ export {
 };
 ```
 
+## Context Menu
+
+The actions of a thing, at the pointer. Opens with a right click, a long press, or the menu key.
+
+Docs: https://www.goozz.io/docs/components/context-menu/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/context-menu`
+
+### Usage
+
+```tsx
+import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"
+
+<ContextMenu>
+  <ContextMenuTrigger>Plot 7</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem onSelect={water}>Water</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| ContextMenuItem · variant | `"default" \| "destructive"` | `"default"` | Red ink for an act that removes something. |
+| ContextMenuItem · onSelect | `(event: Event) => void` | – | Called on a click or Enter. Prevent it to keep the menu open. |
+| ContextMenuCheckboxItem | `checked, onCheckedChange` | – | An item that is on or off. |
+| ContextMenuLabel / Separator / Shortcut | `` | – | A heading, a rule, and the keys at the right end. |
+
+Nobody sees that it is there. Offer the same actions in a visible place, such as a Dropdown Menu.
+
+Give the trigger tabIndex={0} if it takes no focus by itself, so the menu key reaches it.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuTrigger } from "@/components/ui/context-menu";
+
+export default function ContextMenuDemo() {
+  const [fence, setFence] = useState(true);
+  const [last, setLast] = useState("Right click the plot, or press and hold it.");
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        <div tabIndex={0} className="gz-empty-state w-full max-w-sm select-none" style={{ minHeight: 160, alignContent: "center" }}>
+          <strong>Plot 7, rice</strong>
+          <span className="gz-hint" role="status">{last}</span>
+        </div>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem onSelect={() => setLast("Watered just now.")}>Water <ContextMenuShortcut>W</ContextMenuShortcut></ContextMenuItem>
+        <ContextMenuItem onSelect={() => setLast("Copied to plot 8.")}>Copy to the next plot</ContextMenuItem>
+        <ContextMenuItem disabled>Harvest (2 days left)</ContextMenuItem>
+        <ContextMenuCheckboxItem checked={fence} onCheckedChange={setFence}>Show the fence</ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuItem variant="destructive" onSelect={() => setLast("Cleared.")}>Clear the plot</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+```
+
+### Source (components/ui/context-menu.tsx)
+
+```tsx
+import { PortalTheme } from "./portal-theme";
+import * as React from "react";
+import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { CheckGlyph } from "./glyphs";
+
+/** The actions of a thing, at the pointer: right click, long press, or the menu key. Offer them somewhere visible too. */
+function ContextMenu(props: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
+  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
+}
+function ContextMenuTrigger(props: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
+  return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />;
+}
+function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+  return (
+    <PortalTheme>{(theme) => (
+      <ContextMenuPrimitive.Portal>
+        <ContextMenuPrimitive.Content collisionPadding={8} {...theme} data-slot="context-menu-content" className={cn("gz-menu gz-menu--context", className)} {...props} />
+      </ContextMenuPrimitive.Portal>
+    )}</PortalTheme>
+  );
+}
+function ContextMenuItem({ className, variant = "default", ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Item> & { variant?: "default" | "destructive" }) {
+  return <ContextMenuPrimitive.Item data-slot="context-menu-item" className={cn("gz-menu__item", variant === "destructive" && "gz-menu__item--danger", className)} {...props} />;
+}
+function ContextMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>) {
+  return (
+    <ContextMenuPrimitive.CheckboxItem data-slot="context-menu-checkbox-item" className={cn("gz-menu__item", className)} {...props}>
+      <span className="gz-menu__indicator"><ContextMenuPrimitive.ItemIndicator><CheckGlyph /></ContextMenuPrimitive.ItemIndicator></span>
+      {children}
+    </ContextMenuPrimitive.CheckboxItem>
+  );
+}
+function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {
+  return <ContextMenuPrimitive.Label data-slot="context-menu-label" className={cn("gz-menu__label", className)} {...props} />;
+}
+function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
+  return <ContextMenuPrimitive.Separator data-slot="context-menu-separator" className={cn("gz-menu__separator", className)} {...props} />;
+}
+function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+  return <span data-slot="context-menu-shortcut" className={cn("gz-menu__shortcut", className)} {...props} />;
+}
+
+export { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut };
+```
+
 ## Popover
 
 A small board that pops out of its trigger.
@@ -11520,6 +12795,89 @@ function PopoverContent({ className, align = "center", sideOffset = 8, children,
 }
 
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
+```
+
+## Hover Card
+
+A preview of what a link leads to, on hover or keyboard focus.
+
+Docs: https://www.goozz.io/docs/components/hover-card/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/hover-card`
+
+### Usage
+
+```tsx
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card"
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| HoverCardTrigger · href | `string` | – | The trigger is a link. Use asChild for your router's. |
+| openDelay / closeDelay | `number` | `300 / 150` | Milliseconds before it opens and closes. |
+| HoverCardContent · side / align | `"top" \| "right" \| "bottom" \| "left" / "start" \| "center" \| "end"` | – | Where it stands. |
+
+A phone has no hover, so the card holds nothing that is not on the page behind the link. For content people need, use Popover; for the name of an icon, Tooltip.
+
+### Example
+
+```tsx
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+
+export default function HoverCardDemo() {
+  return (
+    <p className="m-0 max-w-sm">
+      The rice in this order was grown by{" "}
+      <HoverCard>
+        <HoverCardTrigger href="#mai" className="whitespace-nowrap underline underline-offset-4">Mai of Cloudvale</HoverCardTrigger>
+        <HoverCardContent>
+          <div className="flex gap-3">
+            <Avatar><AvatarFallback>M</AvatarFallback></Avatar>
+            <div className="grid gap-1">
+              <strong>Mai</strong>
+              <span className="gz-hint">Grows rice and luffa on 12 plots by the river. Farmer since spring 2024.</span>
+            </div>
+          </div>
+        </HoverCardContent>
+      </HoverCard>
+      .
+    </p>
+  );
+}
+```
+
+### Source (components/ui/hover-card.tsx)
+
+```tsx
+import { PortalTheme } from "./portal-theme";
+import * as React from "react";
+import { HoverCard as HoverCardPrimitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+
+/** A preview of what a link leads to. A phone has no hover: keep nothing here that is not behind the link too. */
+function HoverCard({ openDelay = 300, closeDelay = 150, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
+  return <HoverCardPrimitive.Root data-slot="hover-card" openDelay={openDelay} closeDelay={closeDelay} {...props} />;
+}
+function HoverCardTrigger(props: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {
+  return <HoverCardPrimitive.Trigger data-slot="hover-card-trigger" {...props} />;
+}
+function HoverCardContent({ className, align = "center", sideOffset = 8, children, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
+  return (
+    <PortalTheme>{(theme) => (
+      <HoverCardPrimitive.Portal>
+        <HoverCardPrimitive.Content {...theme} data-slot="hover-card-content" align={align} sideOffset={sideOffset} className={cn("gz-popover gz-hover-card", className)} {...props}>
+          {children}
+          <HoverCardPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
+        </HoverCardPrimitive.Content>
+      </HoverCardPrimitive.Portal>
+    )}</PortalTheme>
+  );
+}
+
+export { HoverCard, HoverCardTrigger, HoverCardContent };
 ```
 
 ## Accordion
@@ -11792,8 +13150,19 @@ function Toggle({ className, pending = false, error = false, sound = true, disab
 function ToggleGroup({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Root>) {
   return <ToggleGroupPrimitive.Root data-slot="toggle-group" className={cn("gz-toggle-group", className)} {...props} />;
 }
-function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
-  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn("gz-toggle", className)} {...props} />;
+function ToggleGroupItem({ className, sound = true, onClick, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> & Pick<ToggleProps, "sound">) {
+  const sfx = useOptionalGoozzSound();
+  return (
+    <ToggleGroupPrimitive.Item
+      data-slot="toggle-group-item"
+      className={cn("gz-toggle", className)}
+      onClick={(e) => {
+        if (sound) sfx?.play("press", e.currentTarget);
+        onClick?.(e);
+      }}
+      {...props}
+    />
+  );
 }
 
 export { Toggle, ToggleGroup, ToggleGroupItem };
@@ -11940,6 +13309,7 @@ import { Pagination, PaginationContent, PaginationItem, PaginationLink, Paginati
 | aria-label | `string` | – | Distinguish multiple navigation regions. |
 | PaginationLink.href | `string` | – | Link to a page that works without client navigation. |
 | PaginationLink.isActive | `boolean` | – | Identify the current page. |
+| PaginationLink.asChild | `boolean` | – | Use your router's link in place of the anchor. Previous and Next take it too, and their children replace the word. |
 
 ### Example
 
@@ -11977,6 +13347,7 @@ export default function PaginationDemo() {
 
 ```tsx
 import * as React from "react";
+import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./button";
 import { ChevronGlyph, DotsGlyph } from "./glyphs";
@@ -11991,11 +13362,12 @@ function PaginationItem(props: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
-type PaginationLinkProps = { isActive?: boolean } & React.ComponentProps<"a">;
+type PaginationLinkProps = { isActive?: boolean; /** Put your router's link inside: `<PaginationLink asChild><Link to="?page=2">2</Link></PaginationLink>`. */ asChild?: boolean } & React.ComponentProps<"a">;
 
-function PaginationLink({ className, isActive, ...props }: PaginationLinkProps) {
+function PaginationLink({ className, isActive, asChild, ...props }: PaginationLinkProps) {
+  const Comp = asChild ? Slot.Root : "a";
   return (
-    <a
+    <Comp
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}
@@ -12004,18 +13376,22 @@ function PaginationLink({ className, isActive, ...props }: PaginationLinkProps) 
     />
   );
 }
-function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
+/** The text beside the arrow. On a phone only the arrow stays, so name the link with aria-label when you translate it. */
+const word = (children: React.ReactNode, asChild?: boolean) =>
+  asChild ? <Slot.Slottable>{children}</Slot.Slottable> : <span className="hidden sm:inline">{children}</span>;
+
+function PaginationPrevious({ className, children = "Previous", ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink aria-label="Previous page" className={cn("w-auto gap-1 px-3", className)} {...props}>
       <ChevronGlyph style={{ rotate: "180deg" }} />
-      <span className="hidden sm:inline">Previous</span>
+      {word(children, props.asChild)}
     </PaginationLink>
   );
 }
-function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
+function PaginationNext({ className, children = "Next", ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink aria-label="Next page" className={cn("w-auto gap-1 px-3", className)} {...props}>
-      <span className="hidden sm:inline">Next</span>
+      {word(children, props.asChild)}
       <ChevronGlyph />
     </PaginationLink>
   );
@@ -32292,14 +33668,14 @@ function FieldRows({ name, code, invalid, disabled, onName, onCode }: { name: st
   const left = (text: string) => -WIDTH / 2 + (measure(text, "small").width * 0.00375) / 2;
   return (
     <>
-      <SpatialText variant="small" tone="muted" position={[left("Village name"), 0.508, 0.02]}>
+      <SpatialText variant="small" tone="muted" position={[left("Village name"), 0.538, 0.02]}>
         Village name
       </SpatialText>
-      <SpatialInput id="demo-input-name" label="Village name" placeholder="Name your village…" value={name} onValueChange={onName} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.35, 0.02]} />
-      <SpatialText variant="small" tone="muted" position={[left("Invite code"), 0.208, 0.02]}>
+      <SpatialInput id="demo-input-name" label="Village name" placeholder="Name your village…" value={name} onValueChange={onName} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.38, 0.02]} />
+      <SpatialText variant="small" tone="muted" position={[left("Invite code"), 0.178, 0.02]}>
         Invite code
       </SpatialText>
-      <SpatialInput id="demo-input-code" label="Invite code" placeholder="Code" masked value={code} onValueChange={onCode} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.05, 0.02]} />
+      <SpatialInput id="demo-input-code" label="Invite code" placeholder="Code" masked value={code} onValueChange={onCode} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.02, 0.02]} />
     </>
   );
 }
@@ -33646,6 +35022,824 @@ function SelectGroupNode({ id, label }: { id: string; label: string }) {
 }
 
 export { SpatialSelect, SpatialSelectItem };
+```
+
+## Spatial Form Field
+
+3D twin of Field: a label, one spatial control, a hint and an error stacked 8px apart. The control takes the field's width and state, and a screen reader hears label, hint and error. It is `SpatialFormField`; `SpatialField` is the well you write in.
+
+Docs: https://www.goozz.io/docs/components/spatial-form-field/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-form-field`
+
+### Usage
+
+```tsx
+import { SpatialFormField, SpatialInput } from "@goozz-ui/ui/spatial"
+
+<SpatialFormField label="Village name" description="Up to 12 letters." required error={error}>
+  <SpatialInput value={name} onValueChange={setName} />
+</SpatialFormField>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The label over the control (.gz-label), and the control's accessible name when it has none of its own. A press on it focuses the control. |
+| description | `string` | – | The hint under the control, size-sm in --gz-text-muted, read with it (aria-describedby). |
+| error | `string` | – | The message, size-sm in --gz-danger-ink, rising in with gz-rise. It is a role="alert" node, and marks the field invalid by itself. |
+| required / invalid / disabled | `boolean` | `false / from error / false` | Handed to the control. `required` also adds the mark to the label. |
+| children | `ReactElement` | `required` | The one control: SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. The field gives it its id, place, width and state. |
+| width | `number` | `1.44` | Width in metres when `box` does not place it. The height is what the field holds, centred on `position`. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+Unlike the 2D Field, it is one component with props, not Field, FieldLabel, FieldControl, FieldDescription and FieldError: a 3D scene has no flow to lay parts out in.
+
+SpatialSelect takes the description and `disabled`; it draws no invalid or required state of its own.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialFormField, SpatialInput, SpatialNumberField } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialFormFieldDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [name, setName] = React.useState("Cloudvale");
+  const [plots, setPlots] = React.useState<number | null>(14);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`Village: "${name}" · Plots: ${plots ?? "none"}`}
+      camera={{ position: [0.14, 0.33, 1.5], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFormField label="Village name" description="Up to 12 letters, on the sign at the gate." error={name.trim() ? undefined : "The village needs a name."} required disabled={disabled} position={[0, 0.46, 0.03]}>
+        <SpatialInput id="demo-form-name" label="Village name" value={name} onValueChange={setName} maxLength={12} />
+      </SpatialFormField>
+      <SpatialFormField label="Plots" error={(plots ?? 0) > 12 ? "Your land holds 12 plots." : undefined} disabled={disabled} position={[0, -0.02, 0.03]}>
+        <SpatialNumberField id="demo-form-plots" label="Plots" value={plots} onValueChange={setPlots} min={1} max={40} />
+      </SpatialFormField>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-form-field.tsx)
+
+```tsx
+// The kit's field (.gz-field in components.css, drawn in 2D by src/components/ui/field.tsx): a label, one control,
+// a hint and a message, wired to each other on the DOM mirror. It is not SpatialField, which is the well you write
+// in (../field) and kept that name first.
+import * as React from "react";
+import { FIELD } from "../field";
+import { FORM_FIELD_ERROR_ANIMATION, formFieldRows } from "../form-field-state";
+import { SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialNote } from "../input";
+import { mirrorNoteDom } from "../mirror-state";
+import { SpatialPoseGroup } from "../pose-group";
+import { useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialText, useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { useKitAnimation, useSpatialPose } from "../use-motion";
+import { SpatialTextarea } from "./spatial-textarea";
+
+export type SpatialFormFieldProps = {
+  /** The id of the control; the hint and the message take theirs from it. Automatic when omitted. */
+  id?: string;
+  /** The label over the control, and its accessible name when it has none of its own. */
+  label: string;
+  /** The hint under the control (.gz-field__hint). */
+  description?: string;
+  /** The message under an invalid control (.gz-field__error). A message marks the field invalid by itself. */
+  error?: string;
+  invalid?: boolean;
+  disabled?: boolean;
+  /** Adds the mark to the label and aria-required to the control. */
+  required?: boolean;
+  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. It is given its place and its width. */
+  children: React.ReactElement<any>;
+  material?: GoozzSpatialMaterial;
+  /** Where the field stands on a board, in design px. Its height is what it holds. */
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Width in metres when `box` does not place it. Default: 384px (max-w-sm). */
+  width?: number;
+};
+
+/** One line of the mirror under the control: the hint as text, the message as an alert. */
+function Note({ id, role, text }: { id: string; role: "text" | "alert"; text: string }) {
+  useSpatialNote(id, role, text);
+  return null;
+}
+
+/**
+ * A labelled control in 3D, centred on its position: label, control, hint, message, --gz-space-2 apart. A press
+ * on the label puts the focus on the control, and a screen reader hears the label, the hint and the message.
+ */
+function SpatialFormField({ id, label, description, error, invalid, disabled, required, children, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width }: SpatialFormFieldProps) {
+  const auto = React.useId();
+  const controlId = id ?? children.props.id ?? `spatial-form-field-${auto}`;
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
+  const spatial = useOptionalSpatialContext();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const rise = useSpatialPose(useKitAnimation(FORM_FIELD_ERROR_ANIMATION), error, Boolean(error));
+
+  const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(FIELD.width)) / px(1);
+  const tall = children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
+  const star = required ? measure("*", "small").width : 0;
+  const name = measure(label, "small", wide - (star ? star + tokens.space["1"] : 0));
+  const hint = description ? measure(description, "small", wide).height : 0;
+  const message = error ? measure(error, "small", wide).height : 0;
+  const { tops, height } = formFieldRows([name.height, tall, hint, message], tokens.space["2"]);
+  // The centre of a row, in metres from the centre of the field.
+  const at = (row: number, size: number) => (height / 2 - tops[row] - size / 2) * px(1);
+  // A piece `across` design px wide that starts `from` the left edge, as a position of its centre.
+  const across = (from: number, across: number) => (from + across / 2 - wide / 2) * px(1);
+  const described = [description && mirrorNoteDom(`${controlId}-hint`), error && mirrorNoteDom(`${controlId}-error`)].filter(Boolean).join(" ") || undefined;
+
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale}>
+      <group
+        onClick={(event) => {
+          event.stopPropagation();
+          spatial?.focusMirror(controlId);
+        }}
+      >
+        <SpatialText variant="small" material={material} maxWidth={name.width} position={[across(0, name.width), at(0, name.height), 0]}>
+          {label}
+        </SpatialText>
+      </group>
+      {required && (
+        // .gz-field__required: --gz-danger-ink, its --gz-space-2 gap to the label taken back to --gz-space-1.
+        <SpatialText variant="small" tone="danger" material={material} position={[across(name.width + tokens.space["1"], star), at(0, name.height), 0]}>
+          *
+        </SpatialText>
+      )}
+      <SpatialTriggerDescribedContext.Provider value={described}>
+        {React.cloneElement(children, {
+          id: controlId,
+          label: children.props.label ?? label,
+          width: wide * px(1),
+          height: tall * px(1),
+          position: [0, at(1, tall), 0],
+          box: undefined,
+          material: children.props.material ?? material,
+          invalid: children.props.invalid ?? invalid ?? Boolean(error),
+          required: children.props.required ?? required,
+          disabled: disabled || children.props.disabled,
+        })}
+      </SpatialTriggerDescribedContext.Provider>
+      {description && (
+        <>
+          <Note id={`${controlId}-hint`} role="text" text={description} />
+          <SpatialText variant="small" tone="muted" material={material} maxWidth={wide} position={[across(0, measure(description, "small", wide).width), at(2, hint), 0]}>
+            {description}
+          </SpatialText>
+        </>
+      )}
+      {error && (
+        <>
+          <Note id={`${controlId}-error`} role="alert" text={error} />
+          <SpatialPoseGroup pose={rise}>
+            <SpatialText variant="small" tone="danger" material={material} maxWidth={wide} position={[across(0, measure(error, "small", wide).width), at(3, message), 0]}>
+              {error}
+            </SpatialText>
+          </SpatialPoseGroup>
+        </>
+      )}
+    </group>
+  );
+}
+
+export { SpatialFormField };
+```
+
+## Spatial Number Field
+
+3D twin of NumberField: two outline icon buttons round a centred field. Hold a button to keep going; type a comma or a point; arrows and Page Up and Down step. The value stays in its range and is null while empty.
+
+Docs: https://www.goozz.io/docs/components/spatial-number-field/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-number-field`
+
+### Usage
+
+```tsx
+import { SpatialNumberField } from "@goozz-ui/ui/spatial"
+
+<SpatialNumberField label="Sacks of rice" value={sacks} onValueChange={setSacks} min={0} max={99} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the field. Put it in a SpatialFormField to show it. |
+| value / defaultValue | `number \| null` | `null` | The number, or null while the field is empty. |
+| onValueChange | `(value: number \| null) => void` | – | Called by a step at once, and by typing on Enter or when the field is left. |
+| min / max / step | `number` | `- / - / 1` | The range and the size of one step. Page Up and Down take ten. |
+| labels | `{ decrease, increase }` | `Decrease / Increase` | Button names. |
+| disabled / readOnly / invalid / required / placeholder | `` | – | As on the 2D one. |
+| width / height | `number` | `1.44 / 0.18` | Size in metres when `box` does not place it. The buttons are as wide as the field is tall. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The DOM field in the mirror is a role="spinbutton" with its value and range; the two buttons are out of the tab order, as in 2D.
+
+The digits are not tabular figures: the text is painted on a canvas. The field has no onBlur, onKeyDown or name prop.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialFormField, SpatialNumberField } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialNumberFieldDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [sacks, setSacks] = React.useState<number | null>(3);
+  const [water, setWater] = React.useState<number | null>(1.5);
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`Sacks: ${sacks ?? "empty"} · Water: ${water ?? "empty"} l`}
+      camera={{ position: [0.14, 0.36, 1.4], fov: 38 }}
+      target={[0, 0.25, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFormField label="Sacks of rice" description={sacks ? `${sacks * 40} coins at the market.` : "Nothing to sell yet."} disabled={disabled} position={[0, 0.43, 0.03]}>
+        <SpatialNumberField id="demo-number-sacks" label="Sacks of rice" value={sacks} onValueChange={setSacks} min={0} max={99} />
+      </SpatialFormField>
+      <SpatialFormField label="Water, litres" disabled={disabled} position={[0, 0.05, 0.03]}>
+        <SpatialNumberField id="demo-number-water" label="Water, litres" value={water} onValueChange={setWater} min={0} max={10} step={0.25} />
+      </SpatialFormField>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-number-field.tsx)
+
+```tsx
+// The kit's number field (.gz-number in components.css, drawn in 2D by src/components/ui/number-field.tsx): a
+// .gz-input with its number centred, between two outline icon buttons. A button steps once when pressed and keeps
+// going while held; typing is taken on Enter or when the field is left.
+import * as React from "react";
+import { Minus, Plus } from "@goozz-ui/icons";
+import { BUTTON } from "../button-state";
+import { FIELD, SpatialField } from "../field";
+import { SpatialIcon } from "../icon";
+import { useSpatialControl } from "../input";
+import { clampNumber, NUMBER_FIELD, numberKeyStep, readNumber, stepNumber } from "../number-field-state";
+import { useSpatialValue } from "../state";
+import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+
+export type SpatialNumberFieldLabels = { decrease: string; increase: string };
+
+export type SpatialNumberFieldProps = {
+  id?: string;
+  /** The accessible name of the field. */
+  label: string;
+  /** The number, or null while the field is empty. */
+  value?: number | null;
+  defaultValue?: number | null;
+  /** Called by a step at once, and by typing on Enter or when the field is left. */
+  onValueChange?: (value: number | null) => void;
+  min?: number;
+  max?: number;
+  /** Size of one step. Default 1. Page Up and Page Down take ten. */
+  step?: number;
+  /** Button names (localisation). */
+  labels?: Partial<SpatialNumberFieldLabels>;
+  placeholder?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  required?: boolean;
+  material?: GoozzSpatialMaterial;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Width in metres when `box` does not place it. Default: 384px (max-w-sm). */
+  width?: number;
+  /** Height in metres. Default: --gz-size-control-md, which is the buttons' size too. */
+  height?: number;
+};
+
+/** One of the two buttons (.gz-button--outline.gz-button--icon): a step when let go, or one after another while held. */
+function Step({ id, label, side, up, disabled, position, material, run }: { id: string; label: string; side: number; up: boolean; disabled: boolean; position: [number, number, number]; material?: GoozzSpatialMaterial; run: () => boolean }) {
+  const { tokens } = useGoozzSpatialTheme(material);
+  const held = React.useRef(false);
+  const latest = React.useRef(run);
+  latest.current = run;
+  const { state, pointerHandlers } = useSpatialControl({
+    id,
+    label,
+    disabled,
+    skipTab: true,
+    // The release that ends a hold does not step again.
+    onPress: () => {
+      if (!held.current) latest.current();
+      held.current = false;
+    },
+  });
+  const down = state.phase === "pressed" && !disabled;
+  React.useEffect(() => {
+    if (!down) return;
+    held.current = false;
+    let timer = window.setTimeout(function again() {
+      held.current = latest.current();
+      if (held.current) timer = window.setTimeout(again, NUMBER_FIELD.holdEveryMs);
+    }, NUMBER_FIELD.holdDelayMs);
+    return () => window.clearTimeout(timer);
+  }, [down]);
+
+  return (
+    <SpatialSurface
+      size={[side, side]}
+      tone="surface"
+      finish="button"
+      state={disabled ? "disabled" : state.phase === "pressed" ? "pressed" : state.phase === "hovered" ? "hover" : "rest"}
+      material={material}
+      animate
+      glint={{ ...BUTTON.glint, left: NUMBER_FIELD.glintLeft }}
+      focus={state.focused && !disabled}
+      handlers={pointerHandlers}
+      hitPadding={tokens.space["1"]}
+      position={position}
+      name={id}
+    >
+      {/* .gz-button svg: 1.15em of the md button's type. */}
+      <SpatialIcon icon={up ? <Plus tint={false} /> : <Minus tint={false} />} size={NUMBER_FIELD.iconEm * tokens.font.sizeMd} material={material} />
+    </SpatialSurface>
+  );
+}
+
+/**
+ * 3D number field: a minus and a plus beside a number you can type. Hold a button to keep going, use the arrows and
+ * Page Up and Down, write a comma or a point. The value is held in its range, and is null while the field is empty.
+ */
+function SpatialNumberField({ id, label, value: valueProp, defaultValue = null, onValueChange, min, max, step = 1, labels, placeholder, disabled = false, readOnly = false, invalid, required, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width, height }: SpatialNumberFieldProps) {
+  const auto = React.useId();
+  const controlId = id ?? `spatial-number-${auto}`;
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const [value, setValue] = useSpatialValue<number | null>(valueProp, defaultValue, onValueChange);
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const current = React.useRef(value);
+  current.current = value;
+
+  const commit = (next: number | null) => {
+    setDraft(null);
+    if (next === current.current) return false;
+    current.current = next;
+    setValue(next);
+    return true;
+  };
+  /** The number in the box now: what is being typed when it reads as one, the value otherwise. */
+  const typed = () => {
+    const read = draft === null ? undefined : readNumber(draft);
+    return read === undefined ? current.current : read;
+  };
+  const settle = () => {
+    if (draft === null) return;
+    const next = typed();
+    commit(next === null ? null : clampNumber(next, min, max));
+  };
+  const off = disabled || readOnly;
+  const move = (by: number) => !off && commit(stepNumber(typed(), by, min, max));
+
+  const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(tokens.size[FIELD.height])];
+  const side = size[1];
+  const room = Math.max(0, size[0] - 2 * side - 2 * px(tokens.space["2"]));
+  const edge = size[0] / 2 - side / 2;
+  const labelOf = { decrease: "Decrease", increase: "Increase", ...labels };
+
+  return (
+    <group position={placed.at} rotation={rotation} scale={scale}>
+      <Step id={`${controlId}-decrease`} label={labelOf.decrease} side={side} up={false} position={[-edge, 0, 0]} material={material} run={() => move(-step)} disabled={off || (value !== null && min !== undefined && value <= min)} />
+      <SpatialField
+        id={controlId}
+        label={label}
+        value={draft ?? (value === null ? "" : String(value))}
+        onValueChange={setDraft}
+        placeholder={placeholder}
+        disabled={disabled}
+        readOnly={readOnly}
+        invalid={invalid}
+        required={required}
+        material={material}
+        width={room}
+        height={size[1]}
+        align="center"
+        paddingX={tokens.space["2"]}
+        dom={{
+          role: "spinbutton",
+          "aria-valuenow": value ?? undefined,
+          "aria-valuemin": min,
+          "aria-valuemax": max,
+          inputMode: Number.isInteger(step) && (min ?? -1) >= 0 ? "numeric" : "decimal",
+          onBlur: settle,
+          onKeyDown: (event) => {
+            if (event.nativeEvent.isComposing || readOnly) return;
+            if (event.key === "Enter") return settle();
+            const by = numberKeyStep(event.key, step);
+            if (by === undefined) return;
+            event.preventDefault();
+            move(by);
+          },
+        }}
+      />
+      <Step id={`${controlId}-increase`} label={labelOf.increase} side={side} up position={[edge, 0, 0]} material={material} run={() => move(step)} disabled={off || (value !== null && max !== undefined && value >= max)} />
+    </group>
+  );
+}
+
+export { SpatialNumberField };
+```
+
+## Spatial Combobox
+
+3D twin of Combobox: a field that filters its own list, with keywords, groups, disabled options and an empty line. Accents never hide a match, only an option can be chosen, and emptying the text clears the value.
+
+Docs: https://www.goozz.io/docs/components/spatial-combobox/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-combobox`
+
+### Usage
+
+```tsx
+import { SpatialCombobox } from "@goozz-ui/ui/spatial"
+
+<SpatialCombobox label="Crop to plant" options={[{ value: "rice", label: "Rice", group: "Fields" }]} value={crop} onValueChange={setCrop} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | `string` | `required` | The accessible name of the field and of its list. |
+| options | `SpatialComboboxOption[]` | `required` | { value, label, keywords?, group?, disabled? }. Keep a group's options next to each other. |
+| value / defaultValue | `string \| null` | `null` | The value of the chosen option. |
+| onValueChange | `(value: string \| null) => void` | – | Called when an option is chosen, or with null when the text is emptied and the field left. |
+| labels | `{ toggle, empty }` | `Show options / No matches` | Built-in strings. |
+| placeholder / disabled / readOnly / invalid / required | `` | – | As on the 2D one. |
+| width / height | `number` | `1.44 / 0.18` | Size in metres when `box` does not place it. The list is as wide, at least 180px, and at most 320px tall. |
+| box / lift / position / rotation / scale | `` | – | As on every Spatial control. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic or Liquid Glass. |
+
+The list is the menu's board (SpatialLayer, role listbox) with the menu's own rows. The field keeps the focus and names the lit option in aria-activedescendant.
+
+A text too long for the field scrolls where the 2D one ends in an ellipsis. There is no name prop: a scene has no HTML form to send.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialCombobox, SpatialFormField, type SpatialComboboxOption } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+const crops: SpatialComboboxOption[] = [
+  { value: "rice", label: "Rice", group: "Fields" },
+  { value: "corn", label: "Corn", keywords: ["maize"], group: "Fields" },
+  { value: "wheat", label: "Wheat", group: "Fields" },
+  { value: "chilli", label: "Jalapeño", group: "Garden" },
+  { value: "pumpkin", label: "Pumpkin", group: "Garden" },
+  { value: "melon", label: "Melon (winter)", group: "Garden", disabled: true },
+];
+
+export default function SpatialComboboxDemo() {
+  const [disabled, setDisabled] = React.useState(false);
+  const [crop, setCrop] = React.useState<string | null>("rice");
+  return (
+    <SpatialDemoFrame
+      toggles={[{ id: "disabled", label: "Disabled", checked: disabled, onChange: setDisabled }]}
+      status={`Crop: ${crop ?? "none"}`}
+      camera={{ position: [0.16, 0.24, 2.3], fov: 38 }}
+      target={[0, 0.22, 0]}
+      orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialFormField label="Crop to plant" description="Try “maize”, or “jalapeno” without its accent." disabled={disabled} position={[0, 0.54, 0.03]}>
+        <SpatialCombobox id="demo-combobox" label="Crop to plant" options={crops} value={crop} onValueChange={setCrop} placeholder="Type a crop" />
+      </SpatialFormField>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-combobox.tsx)
+
+```tsx
+// The kit's combobox (.gz-combobox and .gz-menu--combobox, drawn in 2D by src/components/ui/combobox.tsx): a
+// .gz-input you filter a list with, and only an option of the list can be chosen. The field keeps the focus while
+// the list is open; the list is the menu's board on the floating layer, its rows the menu's own.
+import * as React from "react";
+import * as THREE from "three";
+import { useFrame } from "@react-three/fiber";
+import { COMBOBOX, comboboxNext, comboboxRows, comboboxSearch, type SpatialComboboxOption } from "../combobox-state";
+import { FIELD, SpatialField } from "../field";
+import { SpatialGlyph } from "../glyph";
+import { useOptionalSpatialContext, useSpatialControl } from "../input";
+import { SpatialLayer } from "../layer";
+import { layoutList, listRowPlace } from "../list-state";
+import { MENU } from "../menu-state";
+import { mirrorLayerDom } from "../mirror-state";
+import { SpatialViewportContext } from "../scroller";
+import { useSpatialValue } from "../state";
+import { SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
+import { useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { SPATIAL_REST, type SpatialPose } from "../material";
+import { useSpatialTween } from "../use-motion";
+import { SpatialMenuBoard, SpatialMenuCheckboxItem, SpatialMenuEmpty, SpatialMenuHeldContext, SpatialMenuLabel } from "./spatial-dropdown-menu";
+
+/** The toggle stands this far in front of the field, in design px, so a press at the right end is its own. */
+const TOGGLE_LIFT = 6;
+
+export type SpatialComboboxLabels = { toggle: string; empty: string };
+
+export type SpatialComboboxProps = {
+  id?: string;
+  /** The accessible name of the field and of its list. */
+  label: string;
+  options: readonly SpatialComboboxOption[];
+  /** The value of the chosen option, or null. */
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<SpatialComboboxLabels>;
+  placeholder?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  required?: boolean;
+  material?: GoozzSpatialMaterial;
+  box?: SpatialBox;
+  lift?: number;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: number;
+  /** Width in metres when `box` does not place it. Default: 384px (max-w-sm). */
+  width?: number;
+  height?: number;
+};
+
+/** The chevron on the field's face (.gz-combobox__toggle svg): down, up while the list is open, small while pressed. */
+function Chevron({ open, pressed, disabled, at, material }: { open: boolean; pressed: boolean; disabled: boolean; at: { x: number; y: number }; material?: GoozzSpatialMaterial }) {
+  const { tokens } = useGoozzSpatialTheme(material);
+  const turn = useSpatialTween(open ? -COMBOBOX.turn : COMBOBOX.turn, tokens.motion.base, tokens.motion.easeBounce);
+  const pose = React.useRef<SpatialPose>({ ...SPATIAL_REST, turn: turn.current });
+  const scale = pressed ? COMBOBOX.pressed : 1;
+  useFrame(() => {
+    pose.current = { ...SPATIAL_REST, turn: turn.current, scaleX: scale, scaleY: scale };
+  });
+  return <SpatialGlyph glyph="chevron" size={COMBOBOX.chevron} tone={disabled ? "muted" : "auto"} at={at} lift={3} pose={pose} material={material} />;
+}
+
+/** The toggle's room at the field's right end: no face of its own, only what a press lands on and its node on the mirror. */
+function Toggle({ id, label, open, disabled, height, position, material, onPress, onPressed }: { id: string; label: string; open: boolean; disabled: boolean; height: number; position: [number, number, number]; material?: GoozzSpatialMaterial; onPress: () => void; onPressed: (pressed: boolean) => void }) {
+  const { px } = useGoozzSpatialTheme(material);
+  const { state, pointerHandlers } = useSpatialControl({ id, label, disabled, skipTab: true, expanded: open, onPress });
+  const pressed = state.phase === "pressed";
+  React.useEffect(() => onPressed(pressed), [pressed, onPressed]);
+  return (
+    <SpatialSurface
+      size={[px(COMBOBOX.toggle), height]}
+      position={position}
+      tone="surface"
+      finish="none"
+      relief="flat"
+      depth={0}
+      border={0}
+      band={0}
+      opacity={0}
+      animate={false}
+      hitPadding={0}
+      handlers={{
+        ...pointerHandlers,
+        // The text field keeps the focus, as the 2D toggle's mousedown is prevented.
+        onPointerDown: (event) => {
+          (event.nativeEvent as Event | undefined)?.preventDefault();
+          pointerHandlers.onPointerDown(event);
+        },
+      }}
+      name={id}
+    />
+  );
+}
+
+/** Brings the lit row into the board's window, as the 2D list scrolls its active option into view. */
+function IntoView({ from, to }: { from: number; to: number }) {
+  const show = React.useContext(SpatialViewportContext)?.show;
+  React.useEffect(() => {
+    show?.(from, to);
+  }, [show, from, to]);
+  return null;
+}
+
+/**
+ * 3D combobox: a select you can type in. The text finds an option with or without its accents, by its label or its
+ * keywords; arrows and Enter choose, Escape or a press outside closes, and only an option can be chosen.
+ */
+function SpatialCombobox({ id, label, options, value: valueProp, defaultValue = null, onValueChange, labels, placeholder, disabled = false, readOnly = false, invalid, required, material, box, lift = 0, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, width, height }: SpatialComboboxProps) {
+  const auto = React.useId();
+  const controlId = id ?? `spatial-combobox-${auto}`;
+  const listId = `${controlId}-list`;
+  const { tokens, px } = useGoozzSpatialTheme(material);
+  const spatial = useOptionalSpatialContext();
+  const measure = useSpatialMeasure();
+  const placed = useSpatialPlacement(box, lift, position, px(1));
+  const anchor = React.useRef<THREE.Group>(null);
+  const [value, setValue] = useSpatialValue<string | null>(valueProp, defaultValue, onValueChange);
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState<string | null>(null);
+  const [cursor, setCursor] = React.useState(-1);
+  const [pressed, setPressed] = React.useState(false);
+  const text = { toggle: "Show options", empty: "No matches", ...labels };
+
+  const chosen = options.find((option) => option.value === value);
+  const shown = query ?? chosen?.label ?? "";
+  const matches = query === null ? [...options] : comboboxSearch(options, query);
+  const active = open && matches[cursor] && !matches[cursor].disabled ? cursor : -1;
+  const rows = comboboxRows(matches);
+  const rowId = (option: SpatialComboboxOption) => `${controlId}-option-${option.value}`;
+  const held = (id: string) => {
+    const row = rows.find((row) => !("group" in row) && rowId(row.option) === id);
+    return row && !("group" in row) ? { highlighted: row.index === active, domId: `mirror-${id}`, onHover: () => setCursor(row.index) } : undefined;
+  };
+
+  const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(tokens.size[FIELD.height])];
+  const off = disabled || readOnly;
+  const empty = open && matches.length === 0;
+  React.useEffect(() => {
+    if (empty) spatial?.announce(text.empty);
+  }, [empty, spatial, text.empty]);
+
+  // Read by what runs after a press has already closed the list.
+  const typed = React.useRef(query);
+  typed.current = query;
+  const close = () => {
+    setOpen(false);
+    setQuery(null);
+  };
+  /** Left by a blur or a press outside: a text emptied by hand chooses nothing. */
+  const leave = () => {
+    if (typed.current !== null && typed.current.trim() === "" && value !== null) setValue(null);
+    typed.current = null;
+    close();
+  };
+  const show = () => {
+    if (off || open) return;
+    const at = options.findIndex((option) => option.value === value && !option.disabled);
+    setQuery(null);
+    setCursor(at >= 0 ? at : comboboxNext(options, -1, 1));
+    setOpen(true);
+  };
+  const choose = (option: SpatialComboboxOption) => {
+    if (option.disabled) return;
+    typed.current = null;
+    close();
+    if (option.value !== value) setValue(option.value);
+  };
+  const type = (next: string) => {
+    setQuery(next);
+    setOpen(true);
+    setCursor(comboboxSearch(options, next).findIndex((option) => !option.disabled));
+  };
+  const heights = rows.map((row) => ("group" in row ? tokens.space["2"] + tokens.space["1"] + measure(row.group, "tiny").height : MENU.itemHeight));
+  const lit = rows.findIndex((row) => !("group" in row) && row.index === active);
+  const place = lit < 0 ? null : listRowPlace(layoutList(rows.length, (at) => heights[at]), lit);
+
+  return (
+    <group ref={anchor} position={placed.at} rotation={rotation} scale={scale}>
+      <SpatialField
+        id={controlId}
+        label={label}
+        value={shown}
+        onValueChange={type}
+        placeholder={placeholder}
+        disabled={disabled}
+        readOnly={readOnly}
+        invalid={invalid}
+        required={required}
+        material={material}
+        width={size[0]}
+        height={size[1]}
+        // .gz-combobox .gz-input: padding-right var(--gz-size-touch).
+        inset={{ right: COMBOBOX.toggle - tokens.space[FIELD.padding.x] }}
+        // A press on the shut field selects its text whole, to be typed over, and opens the list.
+        onPress={() => {
+          if (open) return;
+          (document.activeElement as HTMLInputElement | null)?.select?.();
+          show();
+        }}
+        dom={{
+          role: "combobox",
+          "aria-autocomplete": "list",
+          "aria-expanded": open,
+          "aria-controls": open ? mirrorLayerDom(listId) : undefined,
+          "aria-activedescendant": active >= 0 ? `mirror-${rowId(matches[active])}` : undefined,
+          spellCheck: false,
+          onBlur: leave,
+          onKeyDown: (event) => {
+            if (event.nativeEvent.isComposing || readOnly) return;
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              if (!open) return show();
+              setCursor(comboboxNext(matches, active, event.key === "ArrowDown" ? 1 : -1));
+            } else if (event.key === "Enter" && open) {
+              event.preventDefault();
+              if (active >= 0) choose(matches[active]);
+            } else if (event.key === "Escape" && open) {
+              event.preventDefault();
+              // A dialog around the field stays open.
+              event.stopPropagation();
+              close();
+            }
+          },
+        }}
+      >
+        <Chevron open={open} pressed={pressed} disabled={off} at={{ x: (size[0] / px(1)) - COMBOBOX.toggle / 2, y: size[1] / px(1) / 2 }} material={material} />
+      </SpatialField>
+      <Toggle
+        id={`${controlId}-toggle`}
+        label={text.toggle}
+        open={open}
+        disabled={off}
+        height={size[1]}
+        position={[size[0] / 2 - px(COMBOBOX.toggle) / 2, 0, px(TOGGLE_LIFT)]}
+        onPressed={setPressed}
+        material={material}
+        onPress={() => {
+          spatial?.focusMirror(controlId);
+          if (open) close();
+          else show();
+        }}
+      />
+      <SpatialLayer
+        kind="menu"
+        role="listbox"
+        id={listId}
+        anchor={anchor}
+        open={open}
+        onOpenChange={(next) => {
+          if (!next) leave();
+        }}
+        size={{ width: Math.max(size[0] / px(1), COMBOBOX.minWidth), height: "auto" }}
+        maxHeight={COMBOBOX.maxHeight}
+        label={label}
+        material={material}
+        autoFocus={false}
+        keepFocus
+        fitSide
+      >
+        {matches.length === 0 ? (
+          <SpatialMenuEmpty text={text.empty} material={material} />
+        ) : (
+          <SpatialMenuHeldContext.Provider value={held}>
+            <SpatialMenuBoard
+              material={material}
+              rows={rows.map((row) =>
+                "group" in row ? (
+                  <SpatialMenuLabel key={`group-${row.group}`} label={row.group} />
+                ) : (
+                  <SpatialMenuCheckboxItem
+                    key={row.option.value}
+                    id={rowId(row.option)}
+                    role="option"
+                    label={row.option.label}
+                    disabled={row.option.disabled}
+                    checked={row.option.value === value}
+                    onCheckedChange={() => choose(row.option)}
+                  />
+                ),
+              )}
+            />
+          </SpatialMenuHeldContext.Provider>
+        )}
+        {place && <IntoView from={place.start} to={place.start + place.size} />}
+      </SpatialLayer>
+    </group>
+  );
+}
+
+export { SpatialCombobox };
+export type { SpatialComboboxOption };
 ```
 
 ## Spatial Knob
@@ -36451,6 +38645,228 @@ function SpatialDialog({
 export { SpatialDialog };
 ```
 
+## Spatial Alert Dialog
+
+3D twin of AlertDialog: the framed board bounces in over a dimmed scene with Cancel and a named action. A press outside does nothing, Escape cancels, the focus starts on Cancel, and a pending action shows its ring.
+
+Docs: https://www.goozz.io/docs/components/spatial-alert-dialog/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-alert-dialog`
+
+### Usage
+
+```tsx
+import { SpatialAlertDialog, SpatialButton } from "@goozz-ui/ui/spatial"
+
+<SpatialAlertDialog
+  trigger={<SpatialButton label="Remove coop" variant="destructive" />}
+  title="Remove the chicken coop?"
+  description="The plot becomes empty again."
+  actionLabel="Remove coop"
+  cancelLabel="Keep it"
+  onAction={removeCoop}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| trigger | `ReactElement` | `required` | The one control that opens the dialog. |
+| title / description | `string` | `required / -` | The question and what will happen. |
+| actionLabel / cancelLabel | `string` | `required / Cancel` | Name the act, never "OK". |
+| actionVariant | `SpatialButtonVariant` | `destructive` | Red by default; give another for an act that destroys nothing. |
+| onAction | `(event: { preventDefault }) => void` | – | Called by the action. The dialog closes after it unless preventDefault() is called. |
+| onCancel | `() => void` | – | Called by Cancel (not by Escape). |
+| pending | `boolean` | `false` | The action shows its ring and Cancel is disabled. |
+| open / defaultOpen / onOpenChange | `` | – | As SpatialDialog. |
+| distance / material | `` | – | As SpatialDialog. |
+
+Unlike the 2D one it is one component with props, not AlertDialogContent, Header, Footer and the rest, and its two buttons are the only controls on the board.
+
+The buttons stand side by side at the right, or the action over Cancel on a board narrower than 340px inside.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialAlertDialog, SpatialButton } from "@/spatial";
+import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+
+export default function SpatialAlertDialogDemo() {
+  const [open, setOpen] = React.useState(true);
+  const [busy, setBusy] = React.useState(false);
+  const [removed, setRemoved] = React.useState(false);
+  const timer = React.useRef(0);
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <SpatialDemoFrame
+      status={busy ? "Removing the coop…" : open ? "A press outside does not close it: answer, or press Escape" : removed ? "The coop is gone" : "The coop stands"}
+      camera={{ position: [0.1, 0.5, 1.55], fov: 38 }}
+      target={[0, 0.3, 0]}
+      orbit={{ minDistance: 0.6, maxDistance: 4.8 }}
+    >
+      <GoozzConsole />
+      <SpatialAlertDialog
+        trigger={<SpatialButton id="demo-alert-dialog-trigger" label="Remove coop" variant="destructive" width={0.42} position={[-0.42, 0.36, 0.02]} />}
+        title="Remove the chicken coop?"
+        description="The plot becomes empty again. Your hens move to the pond side; none are lost."
+        actionLabel="Remove coop"
+        cancelLabel="Keep it"
+        pending={busy}
+        open={open}
+        onOpenChange={(next) => !busy && setOpen(next)}
+        onAction={(event) => {
+          event.preventDefault();
+          setBusy(true);
+          timer.current = window.setTimeout(() => {
+            setBusy(false);
+            setRemoved(true);
+            setOpen(false);
+          }, 1200);
+        }}
+        distance={2.2}
+      />
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-alert-dialog.tsx)
+
+```tsx
+// The kit's alert dialog (src/components/ui/alert-dialog.tsx, on the Dialog's rules): a question that needs an
+// answer. A press outside does not close it, Escape and Cancel do, and the focus starts on Cancel.
+import * as React from "react";
+import { ALERT_DIALOG, alertDialogFooter } from "../alert-dialog-state";
+import { BUTTON, buttonWidth } from "../button-state";
+import { reduceSpatialDialog } from "../dialog-state";
+import { SpatialTriggerContext, SpatialTriggerOpensContext, useOptionalSpatialContext, useSpatialNote, useSpatialTrigger } from "../input";
+import { SpatialLayer } from "../layer";
+import { LAYER_RULE } from "../layer-rule";
+import { mirrorNoteDom } from "../mirror-state";
+import { useSpatialMeasure } from "../text";
+import { useGoozzSpatialTheme, type GoozzSpatialMaterial } from "../theme";
+import { SpatialButton, type SpatialButtonVariant } from "./spatial-button";
+import { SpatialBoardBody, useBoardOpen, useSpatialDialogFlow } from "./spatial-dialog";
+
+export type SpatialAlertDialogProps = {
+  /** The one control that opens the dialog. */
+  trigger: React.ReactElement;
+  title: string;
+  /** What will happen, under the title. A screen reader hears it with the question. */
+  description?: string;
+  /** Names the act ("Remove coop"), never "OK". */
+  actionLabel: string;
+  cancelLabel?: string;
+  /** Red by default: give another for an act that destroys nothing. */
+  actionVariant?: SpatialButtonVariant;
+  /** Called by the action. The dialog closes after it, unless it calls preventDefault(), as on the 2D button. */
+  onAction?: (event: { preventDefault: () => void }) => void;
+  onCancel?: () => void;
+  /** The act is being done: the action shows its ring and Cancel is out of reach. Keep `open` yourself until it is done. */
+  pending?: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  distance?: number;
+  material?: GoozzSpatialMaterial;
+};
+
+type FooterProps = Pick<SpatialAlertDialogProps, "actionLabel" | "actionVariant" | "pending" | "material"> & {
+  id: string;
+  under: number;
+  cancelLabel: string;
+  onAction: () => void;
+  onCancel: () => void;
+};
+
+function Footer({ id, under, actionLabel, cancelLabel, actionVariant = "destructive", pending = false, material, onAction, onCancel }: FooterProps) {
+  const flow = useSpatialDialogFlow();
+  const measure = useSpatialMeasure();
+  const { colors } = useGoozzSpatialTheme(material);
+  const focus = useOptionalSpatialContext()?.focusMirror;
+  const cancelId = `${id}-cancel`;
+  const there = Boolean(flow);
+  React.useEffect(() => {
+    if (there) focus?.(cancelId);
+  }, [there, focus, cancelId]);
+  if (!flow) return null;
+  const wide = (label: string) => buttonWidth(measure(label, "label").width, "md", colors.isGlass);
+  const boxes = alertDialogFooter(flow.width, flow.at + under, wide(cancelLabel), wide(actionLabel), BUTTON.minHeight.md);
+  return (
+    <>
+      <SpatialButton id={cancelId} label={cancelLabel} variant="secondary" box={boxes.cancel} disabled={pending} material={material} onPress={onCancel} />
+      <SpatialButton id={`${id}-action`} label={actionLabel} variant={actionVariant} box={boxes.action} pending={pending} material={material} onPress={onAction} />
+    </>
+  );
+}
+
+/** The question for a screen reader, inside the board's own node of the mirror. */
+function Question({ id, text }: { id: string; text: string }) {
+  useSpatialNote(id, "text", text);
+  return null;
+}
+
+/**
+ * 3D alert dialog: the dialog's framed board asking to confirm an act, with Cancel and the named action. A press
+ * outside does not close it, the focus starts on Cancel, and a pending action holds it.
+ */
+function SpatialAlertDialog({ trigger, title, description, actionLabel, cancelLabel = "Cancel", actionVariant, onAction, onCancel, pending, open: controlledOpen, defaultOpen = false, onOpenChange, distance, material }: SpatialAlertDialogProps) {
+  const id = `spatial-alert-dialog-${React.useId()}`;
+  const boardTrigger = useSpatialTrigger();
+  const { tokens } = useGoozzSpatialTheme(material);
+  const [open, setWanted] = useBoardOpen(boardTrigger, controlledOpen, defaultOpen, onOpenChange);
+  const opens = React.useMemo(() => ({ haspopup: "dialog" as const, expanded: open, onActivate: () => setWanted((state) => reduceSpatialDialog(state, { type: "trigger" })) }), [open, setWanted]);
+  const close = () => setWanted((state) => reduceSpatialDialog(state, { type: "close" }));
+  return (
+    <>
+      <SpatialTriggerOpensContext.Provider value={opens}>
+        <SpatialTriggerContext.Provider value={boardTrigger.context}>{trigger}</SpatialTriggerContext.Provider>
+      </SpatialTriggerOpensContext.Provider>
+      <SpatialLayer
+        kind="dialog"
+        role="alertdialog"
+        size={{ width: LAYER_RULE.dialog.width, height: "auto" }}
+        open={open}
+        onOpenChange={(next) => setWanted({ open: next })}
+        closeOnOutside={false}
+        autoFocus={false}
+        describedby={description ? mirrorNoteDom(`${id}-description`) : undefined}
+        label={title}
+        distance={distance}
+        material={material}
+      >
+        {description && <Question id={`${id}-description`} text={description} />}
+        <SpatialBoardBody title={title} description={description} gap={ALERT_DIALOG.headGap}>
+          <Footer
+            id={id}
+            // The header keeps gap-2 inside; the footer is the dialog grid's next item, --gz-space-4 under it.
+            under={tokens.space["4"] - ALERT_DIALOG.headGap}
+            actionLabel={actionLabel}
+            cancelLabel={cancelLabel}
+            actionVariant={actionVariant}
+            pending={pending}
+            material={material}
+            onCancel={() => {
+              onCancel?.();
+              close();
+            }}
+            onAction={() => {
+              let kept = false;
+              onAction?.({ preventDefault: () => (kept = true) });
+              if (!kept) close();
+            }}
+          />
+        </SpatialBoardBody>
+      </SpatialLayer>
+    </>
+  );
+}
+
+export { SpatialAlertDialog };
+```
+
 ## Spatial Sheet
 
 3D sheet, the `.gz-sheet` of the kit with real depth: a framed board along an edge of the view — 400px across from a side, running the edge's whole length, the whole width from the top or the bottom edge — that slides in (`gz-slide-r`, `-l`, `-t` or `-b`, on `--gz-motion-slow` on `--gz-motion-ease-bounce`) and slides back out when it closes. From the bottom edge it stands flush with it and wears the grabber. A press on the trigger opens it; the close control, Escape, or a press outside closes it.
@@ -37481,6 +39897,14 @@ type MenuRowProps = {
   open?: boolean;
 };
 
+/**
+ * A row whose highlight a text field holds (a combobox): the field keeps the focus, says which row is lit, hears
+ * where the pointer rests, and names the row's node in aria-activedescendant.
+ */
+export type SpatialMenuRowHeld = { highlighted: boolean; domId: string; onHover: () => void };
+/** What the field around a board holds of each of its rows, by the row's id. Null on a menu's own board. */
+export const SpatialMenuHeldContext = React.createContext<((id: string) => SpatialMenuRowHeld | undefined) | null>(null);
+
 /** Where the indicator square sits on a row, in design px from its top-left corner: .gz-menu__indicator, left 9px, 18px square. */
 const indicatorBox = (rowHeight: number): SpatialBox => ({
   x: MENU.indicatorAt,
@@ -37502,10 +39926,14 @@ const indicatorCentre = (box: SpatialMenuRowBox, px: (value: number) => number):
 function MenuRow({ id, label, group, box, material, disabled = false, danger = false, shortcut, onPress, role = "menuitem", checked, indicator, chevron = false, open = false }: MenuRowProps) {
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
+  const held = React.useContext(SpatialMenuHeldContext)?.(id);
   // A row that opens a sub-menu is Radix's sub-trigger: a menuitem that says what it opens and whether it is open.
   // A sub-menu row names the board it opens (its id is the board's), as Radix's sub-trigger names its content while open.
-  const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });
-  const highlighted = !disabled && (open || state.focused || state.phase === "hovered" || state.phase === "pressed");
+  const { state, pointerHandlers } = useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? "menu" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined, skipTab: held ? true : undefined, domId: held?.domId });
+  const highlighted = !disabled && (held ? held.highlighted : open || state.focused || state.phase === "hovered" || state.phase === "pressed");
+  useOnChange(state.phase === "hovered", (hovered) => {
+    if (hovered && !disabled) held?.onHover();
+  });
 
   if (!frame || !box) return null;
 
@@ -37524,11 +39952,23 @@ function MenuRow({ id, label, group, box, material, disabled = false, danger = f
         band={0}
         border={0}
         radius={highlighted && glass ? tokens.radius.full : tokens.radius.md}
-        finish={highlighted && !glass ? "plain" : "none"}
-        veil={highlighted && glass ? "hover" : undefined}
+        finish={highlighted ? "plain" : "none"}
+        sheen={false}
+        veil={highlighted && glass ? "ink" : undefined}
         animate={false}
         opacity={disabled ? MENU.disabledOpacity : undefined}
-        handlers={pointerHandlers}
+        handlers={
+          held
+            ? {
+                ...pointerHandlers,
+                // The press is the row's, and the focus stays in the field (the 2D board prevents mousedown).
+                onPointerDown: (event) => {
+                  (event.nativeEvent as Event | undefined)?.preventDefault();
+                  pointerHandlers.onPointerDown(event);
+                },
+              }
+            : pointerHandlers
+        }
         hitPadding={0}
       >
         {/* .gz-menu__item: font-size --gz-font-size-sm, from 34px in. */}
@@ -38242,6 +40682,7 @@ function SpatialDropdownMenu({ label, children, open: controlledOpen, defaultOpe
 export { SpatialDropdownMenu, SpatialDropdownMenuItem, SpatialMenuCheckboxItem, SpatialMenuRadioGroup, SpatialMenuRadioItem, SpatialMenuLabel, SpatialMenuSeparator, SpatialMenuSub, SpatialMenuSearch };
 /** The board that lays a menu's rows out in its own window, exported for the select, which is the same board on the same rows (.gz-menu--select is .gz-menu) and writes no row of its own. */
 export { SpatialMenuBoard };
+export { MenuEmpty as SpatialMenuEmpty };
 ```
 
 ## Spatial Alert
@@ -41536,17 +43977,16 @@ function SpatialDataTable<T>({
   const canPrevious = pageAt > 0;
   const canNext = pageAt < pages - 1;
   const pageWords = `Page ${pageAt + 1} of ${pages}`;
-  const stepsGap = 4;
   let right = width;
   const lastBox: SpatialBox = { x: right - DT.iconButton, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const prevBox: SpatialBox = { x: nextBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const firstBox: SpatialBox = { x: prevBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const prevBox: SpatialBox = { x: nextBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const firstBox: SpatialBox = { x: prevBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
   right = firstBox.x - gap;
   const pageAt2 = { x: right - measure(pageWords, "small").width, y: pagerY + pagerHeight / 2 };
   right -= measure(pageWords, "small").width + gap;
   const sizeBox: SpatialBox = { x: right - DT.sizeTriggerWidth, y: pagerY + lines.pager.top(DT.sizeTriggerHeight, DT.actionMargin), width: DT.sizeTriggerWidth, height: DT.sizeTriggerHeight };
-  right -= DT.sizeTriggerWidth + tokens.space["2"];
+  right -= DT.sizeTriggerWidth + gap;
   const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
 
   return (
@@ -42549,7 +44989,7 @@ export default function SpatialPaginationDemo() {
 // src/components/ui/pagination.tsx on the kit's button): a row of page links that are SpatialButton pieces —
 // the square .gz-button--icon .gz-button--sm of the 2D one, outline until it is the page the user is on and
 // then the primary face — the kit's chevron and dots between them, and a step to the page before and after.
-// The row is laid out on the --gz-space-2 gap of .gz-pagination__list, from the window of pages the state
+// The row is laid out on the --gz-space-3 gap of .gz-pagination__list, from the window of pages the state
 // module shows. A step is a button with a glyph, built the way .gz-calendar__nav is (SpatialButton's face
 // carries a label alone), with the states of the button it is; the dots of an ellipsis are aria-hidden, as
 // the 2D one is. The pager is a flat piece: it stands on the face it is laid on and casts no board of its own.
@@ -42708,7 +45148,7 @@ function SpatialPagination({
   const group = useSpatialGroup(pagerId, label, "navigation");
   const windowOf = paginationPages(page, pageCount);
 
-  // The row, laid out on the --gz-space-2 gap of .gz-pagination__list: the step back, the ellipses and the
+  // The row, laid out on the --gz-space-3 gap of .gz-pagination__list: the step back, the ellipses and the
   // pages the window shows, the step forward.
   const link = pageLinkSize(tokens);
   const previousText = measure(PAGINATION.previousText, "small");
@@ -42721,7 +45161,7 @@ function SpatialPagination({
   if (windowOf.trailing) pieces.push({ kind: "ellipsis", width: PAGINATION.ellipsis, height: PAGINATION.ellipsis });
   pieces.push({ kind: "next", width: step.width, height: step.height });
 
-  const boxes = layoutRow({ width: 1, height: 1 }, pieces, { gap: tokens.space["2"], align: "start" });
+  const boxes = layoutRow({ width: 1, height: 1 }, pieces, { gap: tokens.space["3"], align: "start" });
   const rowWidth = boxes.length ? boxes[boxes.length - 1].x + boxes[boxes.length - 1].width : 0;
   const rowHeight = Math.max(0, ...pieces.map((piece) => piece.height));
 

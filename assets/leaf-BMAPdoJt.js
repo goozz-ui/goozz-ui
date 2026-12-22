@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-CbP4RIB_.js";var t=e(`leaf`,[`M5 19C5 10.5 10 5 19.5 4.5 19 14 13.5 19 5 19Z`,`M5 19l8-8`],[[`soft`,`#C8DDB0`,`M5 19C5 10.5 10 5 19.5 4.5 19 14 13.5 19 5 19Z`]]);export{t};

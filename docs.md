@@ -1,6 +1,6 @@
 # Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 165 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 178 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 

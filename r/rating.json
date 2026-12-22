@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "title": "Rating",
+  "description": "Pick a score in stars, or show an average.",
+  "dependencies": [
+    "radix-ui",
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/controllable",
+    "goozz-ui/goozz-ui/sound"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/rating.tsx",
+      "content": "import * as React from \"react\";\nimport { RadioGroup as RadioGroupPrimitive } from \"radix-ui\";\nimport { Star } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\nimport { useControllable } from \"@/lib/controllable\";\nimport { useOptionalGoozzSound } from \"./sound\";\n\nexport type RatingLabels = { /** Name of one score. Default \"3 of 5\". */ score: (value: number, max: number) => string };\nexport const DEFAULT_RATING_LABELS: RatingLabels = { score: (value, max) => `${value} of ${max}` };\n\ntype RatingProps = Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, \"value\" | \"defaultValue\" | \"onValueChange\" | \"asChild\" | \"children\"> & {\n  /** 0 is not rated. A read-only rating takes parts of a star too. */\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  /** How many stars. */\n  max?: number;\n  /** Shows a score, such as an average, that nobody can change here. */\n  readOnly?: boolean;\n  /** Built-in strings (localisation). */\n  labels?: Partial<RatingLabels>;\n  /** Play a tactile cue when a star is picked inside GoozzSoundProvider (default true). */\n  sound?: boolean;\n};\n\n/** `part` of the star is lit: 0 to 1. */\nconst Shape = ({ part }: { part: number }) => (\n  <>\n    <Star size={16} tint={false} aria-hidden />\n    <span className=\"gz-rating__lit\" style={{ clipPath: `inset(0 ${(1 - Math.min(1, Math.max(0, part))) * 100}% 0 0)` }} aria-hidden><Star size={16} tint={false} /></span>\n  </>\n);\n\n/** A score in stars: pick one with a click or the arrow keys, or show an average with `readOnly`. */\nfunction Rating({ value: valueProp, defaultValue = 0, onValueChange, max = 5, readOnly, labels, sound = true, className, ...props }: RatingProps) {\n  const L = { ...DEFAULT_RATING_LABELS, ...labels };\n  const sfx = useOptionalGoozzSound();\n  const [value, setValue] = useControllable<number>(valueProp, defaultValue, onValueChange);\n  // the stars above the old score land one after another; going down is immediate\n  const [from, setFrom] = React.useState(max);\n  const stars = Array.from({ length: max }, (_, i) => i + 1);\n\n  if (readOnly) {\n    const { \"aria-label\": name, id, style } = props;\n    return (\n      <span role=\"img\" data-slot=\"rating\" id={id} style={style} aria-label={[name, L.score(value, max)].filter(Boolean).join(\": \")} className={cn(\"gz-rating\", className)}>\n        {stars.map((n) => <span key={n} className=\"gz-rating__star\"><Shape part={value - n + 1} /></span>)}\n      </span>\n    );\n  }\n  return (\n    <RadioGroupPrimitive.Root\n      data-slot=\"rating\"\n      orientation=\"horizontal\"\n      className={cn(\"gz-rating\", className)}\n      value={value ? String(value) : \"\"}\n      onValueChange={(next) => {\n        if (sound) sfx?.play(\"press\");\n        setFrom(value);\n        setValue(Number(next));\n      }}\n      {...props}\n    >\n      {stars.map((n) => (\n        <RadioGroupPrimitive.Item\n          key={n}\n          value={String(n)}\n          aria-label={L.score(n, max)}\n          className=\"gz-rating__star\"\n          data-lit={n <= value || undefined}\n          data-landed={(n <= value && n > from) || undefined}\n          style={{ \"--gz-index\": n - from - 1 } as React.CSSProperties}\n        >\n          <Shape part={n <= value ? 1 : 0} />\n        </RadioGroupPrimitive.Item>\n      ))}\n    </RadioGroupPrimitive.Root>\n  );\n}\n\nexport { Rating };\nexport type { RatingProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

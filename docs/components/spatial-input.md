@@ -70,14 +70,14 @@ function FieldRows({ name, code, invalid, disabled, onName, onCode }: { name: st
   const left = (text: string) => -WIDTH / 2 + (measure(text, "small").width * 0.00375) / 2;
   return (
     <>
-      <SpatialText variant="small" tone="muted" position={[left("Village name"), 0.508, 0.02]}>
+      <SpatialText variant="small" tone="muted" position={[left("Village name"), 0.538, 0.02]}>
         Village name
       </SpatialText>
-      <SpatialInput id="demo-input-name" label="Village name" placeholder="Name your village…" value={name} onValueChange={onName} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.35, 0.02]} />
-      <SpatialText variant="small" tone="muted" position={[left("Invite code"), 0.208, 0.02]}>
+      <SpatialInput id="demo-input-name" label="Village name" placeholder="Name your village…" value={name} onValueChange={onName} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.38, 0.02]} />
+      <SpatialText variant="small" tone="muted" position={[left("Invite code"), 0.178, 0.02]}>
         Invite code
       </SpatialText>
-      <SpatialInput id="demo-input-code" label="Invite code" placeholder="Code" masked value={code} onValueChange={onCode} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.05, 0.02]} />
+      <SpatialInput id="demo-input-code" label="Invite code" placeholder="Code" masked value={code} onValueChange={onCode} invalid={invalid} disabled={disabled} width={WIDTH} position={[0, 0.02, 0.02]} />
     </>
   );
 }

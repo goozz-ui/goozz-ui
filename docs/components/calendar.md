@@ -59,6 +59,7 @@ export default function CalendarDemo() {
 ```tsx
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/use-locale";
 import { ChevronGlyph } from "@/components/ui/glyphs";
 
 /* A month of chunky date tiles. No date library: plain Date in local time.
@@ -66,6 +67,9 @@ import { ChevronGlyph } from "@/components/ui/glyphs";
    (with Shift: the year), Enter or Space selects. */
 
 export type DateRange = { from?: Date; to?: Date };
+
+export type CalendarLabels = { previousMonth: string; nextMonth: string; marked: string };
+export const DEFAULT_CALENDAR_LABELS: CalendarLabels = { previousMonth: "Previous month", nextMonth: "Next month", marked: "marked" };
 
 type Common = {
   /** Month shown (controlled). */
@@ -80,6 +84,8 @@ type Common = {
   weekStartsOn?: 0 | 1;
   /** BCP 47 locale for month and weekday names. Default: the browser's. */
   locale?: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<CalendarLabels>;
   className?: string;
   "aria-label"?: string;
 };
@@ -96,16 +102,14 @@ const addMonths = (d: Date, n: number) => {
 };
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
-const noStore = () => () => {};
-
 function Calendar(props: CalendarProps) {
-  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, className } = props;
-  // the server does not know the reader's language: English until hydration, then the browser's, so the two renders agree
-  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false);
-  const locale = localeProp ?? (hydrated ? undefined : "en");
+  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, labels, className } = props;
+  const L = { ...DEFAULT_CALENDAR_LABELS, ...labels };
+  const locale = useLocale(localeProp);
   const today = React.useMemo(() => day0(new Date()), []);
   const [picked, setPicked] = React.useState(props.defaultSelected);
-  const chosen = props.selected !== undefined ? props.selected : picked;
+  const controlled = "selected" in props; // undefined is a value too: nothing is picked
+  const chosen = controlled ? props.selected : picked;
   const initial = monthProp ?? defaultMonth ?? (props.mode === "range" ? (chosen as DateRange | undefined)?.from : chosen as Date | undefined) ?? today;
   const [monthState, setMonthState] = React.useState(() => new Date(initial.getFullYear(), initial.getMonth(), 1));
   const month = monthProp ? new Date(monthProp.getFullYear(), monthProp.getMonth(), 1) : monthState;
@@ -169,11 +173,11 @@ function Calendar(props: CalendarProps) {
       if (!r.from || r.to) next = { from: d, to: undefined };
       else if (same(d, r.from)) next = { from: undefined, to: undefined };
       else next = d < r.from ? { from: d, to: r.from } : { from: r.from, to: d };
-      if (props.selected === undefined) setPicked(next);
+      if (!controlled) setPicked(next);
       props.onSelect?.(next);
     } else {
       const next = same(d, chosen as Date | undefined) ? undefined : d;
-      if (props.selected === undefined) setPicked(next);
+      if (!controlled) setPicked(next);
       props.onSelect?.(next);
     }
     if (d.getMonth() !== month.getMonth()) setMonth(d);
@@ -199,11 +203,11 @@ function Calendar(props: CalendarProps) {
   return (
     <div className={cn("gz-calendar", className)} data-acted={acted || undefined} data-mode={props.mode ?? "single"}>
       <div className="gz-calendar__head">
-        <button type="button" className="gz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
+        <button type="button" className="gz-calendar__nav" aria-label={L.previousMonth} onClick={() => setMonth(addMonths(month, -1))}>
           <ChevronGlyph style={{ rotate: "180deg" }} />
         </button>
         <div id={titleId} className="gz-calendar__title" aria-live="polite">{fmtMonth.format(month)}</div>
-        <button type="button" className="gz-calendar__nav" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>
+        <button type="button" className="gz-calendar__nav" aria-label={L.nextMonth} onClick={() => setMonth(addMonths(month, 1))}>
           <ChevronGlyph />
         </button>
       </div>
@@ -233,7 +237,7 @@ function Calendar(props: CalendarProps) {
                     data-today={same(d, today) || undefined}
                     data-outside={outside || undefined}
                     data-marked={markedKeys.has(key(d)) || undefined}
-                    aria-label={fmtDay.format(d) + (markedKeys.has(key(d)) ? ", marked" : "")}
+                    aria-label={fmtDay.format(d) + (markedKeys.has(key(d)) ? `, ${L.marked}` : "")}
                     aria-current={same(d, today) ? "date" : undefined}
                     onClick={() => choose(d)}
                     onFocus={() => setFocus(d)}
@@ -254,6 +258,6 @@ function Calendar(props: CalendarProps) {
 export { Calendar };
 ```
 
-npm: `import { Calendar } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
+npm: `import { Calendar, DEFAULT_CALENDAR_LABELS } from "@goozz-ui/ui"` (after `npm install @goozz-ui/ui`, `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"`, or `"@goozz-ui/ui/goozz.css"` on Tailwind CSS v4).
 
 Types: `import type { DateRange } from "@goozz-ui/ui"`
