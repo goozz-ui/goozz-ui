@@ -3,12 +3,14 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { StatBar,formatDuration,type StatBarProps } from "./game-core";
 import { Input } from "./input";
+import { Slider } from "./slider";
+import { Switch } from "./switch";
 
 type Choice={id:string;label:string;disabled?:boolean;detail?:string};
 type ChoicesProps=Omit<React.ComponentProps<"div">,"onSelect"> & {options:Choice[];onSelect:(id:string)=>void;selectedId?:string};
 function Choices({title,options,onSelect,selectedId,className,...props}:ChoicesProps&{title:string}){
   return <div className={cn("gz-game-actions",className)} role="group" aria-label={title} {...props}>{options.map(o=>
-    <Button key={o.id} disabled={o.disabled} aria-pressed={selectedId===undefined?undefined:selectedId===o.id} onClick={()=>onSelect(o.id)}>{o.label}{o.detail&&" · "+o.detail}</Button>)}</div>
+    <Button key={o.id} variant={selectedId===undefined?"default":"outline"} className="gz-game-choice" disabled={o.disabled} aria-pressed={selectedId===undefined?undefined:selectedId===o.id} onClick={()=>onSelect(o.id)}>{o.label}{o.detail&&" · "+o.detail}</Button>)}</div>
 }
 /** Built-in text for MainMenu. */
 export type MainMenuLabels={title:string};
@@ -34,7 +36,7 @@ export function TeamSelector({labels,...props}:TeamSelectorProps){const L={...DE
 export type SplashScreenLabels={start:string};
 export const DEFAULT_SPLASH_SCREEN_LABELS:SplashScreenLabels={start:"Start"};
 export type SplashScreenProps=Omit<React.ComponentProps<"section">,"title"> & {title:string;onStart:()=>void;labels?:Partial<SplashScreenLabels>};
-export function SplashScreen({title,onStart,labels:labelsProp,className,...props}:SplashScreenProps){const L={...DEFAULT_SPLASH_SCREEN_LABELS,...labelsProp};return <section className={cn("gz-card",className)} {...props}><h2>{title}</h2><Button onClick={onStart}>{L.start}</Button></section>}
+export function SplashScreen({title,onStart,labels:labelsProp,className,...props}:SplashScreenProps){const L={...DEFAULT_SPLASH_SCREEN_LABELS,...labelsProp};return <section className={cn("gz-card",className)} {...props}><h2 className="gz-game-title">{title}</h2><Button onClick={onStart}>{L.start}</Button></section>}
 export type LoadingScreenProps=Omit<StatBarProps,"label"|"value"|"max"|"valueText"> & {progress:number;label?:string};
 export function LoadingScreen({progress,label="Loading",...props}:LoadingScreenProps){return <StatBar {...props} label={label} value={Math.min(100,Math.max(0,progress))} max={100} valueText={Math.round(progress)+"%"}/>}
 /** Built-in text for SaveSlot. */
@@ -58,7 +60,7 @@ export type ResultSummaryLabels={continue:string;gameOver:string;levelComplete:s
 export const DEFAULT_RESULT_SUMMARY_LABELS:ResultSummaryLabels={continue:"Continue",gameOver:"Game over",levelComplete:"Level complete",victory:"Victory",defeat:"Defeat"};
 export type ResultSummaryProps=Omit<React.ComponentProps<"section">,"title"> & {title:string;stats:Record<string,number|string>;onContinue:()=>void;labels?:Partial<ResultSummaryLabels>};
 export function ResultSummary({title,stats,onContinue,labels:labelsProp,className,...props}:ResultSummaryProps){const L={...DEFAULT_RESULT_SUMMARY_LABELS,...labelsProp};
-  return <section className={cn("gz-card",className)} {...props}><h2>{title}</h2><dl>{Object.entries(stats).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><Button onClick={onContinue}>{L.continue}</Button></section>
+  return <section className={cn("gz-card",className)} {...props}><h2 className="gz-game-title">{title}</h2><dl className="gz-game-stats">{Object.entries(stats).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><Button onClick={onContinue}>{L.continue}</Button></section>
 }
 export type GameOverProps=Omit<ResultSummaryProps,"title">;
 export function GameOver({labels,...props}:GameOverProps){const L={...DEFAULT_RESULT_SUMMARY_LABELS,...labels};return <ResultSummary {...props} title={L.gameOver} labels={L}/>}
@@ -71,7 +73,9 @@ export type SettingsPanelLabels={title:string};
 export const DEFAULT_SETTINGS_PANEL_LABELS:SettingsPanelLabels={title:"Settings"};
 export type SettingsPanelProps=React.ComponentProps<"fieldset"> & {values:Record<string,boolean|number>;onValueChange:(key:string,value:boolean|number)=>void;labels?:Partial<SettingsPanelLabels>};
 export function SettingsPanel({values,onValueChange,labels:labelsProp,className,...props}:SettingsPanelProps){const L={...DEFAULT_SETTINGS_PANEL_LABELS,...labelsProp};
-  return <fieldset className={cn("gz-card",className)} {...props}><legend>{L.title}</legend>{Object.entries(values).map(([k,v])=><label key={k}>{k} {typeof v==="boolean"?<input type="checkbox" checked={v} onChange={e=>onValueChange(k,e.target.checked)}/>:<input type="range" min={0} max={100} value={v} onChange={e=>onValueChange(k,e.target.valueAsNumber)}/>}</label>)}</fieldset>
+  return <fieldset className={cn("gz-card gz-game-fields",className)} {...props}><legend>{L.title}</legend>{Object.entries(values).map(([k,v])=>typeof v==="boolean"
+    ?<label key={k} className="gz-game-setting"><span>{k}</span><Switch checked={v} onCheckedChange={next=>onValueChange(k,next)}/></label>
+    :<div key={k} className="gz-game-setting"><span>{k}</span><Slider aria-label={k} value={[v]} onValueChange={([next])=>onValueChange(k,next)}/><output>{v}</output></div>)}</fieldset>
 }
 export type GamePlayer={id:string;name:string;ready?:boolean;ping?:number;online?:boolean};
 /** Built-in text for PingIndicator. */
@@ -87,7 +91,7 @@ export function PlayerCard({player,labels:labelsProp,className,...props}:PlayerC
   return <div className={cn("gz-game-actions",className)} {...props}><strong>{player.name}</strong>{player.online===false?L.offline:player.ready?L.ready:L.waiting}{player.ping!=null&&<PingIndicator ms={player.ping}/>}</div>
 }
 export type PartyPanelProps=React.ComponentProps<"ul"> & {players:GamePlayer[]};
-export function PartyPanel({players,className,...props}:PartyPanelProps){return <ul aria-label="Party" className={cn(className)} {...props}>{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}</ul>}
+export function PartyPanel({players,className,...props}:PartyPanelProps){return <ul aria-label="Party" className={cn("gz-game-list",className)} {...props}>{players.map(p=><li key={p.id}><PlayerCard player={p}/></li>)}</ul>}
 /** Built-in text for ReadyCheck. */
 export type ReadyCheckLabels={ready:string;unready:string};
 export const DEFAULT_READY_CHECK_LABELS:ReadyCheckLabels={ready:"Ready up",unready:"Unready"};
@@ -110,17 +114,17 @@ export type FriendsListLabels={invite:string};
 export const DEFAULT_FRIENDS_LIST_LABELS:FriendsListLabels={invite:"Invite"};
 export type FriendsListProps=React.ComponentProps<"ul"> & {friends:GamePlayer[];onInvite:(id:string)=>void;labels?:Partial<FriendsListLabels>};
 export function FriendsList({friends,onInvite,labels:labelsProp,className,...props}:FriendsListProps){const L={...DEFAULT_FRIENDS_LIST_LABELS,...labelsProp};
-  return <ul className={cn(className)} {...props}>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button disabled={p.online===false} onClick={()=>onInvite(p.id)}>{L.invite} {p.name}</Button></li>)}</ul>
+  return <ul className={cn("gz-game-list",className)} {...props}>{friends.map(p=><li key={p.id}><PlayerCard player={p}/><Button disabled={p.online===false} onClick={()=>onInvite(p.id)}>{L.invite} {p.name}</Button></li>)}</ul>
 }
 export type KillFeedProps=React.ComponentProps<"ol"> & {events:{actor:string;target:string}[]};
-export function KillFeed({events,className,...props}:KillFeedProps){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions" className={cn(className)} {...props}>{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
+export function KillFeed({events,className,...props}:KillFeedProps){return <ol aria-label="Eliminations" aria-live="polite" aria-relevant="additions" className={cn("gz-game-list",className)} {...props}>{events.map((e,i)=><li key={i}>{e.actor} → {e.target}</li>)}</ol>}
 /** Built-in text for GameChat. */
 export type GameChatLabels={chat:string;message:string;send:string};
 export const DEFAULT_GAME_CHAT_LABELS:GameChatLabels={chat:"Chat",message:"Message",send:"Send"};
 export type GameChatProps=React.ComponentProps<"section"> & {messages:{name:string;text:string}[];onSend:(message:string)=>void;labels?:Partial<GameChatLabels>};
 export function GameChat({messages,onSend,labels:labelsProp,className,...props}:GameChatProps){const L={...DEFAULT_GAME_CHAT_LABELS,...labelsProp};
-  return <section className={cn("gz-card",className)} {...props}><ol aria-live="polite" aria-relevant="additions" aria-label={L.chat}>{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
-    <form className="gz-game-actions" onSubmit={e=>{
+  return <section className={cn("gz-card",className)} {...props}><ol className="gz-game-list gz-game-chat-log" aria-live="polite" aria-relevant="additions" aria-label={L.chat}>{messages.map((m,i)=><li key={i}><strong>{m.name}</strong> {m.text}</li>)}</ol>
+    <form className="gz-game-chat" onSubmit={e=>{
       e.preventDefault();const text=String(new FormData(e.currentTarget).get("message")).trim();
       if(text){onSend(text);e.currentTarget.reset()}
     }}><Input aria-label={L.message} name="message" maxLength={300} required/><Button type="submit">{L.send}</Button></form></section>

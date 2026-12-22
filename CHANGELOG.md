@@ -1,5 +1,20 @@
 # Goozz UI changelog
 
+## 0.33.2 · unreleased
+
+Game Combat, Flow, Economy and Input look the same in your app as on the docs site, and enemy bars are no longer green.
+
+### Fixed
+
+- Lists, result stats, key caps, key bindings, the chat row and the selected option of a menu were styled only on the docs site. Their styles now ship in `goozz.css`.
+- BossBar and TargetFrame use the enemy colour (`--gz-game-enemy`) instead of the player's green. The damage trail is pale, so it stands out on a red bar.
+- The selected option of MainMenu, LevelSelect, CharacterSelect and TeamSelector is marked with a ring; the others are plain buttons.
+- Cooldown shows the time left, then "Ready", instead of raw milliseconds on a full red bar. New token: `--gz-game-ready`.
+- SettingsPanel uses the kit's Slider and Switch and shows each value. TradingPanel uses the kit's Input for the quantity.
+- Item Card: flavour text is no longer cut off; the picture gives up the space.
+- Skill Tree: the zoom buttons have their own strip on wide screens, and the last row's names are no longer clipped.
+- Daily Reward: today's tile no longer overlaps the next day.
+
 ## 0.33.0 · unreleased
 
 Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.

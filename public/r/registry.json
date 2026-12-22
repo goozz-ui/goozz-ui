@@ -4478,7 +4478,8 @@
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/item-info"
+        "goozz-ui/goozz-ui/item-info",
+        "goozz-ui/goozz-ui/input"
       ],
       "files": [
         {
@@ -4495,7 +4496,9 @@
       "registryDependencies": [
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/input"
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/slider",
+        "goozz-ui/goozz-ui/switch"
       ],
       "files": [
         {

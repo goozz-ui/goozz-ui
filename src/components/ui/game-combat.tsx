@@ -14,6 +14,8 @@ export type HealthBarProps=Omit<ResourceBarProps,"resource">;
 export function HealthBar(props:HealthBarProps){
   return <div className="gz-health" style={{"--gz-damage-trail": Math.max(0,Math.min(100,100*props.value/Math.max(1,props.max)))+"%"} as React.CSSProperties}><ResourceBar {...props} label={props.label??"Health"} resource="health"/></div>
 }
+/** Someone else's health: the enemy colour, never the player's green. */
+const ENEMY={"--gz-game-health":"var(--gz-game-enemy)"} as React.CSSProperties;
 export function ShieldBar(props:HealthBarProps){return <ResourceBar label="Shield" {...props} resource="shield"/>}
 export type BossBarLabels={phase:string};
 export const DEFAULT_BOSS_BAR_LABELS:BossBarLabels={phase:"Phase"};
@@ -21,16 +23,16 @@ export type BossBarProps=HealthBarProps & {phases?:number;labels?:Partial<BossBa
 export function BossBar({phases=1,labels,...props}:BossBarProps){
   const L={...DEFAULT_BOSS_BAR_LABELS,...labels};
   const phase=Math.min(phases,Math.max(1,Math.floor((1-props.value/Math.max(1,props.max))*phases)+1));
-  return <HealthBar {...props} label={(props.label??"Boss")+" · "+L.phase+" "+phase+"/"+phases}/>
+  return <HealthBar {...props} style={{...ENEMY,...props.style}} label={(props.label??"Boss")+" · "+L.phase+" "+phase+"/"+phases}/>
 }
 export type TargetFrameProps=Omit<React.ComponentProps<"div">,"children"> & Meter & {name:string};
-export function TargetFrame({name,value,max,label,className,...props}:TargetFrameProps){return <div {...props} className={cn("gz-card",className)}><strong>{name}</strong><HealthBar value={value} max={max} label={label}/></div>}
+export function TargetFrame({name,value,max,label,className,...props}:TargetFrameProps){return <div {...props} className={cn("gz-card",className)}><strong>{name}</strong><HealthBar value={value} max={max} label={label} style={ENEMY}/></div>}
 export type CooldownLabels={ready:string};
 export const DEFAULT_COOLDOWN_LABELS:CooldownLabels={ready:"Ready"};
 export type CooldownProps=React.ComponentProps<"div"> & {remaining:number;total:number;labels?:Partial<CooldownLabels>};
 export function Cooldown({remaining,total,labels,...props}:CooldownProps){
   const L={...DEFAULT_COOLDOWN_LABELS,...labels};
-  return <ResourceBar {...props} label={remaining>0?formatDuration(remaining):L.ready} value={total-remaining} max={total} resource="cooldown"/>
+  return <StatBar {...props} label={remaining>0?formatDuration(remaining):L.ready} valueText="" value={Math.max(0,total-remaining)} max={Math.max(1,total)} tone={remaining>0?"var(--gz-game-cooldown)":"var(--gz-game-ready)"}/>
 }
 export type AbilityBarLabels={seconds:string};
 export const DEFAULT_ABILITY_BAR_LABELS:AbilityBarLabels={seconds:"s"};
@@ -48,7 +50,7 @@ export function DamageNumber({amount,critical=false,labels,className,...props}:D
   return <strong {...props} className={cn("gz-damage",className)} data-critical={critical||undefined}>{critical?L.critical+" ":""}{amount>0?"+":""}{amount}</strong>
 }
 export type CombatLogProps=React.ComponentProps<"ol"> & {events:string[]};
-export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){return <ol {...props} className={cn(className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
+export function CombatLog({events,className,"aria-label":ariaLabel="Combat log",...props}:CombatLogProps){return <ol {...props} className={cn("gz-game-list",className)} aria-live="polite" aria-relevant="additions" aria-label={ariaLabel}>{events.map((e,i)=><li key={i}>{e}</li>)}</ol>}
 export type CrosshairProps=React.ComponentProps<"svg"> & {size?:number};
 export function Crosshair({size=32,className,...props}:CrosshairProps){return <svg {...props} className={cn(className)} width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}><circle cx={16} cy={16} r={9}/><path d="M16 0v11m0 10v11M0 16h11m10 0h11"/></svg>}
 export type AmmoCounterLabels={reload:string;reloading:string};

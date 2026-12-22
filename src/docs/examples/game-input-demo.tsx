@@ -45,7 +45,7 @@ export default function Demo() {
             <Button size="sm" variant="outline" onClick={() => remap(defaultGameKeys)}>Reset</Button>
           </div>
         </div>
-        <div className="gsys-bindings"><InputMapper keys={keys} onKeysChange={remap} /></div>
+        <InputMapper keys={keys} onKeysChange={remap} />
       </div>
     </div>
   );
