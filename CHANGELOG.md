@@ -29,6 +29,7 @@ Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
 ### Fixed
 
 - Button: the keyboard focus comes back when `pending` ends. It was lost with the button switched off.
+- Paper: EmptyState, Inspector and the bar chart are drawn in pencil. They kept the plastic shadow.
 - Calendar: a day that the app clears no longer stays selected on screen.
 
 ## 0.35.0 · 2026-12-22

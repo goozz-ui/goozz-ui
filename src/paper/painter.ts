@@ -57,7 +57,7 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   [sel(".gz-select", ".gz-switch", ".gz-slider__track"), { ...FIELD, frame: true }],
   [sel(".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
     ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
-    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar"), FIELD],
+    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar", ".gz-empty-state", ".gz-inspector", ".gz-bar-chart__track"), FIELD],
   [sel(".gz-skeleton", ".gz-ranks__skeleton"), SKEL],
   // ---- colour
   // the tooltip keeps its own dark face: its text is --gz-tooltip-text, light on light palettes
