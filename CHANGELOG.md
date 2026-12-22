@@ -2,7 +2,7 @@
 
 ## 0.34.0 · unreleased
 
-Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional.
+Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.
 
 ### New
 
@@ -24,12 +24,9 @@ Game Combat, Flow and Economy get real game parts: boss and player plates, abili
 - FriendsList buttons read "Invite"; the friend's name stays in the accessible name.
 - Bloomguard uses TargetFrame for its hero plate.
 
-## 0.33.2 · unreleased
-
-Game Combat, Flow, Economy and Input look the same in your app as on the docs site, and enemy bars are no longer green.
-
 ### Fixed
 
+- Goozz Spatial failed to build with three 0.188, which removed `SSAOPass`. `SpatialEffects` now uses Goozz's own copy of that pass.
 - Lists, result stats, key caps, key bindings, the chat row and the selected option of a menu were styled only on the docs site. Their styles now ship in `goozz.css`.
 - BossBar and TargetFrame use the enemy colour (`--gz-game-enemy`) instead of the player's green. The damage trail is pale, so it stands out on a red bar.
 - The selected option of MainMenu, LevelSelect, CharacterSelect and TeamSelector is marked with a ring; the others are plain buttons.

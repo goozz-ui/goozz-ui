@@ -2750,6 +2750,11 @@
           "target": "spatial/world-effects.tsx"
         },
         {
+          "path": "src/spatial/ssao-pass.ts",
+          "type": "registry:file",
+          "target": "spatial/ssao-pass.ts"
+        },
+        {
           "path": "src/spatial/stage-layout-react.tsx",
           "type": "registry:file",
           "target": "spatial/stage-layout-react.tsx"

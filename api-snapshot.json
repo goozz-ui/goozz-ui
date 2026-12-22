@@ -331,6 +331,7 @@
   "spatial/skill-tree-state.d.ts": "bfe52755cfb9a5d129b19f7f2cdc8fba875ea8e281240db6fd37836c8fdfcb8a",
   "spatial/speed-lines-paint.d.ts": "28f614d7947d7ccb1b2ecda8b6628fd8ea868c1799be8ce5c97e860e0e2c47d0",
   "spatial/speed-lines-state.d.ts": "4fa8d11bdbce2cb204c720a90e6136079bfa72760ee992d02dc4e635ab97666c",
+  "spatial/ssao-pass.d.ts": "ebc68e679268f9a1e9e844ecb1745f261fafaefd6ab446052fd9a0c88a835d8d",
   "spatial/stage-layout-react.d.ts": "f92bcd9fdb8b747c3e4638514fbbc3a418c08423baea266c79a41f99afecf5e5",
   "spatial/stage-layout.d.ts": "048ac6903744581b26fbbcc169b76efe40ff9a60e3963eec43f85e23f9ba8a9b",
   "spatial/state.d.ts": "bd20e11d51f018caa5db90d82e67f1db7f0893e482778d996df42a7ce2e3392c",
