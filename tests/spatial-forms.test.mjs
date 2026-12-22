@@ -184,15 +184,17 @@ test("the choice controls restate the numbers of the 2D rules they mirror", () =
     // the checkbox: a 28px well, a pressed 0.9, a success block on its wall inside a 2px band over a 3px lip, a stamping check
     ".gz-checkbox:active:not(:disabled) { scale: 0.9; }",
     "box-shadow: var(--gz-shadow-rim), inset 0 -3px 0 rgb(0 0 0 / 0.2), 0 3px 0 var(--gz-success-wall), 0 3px 0 2px var(--gz-outline);",
-    ".gz-checkbox svg { width: 18px; height: 18px; animation: gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce); }",
+    ".gz-checkbox svg { width: 18px; height: 18px; }",
+    ".gz-checkbox:where([data-acted]) svg { animation: gz-stamp var(--gz-motion-base) var(--gz-motion-ease-bounce); }",
     ".gz-checkbox:disabled { opacity: 0.55; cursor: not-allowed; }",
     // the switch: a thumb 2px up, 3px of outline under it and a 3px lip, 28px across when checked, squishing as it lands
     ".gz-switch[data-pending=\"true\"] { cursor: progress; filter: saturate(0.85); }",
     ".gz-switch[data-pending=\"true\"] .gz-switch__thumb { animation: gz-pulse-soft var(--gz-motion-pulse) ease-in-out infinite; }",
     "box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.12), 0 3px 0 var(--gz-outline), 0 6px 6px -2px var(--gz-contact);",
     "translate: 0 -2px;",
-    ".gz-switch[data-state=\"checked\"] .gz-switch__thumb { translate: 28px -2px; animation: gz-squish var(--gz-motion-base) var(--gz-motion-ease-out); }",
-    ".gz-switch:disabled:not([data-pending=\"true\"]) { opacity: 0.55; border-style: dashed; cursor: not-allowed; }",
+    ".gz-switch[data-state=\"checked\"] .gz-switch__thumb { translate: 28px -2px; }",
+    ".gz-switch[data-state=\"checked\"]:where([data-acted]) .gz-switch__thumb { animation: gz-squish var(--gz-motion-base) var(--gz-motion-ease-out); }",
+    ".gz-switch:disabled:not([data-pending=\"true\"]) { opacity: 0.55; border-style: dashed; background-clip: padding-box; cursor: not-allowed; }",
     "animation: gz-shake var(--gz-motion-slow) var(--gz-motion-ease-out) 1;",
     "0 0 0 3px color-mix(in srgb, var(--gz-danger) 26%, transparent);",
     // the radio: a 16px dot, 1px up, on 2px of outline, jelling as it is chosen
@@ -200,7 +202,7 @@ test("the choice controls restate the numbers of the 2D rules they mirror", () =
     "box-shadow: 0 2px 0 var(--gz-outline);",
     "animation: gz-jelly var(--gz-motion-slow) var(--gz-motion-ease-out);",
     // the toggle group: a key 4px up (5px hovered), pressed 1px into the tray when chosen, 0.5 when disabled
-    ".gz-toggle:hover { translate: 0 -3px; box-shadow: var(--gz-shadow-rim), 0 5px 0 var(--gz-outline); }",
+    ".gz-toggle:hover { --drop: 5px; translate: 0 -3px; }",
     "box-shadow: var(--gz-shadow-well), 0 1px 0 var(--gz-outline); translate: 0 1px;",
     ".gz-toggle:disabled { opacity: 0.5; cursor: not-allowed; }",
     "padding: var(--gz-space-1) var(--gz-space-1) calc(var(--gz-space-1) + 4px);",

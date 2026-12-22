@@ -16,9 +16,12 @@ type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> & {
 function Checkbox({ className, pending = false, error = false, sound = true, disabled, onCheckedChange, ...props }: CheckboxProps) {
   const sfx = useOptionalGoozzSound();
   const hasError = Boolean(error);
+  // the landing animation is for a hand's move, not for a control that is already on when it first shows
+  const [acted, setActed] = React.useState(false);
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
+      data-acted={acted || undefined}
       data-pending={pending || undefined}
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
@@ -26,6 +29,7 @@ function Checkbox({ className, pending = false, error = false, sound = true, dis
       title={typeof error === "string" ? error : props.title}
       disabled={disabled || pending}
       onCheckedChange={(checked) => {
+        setActed(true);
         if (sound) sfx?.play(checked ? "press" : "release");
         onCheckedChange?.(checked);
       }}

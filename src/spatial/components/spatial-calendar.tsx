@@ -78,13 +78,8 @@ type SingleProps = Common & { mode?: "single"; selected?: Date; onSelect?: (day:
 type RangeProps = Common & { mode: "range"; selected?: CalendarDateRange; onSelect?: (range: CalendarDateRange) => void };
 export type SpatialCalendarProps = SingleProps | RangeProps;
 
-/** text-transform: capitalize, as the 2D rules give the title and the weekday headers. */
-function capitalized(text: string): string {
-  return text
-    .split(/(\s+)/)
-    .map((word) => (word.trim() ? word.charAt(0).toUpperCase() + word.slice(1) : word))
-    .join("");
-}
+/** The first letter raised, as the 2D rules give the title (::first-letter) and the weekday headers. */
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Neither the hover nor the active rule of a nav button or a day writes a filter: no brightness, no saturation. */
 const NO_FILTER: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
@@ -166,6 +161,7 @@ function CalendarDay({
   disabled,
   box,
   material,
+  acted,
   onPress,
   onHover,
 }: {
@@ -183,6 +179,7 @@ function CalendarDay({
   disabled: boolean;
   box: SpatialBox;
   material: GoozzSpatialMaterial | undefined;
+  acted: boolean;
   onPress: () => void;
   onHover: (day: Date | undefined) => void;
 }) {
@@ -196,7 +193,7 @@ function CalendarDay({
   const glass = colors.isGlass && !disabled;
 
   // The chosen day is carried by the rule's own jelly (.gz-calendar__day[data-selected]).
-  const jelly = useSpatialPose(useKitAnimation(CALENDAR_ANIMATION.select), flags.selected, flags.selected);
+  const jelly = useSpatialPose(useKitAnimation(CALENDAR_ANIMATION.select), flags.selected, flags.selected && acted);
 
   // The tile, its drop and its states, read once through the theme.
   const size = cssPx(CALENDAR.daySize, read);
@@ -406,8 +403,10 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const [hover, setHover] = React.useState<Date | undefined>(undefined);
   const preview = mode === "range" && selection && !(selection instanceof Date) && selection.from && selection.to === undefined ? hover : undefined;
 
+  const [acted, setActed] = React.useState(false); // a day jumps when it is picked, not when the board first shows
   const choose = (day: Date) => {
     if (disabledProp?.(day)) return;
+    setActed(true);
     const next = chooseCalendarDay(mode, selection, day, false);
     if (props.mode === "range") props.onSelect?.(next as CalendarDateRange);
     else props.onSelect?.(next as Date | undefined);
@@ -448,6 +447,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const fmtMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   const fmtDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtWeekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   const title = capitalized(fmtMonth.format(shown));
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => calendarKey(d))), [marked]);
@@ -475,6 +475,8 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   // ---- the weeks, as a list in a window on the board
 
   const weeks = React.useMemo(() => monthWeeks(shown, weekStartsOn), [shown, weekStartsOn]);
+  const two = weeks[0].map((d) => fmtWeekday.format(d).slice(0, 2));
+  const heads = new Set(two).size === 7 ? two : weeks[0].map((d) => fmtWeekdayNarrow.format(d));
 
   return (
     <group ref={ref} position={position} rotation={rotation} scale={scale} name={groupId}>
@@ -501,7 +503,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
         {/* The row of weekday headers, muted at size-sm, over the six weeks. */}
         {weeks[0].map((d, c) => (
           <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
-            {capitalized(fmtWeekday.format(d).slice(0, 2))}
+            {capitalized(heads[c])}
           </SpatialText>
         ))}
         {/* The six weeks: a list of week rows in a window on the board, from the first row. The grid never
@@ -528,6 +530,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
                       marked={markedKeys.has(calendarKey(d))}
                       disabled={disabledProp?.(d) ?? false}
                       material={material}
+                      acted={acted}
                       onPress={() => choose(d)}
                       onHover={setHover}
                       box={{ x: c * column + (column - daySize) / 2, y: rowBox.y + (cellHeight - daySize) / 2, width: daySize, height: daySize }}

@@ -270,8 +270,9 @@ test("the keyboard step is the 2D grid's own map", () => {
 });
 
 test("a chosen day is carried by the rule's own jelly, whichever material the kit is drawn in", () => {
-  plastic.declares(".gz-calendar__day[data-selected]", "animation: gz-jelly 420ms var(--gz-motion-ease-out)");
-  assert.equal(CALENDAR_ANIMATION.select, plastic.declaration(".gz-calendar__day[data-selected]", "animation"));
+  const picked = ":where(.gz-calendar[data-acted]) .gz-calendar__day[data-selected]"; // once a hand has picked, not as the board first shows
+  assert.equal(CALENDAR_ANIMATION.select, plastic.declaration(picked, "animation"));
+  assert.ok(source("../src/spatial/components/spatial-calendar.tsx").includes("flags.selected && acted)"), "and so does the Spatial one");
   for (const material of ["plastic", "glass"]) {
     const jelly = kitPlays(CALENDAR_ANIMATION.select, { material });
     assert.equal(jelly.durationMs, 420);
@@ -375,9 +376,10 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   const spatial = source("../src/spatial/components/spatial-calendar.tsx");
   const style = source("../src/spatial/text-style.ts");
 
-  // The title: --gz-font-size-md, every word capitalised, the month and year the locale names. The kit's
-  // label variant is exactly that size, and the board capitalises the words itself.
-  plastic.declares(".gz-calendar__title", "font-size: var(--gz-font-size-md)", "text-transform: capitalize");
+  // The title: --gz-font-size-md, its first letter raised ("Tháng 12 năm 2026"), the month and year the locale names. The
+  // kit's label variant is exactly that size, and the board raises the letter itself.
+  plastic.declares(".gz-calendar__title", "font-size: var(--gz-font-size-md)");
+  plastic.declares(".gz-calendar__title::first-letter", "text-transform: uppercase");
   assert.ok(spatial.includes("const title = capitalized(fmtMonth.format(shown));"), "the title is the month and year, capitalised");
   assert.ok(spatial.includes('<SpatialText variant="label" align="center"'), "the title is set at the kit's size-md variant");
   assert.ok(style.includes("case \"label\":\n      return { size: f.sizeMd,"), "the label variant is --gz-font-size-md");
@@ -432,8 +434,8 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   // The row of weekdays: the first two letters of the short name, capitalised, muted at size-sm, over the
   // month's first week — the long name said to assistive technology by the 2D one.
   plastic.declares(".gz-calendar__weekday", "color: var(--gz-text-muted)", "font-size: var(--gz-font-size-sm)", "text-transform: capitalize");
-  assert.ok(spatial.includes("{capitalized(fmtWeekday.format(d).slice(0, 2))}"), "the first two letters of the short name, capitalised");
-  assert.ok(twoD.includes("{fmtWeekday.format(d).slice(0, 2)}"), "as the 2D header shows it");
+  assert.ok(spatial.includes("{capitalized(heads[c])}"), "the first letter raised");
+  for (const code of [twoD, spatial]) assert.ok(code.includes("new Set(two).size === 7 ? two :"), "two letters, or the narrow name where those are the same");
   assert.ok(spatial.includes('variant="small" tone="muted"'), "muted at size-sm");
   assert.ok(spatial.includes("weeks[0].map"), "the header row is the month's first week");
   assert.ok(twoD.includes('aria-label={fmtWeekdayLong.format(d)}'), "the 2D header names its weekday in full");

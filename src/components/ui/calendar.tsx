@@ -37,8 +37,13 @@ const addMonths = (d: Date, n: number) => {
 };
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
+const noStore = () => () => {};
+
 function Calendar(props: CalendarProps) {
-  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale, className } = props;
+  const { month: monthProp, defaultMonth, onMonthChange, disabled, marked, weekStartsOn = 1, locale: localeProp, className } = props;
+  // the server does not know the reader's language: English until hydration, then the browser's, so the two renders agree
+  const hydrated = React.useSyncExternalStore(noStore, () => true, () => false);
+  const locale = localeProp ?? (hydrated ? undefined : "en");
   const today = React.useMemo(() => day0(new Date()), []);
   const [picked, setPicked] = React.useState(props.defaultSelected);
   const chosen = props.selected !== undefined ? props.selected : picked;
@@ -46,6 +51,7 @@ function Calendar(props: CalendarProps) {
   const [monthState, setMonthState] = React.useState(() => new Date(initial.getFullYear(), initial.getMonth(), 1));
   const month = monthProp ? new Date(monthProp.getFullYear(), monthProp.getMonth(), 1) : monthState;
   const [focus, setFocus] = React.useState<Date>(() => day0(initial));
+  const [acted, setActed] = React.useState(false); // a day jumps when it is picked, not when the board first shows
   const [hover, setHover] = React.useState<Date | undefined>();
   const grid = React.useRef<HTMLDivElement>(null);
   const wantFocus = React.useRef(false);
@@ -70,12 +76,16 @@ function Calendar(props: CalendarProps) {
   const fmtMonth = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" });
   const fmtDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtWeekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fmtWeekdayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
   const fmtWeekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
 
   const start = addDays(month, -((month.getDay() - weekStartsOn + 7) % 7));
   const days = Array.from({ length: 42 }, (_, i) => addDays(start, i));
   const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7));
   const weekdays = days.slice(0, 7);
+  // two letters tell the days apart in most languages; where they do not (Vietnamese: Th 2, Th 3), the narrow name does (T2, T3)
+  const two = weekdays.map((d) => fmtWeekday.format(d).slice(0, 2));
+  const heads = new Set(two).size === 7 ? two : weekdays.map((d) => fmtWeekdayNarrow.format(d));
   const markedKeys = React.useMemo(() => new Set((marked ?? []).map((d) => key(d))), [marked]);
   // keep the roving tab stop inside the shown month
   const tabDay = focus.getMonth() === month.getMonth() && focus.getFullYear() === month.getFullYear() ? focus : month;
@@ -92,6 +102,7 @@ function Calendar(props: CalendarProps) {
 
   const choose = (d: Date) => {
     if (disabled?.(d)) return;
+    setActed(true);
     setFocus(d);
     if (props.mode === "range") {
       const r = (chosen as DateRange | undefined) ?? {};
@@ -127,7 +138,7 @@ function Calendar(props: CalendarProps) {
   };
 
   return (
-    <div className={cn("gz-calendar", className)} data-mode={props.mode ?? "single"}>
+    <div className={cn("gz-calendar", className)} data-acted={acted || undefined} data-mode={props.mode ?? "single"}>
       <div className="gz-calendar__head">
         <button type="button" className="gz-calendar__nav" aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>
           <ChevronGlyph style={{ rotate: "180deg" }} />
@@ -139,8 +150,8 @@ function Calendar(props: CalendarProps) {
       </div>
       <div ref={grid} role="grid" aria-labelledby={props["aria-label"] ? undefined : titleId} aria-label={props["aria-label"]} className="gz-calendar__grid" onKeyDown={onKeyDown} onMouseLeave={() => setHover(undefined)}>
         <div role="row" className="gz-calendar__row">
-          {weekdays.map((d) => (
-            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="gz-calendar__weekday">{fmtWeekday.format(d).slice(0, 2)}</div>
+          {weekdays.map((d, i) => (
+            <div key={d.getDay()} role="columnheader" aria-label={fmtWeekdayLong.format(d)} className="gz-calendar__weekday">{heads[i]}</div>
           ))}
         </div>
         {weeks.map((w, i) => (

@@ -1,5 +1,26 @@
 # Goozz UI changelog
 
+## 0.34.2 · unreleased
+
+A feel pass over the core controls: every one answers a press, and none moves before you touch it.
+
+### Changed
+
+- Switch, Radio Group, Toggle, Tabs and Accordion answer a press. They changed nothing until it was released.
+- Checkbox, Switch, Radio Group and Calendar play their landing once a hand has moved them. They played it as the page or a dialog opened. The Spatial ones follow.
+- Tooltip: moving on to the next trigger shows its tag at once.
+- Table: tighter cells on a phone, and a shade at the side that has more columns.
+- DataTable: the toolbar keeps the column button on the line of the filters where there is room.
+
+### Fixed
+
+- A tap no longer leaves a piece in its hover look on a touch screen, across the whole kit and every material.
+- Button, Toggle, Select, choice cards and interactive cards no longer flicker with the pointer on their lower edge. Their wall takes the click too.
+- Calendar names the weekdays apart in Vietnamese (T2 to CN; it read "Th" six times), and raises only the first letter of its title. Spatial Calendar too.
+- Calendar without a `locale` hydrates cleanly when the server that rendered it speaks another language.
+- Tabs on a phone: labels without an icon sit in the middle of their tile.
+- Switch: a disabled one that is on keeps its colour inside its dashed edge.
+
 ## 0.34.1 · unreleased
 
 A visual pass over Goozz Spatial: rounded corners that stay round, words that stay in their tiles, and an AR stage that sets boards down whole.

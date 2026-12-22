@@ -37,7 +37,7 @@ const surface = source("../src/spatial/surface.tsx");
 /** The body of the rule one of whose selectors is `selector`, as written: a rule may share its body with others, comma-separated. */
 function rule(text, selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const at = text.search(new RegExp(`\\n\\s+${escaped}(?=\\s*[{,])`));
+  const at = text.search(new RegExp(`[\\n{]\\s+${escaped}(?=\\s*[{,])`));
   assert.ok(at >= 0, `${selector} { is not a rule of the stylesheet`);
   return text.slice(text.indexOf("{", at) + 1, text.indexOf("}", at));
 }
