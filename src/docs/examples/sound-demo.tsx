@@ -50,7 +50,7 @@ function SoundPlaygroundInner() {
   };
 
   return (
-    <div className="grid w-full gap-4">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-4">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Sound pack">
         {MATERIALS.map((m) => (
           <Button key={m.id} size="sm" variant={material === m.id ? "default" : "outline"} aria-pressed={material === m.id} sound={false} onClick={() => {setMaterial(m.id); setPreset(m.id)}}>
@@ -59,7 +59,7 @@ function SoundPlaygroundInner() {
         ))}
         <span className="text-sm text-[var(--gz-text-muted)]">{MATERIALS.find((m) => m.id === material)?.hint}</span>
       </div>
-      <div ref={stage} data-material={material === "goozz" ? "plastic" : material} className={`grid gap-4 rounded-2xl p-3 ${material === "glass" ? "gz-glass-backdrop" : ""}`}>
+      <div ref={stage} data-material={material === "goozz" ? "plastic" : material} className={`grid grid-cols-[minmax(0,1fr)] gap-4 rounded-2xl sm:p-3 ${material === "glass" ? "gz-glass-backdrop" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[var(--gz-outline-soft)] bg-[var(--gz-surface-sunken)] p-4">
         <div className="flex items-center gap-3">
           <Switch checked={!muted} onCheckedChange={(on) => setMuted(!on)} aria-label="Sound enabled" />

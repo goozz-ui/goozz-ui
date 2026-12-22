@@ -27,13 +27,13 @@ export function Installation() {
   return (
     <article>
       <h1 className="doc-h1">Installation</h1>
-      <AgentPrompt className="mt-6" />
       <p className="doc-lead">
-        One installation guide for every Goozz UI surface — React apps, 2D web games, simulation dashboards, tactile Web Audio sound, and 3D / VR / AR Spatial controls.
+        One installation guide for every Goozz UI surface: React apps, 2D web games, simulation dashboards, tactile Web Audio sound, and 3D / VR / AR Spatial controls.
       </p>
+      <AgentPrompt />
 
       <div className="doc-table-wrap">
-        <table className="doc-table">
+        <table className="doc-table doc-table--fit">
           <thead><tr><th>You are</th><th>Use</th><th>Why this path</th></tr></thead>
           <tbody>
             {PATHS.map((p) => (

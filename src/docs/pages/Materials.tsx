@@ -198,6 +198,7 @@ export function Materials() {
       <nav className="doc-material__jump" aria-label="Materials">
         {PANELS.map((p) => (
           <a key={p.id} href={`#${p.id}`} className="doc-material__jumpcard">
+            <span className="doc-material__piece" data-material={p.attr} aria-hidden="true"><span className="gz-button gz-button--primary">Harvest</span></span>
             <strong>{p.name}</strong>
             <span>{p.essence.split(".")[0]}.</span>
           </a>

@@ -19,14 +19,12 @@ export function Spatial() {
   return (
     <article>
       <h1 className="doc-h1">Goozz Spatial (3D / VR / AR)</h1>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Badge variant="default">@goozz-ui/ui/spatial</Badge>
-        <Badge variant="outline">three.js r159+ · React Three Fiber v9 · WebXR</Badge>
-        <Badge variant="outline">Plastic &amp; Liquid Glass</Badge>
-      </div>
       <p className="doc-lead">
         Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial brings controls into WebGL, VR and AR through{" "}
-        <code className="doc-inline">@goozz-ui/ui/spatial</code> with shared system versioning, automatic{" "}
+        <code className="doc-inline">@goozz-ui/ui/spatial</code>, on three.js r159 or newer and React Three Fiber v9.
+      </p>
+      <p className="doc-p">
+        It has shared system versioning, automatic{" "}
         <Link to="/docs/materials#spatial-glass">Liquid Glass</Link> support (<code className="doc-inline">data-material="glass"</code>), and zero Three.js footprint
         for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a
         synchronized keyboard/screen-reader DOM mirror.

@@ -12,7 +12,7 @@ export function CodeBlock({ code, title, className, maxHeight, prose, copyLabel 
     setTimeout(() => setCopied("idle"), 1600);
   };
   return (
-    <div className={cn("doc-code", !title && "doc-code--bare", prose && "doc-code--prose", className)}>
+    <div className={cn("doc-code", !title && "doc-code--bare", !title && code.includes("\n") && "doc-code--lines", prose && "doc-code--prose", className)}>
       <div className="doc-code__title">
         <span className="min-w-0 truncate">{title ?? ""}</span>
         <button type="button" className="doc-code__copy" onClick={copy} aria-live="polite">
