@@ -16,7 +16,7 @@ function TooltipContent({ className, sideOffset = 6, children, ...props }: React
   return (
     <PortalTheme>{(theme) => (
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} className={cn("gz-tooltip", className)} {...props}>
+        <TooltipPrimitive.Content {...theme} data-slot="tooltip-content" sideOffset={sideOffset} collisionPadding={8} className={cn("gz-tooltip", className)} {...props}>
           {children}
           <TooltipPrimitive.Arrow className="gz-tooltip__arrow" width={14} height={7} />
         </TooltipPrimitive.Content>

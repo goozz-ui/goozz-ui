@@ -84,7 +84,7 @@ export default function DataTableDemo() {
           <IconAction label="Open" onClick={() => setOpen(row.original)}><ArrowUpRight /></IconAction>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis /></button>
+              <button type="button" className="gz-button gz-button--ghost gz-button--icon gz-button--sm" aria-label={`More for ${row.original.id}`}><Ellipsis tint={false} strokeWidth={4} /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => toast(`Watered ${row.original.name}`)}><Droplet className="size-4" /> Water</DropdownMenuItem>

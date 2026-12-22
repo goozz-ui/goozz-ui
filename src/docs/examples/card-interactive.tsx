@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 const crops = [
   { name: "Rice", time: "20 min", yield: "+120 coins" },
@@ -20,7 +19,7 @@ export default function CardInteractive() {
           tabIndex={0}
           onClick={() => setPicked(c.name)}
           onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setPicked(c.name)}
-          className={cn("gz-card--interactive gap-1 p-4", picked === c.name && "outline-3 outline-offset-4 outline-ring")}
+          className="gz-card--interactive gap-1 p-4"
         >
           <CardTitle>{c.name}</CardTitle>
           <CardDescription>{c.time} · {c.yield}</CardDescription>

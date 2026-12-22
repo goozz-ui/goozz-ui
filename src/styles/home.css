@@ -149,6 +149,7 @@
 .kit-hero-form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-3); }
 
 .kit-try-section {
+  scroll-margin-top: 72px;
   padding-top: 40px;
   border-top: 1.5px solid color-mix(in srgb, var(--gz-outline) 16%, transparent);
 }

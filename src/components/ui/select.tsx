@@ -31,6 +31,7 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
           data-slot="select-content"
           position={position}
           sideOffset={sideOffset}
+          collisionPadding={8}
           className={cn("gz-menu", position === "popper" && "gz-menu--select", className)}
           {...props}
         >

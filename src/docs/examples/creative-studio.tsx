@@ -57,6 +57,7 @@ export default function CreativeStudio() {
         <label>
           Size{" "}
           <select
+            className="gz-input w-auto"
             value={format}
             onChange={(e) => setFormat(e.target.value as Format)}
           >
@@ -70,6 +71,7 @@ export default function CreativeStudio() {
         <label>
           Palette{" "}
           <select
+            className="gz-input w-auto"
             value={palette}
             onChange={(e) => setPalette(e.target.value as Palette)}
           >
@@ -81,6 +83,7 @@ export default function CreativeStudio() {
         <label>
           Finish{" "}
           <select
+            className="gz-input w-auto"
             value={material}
             onChange={(e) => setMaterial(e.target.value as Finish)}
           >

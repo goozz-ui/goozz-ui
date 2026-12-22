@@ -42,11 +42,15 @@ try {
         assert.ok(existsSync("dist"+href+"/index.html"),href);
       }
       if(path==="/business/"){
-        await page.getByRole("button",{name:"Q1",exact:true}).click();
-        assert.equal(await page.locator(".business-report output").textContent(),"$57,000");
-        await page.locator('input[name="name"]').fill("Atlas");
-        await page.locator('input[name="owner"]').fill("Minh");
+        const revenue=page.getByRole("group",{name:"Sample revenue"});
+        await revenue.getByRole("radio",{name:"Q1",exact:true}).click();
+        assert.equal(await revenue.locator("output").textContent(),"$57,000");
         await page.getByRole("button",{name:"Add account"}).click();
+        const sheet=page.getByRole("dialog");
+        await sheet.getByLabel("Company").fill("Atlas");
+        await sheet.getByLabel("Owner").fill("Minh");
+        await sheet.getByRole("button",{name:"Add account"}).click();
+        await sheet.waitFor({state:"detached"});
         assert.match(await page.locator("#try").innerText(),/Added Atlas/);
         assert.match(await page.locator("#try input").first().evaluate(el=>getComputedStyle(el).fontFamily),/Goozz Sans/);
         if(width<=390){
