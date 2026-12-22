@@ -8,7 +8,7 @@ export default function RatingAverage() {
       {dishes.map(([dish, score, votes]) => (
         <li key={dish} className="flex flex-wrap items-center justify-between gap-x-4">
           <span>{dish}</span>
-          <span className="flex items-center gap-2"><Rating readOnly aria-label={dish} value={score} style={{ "--star": "20px" } as React.CSSProperties} /><span className="gz-hint tabular-nums">{score} ({votes})</span></span>
+          <span className="flex items-center gap-2"><Rating readOnly aria-label={dish} value={score} style={{ "--star": "20px" } as React.CSSProperties} /><span className="gz-hint w-20 tabular-nums">{score} ({votes})</span></span>
         </li>
       ))}
     </ul>
