@@ -32,7 +32,8 @@ function DatePicker(props: DatePickerProps) {
   const textId = React.useId();
 
   const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" });
-  const text = !from ? placeholder : !range ? fmt.format(from) : range.to ? fmt.formatRange(from, range.to) : `${fmt.format(from)} –`;
+  // Node writes thin spaces round the dash and Chrome plain ones: one of them, or hydration fails
+  const text = !from ? placeholder : !range ? fmt.format(from) : range.to ? fmt.formatRange(from, range.to).replace(/\u2009/g, " ") : `${fmt.format(from)} –`;
   const calendar = {
     mode, selected: value, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale: localeProp, labels,
     disabled: disabledDays,

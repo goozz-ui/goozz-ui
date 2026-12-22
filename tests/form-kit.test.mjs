@@ -66,3 +66,8 @@ test("DataTable writes no English outside its default labels", () => {
   const body = source.slice(source.indexOf("const LabelsContext"));
   assert.deepEqual(body.match(/(?:label|placeholder|valuetext)=(?:"|\{`)[A-Z][^"`]*|>\s*[A-Z][a-z]+[^<>{}()=;]*</g) ?? [], []);
 });
+
+test("a range of days reads the same from the server and in the browser", () => {
+  const source = readFileSync(new URL("../src/components/ui/date-picker.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes('formatRange(from, range.to).replace(/\\u2009/g, " ")'), "the thin spaces only Node writes are made plain");
+});
