@@ -597,10 +597,10 @@ export type SpatialSurfaceProps = {
   /** Share of black the lower lip is: 0.2 on a chosen checkbox, 0.12 on the thumbs. Default 0.12. */
   lipAlpha?: number;
   /**
-   * A clear glass veil instead of the tone's tint (--gz-glass-fill, or --gz-glass-fill-hover for "hover"), the
+   * A clear glass veil instead of the tone's tint (--gz-glass-fill, --gz-glass-fill-hover for "hover", or a tint of the text for "ink"), the
    * clear controls of glass.css: a checkbox, a radio, a thumb.
    */
-  veil?: "fill" | "hover";
+  veil?: "fill" | "hover" | "ink";
   /** Liquid Glass only: the kit's sheen and rim on the face. Off for a veil that is the fill alone (.gz-toggle:hover). Default on. */
   sheen?: boolean;
   /** Share of the tint a glass face keeps, instead of its tone's own (--gz-glass-fill-alpha and the like). */

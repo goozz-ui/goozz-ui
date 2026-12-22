@@ -140,6 +140,18 @@ export const components: ComponentDoc[] = [
     ],
   },
   {
+    slug: "copy-button", title: "Copy Button", file: "copy-button", extraFiles: ["button"], dependencies: ["@goozz-ui/icons"],
+    description: "Copies a text and says so: the icon turns into a check for two seconds, and a screen reader hears it.",
+    examples: [{ id: "copy-button-demo" }],
+    usage: `import { CopyButton } from "@/components/ui/copy-button"\n\n<CopyButton value={inviteCode} />\n<CopyButton value={link}>Copy link</CopyButton>`,
+    props: [
+      { name: "value", type: "string", description: "The text that goes to the clipboard." },
+      { name: "children", type: "ReactNode", description: "A label beside the icon. Without it the button is an icon named by labels.copy." },
+      { name: "labels", type: "Partial<CopyButtonLabels>", description: "copy, copied and failed, for other languages." },
+    ],
+    notes: ["When the browser refuses, the button turns red and says so. Browsers allow copying on https and localhost only.", "variant and size work as on Button."],
+  },
+  {
     slug: "field", title: "Field", file: "field", extraFiles: ["label"], dependencies: ["radix-ui"],
     description: "One form row: a label, a control, a hint and a message. Field gives them ids and wires them together, so a click on the label, a screen reader and the invalid look all find the same control.",
     examples: [
@@ -179,6 +191,47 @@ import { Input } from "@/components/ui/input"
     ],
     usage: `import { Input } from "@/components/ui/input"\n\n<Input placeholder="Name your village…" />`,
     notes: ["Set aria-invalid=\"true\" for errors and always pair it with text; colour alone is never the only signal."],
+  },
+  {
+    slug: "input-group", title: "Input Group", file: "input-group", extraFiles: ["input"], dependencies: [],
+    description: "An icon, a unit, the text and a button in one well. A click on any quiet part lands in the text.",
+    examples: [{ id: "input-group-demo" }],
+    usage: `import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"\n\n<InputGroup>\n  <InputGroupInput aria-label="Price" inputMode="decimal" />\n  <InputGroupAddon>coins / kg</InputGroupAddon>\n</InputGroup>`,
+    props: [
+      { name: "InputGroupInput", type: "input props", description: "The text itself. Its focus, aria-invalid and disabled dress the whole well." },
+      { name: "InputGroupAddon", type: "span props", description: "An icon or a unit. Add aria-hidden to an icon that only decorates." },
+      { name: "Button", type: 'variant="ghost" size="icon-sm"', description: "Any Button of the kit fits in the well: clear, show, copy." },
+    ],
+    notes: ["Inside a Field, wrap InputGroupInput with FieldControl, not the group."],
+  },
+  {
+    slug: "tag-input", title: "Tag Input", file: "tag-input", extraFiles: ["input-group", "badge", "lib/controllable", "lib/tags"], dependencies: ["@goozz-ui/icons"],
+    description: "Several short words in one field. Enter, a comma, a pasted list or leaving the field makes a tag; Backspace takes the last one back.",
+    examples: [{ id: "tag-input-demo" }],
+    usage: `import { TagInput } from "@/components/ui/tag-input"\n\n<TagInput aria-label="Labels" defaultValue={["rice"]} onValueChange={setTags} />`,
+    props: [
+      { name: "value / defaultValue", type: "string[]", description: "The tags." },
+      { name: "onValueChange", type: "(tags: string[]) => void", description: "Called when tags are added or one is removed." },
+      { name: "maxTags", type: "number", description: "The most it takes. Then it only removes." },
+      { name: "name", type: "string", description: "Sends one form value for each tag." },
+      { name: "labels", type: "Partial<TagInputLabels>", description: "remove, added and removed: what a screen reader hears." },
+    ],
+    notes: ["A word that is already there is not added again. Capitals do not count as a difference; accents do.", "To choose from a known list, use Combobox."],
+  },
+  {
+    slug: "file-upload", title: "File Upload", file: "file-upload", extraFiles: ["input", "button", "progress", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
+    description: "Drop files or press to choose them, with a row for each: its size, its progress, its check or what went wrong.",
+    examples: [{ id: "file-upload-demo", description: "Nothing leaves your computer in this example." }],
+    usage: `import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file-upload"\n\n<FileUpload multiple accept="image/*" maxSize={5_000_000} onFiles={send} onReject={explain}>\n  Pictures up to 5 MB\n</FileUpload>\n<FileUploadList>\n  <FileUploadItem name="terrace.jpg" size={1_240_000} progress={40} onRemove={cancel} />\n</FileUploadList>`,
+    props: [
+      { name: "onFiles", type: "(files: File[]) => void", description: "The files that pass accept, maxSize and multiple. You keep and send them." },
+      { name: "onReject", type: '(rejected: { file, reason }[]) => void', description: 'The files turned away, for "type", "size" or "count".' },
+      { name: "accept / multiple / maxSize", type: "string / boolean / number", description: "Which files, more than one, and the most bytes of one file. They hold for a drop too." },
+      { name: "label / children", type: "ReactNode", description: "The invitation, and the small print under it." },
+      { name: "FileUploadItem · progress", type: "number", description: "0 to 100. A bar until it is 100, then a check." },
+      { name: "FileUploadItem · error", type: "ReactNode", description: "Why this file failed. Takes the place of the bar." },
+    ],
+    notes: ["accept is read from the name and the type the browser reports. Check the content of a file again on your server."],
   },
   {
     slug: "number-field", title: "Number Field", file: "number-field", extraFiles: ["button", "input", "lib/controllable", "lib/number-step"], dependencies: ["@goozz-ui/icons"],
@@ -259,6 +312,20 @@ import { Input } from "@/components/ui/input"
     usage: `import { Slider } from "@/components/ui/slider"\n\n<Slider defaultValue={[60]} max={100} step={1} aria-label="Volume" />`,
   },
   {
+    slug: "rating", title: "Rating", file: "rating", extraFiles: ["lib/controllable", "sound"], dependencies: ["radix-ui", "@goozz-ui/icons"],
+    description: "A score in stars. Pick one with a click or the arrow keys, or show an average down to a part of a star.",
+    examples: [{ id: "rating-demo" }, { id: "rating-average", title: "An average", description: "`readOnly` is one picture to a screen reader: “Pumpkin soup: 4.6 of 5”." }],
+    usage: `import { Rating } from "@/components/ui/rating"\n\n<Rating aria-label="Rate the soup" onValueChange={(score) => save(score)} />\n<Rating readOnly aria-label="Soup" value={4.6} />`,
+    props: [
+      { name: "value / defaultValue", type: "number", default: "0", description: "The score. 0 is not rated." },
+      { name: "onValueChange", type: "(value: number) => void", description: "Called when a star is picked." },
+      { name: "max", type: "number", default: "5", description: "How many stars." },
+      { name: "readOnly", type: "boolean", default: "false", description: "Shows a score nobody can change here." },
+      { name: "labels", type: "Partial<RatingLabels>", description: "score: the name of a score, for other languages." },
+    ],
+    notes: ["Set --star for another size: style={{ \"--star\": \"20px\" }}."],
+  },
+  {
     slug: "layout", title: "Layout", file: "layout", dependencies: ["radix-ui"], extraFiles: ["sound", "lib/sound-engine", "lib/lotus-drops"],
     description: "Use Container for page gutters, Stack for vertical spacing, Inline for wrapping rows and Grid for columns that fit the available width.",
     examples: [{ id: "layout-demo", description: "Resize the preview to see the beds wrap. The grid fits its parent, including inside a sidebar." }],
@@ -307,7 +374,7 @@ import { Input } from "@/components/ui/input"
   {
     slug: "dashboard", title: "Dashboard", file: "dashboard", extraFiles: ["lib/controllable"], dependencies: [],
     description: "Responsive metric cards, a horizontal bar chart, notifications, onboarding and empty states. The host owns data and actions.",
-    examples: [{ id: "dashboard-demo" }],
+    examples: [{ id: "dashboard-demo" }, { id: "empty-state-demo", title: "Empty state", description: "Say what will be here, and give the first step." }],
     usage: `import { Dashboard, MetricCard, Chart, EmptyState, NotificationCenter, Onboarding } from "@goozz-ui/ui"
 
 <Dashboard>
@@ -320,7 +387,7 @@ import { Input } from "@/components/ui/input"
       { name: "NotificationCenter · items", type: "{ id: string, content: ReactNode, unread?: boolean, action?: ReactNode }[]", description: "Provide a section label. Translate with labels.unread and emptyText." },
       { name: "Onboarding · steps", type: "{ title: string, content: ReactNode }[]", description: "Provide onFinish. labels sets back, next and finish; step, defaultStep and onStepChange control the shown step. No steps renders nothing." },
     ],
-    notes: ["EmptyState accepts content and actions as children. Use Time Series Chart for live telemetry."],
+    notes: ["EmptyState takes art, a title, and the words and buttons as children. Use Time Series Chart for live telemetry."],
   },
   {
     slug: "command-palette", title: "Command Palette", file: "command-palette", extraFiles: ["lib/controllable", "lib/fold"], dependencies: [],
@@ -423,6 +490,19 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "stepper", title: "Stepper", file: "stepper", dependencies: ["@goozz-ui/icons"],
+    description: "Where you are in a task of several steps. In a narrow place the steps stand under each other by themselves.",
+    examples: [{ id: "stepper-demo" }, { id: "stepper-narrow", title: "In a narrow place" }],
+    usage: `import { Stepper } from "@/components/ui/stepper"\n\n<Stepper step={1} steps={[{ title: "Basket" }, { title: "Delivery" }, { title: "Payment" }]} />`,
+    props: [
+      { name: "steps", type: "{ title: ReactNode, description?: ReactNode }[]", description: "The steps in order." },
+      { name: "step", type: "number", description: "The current one, from 0. Give steps.length when all are done." },
+      { name: "onStepChange", type: "(step: number) => void", description: "Makes the finished steps buttons that go back." },
+      { name: "labels", type: "Partial<StepperLabels>", description: "done: said after a finished step." },
+    ],
+    notes: ["It shows the way; the content of a step and its Back and Next are yours. For a short tour with both, use Onboarding from the App kit."],
+  },
+  {
     slug: "avatar", title: "Avatar", file: "avatar", dependencies: ["radix-ui"],
     description: "Round token with a wall. Tilts on hover.",
     examples: [{ id: "avatar-demo" }],
@@ -519,7 +599,7 @@ const columns: DataTableColumnDef<Plot>[] = [
 />`,
     props: [
       { name: "aria-label", type: "string", description: "Accessible name of the table, e.g. \"Plots\"." },
-      { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Visible text: searchPlaceholder for the search field, error for the error state." },
+      { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Every word the table says, visible or for screen readers: search, filters, sorting, selection, paging, empty and error. Pass the ones to change; those that hold a number or a name are functions." },
       { name: "columns / data", type: "DataTableColumnDef<T>[] / T[]", description: "TanStack Table v9 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
       { name: "pin", type: "{ left?: string[]; right?: string[] }", description: "Columns frozen to the edges (ID/name left, actions right). The middle scrolls." },
       { name: "facets", type: "{ column; title; options? }[]", description: "One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`." },
@@ -542,17 +622,18 @@ const columns: DataTableColumnDef<Plot>[] = [
   {
     slug: "sheet", title: "Sheet", file: "sheet", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
     description: "A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones.",
-    examples: [{ id: "sheet-demo" }, { id: "sheet-sides", title: "Sides" }],
+    examples: [{ id: "sheet-demo" }, { id: "sheet-drawer", title: "Drawer", description: "The bottom sheet follows the finger: pull its bar down, or flick it, to close." }, { id: "sheet-sides", title: "Sides" }],
     usage: `import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetClose } from "@/components/ui/sheet"\n\n<SheetContent side="bottom">…</SheetContent>`,
-    props: [{ name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"right"', description: "Edge it slides from." }],
+    props: [{ name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"right"', description: "Edge it slides from. The bottom one has a bar to pull it closed." },
+      { name: "closeLabel", type: "string", default: '"Close"', description: "Name of the close button, for other languages." },
+    ],
   },
   {
-    slug: "calendar", title: "Calendar", file: "calendar", extraFiles: ["glyphs"], dependencies: [],
+    slug: "calendar", title: "Calendar", file: "calendar", extraFiles: ["glyphs", "lib/use-locale"], dependencies: [],
     description: "A board of date tiles. Pick one day or a range; marked days get a dot. Full keyboard support and no date library.",
     examples: [
       { id: "calendar-demo" },
       { id: "calendar-range", title: "Range", description: "`mode=\"range\"`: the first tap sets the start, the second the end, and the band previews as you hover. Sundays are disabled here." },
-      { id: "calendar-picker", title: "Date picker", description: "A Calendar inside a Popover, opened from an outline Button. Past days are disabled." },
     ],
     usage: `import { Calendar } from "@/components/ui/calendar"\n\nconst [day, setDay] = useState<Date>()\n<Calendar mode="single" selected={day} onSelect={setDay} />`,
     props: [
@@ -566,6 +647,20 @@ const columns: DataTableColumnDef<Plot>[] = [
       { name: "locale", type: "string", default: "browser", description: "BCP 47 locale for month and weekday names, e.g. \"vi-VN\"." },
     ],
     notes: ["Keyboard: arrows move a day or a week, Home and End go to the week's start and end, PageUp and PageDown change the month (with Shift, the year), Enter or Space picks.", "Uses the native Date in local time; bring your own date library only for formatting if you like."],
+  },
+  {
+    slug: "date-picker", title: "Date Picker", file: "date-picker", extraFiles: ["select", "calendar", "portal-theme", "lib/use-locale"], dependencies: ["radix-ui", "@goozz-ui/icons"],
+    description: "A Calendar behind a button that shows the picked day, or the range. It opens on that day and closes when the choice is complete.",
+    examples: [{ id: "date-picker-demo" }, { id: "date-picker-range", title: "Range" }],
+    usage: `import { DatePicker } from "@/components/ui/date-picker"\n\nconst [day, setDay] = useState<Date>()\n<DatePicker aria-label="Sowing day" selected={day} onSelect={setDay} />`,
+    props: [
+      { name: "mode", type: '"single" | "range"', default: '"single"', description: "One day, or a from–to range." },
+      { name: "selected / defaultSelected / onSelect", type: "as on Calendar", description: "The picked day or range. Press the picked day again to clear it." },
+      { name: "disabledDays", type: "(day: Date) => boolean", description: "Return true to turn a day off. disabled turns off the whole picker." },
+      { name: "placeholder", type: "string", default: '"Pick a date"', description: "Shown while no day is picked." },
+      { name: "name", type: "string", description: "Sends 2026-12-22 with a form, or 2026-12-22/2026-12-25 for a range." },
+      { name: "locale / weekStartsOn / marked / labels", type: "as on Calendar", description: "Passed on to the Calendar." },
+    ],
   },
   {
     slug: "select", title: "Select", file: "select", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
@@ -616,6 +711,19 @@ const columns: DataTableColumnDef<Plot>[] = [
     usage: `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"`,
   },
   {
+    slug: "context-menu", title: "Context Menu", file: "context-menu", extraFiles: ["glyphs", "portal-theme"], dependencies: ["radix-ui"],
+    description: "The actions of a thing, at the pointer. Opens with a right click, a long press, or the menu key.",
+    examples: [{ id: "context-menu-demo" }],
+    usage: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"\n\n<ContextMenu>\n  <ContextMenuTrigger>Plot 7</ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem onSelect={water}>Water</ContextMenuItem>\n  </ContextMenuContent>\n</ContextMenu>`,
+    props: [
+      { name: "ContextMenuItem · variant", type: '"default" | "destructive"', default: '"default"', description: "Red ink for an act that removes something." },
+      { name: "ContextMenuItem · onSelect", type: "(event: Event) => void", description: "Called on a click or Enter. Prevent it to keep the menu open." },
+      { name: "ContextMenuCheckboxItem", type: "checked, onCheckedChange", description: "An item that is on or off." },
+      { name: "ContextMenuLabel / Separator / Shortcut", type: "", description: "A heading, a rule, and the keys at the right end." },
+    ],
+    notes: ["Nobody sees that it is there. Offer the same actions in a visible place, such as a Dropdown Menu.", "Give the trigger tabIndex={0} if it takes no focus by itself, so the menu key reaches it."],
+  },
+  {
     slug: "popover", title: "Popover", file: "popover", dependencies: ["radix-ui"],
     props: [
       { name: "open / defaultOpen", type: "boolean", description: "Control or initialize the panel." },
@@ -625,6 +733,18 @@ const columns: DataTableColumnDef<Plot>[] = [
     description: "A small board that pops out of its trigger.",
     examples: [{ id: "popover-demo" }],
     usage: `import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"`,
+  },
+  {
+    slug: "hover-card", title: "Hover Card", file: "hover-card", extraFiles: ["portal-theme"], dependencies: ["radix-ui"],
+    description: "A preview of what a link leads to, on hover or keyboard focus.",
+    examples: [{ id: "hover-card-demo" }],
+    usage: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card"`,
+    props: [
+      { name: "HoverCardTrigger · href", type: "string", description: "The trigger is a link. Use asChild for your router's." },
+      { name: "openDelay / closeDelay", type: "number", default: "300 / 150", description: "Milliseconds before it opens and closes." },
+      { name: "HoverCardContent · side / align", type: '"top" | "right" | "bottom" | "left" / "start" | "center" | "end"', description: "Where it stands." },
+    ],
+    notes: ["A phone has no hover, so the card holds nothing that is not on the page behind the link. For content people need, use Popover; for the name of an icon, Tooltip."],
   },
   {
     slug: "accordion", title: "Accordion", file: "accordion", extraFiles: ["glyphs"], dependencies: ["radix-ui"],
@@ -689,6 +809,7 @@ const columns: DataTableColumnDef<Plot>[] = [
       { name: "aria-label", type: "string", description: "Distinguish multiple navigation regions." },
       { name: "PaginationLink.href", type: "string", description: "Link to a page that works without client navigation." },
       { name: "PaginationLink.isActive", type: "boolean", description: "Identify the current page." },
+      { name: "PaginationLink.asChild", type: "boolean", description: "Use your router's link in place of the anchor. Previous and Next take it too, and their children replace the word." },
     ],
     description: "Page links as small blocks; the current page is the raised primary one.",
     examples: [{ id: "pagination-demo" }],
@@ -961,12 +1082,12 @@ export const pages: Page[] = [
 
 /** Sidebar and index sections for components, in reading order. */
 export const COMPONENT_SECTIONS: [string, string[]][] = [
-  ["Forms", ["button", "field", "input", "number-field", "textarea", "label", "checkbox", "radio-group", "switch", "slider", "select", "combobox", "toggle-group", "calendar"]],
+  ["Forms", ["button", "copy-button", "field", "input", "input-group", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
-  ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "dropdown-menu", "tooltip"]],
-  ["Feedback", ["alert", "toast", "progress", "skeleton"]],
+  ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
+  ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
@@ -1026,7 +1147,8 @@ export const NAV: NavGroup[] = [
     ],
   },
 ];
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "app-shell", "dashboard", "command-palette", "display-text", "goozz-frame", "game-shell", "knob", "gauge", "status-indicator", "time-series-chart", "quest-log", "achievements", "daily-reward", "plot-grid", "growth-timer", "day-clock", "dialogue-box", "reward-reveal", "game-menu", "crafting", "order-board", "leaderboard", "speed-lines", "screen-flash", "character-portrait", "cut-in", "combo-counter", "scoreboard", "skill-charge", "victory-banner", "game-moments", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"];
+/** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

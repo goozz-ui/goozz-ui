@@ -1,9 +1,11 @@
-// The logic of NumberField and of every accent-blind search. Run: pnpm test
+// The logic of the form kit: numbers, tags, dropped files, and every accent-blind search. Run: pnpm test
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileMatches, formatBytes, sortFiles } from "../src/lib/file-accept.ts";
 import { fold } from "../src/lib/fold.ts";
 import { readNumber, stepNumber } from "../src/lib/number-step.ts";
+import { addTags } from "../src/lib/tags.ts";
 
 test("a typed number reads with a comma or a point; an empty text is null and a word is not a number", () => {
   assert.deepEqual(["1.5", "1,5", " -3 ", "−3", ".5", "2."].map(readNumber), [1.5, 1.5, -3, -3, 0.5, 2]);
@@ -34,4 +36,38 @@ test("all that floats shares one layer, so a menu lies over the dialog it is in"
   const css = readFileSync(new URL("../src/styles/components.css", import.meta.url), "utf8");
   for (const rule of [".gz-tooltip", ".gz-overlay", ".gz-dialog", ".gz-popover, .gz-menu", ".gz-sheet"])
     assert.equal(css.split(`\n  ${rule} {`)[1]?.match(/z-index: (\d+)/)?.[1], "50", rule);
+});
+
+test("typed or pasted text becomes tags: trimmed, without repeats, accents kept apart, up to the limit", () => {
+  assert.deepEqual(addTags(["rice"], " corn,, RICE\nluffa ,corn"), ["rice", "corn", "luffa"]);
+  assert.deepEqual(addTags(["ma"], "má"), ["ma", "má"]);
+  assert.deepEqual(addTags(["a"], "b,c,d", 3), ["a", "b", "c"]);
+});
+
+test("a drop obeys accept, maxSize and multiple as the file dialog does, and says why a file was turned away", () => {
+  const file = (name, type, size = 1) => ({ name, type, size });
+  assert.ok(fileMatches(file("A.CSV", ""), ".csv, image/*"));
+  assert.ok(fileMatches(file("a", "image/png"), ".csv, image/*"));
+  assert.ok(!fileMatches(file("image.txt", "text/plain"), ".csv, image/*"));
+  assert.ok(fileMatches(file("any.bin", "")));
+  const { kept, rejected } = sortFiles([file("a.txt", "text/plain"), file("b.png", "image/png", 9), file("c.png", "image/png"), file("d.png", "image/png")], { accept: "image/*", maxSize: 5 });
+  assert.deepEqual(kept.map((f) => f.name), ["c.png"]);
+  assert.deepEqual(rejected.map((r) => [r.file.name, r.reason]), [["a.txt", "type"], ["b.png", "size"], ["d.png", "count"]]);
+});
+
+test("a file size reads in the language of the page", () => {
+  assert.equal(formatBytes(1_240_000, "en"), "1.2 MB");
+  assert.match(formatBytes(1_240_000, "vi"), /^1,2\sMB$/);
+  assert.match(formatBytes(0, "en"), /^0 bytes?$/);
+});
+
+test("DataTable writes no English outside its default labels", () => {
+  const source = readFileSync(new URL("../src/components/ui/data-table.tsx", import.meta.url), "utf8");
+  const body = source.slice(source.indexOf("const LabelsContext"));
+  assert.deepEqual(body.match(/(?:label|placeholder|valuetext)=(?:"|\{`)[A-Z][^"`]*|>\s*[A-Z][a-z]+[^<>{}()=;]*</g) ?? [], []);
+});
+
+test("a range of days reads the same from the server and in the browser", () => {
+  const source = readFileSync(new URL("../src/components/ui/date-picker.tsx", import.meta.url), "utf8");
+  assert.ok(source.includes('formatRange(from, range.to).replace(/\\u2009/g, " ")'), "the thin spaces only Node writes are made plain");
 });

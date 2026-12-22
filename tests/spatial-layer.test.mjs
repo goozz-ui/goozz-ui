@@ -400,7 +400,7 @@ test("under Liquid Glass the boards lose their borders, the tooltip becomes a ca
 });
 
 test("a layer scales and turns from the edge that faces its anchor, as the Radix content's transform-origin does", () => {
-  declares(css, ".gz-popover, .gz-menu", "transform-origin: var(--radix-popover-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, top)));");
+  declares(css, ".gz-popover, .gz-menu", "transform-origin: var(--radix-popover-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, var(--radix-context-menu-content-transform-origin, var(--radix-hover-card-content-transform-origin, top)))));");
   assert.deepEqual(LAYER_ORIGIN, { top: { x: 0.5, y: 0 }, bottom: { x: 0.5, y: 1 }, left: { x: 1, y: 0.5 }, right: { x: 0, y: 0.5 } });
 });
 

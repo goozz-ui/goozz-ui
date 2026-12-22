@@ -113,6 +113,7 @@
     .gz-badge { padding: 2px 8px; font-size: 12px; border-color: transparent; }
     .gz-input, .gz-textarea { padding-block: 7px; background-color: var(--gz-surface); }
     .gz-input::placeholder { color: var(--gz-text-muted); }
+    .gz-input.gz-tags { padding-block: 2px; }
     :scope[data-material] :is(.gz-button, .gz-select, .gz-dt__facet, .gz-badge, .gz-input, .gz-textarea, .gz-checkbox, .gz-toggle) {
       background-image: none;
       box-shadow: none;

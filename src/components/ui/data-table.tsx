@@ -118,12 +118,77 @@ export const facetFilter: FilterFn<DataTableFeatures, any> = (row, id, value: st
 export type DataTableLabels = {
   searchPlaceholder: string;
   error: string;
+  /** `table` is the table's `aria-label`. */
+  search: (table: string) => string;
+  filters: (table: string) => string;
+  sortBy: (title: string, direction: "asc" | "desc" | false) => string;
+  find: (title: string) => string;
+  noMatch: string;
+  clearFilter: string;
+  /** The count of chosen filter values, and of selected rows. */
+  selected: (count: number) => string;
+  selectPage: string;
+  selectRow: string;
+  selectedRows: string;
+  clearSelection: string;
+  lastGood: (when: string) => string;
+  retry: string;
+  noResults: string;
+  empty: string;
+  reset: string;
+  resetFilters: string;
+  rows: (count: number) => string;
+  columns: string;
+  chooseColumns: string;
+  columnWidths: string;
+  resetWidths: string;
+  pixels: (width: number) => string;
+  range: (from: number, to: number, total: number) => string;
+  rowsPerPage: string;
+  page: (page: number, pages: number) => string;
+  firstPage: string;
+  previousPage: string;
+  nextPage: string;
+  lastPage: string;
 };
 
 export const DEFAULT_DATA_TABLE_LABELS: DataTableLabels = {
   searchPlaceholder: "Search…",
   error: "Couldn’t load this list.",
+  search: (table) => `Search ${table}`,
+  filters: (table) => `${table} filters`,
+  sortBy: (title, direction) => `Sort by ${title}${direction ? (direction === "asc" ? ", ascending" : ", descending") : ""}`,
+  find: (title) => `Find ${title.toLowerCase()}`,
+  noMatch: "No match.",
+  clearFilter: "Clear filter",
+  selected: (count) => `${count} selected`,
+  selectPage: "Select all rows on this page",
+  selectRow: "Select row",
+  selectedRows: "Selected rows",
+  clearSelection: "Clear selection",
+  lastGood: (when) => `Last good data: ${when}`,
+  retry: "Retry",
+  noResults: "Nothing matches these filters.",
+  empty: "Nothing here yet.",
+  reset: "Reset",
+  resetFilters: "Reset filters",
+  rows: (count) => `${count} ${count === 1 ? "row" : "rows"}`,
+  columns: "Columns",
+  chooseColumns: "Choose columns",
+  columnWidths: "Column widths",
+  resetWidths: "Reset widths",
+  pixels: (width) => `${width} pixels`,
+  range: (from, to, total) => `${from}–${to} of ${total}`,
+  rowsPerPage: "Rows per page",
+  page: (page, pages) => `Page ${page} of ${pages}`,
+  firstPage: "First page",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  lastPage: "Last page",
 };
+
+// headers and filters are drawn by the caller's column definitions, out of reach of a prop
+const LabelsContext = React.createContext(DEFAULT_DATA_TABLE_LABELS);
 
 type DataTableProps<T extends RowData> = {
   /** Accessible name of the table, e.g. "Plots". */
@@ -134,7 +199,7 @@ type DataTableProps<T extends RowData> = {
   /** Column ids frozen to the left and right edges. The selection column is added to the left automatically. */
   pin?: { left?: string[]; right?: string[] };
   facets?: DataTableFacet[];
-  /** Visible text: `searchPlaceholder` (the search field), `error` (the error state). */
+  /** The table's own words, visible and for screen readers. Pass the ones to change. */
   labels?: Partial<DataTableLabels>;
   /** Turns on row selection; renders bulk actions for the selected rows. */
   bulkActions?: (rows: T[], clear: () => void) => React.ReactNode;
@@ -246,6 +311,7 @@ export function IconAction({ label, children, className, variant = "ghost", ...p
 
 /** Sortable header. Click cycles ascending → descending → off. */
 export function DataTableColumnHeader<T extends RowData>({ column, title }: { column: Column<DataTableFeatures, T, unknown>; title: string }) {
+  const L = React.useContext(LabelsContext);
   if (!column.getCanSort()) return <span>{title}</span>;
   const dir = column.getIsSorted();
   return (
@@ -254,7 +320,7 @@ export function DataTableColumnHeader<T extends RowData>({ column, title }: { co
       className="gz-table__sort"
       data-dir={dir || "none"}
       onClick={column.getToggleSortingHandler()}
-      aria-label={`Sort by ${title}${dir ? (dir === "asc" ? ", ascending" : ", descending") : ""}`}
+      aria-label={L.sortBy(title, dir)}
     >
       {title}
       {dir && <ArrowUpGlyph />}
@@ -263,6 +329,7 @@ export function DataTableColumnHeader<T extends RowData>({ column, title }: { co
 }
 
 function FacetFilter<T extends RowData>({ column, title, options }: { column: Column<DataTableFeatures, T, unknown>; title: string; options?: DataTableFacet["options"] }) {
+  const L = React.useContext(LabelsContext);
   const counts = column.getFacetedUniqueValues();
   const opts = options ?? [...counts.keys()].map((v) => ({ label: String(v), value: String(v) })).sort((a, b) => a.label.localeCompare(b.label));
   const chosen = new Set((column.getFilterValue() as string[] | undefined) ?? []);
@@ -278,7 +345,7 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
           {chosen.size > 0 && (
             <span className="gz-dt__facet-values">
               {chosen.size > 2 ? (
-                <span className="gz-dt__chip">{chosen.size} selected</span>
+                <span className="gz-dt__chip">{L.selected(chosen.size)}</span>
               ) : (
                 [...chosen].map((v) => <span key={v} className="gz-dt__chip">{opts.find((o) => o.value === v)?.label ?? v}</span>)
               )}
@@ -287,7 +354,7 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="gz-dt__pop">
-        {opts.length > 6 && <input className="gz-input gz-dt__pop-search" placeholder={`Find ${title.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Find ${title}`} />}
+        {opts.length > 6 && <input className="gz-input gz-dt__pop-search" placeholder={`${L.find(title)}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={L.find(title)} />}
         <div className="gz-dt__pop-list" role="group" aria-label={title}>
           {shown.map((o) => {
             const on = chosen.has(o.value);
@@ -306,11 +373,11 @@ function FacetFilter<T extends RowData>({ column, title, options }: { column: Co
               </label>
             );
           })}
-          {shown.length === 0 && <p className="m-0 px-2 py-3 text-sm text-text-muted">No match.</p>}
+          {shown.length === 0 && <p className="m-0 px-2 py-3 text-sm text-text-muted">{L.noMatch}</p>}
         </div>
         {chosen.size > 0 && (
           <div className="gz-dt__pop-foot">
-            <Button size="sm" variant="ghost" className="w-full" onClick={() => set(new Set())}>Clear filter</Button>
+            <Button size="sm" variant="ghost" className="w-full" onClick={() => set(new Set())}>{L.clearFilter}</Button>
           </div>
         )}
       </PopoverContent>
@@ -355,7 +422,7 @@ export function DataTable<T extends RowData>({
   resizable = false,
   className,
 }: DataTableProps<T>) {
-  const { searchPlaceholder, error: errorText } = { ...DEFAULT_DATA_TABLE_LABELS, ...labelsProp };
+  const L = { ...DEFAULT_DATA_TABLE_LABELS, ...labelsProp };
   const fromUrl = React.useMemo(() => readUrl(urlKey), [urlKey]);
   const [sorting, setSortingValue] = useControllable<SortingState>(sortingProp, fromUrl.sorting ?? defaultSorting, onSortingChange);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(fromUrl.filters ?? []);
@@ -392,15 +459,15 @@ export function DataTable<T extends RowData>({
         <Checkbox
           checked={table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? "indeterminate" : false}
           onCheckedChange={(v) => table.toggleAllPageRowsSelected(!!v)}
-          aria-label="Select all rows on this page"
+          aria-label={L.selectPage}
         />
       ),
       cell: ({ row }) => (
-        <Checkbox checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(!!v)} aria-label="Select row" />
+        <Checkbox checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(!!v)} aria-label={L.selectRow} />
       ),
     };
     return [select, ...userColumns];
-  }, [enableSelection, userColumns]);
+  }, [enableSelection, userColumns, L.selectPage, L.selectRow]);
 
   const table = useTable({
     features,
@@ -499,10 +566,10 @@ export function DataTable<T extends RowData>({
             <div className="gz-dt__state gz-dt__state--error" role="alert">
               <CloseGlyph />
               <div className="grid">
-                <span>{errorText}</span>
-                {lastGood && <span className="text-sm text-text-muted">Last good data: {lastGood}</span>}
+                <span>{L.error}</span>
+                {lastGood && <span className="text-sm text-text-muted">{L.lastGood(lastGood)}</span>}
               </div>
-              {onRetry && <IconAction label="Retry" variant="outline" onClick={onRetry}><RefreshGlyph /></IconAction>}
+              {onRetry && <IconAction label={L.retry} variant="outline" onClick={onRetry}><RefreshGlyph /></IconAction>}
             </div>
           </td>
         </tr>
@@ -515,8 +582,8 @@ export function DataTable<T extends RowData>({
             <div className="gz-dt__state">
               {emptyText ?? (
                 <>
-                  <span>{isFiltered ? "Nothing matches these filters." : "Nothing here yet."}</span>
-                  {isFiltered && <IconAction label="Reset filters" variant="outline" onClick={reset}><RefreshGlyph /></IconAction>}
+                  <span>{isFiltered ? L.noResults : L.empty}</span>
+                  {isFiltered && <IconAction label={L.resetFilters} variant="outline" onClick={reset}><RefreshGlyph /></IconAction>}
                 </>
               )}
             </div>
@@ -549,37 +616,38 @@ export function DataTable<T extends RowData>({
   const to = Math.min(filtered, (pageIndex + 1) * pageSize);
 
   return (
+    <LabelsContext.Provider value={L}>
     <TooltipProvider>
       <div data-slot="data-table" className={cn("gz-dt", className)}>
-        <div className="gz-dt__toolbar" role="toolbar" aria-label={`${label} filters`}>
+        <div className="gz-dt__toolbar" role="toolbar" aria-label={L.filters(label)}>
           <label className="gz-dt__search">
             <SearchGlyph aria-hidden />
             <input
               className="gz-input"
-              placeholder={searchPlaceholder}
+              placeholder={L.searchPlaceholder}
               value={globalFilter}
               onChange={(e) => setGlobalFilter(e.target.value)}
-              aria-label={`Search ${label}`}
+              aria-label={L.search(label)}
             />
           </label>
           {facets.map((f) => {
             const col = table.getColumn(f.column);
             return col ? <FacetFilter key={f.column} column={col} title={f.title} options={f.options} /> : null;
           })}
-          {isFiltered && <Button variant="ghost" size="sm" onClick={reset}>Reset</Button>}
-          <span className="gz-dt__total">{filtered} {filtered === 1 ? "row" : "rows"}</span>
+          {isFiltered && <Button variant="ghost" size="sm" onClick={reset}>{L.reset}</Button>}
+          <span className="gz-dt__total">{L.rows(filtered)}</span>
           {toolbarEnd}
           <DropdownMenu>
             <Tooltip>
               <TooltipTrigger asChild>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="icon-sm" aria-label="Choose columns" className="gz-dt__action"><ColumnsGlyph /></Button>
+                  <Button variant="outline" size="icon-sm" aria-label={L.chooseColumns} className="gz-dt__action"><ColumnsGlyph /></Button>
                 </DropdownMenuTrigger>
               </TooltipTrigger>
-              <TooltipContent>Choose columns</TooltipContent>
+              <TooltipContent>{L.chooseColumns}</TooltipContent>
             </Tooltip>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Columns</DropdownMenuLabel>
+              <DropdownMenuLabel>{L.columns}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {table.getAllLeafColumns().filter((c) => c.getCanHide()).map((c) => (
                 <DropdownMenuCheckboxItem key={c.id} checked={c.getIsVisible()} onCheckedChange={(v) => c.toggleVisibility(!!v)} onSelect={(e) => e.preventDefault()}>
@@ -591,7 +659,7 @@ export function DataTable<T extends RowData>({
         </div>
 
         {resizable && <details className="gz-dt__widths">
-          <summary>Column widths</summary>
+          <summary>{L.columnWidths}</summary>
           <div className="gz-dt__widths-grid">
             {table.getVisibleLeafColumns().filter(c=>c.id !== "select" && c.getCanResize()).map(c=>{
               const min = Math.max(1, c.columnDef.minSize ?? 20);
@@ -600,21 +668,21 @@ export function DataTable<T extends RowData>({
                 <span>{meta(c).title ?? c.id}</span>
                 <span className="gz-dt__width-val">{c.getSize()} px</span>
                 <input type="range" min={min} max={max} value={c.getSize()}
-                  aria-valuetext={c.getSize()+" pixels"} onChange={e=>{
+                  aria-valuetext={L.pixels(c.getSize())} onChange={e=>{
                     const size=e.currentTarget.valueAsNumber;
                     table.setColumnSizing(current=>({...current,[c.id]:size}));
                   }}/>
               </label>;
             })}
           </div>
-          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>Reset widths</Button>
+          <Button size="sm" variant="outline" onClick={()=>table.resetColumnSizing()}>{L.resetWidths}</Button>
         </details>}
         <div className="gz-dt__board">
           {selected.length > 0 && bulkActions && (
-            <div className="gz-dt__select-bar" role="region" aria-label="Selected rows">
-              <span>{selected.length} selected</span>
+            <div className="gz-dt__select-bar" role="region" aria-label={L.selectedRows}>
+              <span>{L.selected(selected.length)}</span>
               <div className="flex items-center gap-1">{bulkActions(selected, () => table.resetRowSelection())}</div>
-              <IconAction label="Clear selection" className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
+              <IconAction label={L.clearSelection} className="ml-auto" onClick={() => table.resetRowSelection()}><CloseGlyph /></IconAction>
             </div>
           )}
           <div ref={scrollRef} onScroll={height ? e => setOffset(Math.floor(e.currentTarget.scrollTop / height)) : undefined} className="gz-dt__scroll" style={{ maxHeight }}>
@@ -642,25 +710,26 @@ export function DataTable<T extends RowData>({
         </div>
 
         <div className="gz-dt__pager">
-          <span className="gz-dt__range">{from}–{to} of {filtered}</span>
+          <span className="gz-dt__range">{L.range(from, to, filtered)}</span>
           <div className="gz-dt__pager-controls">
             <span className="gz-dt__size">
-              <span className="hidden sm:inline">Rows per page</span>
+              <span className="hidden sm:inline">{L.rowsPerPage}</span>
               <Select value={String(pageSize)} onValueChange={(v) => table.setPageSize(Number(v))}>
-                <SelectTrigger aria-label="Rows per page" className="gz-dt__size-trigger"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={L.rowsPerPage} className="gz-dt__size-trigger"><SelectValue /></SelectTrigger>
                 <SelectContent>{pageSizes.map((s) => <SelectItem key={s} value={String(s)}>{s}</SelectItem>)}</SelectContent>
               </Select>
             </span>
-            <span className="tabular-nums whitespace-nowrap">Page {pageIndex + 1} of {pageCount}</span>
-            <div className="flex gap-1">
-              <IconAction label="First page" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsGlyph style={{ rotate: "180deg" }} /></IconAction>
-              <IconAction label="Previous page" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronGlyph style={{ rotate: "180deg" }} /></IconAction>
-              <IconAction label="Next page" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronGlyph /></IconAction>
-              <IconAction label="Last page" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsGlyph /></IconAction>
+            <span className="tabular-nums whitespace-nowrap">{L.page(pageIndex + 1, pageCount)}</span>
+            <div className="flex gap-3">
+              <IconAction label={L.firstPage} variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.firstPage()}><ChevronsGlyph style={{ rotate: "180deg" }} /></IconAction>
+              <IconAction label={L.previousPage} variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronGlyph style={{ rotate: "180deg" }} /></IconAction>
+              <IconAction label={L.nextPage} variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}><ChevronGlyph /></IconAction>
+              <IconAction label={L.lastPage} variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.lastPage()}><ChevronsGlyph /></IconAction>
             </div>
           </div>
         </div>
       </div>
     </TooltipProvider>
+    </LabelsContext.Provider>
   );
 }

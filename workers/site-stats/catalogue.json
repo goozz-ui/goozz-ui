@@ -132,6 +132,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/copy-button",
+      "title": "Copy Button",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/field",
       "title": "Field",
       "group": "Components"
@@ -139,6 +144,21 @@
     {
       "path": "/docs/components/input",
       "title": "Input",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/input-group",
+      "title": "Input Group",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/tag-input",
+      "title": "Tag Input",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/file-upload",
+      "title": "File Upload",
       "group": "Components"
     },
     {
@@ -169,6 +189,11 @@
     {
       "path": "/docs/components/slider",
       "title": "Slider",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/rating",
+      "title": "Rating",
       "group": "Components"
     },
     {
@@ -222,6 +247,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/stepper",
+      "title": "Stepper",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/avatar",
       "title": "Avatar",
       "group": "Components"
@@ -267,6 +297,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/date-picker",
+      "title": "Date Picker",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/select",
       "title": "Select",
       "group": "Components"
@@ -282,8 +317,18 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/context-menu",
+      "title": "Context Menu",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/popover",
       "title": "Popover",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/hover-card",
+      "title": "Hover Card",
       "group": "Components"
     },
     {
@@ -627,6 +672,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-form-field",
+      "title": "Spatial Form Field",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-number-field",
+      "title": "Spatial Number Field",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-combobox",
+      "title": "Spatial Combobox",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-knob",
       "title": "Spatial Knob",
       "group": "Components"
@@ -654,6 +714,11 @@
     {
       "path": "/docs/components/spatial-dialog",
       "title": "Spatial Dialog",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/spatial-alert-dialog",
+      "title": "Spatial Alert Dialog",
       "group": "Components"
     },
     {

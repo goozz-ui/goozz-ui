@@ -17,7 +17,7 @@ import { chromium } from "playwright";
 /** Plain paper: parts that are not components. A group is a surface the painter draws around them (its cells, rows and
  *  tracks sit flat on it); the rest has no surface of its own. */
 export const PLAIN = {
-  "gz-separator": "hairline rule", "gz-menu__separator": "hairline rule",
+  "gz-separator": "hairline rule", "gz-app-shell__bar": "hairline rule under the title bar", "gz-menu__separator": "hairline rule",
   "gz-table__cell": "cell on the drawn table sheet", "gz-table__row": "row on the drawn table sheet",
   "gz-table__head": "header cell on the drawn table sheet", "gz-table__header": "header group on the drawn table sheet",
   "gz-table__body": "body group on the drawn table sheet", "gz-table__footer": "footer cell on the drawn table sheet",
@@ -34,6 +34,7 @@ export const PLAIN = {
   "gz-plot__grid": "the soil bed: scenery under the drawn plot tiles", "gz-plot__furrows": "soil lines, scenery", "gz-plot__crop": "a crop on a plot: an illustration",
   "gz-skill__viewport": "the pannable canvas the skill nodes sit on", "gz-confetti__bit": "a particle of the confetti effect",
   "gz-gameshell": "the game shell is the stage a game draws in; its panels and HUD are drawn", "gz-gameshell__panel-head": "ruled head of a drawn panel", "gz-orders__reward": "dashed rule above the reward on a drawn note",
+  "gz-stepper__marker": "the number of a step, a disc on its line", "gz-stepper__step": "the line between two steps",
   "gz-status__spin": "the spinner's ring, a glyph",
 };
 

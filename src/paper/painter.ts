@@ -57,7 +57,7 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   [sel(".gz-select", ".gz-switch", ".gz-slider__track"), { ...FIELD, frame: true }],
   [sel(".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
     ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
-    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar"), FIELD],
+    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar", ".gz-empty-state", ".gz-inspector", ".gz-bar-chart__track"), FIELD],
   [sel(".gz-skeleton", ".gz-ranks__skeleton"), SKEL],
   // ---- colour
   // the tooltip keeps its own dark face: its text is --gz-tooltip-text, light on light palettes
@@ -207,7 +207,7 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
   // on a dark sheet "darker" vanishes into the fill: a form control's frame is a lighter pencil, so it can still be seen (Lantern)
   if (o.frame && !strong && relL(surface) < 0.2) line = mix(fill, resolveVar(el, "--gz-text-muted", [190, 180, 200], cs), 0.55);
   // an invalid field is told by its frame: the pencil takes the danger colour (one frame, not a second line around it)
-  if (o.bg && el.getAttribute("aria-invalid") === "true") line = mix(line, resolveVar(el, "--gz-danger", [168, 52, 40], cs), 0.9);
+  if (o.bg && el.matches('[aria-invalid="true"], :has(> [aria-invalid="true"])')) line = mix(line, resolveVar(el, "--gz-danger", [168, 52, 40], cs), 0.9);
   const wallVar = resolveVar(el, strong ? "--wall" : "--gz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
   const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large
@@ -496,7 +496,7 @@ export function initPaperPencil(root?: Document | Element, options: PaperOptions
   });
   mo.observe(top, {
     subtree: true, childList: true, attributes: true,
-    attributeFilter: ["class", "data-state", "data-selected", "aria-selected", "aria-pressed", "disabled", "data-rarity", "data-material", "data-palette", "data-today", "data-big", "data-highlighted", "aria-checked", "aria-expanded", "aria-current", "data-locked", "data-unowned", "data-complete", "data-error", "data-disabled", "data-marked", "data-active"],
+    attributeFilter: ["class", "data-state", "data-selected", "aria-selected", "aria-pressed", "disabled", "data-rarity", "data-material", "data-palette", "data-today", "data-big", "data-highlighted", "aria-checked", "aria-invalid", "aria-expanded", "aria-current", "data-locked", "data-unowned", "data-complete", "data-error", "data-disabled", "data-marked", "data-active"],
   });
   document.fonts?.ready.then(() => document.querySelectorAll(ALL).forEach((x) => schedule(x)));
   return () => {

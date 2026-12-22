@@ -37,7 +37,7 @@ test("the numbers are the ones .gz-pagination and its button are drawn with", ()
   const bare = stepSize(52, tokens, { label: false });
   assert.equal(bare.width, 2 * 12 + 1.15 * 14);
   // The gap of the row is the token the rule names, read as the reader reads it.
-  assert.equal(cssPx(plastic.declaration(".gz-pagination__list", "gap"), theme), 8);
+  assert.equal(cssPx(plastic.declaration(".gz-pagination__list", "gap"), theme), 12);
   assert.equal(PAGINATION.previousLabel, "Previous page");
   assert.equal(PAGINATION.nextLabel, "Next page");
 });

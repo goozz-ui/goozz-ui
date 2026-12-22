@@ -428,7 +428,7 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   assert.ok(spatial.includes("onPress={() => setMonth(addCalendarMonths(shown, 1))}"), "the month after");
   assert.ok(twoD.includes("onClick={() => setMonth(addMonths(month, -1))}") && twoD.includes("onClick={() => setMonth(addMonths(month, 1))}"), "as the 2D navs step them");
   // The labels the 2D buttons give assistive technology.
-  assert.ok(twoD.includes('aria-label="Previous month"') && twoD.includes('aria-label="Next month"'), "the 2D navs are named");
+  assert.ok(twoD.includes('previousMonth: "Previous month", nextMonth: "Next month"') && twoD.includes("aria-label={L.previousMonth}") && twoD.includes("aria-label={L.nextMonth}"), "the 2D navs are named");
   assert.ok(spatial.includes('label="Previous month"') && spatial.includes('label="Next month"'), "and so are the Spatial ones");
 
   // The row of weekdays: the first two letters of the short name, capitalised, muted at size-sm, over the

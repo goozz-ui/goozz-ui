@@ -8,6 +8,8 @@ type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   pending?: boolean;
   /** Marks the slider in an error state. */
   error?: boolean | string;
+  /** Name of each thumb of a range, e.g. ["From", "To"]. */
+  thumbLabels?: readonly string[];
   /** Play a soft detent tick while sliding inside GoozzSoundProvider (default true). */
   sound?: boolean;
 };
@@ -21,6 +23,7 @@ function Slider({
   max = 100,
   pending = false,
   error = false,
+  thumbLabels,
   sound = true,
   disabled,
   onValueChange,
@@ -69,7 +72,7 @@ function Slider({
           data-slot="slider-thumb"
           key={i}
           className="gz-slider__thumb"
-          aria-label={ariaLabel ? (values.length > 1 ? `${ariaLabel} (${i + 1} of ${values.length})` : ariaLabel) : undefined}
+          aria-label={thumbLabels?.[i] ? [ariaLabel, thumbLabels[i]].filter(Boolean).join(": ") : ariaLabel ? (values.length > 1 ? `${ariaLabel} (${i + 1} of ${values.length})` : ariaLabel) : undefined}
           aria-labelledby={ariaLabelledby}
         />
       ))}

@@ -38,6 +38,9 @@ export type MirrorMarks = {
 /** The DOM id of a layer's mirror node: what a trigger names in aria-controls (Radix writes it on the trigger while the content is open). */
 export const mirrorLayerDom = (layer: string): string => `mirror-layer-${layer}`;
 
+/** The DOM id of a note's mirror node: what a field names in aria-describedby. */
+export const mirrorNoteDom = (note: string): string => `mirror-note-${note}`;
+
 /** The id of a sub-menu's board: its trigger row's id with this suffix, so that the two are never one mirror node. */
 export const SUB_BOARD_SUFFIX = "-board";
 
@@ -179,7 +182,7 @@ export function gridRows<I extends MirrorOrdered>(items: readonly I[]): MirrorRo
 }
 
 /** What a note of the mirror is: the statement of a component that is no control, in the role its 2D element has. */
-export type MirrorNoteRole = "status" | "timer" | "img" | "listitem" | "text";
+export type MirrorNoteRole = "status" | "timer" | "img" | "listitem" | "text" | "alert";
 
 /** What the mirror draws for a note: the role (none for plain text), the name it carries and the text it reads. */
 export type MirrorNoteView = { role: Exclude<MirrorNoteRole, "text"> | undefined; ariaLabel: string | undefined; text: string };

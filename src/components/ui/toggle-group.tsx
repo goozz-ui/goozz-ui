@@ -36,8 +36,19 @@ function Toggle({ className, pending = false, error = false, sound = true, disab
 function ToggleGroup({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Root>) {
   return <ToggleGroupPrimitive.Root data-slot="toggle-group" className={cn("gz-toggle-group", className)} {...props} />;
 }
-function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
-  return <ToggleGroupPrimitive.Item data-slot="toggle-group-item" className={cn("gz-toggle", className)} {...props} />;
+function ToggleGroupItem({ className, sound = true, onClick, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> & Pick<ToggleProps, "sound">) {
+  const sfx = useOptionalGoozzSound();
+  return (
+    <ToggleGroupPrimitive.Item
+      data-slot="toggle-group-item"
+      className={cn("gz-toggle", className)}
+      onClick={(e) => {
+        if (sound) sfx?.play("press", e.currentTarget);
+        onClick?.(e);
+      }}
+      {...props}
+    />
+  );
 }
 
 export { Toggle, ToggleGroup, ToggleGroupItem };

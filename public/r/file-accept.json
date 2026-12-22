@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-accept",
+  "title": "File accept",
+  "description": "Sorts dropped files by kind, size and count.",
+  "files": [
+    {
+      "path": "src/lib/file-accept.ts",
+      "content": "export type FileRejection = { file: File; reason: \"type\" | \"size\" | \"count\" };\n\n/** True when the file fits an `accept` list as a file input reads it: \".csv\", \"image/*\", \"application/pdf\". */\nexport function fileMatches(file: Pick<File, \"name\" | \"type\">, accept?: string) {\n  const kinds = (accept ?? \"\").split(\",\").map((k) => k.trim().toLowerCase()).filter(Boolean);\n  if (!kinds.length) return true;\n  const name = file.name.toLowerCase(), type = file.type.toLowerCase();\n  return kinds.some((k) => (k.startsWith(\".\") ? name.endsWith(k) : k.endsWith(\"/*\") ? type.startsWith(k.slice(0, -1)) : type === k));\n}\n\n/** The files to keep and the ones to turn away. A drop does not go through the browser's own `accept` and `multiple`. */\nexport function sortFiles(files: readonly File[], { accept, maxSize = Infinity, multiple = false }: { accept?: string; maxSize?: number; multiple?: boolean }) {\n  const kept: File[] = [];\n  const rejected: FileRejection[] = [];\n  for (const file of files) {\n    const reason = !fileMatches(file, accept) ? \"type\" : file.size > maxSize ? \"size\" : !multiple && kept.length ? \"count\" : null;\n    if (reason) rejected.push({ file, reason });\n    else kept.push(file);\n  }\n  return { kept, rejected };\n}\n\n/** \"1.2 MB\". Steps of 1000, as systems show file sizes. */\nexport function formatBytes(bytes: number, locale?: string) {\n  const units = [\"byte\", \"kilobyte\", \"megabyte\", \"gigabyte\"];\n  const step = Math.min(units.length - 1, Math.max(0, Math.floor(Math.log10(Math.max(1, bytes)) / 3)));\n  return new Intl.NumberFormat(locale, { style: \"unit\", unit: units[step], unitDisplay: step ? \"short\" : \"long\", maximumFractionDigits: 1 }).format(bytes / 1000 ** step);\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

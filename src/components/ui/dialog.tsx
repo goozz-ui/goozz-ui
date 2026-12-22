@@ -24,9 +24,10 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
   onOpenAutoFocus,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean }) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & { showCloseButton?: boolean; /** Name of the close button (localisation). */ closeLabel?: string }) {
   return (
     <PortalTheme>{(theme) => (
       <DialogPortal>
@@ -43,7 +44,7 @@ function DialogContent({
           {children}
           {showCloseButton && (
             <DialogPrimitive.Close asChild>
-              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label="Close">
+              <Button variant="outline" size="icon-sm" className="gz-dialog__close" aria-label={closeLabel}>
                 <CloseGlyph />
               </Button>
             </DialogPrimitive.Close>

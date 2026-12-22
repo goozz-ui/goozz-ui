@@ -84,6 +84,16 @@ export type SpatialLayerProps = {
   modal?: boolean;
   /** Whether a press outside closes the layer. The default is what the 2D component does: a tooltip and a toast are not dismissed by one. */
   dismissible?: boolean;
+  /** Whether a press outside is one of the ways a dismissible layer closes. Off for an alert dialog, which Escape still closes. Default true. */
+  closeOnOutside?: boolean;
+  /** Whether the focus comes into the layer when it opens. Off for a list a text field keeps the focus of. Default true. */
+  autoFocus?: boolean;
+  /** Whether a board that grows with its content stops at the room above or under its anchor, whichever is more, rather than covering it (--radix-popover-content-available-height). */
+  fitSide?: boolean;
+  /** Whether a press on the board leaves the focus where it is. */
+  keepFocus?: boolean;
+  /** The DOM id of the node that describes the layer. */
+  describedby?: string;
   /** The face a toast is cut from (.gz-toast--success and the like). Every other kind keeps the surface. */
   tone?: SpatialTone;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
@@ -204,6 +214,10 @@ export function rgbaColour(color: string): { color: string; alpha: number } {
 /** Handlers that keep a press on the board from reaching what is behind it. */
 const stop = (event: { stopPropagation: () => void }) => event.stopPropagation();
 const nothing = () => {};
+const keep = (event: { stopPropagation: () => void; nativeEvent?: unknown }) => {
+  event.stopPropagation();
+  (event.nativeEvent as Event | undefined)?.preventDefault();
+};
 const HOLD: Record<"onPointerOver" | "onPointerOut" | "onPointerDown" | "onPointerMove" | "onPointerUp" | "onClick", (event: { stopPropagation: () => void }) => void> = {
   onPointerOver: stop,
   onPointerOut: stop,
@@ -308,6 +322,11 @@ function SpatialLayer({
   padding: paddingGiven,
   modal,
   dismissible,
+  closeOnOutside = true,
+  autoFocus = true,
+  keepFocus = false,
+  fitSide = false,
+  describedby,
   tone,
   material,
   distance = SPATIAL_LAYER_DISTANCE,
@@ -425,13 +444,13 @@ function SpatialLayer({
   // The keyboard reaches the layer through the DOM mirror: a node with its role, holding the nodes of what is inside it.
   React.useEffect(() => {
     if (!mounted || !role || !registerMirror || !unregisterMirror) return;
-    registerMirror({ id, kind: "layer", role, label: label ?? kind, modal: isModal, onClose: canDismiss ? close : undefined, autoFocus: role !== "tooltip", layer: parentLayer ?? undefined });
+    registerMirror({ id, kind: "layer", role, label: label ?? kind, modal: isModal, onClose: canDismiss ? close : undefined, autoFocus: role !== "tooltip" && autoFocus, describedby, layer: parentLayer ?? undefined });
     return () => unregisterMirror(id);
-  }, [mounted, role, registerMirror, unregisterMirror, id, label, kind, isModal, canDismiss, close, parentLayer]);
+  }, [mounted, role, registerMirror, unregisterMirror, id, label, kind, isModal, canDismiss, close, parentLayer, autoFocus, describedby]);
 
   // A press on any 3D control outside the layer closes it, unless the control is the layer's own trigger.
   React.useEffect(() => {
-    if (!mounted || !canDismiss || !subscribePress) return;
+    if (!mounted || !canDismiss || !closeOnOutside || !subscribePress) return;
     return subscribePress((layers, pressed) => {
       if (layers.includes(id)) return;
       const object = anchor === "view" ? null : "current" in anchor ? anchor.current : anchor;
@@ -439,7 +458,7 @@ function SpatialLayer({
       if (object && (object.name === pressed || object.getObjectByName(pressed))) return;
       close();
     });
-  }, [mounted, canDismiss, subscribePress, id, anchor, close]);
+  }, [mounted, canDismiss, closeOnOutside, subscribePress, id, anchor, close]);
 
   // ---- where the layer goes
 
@@ -531,8 +550,15 @@ function SpatialLayer({
     const frame: LayerRect = { x: 0, y: 0, width: (2 * depth) / projection[0] / frameUnit, height: (2 * depth) / projection[5] / frameUnit };
     // A board that grows with its content takes what the content measured, and no more than its rule lets it or
     // the frame leaves.
+    let available = Infinity;
+    if (fitSide && anchorRect) {
+      // The anchor's foot and head in the frame's design px, from its bottom.
+      const foot = anchorRect.y / frameUnit + frame.height / 2;
+      const head = foot + anchorRect.height / frameUnit;
+      available = Math.max(0, Math.max(foot, frame.height - head) - (sideOffset ?? rule.offset) - collisionPadding);
+    }
     const auto = Math.min(grownRef.current ?? empty, maxHeight ?? Infinity, Math.max(0, frame.height - 2 * collisionPadding));
-    const wanted = { width: size.width, height: size.height === "fill" ? frame.height : size.height === "auto" ? auto : size.height };
+    const wanted = { width: size.width, height: size.height === "fill" ? frame.height : size.height === "auto" ? Math.min(auto, available) : size.height };
     let box: LayerRect;
     let side: SpatialLayerSide = sideWanted === "center" ? "bottom" : sideWanted;
     if (anchorRect && object) {
@@ -683,7 +709,7 @@ function SpatialLayer({
         onPointerDown={(event) => {
           // A modal layer's scrim keeps the press from the scene; whether the press closes is the rule's to say.
           if (isModal) event.stopPropagation();
-          if (canDismiss) close();
+          if (canDismiss && closeOnOutside) close();
         }}
       >
         <planeGeometry args={[1, 1]} />
@@ -706,7 +732,7 @@ function SpatialLayer({
                     band={0}
                     wall={colors.outline}
                     animate={false}
-                    handlers={HOLD}
+                    handlers={keepFocus ? { ...HOLD, onPointerDown: keep } : HOLD}
                     name={`${id}-board`}
                   >
                     {/* What the board holds: cut to the board, inside its border, and scrolling when the rule of the board scrolls.

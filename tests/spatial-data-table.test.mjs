@@ -331,7 +331,7 @@ test("the facet board, the Columns menu, and the loading and error states are th
   paintPopItemHover(hovered.ctx, 2, 260, 40, tokens.radius.sm, DT_PAINT.popItemHover, theme);
   assert.deepEqual(hovered.calls.at(-1), { kind: "fillPath", style: cssColorString(cssColor(DT_PAINT.popItemHover, theme)) }, "in the rule's own colour, read whole");
   // The Columns menu: a label, a separator, a checkbox row per hideable column.
-  assert.ok(twoDee.includes("<DropdownMenuLabel>Columns</DropdownMenuLabel>"), "the 2D menu names itself");
+  assert.ok(twoDee.includes("<DropdownMenuLabel>{L.columns}</DropdownMenuLabel>") && twoDee.includes('columns: "Columns"'), "the 2D menu names itself");
   assert.ok(spatial.includes('<SpatialMenuLabel label="Columns" />') && spatial.includes("<SpatialMenuSeparator />"), "the 3D menu does too");
   assert.ok(twoDee.includes(".getCanHide()"), "the 2D menu lists the columns that can hide");
   assert.ok(spatial.includes("column.hideable !== false"), "the 3D one lists them by hideable");

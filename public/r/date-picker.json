@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "A calendar behind a button that shows the day or range.",
+  "dependencies": [
+    "radix-ui",
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/select",
+    "goozz-ui/goozz-ui/calendar",
+    "goozz-ui/goozz-ui/portal-theme",
+    "goozz-ui/goozz-ui/use-locale"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/date-picker.tsx",
+      "content": "import { PortalTheme } from \"./portal-theme\";\nimport * as React from \"react\";\nimport { Popover as PopoverPrimitive } from \"radix-ui\";\nimport { Calendar as CalendarIcon } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\nimport { useLocale } from \"@/lib/use-locale\";\nimport { Calendar, type CalendarProps, type DateRange } from \"./calendar\";\n\ntype Own = Omit<React.ComponentPropsWithoutRef<\"button\">, \"onSelect\" | \"value\" | \"defaultValue\" | \"children\"> & {\n  /** Shown while no day is picked. */\n  placeholder?: string;\n  /** Return true to turn a day off. `disabled` turns the whole picker off. */\n  disabledDays?: (day: Date) => boolean;\n};\ntype WithOwn<P> = P extends unknown ? Omit<P, \"disabled\" | \"className\" | \"aria-label\"> & Own : never;\nexport type DatePickerProps = WithOwn<CalendarProps>;\n\nconst iso = (d: Date) => [String(d.getFullYear()).padStart(4, \"0\"), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, \"0\")).join(\"-\");\n\n/** A Calendar behind a button that shows the picked day or range. In a form, `name` sends 2026-12-22, or 2026-12-22/2026-12-25 for a range. */\nfunction DatePicker(props: DatePickerProps) {\n  const {\n    mode, selected, defaultSelected, onSelect, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale: localeProp, labels,\n    placeholder = \"Pick a date\", disabled, disabledDays, name, className, \"aria-describedby\": describedBy, ...trigger\n  } = props;\n  const locale = useLocale(localeProp);\n  const [open, setOpen] = React.useState(false);\n  const [inner, setInner] = React.useState<Date | DateRange | undefined>(defaultSelected);\n  const value = \"selected\" in props ? selected : inner;\n  const range = mode === \"range\" ? (value as DateRange | undefined) ?? {} : undefined;\n  const from = range ? range.from : (value as Date | undefined);\n  const textId = React.useId();\n\n  const fmt = new Intl.DateTimeFormat(locale, { day: \"numeric\", month: \"short\", year: \"numeric\" });\n  // Node writes thin spaces round the dash and Chrome plain ones: one of them, or hydration fails\n  const text = !from ? placeholder : !range ? fmt.format(from) : range.to ? fmt.formatRange(from, range.to).replace(/\\u2009/g, \" \") : `${fmt.format(from)} –`;\n  const calendar = {\n    mode, selected: value, month, defaultMonth, onMonthChange, marked, weekStartsOn, locale: localeProp, labels,\n    disabled: disabledDays,\n    \"aria-label\": trigger[\"aria-label\"] ?? placeholder,\n    onSelect: (next: Date | DateRange | undefined) => {\n      setInner(next);\n      (onSelect as ((next: Date | DateRange | undefined) => void) | undefined)?.(next);\n      if (range ? (next as DateRange).to : next) setOpen(false);\n    },\n  } as CalendarProps;\n\n  return (\n    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>\n      <PopoverPrimitive.Trigger asChild>\n        <button\n          type=\"button\"\n          data-slot=\"date-picker\"\n          data-placeholder={from ? undefined : \"\"}\n          disabled={disabled}\n          className={cn(\"gz-select gz-datepicker\", className)}\n          aria-describedby={cn(textId, describedBy)} // a label names the button in place of its text, so the day is said after it\n          {...trigger}\n        >\n          <span id={textId}>{text}</span>\n          <CalendarIcon tint={false} aria-hidden />\n        </button>\n      </PopoverPrimitive.Trigger>\n      {name && <input type=\"hidden\" name={name} disabled={disabled} value={!from ? \"\" : !range ? iso(from) : range.to ? `${iso(from)}/${iso(range.to)}` : \"\"} />}\n      <PortalTheme>{(theme) => (\n        <PopoverPrimitive.Portal>\n          <PopoverPrimitive.Content\n            {...theme}\n            data-slot=\"date-picker-content\"\n            aria-label={trigger[\"aria-label\"] ?? placeholder}\n            align=\"start\"\n            sideOffset={6}\n            collisionPadding={8}\n            className=\"gz-datepicker__board\"\n            onOpenAutoFocus={(e) => {\n              e.preventDefault();\n              (e.currentTarget as HTMLElement).querySelector<HTMLElement>('.gz-calendar__day[tabindex=\"0\"]')?.focus({ preventScroll: true });\n            }}\n          >\n            <Calendar {...calendar} />\n          </PopoverPrimitive.Content>\n        </PopoverPrimitive.Portal>\n      )}</PortalTheme>\n    </PopoverPrimitive.Root>\n  );\n}\n\nexport { DatePicker };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
