@@ -184,3 +184,8 @@ test("SpatialText and SpatialButton take the stroke and the shadow as their rule
   assert.ok(button.includes('const labelShadow = disabled || colors.isGlass ? "none" : (LABEL_SHADOW[variant] ?? "none");'), "the shade is thrown in plastic alone, and not by a disabled button");
   assert.ok(button.includes("<ButtonFace label={label} pending={pending} shadow={labelShadow} size={size} />"), "the label is given its shade");
 });
+
+test("canvas text waits for the font of the material it is in, not only for the first one asked for", () => {
+  const fonts = readFileSync(new URL("../src/spatial/fonts.ts", import.meta.url), "utf8");
+  assert.ok(fonts.includes("() => fonts.get(fontKey(family, weights)) ?? false"), "ready is said of a family: Paper's words were measured in the font before it");
+});

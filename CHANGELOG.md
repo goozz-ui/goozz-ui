@@ -9,6 +9,7 @@ The form and action parts of 0.36, now in 3D, VR and AR too.
 - Spatial Input Group, Tag Input, Date Picker and File Upload.
 - Spatial Rating, Stepper, Copy Button, Hover Card and Context Menu.
 - Spatial Data Table takes `labels`: every word of the table in your language, the same ones the 2D table takes. Spatial Table takes `sortBy` for the name of its sort buttons.
+- Spatial Calendar takes `labels`, as Calendar does.
 
 ### Changed
 
@@ -17,6 +18,8 @@ The form and action parts of 0.36, now in 3D, VR and AR too.
 ### Fixed
 
 - Liquid Glass: a pending Button stays glass. It turned to plastic until the work was done.
+- Spatial text: a change to Paper no longer cuts the last letters off. The words were measured before the new font had loaded.
+- Spatial Calendar: the month stands in the middle of its board, and the band of a range takes its own colour. It was black.
 
 ## 0.36.1 · 2026-12-22
 

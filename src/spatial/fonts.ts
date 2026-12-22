@@ -5,26 +5,24 @@ import * as React from "react";
 
 /* ------------------------------------------------------------------ web fonts */
 
-let fontsReady = false;
+/** Each family and its weights asked for so far, true once loaded. A material can bring a family of its own (Paper does). */
+const fonts = new Map<string, boolean>();
 const fontWaiters = new Set<() => void>();
-let fontsRequested = false;
+const fontKey = (family: string, weights: readonly number[]) => `${weights} ${family}`;
 
 /**
  * Text on a canvas needs its web font loaded before the first paint, and a font only loads once something
- * asks for it. Asks for the kit family on first use and tells every waiting face when it has arrived, so text
+ * asks for it. Asks for each family on its first use and tells every waiting face when it has arrived, so text
  * painted before that moment is painted again.
  */
 function requestFonts(family: string, weights: readonly number[]) {
-  if (typeof document === "undefined") return;
-  if (!document.fonts) {
-    fontsReady = true;
-    return;
-  }
-  if (fontsRequested) return;
-  fontsRequested = true;
+  const key = fontKey(family, weights);
+  if (typeof document === "undefined" || fonts.has(key)) return;
+  fonts.set(key, !document.fonts);
+  if (!document.fonts) return;
   const faces = weights.map((weight) => document.fonts.load(`${weight} 16px ${family}`).catch(() => undefined));
   Promise.all(faces).then(() => {
-    fontsReady = true;
+    fonts.set(key, true);
     for (const waiter of fontWaiters) waiter();
   });
 }
@@ -37,7 +35,7 @@ export function useSpatialFontsReady(family: string, weights: readonly number[])
       fontWaiters.add(listener);
       return () => fontWaiters.delete(listener);
     },
-    () => fontsReady,
+    () => fonts.get(fontKey(family, weights)) ?? false,
     () => false,
   );
 }

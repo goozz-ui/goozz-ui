@@ -93,12 +93,13 @@ const npmDependencies = (doc) => {
   return deps.length ? deps : doc.dependencies;
 };
 
-/** What a component imports from the kit: a sibling Spatial component, or a 2D module for its types or helpers. */
+/** What a component imports from the kit: a sibling Spatial component, or a 2D or lib module for its types or helpers. */
 const kitDependencies = (name) => {
   const source = read(`src/spatial/components/${name}.tsx`);
   const found = [];
   for (const [, sibling] of source.matchAll(/from "\.\/(spatial-[a-z0-9-]+)"/g)) if (!found.includes(sibling)) found.push(sibling);
-  for (const [, module] of source.matchAll(/from "@\/components\/ui\/([a-z0-9-]+)"/g)) if (!found.includes(module)) found.push(module);
+  // A shared rule of src/lib has a registry item of its own.
+  for (const [, module] of source.matchAll(/from "@\/(?:components\/ui|lib)\/([a-z0-9-]+)"/g)) if (!found.includes(module)) found.push(module);
   return found;
 };
 

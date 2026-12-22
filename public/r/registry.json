@@ -3175,6 +3175,31 @@
           "path": "src/spatial/stepper-state.ts",
           "type": "registry:file",
           "target": "spatial/stepper-state.ts"
+        },
+        {
+          "path": "src/spatial/date-picker-state.ts",
+          "type": "registry:file",
+          "target": "spatial/date-picker-state.ts"
+        },
+        {
+          "path": "src/spatial/file-upload-paint.ts",
+          "type": "registry:file",
+          "target": "spatial/file-upload-paint.ts"
+        },
+        {
+          "path": "src/spatial/file-upload-state.ts",
+          "type": "registry:file",
+          "target": "spatial/file-upload-state.ts"
+        },
+        {
+          "path": "src/spatial/input-group-state.ts",
+          "type": "registry:file",
+          "target": "spatial/input-group-state.ts"
+        },
+        {
+          "path": "src/spatial/tag-input-state.ts",
+          "type": "registry:file",
+          "target": "spatial/tag-input-state.ts"
         }
       ]
     },
@@ -3454,7 +3479,8 @@
         "@react-three/fiber"
       ],
       "registryDependencies": [
-        "goozz-ui/goozz-ui/spatial-core"
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/calendar"
       ],
       "files": [
         {
@@ -3545,6 +3571,93 @@
           "path": "src/spatial/components/spatial-combobox.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-input-group",
+      "type": "registry:ui",
+      "title": "Spatial Input Group",
+      "description": "3D input group: an icon or a unit, the text and a small button in one well.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-input-group.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-input-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-tag-input",
+      "type": "registry:ui",
+      "title": "Spatial Tag Input",
+      "description": "3D tag input: several short words in one field that grows a row at a time.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/tags"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-tag-input.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-date-picker",
+      "type": "registry:ui",
+      "title": "Spatial Date Picker",
+      "description": "3D date picker: the calendar on a floating board under a trigger that shows the day or the range.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-calendar",
+        "goozz-ui/goozz-ui/calendar"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-date-picker.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-file-upload",
+      "type": "registry:ui",
+      "title": "Spatial File Upload",
+      "description": "3D file upload: a drop zone that opens the file chooser, with a row for each file.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-progress",
+        "goozz-ui/goozz-ui/file-accept"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-file-upload.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-file-upload.tsx"
         }
       ]
     },
