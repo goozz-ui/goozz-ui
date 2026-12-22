@@ -3125,6 +3125,26 @@
           "path": "src/spatial/ghost-button.tsx",
           "type": "registry:file",
           "target": "spatial/ghost-button.tsx"
+        },
+        {
+          "path": "src/spatial/alert-dialog-state.ts",
+          "type": "registry:file",
+          "target": "spatial/alert-dialog-state.ts"
+        },
+        {
+          "path": "src/spatial/combobox-state.ts",
+          "type": "registry:file",
+          "target": "spatial/combobox-state.ts"
+        },
+        {
+          "path": "src/spatial/form-field-state.ts",
+          "type": "registry:file",
+          "target": "spatial/form-field-state.ts"
+        },
+        {
+          "path": "src/spatial/number-field-state.ts",
+          "type": "registry:file",
+          "target": "spatial/number-field-state.ts"
         }
       ]
     },
@@ -3394,6 +3414,69 @@
       ]
     },
     {
+      "name": "spatial-form-field",
+      "type": "registry:ui",
+      "title": "Spatial Form Field",
+      "description": "3D field: a label, one control, a hint and an error, wired to each other for the keyboard and for screen readers.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-textarea"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-form-field.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-form-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-number-field",
+      "type": "registry:ui",
+      "title": "Spatial Number Field",
+      "description": "3D number field: a minus and a plus beside a number you can type, held to repeat.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-number-field.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-combobox",
+      "type": "registry:ui",
+      "title": "Spatial Combobox",
+      "description": "3D combobox: a select you can type in, its list on a floating board under the field.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-combobox.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-combobox.tsx"
+        }
+      ]
+    },
+    {
       "name": "spatial-knob",
       "type": "registry:ui",
       "title": "Spatial Knob",
@@ -3512,6 +3595,28 @@
           "path": "src/spatial/components/spatial-dialog.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-alert-dialog",
+      "type": "registry:ui",
+      "title": "Spatial Alert Dialog",
+      "description": "3D alert dialog: a question that needs an answer. A press outside does not close it.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-button",
+        "goozz-ui/goozz-ui/spatial-dialog"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-alert-dialog.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-alert-dialog.tsx"
         }
       ]
     },

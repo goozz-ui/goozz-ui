@@ -5,7 +5,7 @@
 import * as React from "react";
 import * as THREE from "three";
 import { colorWithAlpha, resolveSpatialKeyframes, type GoozzSpatialMaterial, type SpatialFeedback, type SpatialSurfaceState } from "./material";
-import { SpatialLayerMirrorContext, useOptionalSpatialContext, useSpatialPointerVoice, type SpatialFieldHandle } from "./input";
+import { SpatialLayerMirrorContext, SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialPointerVoice, type SpatialFieldHandle } from "./input";
 import { wheelScroll } from "./scroll-state";
 import { useSpatialValue } from "./state";
 import { facePointOf, SPATIAL_FIELD_FOCUS_KEEP, SpatialSurface, spatialBorderPx, useSpatialPlacement, type SpatialBox, type SpatialSurfaceHandlers, type SpatialSurfacePointerEvent } from "./surface";
@@ -56,6 +56,10 @@ export type UseSpatialFieldOptions = {
   invalid?: boolean;
   required?: boolean;
   maxLength?: number;
+  /** What else the DOM field wears and hears (a combobox, a spin button): role, ARIA, inputMode, onKeyDown, onBlur. */
+  dom?: React.InputHTMLAttributes<HTMLInputElement>;
+  /** Called when a press on the face is let go. */
+  onPress?: () => void;
 };
 
 export type SpatialFieldState = {
@@ -99,7 +103,15 @@ export function useSpatialField({
   invalid = false,
   required = false,
   maxLength,
+  dom,
+  onPress,
 }: UseSpatialFieldOptions): SpatialFieldState {
+  // The hint and the message of the field around this one (SpatialFormField).
+  const describedby = React.useContext(SpatialTriggerDescribedContext);
+  // The mirror keeps the latest handlers; it is registered again only when what the node wears changes.
+  const domNow = React.useRef(dom);
+  domNow.current = dom;
+  const wears = JSON.stringify(dom ?? null);
   const { px, tokens } = useGoozzSpatialTheme();
   const spatial = useOptionalSpatialContext();
   const registerMirror = spatial?.registerMirror;
@@ -126,6 +138,8 @@ export function useSpatialField({
   /** The pointer whose press the field took, while it is down. A release over the field that did not press it (the end of a drag of a window around it, let go over the field) is not the field's: it takes no focus and plays nothing. */
   const down = React.useRef<number | null>(null);
   const goal = React.useRef<number | null>(null);
+  const pressed = React.useRef(onPress);
+  pressed.current = onPress;
 
   const focus = React.useCallback(() => spatial?.focusMirror(id), [spatial, id]);
   const select = React.useCallback((start: number, end = start, direction: SpatialCaret["direction"] = "none") => {
@@ -149,6 +163,12 @@ export function useSpatialField({
       invalid,
       required,
       maxLength,
+      describedby,
+      dom: domNow.current && {
+        ...domNow.current,
+        onKeyDown: (event) => domNow.current?.onKeyDown?.(event),
+        onBlur: (event) => domNow.current?.onBlur?.(event),
+      },
       onChange: set,
       onSelection: setCaret,
       onKeyDown: (event) => {
@@ -172,7 +192,7 @@ export function useSpatialField({
       handle: handle.current,
       layer,
     });
-  }, [id, label, current, multiline, masked, placeholder, disabled, readOnly, invalid, required, maxLength, set, registerMirror, layer]);
+  }, [id, label, current, multiline, masked, placeholder, disabled, readOnly, invalid, required, maxLength, describedby, wears, set, registerMirror, layer]);
 
   /** The offset of the value a pointer event stands at: where its ray meets the face, in the text's own box. */
   const offsetAt = React.useCallback(
@@ -239,6 +259,7 @@ export function useSpatialField({
         drag.current = null;
         // Where the browser took the focus anyway, the field has it back once the press is over.
         if (!live.current.disabled && !live.current.focused) focusMirror?.(id);
+        pressed.current?.();
       },
       onPointerCancel: (event) => {
         if (event.pointerId === undefined || down.current !== event.pointerId) return;
@@ -280,7 +301,8 @@ export function useSpatialField({
       multiline ? seen.box.height : seen.box.width,
       multiline ? seen.layout.height : seen.layout.width + tokens.border[SPATIAL_CARET_PX],
     );
-    if (next === seen.scroll) return false;
+    // A centred line that fits stands at a scroll below 0: there is nothing for the wheel to move.
+    if (seen.scroll < 0 || next === seen.scroll) return false;
     setScrollTo({ at: next });
     return true;
   });
@@ -329,6 +351,12 @@ export type SpatialFieldProps = {
   /** Room the text leaves at its left and at its right for what is drawn over it, in design px. */
   inset?: { left?: number; right?: number };
   name?: string;
+  /** Centres a line that fits its box (.gz-number .gz-input: text-align center). */
+  align?: "left" | "center";
+  /** .gz-input's own --gz-space-4 on either side, or less where a rule says so (.gz-number .gz-input: --gz-space-2). */
+  paddingX?: number;
+  dom?: UseSpatialFieldOptions["dom"];
+  onPress?: () => void;
 };
 
 /**
@@ -362,18 +390,22 @@ function SpatialField({
   children,
   inset,
   name,
+  align = "left",
+  paddingX,
+  dom,
+  onPress,
 }: SpatialFieldProps) {
   const controlId = id ?? `spatial-field-${React.useId()}`;
   const { tokens, px, colors } = useGoozzSpatialTheme(material);
   // On a board the field is as big and as far along as its box says, in design px of the board.
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const size: [number, number] = placed.size ?? [width ?? px(FIELD.width), height ?? px(multiline ? FIELD.minHeight : tokens.size[FIELD.height])];
-  const field = useSpatialField({ id: controlId, label, value, defaultValue, onValueChange, multiline, masked, placeholder, disabled, readOnly, invalid, required, maxLength });
+  const field = useSpatialField({ id: controlId, label, value, defaultValue, onValueChange, multiline, masked, placeholder, disabled, readOnly, invalid, required, maxLength, dom, onPress });
 
   const glass = colors.isGlass && !disabled;
   // The content box of the field, where its text is written: inside its border and its padding (.gz-input).
   const border = spatialBorderPx("field", glass, tokens);
-  const across = border + tokens.space[FIELD.padding.x];
+  const across = border + (paddingX ?? tokens.space[FIELD.padding.x]);
   const tall = size[1] / px(1);
   // A field of one line keeps its line whole, as an input does: when the box is shorter than padding + line, the
   // padding gives way and the line stays centred inside the border, never cut.
@@ -426,6 +458,7 @@ function SpatialField({
           multiline={multiline}
           masked={masked}
           placeholder={placeholder}
+          align={align}
           material={material}
           scrollTo={field.scrollTo}
         />

@@ -62,6 +62,8 @@ export type SpatialTextEntryProps = {
   /** Hides what is written behind a bullet for each character, as type="password" does. */
   masked?: boolean;
   placeholder?: string;
+  /** Centres a line that fits its box. */
+  align?: "left" | "center";
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
   /** A scroll asked from outside, by a wheel: applied once, then the caret rules again. */
@@ -102,7 +104,7 @@ function runsOf(line: SpatialTextLine, text: string): { text: string; x: number 
  * (useSpatialField); the text is laid out here, in the kit's own type (size-md at the font's line height, as
  * .gz-input is set), and kept where the caret can be seen.
  */
-function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked = false, placeholder, material, scrollTo = null }: SpatialTextEntryProps) {
+function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked = false, placeholder, align = "left", material, scrollTo = null }: SpatialTextEntryProps) {
   const theme = useGoozzSpatialTheme(material);
   const { colors, tokens, px, scale } = theme;
   const frame = useSpatialFrame();
@@ -146,8 +148,11 @@ function SpatialTextEntry({ value, caret, focused, view, box, multiline, masked 
     kept.current = now;
     if (focused) lastScroll.current = caretScroll(layout, lastScroll.current, room, caretEdge(caret), caretWidth);
   }
-  const scroll = Math.min(lastScroll.current, scrollRange(multiline ? box.height : box.width, multiline ? layout.height : layout.width + caretWidth));
-  lastScroll.current = scroll;
+  const kept0 = Math.min(Math.max(0, lastScroll.current), scrollRange(multiline ? box.height : box.width, multiline ? layout.height : layout.width + caretWidth));
+  lastScroll.current = kept0;
+  // A centred line that fits its box stands in from its left edge: a scroll below 0, which the pointer reads too.
+  const centred = align === "center" && !multiline && layout.width < box.width;
+  const scroll = centred ? -(box.width - layout.width) / 2 : kept0;
   // One line is centred in the box, as an input centres it; several are set from the top, as a textarea sets them.
   const top = multiline ? 0 : (box.height - layout.height) / 2;
   // What the pointer handlers of the field read: where the text is, this render.

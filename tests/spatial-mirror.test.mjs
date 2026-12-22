@@ -222,7 +222,7 @@ test("a control hands the mirror its state, and what the component wrapping it s
     "const opens = React.useContext(SpatialTriggerOpensContext);",
     // The whole run of state the control hands on, on the lines it is written: take one out and its node stops saying it.
     "expanded: expanded ?? opens?.expanded,\n      haspopup: haspopup ?? opens?.haspopup,\n      controls: controls ?? opens?.controls,\n      describedby: described,\n      current,\n      group: group ?? scope?.id,",
-    "}, [id, label, role, checked, expanded, haspopup, controls, described, current, opens, scope, group, disabled, pending, sound, playSfx, tellActivated, registerMirror, dispatch, layer, row, rowControl]);",
+    "}, [id, label, role, checked, expanded, haspopup, controls, described, current, opens, scope, group, disabled, pending, sound, playSfx, tellActivated, registerMirror, dispatch, layer, row, rowControl, skipTab, domId]);",
     "export const SpatialTriggerOpensContext = React.createContext<{ haspopup?: SpatialHaspopup; expanded?: boolean; controls?: string; onActivate?: () => void } | null>(null);",
   ]) {
     assert.ok(input.includes(line), `input.tsx no longer says "${line}"`);
@@ -248,7 +248,7 @@ test("the menu's rows and its trigger say what they are", () => {
   // sub-trigger, a menuitem that says what it opens and whether it is open.
   assert.ok(
     menu.includes(
-      "useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? \"menu\" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined });",
+      "useSpatialControl({ id, label, group, disabled, role, checked, onPress, haspopup: chevron ? \"menu\" : undefined, expanded: chevron ? open : undefined, controls: chevron && open ? mirrorLayerDom(`${id}${SUB_BOARD_SUFFIX}`) : undefined, skipTab: held ? true : undefined, domId: held?.domId });",
     ),
     "the row registers with its role, its state and what it opens",
   );
@@ -397,7 +397,9 @@ test("a layer gives the focus back to what had it when it closes, in development
   for (const line of [
     "const hadFocus = React.useRef<HTMLElement | null>(null);",
     "const mine = React.useRef(false);",
-    'if (node.contains(document.activeElement) && !mine.current) return;',
+    'if (node.contains(document.activeElement) && !mine.current && item.autoFocus !== false) return;',
+    // A layer that does not take the focus may already hold it (the alert dialog's Cancel): its opener is read first.
+    '} else if (item.autoFocus === false) hadFocus.current = opener;',
     "hadFocus.current = document.activeElement as HTMLElement | null;",
     "node.focus({ preventScroll: true });\n        mine.current = true;",
     "const before = hadFocus.current;",
