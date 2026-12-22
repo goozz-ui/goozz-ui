@@ -239,7 +239,7 @@
   "spatial/daily-reward-state.d.ts": "0de63ed518ee2e8b6b8faa7dc315b78c9fc0eb12f37efa05c506d86514bc6b8a",
   "spatial/dashboard-parts.d.ts": "bb0007f632a401bb3c7ed53192e8c3490a75614ff8e130ed98426a00e5adfc1f",
   "spatial/data-table-paint.d.ts": "ed146ef119d24826c423ac04b95a75f2c121d5de8d59dd7d1df2b4f526e3e4c7",
-  "spatial/data-table-state.d.ts": "1fd8383c3a477b91d17049aa8173875d70c14a2602e748f32de0ba7ece9f080d",
+  "spatial/data-table-state.d.ts": "90a7f8b15589a03843c81ddf366041ba84a683d98c195df8c69220f8e62b8daa",
   "spatial/day-clock-state.d.ts": "abc170e3317a265eacf4d1bc52147732bdb635e217d2e569e83b7378b682e889",
   "spatial/dialog-state.d.ts": "d48960ce8007a08a96ea3ca8b84ac17e7042f8bb9cf029eb5193d7e426769ad8",
   "spatial/dialogue-box-state.d.ts": "f9ea628e1c9a59e09783d154daa2293be02c690871fd0f9995ae68e2b29f1d78",
