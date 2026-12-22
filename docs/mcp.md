@@ -22,9 +22,9 @@ mcp config:
 
 ## mcpfs
 
-Read `goozz-ui://index.json` to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.
-
 [mcpfs](https://github.com/openai/mcpfs) mounts MCP servers as a read-only folder, so agents and scripts can use `ls`, `cat` and `grep` on the docs, and run tools as commands. Use `tools/search_docs` for full-text search; the mount's own `search` only matches file names and descriptions.
+
+Read `goozz-ui://index.json` to check the bundled UI version, MCP version, peer dependencies and paths for a single server. Spatial requires React 19 with Fiber 9. Compare the UTF-8 byte count and MIME type against the index when diagnosing incomplete reads. The tools array lists all seven read-only commands. Remount after upgrades to refresh discovery.
 
 ```bash
 # Linux with FUSE 3, terminal 1

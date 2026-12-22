@@ -1,18 +1,34 @@
 # Introduction
 
-Goozz UI [v0.34.2](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 161 React components built on Radix UI and Tailwind CSS v4.
+
+[Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
 ## What you get
 
-**Blocks you can press**: Every control has depth. Hover lifts it, pressing sinks it into its wall with a little squash — and optional procedural Web Audio sound.
+### Blocks you can press
 
-**3D, VR & AR (Goozz Spatial)**: Mount physical 3D buttons, gauges, labels and panels directly onto objects in WebGL, VR and AR scenes via `@goozz-ui/ui/spatial`, with zero Three.js footprint in 2D apps.
+Every control has depth. Hover lifts it, and pressing sinks it into its wall with a little squash and optional procedural Web Audio sound.
 
-**Games & simulations**: A full 2D Game Kit (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
+### Games & simulations
 
-**Five palettes & four materials**: Village, Meadow, Lotus, River and Lantern (dark), plus four materials (Plastic, Liquid Glass, Paper and Business) and springy motion that respects reduced motion. All text pairs pass WCAG AA.
+A full 2D [Game Kit](https://www.goozz.io/docs/game-ui/) (GameShell, inventory, cards, world map, shop, quests, crafting, farming) plus Knob, Gauge, StatusIndicator and TimeSeriesChart.
 
-**Goozz Icons**: 160 cozy line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. The kit draws its own icons with them. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. [Browse the gallery](https://www.goozz.io/docs/icons/).
+![Tiny Farm mid-game: ripe rice ready to harvest, young corn growing and the coin count, under the words Grow a tiny farm.](https://www.goozz.io/play/art/tiny-farm.webp)
+
+### 3D, VR & AR
+
+Mount physical 3D buttons, gauges, labels and panels on objects in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). 2D apps load no Three.js.
+
+![The Pump Station app: the 3D pump with valves and gauges, the 2D schematic and the Inspector with a pressure chart.](https://www.goozz.io/play/art/pump-station.webp)
+
+### Five palettes & four materials
+
+Every component works in each [palette](https://www.goozz.io/docs/palettes/), dark Lantern included, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
+
+### Goozz Icons
+
+160 line icons in `@goozz-ui/icons`, with lucide-react names and props and a soft tint in your palette's colours. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. [Browse the gallery](https://www.goozz.io/docs/icons/).
 
 ## How it is built
 

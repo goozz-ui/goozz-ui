@@ -1,8 +1,8 @@
 # Goozz Spatial (3D / VR / AR)
 
-@goozz-ui/ui/spatial three.js r159+ · React Three Fiber v9 · WebXR Plastic & Liquid Glass
+Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial brings controls into WebGL, VR and AR through `@goozz-ui/ui/spatial`, on three.js r159 or newer and React Three Fiber v9.
 
-Mount a gauge on a machine or place a switch beside a virtual desk. Goozz Spatial brings controls into WebGL, VR and AR through `@goozz-ui/ui/spatial` with shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
+It has shared system versioning, automatic [Liquid Glass](https://www.goozz.io/docs/materials/#spatial-glass) support (`data-material="glass"`), and zero Three.js footprint for 2D apps. Mouse, touch, VR controller rays and AR taps share one press/release/cancel rule set and a synchronized keyboard/screen-reader DOM mirror.
 
 [Open Spatial Studio](https://www.goozz.io/3d-kit/#spatial-studio) to edit a live scene, inspect frame percentiles or download React source. Geometry load isolates instancing cost. Measure interactive controls separately.
 
