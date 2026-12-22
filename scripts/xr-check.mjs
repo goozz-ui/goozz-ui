@@ -44,7 +44,8 @@ const MIN_COLORS = 150; // blank if fewer distinct colours (4 bits per channel)
 const JOBS = Number(process.env.XR_JOBS ?? (MATERIAL === "paper" ? 1 : 4));
 // ...and even alone a big paper page (spatial-data-table: 0.4 fps against plastic's 2) needs longer than plastic's waits for a click
 // to land, so part 2 waits SLOW times as long on paper.
-const SLOW = MATERIAL === "paper" ? 4 : 1;
+// A CI runner has no GPU: entering a session can freeze the page past a 30 s wait although the session is running.
+const SLOW = MATERIAL === "paper" || process.env.CI ? 4 : 1;
 const MIN_COLORS_PAGE = 60; // part 2: a one-line breadcrumb on a plain console draws few colours, a blank frame draws one or two
 const MAX_TOP_SHARE = 0.97; // blank if more of the pixels are one colour
 const ALLOWED_ERRORS = [/Offer superseded by a new offerSession call/];
@@ -84,7 +85,7 @@ function stagePages() {
         const src = readFileSync(join(root, path), "utf8");
         const slug = src.match(/^\s*slug:\s*"([^"]+)"/m)?.[1];
         if (!slug) continue;
-        const ids = [...src.matchAll(/^\s*id:\s*"([^"]+)"/gm)].map((m) => m[1]);
+        const ids = [...src.matchAll(/\bid:\s*"([^"]+)"/g)].map((m) => m[1]);
         const stage = ids.some((id) => existsSync(join(root, `src/docs/examples/${id}.tsx`)) && readFileSync(join(root, `src/docs/examples/${id}.tsx`), "utf8").includes("SpatialDemoFrame"));
         if (stage) pages.push({ name: slug, path: `/docs/components/${slug}/`, stage: STAGE });
       }
