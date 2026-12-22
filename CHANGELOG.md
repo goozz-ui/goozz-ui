@@ -1,5 +1,11 @@
 # Goozz UI changelog
 
+## 0.37.1 · 2026-12-22
+
+### Fixed
+
+- Docs, VR and AR on the emulated headset: the "Exit VR session" bar no longer covers small components, the page no longer shows through the scene, and the view starts looking at the component.
+
 ## 0.37.0 · 2026-12-22
 
 The form and action parts of 0.36, now in 3D, VR and AR too.
