@@ -516,8 +516,8 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
  * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
  * clouds and the sheen glass.css gives it.
  */
-/** Where the search field starts, from the water's top: 12px in, or clear of the chips' row and the block it stands on. */
-const SEARCH_TOP = (legend: boolean) => (legend ? 60 : 12);
+/** Where the search field starts, from the water's top: 12px in, or under the chips' row. Any lower and it covers a bubble at the fill zoom (pointer proof map-cluster-zoom). */
+const SEARCH_TOP = (legend: boolean) => (legend ? 52 : 12);
 /** From one of the board's buttons to the next: 36px of face, and room for the block it stands on. */
 const CONTROL_STEP = 48;
 
