@@ -240,3 +240,15 @@ export function calendarFocusStep(day: Date, key: CalendarFocusKey, weekStartsOn
       return addCalendarMonths(day, shift ? 12 : 1);
   }
 }
+
+/** How wide and how tall the calendar's board is, in design px, from the lengths of its rules read by `length`. */
+export function calendarBoardSize(length: (text: string) => number, glass: boolean): { width: number; height: number } {
+  const padding = length(CALENDAR_PADDING);
+  const gridGap = length(CALENDAR.gridGap);
+  const head = length(CALENDAR.navSize) + (glass ? 0 : length(CALENDAR.navMargin));
+  const rows = CALENDAR_WEEKS * length(CALENDAR.cellHeight) + (CALENDAR_WEEKS - 1) * gridGap;
+  return {
+    width: CALENDAR_COLUMNS * length(CALENDAR.column) + 2 * padding,
+    height: padding + head + length(CALENDAR_HEAD_GAP) + length(CALENDAR.weekdayHeight) + gridGap + rows + padding,
+  };
+}

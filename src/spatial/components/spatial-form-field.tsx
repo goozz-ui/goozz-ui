@@ -2,7 +2,7 @@
 // a hint and a message, wired to each other on the DOM mirror. It is not SpatialField, which is the well you write
 // in (../field) and kept that name first.
 import * as React from "react";
-import { FIELD } from "../field";
+import { FIELD, SpatialFieldGrowContext } from "../field";
 import { FORM_FIELD_ERROR_ANIMATION, formFieldRows } from "../form-field-state";
 import { SpatialTriggerDescribedContext, useOptionalSpatialContext, useSpatialNote } from "../input";
 import { mirrorNoteDom } from "../mirror-state";
@@ -26,7 +26,7 @@ export type SpatialFormFieldProps = {
   disabled?: boolean;
   /** Adds the mark to the label and aria-required to the control. */
   required?: boolean;
-  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox or SpatialSelect. It is given its place and its width. */
+  /** The one control: a SpatialInput, SpatialTextarea, SpatialNumberField, SpatialCombobox, SpatialSelect, SpatialInputGroup, SpatialTagInput, SpatialDatePicker or SpatialFileUpload. It is given its place and its width. */
   children: React.ReactElement<any>;
   material?: GoozzSpatialMaterial;
   /** Where the field stands on a board, in design px. Its height is what it holds. */
@@ -59,7 +59,9 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
   const rise = useSpatialPose(useKitAnimation(FORM_FIELD_ERROR_ANIMATION), error, Boolean(error));
 
   const wide = placed.size ? placed.size[0] / px(1) : (width ?? px(FIELD.width)) / px(1);
-  const tall = children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
+  // A control that grows with what it holds says its own height (SpatialTagInput, SpatialFileUpload).
+  const [grown, setGrown] = React.useState<number | null>(null);
+  const tall = grown !== null ? grown : children.props.height ? children.props.height / px(1) : children.type === SpatialTextarea || children.props.multiline ? FIELD.minHeight : tokens.size[FIELD.height];
   const star = required ? measure("*", "small").width : 0;
   const name = measure(label, "small", wide - (star ? star + tokens.space["1"] : 0));
   const hint = description ? measure(description, "small", wide).height : 0;
@@ -90,6 +92,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
         </SpatialText>
       )}
       <SpatialTriggerDescribedContext.Provider value={described}>
+        <SpatialFieldGrowContext.Provider value={setGrown}>
         {React.cloneElement(children, {
           id: controlId,
           label: children.props.label ?? label,
@@ -102,6 +105,7 @@ function SpatialFormField({ id, label, description, error, invalid, disabled, re
           required: children.props.required ?? required,
           disabled: disabled || children.props.disabled,
         })}
+        </SpatialFieldGrowContext.Provider>
       </SpatialTriggerDescribedContext.Provider>
       {description && (
         <>

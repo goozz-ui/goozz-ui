@@ -11,4 +11,4 @@ Accepted, 2026-12-22
 - FileUpload checks type and size and shows progress. The app sends the file, and its server checks it again.
 - Fixed words are props with English defaults (`labels`, `closeLabel`). There is no locale file.
 
-**Consequences.** The nine have no Spatial twin yet. DataTable still holds about 25 English strings: they need one `labels` prop of their own.
+**Consequences.** InputGroup, TagInput, DatePicker and FileUpload have Spatial twins; the others of the nine are not covered by this note. DataTable still holds about 25 English strings: they need one `labels` prop of their own.

@@ -60,6 +60,7 @@ cssGradient("linear-gradient(180deg, var(--gz-surface-top) 0%, …)", read)
 A component assembles surfaces, text and parts, and decides no look of its own. `tests/spatial-boundary.test.mjs`
 fails a component that holds a colour literal (`"#…`", `rgba(`), makes a gradient, opens a canvas (`getContext(`),
 builds a face shape or a three.js material, or imports from anywhere but React, three, fiber, `@/components/ui/*`,
+`@/lib/tags`, `@/lib/file-accept` (they have registry items),
 a foundation module (`../<module>`) and a sibling component (`./spatial-<name>`).
 
 So colours and painters live in `paint.ts`, `gradient.ts`, `material.ts` and `shadows.ts`. A painter a single

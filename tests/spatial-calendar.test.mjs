@@ -388,8 +388,9 @@ test("the head is the 2D one's: the month and the year, the two navs, and the ro
   // a --gz-size-control-sm square either end, and the 3px the drop stands on below it.
   plastic.declares(".gz-calendar__head", "align-items: center", "justify-content: space-between");
   assert.ok(spatial.includes("const headHeight = navSize + navMargin;"), "the head is as tall as a nav and its drop room");
-  assert.ok(spatial.includes('box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}'), "the title is centred between the navs");
-  assert.ok(spatial.includes('box={{ x: 0, y: padding, width: navSize, height: navSize }}') && spatial.includes('box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }}'), "a nav at each end of the head");
+  // .gz-calendar pads all four sides: the head stands in by the padding across as well as down.
+  assert.ok(spatial.includes('box={{ x: padding + navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}'), "the title is centred between the navs");
+  assert.ok(spatial.includes('box={{ x: padding, y: padding, width: navSize, height: navSize }}') && spatial.includes('box={{ x: padding + gridWidth - navSize, y: padding, width: navSize, height: navSize }}'), "a nav at each end of the head");
 
   // The navs: a thin outline on the small radius, the rim and a 3px drop in plastic — 4px and a rise of one
   // while hovered, the well and 3px down while held; under Liquid Glass a clear pill of the hover fill on the

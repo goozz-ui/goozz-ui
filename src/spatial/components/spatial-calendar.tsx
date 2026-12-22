@@ -27,6 +27,7 @@ import {
   CALENDAR_PADDING,
   CALENDAR_WEEKS,
   addCalendarMonths,
+  calendarBoardSize,
   calendarDay0,
   calendarDayFlags,
   calendarKey,
@@ -351,7 +352,7 @@ function CalendarDay({
 
 /** The band of one week: the cells a range covers, each rounded where the rule rounds it. */
 function WeekBand({ week, month, selection, preview, top, column, cellHeight, radius, glass }: { week: Date[]; month: Date; selection: CalendarSelection; preview: Date | undefined; top: number; column: number; cellHeight: number; radius: number; glass: boolean }) {
-  const { px } = useGoozzSpatialTheme();
+  const { px, read } = useGoozzSpatialTheme();
   const cells = React.useMemo(
     () =>
       week.flatMap((d, c) => {
@@ -363,7 +364,8 @@ function WeekBand({ week, month, selection, preview, top, column, cellHeight, ra
       }),
     [week, month, selection, preview, column],
   );
-  const colour = glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange;
+  // The canvas cannot read a color-mix() of a var(): handed the rule's words it keeps its black.
+  const colour = cssColorText(glass ? CALENDAR.cellGlassInRange : CALENDAR.cellInRange, read) ?? "transparent";
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintRangeBand(ctx, k, column, cellHeight, radius, cells, colour), [column, cellHeight, radius, cells, colour]);
   const placed = useSpatialPlacement({ x: 0, y: top, width: CALENDAR_COLUMNS * column, height: cellHeight }, 0, [0, 0, 0], px(1));
   if (!cells.length) return null;
@@ -439,8 +441,7 @@ function SpatialCalendar(props: SpatialCalendarProps) {
   const weekdayTop = padding + headHeight + headGap;
   const gridTop = weekdayTop + weekdayHeight + gridGap;
   const gridHeight = CALENDAR_WEEKS * cellHeight + (CALENDAR_WEEKS - 1) * gridGap;
-  const boardWidth = gridWidth + 2 * padding;
-  const boardHeight = gridTop + gridHeight + padding;
+  const { width: boardWidth, height: boardHeight } = calendarBoardSize(length, glass);
 
   // ---- the names
 
@@ -495,20 +496,20 @@ function SpatialCalendar(props: SpatialCalendarProps) {
         paint={glass ? undefined : paintBoardFace}
       >
         {/* The head: the month before and the month after, the title between them. */}
-        <CalendarNav id={`${groupId}-previous`} label="Previous month" back box={{ x: 0, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
-        <CalendarNav id={`${groupId}-next`} label="Next month" box={{ x: gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
-        <SpatialText variant="label" align="center" box={{ x: navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
+        <CalendarNav id={`${groupId}-previous`} label="Previous month" back box={{ x: padding, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, -1))} />
+        <CalendarNav id={`${groupId}-next`} label="Next month" box={{ x: padding + gridWidth - navSize, y: padding, width: navSize, height: navSize }} material={material} onPress={() => setMonth(addCalendarMonths(shown, 1))} />
+        <SpatialText variant="label" align="center" box={{ x: padding + navSize + headItemGap, y: padding, width: gridWidth - 2 * (navSize + headItemGap), height: headHeight }}>
           {title}
         </SpatialText>
         {/* The row of weekday headers, muted at size-sm, over the six weeks. */}
         {weeks[0].map((d, c) => (
-          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
+          <SpatialText key={fmtWeekdayLong.format(d)} variant="small" tone="muted" align="center" box={{ x: padding + c * column, y: weekdayTop, width: column, height: weekdayHeight }}>
             {capitalized(heads[c])}
           </SpatialText>
         ))}
         {/* The six weeks: a list of week rows in a window on the board, from the first row. The grid never
            scrolls — every row it holds is shown, as the 2D grid is. */}
-        <SpatialScroller box={{ x: 0, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
+        <SpatialScroller box={{ x: padding, y: gridTop, width: gridWidth, height: gridHeight }} scrollable={false}>
         {/* The grid stands round its days on the mirror: the month before and the month after are not of it, as the 2D nav is outside the grid. */}
         <SpatialGroupContext.Provider value={grid}>
             <SpatialList items={weeks} itemSize={cellHeight + gridGap} itemAcross={gridWidth} keyOf={(week) => calendarKey(week[0])}>

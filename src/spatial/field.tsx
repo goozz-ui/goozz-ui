@@ -34,6 +34,17 @@ export const FIELD = {
   width: 384,
 } as const;
 
+/**
+ * For a component around this field that grows with what it holds (tags, a drop zone): it says how tall it is, in
+ * design px, so the field around it (SpatialFormField) makes its row that tall.
+ */
+export const SpatialFieldGrowContext = React.createContext<((height: number) => void) | null>(null);
+
+export function useSpatialFieldGrow(height: number) {
+  const grow = React.useContext(SpatialFieldGrowContext);
+  React.useLayoutEffect(() => grow?.(height), [grow, height]);
+}
+
 /** .gz-input changes its face with the pointer and the focus, never its shape: no lift and no filter in any state. */
 const STILL: SpatialFeedback = { brightness: 1, saturate: 1, scaleX: 1, scaleY: 1, lift: null };
 
@@ -348,8 +359,8 @@ export type SpatialFieldProps = {
   height?: number;
   /** Drawn on the face after the text: an icon, which the text makes room for with `inset`. */
   children?: React.ReactNode;
-  /** Room the text leaves at its left and at its right for what is drawn over it, in design px. */
-  inset?: { left?: number; right?: number };
+  /** Room the text leaves at its left, at its right and above it for what is drawn over it, in design px. */
+  inset?: { left?: number; right?: number; top?: number };
   name?: string;
   /** Centres a line that fits its box (.gz-number .gz-input: text-align center). */
   align?: "left" | "center";
@@ -413,9 +424,9 @@ function SpatialField({
   const down = multiline ? border + tokens.space[FIELD.padding.y] : Math.max(border, Math.min(border + tokens.space[FIELD.padding.y], (tall - line) / 2));
   const content: SpatialBox = {
     x: across + (inset?.left ?? 0),
-    y: down,
+    y: down + (inset?.top ?? 0),
     width: Math.max(0, size[0] / px(1) - 2 * across - (inset?.left ?? 0) - (inset?.right ?? 0)),
-    height: Math.max(0, tall - 2 * down),
+    height: Math.max(0, tall - 2 * down - (inset?.top ?? 0)),
   };
 
   // .gz-input:hover:not(:disabled): the well runs out at --gz-surface-top.
