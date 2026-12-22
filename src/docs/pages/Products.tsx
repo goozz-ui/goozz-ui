@@ -28,7 +28,6 @@ export default function Products({ path }: { path: string }) {
         <section className="home-hero kit-product-hero">
           <div className="home-hero__copy">
             <h1 className="home-title">{product.title}</h1>
-            <p className="home-kit__eyebrow kit-eyebrow-pill"><NavIcon name={product.icon} size={16} />{product.focus}</p>
             <p className="home-lead">{product.description}</p>
             <div className="home-cta">
               <Button asChild size="lg"><a href="#try"><NavIcon name="Play" />{business ? "Try the workspace" : "Try " + product.title}</a></Button>
@@ -47,7 +46,6 @@ export default function Products({ path }: { path: string }) {
         <section id="try" className="home-section kit-try-section">
           {business && (
             <div className="home-section__head">
-              <p className="home-kit__eyebrow">Interactive workspace</p>
               <h2 className="home-h2">Business Studio</h2>
             </div>
           )}
@@ -59,7 +57,6 @@ export default function Products({ path }: { path: string }) {
         {path === "/game-kit" && (
           <section className="home-section">
             <div className="home-section__head">
-              <p className="home-kit__eyebrow">Made with Game Kit</p>
               <h2 className="home-h2">Play all {PLAYABLE_GAMES.length} games</h2>
               <p className="home-p">Every game below is built with Goozz Game Kit and runs right in your browser on <a href={playHref("/")}>goozz.io/play</a>.</p>
             </div>
@@ -91,7 +88,6 @@ export default function Products({ path }: { path: string }) {
         {path === "/3d-kit" && (
           <section id="spatial-studio" className="home-section kit-panel">
             <div className="home-section__head">
-              <p className="home-kit__eyebrow">3D / WebXR Builder</p>
               <h2 className="home-h2">Spatial Studio</h2>
               <p className="home-p">Assemble a spatial panel, test controller rays or tabletop AR, and export ready-to-run React Three Fiber code.</p>
             </div>
@@ -103,7 +99,6 @@ export default function Products({ path }: { path: string }) {
         {business && (
           <section className="home-section kit-panel">
             <div className="home-section__head">
-              <p className="home-kit__eyebrow">Drop-in preset</p>
               <h2 className="home-h2">Use the Business preset</h2>
               <p className="home-p">Load the styles and fonts once. Apply this preset to one workspace to keep the rest of your app unchanged.</p>
             </div>
@@ -129,7 +124,6 @@ import "@goozz-ui/ui/fonts.css";
 
         <aside className="kit-next-dock">
           <div>
-            <p className="home-kit__eyebrow">Next step</p>
             <h2 className="kit-next-dock__title">Ready to build with {product.title}?</h2>
           </div>
           <div className="home-cta">

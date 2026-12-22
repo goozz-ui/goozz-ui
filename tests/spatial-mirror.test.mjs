@@ -74,7 +74,7 @@ test("a trigger says what it opens, and the others say whether it is open while 
   assert.deepEqual(mirrorMarks({ kind: "menuitem", haspopup: "menu", expanded: true }), { "aria-haspopup": "menu", "aria-expanded": "true" });
   assert.deepEqual(mirrorMarks({ kind: "menuitem", haspopup: "menu", expanded: false }), { "aria-haspopup": "menu", "aria-expanded": "false" });
   // An accordion trigger or a disclosure opens no layer of a kind: it says only whether it is open.
-  assert.deepEqual(mirrorMarks({ kind: "button", expanded: false }), {});
+  assert.deepEqual(mirrorMarks({ kind: "button", expanded: false }), { "aria-expanded": "false" });
   assert.deepEqual(mirrorMarks({ kind: "button", expanded: true }), { "aria-expanded": "true" });
 });
 

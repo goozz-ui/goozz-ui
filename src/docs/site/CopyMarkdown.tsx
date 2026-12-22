@@ -24,7 +24,7 @@ export function CopyMarkdown({ path }: { path: string }) {
   return (
     <div className="doc-mdbar">
       <button type="button" className="doc-mdbar__btn" onClick={copy} aria-live="polite">
-        {state === "ok" ? "Copied Markdown" : state === "fail" ? "Couldn’t copy: open the .md" : "Copy page as Markdown"}
+        <span key={state} className={state === "idle" ? undefined : "gz-motion-pop"}>{state === "ok" ? "Copied Markdown" : state === "fail" ? "Couldn’t copy: open the .md" : "Copy page as Markdown"}</span>
       </button>
       <a className="doc-mdbar__btn" href={href} type="text/markdown">View as Markdown</a>
     </div>

@@ -15,6 +15,11 @@ export function useReducedMotion() {
   return React.useContext(ReducedMotionContext) || system;
 }
 
+/** A duration token in ms. A minified stylesheet writes 220ms as .22s. */
+export function motionMs(value: string) {
+  return (parseFloat(value) || 0) * (/[\d.]s\s*$/.test(value) ? 1000 : 1);
+}
+
 /** Keep the exiting subtree inert until its own CSS animation settles. */
 export function MotionPresence({show, children}: {show:boolean; children:React.ReactNode}) {
   const [mounted, setMounted] = React.useState(show);
@@ -44,7 +49,8 @@ export function useMotionLayout<T extends HTMLElement>(order: string) {
     const next = new Map<Element,[number,number]>();
     const running: Animation[] = [];
     const style = getComputedStyle(node);
-    const duration = parseFloat(style.getPropertyValue("--gz-motion-layout"));
+    const duration = motionMs(style.getPropertyValue("--gz-motion-layout"));
+    const easing = style.getPropertyValue("--gz-motion-ease-out").trim() || "ease-out";
     for (const child of Array.from(node.children)) {
       if (!(child instanceof HTMLElement)) continue;
       const x=child.offsetLeft, y=child.offsetTop;
@@ -52,10 +58,16 @@ export function useMotionLayout<T extends HTMLElement>(order: string) {
       const old=previous.current.get(child);
       if (reduced || !duration || !old || (x===old[0] && y===old[1]) || !child.animate) continue;
       running.push(child.animate([{translate:(old[0]-x)+"px "+(old[1]-y)+"px"},{translate:"0 0"}],
-        {duration,easing:"ease-out"}));
+        {duration,easing}));
     }
     previous.current=next;
-    return ()=>running.forEach(animation=>animation.cancel());
+    // A new order can come mid-glide: the next one starts from where a row is on screen, not from where it was going.
+    return ()=>running.forEach(animation=>{
+      const row=(animation.effect as KeyframeEffect).target as HTMLElement, at=next.get(row);
+      const [x=0,y=0]=getComputedStyle(row).translate.split(" ").map(n=>parseFloat(n)||0);
+      if(at) next.set(row,[at[0]+x,at[1]+y]);
+      animation.cancel();
+    });
   },[order,reduced]);
   return ref;
 }
@@ -68,7 +80,7 @@ export function MotionNumber({value,formatValue=n=>String(Math.round(n))}:{value
   React.useLayoutEffect(()=>{
     const from=current.current;
     if (!ref.current) return;
-    const ms=parseFloat(getComputedStyle(ref.current).getPropertyValue("--gz-motion-layout"));
+    const ms=motionMs(getComputedStyle(ref.current).getPropertyValue("--gz-motion-layout"));
     if(reduced || !ms || from===value){current.current=value;setDisplay(value);return;}
     const start=performance.now();
     let frame=0;

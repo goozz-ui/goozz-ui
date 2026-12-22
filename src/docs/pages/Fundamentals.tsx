@@ -48,7 +48,6 @@ export function Fundamentals() {
     <article className="fund-page">
       <header className="doc-hero-band">
         <h1 className="doc-h1">Fundamentals</h1>
-        <p className="doc-eyebrow">Design system foundations</p>
         <p className="doc-lead">Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare every specimen live.</p>
       </header>
 

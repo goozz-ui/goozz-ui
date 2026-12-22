@@ -2222,7 +2222,7 @@
   .gz-skill__actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .gz-skill__actions .gz-button { min-height: 44px; }
   .gz-skill__btn-cost { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: rgb(0 0 0 / 0.2); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .gz-skill__hint { margin: 0; padding: 6px 10px; border-left: 4px solid var(--gz-danger); border-radius: 4px 10px 10px 4px; background: var(--gz-surface-sunken); color: var(--gz-text); font-size: 13.5px; font-weight: 700; }
+  .gz-skill__hint { margin: 0; padding: 6px 10px; border: 2px solid var(--gz-danger); border-radius: 10px; background: var(--gz-surface-sunken); color: var(--gz-text); font-size: 13.5px; font-weight: 700; }
   .gz-skill__desc { padding-top: 10px; border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent); font-size: 14.5px; line-height: 1.45; }
   .gz-skill__effects { display: grid; gap: 6px; margin: 0; }
   .gz-skill__effects > div { display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; background: var(--gz-surface-sunken); }

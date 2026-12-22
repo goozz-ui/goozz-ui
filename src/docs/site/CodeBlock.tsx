@@ -16,7 +16,7 @@ export function CodeBlock({ code, title, className, maxHeight, prose, copyLabel 
       <div className="doc-code__title">
         <span className="min-w-0 truncate">{title ?? ""}</span>
         <button type="button" className="doc-code__copy" onClick={copy} aria-live="polite">
-          {copied === "ok" ? "Copied" : copied === "fail" ? "Select and copy" : copyLabel}
+          <span key={copied} className={copied === "idle" ? undefined : "gz-motion-pop"}>{copied === "ok" ? "Copied" : copied === "fail" ? "Select and copy" : copyLabel}</span>
         </button>
       </div>
       <pre tabIndex={0} aria-label={title ? `Code: ${title}` : "Code"} style={maxHeight ? { maxHeight } : undefined}>

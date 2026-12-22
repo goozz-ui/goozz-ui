@@ -248,7 +248,7 @@ export const SKILL_TREE_RULE = {
   pipOn: ["background: var(--sk)"],
   actions: ["display: flex", "flex-wrap: wrap", "gap: 8px"],
   actionButton: ["min-height: 44px"],
-  hint: ["border-left: 4px solid var(--gz-danger)", "background: var(--gz-surface-sunken)", "color: var(--gz-text)", "font-size: 13.5px", "font-weight: 700"],
+  hint: ["border: 2px solid var(--gz-danger)", "background: var(--gz-surface-sunken)", "color: var(--gz-text)", "font-size: 13.5px", "font-weight: 700"],
   desc: ["padding-top: 10px", "border-top: 2px dashed color-mix(in srgb, var(--gz-outline) 25%, transparent)", "font-size: 14.5px", "line-height: 1.45"],
   effect: ["display: grid", "gap: 1px", "padding: 7px 10px", "border-radius: 10px", "background: var(--gz-surface-sunken)"],
   effectNext: ["border: 2px dashed color-mix(in srgb, var(--gz-outline) 40%, transparent)", "background: transparent"],

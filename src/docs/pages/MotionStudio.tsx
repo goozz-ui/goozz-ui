@@ -2,6 +2,10 @@ import { SharedMotion } from "../examples/shared-motion";
 import sample from "../examples/shared-motion.tsx?raw";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { GoozzProvider, Inline, Stack } from "@/components/ui/layout";
 import { MotionNumber, MotionPresence, useMotionLayout, type MotionProfile } from "@/components/ui/motion";
 import { useReducedMotion } from "@/components/ui/moment-core";
@@ -11,12 +15,13 @@ import { CodeBlock } from "../site/CodeBlock";
 
 const profiles=tokens.motionProfiles;
 type Timing=typeof profiles.core;
+const title=(s:string)=>s[0].toUpperCase()+s.slice(1);
 
 function Preview({reverse,show,run}:{reverse:boolean;show:boolean;run:number}) {
   const ref=useMotionLayout<HTMLDivElement>(String(reverse));
   const cards=["Overview","Reports","Activity"];
   return <Stack gap={3}>
-    <Button>Try a press</Button>
+    <div><Button>Try a press</Button></div>
     <MotionPresence show={show}>
       <div className="gz-card">
         <strong>Orders · <MotionNumber value={reverse?128:64} formatValue={n=>String(Math.round(n))}/></strong>
@@ -65,26 +70,35 @@ export function MotionStudio() {
     frame.current=requestAnimationFrame(sample);
   }
   return <section aria-label="Motion Studio" id="studio">
-    <h2 className="doc-h2"><NavIcon name="SlidersHorizontal"/> Motion Studio</h2>
+    <h2 className="doc-h2">Motion Studio</h2>
     <Stack>
-      <Inline>{(Object.keys(profiles) as MotionProfile[]).map(p=>
-        <Button key={p} aria-pressed={profile===p} variant={profile===p?"default":"outline"} onClick={()=>{pick(p);set(profiles[p]);replay(n=>n+1)}}>{p}</Button>)}</Inline>
-      <div style={{display:"grid",gap:12,gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,180px),1fr))"}}>
-        {(Object.keys(values) as (keyof Timing)[]).map(k=>
-          <label key={k}>{k} · {values[k]} ms<input style={{display:"block",width:"100%",minHeight:40}} type="range" aria-label={k} min={k==="stagger"?0:20} max={k==="stagger"?100:600} value={values[k]} onChange={e=>set({...values,[k]:Number(e.target.value)})}/></label>)}
+      <div className="motion-studio">
+        <ToggleGroup type="single" value={profile} aria-label="Motion profile" onValueChange={v=>{const p=v as MotionProfile;if(p){pick(p);set(profiles[p]);replay(n=>n+1);}}}>
+          {(Object.keys(profiles) as MotionProfile[]).map(p=><ToggleGroupItem key={p} value={p}>{title(p)}</ToggleGroupItem>)}
+        </ToggleGroup>
+      <div className="motion-studio__controls">
+        <div className="motion-studio__sliders">
+          {(Object.keys(values) as (keyof Timing)[]).map(k=><div key={k}>
+            <div className="motion-studio__value"><span>{title(k)}</span><span>{values[k]} ms</span></div>
+            <Slider aria-label={title(k)} min={k==="stagger"?0:20} max={k==="stagger"?100:600} value={[values[k]]} onValueChange={([n])=>set({...values,[k]:n})}/>
+          </div>)}
+        </div>
+        <Label className="cursor-pointer"><Checkbox checked={reduce} onCheckedChange={v=>mute(v===true)}/> Reduce motion</Label>
       </div>
+      <div className="motion-studio__result">
       <Inline>
-        <Button onClick={()=>{toggle(true);replay(n=>n+1)}}>Replay</Button>
-        <Button onClick={()=>toggle(!show)}>{show?"Hide":"Show"}</Button>
-        <Button disabled={!show} onClick={()=>flip(!reverse)}>Reverse</Button>
-        <label><input type="checkbox" checked={reduce} onChange={e=>mute(e.target.checked)}/> Reduce motion</label>
+        <Button size="sm" onClick={()=>{toggle(true);replay(n=>n+1)}}>Replay</Button>
+        <Button size="sm" variant="outline" onClick={()=>toggle(!show)}>{show?"Hide":"Show"}</Button>
+        <Button size="sm" variant="outline" disabled={!show} onClick={()=>flip(!reverse)}>Reverse</Button>
       </Inline>
       <GoozzProvider motionProfile={profile} material={profile==="business"?"business":"plastic"} motion={reduced?"reduced":"system"} style={vars as CSSProperties}>
         <Preview reverse={reverse} show={show} run={run}/>
         <SharedMotion/>
       </GoozzProvider>
+      </div>
+      </div>
       <Inline>
-        <Button disabled={reduced} onClick={measure}>Measure frames</Button>
+        <Button variant="outline" disabled={reduced} onClick={measure}>Measure frames</Button>
         <output>{reduced?"Reduced motion active":report}</output>
       </Inline>
       <p>Ten warm-up frames estimate your display interval. The next 60 sample entry and reorder. Missed frames are estimates from browser callbacks. This measures a DOM preview, including for the spatial profile.</p>

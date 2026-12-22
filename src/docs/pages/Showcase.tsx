@@ -28,7 +28,6 @@ export function Showcase() {
     <div className="showcase">
       <section className="showcase-hero">
         <h1 className="home-title">Library showcase</h1>
-        <p className="home-kit__eyebrow kit-eyebrow-pill"><NavIcon name="Sparkles" size={16} /> Built with Goozz UI</p>
         <p className="home-lead">
           Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code.
           Complete games, apps and films live in <a href={STORE}>Made with Goozz</a>.
@@ -41,7 +40,6 @@ export function Showcase() {
 
       <section className="showcase-band" aria-labelledby="featured-h">
         <div className="showcase-band__head">
-          <p className="home-kit__eyebrow">Playable demos</p>
           <h2 id="featured-h" className="home-h2">Featured projects</h2>
         </div>
         <nav aria-label="Featured projects" className="kit-shelf">
@@ -65,7 +63,6 @@ export function Showcase() {
 
       <section className="showcase-band" aria-labelledby="films-h">
         <div className="showcase-band__head">
-          <p className="home-kit__eyebrow">Short films</p>
           <h2 id="films-h" className="home-h2">Watch Goozz in motion</h2>
         </div>
         <nav className="kit-shelf" aria-label="Demo films">
@@ -131,7 +128,6 @@ export function Showcase() {
 
       <aside className="kit-next-dock">
         <div>
-          <p className="home-kit__eyebrow">Community</p>
           <h2 className="kit-next-dock__title">Made something with Goozz UI?</h2>
           <p className="home-p m-0">The store lists what lives in this repository. Tell us on GitHub if you built a game, app or film with Goozz UI.</p>
         </div>

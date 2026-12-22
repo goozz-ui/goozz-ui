@@ -85,7 +85,7 @@ const SELECTED = new Set(["tab", "option"]);
  * closed, as Radix's does); it writes no aria-haspopup, for a combobox opens a listbox by its name, and Radix
  * Select writes none. The trigger of a menu says aria-haspopup="menu", the row that opens a sub-menu the same,
  * the trigger of a popover aria-haspopup="dialog"; they, an accordion trigger and a disclosure say
- * aria-expanded while what they open is open. An option says aria-selected while it is the chosen one — Radix
+ * aria-expanded both ways, so a shut row says that it opens. An option says aria-selected while it is the chosen one — Radix
  * writes it on the chosen option only while that one is highlighted, which tells a screen reader nothing about
  * the options it is not on. The page of a pager and of a breadcrumb trail says aria-current="page".
  *
@@ -99,7 +99,7 @@ export function mirrorMarks(item: MirrorMarked): MirrorMarks {
     ...(CHECKED.has(item.kind) ? { "aria-checked": on } : {}),
     ...(SELECTED.has(item.kind) ? { "aria-selected": on } : {}),
     ...(item.kind === "toggle" ? { "aria-pressed": on } : {}),
-    ...(item.expanded !== undefined && (item.kind === "combobox" || item.haspopup || item.expanded) ? { "aria-expanded": item.expanded ? "true" : "false" } : {}),
+    ...(item.expanded !== undefined && item.kind !== "gauge" ? { "aria-expanded": item.expanded ? "true" : "false" } : {}),
     ...(item.haspopup ? { "aria-haspopup": item.haspopup } : {}),
     ...(item.current ? { "aria-current": "page" } : {}),
     ...(item.controls ? { "aria-controls": item.controls } : {}),

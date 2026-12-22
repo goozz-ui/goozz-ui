@@ -57,7 +57,6 @@ export function MaterialsSection() {
   return (
     <section id="materials" className="home-section" aria-labelledby="materials-title">
       <div className="home-section__head">
-        <p className="home-kit__eyebrow">Materials</p>
         <h2 id="materials-title" className="home-h2">One kit, {MATERIALS.length} feels.</h2>
         <p className="home-p">The same components, switched live. Pick a material, then a palette ({palettes.length} of them, plus Auto for light and dark).</p>
       </div>

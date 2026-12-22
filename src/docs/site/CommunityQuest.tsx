@@ -132,7 +132,6 @@ export function CommunityQuest({ stats: initial = siteStats }: { stats?: SiteSta
   return (
     <section className="home-quest" aria-labelledby="quest">
       <div className="home-quest__head">
-        <p className="home-kit__eyebrow">Community quest</p>
         <h2 id="quest" className="home-h2">Road to {fmt(goal.target)} explorers.</h2>
         <p className="home-p">
           Goozz UI opened its doors on {fmtDate(stats.since!)}. Every visit moves the village forward and unlocks the next

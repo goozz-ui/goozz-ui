@@ -50,7 +50,6 @@ export default function Benchmarks() {
     <article className="bench-page">
       <header className="doc-hero-band">
         <h1 className="doc-h1">Benchmarks</h1>
-        <p className="doc-eyebrow">Reproducible performance suite</p>
         <p className="doc-lead">
           Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement.{" "}
           <a href="/docs/motion/#studio">Measure motion by profile →</a>
