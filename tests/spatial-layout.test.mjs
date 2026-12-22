@@ -8,6 +8,7 @@ import {
   fitCard,
   fitImage,
   fitDialMarks,
+  fitDialReadout,
   fitDialRows,
   ellipsize,
   fitText,
@@ -432,4 +433,27 @@ test("ellipsize keeps a line that fits and ends a long one in an ellipsis inside
   assert.equal(ellipsize("3 Rice", 60, measure), "3 Rice");
   assert.equal(ellipsize("3 Rice, 1 Water", 80, measure), "3 Rice,…");
   assert.equal(ellipsize("Rice", 1, measure), "R…", "one letter always stays");
+});
+
+test("fitDialReadout never shrinks a bigger dial's number or caption, and keeps them off the marks and each other", () => {
+  // The gauge at radius 0.1 to 0.5 m, in design px: "5.4" over "bar · PRESSURE" between the marks 0 and 10.
+  // The bug this holds: with one scale for both, the default 0.24 m dial dropped its number to 0.22.
+  let last = { value: 0, caption: 0 };
+  for (let radius = 0.1; radius <= 0.5; radius += 0.005) {
+    const unit = (radius * 0.96) / 100 / 0.00375;
+    const face = (radius * 1.08 * 2) / 0.00375;
+    const centre = { x: face / 2, y: face / 2 };
+    const at = 47 * Math.SQRT1_2 * unit;
+    const marks = [
+      { at: { x: centre.x - at, y: centre.y + at }, width: 9, height: 17.4 },
+      { at: { x: centre.x + at, y: centre.y + at }, width: 15, height: 17.4 },
+    ];
+    const fit = fitDialMarks(marks, { centre, radius: 61 * unit - 2, margin: 2 });
+    const obstacles = marks.map((m) => ({ x: m.at.x - (m.width * fit) / 2, y: m.at.y - (m.height * fit) / 2, width: m.width * fit, height: m.height * fit }));
+    const { value, caption } = fitDialReadout({ width: 42, height: 28.8 }, { width: 114, height: 20.3 }, { centre, radius: face / 2 - 4, top: 11.5 * unit + 1, under: 58 * unit + 2, gap: 2, margin: 2, obstacles });
+    assert.ok(value.scale >= last.value && caption.scale >= last.caption, `smaller text on a bigger dial at ${radius.toFixed(3)}`);
+    assert.ok(caption.y - (20.3 * caption.scale) / 2 >= value.y + (28.8 * value.scale) / 2 + 2 - 1e-9, "the caption is under the number");
+    if (radius >= 0.239) assert.ok(value.scale > 0.6 && caption.scale > 0.6, `the default dial is readable: ${value.scale} / ${caption.scale}`);
+    last = { value: value.scale, caption: caption.scale };
+  }
 });
