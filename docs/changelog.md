@@ -2,6 +2,14 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.37.1
+
+December 22, 2026
+
+### Fixed
+
+- Docs, VR and AR on the emulated headset: the "Exit VR session" bar no longer covers small components, the page no longer shows through the scene, and the view starts looking at the component.
+
 ## 0.37.0
 
 December 22, 2026
