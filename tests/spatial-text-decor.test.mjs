@@ -189,3 +189,18 @@ test("canvas text waits for the font of the material it is in, not only for the 
   const fonts = readFileSync(new URL("../src/spatial/fonts.ts", import.meta.url), "utf8");
   assert.ok(fonts.includes("() => fonts.get(fontKey(family, weights)) ?? false"), "ready is said of a family: Paper's words were measured in the font before it");
 });
+
+test("canvas text is measured large, where a browser does not round its letters to whole pixels", async () => {
+  // A browser that rounds: 0.52em a letter is 8.32px at 16px, and it says 8.
+  const seen = [];
+  const ctx = { font: "", measureText(text) { const size = Number(this.font.match(/([\d.]+)px/)[1]); seen.push(size); return { width: text.length * Math.round(size * 0.52) }; } };
+  const had = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  try {
+    const { measureCanvasText } = await import("../src/spatial/paint.ts?measured-large");
+    assert.ok(Math.abs(measureCanvasText('400 16px "Goozz Sans Text"', "a".repeat(30)) - 30 * 16 * 0.52) < 1);
+    assert.deepEqual(seen, [256]);
+  } finally {
+    globalThis.document = had;
+  }
+});
