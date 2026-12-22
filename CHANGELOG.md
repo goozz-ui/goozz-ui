@@ -1,5 +1,11 @@
 # Goozz UI changelog
 
+## 0.36.1 · 2026-12-22
+
+### Fixed
+
+- Safari with Reduce Motion on: a closed Dialog, Sheet, menu or popover always goes away. Now and then it stayed over the page and blocked it.
+
 ## 0.36.0 · 2026-12-22
 
 Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
