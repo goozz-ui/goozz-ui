@@ -1,7 +1,5 @@
 # Goozz For Business
 
-Goozz Sans + Business
-
 Build an operations dashboard with compact controls, aligned numbers and searchable customer records. Goozz Sans keeps labels and figures readable in dense views.
 
 [Try the workspace](https://www.goozz.io/business/#try)[Read the docs](https://www.goozz.io/docs/materials/)
@@ -9,8 +7,6 @@ Build an operations dashboard with compact controls, aligned numbers and searcha
 Revenue · sample data$76,000
 
 Choose a month to see revenue by source.
-
-Interactive workspace
 
 ## Business Studio
 
@@ -23,8 +19,6 @@ PalettePage sizeCompact rows
 Install `@goozz-ui/ui` in a React TypeScript project and use the downloaded `App.tsx` as the entry component. Connect your own storage before using real records.
 
 `Access.tsx` uses React Hook Form and Zod (`react-hook-form @hookform/resolvers zod`). Supply your own submit handler and verify sign-in on the server before showing onboarding.
-
-Drop-in preset
 
 ## Use the Business preset
 
@@ -43,8 +37,6 @@ import "@goozz-ui/ui/fonts.css";
 ```
 
 [Dashboard](https://www.goozz.io/docs/components/dashboard/)[Data table](https://www.goozz.io/docs/components/data-table/)[App shell](https://www.goozz.io/docs/components/app-shell/)
-
-Next step
 
 ## Ready to build with Goozz For Business?
 

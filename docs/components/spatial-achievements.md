@@ -49,11 +49,12 @@ import * as React from "react";
 import { SpatialAchievements, type SpatialAchievement } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
+import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Fish, Pumpkin, Sprout } from "@/docs/art";
 import { Gem, Lantern, WateringCan } from "@/docs/art/game";
 
-/** The board is 360 design px wide (three badges to a row) and about 300 tall with its detail: framed as the rule frames a board. */
-const FRAME = fitStage(360, 300);
+/** The camera: 1.5 m in front of the board's centre; the board is fitted by the stage rule for what it draws (MeasuredBoard). */
+const FRAME = fitStage(1, 1, { centre: MEASURED_STAND, distance: 1.5 });
 
 const ACHIEVEMENTS: SpatialAchievement[] = [
   { id: "harvest", name: "First harvest", description: "Pick your first crop.", icon: <Sprout />, unlockedAt: 1, unlockedDate: "3 May 2026", points: 10 },
@@ -68,17 +69,17 @@ export default function SpatialAchievementsDemo() {
   const [filter, setFilter] = React.useState<"all" | "unlocked" | "locked">("all");
   const [status, setStatus] = React.useState("Press a badge for its details");
   return (
-    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
+    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
+      <MeasuredBoard distance={1.5}>
       <SpatialAchievements
         id="demo-achievements"
         achievements={ACHIEVEMENTS}
         filter={filter}
         onFilterChange={(f) => { setFilter(f); setStatus(`Showing ${f === "all" ? "all badges" : f}`); }}
         onSelect={(a) => setStatus(a ? `${a.name}: ${a.description}` : "Badge closed")}
-        position={FRAME.position}
-        scale={FRAME.scale}
       />
+      </MeasuredBoard>
     </SpatialDemoFrame>
   );
 }
@@ -98,9 +99,11 @@ import type { Group } from "three";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
+import { SpatialDimContext } from "../materials";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialProgress } from "./spatial-progress";
 import { SpatialScroller } from "../scroller";
+import { fitText } from "../layout";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
@@ -161,7 +164,7 @@ export type SpatialAchievementsProps<T = unknown> = {
 };
 
 /** The board's width in design px and the grid's columns: layout choices of the kit's demo, the 2D grid fits its width. */
-const BOARD = { width: 360, columns: 3, gap: 8, badge: 104, medal: 40, detail: 96, meter: 12 } as const;
+const BOARD = { width: 360, columns: 3, gap: 8, badge: 104, medal: 40, detail: 96, meter: 12, filter: 56, lockedArt: 0.45 } as const;
 
 /** One badge of the grid as a control: its medal, its name and a bar for a locked one's progress. */
 function BadgeAt<T>({
@@ -181,7 +184,8 @@ function BadgeAt<T>({
   selected?: boolean;
 }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useGoozzSpatialTheme();
+  const { px, tokens, colors } = useGoozzSpatialTheme();
+  const measure = useSpatialMeasure();
   const item = useSpatialGroup(`${id}-item`, labelText, "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: labelText, onPress: pressed });
   if (!frame) return null;
@@ -190,15 +194,18 @@ function BadgeAt<T>({
   return (
     <SpatialGroupContext.Provider value={item}>
     <group position={frame.place(box)}>
-      <SpatialSurface size={[box.width * px(1), box.height * px(1)]} finish="card" relief={selected ? "raised" : "flat"} tone={selected ? "info" : "surface"} radius={tokens.radius.md} border={tokens.border.thin} band={0} handlers={control.pointerHandlers} focus={control.state.focused} name={id} userData={{ spatialLabel: labelText }}>
+      <SpatialSurface size={[box.width * px(1), box.height * px(1)]} finish={open || selected ? "card" : "plain"} relief={open ? "raised" : "flat"} depth={open ? 3 : 0} wall={colors.outline} tone={selected ? "reward" : open ? "surface" : "sunken"} radius={tokens.radius.lg} border={tokens.border.thin} band={0} handlers={control.pointerHandlers} focus={control.state.focused} name={id} userData={{ spatialLabel: labelText }}>
         {mystery ? (
           <SpatialText variant="label" align="center" box={{ x: 0, y: pad, width: box.width, height: medal }}>?</SpatialText>
         ) : a.icon != null && typeof a.icon !== "string" ? (
-          <SpatialIcon icon={a.icon} size={medal} at={{ x: box.width / 2, y: pad + medal / 2 }} />
+          <SpatialDimContext.Provider value={open ? 1 : BOARD.lockedArt}>
+            <SpatialIcon icon={a.icon} size={medal} at={{ x: box.width / 2, y: pad + medal / 2 }} />
+          </SpatialDimContext.Provider>
         ) : (
           <SpatialText variant="label" align="center" box={{ x: 0, y: pad, width: box.width, height: medal }}>{name.charAt(0).toUpperCase()}</SpatialText>
         )}
-        <SpatialText variant="small" align="center" box={{ x: pad, y: pad + medal + pad / 2, width: box.width - 2 * pad, height: 20 }}>{name}</SpatialText>
+        {/* A long name is drawn smaller, never past its badge. */}
+        <SpatialText variant="small" align="center" scale={fitText(measure(name, "small"), { width: box.width - 2 * pad, height: 20 })} box={{ x: pad, y: pad + medal + pad / 2, width: box.width - 2 * pad, height: 20 }}>{name}</SpatialText>
         {!open && progress && !mystery && (
           <SpatialProgress id={`${id}-bar`} label={`${name}, ${progressText(progress, ACHIEVEMENTS_LABELS)}`} value={Math.round(progressFraction(progress) * 100)} max={100} tone="info" size="sm" box={{ x: pad, y: box.height - pad - BOARD.meter, width: box.width - 2 * pad, height: BOARD.meter }} />
         )}
@@ -257,7 +264,7 @@ function SpatialAchievements<T = unknown>({
   for (let i = 0; i < shown.length; i += BOARD.columns) rows.push(shown.slice(i, i + BOARD.columns));
   const pad = tokens.space["3"];
   const countH = measure(countText(unlocked.length, achievements.length, L), "label").height;
-  const headH = showHeader ? countH + pad + BOARD.meter + pad + 52 : 0;
+  const headH = showHeader ? countH + pad + BOARD.meter + pad + BOARD.filter + pad : 0;
   const gridH = rows.length * (BOARD.badge + BOARD.gap);
   const detailH = BOARD.detail;
   const total2 = headH + (rows.length ? gridH : measure(L.empty, "small").height) + pad + detailH;
@@ -270,7 +277,7 @@ function SpatialAchievements<T = unknown>({
             <SpatialText variant="label" box={{ x: 0, y: 0, width, height: countH }}>{countText(unlocked.length, achievements.length, L)}</SpatialText>
             {total > 0 && <SpatialText variant="small" tone="muted" align="right" box={{ x: 0, y: 0, width, height: countH }}>{fill(L.points, { points })}</SpatialText>}
             <SpatialProgress id={`${boardId}-meter`} label={countText(unlocked.length, achievements.length, L)} value={achievements.length ? Math.round((unlocked.length / achievements.length) * 100) : 0} max={100} tone="reward" size="sm" box={{ x: 0, y: countH + pad, width, height: BOARD.meter }} />
-            <FilterRow id={`${boardId}-filter`} label={L.filter} value={filter} labels={L} onChange={(v) => { if (filterProp === undefined) setFilterState(v); onFilterChange?.(v); }} box={{ x: 0, y: countH + pad + BOARD.meter + pad, width, height: 52 }} />
+            <FilterRow id={`${boardId}-filter`} label={L.filter} value={filter} labels={L} onChange={(v) => { if (filterProp === undefined) setFilterState(v); onFilterChange?.(v); }} box={{ x: 0, y: countH + pad + BOARD.meter + pad, width, height: BOARD.filter }} />
           </>
         )}
         <SpatialGroupContext.Provider value={list}>

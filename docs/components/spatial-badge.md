@@ -96,7 +96,6 @@ import * as React from "react";
 import type { Group } from "three";
 import { withVars } from "../css";
 import { paintBackground } from "../gradient";
-import { drawRoundedRect } from "../paint";
 import { parseInsetShadows, paintInsetShadows } from "../shadows";
 import { BADGE, BADGE_ANIMATION, BADGE_FACE, BADGE_FG, BADGE_GLASS, BADGE_OUTLINE, BADGE_PLASTIC, BADGE_TONE, badgeSize, type BadgeVariant } from "../badge-state";
 import { SpatialCast } from "../cast";
@@ -177,13 +176,9 @@ function SpatialBadge({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
       const pad = { x: border * k, y: border * k, w: (width - 2 * border) * k, h: (height - 2 * border) * k };
-      // Laid out on the padding box and cut to the chip's own corners, as a background image is.
-      ctx.save();
-      drawRoundedRect(ctx, 0, 0, width * k, height * k, radius * k);
-      ctx.clip();
-      paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k);
-      paintInsetShadows(ctx, parseInsetShadows(variant === "outline" ? BADGE_OUTLINE.boxShadow : BADGE_PLASTIC.boxShadow), pad, k, Math.max(0, radius - border) * k);
-      ctx.restore();
+      const inner = Math.max(0, radius - border) * k;
+      paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k, inner);
+      paintInsetShadows(ctx, parseInsetShadows(variant === "outline" ? BADGE_OUTLINE.boxShadow : BADGE_PLASTIC.boxShadow), pad, k, inner);
     },
     [glass, border, width, height, variant, reads, radius],
   );

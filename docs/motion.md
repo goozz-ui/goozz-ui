@@ -4,7 +4,17 @@ Core, game, spatial and business profiles tune feedback, entry, exit, layout and
 
 ## Motion Studio
 
-press · 80 mshover · 140 msenter · 220 msexit · 140 mslayout · 220 msstagger · 40 ms
+Press80 ms
+
+Hover140 ms
+
+Enter220 ms
+
+Exit140 ms
+
+Layout220 ms
+
+Stagger40 ms
 
 Reduce motion
 

@@ -1,12 +1,8 @@
 # Game Kit
 
-HUDs, quests & inventory
-
 Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.
 
 [Try Game Kit](https://www.goozz.io/game-kit/#try)[Read the docs](https://www.goozz.io/docs/game-ui/)
-
-Web game
 
 ### The UI of your game, already built.
 
@@ -32,15 +28,11 @@ Level 8! Pick one
 
 - Oiled thresherThreshing takes half the time.
 
-Made with Game Kit
-
 ## Play all 8 games
 
 Every game below is built with Goozz Game Kit and runs right in your browser on [goozz.io/play](https://www.goozz.io/play/).
 
 [**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
-
-Next step
 
 ## Ready to build with Game Kit?
 

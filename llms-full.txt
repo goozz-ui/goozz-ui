@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.36 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.37 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 18 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI [v0.34.0](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
+Goozz UI [v0.34.1](https://www.npmjs.com/package/@goozz-ui/ui) brings tactile controls to web apps, games, simulations and immersive scenes. Choose from 161 React components across core UI, Game Kit, simulation controls and Goozz Spatial (React Three Fiber + WebXR), built on Radix UI and Tailwind CSS v4, installable via npm or the zero-config shadcn GitHub Registry.
 
 ### What you get
 
@@ -262,8 +262,6 @@ Everything else in each release, including what was added, is in the [changelog]
 Docs: https://www.goozz.io/docs/migration/
 
 ## Fundamentals
-
-Design system foundations
 
 Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare every specimen live.
 
@@ -418,8 +416,6 @@ Formatters follow `format<Thing>(value, ...)` (`GameMenu.formatValue(setting, va
 Docs: https://www.goozz.io/docs/fundamentals/
 
 ## Benchmarks
-
-Reproducible performance suite
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
@@ -1257,7 +1253,17 @@ Core, game, spatial and business profiles tune feedback, entry, exit, layout and
 
 ### Motion Studio
 
-press · 80 mshover · 140 msenter · 220 msexit · 140 mslayout · 220 msstagger · 40 ms
+Press80 ms
+
+Hover140 ms
+
+Enter220 ms
+
+Exit140 ms
+
+Layout220 ms
+
+Stagger40 ms
 
 Reduce motion
 
@@ -28987,8 +28993,8 @@ Text is the kit's font and is never squeezed: a title, a description or a label 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialButton, SpatialPanel, useGoozzSpatialColors, type SpatialPanelMetric } from "@/spatial";
-import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialPanel, type SpatialPanelMetric } from "@/spatial";
+import { DemoField, GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function PanelScene({
   open,
@@ -29007,30 +29013,15 @@ function PanelScene({
   onClose: () => void;
   onMarket: () => void;
 }) {
-  const colors = useGoozzSpatialColors();
   return (
     <>
-      <color attach="background" args={[colors.page]} />
-      <ambientLight intensity={0.78} />
-      <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
-      <directionalLight position={[2.6, 4.0, 3.4]} intensity={1.15} castShadow />
-
-      {/* Machine pedestal behind the panel */}
-      <mesh position={[-0.78, 0.42, -0.18]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.24, 0.28, 0.84, 28]} />
-        <meshStandardMaterial color={colors.info} roughness={0.45} />
-      </mesh>
-      <mesh position={[0, -0.02, 0]} receiveShadow>
-        <boxGeometry args={[2.5, 0.08, 1.3]} />
-        <meshStandardMaterial color={colors.surfaceSunken} roughness={0.75} />
-      </mesh>
-
+      <GoozzConsole />
       <SpatialPanel
         id="demo-valve-panel"
         title="Valve V-102"
         subtitle="Main manifold · Telemetry"
         metrics={metrics}
-        position={[0.12, 0.54, 0.05]}
+        position={[-0.32, 0.48, 0.05]}
         dimensions={[1.08, 1.04]}
         anchor="beside"
         facing={facing}
@@ -29056,7 +29047,7 @@ function PanelScene({
         label="Market card"
         title="Market"
         subtitle="Sell your harvest"
-        position={[0.92, 0.2, 0.1]}
+        position={[0.62, 0.3, 0.1]}
         dimensions={[0.5, 0.34]}
         facing={facing}
         interactive
@@ -29492,39 +29483,14 @@ import * as React from "react";
 import type { GaugeZone } from "@/components/ui/gauge";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { SpatialGauge, useGoozzSpatialColors } from "@/spatial";
-import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialGauge } from "@/spatial";
+import { DemoField, GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 const ZONES: GaugeZone[] = [
   { from: 0, to: 6, tone: "success" },
   { from: 6, to: 8.5, tone: "warning" },
   { from: 8.5, to: 10, tone: "danger" },
 ];
-
-function GaugeScene({ value }: { value: number }) {
-  const colors = useGoozzSpatialColors();
-  return (
-    <>
-      <color attach="background" args={[colors.page]} />
-      <ambientLight intensity={0.8} />
-      <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
-      <directionalLight position={[2.6, 4.0, 3.4]} intensity={1.15} castShadow />
-
-      {/* Machine faceplate holding the 3D gauge */}
-      <mesh position={[0, 0.45, -0.1]} castShadow receiveShadow>
-        <boxGeometry args={[1.25, 1.05, 0.16]} />
-        <meshStandardMaterial color={colors.surfaceWall} roughness={0.5} />
-      </mesh>
-      <mesh position={[0, -0.1, 0]} receiveShadow>
-        <boxGeometry args={[1.8, 0.08, 0.9]} />
-        <meshStandardMaterial color={colors.surfaceSunken} roughness={0.75} />
-      </mesh>
-
-      <SpatialGauge id="demo-pressure-gauge" label="PRESSURE" value={value} min={0} max={10} unit="bar" zones={ZONES} position={[0, 0.46, 0.02]} radius={0.34} />
-    </>
-  );
-}
-
 
 export default function SpatialGaugeDemo() {
   const [pressure, setPressure] = React.useState(5.4);
@@ -29553,7 +29519,8 @@ export default function SpatialGaugeDemo() {
       target={[0, 0.45, 0]}
       orbit={{ minDistance: 1.35, maxDistance: 4.4 }}
     >
-      <GaugeScene value={pressure} />
+      <GoozzConsole />
+      <SpatialGauge id="demo-pressure-gauge" label="PRESSURE" value={pressure} min={0} max={10} unit="bar" zones={ZONES} position={[0, 0.46, 0.02]} radius={0.34} />
     </SpatialDemoFrame>
   );
 }
@@ -33994,11 +33961,11 @@ function SpatialTimeSeriesChart({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
       // .gz-chart's own background, over the padding box of the card face.
-      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k);
+      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k, (tokens.radius.lg - border) * k);
       // .gz-chart[data-error="true"]: the border is the danger.
       if (hasError) paintChartBoardBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, true);
     },
-    [glass, read, border, hasError],
+    [glass, read, border, tokens.radius.lg, hasError],
   );
 
   const paintState = React.useCallback(
@@ -34746,7 +34713,7 @@ function AccordionBoard({
   // The rows below stand where the fold has reached: the row tells how tall its board is, every frame it moves.
   const reported = React.useRef<number | null>(null);
   useFrame(() => {
-    const height = itemHeightOf(laid.trigger, laid.full, share.current);
+    const height = itemHeightOf(laid.trigger, laid.full, share.current, laid.border);
     if (reported.current === null || Math.abs(height - reported.current) > 1e-3) {
       reported.current = height;
       onLive(laid.row.value, height);
@@ -34756,7 +34723,7 @@ function AccordionBoard({
   if (!frame) return null;
 
   const { width, border, padX, chevronGap, innerPadTop, innerPadX } = rule;
-  const boardHeight = itemHeightOf(laid.trigger, laid.full, share.current);
+  const boardHeight = itemHeightOf(laid.trigger, laid.full, share.current, laid.border);
   const boardBox: SpatialBox = { x: box.x, y: box.y, width, height: boardHeight };
   const innerWidth = Math.max(0, width - 2 * border);
   const wordsWidth = Math.max(0, innerWidth - 2 * padX - ACCORDION.chevron - chevronGap);
@@ -34854,12 +34821,12 @@ function AccordionBoard({
             name={controlId}
           >
             {/* .gz-accordion__trigger: font: inherit, font-size var(--gz-font-size-md), on its centre line. */}
-            <SpatialText variant="body" box={{ x: padX, y: laid.trigger / 2, width: wordsWidth, height: laid.title.height }} maxWidth={wordsWidth}>
+            <SpatialText variant="body" box={{ x: padX, y: 0, width: wordsWidth, height: laid.trigger }} maxWidth={wordsWidth}>
               {laid.row.title}
             </SpatialText>
-            <group ref={chevron}>
-              {/* .gz-accordion__trigger svg: 18px, at the right, turned on the rule's own transition. */}
-              <SpatialGlyph glyph="chevron" size={ACCORDION.chevron} at={{ x: innerWidth - padX - ACCORDION.chevron / 2, y: laid.trigger / 2 }} material={material} />
+            {/* .gz-accordion__trigger svg: 18px, at the right, turned about its own centre on the rule's own transition. */}
+            <group ref={chevron} position={[(innerWidth / 2 - padX - ACCORDION.chevron / 2) * each, 0, 0]}>
+              <SpatialGlyph glyph="chevron" size={ACCORDION.chevron} material={material} />
             </group>
           </SpatialSurface>
         </group>
@@ -34948,7 +34915,7 @@ function SpatialAccordion({
 
   // What a row stands at now, while its unfold or fold is on the way: its board tells the stack, frame by frame.
   const [live, setLive] = React.useState<Readonly<Record<string, number>>>({});
-  const heightOf = (row: LaidRow) => live[row.row.value] ?? itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0);
+  const heightOf = (row: LaidRow) => live[row.row.value] ?? itemHeightOf(row.trigger, row.full, accordionIsOpen(open, row.row.value) ? 1 : 0, row.border);
   // The window is the whole stack: the 2D rule never scrolls an accordion, so this one cuts nothing away
   // (scrollable false), less the trailing gap no row shows.
   const tall = stackHeight(laid.map((row) => rowSizeOf(heightOf(row), rowGap)), rowGap);
@@ -37405,7 +37372,7 @@ An svg or img the app gives the 2D alert (anything but a kit glyph) is not carri
 import { SpatialAlert, useGoozzSpatialTheme, useSpatialMeasure } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
-import { ALERT, alertHeight } from "@/spatial/alert-state";
+import { ALERT, alertBoxes, alertHeight } from "@/spatial/alert-state";
 
 /** How wide an alert is (.gz-alert: 448px). */
 const WIDTH = 448;
@@ -37433,11 +37400,14 @@ const FRAME = fitStage(WIDTH, 400, { centre: STAND, distance: CAMERA.distance })
  * under it.
  */
 function AlertStack() {
-  const { tokens, px } = useGoozzSpatialTheme();
+  const { tokens, colors, px } = useGoozzSpatialTheme();
+  const border = colors.isGlass ? 0 : tokens.border.thick;
   const measure = useSpatialMeasure();
+  // The words wrap in the room the board leaves beside its glyph, as the board itself measures them.
+  const room = alertBoxes(WIDTH, { width: 0, height: 0 }, null, true, tokens.space["3"], tokens.space["4"], tokens.space["3"], border).title.width;
   const rows = ALERTS.map((alert) => ({
     ...alert,
-    height: alertHeight(measure(alert.title, "alert"), alert.description ? measure(alert.description, "small") : null, tokens.space["3"], tokens.border.thick),
+    height: alertHeight(measure(alert.title, "alert", room), alert.description ? measure(alert.description, "small", room) : null, tokens.space["3"], border),
   }));
   const gap = tokens.space["3"] + ALERT.marginBottom;
   const total = rows.reduce((sum, row) => sum + row.height, 0) + gap * (rows.length - 1);
@@ -37568,8 +37538,9 @@ function SpatialAlert({
   // .gz-alert: `gap: 2px var(--gz-space-3)` — the words begin past the glyph with the rule's gap between.
   const columnGap = tokens.space["3"];
   // .gz-alert__title: font-size var(--gz-font-size-md), line-height 1.35; .gz-alert__description: sm.
-  const titleBlock = measure(title, "alert");
-  const descriptionBlock = description ? measure(description, "small") : null;
+  const wordsWidth = alertBoxes(box?.width ?? width, { width: 0, height: 0 }, null, Boolean(glyph), padY, padX, columnGap, border).title.width;
+  const titleBlock = measure(title, "alert", wordsWidth);
+  const descriptionBlock = description ? measure(description, "small", wordsWidth) : null;
   const placed = useSpatialPlacement(box, lift, position, px(1));
   const each = px(1);
   const size: [number, number] = placed.size ?? [px(width), px(alertHeight(titleBlock, descriptionBlock, padY, border))];
@@ -37582,7 +37553,7 @@ function SpatialAlert({
   // The rule sets --tone on the board; the painter reads its words through it.
   const reads = withVars(read, { "--tone": ALERT_TONE_WORDS[variant] });
   // The ink the variant gives its glyph (.gz-alert > svg { color: var(--icon) }), as the theme names the colour.
-  const ink = { outline: colors.outline, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
+  const ink = { text: colors.text, success: colors.success, info: colors.info, warning: colors.warning, danger: colors.danger }[ALERT_ICON_ROLE[variant]];
 
   // The face the rule paints in plastic: the dome over --tone, and the glyph in --icon. Under Liquid Glass the
   // surface paints the tint, the sheen and the rim the glass rule gives, and the glyph is all this paints.
@@ -37590,11 +37561,11 @@ function SpatialAlert({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (!glass) {
         const pad = { x: border * k, y: border * k, w: (boardWidth - 2 * border) * k, h: (boardHeight - 2 * border) * k };
-        paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k);
+        paintBackground(ctx, ALERT_PLASTIC.background, reads, pad, k, (tokens.radius.lg - border) * k);
       }
       if (glyph) paintGlyph(ctx, k, glyph, at.glyph.x + ALERT.icon / 2, at.glyph.y + ALERT.icon / 2, ALERT.icon, ink);
     },
-    [glass, border, boardWidth, boardHeight, reads, glyph, at.glyph.x, at.glyph.y, ink],
+    [glass, border, tokens.radius.lg, boardWidth, boardHeight, reads, glyph, at.glyph.x, at.glyph.y, ink],
   );
 
   // The board is read the moment it is there, as the 2D role="alert" is: its title, and the line under it.
@@ -38251,8 +38222,8 @@ import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 /** Width of the buttons of the demo, in metres, and the two rows they stand on. */
 const WIDTH = 0.42;
-const ROWS = [0.12, -0.08];
-const COLUMNS = [-0.46, 0, 0.46];
+const ROWS = [0.22, -0.02];
+const COLUMNS = [-0.5, 0, 0.5];
 
 /** One button of the demo: it says its toast, and the toolbar keeps what was said last. */
 function SayButton({ id, label, variant, at, say, onSaid }: { id: string; label: string; variant: "primary" | "success" | "secondary" | "destructive" | "outline"; at: [number, number, number]; say: () => string; onSaid: (said: string) => void }) {
@@ -40042,10 +40013,10 @@ function RowFace({
   const { px } = useGoozzSpatialTheme(material);
   const paint = React.useCallback((ctx: CanvasRenderingContext2D, k: number) => paintTableRow(ctx, k, box.width, box.height, face, read), [box.width, box.height, face, read]);
   if (!frame) return null;
-  // The list's window placed the row; the row's own face places what it holds, so the checkbox stands at its
-  // box from the centre of the row and not from the centre of the window.
+  // The list's window placed the row; the checkbox's box is the row's own (the same for every row), told here
+  // from the centre of the row's face.
   const checkboxAt: [number, number, number] | null = checkbox
-    ? [(checkbox.x - box.x + checkbox.width / 2 - box.width / 2) * px(1), (box.height / 2 - (checkbox.y - box.y) - checkbox.height / 2) * px(1), 0]
+    ? [(checkbox.x + checkbox.width / 2 - box.width / 2) * px(1), (box.height / 2 - checkbox.y - checkbox.height / 2) * px(1), 0]
     : null;
   return (
     <group position={frame.place(box)}>
@@ -40920,7 +40891,6 @@ import * as React from "react";
 import type { Group } from "three";
 import { withVars } from "../css";
 import { paintBackground } from "../gradient";
-import { drawRoundedRect } from "../paint";
 import { parseInsetShadows, paintInsetShadows } from "../shadows";
 import { BADGE, BADGE_ANIMATION, BADGE_FACE, BADGE_FG, BADGE_GLASS, BADGE_OUTLINE, BADGE_PLASTIC, BADGE_TONE, badgeSize, type BadgeVariant } from "../badge-state";
 import { SpatialCast } from "../cast";
@@ -41001,13 +40971,9 @@ function SpatialBadge({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
       const pad = { x: border * k, y: border * k, w: (width - 2 * border) * k, h: (height - 2 * border) * k };
-      // Laid out on the padding box and cut to the chip's own corners, as a background image is.
-      ctx.save();
-      drawRoundedRect(ctx, 0, 0, width * k, height * k, radius * k);
-      ctx.clip();
-      paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k);
-      paintInsetShadows(ctx, parseInsetShadows(variant === "outline" ? BADGE_OUTLINE.boxShadow : BADGE_PLASTIC.boxShadow), pad, k, Math.max(0, radius - border) * k);
-      ctx.restore();
+      const inner = Math.max(0, radius - border) * k;
+      paintBackground(ctx, variant === "outline" ? BADGE_OUTLINE.background : BADGE_PLASTIC.background, reads, pad, k, inner);
+      paintInsetShadows(ctx, parseInsetShadows(variant === "outline" ? BADGE_OUTLINE.boxShadow : BADGE_PLASTIC.boxShadow), pad, k, inner);
     },
     [glass, border, width, height, variant, reads, radius],
   );
@@ -41139,12 +41105,11 @@ import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { cssColorText } from "../css";
-import { drawRoundedRect } from "../paint";
 import { SpatialCast } from "../cast";
 import { SpatialImage } from "../image";
 import { AVATAR, AVATAR_FALLBACK, AVATAR_GLASS, AVATAR_HOVER, AVATAR_SIZE_RULE, type AvatarSize } from "../avatar-state";
 import { paintBackground } from "../gradient";
-import { SpatialInkContext, SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
+import { SpatialInkContext, SpatialSurface, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
@@ -41187,7 +41152,6 @@ function SpatialAvatar({
   lift = 0,
 }: SpatialAvatarProps) {
   const { tokens, px, colors, read } = useGoozzSpatialTheme(material);
-  const frame = useSpatialFrame();
   const each = px(1);
   const glass = colors.isGlass;
   // .gz-avatar: border var(--gz-border-thick) solid var(--gz-outline); the small one a thin one.
@@ -41222,18 +41186,14 @@ function SpatialAvatar({
       // .gz-avatar { overflow: hidden }: the gem is cut to the round padding box, as the 2D one is.
       const wide = (width - 2 * border) * k;
       const tall = (height - 2 * border) * k;
-      ctx.save();
-      drawRoundedRect(ctx, border * k, border * k, wide, tall, (Math.min(width, height) - 2 * border) / 2 * k);
-      ctx.clip();
-      paintBackground(ctx, AVATAR_FALLBACK.background, read, { x: border * k, y: border * k, w: wide, h: tall }, k);
-      ctx.restore();
+      paintBackground(ctx, AVATAR_FALLBACK.background, read, { x: border * k, y: border * k, w: wide, h: tall }, k, Math.min(wide, tall) / 2);
     },
     [border, width, height, read],
   );
 
   const initials = (
     <SpatialInkContext.Provider value={cssColorText(AVATAR_FALLBACK.ink, read)}>
-      <SpatialText variant={AVATAR_SIZE_RULE[size].initials} box={{ x: border, y: border, width: inner, height: height - 2 * border }}>
+      <SpatialText variant={AVATAR_SIZE_RULE[size].initials} align="center" box={{ x: border, y: border, width: inner, height: height - 2 * border }}>
         {fallback}
       </SpatialText>
     </SpatialInkContext.Provider>
@@ -41269,14 +41229,8 @@ function SpatialAvatar({
             onPointerOut: () => setHovered(false),
           }}
         >
-          {frame &&
-            (src ? (
-              <group position={frame.place({ x: border, y: border, width: inner, height: height - 2 * border })}>
-                <SpatialImage src={src} fit="cover" size={{ width: inner, height: height - 2 * border }} radius={inner / 2} fallback={initials} />
-              </group>
-            ) : (
-              initials
-            ))}
+          {/* The picture stands on the disc's own centre, so it needs no frame around the avatar. */}
+          {src ? <SpatialImage src={src} fit="cover" size={{ width: inner, height: height - 2 * border }} radius={inner / 2} fallback={initials} /> : initials}
         </SpatialSurface>
       </group>
     </group>
@@ -41371,7 +41325,7 @@ function Trails({ onWalk }: { onWalk: (where: string) => void }) {
       <SpatialBreadcrumb
         crumbs={behind.map((step) => ({ label: step.label, onPress: () => walk(step.label) }))}
         page={page}
-        position={[0, 0.42, 0.02]}
+        position={[0, 0.22, 0.02]}
         box={{ x: -75, y: 0, width: 150, height: 90 }}
       />
     </>
@@ -42456,18 +42410,18 @@ export default function SpatialDisplayTextDemo() {
   return (
     <SpatialDemoFrame
       status="The display text of the kit: three sizes, and five tones at the medium size."
-      camera={{ position: [0.05, 0.3, 1.9], fov: 38 }}
+      camera={{ position: [0.03, 0.3, 2.35], fov: 38 }}
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
       <GoozzConsole />
       {SIZES.map(({ size, y }) => (
-        <SpatialDisplayText key={size} size={size} position={[-0.38, y, 0.02]}>
+        <SpatialDisplayText key={size} size={size} position={[-0.42, y, 0.02]}>
           {size === "xl" ? "PERFECT!" : size === "lg" ? "LEVEL UP!" : "Combo x3"}
         </SpatialDisplayText>
       ))}
       {TONES.map(({ tone, y }) => (
-        <SpatialDisplayText key={tone} tone={tone} size="md" position={[0.66, y, 0.02]}>
+        <SpatialDisplayText key={tone} tone={tone} size="md" position={[0.84, y, 0.02]}>
           {tone}
         </SpatialDisplayText>
       ))}
@@ -42829,7 +42783,7 @@ export default function SpatialGameMapDemo() {
         onSelect={(marker) => setSelected(marker ? marker.id : null)}
         onClusterActivate={(members) => setClusterNote(`bubble of ${members.length}: ${members.map((m) => m.label).join(", ")}`)}
         onViewChange={setViewReport}
-        position={[0, 0.52, 0.15]}
+        position={[0, 0.52, 0.2]}
         rotation={[-0.4, 0, 0]}
       />
     </SpatialDemoFrame>
@@ -42855,6 +42809,7 @@ export default function SpatialGameMapDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
+import { LocateFixed, Minus, Plus } from "@goozz-ui/icons";
 import type { MapKind, MapMarker, MapPath, MapPlayer, MapPoint, MapRegion } from "@/components/ui/game-map";
 import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK, mapClusterHalo, mapLabelColour, mapLook, mapMarkColour, mapMarkerColour, mapMarkerIcon, mapMarkerLayout, mapPanelDivider, mapPathLook, mapRegionLook, mapLabelLineHeight, mapRegionNames, mapSheetHeight, visibleMarkers, type MapLook, type MapMarkerCluster, type MapMarkerLike, MAP_ZOOM_STEP, mapClampView, mapFillZoom, mapFindMe, mapFocusZoom, mapOrigin, mapPanView, mapRevealView, mapWheelFactor, mapZoomAt, mapZoomRange } from "../game-map-state";
 import type { MapView } from "../game-map-state";
@@ -42862,25 +42817,24 @@ import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
 import { mapRegionAt } from "../map-path";
 import { SpatialCast } from "../cast";
+import { SpatialGhostButton } from "../ghost-button";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { SpatialLayer, useSpatialLayerSpace } from "../layer";
-import { SpatialButton } from "./spatial-button";
 import { SpatialInput } from "./spatial-input";
-import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialImage } from "../image";
 import { useSpatialFontsReady } from "../fonts";
-import { useOptionalSpatialContext, useSpatialControl, useSpatialToggle } from "../input";
+import { useOptionalSpatialContext, useSpatialControl, useSpatialGroup, useSpatialToggle } from "../input";
 import { measureCanvasText, measureTextBlock, paintPolyline, paintTextBlock } from "../paint";
 import { SPATIAL_PLANE_GAP, SpatialInkContext, SpatialOrderContext, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox, type SpatialSurfaceFrame, type SpatialSurfacePointerEvent, type SpatialSurfaceWheelEvent } from "../surface";
-import { layoutColumn, type LayoutItem } from "../layout";
+import { fitText, layoutColumn, type LayoutItem } from "../layout";
 import { SpatialUnlitMaterial } from "../materials";
 import { SpatialWindow } from "../window";
 import { SpatialLoop } from "../pose-group";
-import { SpatialText } from "../text";
+import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
@@ -43358,61 +43312,118 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
  * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
  * clouds and the sheen glass.css gives it.
  */
-/** The board's own buttons: the zoom in and out, and find me, at its right edge, as the 2D controls stand. */
+/**
+ * The HUD's measures, in design px. The 2D controls stand thin on the map (.gz-map__chip, .gz-map__zoom, .gz-map__fab: a
+ * 2 to 2.5px outline over a 2.5 to 3px shadow), so these do: a block as deep as a button's hides the places under it.
+ */
+const HUD = { edge: 10, gap: 5, field: 28, chip: 26, chipPad: 7, key: 30, border: 2, depth: 3 } as const;
+
+/** What the text of a chip or a result is set in: 13px, .gz-map[data-layout="narrow"] .gz-map__chip. */
+const HUD_TEXT = { size: 13, weight: 400, lineHeight: 1.2 } as const;
+
+type HudKeyProps = {
+  id: string;
+  label: string;
+  box: SpatialBox;
+  /** Drawn in place of the label. */
+  icon?: React.ReactNode;
+  /** A toggle that is on or off, not a button. */
+  pressed?: boolean;
+  group?: string;
+  disabled?: boolean;
+  /** One of the keys of a block that is drawn under it. */
+  flat?: boolean;
+  onPress: () => void;
+};
+
+/** One thin piece of the HUD: a filter chip, a found place, a zoom key or find me. */
+function HudKey({ id, label, box, icon, pressed, group, disabled = false, flat = false, onPress }: HudKeyProps) {
+  const frame = useSpatialFrame();
+  const { px, colors, tokens } = useGoozzSpatialTheme();
+  const measure = useSpatialMeasure();
+  const { state, pointerHandlers } = useSpatialControl({ id, label, role: pressed === undefined ? "button" : "toggle", checked: pressed, group, disabled, onPress });
+  if (!frame) return null;
+  const off = pressed === false;
+  const room = { x: HUD.chipPad, y: 0, width: box.width - 2 * HUD.chipPad, height: box.height };
+  return (
+    <group position={frame.place(box, flat ? HUD.depth + 1 : 0)}>
+      <SpatialSurface
+        size={[px(box.width), px(box.height)]}
+        tone={off || (flat && state.phase !== "idle") ? "sunken" : "surface"}
+        state={disabled ? "disabled" : state.phase === "pressed" ? "pressed" : "rest"}
+        finish="plain"
+        relief={flat || off ? "flat" : "raised"}
+        depth={flat || off ? 0 : HUD.depth}
+        band={0}
+        wall={colors.outline}
+        border={flat ? 0 : HUD.border}
+        radius={flat ? tokens.radius.sm : box.height / 2}
+        focus={state.focused}
+        handlers={pointerHandlers}
+        // Half the gap to the next piece, so two neighbours never both take a press.
+        hitPadding={flat ? 0 : HUD.gap / 2}
+      >
+        {icon ? (
+          <SpatialIcon icon={icon} size={16} color={disabled ? colors.textMuted : "auto"} />
+        ) : (
+          <SpatialText variant={HUD_TEXT} tone={off ? "muted" : "auto"} align="center" box={room} scale={fitText(measure(label, HUD_TEXT), room)}>
+            {label}
+          </SpatialText>
+        )}
+      </SpatialSurface>
+    </group>
+  );
+}
+
+/** The zoom keys in their one block and find me under it, down the top-right corner: a place sheet covers the foot of the board, where a narrow 2D map lifts its controls over it. */
 function MapControls({ boardId, box, inset, canIn, canOut, hasPlayer, onIn, onOut, onFind }: { boardId: string; box: { w: number; h: number }; inset: number; canIn: boolean; canOut: boolean; hasPlayer: boolean; onIn: () => void; onOut: () => void; onFind: () => void }) {
-  // Down the top-right corner, inside the water (12px in from its edge): a place sheet stands at the bottom of the board, so the buttons never sit under it.
-  const right = inset + box.w - 12 - 36;
-  const top = inset + 12;
+  const frame = useSpatialFrame();
+  const { px, colors, tokens } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  const side = HUD.key - 2 * HUD.border;
+  const block = { x: inset + box.w - HUD.edge - HUD.key, y: inset + HUD.edge, width: HUD.key, height: 2 * HUD.key - 2 * HUD.border };
+  const key = (row: number): SpatialBox => ({ x: block.x + HUD.border, y: block.y + HUD.border + row * side, width: side, height: side });
   return (
     <>
-      <SpatialButton id={`${boardId}-zoom-in`} label="+" variant="outline" size="sm" disabled={!canIn} onPress={onIn} box={{ x: right, y: top, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-zoom-out`} label="−" variant="outline" size="sm" disabled={!canOut} onPress={onOut} box={{ x: right, y: top + 42, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-find`} label={hasPlayer ? "Find me" : "Show the whole map"} variant="outline" size="sm" onPress={onFind} box={{ x: right, y: top + 84, width: 36, height: 36 }} />
+      <SpatialSurface size={[px(block.width), px(block.height)]} position={frame.place(block)} finish="plain" depth={HUD.depth} band={0} wall={colors.outline} border={HUD.border} radius={tokens.radius.sm + HUD.border} animate={false} />
+      <HudKey id={`${boardId}-zoom-in`} label="Zoom in" icon={<Plus strokeWidth={3} tint={false} />} disabled={!canIn} flat box={key(0)} onPress={onIn} />
+      <HudKey id={`${boardId}-zoom-out`} label="Zoom out" icon={<Minus strokeWidth={3} tint={false} />} disabled={!canOut} flat box={key(1)} onPress={onOut} />
+      <HudKey id={`${boardId}-find`} label={hasPlayer ? "Find me" : "Show the whole map"} icon={<LocateFixed strokeWidth={2.4} tint={false} />} box={{ ...block, y: block.y + block.height + HUD.gap + HUD.depth, height: HUD.key }} onPress={onFind} />
     </>
   );
 }
 
-/** The search field and its results, at the board's top-left corner, as the 2D search stands. */
-function MapSearch({ boardId, box, inset, placeholder, query, results, kinds, top, inputTop, onQuery, onPick }: { boardId: string; box: { w: number; h: number }; inset: number; placeholder: string; query: string; results: readonly MapMarkerLike[]; kinds?: Record<string, { label?: string }>; top: number; inputTop: number; onQuery: (value: string) => void; onPick: (marker: MapMarkerLike) => void }) {
-  const width = Math.min(box.w - 24, 260);
-  const x = inset + 12;
+/** The search field and the places it finds. */
+function MapSearch({ boardId, field, results, placeholder, query, kinds, onQuery, onPick }: { boardId: string; field: SpatialBox; results: readonly { marker: MapMarkerLike; box: SpatialBox }[]; placeholder: string; query: string; kinds?: Record<string, { label?: string }>; onQuery: (value: string) => void; onPick: (marker: MapMarkerLike) => void }) {
   return (
     <>
-      <SpatialInput id={`${boardId}-search`} label="Search places" value={query} onValueChange={onQuery} placeholder={placeholder} box={{ x, y: inset + inputTop, width, height: 34 }} />
+      <SpatialInput id={`${boardId}-search`} label="Search places" value={query} onValueChange={onQuery} placeholder={placeholder} box={field} inset={{ left: 26, right: query ? 26 : undefined }}>
+        <SpatialGlyph glyph="search" size={14} tone="muted" at={{ x: 17, y: field.height / 2 }} />
+      </SpatialInput>
       {query && (
-        <SpatialButton id={`${boardId}-search-clear`} label="Clear" variant="outline" size="sm" onPress={() => onQuery("")} box={{ x: x + width - 58, y: inset + inputTop + 34 + 6, width: 52, height: 28 }} />
+        <SpatialGhostButton id={`${boardId}-search-clear`} label="Clear search" glyph="close" glyphSize={11} tone="muted" onPress={() => onQuery("")} box={{ x: field.x + field.width - 25, y: field.y + field.height / 2 - 11, width: 22, height: 22 }} />
       )}
-      {results.map((marker, i) => (
-        <SpatialButton key={marker.id} id={`${boardId}-result-${marker.id}`} label={[marker.label, marker.kind ? kinds?.[marker.kind]?.label : undefined].filter(Boolean).join(" · ")} variant="outline" size="sm" onPress={() => onPick(marker)} box={{ x, y: inset + top + i * 34, width, height: 28 }} />
+      {results.map(({ marker, box }) => (
+        <HudKey key={marker.id} id={`${boardId}-result-${marker.id}`} label={[marker.label, marker.kind ? kinds?.[marker.kind]?.label : undefined].filter(Boolean).join(" · ")} onPress={() => onPick(marker)} box={box} />
       ))}
     </>
   );
 }
 
 /** The filter chips of the kinds, as a group of pressed toggles: a pressed kind is shown on the board. */
-function MapLegend({ boardId, faceH, inset, metres, kinds, kindIds, hidden, onChange, top }: { boardId: string; faceH: number; inset: number; metres: number; kinds: Record<string, MapKind>; kindIds: readonly string[]; hidden: readonly string[]; onChange: (hidden: string[]) => void; top: number }) {
-  const shownKinds = kindIds.filter((k) => !hidden.includes(k));
-  return (
-    <SpatialToggleGroup
-      id={`${boardId}-legend`}
-      label="Show on map"
-      type="multiple"
-      value={shownKinds}
-      onValueChange={(value) => {
-        const on = Array.isArray(value) ? value : [value];
-        onChange(kindIds.filter((k) => !on.includes(k)));
-      }}
-      // Centred in its own row at the top of the water: `top` is the row's centre in the water's design px, and the
-      // group's position is its centre, measured from the face's centre (y up).
-      position={[-20 * metres, (faceH / 2 - inset - top) * metres, 0]}
-      // Narrower than the zoom buttons' column, so the two rows never meet.
-      scale={0.72}
-    >
-      {kindIds.map((k) => (
-        <SpatialToggleGroupItem key={k} value={k} label={kinds[k].label ?? k} />
-      ))}
-    </SpatialToggleGroup>
-  );
+function MapLegend({ boardId, chips, hidden, onChange }: { boardId: string; chips: readonly { kind: string; label: string; box: SpatialBox }[]; hidden: readonly string[]; onChange: (hidden: string[]) => void }) {
+  const group = useSpatialGroup(`${boardId}-legend`, "Show on map", "group");
+  return chips.map(({ kind, label, box }) => (
+    <HudKey
+      key={kind}
+      id={`${boardId}-kind-${kind}`}
+      label={label}
+      pressed={!hidden.includes(kind)}
+      group={group.id}
+      box={box}
+      onPress={() => onChange(hidden.includes(kind) ? hidden.filter((k) => k !== kind) : [...hidden, kind])}
+    />
+  ));
 }
 
 /** The pointer of a press, as the scene names it (a controller's ray has none of its own: its DOM event does). */
@@ -43463,6 +43474,7 @@ function SpatialGameMap<T = unknown>({
 }: SpatialGameMapProps<T>) {
   const boardId = id ?? `spatial-game-map-${React.useId()}`;
   const boardAnchor = React.useRef<THREE.Group>(null);
+  const measureHud = useSpatialMeasure();
   React.useImperativeHandle(ref, () => boardAnchor.current as THREE.Group);
   const faceRef = React.useRef<THREE.Group>(null);
   const gl = useThree((state) => state.gl);
@@ -43662,15 +43674,34 @@ function SpatialGameMap<T = unknown>({
     setView(mapZoomAt(v, v.zoom * mapWheelFactor(e.deltaY, e.deltaMode), p.x, p.y, box, mapSize, minZ, maxZ));
   };
 
-  // The map's own controls, in the water's design px: a label that stands under one of them is not drawn.
-  const hudRects: { x: number; y: number; w: number; h: number }[] = [];
-  if (controls) hudRects.push({ x: box.w - 60, y: 12, w: 48, h: 132 });
-  if (showLegend) hudRects.push({ x: 12, y: 12, w: box.w - 72, h: 34 });
-  if (search) {
-    const inputTop = showLegend ? 12 + 40 : 12;
-    hudRects.push({ x: 12, y: inputTop, w: Math.min(box.w - 24, 260), h: 34 });
-    if (results.length) hudRects.push({ x: 12, y: inputTop + 40, w: Math.min(box.w - 24, 260), h: results.length * 34 });
-  }
+  // The HUD down the board's top left, in the face's design px: the search, the chips (on to a new row where one is full), the places found.
+  const hudRight = border + box.w - HUD.edge - HUD.key - HUD.gap;
+  const hudLeft = border + HUD.edge;
+  let hudY = border + HUD.edge;
+  const field = { x: hudLeft, y: hudY, width: hudRight - hudLeft, height: HUD.field };
+  if (search) hudY += HUD.field + HUD.gap;
+  let chipX = hudLeft;
+  const chips = (showLegend ? kindIds : []).map((kind) => {
+    const text = kinds?.[kind]?.label ?? kind;
+    const width = Math.min(field.width, measureHud(text, HUD_TEXT).width + 2 * HUD.chipPad);
+    if (chipX > hudLeft && chipX + width > hudRight) {
+      chipX = hudLeft;
+      hudY += HUD.chip + HUD.gap;
+    }
+    const chip = { kind, label: text, box: { x: chipX, y: hudY, width, height: HUD.chip } };
+    chipX += width + HUD.gap;
+    return chip;
+  });
+  if (chips.length) hudY += HUD.chip + HUD.gap;
+  const found = results.map((marker, i) => ({ marker, box: { x: hudLeft, y: hudY + i * (HUD.chip + HUD.gap), width: field.width, height: HUD.chip } }));
+
+  // What the HUD covers, in the water's design px: a label that stands under one of its pieces is not drawn.
+  const hudRects = [
+    ...(controls ? [{ x: hudRight, y: border, width: border + box.w - hudRight, height: HUD.edge + 3 * HUD.key + HUD.gap }] : []),
+    ...(search ? [field] : []),
+    ...chips.map((chip) => chip.box),
+    ...found.map((place) => place.box),
+  ].map((r) => ({ x: r.x - border, y: r.y - border, w: r.width, h: r.height }));
   const covers = (x: number, y: number, w: number, h: number) => {
     const r = { x: origin.x + x, y: origin.y + y, w, h };
     return hudRects.some((o) => r.x < o.x + o.w && o.x < r.x + r.w && r.y < o.y + o.h && o.y < r.y + r.h);
@@ -43782,30 +43813,15 @@ function SpatialGameMap<T = unknown>({
         </SpatialWindow>
         {/* The HUD stands over the marks: its own step of the face, above every pin, label and bubble. */}
         <SpatialOrderContext.Provider value={hudOrder}>
-        {showLegend && (
-          <MapLegend
-            boardId={boardId}
-            faceH={faceHeight}
-            inset={border}
-            metres={px(1)}
-            kinds={kinds ?? {}}
-            kindIds={kindIds}
-            hidden={hidden}
-            onChange={setHidden}
-            top={12 + 14}
-          />
-        )}
+        {showLegend && <MapLegend boardId={boardId} chips={chips} hidden={hidden} onChange={setHidden} />}
         {search && (
           <MapSearch
             boardId={boardId}
-            box={box}
-            inset={border}
+            field={field}
+            results={found}
             placeholder={typeof search === "string" ? search : "Search places"}
             query={query}
-            results={results}
             kinds={kinds}
-            top={showLegend ? 12 + 40 + 40 : 12 + 40}
-            inputTop={showLegend ? 12 + 40 : 12}
             onQuery={setQuery}
             onPick={chooseSearch}
           />
@@ -44652,7 +44668,7 @@ function SpatialItemInfo({
       }
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: layout.height * k - 2 * line };
-      paintBackground(ctx, ITEMINFO_LOOK.background, reads, face, k);
+      paintBackground(ctx, ITEMINFO_LOOK.background, reads, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       paintInsetShadows(ctx, insetsOf(ITEMINFO_LOOK.boxShadow, "the board's band of rarity and drop"), face, k, (tokens.radius.lg - tokens.border.thick) * k);
     },
     [glass, variant, reads, boardWidth, layout.height, tokens.radius.lg, tokens.border.thick],
@@ -44886,7 +44902,6 @@ import {
   CHARACTER_SLOT,
   CHARACTER_SLOT_GLASS,
   GLASS_FLOAT,
-  LINE,
   XP_BAR,
   characterBonus,
   characterMetrics,
@@ -45183,7 +45198,7 @@ function EquipTile({
               tinyStyle(tokens),
               tokens.font.family,
               inkOf(CHARACTER_SLOT.cornerInk),
-              { x: (CHARACTER.cornerLeft + chipW / k / 2) * k, y: (CHARACTER.cornerTop + CHARACTER.cornerSide / 2) * k },
+              { x: CHARACTER.cornerLeft * k + (chipW - cornerBlock.width * k) / 2, y: (CHARACTER.cornerTop + (CHARACTER.cornerSide - cornerBlock.height) / 2) * k },
               "center",
               k,
             );
@@ -45196,7 +45211,7 @@ function EquipTile({
               sheetStyle(tokens),
               tokens.font.family,
               inkOf(CHARACTER_SLOT.qtyInk),
-              { x: (side - CHARACTER.qtyRight) * k, y: (side - CHARACTER.qtyBottom - LINE.title / 2) * k },
+              { x: (side - CHARACTER.qtyRight - qtyBlock.width) * k, y: (side - CHARACTER.qtyBottom - qtyBlock.height) * k },
               "right",
               k,
               { stroke: { width: CHARACTER_SLOT.qtyStrokeWidth, color: CHARACTER_SLOT.qtyStrokeColour } },
@@ -45599,7 +45614,7 @@ function SpatialCharacterInfo({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: layout.height * k - 2 * line };
-      paintBackground(ctx, CHARACTER_BOARD.background, read, face, k);
+      paintBackground(ctx, CHARACTER_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(CHARACTER_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "CHARACTER_BOARD.boxShadow" cannot be read as the light of the character board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
@@ -46624,10 +46639,10 @@ function StageContent({
             return (
               <React.Fragment key={e.key}>
                 <group position={at(wall)} rotation={[0, 0, turn]}>
-                  <SpatialSurface size={[len * unit, wall * unit]} tone="sunken" finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
+                  <SpatialSurface size={[len * unit, wall * unit]} tone="sunken" border={wall / 2} opacity={SKILL_TREE.wallShare} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
                 </group>
                 <group position={[at(width)[0], at(width)[1], at(width)[2] + unit * 0.2]} rotation={[0, 0, turn]}>
-                  <SpatialSurface size={[len * unit, width * unit]} tone={tone} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
+                  <SpatialSurface size={[len * unit, width * unit]} tone={tone} border={0} finish="plain" relief="flat" depth={0} band={0} animate={false} hitPadding={0} />
                 </group>
               </React.Fragment>
             );
@@ -46778,7 +46793,10 @@ function SkillNodeFace({
   const iconSize = inner * (keystone ? SKILL_TREE.keystoneIcon : SKILL_TREE.icon);
   const ring: SpatialTone | null = status === "maxed" ? "reward" : status === "available" || status === "learned" ? tone : null;
   const labelW = Math.max(40, size * 1.6);
-  const nameH = measure(name, "label-sm", labelW).height;
+  const nameSize = measure(name, "label-sm", labelW);
+  const nameH = nameSize.height;
+  const nameTop = at.y + size / 2 + SKILL_TREE.nameTop;
+  const plateW = nameSize.width + 2 * SKILL_TREE.namePadX;
   const badgeW = SKILL_TREE.badgeMinWidth;
   const placedFace = frame.place(box, 1);
   // The art of the face sits in its middle: `at` is measured from the face's top-left corner.
@@ -46813,7 +46831,9 @@ function SkillNodeFace({
           </SpatialText>
         </SpatialSurface>
       )}
-      <SpatialText variant="label-sm" tone={status === "locked" ? "muted" : "auto"} align="center" lift={NAME_LIFT} box={{ x: at.x - labelW / 2, y: at.y + size / 2 + SKILL_TREE.nameTop, width: labelW, height: nameH }} maxWidth={labelW}>
+      {/* .gz-skill__name: a plate of the stage's own colour, so a line passing under a name does not cross it. */}
+      <SpatialSurface size={[plateW * unit, nameH * unit]} tone="sunken" finish="plain" relief="flat" depth={0} border={0} band={0} radius={SKILL_TREE.nameRadius} opacity={SKILL_TREE.nameShare} animate={false} position={frame.place({ x: at.x - plateW / 2, y: nameTop, width: plateW, height: nameH }, NAME_LIFT - 1)} />
+      <SpatialText variant="label-sm" tone={status === "locked" ? "muted" : "auto"} align="center" lift={NAME_LIFT} box={{ x: at.x - labelW / 2, y: nameTop, width: labelW, height: nameH }} maxWidth={labelW}>
         {name}
       </SpatialText>
     </>
@@ -48226,7 +48246,7 @@ function paintSlotFace(
       style,
       tokens.font.family,
       inkOf(INVENTORY_SLOT.cornerInk),
-      { x: (INVENTORY.cornerLeft + chipW / k / 2) * k, y: (INVENTORY.cornerTop + INVENTORY.cornerSide / 2) * k },
+      { x: INVENTORY.cornerLeft * k + (chipW - mark.width * k) / 2, y: (INVENTORY.cornerTop + (INVENTORY.cornerSide - mark.height) / 2) * k },
       "center",
       k,
     );
@@ -48235,13 +48255,14 @@ function paintSlotFace(
     // .gz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px — 9px up
     // while a meter strip stands under it (.gz-slot:has(.gz-slot__meter)).
     const bottom = meter != null ? INVENTORY.qtyBottomWithMeter : INVENTORY.qtyBottom;
+    const count = measureTextBlock(qty, markStyle(tokens, INVENTORY.qtySize), tokens.font.family);
     paintTextBlock(
       ctx,
-      measureTextBlock(qty, markStyle(tokens, INVENTORY.qtySize), tokens.font.family),
+      count,
       markStyle(tokens, INVENTORY.qtySize),
       tokens.font.family,
       inkOf(INVENTORY_SLOT.qtyInk),
-      { x: (side - INVENTORY.qtyRight) * k, y: (side - bottom - INVENTORY.qtySize / 2) * k },
+      { x: (side - INVENTORY.qtyRight - count.width) * k, y: (side - bottom - count.height) * k },
       "right",
       k,
       { stroke: { width: INVENTORY_SLOT.qtyStrokeWidth, color: INVENTORY_SLOT.qtyStrokeColour } },
@@ -48377,6 +48398,8 @@ function InventoryTile({
         size={[side * px(1), side * px(1)]}
         finish="none"
         relief={lift > 0 ? "raised" : "flat"}
+        // A risen tile stands on a slab: under glass a clear one, not the tone's grey.
+        veil="fill"
         depth={lift > 0 ? lift : undefined}
         radius={radius}
         border={0}
@@ -48597,7 +48620,7 @@ function SpatialInventory({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: boardHeight * k - 2 * line };
-      paintBackground(ctx, INVENTORY_BOARD.background, read, face, k);
+      paintBackground(ctx, INVENTORY_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(INVENTORY_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "${INVENTORY_BOARD.boxShadow}" cannot be read as the light of the inventory board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
@@ -51116,7 +51139,7 @@ function SpatialGallery({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: board.height * k - 2 * line };
-      paintBackground(ctx, GALLERY_BOARD.background, read, face, k);
+      paintBackground(ctx, GALLERY_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(GALLERY_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "${GALLERY_BOARD.boxShadow}" cannot be read as the light of the gallery board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);
@@ -52291,11 +52314,12 @@ import * as React from "react";
 import { SpatialAchievements, type SpatialAchievement } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
+import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Fish, Pumpkin, Sprout } from "@/docs/art";
 import { Gem, Lantern, WateringCan } from "@/docs/art/game";
 
-/** The board is 360 design px wide (three badges to a row) and about 300 tall with its detail: framed as the rule frames a board. */
-const FRAME = fitStage(360, 300);
+/** The camera: 1.5 m in front of the board's centre; the board is fitted by the stage rule for what it draws (MeasuredBoard). */
+const FRAME = fitStage(1, 1, { centre: MEASURED_STAND, distance: 1.5 });
 
 const ACHIEVEMENTS: SpatialAchievement[] = [
   { id: "harvest", name: "First harvest", description: "Pick your first crop.", icon: <Sprout />, unlockedAt: 1, unlockedDate: "3 May 2026", points: 10 },
@@ -52310,17 +52334,17 @@ export default function SpatialAchievementsDemo() {
   const [filter, setFilter] = React.useState<"all" | "unlocked" | "locked">("all");
   const [status, setStatus] = React.useState("Press a badge for its details");
   return (
-    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
+    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
+      <MeasuredBoard distance={1.5}>
       <SpatialAchievements
         id="demo-achievements"
         achievements={ACHIEVEMENTS}
         filter={filter}
         onFilterChange={(f) => { setFilter(f); setStatus(`Showing ${f === "all" ? "all badges" : f}`); }}
         onSelect={(a) => setStatus(a ? `${a.name}: ${a.description}` : "Badge closed")}
-        position={FRAME.position}
-        scale={FRAME.scale}
       />
+      </MeasuredBoard>
     </SpatialDemoFrame>
   );
 }
@@ -52340,9 +52364,11 @@ import type { Group } from "three";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup } from "../input";
 import { SpatialIcon } from "../icon";
 import { SpatialList } from "../list";
+import { SpatialDimContext } from "../materials";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialProgress } from "./spatial-progress";
 import { SpatialScroller } from "../scroller";
+import { fitText } from "../layout";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
@@ -52403,7 +52429,7 @@ export type SpatialAchievementsProps<T = unknown> = {
 };
 
 /** The board's width in design px and the grid's columns: layout choices of the kit's demo, the 2D grid fits its width. */
-const BOARD = { width: 360, columns: 3, gap: 8, badge: 104, medal: 40, detail: 96, meter: 12 } as const;
+const BOARD = { width: 360, columns: 3, gap: 8, badge: 104, medal: 40, detail: 96, meter: 12, filter: 56, lockedArt: 0.45 } as const;
 
 /** One badge of the grid as a control: its medal, its name and a bar for a locked one's progress. */
 function BadgeAt<T>({
@@ -52423,7 +52449,8 @@ function BadgeAt<T>({
   selected?: boolean;
 }) {
   const frame = useSpatialFrame();
-  const { px, tokens } = useGoozzSpatialTheme();
+  const { px, tokens, colors } = useGoozzSpatialTheme();
+  const measure = useSpatialMeasure();
   const item = useSpatialGroup(`${id}-item`, labelText, "listitem");
   const control = useSpatialControl({ id: `${id}-press`, label: labelText, onPress: pressed });
   if (!frame) return null;
@@ -52432,15 +52459,18 @@ function BadgeAt<T>({
   return (
     <SpatialGroupContext.Provider value={item}>
     <group position={frame.place(box)}>
-      <SpatialSurface size={[box.width * px(1), box.height * px(1)]} finish="card" relief={selected ? "raised" : "flat"} tone={selected ? "info" : "surface"} radius={tokens.radius.md} border={tokens.border.thin} band={0} handlers={control.pointerHandlers} focus={control.state.focused} name={id} userData={{ spatialLabel: labelText }}>
+      <SpatialSurface size={[box.width * px(1), box.height * px(1)]} finish={open || selected ? "card" : "plain"} relief={open ? "raised" : "flat"} depth={open ? 3 : 0} wall={colors.outline} tone={selected ? "reward" : open ? "surface" : "sunken"} radius={tokens.radius.lg} border={tokens.border.thin} band={0} handlers={control.pointerHandlers} focus={control.state.focused} name={id} userData={{ spatialLabel: labelText }}>
         {mystery ? (
           <SpatialText variant="label" align="center" box={{ x: 0, y: pad, width: box.width, height: medal }}>?</SpatialText>
         ) : a.icon != null && typeof a.icon !== "string" ? (
-          <SpatialIcon icon={a.icon} size={medal} at={{ x: box.width / 2, y: pad + medal / 2 }} />
+          <SpatialDimContext.Provider value={open ? 1 : BOARD.lockedArt}>
+            <SpatialIcon icon={a.icon} size={medal} at={{ x: box.width / 2, y: pad + medal / 2 }} />
+          </SpatialDimContext.Provider>
         ) : (
           <SpatialText variant="label" align="center" box={{ x: 0, y: pad, width: box.width, height: medal }}>{name.charAt(0).toUpperCase()}</SpatialText>
         )}
-        <SpatialText variant="small" align="center" box={{ x: pad, y: pad + medal + pad / 2, width: box.width - 2 * pad, height: 20 }}>{name}</SpatialText>
+        {/* A long name is drawn smaller, never past its badge. */}
+        <SpatialText variant="small" align="center" scale={fitText(measure(name, "small"), { width: box.width - 2 * pad, height: 20 })} box={{ x: pad, y: pad + medal + pad / 2, width: box.width - 2 * pad, height: 20 }}>{name}</SpatialText>
         {!open && progress && !mystery && (
           <SpatialProgress id={`${id}-bar`} label={`${name}, ${progressText(progress, ACHIEVEMENTS_LABELS)}`} value={Math.round(progressFraction(progress) * 100)} max={100} tone="info" size="sm" box={{ x: pad, y: box.height - pad - BOARD.meter, width: box.width - 2 * pad, height: BOARD.meter }} />
         )}
@@ -52499,7 +52529,7 @@ function SpatialAchievements<T = unknown>({
   for (let i = 0; i < shown.length; i += BOARD.columns) rows.push(shown.slice(i, i + BOARD.columns));
   const pad = tokens.space["3"];
   const countH = measure(countText(unlocked.length, achievements.length, L), "label").height;
-  const headH = showHeader ? countH + pad + BOARD.meter + pad + 52 : 0;
+  const headH = showHeader ? countH + pad + BOARD.meter + pad + BOARD.filter + pad : 0;
   const gridH = rows.length * (BOARD.badge + BOARD.gap);
   const detailH = BOARD.detail;
   const total2 = headH + (rows.length ? gridH : measure(L.empty, "small").height) + pad + detailH;
@@ -52512,7 +52542,7 @@ function SpatialAchievements<T = unknown>({
             <SpatialText variant="label" box={{ x: 0, y: 0, width, height: countH }}>{countText(unlocked.length, achievements.length, L)}</SpatialText>
             {total > 0 && <SpatialText variant="small" tone="muted" align="right" box={{ x: 0, y: 0, width, height: countH }}>{fill(L.points, { points })}</SpatialText>}
             <SpatialProgress id={`${boardId}-meter`} label={countText(unlocked.length, achievements.length, L)} value={achievements.length ? Math.round((unlocked.length / achievements.length) * 100) : 0} max={100} tone="reward" size="sm" box={{ x: 0, y: countH + pad, width, height: BOARD.meter }} />
-            <FilterRow id={`${boardId}-filter`} label={L.filter} value={filter} labels={L} onChange={(v) => { if (filterProp === undefined) setFilterState(v); onFilterChange?.(v); }} box={{ x: 0, y: countH + pad + BOARD.meter + pad, width, height: 52 }} />
+            <FilterRow id={`${boardId}-filter`} label={L.filter} value={filter} labels={L} onChange={(v) => { if (filterProp === undefined) setFilterState(v); onFilterChange?.(v); }} box={{ x: 0, y: countH + pad + BOARD.meter + pad, width, height: BOARD.filter }} />
           </>
         )}
         <SpatialGroupContext.Provider value={list}>
@@ -52905,7 +52935,7 @@ function DayFace<T>({ day, state, big, reward, currencies, rightLabels, box, cla
             reward={r}
             currencies={currencies as Record<string, RewardChipCurrency>}
             layout="stack"
-            at={{ x: cx - (rewards.length * 40) / 2 + i * 40, y: centreY + lift }}
+            at={{ x: cx + (i - (rewards.length - 1) / 2) * 40, y: centreY + lift }}
             lift={1}
             material={material}
           />
@@ -53307,7 +53337,7 @@ function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number
         }}
       >
         <SpatialIcon icon={item.icon} size={side - 16} />
-        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }} maxWidth={side}>
+        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }}>
           {label}
         </SpatialText>
       </SpatialSurface>
@@ -53364,12 +53394,12 @@ import { cssColorText, withVars } from "../css";
 import { SpatialIcon } from "../icon";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
+import { TimerDial } from "../growth-timer-parts";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { paintBackground } from "../gradient";
-import { drawRoundedRect } from "../paint";
 import {
   PLOT,
   PLOT_FACE,
@@ -53488,13 +53518,11 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (!face) return;
-      drawRoundedRect(ctx, 0, 0, size * k, size * k, tokens.radius.md * k);
-      ctx.save();
-      ctx.clip();
-      paintBackground(ctx, face, reads, { x: 0, y: 0, w: size * k, h: size * k }, k);
-      ctx.restore();
+      const line = tokens.border.thick * k;
+      const inner = size * k - 2 * line;
+      paintBackground(ctx, `var(--gz-shadow-plastic), ${face}`, reads, { x: line, y: line, w: inner, h: inner }, k, tokens.radius.md * k - line);
     },
-    [face, reads, size, tokens.radius.md],
+    [face, reads, size, tokens.radius.md, tokens.border.thick],
   );
   if (!frame) return null;
   const lift = state === "locked" ? 0 : control.phase === "pressed" ? PLOT.pressLift : control.phase === "hovered" ? PLOT.hoverLift : 0;
@@ -53528,9 +53556,10 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
               </group>
             )}
             {state === "growing" && (
-              <SpatialText variant="tiny" tone="muted" align="center" box={{ x: 0, y: size - 18, width: size, height: 14 }}>
-                {`${Math.round(progress * 100)}%`}
-              </SpatialText>
+              // .gz-plot__ring: 26px, 9px past the top right corner of the tile.
+              <group position={[(size / 2 - 4) * each, (size / 2 - 4) * each, 3 * each]}>
+                <TimerDial side={26} fraction={progress} done={false} paused={false} material={material} />
+              </group>
             )}
             {state === "locked" && (
               <SpatialText variant="tiny" tone="muted" align="center" box={{ x: 0, y: size / 2 - 7, width: size, height: 14 }}>
@@ -53903,7 +53932,7 @@ export default function SpatialGrowthTimerDemo() {
         position={[0.3, ROW_Y(1), 0.02]}
         onComplete={() => setStatus("Tea is ready")}
       />
-      <SpatialButton id="demo-timer-reset" label={cannot ? "Coins are short" : "Start again"} variant="outline" width={0.5} position={[0.36, ROW_Y(2), 0.02]} onPress={() => (setTimers(start()), setWallet(START_WALLET), setStatus("Started again"))} />
+      <SpatialButton id="demo-timer-reset" label={cannot ? "Coins are short" : "Start again"} variant="outline" width={0.5} position={[0.36, ROW_Y(2.4), 0.02]} onPress={() => (setTimers(start()), setWallet(START_WALLET), setStatus("Started again"))} />
     </SpatialDemoFrame>
   );
 }
@@ -54221,9 +54250,10 @@ import { lookAtWall } from "@/docs/spatial/stage-fit";
 /** The camera: 1.5 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
 const STAGE = lookAtWall(1.5);
 const CLOCK_AT: [number, number, number] = [-0.36, STAGE.floor + (STAGE.top - STAGE.floor) * 0.5, 0.02];
-// The chip stands above the column of buttons; a sm button draws about 0.17 m tall, so the buttons stand 0.2 m apart.
+// The chip stands above the column of buttons; a sm button draws about 0.2 m tall, so they are drawn at four fifths and stand 0.2 m apart.
 const CHIP_AT: [number, number, number] = [0.36, 0.6, 0.02];
 const COLUMN_X = 0.36;
+const BUTTON = 0.8;
 const ROW_Y = (k: number) => 0.36 - k * 0.2;
 const WEATHERS: NonNullable<SpatialDayClockProps["weather"]>[] = ["sunny", "cloudy", "rain", "storm", "snow"];
 const SEASONS: SpatialDayClockProps["season"][] = ["spring", "summer", "autumn", "winter"];
@@ -54240,9 +54270,9 @@ export default function SpatialDayClockDemo() {
       <GoozzConsole />
       <SpatialDayClock id="demo-day-clock" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} year={2} position={CLOCK_AT} />
       <SpatialDayClock id="demo-day-chip" variant="chip" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} position={CHIP_AT} />
-      <SpatialButton id="demo-day-later" label="Two hours on" variant="success" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(0), 0.02]} onPress={() => (setMinutes((t) => (t + 120) % 1440), setStatus(`Time moved on to ${clock}`))} />
-      <SpatialButton id="demo-day-weather" label="Next weather" variant="outline" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(1), 0.02]} onPress={() => (setWeather((w) => (w + 1) % WEATHERS.length), setStatus(`Weather: ${WEATHERS[(weather + 1) % WEATHERS.length]}`))} />
-      <SpatialButton id="demo-day-season" label="Next season" variant="outline" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(2), 0.02]} onPress={() => (setSeason((s) => (s + 1) % SEASONS.length), setStatus(`Season: ${SEASONS[(season + 1) % SEASONS.length]}`))} />
+      <SpatialButton id="demo-day-later" label="Two hours on" variant="success" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(0), 0.02]} onPress={() => (setMinutes((t) => (t + 120) % 1440), setStatus(`Time moved on to ${clock}`))} />
+      <SpatialButton id="demo-day-weather" label="Next weather" variant="outline" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(1), 0.02]} onPress={() => (setWeather((w) => (w + 1) % WEATHERS.length), setStatus(`Weather: ${WEATHERS[(weather + 1) % WEATHERS.length]}`))} />
+      <SpatialButton id="demo-day-season" label="Next season" variant="outline" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(2), 0.02]} onPress={() => (setSeason((s) => (s + 1) % SEASONS.length), setStatus(`Season: ${SEASONS[(season + 1) % SEASONS.length]}`))} />
     </SpatialDemoFrame>
   );
 }
@@ -54320,6 +54350,20 @@ function ClockSky({ id, label }: { id: string; label: string }) {
   return null;
 }
 
+/** The frame the sky is seen in (.gz-clock__sky): its outline, its round corners and the 3px it stands off the page. */
+function SkyFrame({ width, height, children }: { width: number; height: number; children: React.ReactNode }) {
+  const frame = useSpatialFrame();
+  const { tokens, colors, px } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  return (
+    <group position={frame.place({ x: 0, y: 0, width, height })}>
+      <SpatialSurface size={[px(width), px(height)]} finish="plain" relief="raised" depth={3} wall={colors.outline} border={tokens.border.thick} radius={tokens.radius.lg} band={0} animate={false}>
+        {children}
+      </SpatialSurface>
+    </group>
+  );
+}
+
 /** A tag: the kit's pill with a glyph on its left and its label, as .gz-clock__tag is. Placed in the readout's face. */
 function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; box: SpatialBox }) {
   const frame = useSpatialFrame();
@@ -54359,7 +54403,7 @@ function SpatialDayClock({
   box,
   lift = 0,
 }: SpatialDayClockProps) {
-  const { px } = useGoozzSpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = React.useMemo<DayClockSpatialLabels>(() => ({ ...DAY_CLOCK_LABELS, ...labelsProp }), [labelsProp]);
   const generated = React.useId();
@@ -54423,6 +54467,9 @@ function SpatialDayClock({
   // The dial: the sky is the 2D component's own svg, 200 by 120 in the dial's width, drawn through SpatialIcon.
   const W = dayClockWidth(size);
   const skyH = dayClockSkyHeight(size);
+  const border = tokens.border.thick;
+  // The art fills the frame inside its border, its corners the border's own less its width.
+  const skyArt = { size: W - 2 * border, height: skyH - 2 * border, radius: tokens.radius.lg - border, at: { x: W / 2, y: skyH / 2 } };
   const timeSize = dayClockTimePx(size, REM);
   const lineH = measure(readoutLine(weekday, dayText, yearText), "small").height;
   const tagWidth = (label: string) => DAY_CLOCK_TAG.padLeft + DAY_CLOCK_TAG.icon + DAY_CLOCK_TAG.gap + measure(label, "small").width + DAY_CLOCK_TAG.padRight;
@@ -54439,8 +54486,10 @@ function SpatialDayClock({
       <SpatialGroupContext.Provider value={group}>
         <SpatialSurface size={[W * px(1), H * px(1)]} finish="none" relief="flat" border={0} band={0} name={clockId} userData={{ spatialLabel: `${L.clock}: ${spoken}` }}>
           <ClockSky id={`${clockId}-sky`} label={`${time}, ${weatherName}`} />
-          <SpatialIcon icon={backdrop} size={W} height={skyH} at={{ x: W / 2, y: skyH / 2 }} />
-          <SpatialIcon icon={sky} size={W} height={skyH} at={{ x: W / 2, y: skyH / 2 }} lift={1} />
+          <SkyFrame width={W} height={skyH}>
+            <SpatialIcon icon={backdrop} {...skyArt} />
+            <SpatialIcon icon={sky} {...skyArt} lift={1} />
+          </SkyFrame>
           <SpatialText variant={{ size: timeSize, weight: DAY_CLOCK_WEIGHT, lineHeight: 1 }} align="center" box={{ x: 0, y: yTime, width: W, height: timeSize }}>{time}</SpatialText>
           <SpatialText variant="small" align="center" box={{ x: 0, y: yLine, width: W, height: lineH }}>{readoutLine(weekday, dayText, yearText)}</SpatialText>
           <DayTag glyph={<SeasonIcon season={season} />} label={seasonName} box={{ x: (W - tagsW) / 2, y: yTags, width: seasonTagW, height: DAY_CLOCK_TAG.minHeight }} />
@@ -55454,6 +55503,8 @@ import { innerFrame } from "../frame";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { useSpatialNow } from "../use-now";
 import { useGoozzSpatialTheme } from "../theme";
+import { paintBackground } from "../gradient";
+import { SpatialGhostButton } from "../ghost-button";
 import { SpatialButton } from "./spatial-button";
 import {
   DIALOGUE,
@@ -55461,8 +55512,11 @@ import {
   DIALOGUE_SPEED,
   boxMetrics,
   choiceLabel,
+  portraitBackground,
+  plateBackground,
   clickAct,
   keyAct,
+  speakerColour,
   speakerSide,
   splitText,
   visibleChars,
@@ -55537,23 +55591,22 @@ export type SpatialDialogueBoxProps<T = unknown> = {
 /** Every control the box has on the mirror is named after its 2D control. */
 type Labels = DialogueBoxLabels;
 
-/** The tone of a speaker's plate, as one of the kit's tones (any other colour is the reward tone). */
-function plateTone(tone: string | undefined): "reward" | "success" | "info" | "primary" | "danger" {
-  return tone === "success" || tone === "info" || tone === "primary" || tone === "danger" ? tone : "reward";
-}
+/** What a choice keeps beside its words: its padding, its key and the gap after it. */
+const CHOICE_WORDS = DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap + DIALOGUE.choicePadRight;
 
 /** One numbered choice of the line: a control on the mirror, a key disc and its label. */
-function ChoiceRow<T>({ choice, index, label, width, height, y, onPress }: { choice: SpatialDialogueChoice<T>; index: number; label: string; width: number; height: number; y: number; onPress: () => void }) {
+function ChoiceRow<T>({ choice, index, label, width, height, labelHeight, x, y, onPress }: { choice: SpatialDialogueChoice<T>; index: number; label: string; width: number; height: number; labelHeight: number; x: number; y: number; onPress: () => void }) {
   const { px } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const id = `dialogue-choice-${choice.id}`;
   const { state, pointerHandlers } = useSpatialControl({ id, label, disabled: !!choice.disabled, onPress });
   if (!frame) return null;
   // The choice is one box of the board: its face is placed by the board's frame, and what is inside it by the box's own.
-  const box = { x: 0, y, width, height };
+  const box = { x, y, width, height };
   const inner = innerFrame(frame, box);
   const keyBox = { x: DIALOGUE.choicePadLeft, y: (height - DIALOGUE.keySize) / 2, width: DIALOGUE.keySize, height: DIALOGUE.keySize };
-  const textBox = { x: DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap, y: DIALOGUE.choicePadY, width: width - DIALOGUE.choicePadLeft - DIALOGUE.keySize - DIALOGUE.choiceGap - DIALOGUE.choicePadRight, height: height - 2 * DIALOGUE.choicePadY };
+  const textBox = { x: DIALOGUE.choicePadLeft + DIALOGUE.keySize + DIALOGUE.choiceGap, y: DIALOGUE.choicePadY, width: width - CHOICE_WORDS, height: height - 2 * DIALOGUE.choicePadY };
+  const labelBox = choice.hint ? { ...textBox, height: labelHeight } : textBox;
   return (
     <>
       <group position={frame.place(box, 0)}>
@@ -55586,9 +55639,14 @@ function ChoiceRow<T>({ choice, index, label, width, height, y, onPress }: { cho
         <SpatialText variant="label" box={keyBox} align="center">
           {index < 9 ? String(index + 1) : "·"}
         </SpatialText>
-        <SpatialText variant="body" box={textBox} maxWidth={textBox.width}>
+        <SpatialText variant="body" box={labelBox} maxWidth={textBox.width}>
           {choice.label}
         </SpatialText>
+        {choice.hint && (
+          <SpatialText variant="tiny" tone="muted" box={{ ...textBox, y: textBox.y + labelHeight, height: textBox.height - labelHeight }} maxWidth={textBox.width}>
+            {choice.hint}
+          </SpatialText>
+        )}
       </SpatialSurfaceFrameContext.Provider>
     </>
   );
@@ -55651,7 +55709,7 @@ function SpatialDialogueBox<T = unknown>({
 }: SpatialDialogueBoxProps<T>) {
   const groupId = id ?? `spatial-dialogue-box-${React.useId()}`;
   const L: Labels = { ...DIALOGUE_BOX_LABELS, ...labelsProp };
-  const { tokens, px } = useGoozzSpatialTheme(material);
+  const { tokens, colors, px, read } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const text = line?.text ?? "";
   const lineKey = line?.id ?? "";
@@ -55713,31 +55771,37 @@ function SpatialDialogueBox<T = unknown>({
   const side = speakerSide(speaker?.side);
   const portraitSide = speaker?.portrait != null ? metrics.portrait : 0;
   const textX = portraitSide ? portraitSide + metrics.gap : 0;
-  const textW = Math.max(0, boxWidth - 2 * metrics.pad - textX - DIALOGUE.textPadRight);
+  // The rule's paddings are inside the frame's border.
+  const frameWidth = tokens.border.frame;
+  const padX = frameWidth + metrics.pad + 4;
+  const textW = Math.max(0, boxWidth - 2 * padX - textX - DIALOGUE.textPadRight);
   const fontSize = metrics.text;
   const bodyStyle = { size: fontSize, weight: tokens.font.weightRegular, lineHeight: DIALOGUE.line };
   const textHeight = measure(text || " ", bodyStyle, textW).height;
-  const choiceHeights = (choices ?? []).map((c) => Math.max(DIALOGUE.choiceMinHeight, measure(c.label, "body", textW).height + 2 * DIALOGUE.choicePadY));
+  const choiceLabels = (choices ?? []).map((c) => measure(c.label, "body", textW - CHOICE_WORDS).height);
+  const choiceHeights = (choices ?? []).map((c, i) => Math.max(DIALOGUE.choiceMinHeight, choiceLabels[i] + (c.hint ? measure(c.hint, "tiny", textW - CHOICE_WORDS).height : 0) + 2 * DIALOGUE.choicePadY));
   const choiceGap = DIALOGUE.choicesGap;
   const choicesTop = done && choices ? DIALOGUE.choicesTop : 0;
   const choicesHeight = done && choices ? choiceHeights.reduce((sum, h) => sum + h, 0) + choiceGap * Math.max(0, choices.length - 1) : 0;
   const mainMin = DIALOGUE.mainMinEm * fontSize;
   // The row is as tall as the taller of its two pieces: the text with its choices, or the portrait with its margin.
-  const mainH = Math.max(mainMin, textHeight + choicesTop + choicesHeight, portraitSide ? portraitSide + DIALOGUE.portraitTop : 0);
-  const padTop = metrics.pad + 8;
-  const padBottom = metrics.pad + 4;
+  const skipRoom = onSkip ? DIALOGUE.skipRoom : 0;
+  const mainH = Math.max(mainMin, skipRoom + textHeight + choicesTop + choicesHeight, portraitSide ? portraitSide + DIALOGUE.portraitTop : 0);
+  const padTop = frameWidth + metrics.pad + 8;
+  const padBottom = frameWidth + metrics.pad + 4;
   const boxHeight = padTop + mainH + padBottom;
-  const frameWidth = tokens.border.frame;
   const placed = useSpatialPlacement(box, 0, at, px(1));
   const plate = speaker ? measure(speaker.name, { size: 0.9 * fontSize, weight: tokens.font.weightStrong, lineHeight: DIALOGUE.nameLine }, boxWidth) : null;
 
   // The board's own tone: the rule's surface gradient, and the frame of the box.
-  // .gz-dialogue__name: top -(frame) - 16px, from the board's top edge; 28px in from the speaker's side.
+  // .gz-dialogue__name: top -(frame) - 16px from inside the frame, so 16px over the board's own edge; 28px in from the speaker's side.
   const plateBox: SpatialBox | null = plate
-    ? { x: side === "left" ? DIALOGUE.nameLeft : boxWidth - DIALOGUE.nameLeft - (plate.width + 2 * DIALOGUE.namePadX), y: -(frameWidth + DIALOGUE.nameTop), width: plate.width + 2 * DIALOGUE.namePadX, height: plate.height + 6 }
+    ? { x: side === "left" ? frameWidth + DIALOGUE.nameLeft : boxWidth - frameWidth - DIALOGUE.nameLeft - (plate.width + 2 * DIALOGUE.namePadX), y: -DIALOGUE.nameTop, width: plate.width + 2 * DIALOGUE.namePadX, height: plate.height + 6 }
     : null;
-  const portraitBox = speaker?.portrait != null ? { x: side === "left" ? metrics.pad + 4 : boxWidth - metrics.pad - 4 - portraitSide, y: padTop + DIALOGUE.portraitTop, width: portraitSide, height: portraitSide } : null;
-  const mainBox = { x: side === "left" ? metrics.pad + 4 + textX : metrics.pad + 4, y: padTop, width: textW, height: mainH };
+  const portraitBox = speaker?.portrait != null ? { x: side === "left" ? padX : boxWidth - padX - portraitSide, y: padTop + DIALOGUE.portraitTop, width: portraitSide, height: portraitSide } : null;
+  const mainBox = { x: side === "left" ? padX + textX : padX, y: padTop + skipRoom, width: textW, height: mainH - skipRoom };
+  const speakerTint = speakerColour(speaker?.tone);
+  const inside = (width: number, height: number, k: number) => ({ x: tokens.border.thick * k, y: tokens.border.thick * k, w: (width - 2 * tokens.border.thick) * k, h: (height - 2 * tokens.border.thick) * k });
 
   if (!line) return null;
   const skipWidth = measure(L.skip, "label").width + 2 * 12;
@@ -55754,6 +55818,7 @@ function SpatialDialogueBox<T = unknown>({
             border={tokens.border.thick}
             band={0}
             animate={false}
+            paint={(ctx, k) => paintBackground(ctx, portraitBackground(speakerTint), read, inside(portraitBox.width, portraitBox.height, k), k, (tokens.radius.lg - tokens.border.thick) * k)}
           >
             {typeof speaker.portrait === "string" ? (
               <SpatialImage src={speaker.portrait} size={{ width: portraitBox.width * 0.86, height: portraitBox.height * 0.86 }} fit="contain" radius={tokens.radius.md} />
@@ -55767,7 +55832,10 @@ function SpatialDialogueBox<T = unknown>({
           <Placed box={plateBox} lift={1}>
           <SpatialSurface
             size={[px(plate.width + 2 * DIALOGUE.namePadX), px(plate.height + 6)]}
-            tone={plateTone(speaker.tone)}
+            tone="surface"
+            finish="plain"
+            wall={colors.outline}
+            paint={colors.isGlass ? undefined : (ctx, k) => paintBackground(ctx, plateBackground(speakerTint), read, inside(plateBox.width, plateBox.height, k), k, (plateBox.height / 2 - tokens.border.thick) * k)}
             relief="raised"
             depth={3}
             band={0}
@@ -55795,6 +55863,8 @@ function SpatialDialogueBox<T = unknown>({
                 label={choiceLabel(c, i)}
                 width={textW}
                 height={choiceHeights[i]}
+                labelHeight={choiceLabels[i]}
+                x={mainBox.x}
                 y={y}
                 onPress={() => {
                   if (!c.disabled) run({ type: "choose", index: i });
@@ -55803,10 +55873,19 @@ function SpatialDialogueBox<T = unknown>({
             );
           })}
         {done && !choices && (
-          <SpatialButton id={`${groupId}-next`} label={L.next} variant="outline" size="sm" box={{ x: boxWidth - metrics.pad - 44, y: boxHeight - padBottom - 44 + 6, width: 44, height: 36 }} onPress={() => run(clickAct(true, false))} />
+          <SpatialGhostButton
+            id={`${groupId}-next`}
+            label={L.next}
+            glyph="chevron"
+            glyphSize={DIALOGUE.nextGlyph}
+            rotation={90}
+            box={{ x: boxWidth - frameWidth - DIALOGUE.nextRight - DIALOGUE.nextSide, y: boxHeight - frameWidth - DIALOGUE.nextBottom - DIALOGUE.nextSide, width: DIALOGUE.nextSide, height: DIALOGUE.nextSide }}
+            material={material}
+            onPress={() => run(clickAct(true, false))}
+          />
         )}
         {onSkip && (
-          <SpatialButton id={`${groupId}-skip`} label={L.skip} variant="outline" size="sm" box={{ x: boxWidth - DIALOGUE.skipInset - skipWidth, y: DIALOGUE.skipTop, width: skipWidth, height: DIALOGUE.skipHeight }} onPress={() => onSkip()} />
+          <SpatialButton id={`${groupId}-skip`} label={L.skip} variant="outline" size="sm" box={{ x: side === "left" ? boxWidth - frameWidth - DIALOGUE.skipInset - skipWidth : frameWidth + DIALOGUE.skipInset, y: frameWidth + DIALOGUE.skipTop, width: skipWidth, height: DIALOGUE.skipHeight }} onPress={() => onSkip()} />
         )}
       </DialogueBoard>
     </group>
@@ -55889,8 +55968,8 @@ import { Coin, Grain } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
 
 /** The reveal stands in front of the camera; the console's wall has the button that opens it. */
-const OPEN = { x: -0.4, y: 0.36, width: 0.4 };
-const STAGE = fitStage(520, 520, { centre: [0, 0.25, 0.03] });
+const OPEN = { x: 0, y: 0.25, width: 0.4 };
+const STAGE = fitStage(320, 180, { centre: [0, 0.25, 0.03] });
 
 const REWARDS: SpatialRevealReward[] = [
   { id: "coins", name: "Coins", amount: 40, icon: <Coin /> },
@@ -57960,20 +58039,24 @@ On the SpatialA11yMirror a labelled portrait is an `img` named by its label; an 
 import { SpatialCharacterPortrait } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { lookAtWall } from "@/docs/spatial/stage-fit";
+import { MeasuredRow } from "@/docs/spatial/stage-measure";
 
-/** The camera: 1.5 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
-const STAGE = lookAtWall(1.5);
-const ROW_Y = STAGE.floor + (STAGE.top - STAGE.floor) * 0.5;
+/** The camera: 1.7 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
+const STAGE = lookAtWall(1.7);
+/** The faces stand in the middle of the wall the camera shows. */
+const ROW: [number, number, number] = [0, (STAGE.floor + STAGE.top) / 2, 0.02];
 
 export default function SpatialCharacterPortraitDemo() {
   const status = "Four faces: their moods and toppers";
   return (
     <SpatialDemoFrame status={status} camera={STAGE.camera} target={STAGE.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
-      <SpatialCharacterPortrait id="demo-portrait-neutral" mood="neutral" position={[-0.6, ROW_Y, 0.02]} />
-      <SpatialCharacterPortrait id="demo-portrait-happy" mood="happy" topper="sprout" position={[-0.2, ROW_Y, 0.02]} />
-      <SpatialCharacterPortrait id="demo-portrait-cap" mood="focus" topper="cap" topperColor="#6FB1E0" framed position={[0.2, ROW_Y, 0.02]} />
-      <SpatialCharacterPortrait id="demo-portrait-ears" mood="surprised" topper="ears" framed label="Ada, surprised" size={120} position={[0.6, ROW_Y, 0.02]} />
+      <MeasuredRow centre={ROW} gap={8}>
+      <SpatialCharacterPortrait id="demo-portrait-neutral" mood="neutral" />
+      <SpatialCharacterPortrait id="demo-portrait-happy" mood="happy" topper="sprout" />
+      <SpatialCharacterPortrait id="demo-portrait-cap" mood="focus" topper="cap" topperColor="#6FB1E0" framed />
+      <SpatialCharacterPortrait id="demo-portrait-ears" mood="surprised" topper="ears" framed label="Ada, surprised" size={120} />
+      </MeasuredRow>
     </SpatialDemoFrame>
   );
 }
@@ -58803,12 +58886,13 @@ import * as React from "react";
 import { SpatialShop, type SpatialShopItem } from "@/spatial";
 import { GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 import { fitStage } from "@/docs/spatial/stage-fit";
+import { MEASURED_STAND, MeasuredBoard } from "@/docs/spatial/stage-measure";
 import { Coin, Grain } from "@/docs/art";
 import { Lantern, Teapot } from "@/docs/art/game";
 import { CURRENCIES, START_WALLET } from "@/docs/examples/economy-data";
 
-/** The shop is three cards to a row (120 design px each) and its tabs and header: about 400 by 460 design px, framed as the rule frames a board. */
-const FRAME = fitStage(400, 460);
+/** The camera: 1.5 m in front of the board's centre; the board is fitted by the stage rule for what it draws (MeasuredBoard). */
+const FRAME = fitStage(1, 1, { centre: MEASURED_STAND, distance: 1.5 });
 
 const ITEMS: SpatialShopItem[] = [
   { id: "lantern", name: "Paper lantern", icon: <Lantern />, category: "decor", price: { currency: "coin", amount: 45 } },
@@ -58821,8 +58905,9 @@ export default function SpatialShopDemo() {
   const [wallet, setWallet] = React.useState(START_WALLET);
   const [status, setStatus] = React.useState("Choose a tab, then buy something");
   return (
-    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={FRAME.orbit}>
+    <SpatialDemoFrame status={status} camera={FRAME.camera} target={FRAME.target} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
+      <MeasuredBoard distance={1.5}>
       <SpatialShop
         id="demo-shop"
         title="Village shop"
@@ -58832,8 +58917,6 @@ export default function SpatialShopDemo() {
         categories={[{ id: "decor", label: "Decor" }, { id: "seeds", label: "Seeds" }]}
         cardSize={120}
         columns={3}
-        position={FRAME.position}
-        scale={FRAME.scale}
         onCategoryChange={(id) => setStatus(`Showing ${id === "all" ? "everything" : id}`)}
         onBuy={(item) => {
           const cost = typeof item.price === "object" && "amount" in item.price ? item.price.amount : 0;
@@ -58841,6 +58924,7 @@ export default function SpatialShopDemo() {
           setStatus(`Bought ${item.name}`);
         }}
       />
+      </MeasuredBoard>
     </SpatialDemoFrame>
   );
 }
@@ -59264,7 +59348,7 @@ import { Coin } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
 
 /** The trigger on the console's wall, in metres, and how wide it is. The dialog is a floating board in front of the camera. */
-const TRIGGER = { x: -0.42, y: 0.36, width: 0.42 };
+const TRIGGER = { x: 0, y: 0.32, width: 0.42 };
 
 const CHARM: SpatialPurchaseItem = {
   id: "charm",
@@ -59286,7 +59370,7 @@ export default function SpatialPurchaseDialogDemo() {
   const [status, setStatus] = React.useState("Press Buy lucky charm to open the purchase.");
 
   return (
-    <SpatialDemoFrame status={status} camera={{ position: [0.1, 0.5, 1.55], fov: 38 }} target={[0, 0.3, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
+    <SpatialDemoFrame status={status} camera={{ position: [0.1, 0.5, 1.25], fov: 38 }} target={[0, 0.3, 0]} orbit={{ minDistance: 0.6, maxDistance: 4.8 }}>
       <GoozzConsole />
       <SpatialPurchaseDialog
         trigger={<SpatialButton id="demo-purchase-trigger" label="Buy lucky charm" width={TRIGGER.width} position={[TRIGGER.x, TRIGGER.y, 0.02]} />}
@@ -59985,6 +60069,7 @@ import * as React from "react";
 import type { Group } from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
+import { ellipsize } from "../layout";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialIcon } from "../icon";
@@ -60178,7 +60263,8 @@ function CraftRecipe({
   const readyTextH = measure(readyLabel, "label-sm").height;
   const readyWidth = ready ? measure(readyLabel, "label-sm").width + 16 : 0;
   const textWidth = Math.max(40, width - textX - CRAFT.recipePadRight - (readyWidth ? readyWidth + CRAFT.recipeGap : 0));
-  const sub = recipeSub(recipe);
+  // .gz-craft__recipe-sub keeps to one line and ends in an ellipsis.
+  const sub = ellipsize(recipeSub(recipe), textWidth, (text) => measure(text, "label-sm").width);
   const nameH = measure(recipe.name, "small", textWidth).height;
   const subH = measure(sub, "label-sm", textWidth).height;
   const textTop = (height - nameH - subH - 2) / 2;
@@ -60681,7 +60767,7 @@ import { Coin, Grain, Sprout } from "@/docs/art";
 import { BuffaloFace, CatFace, Gem, Hoe, RabbitFace } from "@/docs/art/game";
 
 /** The board's size in design px, and the camera that frames it as the rule frames a board. */
-const BOARD = { width: 600, height: 400 };
+const BOARD = { width: 660, height: 400 };
 const STAGE = fitStage(BOARD.width, BOARD.height);
 
 /** The items, with the 2D order board's art (`@/docs/art`). */
@@ -60768,13 +60854,13 @@ import * as React from "react";
 import type { Group } from "three";
 import type { Currency } from "@/components/ui/economy-core";
 import { cssColor, cssColorString } from "../css";
-import { SpatialGlyph } from "../glyph";
+import { SpatialGhostButton } from "../ghost-button";
 import { paintBackground } from "../gradient";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
-import { useSpatialControl, useSpatialGroup, useSpatialNote, SpatialGroupContext } from "../input";
+import { useSpatialGroup, useSpatialNote, SpatialGroupContext } from "../input";
+import { ellipsize } from "../layout";
 import { SpatialList } from "../list";
-import { drawRoundedRect } from "../paint";
 import { SpatialPaint } from "../paint-plane";
 import { PRICE_FONT, layoutPrice, priceParts, type PriceTagSize } from "../price-tag-state";
 import { SpatialPriceTag } from "../price-tag";
@@ -60871,6 +60957,7 @@ function priceWidth(price: { currency: string; amount: number }, measure: Return
 function OrderItemRow({ id, item, have, labels, box, material }: { id: string; item: OrderItemLike; have: Record<string, number>; labels: OrderBoardLabels; box: SpatialBox; material?: GoozzSpatialMaterial }) {
   const frame = useSpatialFrame();
   const { tokens, px } = useGoozzSpatialTheme(material);
+  const measure = useSpatialMeasure();
   const got = have[item.id] ?? 0;
   const short = isShort(item, have);
   useSpatialNote(id, "listitem", itemLabel(item, have, labels));
@@ -60878,6 +60965,7 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
   const slot = ORDER_RULE.slot;
   const countText = `${got}/${item.qty}`;
   const nameX = slot + ORDER_RULE.itemGap;
+  const wide = (text: string) => measure(text, textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)).width;
   return (
     <>
       <group position={frame.place({ x: box.x, y: box.y, width: slot, height: slot }, 0)}>
@@ -60886,7 +60974,7 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
         </SpatialSurface>
       </group>
       <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: box.x + nameX, y: box.y + slot / 2 }} lift={1} material={material}>
-        {item.name}
+        {ellipsize(item.name, box.width - nameX - wide(countText) - ORDER_RULE.itemGap, wide)}
       </SpatialText>
       <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} tone={short ? "danger" : "muted"} align="right" box={{ x: box.x + box.width, y: box.y + slot / 2 }} lift={1} material={material}>
         {countText}
@@ -60899,12 +60987,9 @@ function OrderItemRow({ id, item, have, labels, box, material }: { id: string; i
 function notePaint(closed: boolean, width: number, height: number, border: number, radius: number, read: Parameters<typeof paintBackground>[2]) {
   return (ctx: CanvasRenderingContext2D, k: number) => {
     const pad = { x: border * k, y: border * k, w: (width - 2 * border) * k, h: (height - 2 * border) * k };
-    ctx.save();
-    drawRoundedRect(ctx, 0, 0, width * k, height * k, radius * k);
-    ctx.clip();
-    paintBackground(ctx, closed ? ORDER_PAINT.closed : ORDER_PAINT.note, read, pad, k);
-    paintInsetShadows(ctx, parseInsetShadows(ORDER_PAINT.noteLight), pad, k, Math.max(0, radius - border) * k);
-    ctx.restore();
+    const inner = Math.max(0, radius - border) * k;
+    paintBackground(ctx, closed ? ORDER_PAINT.closed : ORDER_PAINT.note, read, pad, k, inner);
+    paintInsetShadows(ctx, parseInsetShadows(ORDER_PAINT.noteLight), pad, k, inner);
   };
 }
 
@@ -60939,19 +61024,6 @@ function OrderStamp({ id, label, status, width, height, material }: { id: string
         </SpatialText>
       </SpatialSurface>
     </group>
-  );
-}
-
-/** A note's discard: a round button with a close glyph. Its `label` is the control's name (the mirror and the lookups read it). */
-function DiscardControl({ id, label, size, onPress, material }: { id: string; label: string; size: number; onPress: () => void; material?: GoozzSpatialMaterial }) {
-  const frame = useSpatialFrame();
-  const { tokens, px } = useGoozzSpatialTheme(material);
-  const discard = useSpatialControl({ id, label, onPress });
-  if (!frame) return null;
-  return (
-    <SpatialSurface size={[px(size), px(size)]} tone="surface" finish="plain" relief="flat" depth={0} border={0} radius={tokens.radius.full} band={0} animate={false} material={material} handlers={discard.pointerHandlers} focus={discard.state.focused}>
-      <SpatialGlyph glyph="close" size={ORDER_RULE.discardGlyph} tone="muted" at={{ x: size / 2, y: size / 2 }} lift={1} material={material} />
-    </SpatialSurface>
   );
 }
 
@@ -61007,6 +61079,7 @@ function NoteFace<T>({
     return { currency, amount, at };
   });
   const itemPrizeText = prizeItems.map((item) => `${item.qty > 1 ? `${item.qty}× ` : ""}${item.name}`).join(", ");
+  const prizeRoom = Math.max(0, innerW - (prizeX - padX) - ORDER_RULE.prizeIcon - ORDER_RULE.prizeGap);
   // The pin stands on the note's top edge, in the note's own frame (so it turns with the note, as the 2D pin does).
   const pinBox = { x: (width - ORDER_RULE.pin) / 2, y: ORDER_RULE.pinTop, width: ORDER_RULE.pin, height: ORDER_RULE.pin };
   return (
@@ -61064,8 +61137,8 @@ function NoteFace<T>({
       {prizeItems.length > 0 && (
         <>
           <OrderIcon icon={prizeItems[0].icon} size={ORDER_RULE.prizeIcon} at={{ x: prizeX + ORDER_RULE.prizeIcon / 2, y: prizeY + prizeHeight / 2 }} material={material} />
-          <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: prizeX + ORDER_RULE.prizeIcon + ORDER_RULE.prizeGap, y: prizeY + prizeHeight / 2, width: Math.max(0, innerW - (prizeX - padX) - ORDER_RULE.prizeIcon - ORDER_RULE.prizeGap) }} lift={1} material={material}>
-            {itemPrizeText}
+          <SpatialText variant={textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)} box={{ x: prizeX + ORDER_RULE.prizeIcon + ORDER_RULE.prizeGap, y: prizeY + prizeHeight / 2, width: prizeRoom }} lift={1} material={material}>
+            {ellipsize(itemPrizeText, prizeRoom, (text) => measure(text, textStyle(ORDER_RULE.itemFontPx, tokens.font.weightRegular)).width)}
           </SpatialText>
         </>
       )}
@@ -61079,9 +61152,16 @@ function NoteFace<T>({
         onPress={() => { if (ready) onDeliver?.(order); }}
       />
       {discardable && (
-        <group position={frame.place({ x: width - ORDER_RULE.discard - ORDER_RULE.discardInset, y: ORDER_RULE.discardInset, width: ORDER_RULE.discard, height: ORDER_RULE.discard }, 1)}>
-          <DiscardControl id={`${id}-discard`} label={fillOrderText(labels.discard, { name })} size={ORDER_RULE.discard} onPress={() => onDiscard?.(order)} material={material} />
-        </group>
+        <SpatialGhostButton
+          id={`${id}-discard`}
+          label={fillOrderText(labels.discard, { name })}
+          glyph="close"
+          glyphSize={ORDER_RULE.discardGlyph}
+          tone="muted"
+          box={{ x: width - ORDER_RULE.discard - ORDER_RULE.discardInset, y: ORDER_RULE.discardInset, width: ORDER_RULE.discard, height: ORDER_RULE.discard }}
+          onPress={() => onDiscard?.(order)}
+          material={material}
+        />
       )}
     </>
   );
@@ -61474,12 +61554,20 @@ export type SpatialLeaderboardProps<T = unknown> = {
 /** The board's width in design px, and the podium's step height and the avatar's side: layout choices of the kit's demo. */
 const BOARD = { width: 360, podiumStep: 150, avatar: 36, podiumAvatar: 44, gap: 8, skeletonPad: 6 } as const;
 
-/** The avatar of an entry at a point of the frame it stands in: its icon, or its initial as the text of the frame. */
+/** The avatar of an entry at a point of the frame it stands in (.gz-ranks__avatar): a sunken disc in the outline, with its icon or its initial in it. */
 function Avatar({ avatar, name, side, x, y }: { avatar: SpatialLeaderboardEntry["avatar"]; name: string; side: number; x: number; y: number }) {
-  if (avatar != null && typeof avatar !== "string") {
-    return <SpatialIcon icon={avatar} size={side} at={{ x: x + side / 2, y: y + side / 2 }} />;
-  }
-  return <SpatialText variant="label" align="center" box={{ x, y, width: side, height: side }}>{initialOf(name)}</SpatialText>;
+  const frame = useSpatialFrame();
+  const { px, tokens } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  return (
+    <SpatialSurface size={[side * px(1), side * px(1)]} position={frame.place({ x, y, width: side, height: side })} shape="circle" tone="sunken" finish="plain" relief="flat" depth={0} band={0} border={tokens.border.thick} animate={false}>
+      {avatar != null && typeof avatar !== "string" ? (
+        <SpatialIcon icon={avatar} size={side - 2 * tokens.border.thick} at={{ x: side / 2, y: side / 2 }} />
+      ) : (
+        <SpatialText variant="label" align="center" box={{ x: 0, y: 0, width: side, height: side }}>{initialOf(name)}</SpatialText>
+      )}
+    </SpatialSurface>
+  );
 }
 
 /** A plain note on the mirror (the rank change's words). */
@@ -61914,8 +62002,8 @@ import type {WorldPoint} from "../world-state";
 
 export type SpatialDashboardItem={id:string;title:string;metrics:SpatialPanelMetric[]};
 function SpatialDashboard({items,columns=2}:{items:SpatialDashboardItem[];columns?:number}){
-  return <SpatialGrid columns={columns} stepX={1.34} stepY={1.1}>
-    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,1]} metrics={item.metrics}/>)}
+  return <SpatialGrid columns={columns} stepX={1.34} stepY={.8}>
+    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,.7]} metrics={item.metrics}/>)}
   </SpatialGrid>;
 }
 function SpatialTimeline({labels,index,onChange}:{labels:string[];index:number;onChange:(n:number)=>void}){

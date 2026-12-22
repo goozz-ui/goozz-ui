@@ -131,7 +131,7 @@ export default function SpatialGrowthTimerDemo() {
         position={[0.3, ROW_Y(1), 0.02]}
         onComplete={() => setStatus("Tea is ready")}
       />
-      <SpatialButton id="demo-timer-reset" label={cannot ? "Coins are short" : "Start again"} variant="outline" width={0.5} position={[0.36, ROW_Y(2), 0.02]} onPress={() => (setTimers(start()), setWallet(START_WALLET), setStatus("Started again"))} />
+      <SpatialButton id="demo-timer-reset" label={cannot ? "Coins are short" : "Start again"} variant="outline" width={0.5} position={[0.36, ROW_Y(2.4), 0.02]} onPress={() => (setTimers(start()), setWallet(START_WALLET), setStatus("Started again"))} />
     </SpatialDemoFrame>
   );
 }

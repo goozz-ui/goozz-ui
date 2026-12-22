@@ -1,7 +1,5 @@
 # Benchmarks
 
-Reproducible performance suite
-
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
 ## Rendering on v0.31.0

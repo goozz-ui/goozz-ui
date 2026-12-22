@@ -76,8 +76,8 @@ Text is the kit's font and is never squeezed: a title, a description or a label 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { SpatialButton, SpatialPanel, useGoozzSpatialColors, type SpatialPanelMetric } from "@/spatial";
-import { DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialButton, SpatialPanel, type SpatialPanelMetric } from "@/spatial";
+import { DemoField, GoozzConsole, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
 
 function PanelScene({
   open,
@@ -96,30 +96,15 @@ function PanelScene({
   onClose: () => void;
   onMarket: () => void;
 }) {
-  const colors = useGoozzSpatialColors();
   return (
     <>
-      <color attach="background" args={[colors.page]} />
-      <ambientLight intensity={0.78} />
-      <hemisphereLight args={[colors.surfaceTop, colors.surfaceSunken, 0.55]} />
-      <directionalLight position={[2.6, 4.0, 3.4]} intensity={1.15} castShadow />
-
-      {/* Machine pedestal behind the panel */}
-      <mesh position={[-0.78, 0.42, -0.18]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.24, 0.28, 0.84, 28]} />
-        <meshStandardMaterial color={colors.info} roughness={0.45} />
-      </mesh>
-      <mesh position={[0, -0.02, 0]} receiveShadow>
-        <boxGeometry args={[2.5, 0.08, 1.3]} />
-        <meshStandardMaterial color={colors.surfaceSunken} roughness={0.75} />
-      </mesh>
-
+      <GoozzConsole />
       <SpatialPanel
         id="demo-valve-panel"
         title="Valve V-102"
         subtitle="Main manifold · Telemetry"
         metrics={metrics}
-        position={[0.12, 0.54, 0.05]}
+        position={[-0.32, 0.48, 0.05]}
         dimensions={[1.08, 1.04]}
         anchor="beside"
         facing={facing}
@@ -145,7 +130,7 @@ function PanelScene({
         label="Market card"
         title="Market"
         subtitle="Sell your harvest"
-        position={[0.92, 0.2, 0.1]}
+        position={[0.62, 0.3, 0.1]}
         dimensions={[0.5, 0.34]}
         facing={facing}
         interactive

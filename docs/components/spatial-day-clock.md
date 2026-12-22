@@ -57,9 +57,10 @@ import { lookAtWall } from "@/docs/spatial/stage-fit";
 /** The camera: 1.5 m in front of the wall, where the stage shows the wall and the desk, and no page beyond the wall. */
 const STAGE = lookAtWall(1.5);
 const CLOCK_AT: [number, number, number] = [-0.36, STAGE.floor + (STAGE.top - STAGE.floor) * 0.5, 0.02];
-// The chip stands above the column of buttons; a sm button draws about 0.17 m tall, so the buttons stand 0.2 m apart.
+// The chip stands above the column of buttons; a sm button draws about 0.2 m tall, so they are drawn at four fifths and stand 0.2 m apart.
 const CHIP_AT: [number, number, number] = [0.36, 0.6, 0.02];
 const COLUMN_X = 0.36;
+const BUTTON = 0.8;
 const ROW_Y = (k: number) => 0.36 - k * 0.2;
 const WEATHERS: NonNullable<SpatialDayClockProps["weather"]>[] = ["sunny", "cloudy", "rain", "storm", "snow"];
 const SEASONS: SpatialDayClockProps["season"][] = ["spring", "summer", "autumn", "winter"];
@@ -76,9 +77,9 @@ export default function SpatialDayClockDemo() {
       <GoozzConsole />
       <SpatialDayClock id="demo-day-clock" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} year={2} position={CLOCK_AT} />
       <SpatialDayClock id="demo-day-chip" variant="chip" size="sm" minutes={minutes} day={12} weekday="Mon" season={SEASONS[season]} weather={WEATHERS[weather]} position={CHIP_AT} />
-      <SpatialButton id="demo-day-later" label="Two hours on" variant="success" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(0), 0.02]} onPress={() => (setMinutes((t) => (t + 120) % 1440), setStatus(`Time moved on to ${clock}`))} />
-      <SpatialButton id="demo-day-weather" label="Next weather" variant="outline" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(1), 0.02]} onPress={() => (setWeather((w) => (w + 1) % WEATHERS.length), setStatus(`Weather: ${WEATHERS[(weather + 1) % WEATHERS.length]}`))} />
-      <SpatialButton id="demo-day-season" label="Next season" variant="outline" size="sm" width={0.42} position={[COLUMN_X, ROW_Y(2), 0.02]} onPress={() => (setSeason((s) => (s + 1) % SEASONS.length), setStatus(`Season: ${SEASONS[(season + 1) % SEASONS.length]}`))} />
+      <SpatialButton id="demo-day-later" label="Two hours on" variant="success" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(0), 0.02]} onPress={() => (setMinutes((t) => (t + 120) % 1440), setStatus(`Time moved on to ${clock}`))} />
+      <SpatialButton id="demo-day-weather" label="Next weather" variant="outline" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(1), 0.02]} onPress={() => (setWeather((w) => (w + 1) % WEATHERS.length), setStatus(`Weather: ${WEATHERS[(weather + 1) % WEATHERS.length]}`))} />
+      <SpatialButton id="demo-day-season" label="Next season" variant="outline" size="sm" width={0.42} scale={BUTTON} position={[COLUMN_X, ROW_Y(2), 0.02]} onPress={() => (setSeason((s) => (s + 1) % SEASONS.length), setStatus(`Season: ${SEASONS[(season + 1) % SEASONS.length]}`))} />
     </SpatialDemoFrame>
   );
 }
@@ -156,6 +157,20 @@ function ClockSky({ id, label }: { id: string; label: string }) {
   return null;
 }
 
+/** The frame the sky is seen in (.gz-clock__sky): its outline, its round corners and the 3px it stands off the page. */
+function SkyFrame({ width, height, children }: { width: number; height: number; children: React.ReactNode }) {
+  const frame = useSpatialFrame();
+  const { tokens, colors, px } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  return (
+    <group position={frame.place({ x: 0, y: 0, width, height })}>
+      <SpatialSurface size={[px(width), px(height)]} finish="plain" relief="raised" depth={3} wall={colors.outline} border={tokens.border.thick} radius={tokens.radius.lg} band={0} animate={false}>
+        {children}
+      </SpatialSurface>
+    </group>
+  );
+}
+
 /** A tag: the kit's pill with a glyph on its left and its label, as .gz-clock__tag is. Placed in the readout's face. */
 function DayTag({ glyph, label, box }: { glyph: React.ReactNode; label: string; box: SpatialBox }) {
   const frame = useSpatialFrame();
@@ -195,7 +210,7 @@ function SpatialDayClock({
   box,
   lift = 0,
 }: SpatialDayClockProps) {
-  const { px } = useGoozzSpatialTheme(material);
+  const { tokens, px } = useGoozzSpatialTheme(material);
   const measure = useSpatialMeasure();
   const L = React.useMemo<DayClockSpatialLabels>(() => ({ ...DAY_CLOCK_LABELS, ...labelsProp }), [labelsProp]);
   const generated = React.useId();
@@ -259,6 +274,9 @@ function SpatialDayClock({
   // The dial: the sky is the 2D component's own svg, 200 by 120 in the dial's width, drawn through SpatialIcon.
   const W = dayClockWidth(size);
   const skyH = dayClockSkyHeight(size);
+  const border = tokens.border.thick;
+  // The art fills the frame inside its border, its corners the border's own less its width.
+  const skyArt = { size: W - 2 * border, height: skyH - 2 * border, radius: tokens.radius.lg - border, at: { x: W / 2, y: skyH / 2 } };
   const timeSize = dayClockTimePx(size, REM);
   const lineH = measure(readoutLine(weekday, dayText, yearText), "small").height;
   const tagWidth = (label: string) => DAY_CLOCK_TAG.padLeft + DAY_CLOCK_TAG.icon + DAY_CLOCK_TAG.gap + measure(label, "small").width + DAY_CLOCK_TAG.padRight;
@@ -275,8 +293,10 @@ function SpatialDayClock({
       <SpatialGroupContext.Provider value={group}>
         <SpatialSurface size={[W * px(1), H * px(1)]} finish="none" relief="flat" border={0} band={0} name={clockId} userData={{ spatialLabel: `${L.clock}: ${spoken}` }}>
           <ClockSky id={`${clockId}-sky`} label={`${time}, ${weatherName}`} />
-          <SpatialIcon icon={backdrop} size={W} height={skyH} at={{ x: W / 2, y: skyH / 2 }} />
-          <SpatialIcon icon={sky} size={W} height={skyH} at={{ x: W / 2, y: skyH / 2 }} lift={1} />
+          <SkyFrame width={W} height={skyH}>
+            <SpatialIcon icon={backdrop} {...skyArt} />
+            <SpatialIcon icon={sky} {...skyArt} lift={1} />
+          </SkyFrame>
           <SpatialText variant={{ size: timeSize, weight: DAY_CLOCK_WEIGHT, lineHeight: 1 }} align="center" box={{ x: 0, y: yTime, width: W, height: timeSize }}>{time}</SpatialText>
           <SpatialText variant="small" align="center" box={{ x: 0, y: yLine, width: W, height: lineH }}>{readoutLine(weekday, dayText, yearText)}</SpatialText>
           <DayTag glyph={<SeasonIcon season={season} />} label={seasonName} box={{ x: (W - tagsW) / 2, y: yTags, width: seasonTagW, height: DAY_CLOCK_TAG.minHeight }} />

@@ -1,0 +1,1 @@
+import{t as e}from"./display-text-DiyUuOwf.js";import{en as t}from"./index-Ko_7ZdNh.js";var n=t();function r(){return n.jsxs(`div`,{className:`flex flex-col items-center gap-3 py-4`,children:[n.jsx(e,{size:`xl`,style:{fontSize:`min(5rem, 15vw)`},tone:`reward`,children:`LEVEL UP!`}),n.jsx(e,{size:`md`,children:`Harvest Festival`})]})}export{r as default};

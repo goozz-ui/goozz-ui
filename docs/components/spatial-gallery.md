@@ -590,7 +590,7 @@ function SpatialGallery({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: board.height * k - 2 * line };
-      paintBackground(ctx, GALLERY_BOARD.background, read, face, k);
+      paintBackground(ctx, GALLERY_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(GALLERY_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "${GALLERY_BOARD.boxShadow}" cannot be read as the light of the gallery board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);

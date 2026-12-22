@@ -134,6 +134,7 @@ import * as React from "react";
 import type { Group } from "three";
 import type { GoozzSpatialMaterial } from "../material";
 import { SpatialGroupContext, useSpatialControl, useSpatialGroup, useSpatialNote } from "../input";
+import { ellipsize } from "../layout";
 import { SpatialSurface, useSpatialFrame, useSpatialPlacement, type SpatialBox } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
 import { SpatialIcon } from "../icon";
@@ -327,7 +328,8 @@ function CraftRecipe({
   const readyTextH = measure(readyLabel, "label-sm").height;
   const readyWidth = ready ? measure(readyLabel, "label-sm").width + 16 : 0;
   const textWidth = Math.max(40, width - textX - CRAFT.recipePadRight - (readyWidth ? readyWidth + CRAFT.recipeGap : 0));
-  const sub = recipeSub(recipe);
+  // .gz-craft__recipe-sub keeps to one line and ends in an ellipsis.
+  const sub = ellipsize(recipeSub(recipe), textWidth, (text) => measure(text, "label-sm").width);
   const nameH = measure(recipe.name, "small", textWidth).height;
   const subH = measure(sub, "label-sm", textWidth).height;
   const textTop = (height - nameH - subH - 2) / 2;

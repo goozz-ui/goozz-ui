@@ -60,8 +60,8 @@ import type {WorldPoint} from "../world-state";
 
 export type SpatialDashboardItem={id:string;title:string;metrics:SpatialPanelMetric[]};
 function SpatialDashboard({items,columns=2}:{items:SpatialDashboardItem[];columns?:number}){
-  return <SpatialGrid columns={columns} stepX={1.34} stepY={1.1}>
-    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,1]} metrics={item.metrics}/>)}
+  return <SpatialGrid columns={columns} stepX={1.34} stepY={.8}>
+    {items.map(item=><SpatialPanel key={item.id} title={item.title} dimensions={[1.25,.7]} metrics={item.metrics}/>)}
   </SpatialGrid>;
 }
 function SpatialTimeline({labels,index,onChange}:{labels:string[];index:number;onChange:(n:number)=>void}){

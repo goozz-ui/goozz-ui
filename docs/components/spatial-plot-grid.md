@@ -136,7 +136,7 @@ function ItemToken({ item, x, y, label }: { item: GameItem; x: number; y: number
         }}
       >
         <SpatialIcon icon={item.icon} size={side - 16} />
-        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }} maxWidth={side}>
+        <SpatialText variant="tiny" align="center" box={{ x: 0, y: side + 2, width: side, height: 14 }}>
           {label}
         </SpatialText>
       </SpatialSurface>
@@ -193,12 +193,12 @@ import { cssColorText, withVars } from "../css";
 import { SpatialIcon } from "../icon";
 import { useSpatialControl, useSpatialGroup } from "../input";
 import { prefersReducedMotion, type GoozzSpatialMaterial } from "../material";
+import { TimerDial } from "../growth-timer-parts";
 import { SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox } from "../surface";
 import { SpatialText } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialNow } from "../use-now";
 import { paintBackground } from "../gradient";
-import { drawRoundedRect } from "../paint";
 import {
   PLOT,
   PLOT_FACE,
@@ -317,13 +317,11 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (!face) return;
-      drawRoundedRect(ctx, 0, 0, size * k, size * k, tokens.radius.md * k);
-      ctx.save();
-      ctx.clip();
-      paintBackground(ctx, face, reads, { x: 0, y: 0, w: size * k, h: size * k }, k);
-      ctx.restore();
+      const line = tokens.border.thick * k;
+      const inner = size * k - 2 * line;
+      paintBackground(ctx, `var(--gz-shadow-plastic), ${face}`, reads, { x: line, y: line, w: inner, h: inner }, k, tokens.radius.md * k - line);
     },
-    [face, reads, size, tokens.radius.md],
+    [face, reads, size, tokens.radius.md, tokens.border.thick],
   );
   if (!frame) return null;
   const lift = state === "locked" ? 0 : control.phase === "pressed" ? PLOT.pressLift : control.phase === "hovered" ? PLOT.hoverLift : 0;
@@ -357,9 +355,10 @@ function PlotTile<T>({ tile, label, state, now, x, y, size, labels, groupId, sel
               </group>
             )}
             {state === "growing" && (
-              <SpatialText variant="tiny" tone="muted" align="center" box={{ x: 0, y: size - 18, width: size, height: 14 }}>
-                {`${Math.round(progress * 100)}%`}
-              </SpatialText>
+              // .gz-plot__ring: 26px, 9px past the top right corner of the tile.
+              <group position={[(size / 2 - 4) * each, (size / 2 - 4) * each, 3 * each]}>
+                <TimerDial side={26} fraction={progress} done={false} paused={false} material={material} />
+              </group>
             )}
             {state === "locked" && (
               <SpatialText variant="tiny" tone="muted" align="center" box={{ x: 0, y: size / 2 - 7, width: size, height: 14 }}>

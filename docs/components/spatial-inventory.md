@@ -526,7 +526,7 @@ function paintSlotFace(
       style,
       tokens.font.family,
       inkOf(INVENTORY_SLOT.cornerInk),
-      { x: (INVENTORY.cornerLeft + chipW / k / 2) * k, y: (INVENTORY.cornerTop + INVENTORY.cornerSide / 2) * k },
+      { x: INVENTORY.cornerLeft * k + (chipW - mark.width * k) / 2, y: (INVENTORY.cornerTop + (INVENTORY.cornerSide - mark.height) / 2) * k },
       "center",
       k,
     );
@@ -535,13 +535,14 @@ function paintSlotFace(
     // .gz-slot__qty: white over the rule's own stroke, paint-order: stroke, at right 4px bottom 2px — 9px up
     // while a meter strip stands under it (.gz-slot:has(.gz-slot__meter)).
     const bottom = meter != null ? INVENTORY.qtyBottomWithMeter : INVENTORY.qtyBottom;
+    const count = measureTextBlock(qty, markStyle(tokens, INVENTORY.qtySize), tokens.font.family);
     paintTextBlock(
       ctx,
-      measureTextBlock(qty, markStyle(tokens, INVENTORY.qtySize), tokens.font.family),
+      count,
       markStyle(tokens, INVENTORY.qtySize),
       tokens.font.family,
       inkOf(INVENTORY_SLOT.qtyInk),
-      { x: (side - INVENTORY.qtyRight) * k, y: (side - bottom - INVENTORY.qtySize / 2) * k },
+      { x: (side - INVENTORY.qtyRight - count.width) * k, y: (side - bottom - count.height) * k },
       "right",
       k,
       { stroke: { width: INVENTORY_SLOT.qtyStrokeWidth, color: INVENTORY_SLOT.qtyStrokeColour } },
@@ -677,6 +678,8 @@ function InventoryTile({
         size={[side * px(1), side * px(1)]}
         finish="none"
         relief={lift > 0 ? "raised" : "flat"}
+        // A risen tile stands on a slab: under glass a clear one, not the tone's grey.
+        veil="fill"
         depth={lift > 0 ? lift : undefined}
         radius={radius}
         border={0}
@@ -897,7 +900,7 @@ function SpatialInventory({
       if (glass) return;
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: boardHeight * k - 2 * line };
-      paintBackground(ctx, INVENTORY_BOARD.background, read, face, k);
+      paintBackground(ctx, INVENTORY_BOARD.background, read, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       const light = cssInsetShadows(INVENTORY_BOARD.boxShadow, read);
       if (!light) throw new Error(`Goozz Spatial: "${INVENTORY_BOARD.boxShadow}" cannot be read as the light of the inventory board`);
       paintInsetShadows(ctx, light, face, k, (tokens.radius.lg - tokens.border.thick) * k);

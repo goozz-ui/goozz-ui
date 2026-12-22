@@ -73,18 +73,18 @@ export default function SpatialDisplayTextDemo() {
   return (
     <SpatialDemoFrame
       status="The display text of the kit: three sizes, and five tones at the medium size."
-      camera={{ position: [0.05, 0.3, 1.9], fov: 38 }}
+      camera={{ position: [0.03, 0.3, 2.35], fov: 38 }}
       target={[0, 0.2, 0]}
       orbit={{ minDistance: 0.7, maxDistance: 4.8 }}
     >
       <GoozzConsole />
       {SIZES.map(({ size, y }) => (
-        <SpatialDisplayText key={size} size={size} position={[-0.38, y, 0.02]}>
+        <SpatialDisplayText key={size} size={size} position={[-0.42, y, 0.02]}>
           {size === "xl" ? "PERFECT!" : size === "lg" ? "LEVEL UP!" : "Combo x3"}
         </SpatialDisplayText>
       ))}
       {TONES.map(({ tone, y }) => (
-        <SpatialDisplayText key={tone} tone={tone} size="md" position={[0.66, y, 0.02]}>
+        <SpatialDisplayText key={tone} tone={tone} size="md" position={[0.84, y, 0.02]}>
           {tone}
         </SpatialDisplayText>
       ))}

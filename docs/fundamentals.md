@@ -1,7 +1,5 @@
 # Fundamentals
 
-Design system foundations
-
 Build a page with the same roles and scales as Goozz controls. Switch the palette or material in the toolbar to compare every specimen live.
 
 ## Colour

@@ -71,8 +71,8 @@ import { Coin, Grain } from "@/docs/art";
 import { Gem } from "@/docs/art/game";
 
 /** The reveal stands in front of the camera; the console's wall has the button that opens it. */
-const OPEN = { x: -0.4, y: 0.36, width: 0.4 };
-const STAGE = fitStage(520, 520, { centre: [0, 0.25, 0.03] });
+const OPEN = { x: 0, y: 0.25, width: 0.4 };
+const STAGE = fitStage(320, 180, { centre: [0, 0.25, 0.03] });
 
 const REWARDS: SpatialRevealReward[] = [
   { id: "coins", name: "Coins", amount: 40, icon: <Coin /> },

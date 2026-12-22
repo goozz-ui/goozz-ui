@@ -577,7 +577,7 @@ function SpatialItemInfo({
       }
       const line = tokens.border.thick * k;
       const face = { x: line, y: line, w: boardWidth * k - 2 * line, h: layout.height * k - 2 * line };
-      paintBackground(ctx, ITEMINFO_LOOK.background, reads, face, k);
+      paintBackground(ctx, ITEMINFO_LOOK.background, reads, face, k, (tokens.radius.lg - tokens.border.thick) * k);
       paintInsetShadows(ctx, insetsOf(ITEMINFO_LOOK.boxShadow, "the board's band of rarity and drop"), face, k, (tokens.radius.lg - tokens.border.thick) * k);
     },
     [glass, variant, reads, boardWidth, layout.height, tokens.radius.lg, tokens.border.thick],

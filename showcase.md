@@ -1,18 +1,12 @@
 # Library showcase
 
-Built with Goozz UI
-
 Explore Goozz UI from a desktop workspace to a spatial control panel. Each collection includes documentation and source code. Complete games, apps and films live in [Made with Goozz](https://www.goozz.io/play/).
 
 [Open Made with Goozz](https://www.goozz.io/play/)[Read the docs](https://www.goozz.io/docs/)
 
-Playable demos
-
 ## Featured projects
 
 [**Tiny Farm**: Manage a growing village](https://www.goozz.io/demos/tiny-farm/)[**Honeyhill**: Race a kart through the hills](https://www.goozz.io/demos/honeyhill/)[**Pump Station**: Run a 3D control room](https://www.goozz.io/demos/pump-station/)
-
-Short films
 
 ## Watch Goozz in motion
 
@@ -116,8 +110,6 @@ The tools an AI coding agent uses to install and write Goozz UI.
    One prompt that sends an agent to llms.txt, where it detects your stack, picks the npm, shadcn or CSS path, installs and verifies.
    
    [Copy the prompt →](https://www.goozz.io/docs/installation/#agent-prompt)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/agent-prompt.ts)
-
-Community
 
 ## Made something with Goozz UI?
 

@@ -203,7 +203,7 @@ export default function SpatialGameMapDemo() {
         onSelect={(marker) => setSelected(marker ? marker.id : null)}
         onClusterActivate={(members) => setClusterNote(`bubble of ${members.length}: ${members.map((m) => m.label).join(", ")}`)}
         onViewChange={setViewReport}
-        position={[0, 0.52, 0.15]}
+        position={[0, 0.52, 0.2]}
         rotation={[-0.4, 0, 0]}
       />
     </SpatialDemoFrame>
@@ -229,6 +229,7 @@ export default function SpatialGameMapDemo() {
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
+import { LocateFixed, Minus, Plus } from "@goozz-ui/icons";
 import type { MapKind, MapMarker, MapPath, MapPlayer, MapPoint, MapRegion } from "@/components/ui/game-map";
 import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK, mapClusterHalo, mapLabelColour, mapLook, mapMarkColour, mapMarkerColour, mapMarkerIcon, mapMarkerLayout, mapPanelDivider, mapPathLook, mapRegionLook, mapLabelLineHeight, mapRegionNames, mapSheetHeight, visibleMarkers, type MapLook, type MapMarkerCluster, type MapMarkerLike, MAP_ZOOM_STEP, mapClampView, mapFillZoom, mapFindMe, mapFocusZoom, mapOrigin, mapPanView, mapRevealView, mapWheelFactor, mapZoomAt, mapZoomRange } from "../game-map-state";
 import type { MapView } from "../game-map-state";
@@ -236,25 +237,24 @@ import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
 import { mapRegionAt } from "../map-path";
 import { SpatialCast } from "../cast";
+import { SpatialGhostButton } from "../ghost-button";
 import { SpatialGlyph } from "../glyph";
 import { SpatialIcon } from "../icon";
 import { SpatialImage } from "../image";
 import { SpatialLayer, useSpatialLayerSpace } from "../layer";
-import { SpatialButton } from "./spatial-button";
 import { SpatialInput } from "./spatial-input";
-import { SpatialToggleGroup, SpatialToggleGroupItem } from "./spatial-toggle-group";
 import { LAYER_RULE } from "../layer-rule";
 import { SpatialPaint } from "../paint-plane";
 import { useSpatialImage } from "../image";
 import { useSpatialFontsReady } from "../fonts";
-import { useOptionalSpatialContext, useSpatialControl, useSpatialToggle } from "../input";
+import { useOptionalSpatialContext, useSpatialControl, useSpatialGroup, useSpatialToggle } from "../input";
 import { measureCanvasText, measureTextBlock, paintPolyline, paintTextBlock } from "../paint";
 import { SPATIAL_PLANE_GAP, SpatialInkContext, SpatialOrderContext, SpatialSurface, SpatialSurfaceFrameContext, useSpatialFrame, type SpatialBox, type SpatialSurfaceFrame, type SpatialSurfacePointerEvent, type SpatialSurfaceWheelEvent } from "../surface";
-import { layoutColumn, type LayoutItem } from "../layout";
+import { fitText, layoutColumn, type LayoutItem } from "../layout";
 import { SpatialUnlitMaterial } from "../materials";
 import { SpatialWindow } from "../window";
 import { SpatialLoop } from "../pose-group";
-import { SpatialText } from "../text";
+import { SpatialText, useSpatialMeasure } from "../text";
 import { useGoozzSpatialTheme } from "../theme";
 import { useSpatialTween } from "../use-motion";
 import type { GoozzSpatialMaterial } from "../material";
@@ -732,61 +732,118 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
  * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
  * clouds and the sheen glass.css gives it.
  */
-/** The board's own buttons: the zoom in and out, and find me, at its right edge, as the 2D controls stand. */
+/**
+ * The HUD's measures, in design px. The 2D controls stand thin on the map (.gz-map__chip, .gz-map__zoom, .gz-map__fab: a
+ * 2 to 2.5px outline over a 2.5 to 3px shadow), so these do: a block as deep as a button's hides the places under it.
+ */
+const HUD = { edge: 10, gap: 5, field: 28, chip: 26, chipPad: 7, key: 30, border: 2, depth: 3 } as const;
+
+/** What the text of a chip or a result is set in: 13px, .gz-map[data-layout="narrow"] .gz-map__chip. */
+const HUD_TEXT = { size: 13, weight: 400, lineHeight: 1.2 } as const;
+
+type HudKeyProps = {
+  id: string;
+  label: string;
+  box: SpatialBox;
+  /** Drawn in place of the label. */
+  icon?: React.ReactNode;
+  /** A toggle that is on or off, not a button. */
+  pressed?: boolean;
+  group?: string;
+  disabled?: boolean;
+  /** One of the keys of a block that is drawn under it. */
+  flat?: boolean;
+  onPress: () => void;
+};
+
+/** One thin piece of the HUD: a filter chip, a found place, a zoom key or find me. */
+function HudKey({ id, label, box, icon, pressed, group, disabled = false, flat = false, onPress }: HudKeyProps) {
+  const frame = useSpatialFrame();
+  const { px, colors, tokens } = useGoozzSpatialTheme();
+  const measure = useSpatialMeasure();
+  const { state, pointerHandlers } = useSpatialControl({ id, label, role: pressed === undefined ? "button" : "toggle", checked: pressed, group, disabled, onPress });
+  if (!frame) return null;
+  const off = pressed === false;
+  const room = { x: HUD.chipPad, y: 0, width: box.width - 2 * HUD.chipPad, height: box.height };
+  return (
+    <group position={frame.place(box, flat ? HUD.depth + 1 : 0)}>
+      <SpatialSurface
+        size={[px(box.width), px(box.height)]}
+        tone={off || (flat && state.phase !== "idle") ? "sunken" : "surface"}
+        state={disabled ? "disabled" : state.phase === "pressed" ? "pressed" : "rest"}
+        finish="plain"
+        relief={flat || off ? "flat" : "raised"}
+        depth={flat || off ? 0 : HUD.depth}
+        band={0}
+        wall={colors.outline}
+        border={flat ? 0 : HUD.border}
+        radius={flat ? tokens.radius.sm : box.height / 2}
+        focus={state.focused}
+        handlers={pointerHandlers}
+        // Half the gap to the next piece, so two neighbours never both take a press.
+        hitPadding={flat ? 0 : HUD.gap / 2}
+      >
+        {icon ? (
+          <SpatialIcon icon={icon} size={16} color={disabled ? colors.textMuted : "auto"} />
+        ) : (
+          <SpatialText variant={HUD_TEXT} tone={off ? "muted" : "auto"} align="center" box={room} scale={fitText(measure(label, HUD_TEXT), room)}>
+            {label}
+          </SpatialText>
+        )}
+      </SpatialSurface>
+    </group>
+  );
+}
+
+/** The zoom keys in their one block and find me under it, down the top-right corner: a place sheet covers the foot of the board, where a narrow 2D map lifts its controls over it. */
 function MapControls({ boardId, box, inset, canIn, canOut, hasPlayer, onIn, onOut, onFind }: { boardId: string; box: { w: number; h: number }; inset: number; canIn: boolean; canOut: boolean; hasPlayer: boolean; onIn: () => void; onOut: () => void; onFind: () => void }) {
-  // Down the top-right corner, inside the water (12px in from its edge): a place sheet stands at the bottom of the board, so the buttons never sit under it.
-  const right = inset + box.w - 12 - 36;
-  const top = inset + 12;
+  const frame = useSpatialFrame();
+  const { px, colors, tokens } = useGoozzSpatialTheme();
+  if (!frame) return null;
+  const side = HUD.key - 2 * HUD.border;
+  const block = { x: inset + box.w - HUD.edge - HUD.key, y: inset + HUD.edge, width: HUD.key, height: 2 * HUD.key - 2 * HUD.border };
+  const key = (row: number): SpatialBox => ({ x: block.x + HUD.border, y: block.y + HUD.border + row * side, width: side, height: side });
   return (
     <>
-      <SpatialButton id={`${boardId}-zoom-in`} label="+" variant="outline" size="sm" disabled={!canIn} onPress={onIn} box={{ x: right, y: top, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-zoom-out`} label="−" variant="outline" size="sm" disabled={!canOut} onPress={onOut} box={{ x: right, y: top + 42, width: 36, height: 36 }} />
-      <SpatialButton id={`${boardId}-find`} label={hasPlayer ? "Find me" : "Show the whole map"} variant="outline" size="sm" onPress={onFind} box={{ x: right, y: top + 84, width: 36, height: 36 }} />
+      <SpatialSurface size={[px(block.width), px(block.height)]} position={frame.place(block)} finish="plain" depth={HUD.depth} band={0} wall={colors.outline} border={HUD.border} radius={tokens.radius.sm + HUD.border} animate={false} />
+      <HudKey id={`${boardId}-zoom-in`} label="Zoom in" icon={<Plus strokeWidth={3} tint={false} />} disabled={!canIn} flat box={key(0)} onPress={onIn} />
+      <HudKey id={`${boardId}-zoom-out`} label="Zoom out" icon={<Minus strokeWidth={3} tint={false} />} disabled={!canOut} flat box={key(1)} onPress={onOut} />
+      <HudKey id={`${boardId}-find`} label={hasPlayer ? "Find me" : "Show the whole map"} icon={<LocateFixed strokeWidth={2.4} tint={false} />} box={{ ...block, y: block.y + block.height + HUD.gap + HUD.depth, height: HUD.key }} onPress={onFind} />
     </>
   );
 }
 
-/** The search field and its results, at the board's top-left corner, as the 2D search stands. */
-function MapSearch({ boardId, box, inset, placeholder, query, results, kinds, top, inputTop, onQuery, onPick }: { boardId: string; box: { w: number; h: number }; inset: number; placeholder: string; query: string; results: readonly MapMarkerLike[]; kinds?: Record<string, { label?: string }>; top: number; inputTop: number; onQuery: (value: string) => void; onPick: (marker: MapMarkerLike) => void }) {
-  const width = Math.min(box.w - 24, 260);
-  const x = inset + 12;
+/** The search field and the places it finds. */
+function MapSearch({ boardId, field, results, placeholder, query, kinds, onQuery, onPick }: { boardId: string; field: SpatialBox; results: readonly { marker: MapMarkerLike; box: SpatialBox }[]; placeholder: string; query: string; kinds?: Record<string, { label?: string }>; onQuery: (value: string) => void; onPick: (marker: MapMarkerLike) => void }) {
   return (
     <>
-      <SpatialInput id={`${boardId}-search`} label="Search places" value={query} onValueChange={onQuery} placeholder={placeholder} box={{ x, y: inset + inputTop, width, height: 34 }} />
+      <SpatialInput id={`${boardId}-search`} label="Search places" value={query} onValueChange={onQuery} placeholder={placeholder} box={field} inset={{ left: 26, right: query ? 26 : undefined }}>
+        <SpatialGlyph glyph="search" size={14} tone="muted" at={{ x: 17, y: field.height / 2 }} />
+      </SpatialInput>
       {query && (
-        <SpatialButton id={`${boardId}-search-clear`} label="Clear" variant="outline" size="sm" onPress={() => onQuery("")} box={{ x: x + width - 58, y: inset + inputTop + 34 + 6, width: 52, height: 28 }} />
+        <SpatialGhostButton id={`${boardId}-search-clear`} label="Clear search" glyph="close" glyphSize={11} tone="muted" onPress={() => onQuery("")} box={{ x: field.x + field.width - 25, y: field.y + field.height / 2 - 11, width: 22, height: 22 }} />
       )}
-      {results.map((marker, i) => (
-        <SpatialButton key={marker.id} id={`${boardId}-result-${marker.id}`} label={[marker.label, marker.kind ? kinds?.[marker.kind]?.label : undefined].filter(Boolean).join(" · ")} variant="outline" size="sm" onPress={() => onPick(marker)} box={{ x, y: inset + top + i * 34, width, height: 28 }} />
+      {results.map(({ marker, box }) => (
+        <HudKey key={marker.id} id={`${boardId}-result-${marker.id}`} label={[marker.label, marker.kind ? kinds?.[marker.kind]?.label : undefined].filter(Boolean).join(" · ")} onPress={() => onPick(marker)} box={box} />
       ))}
     </>
   );
 }
 
 /** The filter chips of the kinds, as a group of pressed toggles: a pressed kind is shown on the board. */
-function MapLegend({ boardId, faceH, inset, metres, kinds, kindIds, hidden, onChange, top }: { boardId: string; faceH: number; inset: number; metres: number; kinds: Record<string, MapKind>; kindIds: readonly string[]; hidden: readonly string[]; onChange: (hidden: string[]) => void; top: number }) {
-  const shownKinds = kindIds.filter((k) => !hidden.includes(k));
-  return (
-    <SpatialToggleGroup
-      id={`${boardId}-legend`}
-      label="Show on map"
-      type="multiple"
-      value={shownKinds}
-      onValueChange={(value) => {
-        const on = Array.isArray(value) ? value : [value];
-        onChange(kindIds.filter((k) => !on.includes(k)));
-      }}
-      // Centred in its own row at the top of the water: `top` is the row's centre in the water's design px, and the
-      // group's position is its centre, measured from the face's centre (y up).
-      position={[-20 * metres, (faceH / 2 - inset - top) * metres, 0]}
-      // Narrower than the zoom buttons' column, so the two rows never meet.
-      scale={0.72}
-    >
-      {kindIds.map((k) => (
-        <SpatialToggleGroupItem key={k} value={k} label={kinds[k].label ?? k} />
-      ))}
-    </SpatialToggleGroup>
-  );
+function MapLegend({ boardId, chips, hidden, onChange }: { boardId: string; chips: readonly { kind: string; label: string; box: SpatialBox }[]; hidden: readonly string[]; onChange: (hidden: string[]) => void }) {
+  const group = useSpatialGroup(`${boardId}-legend`, "Show on map", "group");
+  return chips.map(({ kind, label, box }) => (
+    <HudKey
+      key={kind}
+      id={`${boardId}-kind-${kind}`}
+      label={label}
+      pressed={!hidden.includes(kind)}
+      group={group.id}
+      box={box}
+      onPress={() => onChange(hidden.includes(kind) ? hidden.filter((k) => k !== kind) : [...hidden, kind])}
+    />
+  ));
 }
 
 /** The pointer of a press, as the scene names it (a controller's ray has none of its own: its DOM event does). */
@@ -837,6 +894,7 @@ function SpatialGameMap<T = unknown>({
 }: SpatialGameMapProps<T>) {
   const boardId = id ?? `spatial-game-map-${React.useId()}`;
   const boardAnchor = React.useRef<THREE.Group>(null);
+  const measureHud = useSpatialMeasure();
   React.useImperativeHandle(ref, () => boardAnchor.current as THREE.Group);
   const faceRef = React.useRef<THREE.Group>(null);
   const gl = useThree((state) => state.gl);
@@ -1036,15 +1094,34 @@ function SpatialGameMap<T = unknown>({
     setView(mapZoomAt(v, v.zoom * mapWheelFactor(e.deltaY, e.deltaMode), p.x, p.y, box, mapSize, minZ, maxZ));
   };
 
-  // The map's own controls, in the water's design px: a label that stands under one of them is not drawn.
-  const hudRects: { x: number; y: number; w: number; h: number }[] = [];
-  if (controls) hudRects.push({ x: box.w - 60, y: 12, w: 48, h: 132 });
-  if (showLegend) hudRects.push({ x: 12, y: 12, w: box.w - 72, h: 34 });
-  if (search) {
-    const inputTop = showLegend ? 12 + 40 : 12;
-    hudRects.push({ x: 12, y: inputTop, w: Math.min(box.w - 24, 260), h: 34 });
-    if (results.length) hudRects.push({ x: 12, y: inputTop + 40, w: Math.min(box.w - 24, 260), h: results.length * 34 });
-  }
+  // The HUD down the board's top left, in the face's design px: the search, the chips (on to a new row where one is full), the places found.
+  const hudRight = border + box.w - HUD.edge - HUD.key - HUD.gap;
+  const hudLeft = border + HUD.edge;
+  let hudY = border + HUD.edge;
+  const field = { x: hudLeft, y: hudY, width: hudRight - hudLeft, height: HUD.field };
+  if (search) hudY += HUD.field + HUD.gap;
+  let chipX = hudLeft;
+  const chips = (showLegend ? kindIds : []).map((kind) => {
+    const text = kinds?.[kind]?.label ?? kind;
+    const width = Math.min(field.width, measureHud(text, HUD_TEXT).width + 2 * HUD.chipPad);
+    if (chipX > hudLeft && chipX + width > hudRight) {
+      chipX = hudLeft;
+      hudY += HUD.chip + HUD.gap;
+    }
+    const chip = { kind, label: text, box: { x: chipX, y: hudY, width, height: HUD.chip } };
+    chipX += width + HUD.gap;
+    return chip;
+  });
+  if (chips.length) hudY += HUD.chip + HUD.gap;
+  const found = results.map((marker, i) => ({ marker, box: { x: hudLeft, y: hudY + i * (HUD.chip + HUD.gap), width: field.width, height: HUD.chip } }));
+
+  // What the HUD covers, in the water's design px: a label that stands under one of its pieces is not drawn.
+  const hudRects = [
+    ...(controls ? [{ x: hudRight, y: border, width: border + box.w - hudRight, height: HUD.edge + 3 * HUD.key + HUD.gap }] : []),
+    ...(search ? [field] : []),
+    ...chips.map((chip) => chip.box),
+    ...found.map((place) => place.box),
+  ].map((r) => ({ x: r.x - border, y: r.y - border, w: r.width, h: r.height }));
   const covers = (x: number, y: number, w: number, h: number) => {
     const r = { x: origin.x + x, y: origin.y + y, w, h };
     return hudRects.some((o) => r.x < o.x + o.w && o.x < r.x + r.w && r.y < o.y + o.h && o.y < r.y + r.h);
@@ -1156,30 +1233,15 @@ function SpatialGameMap<T = unknown>({
         </SpatialWindow>
         {/* The HUD stands over the marks: its own step of the face, above every pin, label and bubble. */}
         <SpatialOrderContext.Provider value={hudOrder}>
-        {showLegend && (
-          <MapLegend
-            boardId={boardId}
-            faceH={faceHeight}
-            inset={border}
-            metres={px(1)}
-            kinds={kinds ?? {}}
-            kindIds={kindIds}
-            hidden={hidden}
-            onChange={setHidden}
-            top={12 + 14}
-          />
-        )}
+        {showLegend && <MapLegend boardId={boardId} chips={chips} hidden={hidden} onChange={setHidden} />}
         {search && (
           <MapSearch
             boardId={boardId}
-            box={box}
-            inset={border}
+            field={field}
+            results={found}
             placeholder={typeof search === "string" ? search : "Search places"}
             query={query}
-            results={results}
             kinds={kinds}
-            top={showLegend ? 12 + 40 + 40 : 12 + 40}
-            inputTop={showLegend ? 12 + 40 : 12}
             onQuery={setQuery}
             onPick={chooseSearch}
           />
