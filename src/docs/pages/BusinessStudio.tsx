@@ -1,8 +1,9 @@
 import access from "../../../examples/business/Access.tsx?raw";
-import { useState } from "react";
-import { Button, Inline, Label, Stack } from "@/index";
+import { useId, useState } from "react";
+import { Button, Inline, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Stack, Switch, ToggleGroup, ToggleGroupItem } from "@/index";
 import { BusinessWorkspace, type Settings, type Template } from "../examples/business";
 import source from "../examples/business.tsx?raw";
+import { CodeBlock } from "../site/CodeBlock";
 import { NavIcon } from "../site/nav-icons";
 
 const starters: Record<Template, string> = {
@@ -11,9 +12,25 @@ const starters: Record<Template, string> = {
   Admin: "LayoutDashboard",
   Operations: "InventoryBag",
 };
+const states = ["ready", "loading", "empty", "error"] as const;
+
+function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: readonly T[]; onChange: (value: T) => void }) {
+  const id = useId();
+  return (
+    <div className="business-studio__field">
+      <Label htmlFor={id}>{label}</Label>
+      <Select value={value} onValueChange={(next) => onChange(next as T)}>
+        <SelectTrigger id={id}><SelectValue /></SelectTrigger>
+        <SelectContent>{options.map((o) => <SelectItem key={o} value={o}>{o[0].toUpperCase() + o.slice(1)}</SelectItem>)}</SelectContent>
+      </Select>
+    </div>
+  );
+}
 
 export function BusinessStudio() {
+  const compact = useId();
   const [settings, set] = useState<Settings>({ template: "CRM", palette: "village", compact: true, pageSize: 10 });
+  const [state, setState] = useState<(typeof states)[number]>("ready");
   const [opened, remember] = useState<Template[]>(["CRM"]);
   const code = `"use client";
 import "@goozz-ui/ui/styles.css";
@@ -22,63 +39,57 @@ ${source.replace('from "@/index"', 'from "@goozz-ui/ui"')}
 export default function App() {
   return <BusinessWorkspace settings={${JSON.stringify(settings)}} />;
 }`;
+  const file = (name: string, text: string, label: string, main = false) => (
+    <Button asChild size="sm" variant={main ? "default" : "outline"}>
+      <a download={name} href={"data:text/plain;charset=utf-8," + encodeURIComponent(text)}><NavIcon name="Download" size={15} />{label}</a>
+    </Button>
+  );
   return (
-    <Stack className="business-studio">
+    <Stack className="business-studio" gap={5}>
       <div className="business-studio__bar">
-        <div className="business-studio__bar-head">
-          <p className="business-studio__note">Choose a starter. Each keeps its own sample records until reload. Exports include your configuration and original sample data only.</p>
-          <Inline aria-label="Business templates" gap={2}>
-            {(Object.keys(starters) as Template[]).map((template) => (
-              <Button
-                key={template}
-                size="sm"
-                variant={settings.template === template ? "default" : "outline"}
-                aria-pressed={settings.template === template}
-                onClick={() => {
-                  if (!opened.includes(template)) remember([...opened, template]);
-                  set({ ...settings, template });
-                }}
-              >
-                <NavIcon name={starters[template]} size={15} />
-                {template}
-              </Button>
-            ))}
-          </Inline>
-        </div>
-        <div className="business-studio__controls">
-          <Label className="business-studio__field">
-            <span>Palette</span>
-            <select value={settings.palette} onChange={(e) => set({ ...settings, palette: e.target.value as Settings["palette"] })}>
-              {["village", "river", "lantern"].map((p) => <option key={p}>{p}</option>)}
-            </select>
-          </Label>
-          <Label className="business-studio__field">
-            <span>Page size</span>
-            <select value={settings.pageSize} onChange={(e) => set({ ...settings, pageSize: Number(e.target.value) })}>
-              {[5, 10, 20].map((n) => <option key={n}>{n}</option>)}
-            </select>
-          </Label>
-          <Label className="studio-toggle" data-checked={settings.compact || undefined}>
-            <input type="checkbox" checked={settings.compact} onChange={(e) => set({ ...settings, compact: e.target.checked })} />
-            <span>Compact rows</span>
-          </Label>
+        <ToggleGroup
+          type="single" aria-label="Starter" value={settings.template}
+          onValueChange={(next) => {
+            const template = next as Template;
+            if (!template) return;
+            if (!opened.includes(template)) remember([...opened, template]);
+            set({ ...settings, template });
+          }}
+        >
+          {(Object.keys(starters) as Template[]).map((template) => (
+            <ToggleGroupItem key={template} value={template}><NavIcon name={starters[template]} size={15} />{template}</ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {file("App.tsx", code, "Download App.tsx", true)}
+      </div>
+      <div className="business-studio__controls">
+        <Choice label="Palette" value={settings.palette} options={["village", "meadow", "lotus", "river", "lantern"]} onChange={(palette) => set({ ...settings, palette })} />
+        <Choice label="Page size" value={String(settings.pageSize)} options={["5", "10", "20"]} onChange={(size) => set({ ...settings, pageSize: Number(size) })} />
+        <Choice label="Table state" value={state} options={states} onChange={setState} />
+        <div className="business-studio__switch">
+          <Switch id={compact} checked={settings.compact} onCheckedChange={(on) => set({ ...settings, compact: on })} />
+          <Label htmlFor={compact}>Compact rows</Label>
         </div>
       </div>
 
       {opened.map((template) => (
         <div key={template} hidden={template !== settings.template}>
-          <BusinessWorkspace settings={{ ...settings, template }} />
+          <BusinessWorkspace settings={{ ...settings, template }} status={state} onRetry={() => setState("ready")} />
         </div>
       ))}
 
       <div className="business-studio__export">
-        <Inline gap={2}>
-          <Button asChild size="sm"><a download="App.tsx" href={"data:text/plain;charset=utf-8," + encodeURIComponent(code)}><NavIcon name="Download" size={15} />Export React</a></Button>
-          <Button asChild size="sm" variant="outline"><a download="Access.tsx" href={"data:text/plain;charset=utf-8," + encodeURIComponent(access)}><NavIcon name="Download" size={15} />Sign-in and onboarding</a></Button>
-          <Button asChild size="sm" variant="outline"><a download="business.json" href={"data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(settings, null, 2))}><NavIcon name="Download" size={15} />Export settings</a></Button>
-        </Inline>
-        <p className="business-studio__hint">Install <code className="doc-inline">@goozz-ui/ui</code> in a React TypeScript project and use the downloaded <code className="doc-inline">App.tsx</code> as the entry component. Connect your own storage before using real records.</p>
-        <p className="business-studio__hint"><code className="doc-inline">Access.tsx</code> uses React Hook Form and Zod (<code className="doc-inline">react-hook-form @hookform/resolvers zod</code>). Supply your own submit handler and verify sign-in on the server before showing onboarding.</p>
+        <div>
+          <h3>Run it in your app</h3>
+          <p>Install the package, then use the downloaded <code className="doc-inline">App.tsx</code> as your entry component. It carries the starter, palette and row size chosen above, with the sample records. Connect your own storage before you use real ones.</p>
+          <CodeBlock code="npm install @goozz-ui/ui" />
+        </div>
+        <div>
+          <h3>Add sign-in</h3>
+          <p>A sign-in and onboarding form that checks its fields with React Hook Form and Zod. Bring your own submit handler, and verify the sign-in on your server.</p>
+          <CodeBlock code="npm install react-hook-form @hookform/resolvers zod" />
+          <Inline>{file("Access.tsx", access, "Download Access.tsx")}</Inline>
+        </div>
       </div>
     </Stack>
   );

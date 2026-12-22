@@ -101,6 +101,7 @@ export default function Products({ path }: { path: string }) {
           {business && (
             <div className="home-section__head">
               <h2 className="home-h2">Business Studio</h2>
+              <p className="home-p">Pick a starter, add and change records, then take the code with you. Each starter keeps its records until you reload.</p>
             </div>
           )}
           <div className="home-uses">
@@ -168,7 +169,7 @@ export default function Products({ path }: { path: string }) {
 import "@goozz-ui/ui/styles.css";
 import "@goozz-ui/ui/fonts.css";
 
-<GoozzProvider material="business" data-font="sans" palette="village">
+<GoozzProvider material="business" data-font="sans">
   {/* Your workspace */}
 </GoozzProvider>`}
             />

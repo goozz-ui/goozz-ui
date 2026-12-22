@@ -108,6 +108,7 @@ function DropdownMenuContent({ className, sideOffset = 6, ...props }: React.Comp
           <DropdownMenuPrimitive.Content {...theme}
             data-slot="dropdown-menu-content"
             sideOffset={sideOffset}
+            collisionPadding={8}
             className={cn("gz-menu", className)}
             {...props}
           />

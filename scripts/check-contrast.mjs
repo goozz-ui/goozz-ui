@@ -78,6 +78,26 @@ for (const [name, p] of Object.entries(palettes)) {
   });
   console.log(`\n${name} (economy)\n${rows.join("\n")}`);
 }
+// Business (src/styles/business.css): the shares are read from the stylesheet. A control's rim is 3:1 on a card and on the page;
+// a badge and the outlined destructive button carry ink of their own colour on a tint of it.
+const businessCss = readFileSync(new URL("../src/styles/business.css", import.meta.url), "utf8");
+const share = (re) => { const m = businessCss.match(re); if (!m) throw new Error(`check-contrast: ${re} is not in business.css`); return m[1] / 100; };
+const rim = share(/--gz-business-edge: color-mix\(in srgb, var\(--gz-text\) ([\d.]+)%/);
+const badge = { ink: share(/\.gz-badge \{ --ink: ([\d.]+)%/), tint: share(/\.gz-badge \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
+const soft = { ink: share(/gz-badge--accent\) \{ --ink: ([\d.]+)%/), tint: share(/gz-badge--accent\) \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
+const dangerTint = share(/--face: color-mix\(in srgb, var\(--gz-danger\) ([\d.]+)%/), dangerRim = share(/border-color: color-mix\(in srgb, var\(--gz-danger\) ([\d.]+)%/);
+for (const [name, p] of Object.entries(palettes)) {
+  const c = p.colors;
+  const edge = mix(c.text, c.surface, rim);
+  const checks = [
+    ["control rim on a card (3:1)", edge, c.surface, 3], ["control rim on the page (3:1)", edge, c.page, 3],
+    ["destructive rim on a card (3:1)", mix(c.danger, c.surface, dangerRim), c.surface, 3],
+    ["destructive label on its tint", mix(c.danger, c.text, 0.78), mix(c.danger, c.surface, dangerTint)],
+    ...["primary", "success", "danger", "info", "reward", "secondary", "accent"].map((r) => { const b = ["reward", "secondary", "accent"].includes(r) ? soft : badge; return [`${r} badge`, mix(c[r], c.text, b.ink), mix(c[r], c.surface, b.tint)]; }),
+  ];
+  const rows = checks.map(([label, fg, bg, min = 4.5]) => { const r = ratio(fg, bg); if (r < min) bad++; return `${r < min ? "FAIL" : "ok  "} ${r.toFixed(2).padStart(5)}  ${label}`; });
+  console.log(`\n${name} (business)\n${rows.join("\n")}`);
+}
 // Paper (src/styles/paper.css and the painter in src/paper/). The pencil leaves paper specks, so a pencilled sheet
 // reads lighter than its token: the sheet is checked at its worst speck. CTA labels get the painter's own solve
 // (labelSafe in src/paper/contrast.ts): move the face in 2% steps until the label reaches base.paper cta-contrast.

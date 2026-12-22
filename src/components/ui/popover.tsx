@@ -16,7 +16,7 @@ function PopoverContent({ className, align = "center", sideOffset = 8, children,
   return (
     <PortalTheme>{(theme) => (
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} className={cn("gz-popover", className)} {...props}>
+        <PopoverPrimitive.Content {...theme} data-slot="popover-content" align={align} sideOffset={sideOffset} collisionPadding={8} className={cn("gz-popover", className)} {...props}>
           {children}
           <PopoverPrimitive.Arrow className="gz-popover__arrow" width={16} height={8} />
         </PopoverPrimitive.Content>

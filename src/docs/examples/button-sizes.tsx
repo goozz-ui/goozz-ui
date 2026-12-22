@@ -3,7 +3,7 @@ import { ChevronRight, Plus } from "@goozz-ui/icons";
 
 export default function ButtonSizes() {
   return (
-    <div className="flex flex-wrap items-start justify-center gap-3">
+    <div className="flex flex-wrap items-center justify-center gap-3">
       <Button size="sm">Small</Button>
       <Button>Default</Button>
       <Button size="lg">Large</Button>

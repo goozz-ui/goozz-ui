@@ -824,7 +824,7 @@ const columns: DataTableColumnDef<Plot>[] = [
       { name: "BreadcrumbPage.children", type: "ReactNode", description: "Label the current location." },
     ],
     description: "Where you are, and the way back. Used on detail screens opened from a table.",
-    examples: [{ id: "data-table-demo", title: "In context", description: "Open any row to see the breadcrumb." }],
+    examples: [{ id: "breadcrumb-demo" }, { id: "data-table-demo", title: "In context", description: "Open any row to see the breadcrumb." }],
     usage: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"`,
   },
   {
@@ -1049,9 +1049,9 @@ export const products = [
     cover: "/play/art/pump-station-hero@2x.webp", alt: "Pump Station controls in a 3D scene", demo: "Operate the Pump Station.",
     docs: "/docs/spatial", next: "/docs/installation#spatial", action: "Install Spatial" },
   { icon: "LayoutDashboard", slug: "business", path: "/business", title: "Goozz For Business", focus: "Goozz Sans + Business",
-    description: "Build an operations dashboard with compact controls, aligned numbers and searchable customer records. Goozz Sans keeps labels and figures readable in dense views.",
+    description: "Build the screens a team works in all day: accounts, access, orders and reports. Compact controls, aligned numbers, and an undo for every change.",
     cover: "", alt: "", demo: "Manage customer accounts.",
-    docs: "/docs/materials", next: "/docs/fonts/goozz-sans", action: "Get Goozz Sans" },
+    docs: "/docs/materials", next: "/docs/installation", action: "Install Goozz UI" },
 ];
 
 export const pages: Page[] = [
