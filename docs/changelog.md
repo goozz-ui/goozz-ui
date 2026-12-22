@@ -2,6 +2,14 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.36.1
+
+December 22, 2026
+
+### Fixed
+
+- Safari with Reduce Motion on: a closed Dialog, Sheet, menu or popover always goes away. Now and then it stayed over the page and blocked it.
+
 ## 0.36.0
 
 December 22, 2026

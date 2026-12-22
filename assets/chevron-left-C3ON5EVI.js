@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-CbP4RIB_.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};

@@ -4821,7 +4821,10 @@
   animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important;
   transition-duration: 0ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
 }
+/* No exit at all, not a very short one: Safari can hold a 0.01ms animation at its start, and the closed dialog stays over the page. */
+:is([data-motion="reduced"],[data-motion="reduced"] *)[data-state="closed"] { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
+  [class*="gz-"][data-state="closed"] { animation: none !important; }
   :is([class*="gz-"],.gz-motion-stagger > *,[data-motion-profile] *), [class*="gz-"]::before, [class*="gz-"]::after {
     animation-delay: 0ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0ms !important; transition-delay: 0ms !important;
