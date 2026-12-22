@@ -95,6 +95,8 @@ export function installEmulator(): Promise<void> {
       await detectNative();
       const { installXREmulator } = await import("@goozz-ui/xr-emulator");
       handle = installXREmulator();
+      // Look 15 degrees down: the scenes stand below the 1.6 m eye height, and level they sit behind the session bar.
+      handle.device.quaternion.set(-Math.sin(Math.PI / 24), 0, 0, Math.cos(Math.PI / 24));
       await installDevUI(handle);
       set({ installed: true });
     } catch (e) {
@@ -232,10 +234,13 @@ function EmulatedSessionBar({ mode, onExit, controls }: { mode: XrMode; onExit: 
   }, []);
   if (typeof document === "undefined") return null;
   return createPortal(
+    <>
+    {/* IWER's layer is see-through: without this the page's own text and buttons show between the 3D pieces. */}
+    <div data-slot="xr-emulated-backdrop" aria-hidden className="fixed inset-0 z-[998] bg-[var(--gz-page)]" />
     <div
       data-slot="xr-emulated-bar"
       role="status"
-      className="fixed bottom-3 left-1/2 z-[1000] flex -translate-x-1/2 flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 text-[var(--gz-text)] shadow-md"
+      className="fixed inset-x-3 bottom-3 z-[1000] mx-auto flex w-fit flex-wrap items-center justify-center gap-2 rounded-2xl border-2 border-[var(--gz-outline)] bg-[var(--gz-surface)] px-3 py-2 text-[var(--gz-text)] shadow-md"
     >
       <Badge variant="info" data-slot="xr-emulated-badge">Emulated Quest 3 {label} session</Badge>
       {handle?.device.devui && (
@@ -252,8 +257,9 @@ function EmulatedSessionBar({ mode, onExit, controls }: { mode: XrMode; onExit: 
       <Button size="sm" variant="destructive" autoFocus onClick={() => void exit.current()}>
         Exit {label} session
       </Button>
-      <span className="text-xs text-[var(--gz-text-muted)]">or press Esc</span>
-    </div>,
+      <span className="text-xs text-[var(--gz-text-muted)] max-sm:hidden">or press Esc</span>
+    </div>
+    </>,
     document.body,
   );
 }
