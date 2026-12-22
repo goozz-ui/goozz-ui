@@ -1,8 +1,12 @@
 # Goozz UI changelog
 
-## 0.34.2 · unreleased
+## 0.34.2 · 2026-12-22
 
 A feel pass over the core controls: every one answers a press, and none moves before you touch it.
+
+### New
+
+- Docs: a changelog page with every release since 0.31, linked from the sidebar and the footer.
 
 ### Changed
 
@@ -21,7 +25,7 @@ A feel pass over the core controls: every one answers a press, and none moves be
 - Tabs on a phone: labels without an icon sit in the middle of their tile.
 - Switch: a disabled one that is on keeps its colour inside its dashed edge.
 
-## 0.34.1 · unreleased
+## 0.34.1 · 2026-12-22
 
 A visual pass over Goozz Spatial: rounded corners that stay round, words that stay in their tiles, and an AR stage that sets boards down whole.
 
@@ -52,7 +56,7 @@ A visual pass over Goozz Spatial: rounded corners that stay round, words that st
 - Spatial Accordion: a closed row says `aria-expanded="false"`, as the 2D one does.
 - Skill Tree: the reason a skill cannot be learned has a full danger border instead of a bar on one side.
 
-## 0.34.0 · unreleased
+## 0.34.0 · 2026-12-22
 
 Game Combat, Flow and Economy get real game parts: boss and player plates, ability tiles, team cards, save thumbnails and a season pass track. Every new prop is optional. Goozz Spatial builds with three 0.188 again.
 
@@ -88,7 +92,7 @@ Game Combat, Flow and Economy get real game parts: boss and player plates, abili
 - Skill Tree: the zoom buttons have their own strip on wide screens, and the last row's names are no longer clipped.
 - Daily Reward: today's tile no longer overlaps the next day.
 
-## 0.33.0 · unreleased
+## 0.33.0 · 2026-12-20
 
 Everything is on React 19 now, Alert has a warning colour, and DataTable runs on TanStack Table 9.
 
@@ -101,7 +105,7 @@ Everything is on React 19 now, Alert has a warning colour, and DataTable runs on
 
 - Alert `variant="warning"`, in 2D and Spatial, on the new `--gz-tint-warning` and `--gz-warning` tokens (Spatial roles `tintWarning` and `warning`). The warning ink passes 4.5:1 on its tint in every palette. Toast `warning` is unchanged.
 
-## 0.32.0 · unreleased
+## 0.32.0 · 2026-12-20
 
 The API is cleaned up in one step: names match across 2D and Spatial, old names are removed with no deprecated aliases, and React 18 is no longer supported. Update the calls in the table before upgrading.
 
@@ -186,7 +190,7 @@ The API is cleaned up in one step: names match across 2D and Spatial, old names 
 
 - Alert `variant="warning"` is deferred until the Spatial palette has a warning colour.
 
-## 0.31.0 · unreleased
+## 0.31.0 · 2026-12-20
 
 - Package declarations resolve without a repository alias. The 2D entry supports React 18.2 and 19. Spatial needs React 19, Fiber 9 and XR 6.
 - Studio exports CSS, JSON, TypeScript and React examples. The default material controls typography and elevation until edited.
