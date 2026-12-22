@@ -69,15 +69,16 @@
     }
     /* liquid feel: hover brightens, press swells like a drop instead of sinking */
     /* box-shadow is restated: the plastic hover draws a wall and an outline under the face, which glass has none of */
-    .gz-button:hover:not(:disabled), .gz-button[data-force="hover"] { translate: 0 0; filter: brightness(var(--gz-glass-hover-brightness)) saturate(var(--gz-glass-hover-saturate)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
-    .gz-button:hover:not(:disabled, .gz-button--primary, .gz-button--success, .gz-button--destructive, .gz-button--reward, .gz-button--secondary, .gz-button--ghost) { --face-glass: var(--gz-glass-fill-hover); }
+    .gz-button[data-force="hover"] { translate: 0 0; filter: brightness(var(--gz-glass-hover-brightness)) saturate(var(--gz-glass-hover-saturate)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
+    @media (hover: hover) { .gz-button:hover:not(:disabled) { translate: 0 0; filter: brightness(var(--gz-glass-hover-brightness)) saturate(var(--gz-glass-hover-saturate)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); } }
+    @media (hover: hover) { .gz-button:hover:not(:disabled, .gz-button--primary, .gz-button--success, .gz-button--destructive, .gz-button--reward, .gz-button--secondary, .gz-button--ghost) { --face-glass: var(--gz-glass-fill-hover); } }
     .gz-button:active:not(:disabled), .gz-button[data-force="active"] {
       translate: 0 0;
       scale: var(--gz-glass-press-scale);
       filter: brightness(var(--gz-glass-press-brightness)) saturate(var(--gz-glass-press-saturate));
       box-shadow: var(--gz-glass-rim), 0 12px 28px -8px rgb(0 0 0 / 0.3), 0 2px 5px rgb(0 0 0 / 0.08);
     }
-    .gz-button--ghost:hover:not(:disabled) { background: var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); border-radius: var(--gz-radius-full); }
+    @media (hover: hover) { .gz-button--ghost:hover:not(:disabled) { background: var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); border-radius: var(--gz-radius-full); } }
 
     /* tabs and toggles: the active pill is glass floating in the track */
     .gz-tabs__indicator, .gz-toggle[data-state="on"] {
@@ -133,10 +134,11 @@
       box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06);
     }
     .gz-card { border-radius: calc(var(--gz-radius-lg) + var(--gz-glass-board-radius-extra)); }
-    .gz-card--interactive:hover { translate: 0 -2px; filter: brightness(1.03); box-shadow: var(--gz-glass-rim), 0 22px 40px -16px rgb(0 0 0 / 0.32), 0 3px 8px rgb(0 0 0 / 0.07); }
+    @media (hover: hover) { .gz-card--interactive:hover { translate: 0 -2px; filter: brightness(1.03); box-shadow: var(--gz-glass-rim), 0 22px 40px -16px rgb(0 0 0 / 0.32), 0 3px 8px rgb(0 0 0 / 0.07); } }
     .gz-card--interactive:active { translate: 0 0; scale: 1.015; }
-    .gz-accordion__trigger, .gz-accordion__trigger:hover { background: transparent; }
-    .gz-accordion__trigger:hover { background: var(--gz-glass-fill); }
+    .gz-accordion__trigger { background: transparent; }
+    @media (hover: hover) { .gz-accordion__trigger:hover { background: transparent; } }
+    @media (hover: hover) { .gz-accordion__trigger:hover { background: var(--gz-glass-fill); } }
     .gz-table__header, .gz-table__head { background: transparent; }
     .gz-table__head { border-bottom-color: color-mix(in srgb, var(--gz-outline) 25%, transparent); }
     .gz-table__footer { background: var(--gz-glass-fill); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gz-outline) 20%, transparent); }
@@ -211,14 +213,14 @@
     .gz-badge--outline { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); }
     .gz-avatar { border-color: rgb(255 255 255 / 0.7); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
     .gz-toggle { border-width: 0; background: transparent; box-shadow: none; }
-    .gz-toggle:hover:not([data-state="on"]) { background: var(--gz-glass-fill); }
+    @media (hover: hover) { .gz-toggle:hover:not([data-state="on"]) { background: var(--gz-glass-fill); } }
     .gz-skeleton { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%) 0 0 / 300% 100%, var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); }
     .gz-calendar__nav { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-sheen), var(--gz-glass-fill-hover); box-shadow: var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25); margin-bottom: 0; }
-    .gz-calendar__day:hover:not(:disabled) { border-color: transparent; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill-hover); box-shadow: var(--gz-glass-rim); translate: 0 0; }
+    @media (hover: hover) { .gz-calendar__day:hover:not(:disabled) { border-color: transparent; border-radius: var(--gz-radius-full); background: var(--gz-glass-fill-hover); box-shadow: var(--gz-glass-rim); translate: 0 0; } }
     .gz-calendar__day[data-selected] { border-width: 0; border-radius: var(--gz-radius-full); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-reward) 62%, transparent); box-shadow: var(--gz-glass-rim), 0 4px 10px -3px color-mix(in srgb, var(--gz-reward) 60%, transparent); translate: 0 0; }
     .gz-calendar__day[data-today] { border-color: color-mix(in srgb, var(--gz-outline) 45%, transparent); box-shadow: none; }
     .gz-calendar__cell[data-in-range], .gz-calendar__cell[data-range-start], .gz-calendar__cell[data-range-end] { background: color-mix(in srgb, var(--gz-reward) 22%, transparent); }
-    .gz-breadcrumb__link:hover { background: var(--gz-glass-fill); border-radius: var(--gz-radius-full); }
+    @media (hover: hover) { .gz-breadcrumb__link:hover { background: var(--gz-glass-fill); border-radius: var(--gz-radius-full); } }
     .gz-dt__select-bar { background: color-mix(in srgb, var(--gz-reward) 24%, transparent); }
 
     /* ---------- Game components ---------- */
@@ -457,7 +459,7 @@
       backdrop-filter: var(--gz-glass-control-filter);
       box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
     }
-    .gz-dialogue__choice:hover:not([aria-disabled]) { translate: 0 0; background: var(--gz-glass-sheen), var(--gz-glass-fill-hover); filter: brightness(1.06) saturate(1.1); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
+    @media (hover: hover) { .gz-dialogue__choice:hover:not([aria-disabled]) { translate: 0 0; background: var(--gz-glass-sheen), var(--gz-glass-fill-hover); filter: brightness(1.06) saturate(1.1); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); } }
     .gz-dialogue__choice:active:not([aria-disabled]) { translate: 0 0; scale: 1.02; box-shadow: var(--gz-glass-rim), 0 12px 28px -8px rgb(0 0 0 / 0.3); }
     .gz-dialogue__choice[aria-disabled] { background: color-mix(in srgb, var(--gz-surface-sunken) 55%, transparent); box-shadow: var(--gz-glass-rim); }
     .gz-dialogue__key { border-width: 0; background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-reward) 82%, transparent); box-shadow: var(--gz-glass-rim); }
@@ -523,7 +525,7 @@
       box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
     }
     .gz-cal__day { border-color: color-mix(in srgb, var(--gz-outline) 25%, transparent); background: var(--gz-glass-sheen), var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); -webkit-backdrop-filter: var(--gz-glass-control-filter); backdrop-filter: var(--gz-glass-control-filter); }
-    .gz-cal__day:hover { box-shadow: var(--gz-glass-rim), 0 4px 10px -4px rgb(0 0 0 / 0.3); }
+    @media (hover: hover) { .gz-cal__day:hover { box-shadow: var(--gz-glass-rim), 0 4px 10px -4px rgb(0 0 0 / 0.3); } }
     .gz-cal__day[data-past] { background: color-mix(in srgb, var(--gz-surface-sunken) 35%, transparent); box-shadow: none; }
     .gz-cal__day[data-today] { border-color: color-mix(in srgb, var(--gz-reward) 70%, transparent); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-reward) 40%, color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
     .gz-cal__day[data-selected] { box-shadow: var(--gz-glass-rim), 0 0 0 3px var(--gz-ring); }
@@ -556,7 +558,7 @@
     .gz-rwd[data-layout="stack"] { background: none; box-shadow: none; }
     .gz-quests__bar, .gz-ach__meter, .gz-ach__prog { border-color: color-mix(in srgb, var(--gz-outline) 45%, transparent); background: color-mix(in srgb, var(--gz-surface-sunken) 55%, transparent); box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.14); }
     .gz-quests__check { border-color: color-mix(in srgb, var(--gz-outline) 55%, transparent); }
-    .gz-quests__back:hover { background: var(--gz-glass-fill-hover); }
+    @media (hover: hover) { .gz-quests__back:hover { background: var(--gz-glass-fill-hover); } }
 
     /* ---------- Achievements (v0.7): glass medals on frosted tiles ---------- */
     .gz-ach__badge[data-state="unlocked"] {

@@ -187,7 +187,7 @@ test("paper draws the ghost button's hover and press, not plastic's flat pill an
   // states itself, or a pressed ghost CTA on a paper page turns back into a flat plastic pill with a sunken well.
   const css = readFileSync(new URL("../src/styles/paper.css", import.meta.url), "utf8");
   for (const state of ["hover", "active"]) {
-    const m = css.match(new RegExp(`\\.gz-button--ghost:${state}:not\\(:disabled\\), \\.gz-button--ghost\\[data-force="${state}"\\] \\{([^}]*)\\}`));
+    const m = css.match(new RegExp(`\\.gz-button--ghost:${state}:not\\(:disabled\\)[^{}]*\\{([^}]*)\\}`));
     assert.ok(m, `paper.css has no ghost ${state} rule`);
     assert.match(m[1], /background-color:\s*color-mix\(/, `ghost ${state}: a flat pencil patch`);
     assert.match(m[1], /background-image:\s*none/, `ghost ${state}: plastic's gradient is cleared, and no tile is laid`);

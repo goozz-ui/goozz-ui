@@ -382,6 +382,7 @@ const RULE_OWN = [
   "--lamp",
   "--line",
   "--lift",
+  "--drop",
   "--medal",
   "--rarity",
   "--sk",

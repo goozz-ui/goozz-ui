@@ -84,7 +84,7 @@ test("the numbers are the ones .gz-dt and its rules are drawn with", () => {
   plastic.declares(".gz-dt", "display: grid", "gap: var(--gz-space-3)");
   assert.equal(cssPx(plastic.declaration(".gz-dt", "gap"), theme), tokens.space["3"]);
   // The search: 320px wide at most, its 18px glyph at left 12px, the field 40px with the words 38px in.
-  plastic.declares(".gz-dt__search", "flex: 1 1 220px", "max-width: 320px");
+  plastic.declares(".gz-dt__search", "flex: 1 1 180px", "max-width: 320px");
   plastic.declares(".gz-dt__search svg", "width: 18px", "left: 12px");
   plastic.declares(".gz-dt__search .gz-input", "min-height: 40px", "padding-left: 38px");
   assert.deepEqual([DT.searchWidth, DT.searchGlyph, DT.searchGlyphLeft, DT.searchFieldHeight, DT.searchPadLeft], [320, 18, 12, 40, 38]);

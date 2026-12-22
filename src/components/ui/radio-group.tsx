@@ -18,9 +18,12 @@ type RadioGroupItemProps = React.ComponentProps<typeof RadioGroupPrimitive.Item>
 function RadioGroupItem({ className, pending = false, error = false, sound = true, disabled, onClick, ...props }: RadioGroupItemProps) {
   const sfx = useOptionalGoozzSound();
   const hasError = Boolean(error);
+  // the landing animation is for a hand's move, not for the option that is already chosen when it first shows
+  const [acted, setActed] = React.useState(false);
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
+      data-acted={acted || undefined}
       data-pending={pending || undefined}
       data-error={hasError || undefined}
       aria-busy={pending || undefined}
@@ -28,6 +31,7 @@ function RadioGroupItem({ className, pending = false, error = false, sound = tru
       title={typeof error === "string" ? error : props.title}
       disabled={disabled || pending}
       onClick={(event) => {
+        setActed(true);
         if (sound) sfx?.play("press");
         onClick?.(event);
       }}

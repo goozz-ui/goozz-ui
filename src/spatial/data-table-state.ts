@@ -7,7 +7,7 @@
 /** The lengths of .gz-dt__* in design px, as components.css writes them. */
 export const DT = {
   /** .gz-dt: gap var(--gz-space-3) between the toolbar, the board and the pager. */
-  /** .gz-dt__search: flex 1 1 220px, max-width 320px; svg 18px at left 12px; .gz-input min-height 40px, padding-left 38px. */
+  /** .gz-dt__search: flex 1 1 180px, max-width 320px; svg 18px at left 12px; .gz-input min-height 40px, padding-left 38px. */
   searchWidth: 320,
   searchGlyph: 18,
   searchGlyphLeft: 12,

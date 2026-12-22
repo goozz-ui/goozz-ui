@@ -10,7 +10,7 @@ export default function CalendarDemo() {
     <div className="grid justify-items-center gap-3">
       <Calendar mode="single" selected={day} onSelect={setDay} marked={market} aria-label="Pick a day" />
       <p className="m-0 text-sm text-text-muted" aria-live="polite">
-        {day ? `Picked ${day.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}` : "No day picked"} · dots are market days
+        {day ? `Picked ${day.toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" })}` : "No day picked"} · dots are market days
       </p>
     </div>
   );

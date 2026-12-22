@@ -55,7 +55,7 @@ test("the stroke of a rule's letters is read as it writes it: a width and a colo
     // The kit writes "paint-order: stroke" (.gz-slot__qty) or "stroke fill" (.gz-map): either way the stroke goes under.
     if (!/^0$/.test(written)) assert.match(body, /paint-order:\s*stroke\b/, `${selectors[0]} draws its stroke under its fill`);
   });
-  assert.deepEqual(strokes.map(([selector]) => selector), [".gz-slot__qty", ".gz-map__region-name", ".gz-map__region-name[data-fog]", ".gz-map__label", ".gz-map__marker:hover .gz-map__label[data-hidden]", ".gz-map__scale", ".gz-plate .gz-statbar__value"]);
+  assert.deepEqual(strokes.map(([selector]) => selector), [".gz-slot__qty", ".gz-map__region-name", ".gz-map__region-name[data-fog]", ".gz-map__label", ".gz-map__marker:focus-visible .gz-map__label[data-hidden]", ".gz-map__marker:hover .gz-map__label[data-hidden]", ".gz-map__scale", ".gz-plate .gz-statbar__value"]);
 });
 
 test("the shadows of a rule's letters are read as a box-shadow's are: never inside, never spread", () => {
