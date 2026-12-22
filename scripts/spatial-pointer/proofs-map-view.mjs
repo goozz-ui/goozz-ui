@@ -62,8 +62,8 @@ export const proofs = [
     page: "spatial-game-map",
     async run({ page }) {
       // A view is reported after a change: in, then out, leaves the map at its fill zoom, where the bubble is.
-      await press(page, { label: "+" });
-      await press(page, { label: "−" });
+      await press(page, { label: "Zoom in" });
+      await press(page, { label: "Zoom out" });
       const before = viewOf(await status(page));
       const label = await page.evaluate(() => document.querySelector('[data-spatial-mirror="demo-game-map-cluster-home-lan"]')?.textContent ?? "");
       check(label, "the bubble is not on the mirror");
@@ -118,9 +118,9 @@ export const proofs = [
     name: "map-zoom-in",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "+" });
+      await press(page, { label: "Zoom in" });
       const first = viewOf(await status(page));
-      await press(page, { label: "+" });
+      await press(page, { label: "Zoom in" });
       const second = viewOf(await status(page));
       check(Math.abs(second.zoom / first.zoom - 1.5) < 0.05, `zoom ${first.zoom} then ${second.zoom}: not a step of 1.5`);
       return `zoom ${first.zoom} -> ${second.zoom} (x${(second.zoom / first.zoom).toFixed(2)})`;
@@ -131,9 +131,9 @@ export const proofs = [
     name: "map-zoom-out",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "+" });
+      await press(page, { label: "Zoom in" });
       const zoomedIn = viewOf(await status(page));
-      await press(page, { label: "−" });
+      await press(page, { label: "Zoom out" });
       const zoomedOut = viewOf(await status(page));
       check(zoomedOut.zoom < zoomedIn.zoom, `zoom out did not reduce the zoom: ${zoomedIn.zoom} -> ${zoomedOut.zoom}`);
       check(Math.abs(zoomedIn.zoom / zoomedOut.zoom - 1.5) < 0.05, `zoom out is not a step of 1.5: ${zoomedIn.zoom} -> ${zoomedOut.zoom}`);
@@ -145,8 +145,8 @@ export const proofs = [
     name: "map-locate",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "−" });
-      await press(page, { label: "−" });
+      await press(page, { label: "Zoom out" });
+      await press(page, { label: "Zoom out" });
       await press(page, { label: "Find me" });
       const found = viewOf(await status(page));
       check(Math.abs(found.x - 520) <= 1 && Math.abs(found.y - 300) <= 1, `the centre is ${found.x}, ${found.y}; the player is at 520, 300`);
@@ -161,7 +161,7 @@ export const proofs = [
     name: "map-drag-pan",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "+" });
+      await press(page, { label: "Zoom in" });
       const before = viewOf(await status(page));
       const camera = await page.evaluate(() => window.__camera());
       const at = await waterPoint(page);
@@ -179,7 +179,7 @@ export const proofs = [
     name: "map-drag-pan-control",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "+" });
+      await press(page, { label: "Zoom in" });
       const before = viewOf(await status(page));
       const camera = await page.evaluate(() => window.__camera());
       const rect = await page.evaluate(() => {
@@ -200,8 +200,8 @@ export const proofs = [
     page: "spatial-game-map",
     async run({ page }) {
       // A view is reported after a change: in, then out, leaves the map at its fill zoom, and the status reads it.
-      await press(page, { label: "+" });
-      await press(page, { label: "−" });
+      await press(page, { label: "Zoom in" });
+      await press(page, { label: "Zoom out" });
       const before = viewOf(await status(page));
       const at = await waterPoint(page);
       await page.mouse.move(at.x, at.y);
@@ -218,8 +218,8 @@ export const proofs = [
     name: "map-wheel-zoom-control",
     page: "spatial-game-map",
     async run({ page }) {
-      await press(page, { label: "+" });
-      await press(page, { label: "−" });
+      await press(page, { label: "Zoom in" });
+      await press(page, { label: "Zoom out" });
       const before = viewOf(await status(page));
       const rect = await page.evaluate(() => {
         const r = document.querySelector("canvas").getBoundingClientRect();

@@ -15,6 +15,7 @@ A visual pass over Goozz Spatial: rounded corners that stay round, words that st
 - Spatial Achievements: locked badges are sunken and dimmed, unlocked ones raised.
 - Spatial Skill Tree draws its links as a wall with an inner line, and names stand on a plate.
 - Spatial Day Clock frames its sky.
+- Spatial Game Map: the search, the filter chips and the zoom keys are thin pieces laid out as in 2D, so they stop crowding each other and hiding the places. The keys are named "Zoom in" and "Zoom out" to a screen reader.
 - Component demos stand on one wall and counter, and fill the width of a phone.
 - Docs: the home and kit pages drop the small labels above headings and the row of badges, and a phone shows the actions before the film. Motion Studio uses the kit's own controls, with the result beside them.
 
@@ -26,7 +27,6 @@ A visual pass over Goozz Spatial: rounded corners that stay round, words that st
 - Liquid Glass: a piece's shadow no longer shows through the piece.
 - Spatial Accordion: the last row keeps its lower edge.
 - Spatial Character Info, Order Board, Crafting and Inventory: long words and counts stay inside their tiles.
-- Spatial Game Map: the controls no longer overlap, and "Find me" fits its words.
 - DataTable rows glide to their new order, and `MotionNumber` counts, with the minified `styles.css` too. They read `.22s` as 0.22 ms, so neither was ever seen. A sort clicked mid-glide starts from where the rows are.
 - Spatial Accordion: a closed row says `aria-expanded="false"`, as the 2D one does.
 - Skill Tree: the reason a skill cannot be learned has a full danger border instead of a bar on one side.

@@ -95,7 +95,7 @@ test("the view's controls, search, legend and actions are the board's own, each 
   const board = readFileSync(new URL("../src/spatial/components/spatial-game-map.tsx", import.meta.url), "utf8");
   assert.ok(board.includes("id={`${boardId}-zoom-in`}") && board.includes("id={`${boardId}-zoom-out`}") && board.includes("id={`${boardId}-find`}"), "zoom in, zoom out and find me");
   assert.ok(board.includes("id={`${boardId}-search`}") && board.includes("id={`${boardId}-result-${marker.id}`}"), "the search field and its results");
-  assert.ok(board.includes("id={`${boardId}-legend`}") && board.includes("type=\"multiple\""), "the legend as a group of pressed toggles");
+  assert.ok(board.includes("useSpatialGroup(`${boardId}-legend`, \"Show on map\", \"group\")") && board.includes("pressed={!hidden.includes(kind)}"), "the legend as a group of pressed toggles");
   assert.ok(board.includes("const actionsBox = actions.length ? rows[firstAfterHead] : null;"), "the place's actions in their row under the heading");
   assert.ok(board.includes("if (el?.getAttribute(\"role\") === \"textbox\""), "a key typed into the search field is text, not a zoom");
 });

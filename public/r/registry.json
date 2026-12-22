@@ -3530,13 +3530,12 @@
       "description": "3D game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
       "dependencies": [
         "three",
-        "@react-three/fiber"
+        "@react-three/fiber",
+        "@goozz-ui/icons"
       ],
       "registryDependencies": [
         "goozz-ui/goozz-ui/spatial-core",
-        "goozz-ui/goozz-ui/spatial-button",
         "goozz-ui/goozz-ui/spatial-input",
-        "goozz-ui/goozz-ui/spatial-toggle-group",
         "goozz-ui/goozz-ui/game-map"
       ],
       "files": [
