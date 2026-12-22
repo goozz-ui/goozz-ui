@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 161 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 165 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.39 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.35.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.40 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 165 components (49 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 161 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 165 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -280,6 +280,28 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.35.0
+
+December 22, 2026
+
+Four parts a form was missing, and product pages that show them at work.
+
+#### New
+
+- Field: a label, a hint and an error message wired to their control for the keyboard and for screen readers. Works with Input, Textarea, Select, Combobox and Number Field.
+- Number Field: type, press or hold the buttons, or use the arrow keys. Takes a comma or a point, stays between `min` and `max`, and gives `null` when empty.
+- Combobox: a Select you can type in. It finds "Đà Lạt" from "da lat", groups its options and says when nothing matches.
+- Alert Dialog: asks before a step that cannot be undone. A click outside does not close it, and the focus starts on Cancel.
+
+#### Changed
+
+- Docs: the home, the four product pages and the showcase are laid out again. The demos run at full width, the 3D block shows its real scene before it loads, and the showcase lists each piece with a sample of it.
+
+#### Fixed
+
+- A Select, a menu, a popover or a tooltip inside a Dialog or a Sheet lies over it. The edge of the dialog cut off its first row.
+- Docs: the Play button above a demo has light words on red again.
 
 ### 0.34.2
 
@@ -6296,7 +6318,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 161 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 165 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -6481,6 +6503,163 @@ export { Button, buttonVariants };
 export type { ButtonProps };
 ```
 
+## Field
+
+One form row: a label, a control, a hint and a message. Field gives them ids and wires them together, so a click on the label, a screen reader and the invalid look all find the same control.
+
+Docs: https://www.goozz.io/docs/components/field/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/field`
+
+### Usage
+
+```tsx
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+<Field required>
+  <FieldLabel>Village name</FieldLabel>
+  <FieldControl><Input name="village" /></FieldControl>
+  <FieldDescription>Up to 12 letters.</FieldDescription>
+  <FieldError>{errors.village}</FieldError>
+</Field>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| invalid | `boolean` | – | Marks the control. A FieldError with a message does it by itself. |
+| required | `boolean` | – | Adds the mark to the label and aria-required to the control. Checking stays in your form. |
+| disabled | `boolean` | – | Disables the control in FieldControl. Radix Select takes disabled on its root. |
+| id | `string` | – | Id of the control. A generated one is used when left out. |
+
+FieldError without children draws nothing, so it can stay in the form.
+
+Works with any form library: pass its props to the control, and its message to FieldError.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+export default function FieldDemo() {
+  const [error, setError] = useState("");
+  return (
+    <form
+      noValidate
+      className="grid w-full max-w-sm gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const name = String(new FormData(e.currentTarget).get("village")).trim();
+        setError(!name ? "Give the village a name." : name.length > 12 ? `${name.length} letters is too long. Keep it to 12.` : "");
+      }}
+    >
+      <Field required>
+        <FieldLabel>Village name</FieldLabel>
+        <FieldControl><Input name="village" placeholder="Cloudvale" /></FieldControl>
+        <FieldDescription>Up to 12 letters, on the sign at the gate.</FieldDescription>
+        <FieldError>{error}</FieldError>
+      </Field>
+      <Button type="submit" className="justify-self-start">Save the name</Button>
+    </form>
+  );
+}
+```
+
+### Source (components/ui/field.tsx)
+
+```tsx
+import * as React from "react";
+import { Slot } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { Label } from "./label";
+
+type FieldContextValue = {
+  id: string;
+  invalid?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  /** Ids of the hint and the message on the page, in reading order. */
+  describedBy?: string;
+  describe: (part: "hint" | "error", present: boolean) => void;
+};
+const FieldContext = React.createContext<FieldContextValue | null>(null);
+function useField(part: string) {
+  const field = React.useContext(FieldContext);
+  if (!field) throw new Error(`${part} must be inside <Field>`);
+  return field;
+}
+
+type FieldProps = React.ComponentProps<"div"> & {
+  /** Marks the control as invalid. A FieldError with a message does it by itself. */
+  invalid?: boolean;
+  disabled?: boolean;
+  /** Adds the mark to the label and aria-required to the control. */
+  required?: boolean;
+};
+
+/** A labelled control: its label, hint and message, wired to each other for the keyboard and for screen readers. */
+function Field({ id: idProp, invalid, disabled, required, className, ...props }: FieldProps) {
+  const auto = React.useId();
+  const id = idProp ?? auto;
+  const [parts, setParts] = React.useState({ hint: false, error: false });
+  const describe = React.useCallback((part: "hint" | "error", present: boolean) => setParts((p) => (p[part] === present ? p : { ...p, [part]: present })), []);
+  const isInvalid = invalid ?? parts.error;
+  const describedBy = [parts.hint && `${id}-hint`, parts.error && `${id}-error`].filter(Boolean).join(" ") || undefined;
+  const value = React.useMemo(() => ({ id, invalid: isInvalid, disabled, required, describedBy, describe }), [id, isInvalid, disabled, required, describedBy, describe]);
+  return (
+    <FieldContext.Provider value={value}>
+      <div data-slot="field" data-invalid={isInvalid || undefined} data-disabled={disabled || undefined} className={cn("gz-field", className)} {...props} />
+    </FieldContext.Provider>
+  );
+}
+
+function FieldLabel({ children, ...props }: React.ComponentProps<typeof Label>) {
+  const { id, required } = useField("FieldLabel");
+  return (
+    <Label htmlFor={id} {...props}>
+      {children}
+      {required && <span className="gz-field__required" aria-hidden>*</span>}
+    </Label>
+  );
+}
+
+/** Wraps one control (Input, Textarea, SelectTrigger, NumberField, Combobox) and hands it the field's id and state. */
+function FieldControl(props: { children: React.ReactElement }) {
+  const { id, invalid, disabled, required, describedBy } = useField("FieldControl");
+  return <Slot.Root id={id} aria-invalid={invalid || undefined} aria-required={required || undefined} aria-describedby={describedBy} {...(disabled && { disabled })} {...props} />;
+}
+
+function useDescribe(part: "hint" | "error", present: boolean, describe: FieldContextValue["describe"]) {
+  React.useLayoutEffect(() => {
+    describe(part, present);
+    return () => describe(part, false);
+  }, [part, present, describe]);
+}
+
+function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+  const { id, describe } = useField("FieldDescription");
+  useDescribe("hint", true, describe);
+  return <p data-slot="field-description" className={cn("gz-hint gz-field__hint", className)} {...props} id={`${id}-hint`} />;
+}
+
+/** The message under an invalid control. Without children it draws nothing, so it can stay in the form. */
+function FieldError({ className, children, ...props }: React.ComponentProps<"p">) {
+  const { id, describe } = useField("FieldError");
+  const present = children != null && children !== false && children !== "";
+  useDescribe("error", present, describe);
+  if (!present) return null;
+  return <p role="alert" data-slot="field-error" className={cn("gz-hint gz-hint--error gz-field__error", className)} {...props} id={`${id}-error`}>{children}</p>;
+}
+
+export { Field, FieldControl, FieldDescription, FieldError, FieldLabel };
+export type { FieldProps };
+```
+
 ## Input
 
 A text field carved into the surface: the opposite of a button, it sinks in.
@@ -6529,6 +6708,184 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<
 });
 
 export { Input };
+```
+
+## Number Field
+
+A number in a well between two keys. Press a key for one step or hold it to keep going, type the number, or use the arrows.
+
+Docs: https://www.goozz.io/docs/components/number-field/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/number-field`
+
+### Usage
+
+```tsx
+import { NumberField } from "@/components/ui/number-field"
+
+<NumberField aria-label="Sacks" defaultValue={3} min={0} max={99} onValueChange={(n) => setSacks(n)} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `number \| null` | – | The number, or null while the field is empty. |
+| onValueChange | `(value: number \| null) => void` | – | Called by a step at once, and by typing on Enter or when the field is left. |
+| min / max | `number` | – | The range. A typed number outside it moves to the nearest edge. |
+| step | `number` | – | Size of one step. Default 1. Page Up and Page Down take ten. |
+| labels | `Partial<NumberFieldLabels>` | – | Names of the two buttons, for other languages. |
+
+A comma or a point both work as the decimal mark.
+
+Name it with Field, a Label, or aria-label.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { NumberField } from "@/components/ui/number-field";
+
+export default function NumberFieldDemo() {
+  const [sacks, setSacks] = useState<number | null>(3);
+  return (
+    <div className="w-full max-w-60">
+      <Field>
+        <FieldLabel>Sacks of rice</FieldLabel>
+        <FieldControl><NumberField value={sacks} onValueChange={setSacks} min={0} max={99} /></FieldControl>
+        <FieldDescription>{sacks ? `${sacks * 40} coins at the market.` : "Nothing to sell yet."}</FieldDescription>
+      </Field>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/number-field.tsx)
+
+```tsx
+import * as React from "react";
+import { Minus, Plus } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { clampNumber, readNumber, stepNumber } from "@/lib/number-step";
+import { Button } from "./button";
+import { Input } from "./input";
+
+export type NumberFieldLabels = { decrease: string; increase: string };
+export const DEFAULT_NUMBER_FIELD_LABELS: NumberFieldLabels = { decrease: "Decrease", increase: "Increase" };
+
+type NumberFieldProps = Omit<React.ComponentPropsWithoutRef<"input">, "value" | "defaultValue" | "type" | "min" | "max" | "step"> & {
+  /** The number, or null while the field is empty. */
+  value?: number | null;
+  defaultValue?: number | null;
+  /** Called by a step at once, and by typing on Enter or when the field is left. */
+  onValueChange?: (value: number | null) => void;
+  min?: number;
+  max?: number;
+  /** Size of one step. Default 1. Page Up and Page Down take ten. */
+  step?: number;
+  /** Button names (localisation). */
+  labels?: Partial<NumberFieldLabels>;
+};
+
+/** Repeats `run` while a button is held, until it changes nothing. The click that ends a hold does not step again. */
+function useHold(run: (dir: 1 | -1) => boolean) {
+  const timer = React.useRef(0);
+  const held = React.useRef(false);
+  const latest = React.useRef(run);
+  latest.current = run;
+  const stop = React.useCallback(() => window.clearTimeout(timer.current), []);
+  React.useEffect(() => stop, [stop]);
+  return (dir: 1 | -1) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.button !== 0) return;
+      held.current = false;
+      const again = () => {
+        held.current = latest.current(dir);
+        if (held.current) timer.current = window.setTimeout(again, 80);
+      };
+      timer.current = window.setTimeout(again, 450);
+    },
+    onPointerUp: stop,
+    onPointerLeave: stop,
+    onPointerCancel: stop,
+    onContextMenu: (e: React.MouseEvent) => { if (held.current) e.preventDefault(); },
+    onClick: () => {
+      stop();
+      if (!held.current) latest.current(dir);
+      held.current = false;
+    },
+  });
+}
+
+/** A number with a button on each side. Hold a button to keep going, type a number, or use the arrow keys. */
+const NumberField = React.forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField(
+  { value: valueProp, defaultValue = null, onValueChange, min, max, step = 1, labels, disabled, readOnly, className, onBlur, onKeyDown, onChange, ...props }, ref,
+) {
+  const L = { ...DEFAULT_NUMBER_FIELD_LABELS, ...labels };
+  const [value, setValue] = useControllable<number | null>(valueProp, defaultValue, onValueChange);
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const current = React.useRef(value);
+  current.current = value;
+
+  const commit = (next: number | null) => {
+    setDraft(null);
+    if (next === current.current) return false;
+    current.current = next;
+    setValue(next);
+    return true;
+  };
+  /** The number in the box now: what is being typed when it reads as one, the value otherwise. */
+  const typed = () => {
+    const read = draft === null ? undefined : readNumber(draft);
+    return read === undefined ? current.current : read;
+  };
+  const settle = () => {
+    if (draft === null) return;
+    const next = typed();
+    commit(next === null ? null : clampNumber(next, min, max));
+  };
+  const move = (by: number) => !disabled && !readOnly && commit(stepNumber(typed(), by, min, max));
+  const hold = useHold((dir) => move(dir * step));
+
+  const keys = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || e.nativeEvent.isComposing || readOnly) return;
+    if (e.key === "Enter") return settle(); // the form still submits
+    const by = ({ ArrowUp: step, ArrowDown: -step, PageUp: step * 10, PageDown: -step * 10 } as Record<string, number>)[e.key];
+    if (by === undefined) return;
+    e.preventDefault();
+    move(by);
+  };
+
+  const off = disabled || readOnly;
+  return (
+    <div data-slot="number-field" data-disabled={disabled || undefined} className={cn("gz-number", className)}>
+      <Button type="button" variant="outline" size="icon" tabIndex={-1} aria-label={L.decrease} disabled={off || (value !== null && min !== undefined && value <= min)} {...hold(-1)}><Minus tint={false} /></Button>
+      <Input
+        ref={ref}
+        autoComplete="off"
+        inputMode={Number.isInteger(step) && (min ?? -1) >= 0 ? "numeric" : "decimal"}
+        {...props}
+        role="spinbutton"
+        aria-valuenow={value ?? undefined}
+        aria-valuemin={min}
+        aria-valuemax={max}
+        disabled={disabled}
+        readOnly={readOnly}
+        value={draft ?? (value === null ? "" : String(value))}
+        onChange={(e) => { onChange?.(e); setDraft(e.target.value); }}
+        onKeyDown={keys}
+        onBlur={(e) => { settle(); onBlur?.(e); }}
+      />
+      <Button type="button" variant="outline" size="icon" tabIndex={-1} aria-label={L.increase} disabled={off || (value !== null && max !== undefined && value >= max)} {...hold(1)}><Plus tint={false} /></Button>
+    </div>
+  );
+});
+
+export { NumberField };
+export type { NumberFieldProps };
 ```
 
 ## Textarea
@@ -7923,6 +8280,7 @@ import * as React from "react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "./dialog";
 import { Input } from "./input";
 import { useControllable } from "@/lib/controllable";
+import { fold } from "@/lib/fold";
 
 export type PaletteCommand = {
   id: string;
@@ -7941,12 +8299,6 @@ export type CommandPaletteProps = {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
-const fold = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replaceAll("đ", "d");
 export function CommandPalette({
   commands,
   trigger,
@@ -8810,6 +9162,8 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Dialog
 | modal | `boolean` | – | Keep focus inside the dialog while open. |
 | children | `ReactNode` | – | Pair DialogTrigger with DialogContent and give it a DialogTitle. |
 
+To ask before an act that cannot be undone, use Alert Dialog: it starts on the safe answer and stays open until there is one.
+
 ### Example
 
 ```tsx
@@ -8915,6 +9269,110 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
 }
 
 export { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger };
+```
+
+## Alert Dialog
+
+A question that needs an answer: before a delete, a purchase or anything that cannot be undone. Focus starts on the safe answer, and a click outside does not close it.
+
+Docs: https://www.goozz.io/docs/components/alert-dialog/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/alert-dialog`
+
+### Usage
+
+```tsx
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| open / defaultOpen / onOpenChange | `boolean / boolean / (open: boolean) => void` | – | Control or initialize visibility. |
+| AlertDialogAction | `ButtonProps` | – | The button that does it. Red unless you pass variant. |
+| AlertDialogCancel | `ButtonProps` | – | The way out. It takes the focus when the dialog opens. |
+
+Name the act on its button (Remove coop), never OK or Yes.
+
+Always give it an AlertDialogDescription that says what will happen.
+
+### Example
+
+```tsx
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+
+export default function AlertDialogDemo() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild><Button variant="destructive">Remove coop</Button></AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Remove the chicken coop?</AlertDialogTitle>
+          <AlertDialogDescription>The plot becomes empty again. Your hens move to the pond side; none are lost.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep it</AlertDialogCancel>
+          <AlertDialogAction>Remove coop</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+```
+
+### Source (components/ui/alert-dialog.tsx)
+
+```tsx
+import { PortalTheme } from "./portal-theme";
+import * as React from "react";
+import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { Button, type ButtonProps } from "./button";
+
+function AlertDialog(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
+  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
+}
+function AlertDialogTrigger(props: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
+  return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
+}
+/** Focus starts on the cancel button, and a click outside does not close it: the question needs an answer. */
+function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  return (
+    <PortalTheme>{(theme) => (
+      <AlertDialogPrimitive.Portal>
+        <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay" className="gz-overlay" />
+        <AlertDialogPrimitive.Content {...theme} data-slot="alert-dialog-content" className={cn("gz-dialog", className)} {...props} />
+      </AlertDialogPrimitive.Portal>
+    )}</PortalTheme>
+  );
+}
+function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="alert-dialog-header" className={cn("grid gap-2", className)} {...props} />;
+}
+function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="alert-dialog-footer" className={cn("flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)} {...props} />;
+}
+function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
+  return <AlertDialogPrimitive.Title data-slot="alert-dialog-title" className={cn("gz-dialog__title", className)} {...props} />;
+}
+function AlertDialogDescription({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
+  return <AlertDialogPrimitive.Description data-slot="alert-dialog-description" className={cn("gz-dialog__description", className)} {...props} />;
+}
+/** Does it. Name the act ("Remove coop"), never "OK". Red by default: pass `variant` for an act that destroys nothing. */
+function AlertDialogAction({ variant = "destructive", ...props }: ButtonProps) {
+  return <AlertDialogPrimitive.Action asChild><Button variant={variant} {...props} /></AlertDialogPrimitive.Action>;
+}
+function AlertDialogCancel({ variant = "secondary", ...props }: ButtonProps) {
+  return <AlertDialogPrimitive.Cancel asChild><Button variant={variant} {...props} /></AlertDialogPrimitive.Cancel>;
+}
+
+export {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+};
 ```
 
 ## Toast
@@ -10485,6 +10943,257 @@ function SelectSeparator({ className, ...props }: React.ComponentProps<typeof Se
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue };
 ```
 
+## Combobox
+
+A select you can type in, for lists too long to scan. Accents do not matter: jalapeno finds Jalapeño.
+
+Docs: https://www.goozz.io/docs/components/combobox/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/combobox`
+
+### Usage
+
+```tsx
+import { Combobox } from "@/components/ui/combobox"
+
+<Combobox
+  aria-label="Crop"
+  placeholder="Type a crop"
+  options={[{ value: "rice", label: "Rice", keywords: ["paddy"] }, { value: "corn", label: "Corn" }]}
+  onValueChange={(value) => setCrop(value)}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| options | `ComboboxOption[]` | – | Each has a unique value and a label, with optional keywords, group and disabled. |
+| value / defaultValue | `string \| null` | – | The value of the chosen option. |
+| onValueChange | `(value: string \| null) => void` | – | Receives the chosen value, or null when the text is cleared. |
+| name | `string` | – | Sends the chosen value, not the text, with a form. |
+| labels | `Partial<ComboboxLabels>` | – | The name of the chevron button and the text shown when nothing matches. |
+
+Text that matches no option is not kept: leaving the field brings the last choice back.
+
+For up to about ten options, Select is quicker.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "@/components/ui/field";
+
+const crops: ComboboxOption[] = [
+  { value: "rice", label: "Rice", group: "Fields", keywords: ["paddy"] },
+  { value: "corn", label: "Corn", group: "Fields", keywords: ["maize"] },
+  { value: "sweet-potato", label: "Sweet potato", group: "Fields" },
+  { value: "peanut", label: "Peanut", group: "Fields" },
+  { value: "luffa", label: "Luffa gourd", group: "Garden" },
+  { value: "spinach", label: "Water spinach", group: "Garden", keywords: ["rau muống"] },
+  { value: "jalapeno", label: "Jalapeño", group: "Garden", keywords: ["pepper"] },
+  { value: "pumpkin", label: "Pumpkin (level 9)", group: "Garden", disabled: true },
+];
+
+export default function ComboboxDemo() {
+  const [crop, setCrop] = useState<string | null>(null);
+  return (
+    <div className="w-full max-w-xs">
+      <Field>
+        <FieldLabel>Crop to plant</FieldLabel>
+        <FieldControl><Combobox options={crops} value={crop} onValueChange={setCrop} placeholder="Type a crop" /></FieldControl>
+        <FieldDescription>Try “maize”, or “jalapeno” without its accent.</FieldDescription>
+      </Field>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/combobox.tsx)
+
+```tsx
+import { PortalTheme } from "./portal-theme";
+import * as React from "react";
+import { Popover as PopoverPrimitive } from "radix-ui";
+import { Check, ChevronRight } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { fold } from "@/lib/fold";
+import { Input } from "./input";
+
+export type ComboboxOption = {
+  value: string;
+  label: string;
+  /** Other words that find it. */
+  keywords?: readonly string[];
+  /** Options with the same group sit under its name. Keep them next to each other. */
+  group?: string;
+  disabled?: boolean;
+};
+
+export type ComboboxLabels = { toggle: string; empty: string };
+export const DEFAULT_COMBOBOX_LABELS: ComboboxLabels = { toggle: "Show options", empty: "No matches" };
+
+type ComboboxProps = Omit<React.ComponentPropsWithoutRef<"input">, "value" | "defaultValue" | "type" | "onChange"> & {
+  options: readonly ComboboxOption[];
+  /** The value of the chosen option, or null. */
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<ComboboxLabels>;
+};
+
+/** The options whose label or keywords hold every typed word. */
+function search(options: readonly ComboboxOption[], query: string) {
+  const words = fold(query.trim()).split(/\s+/);
+  return options.filter((o) => {
+    const text = fold([o.label, ...(o.keywords ?? [])].join(" "));
+    return words.every((w) => text.includes(w));
+  });
+}
+
+/** A select you can type in. The text finds an option with or without its accents; only an option can be chosen. */
+const Combobox = React.forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
+  { options, value: valueProp, defaultValue = null, onValueChange, labels, name, disabled, className, onBlur, onKeyDown, onClick, ...props }, ref,
+) {
+  const L = { ...DEFAULT_COMBOBOX_LABELS, ...labels };
+  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange);
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState<string | null>(null);
+  const [cursor, setCursor] = React.useState(-1);
+  const anchor = React.useRef<HTMLDivElement>(null);
+  const list = React.useId();
+
+  const chosen = options.find((o) => o.value === value);
+  const matches = query === null ? options : search(options, query);
+  const active = open && matches[cursor] && !matches[cursor].disabled ? cursor : -1;
+
+  /** The next option that can be chosen from `from`, going round. */
+  const next = (from: number, dir: 1 | -1, among = matches) => {
+    for (let k = 1; k <= among.length; k++) {
+      const i = (from + dir * k + among.length * k) % among.length;
+      if (!among[i].disabled) return i;
+    }
+    return -1;
+  };
+  const show = () => {
+    if (disabled || props.readOnly || open) return;
+    const at = options.findIndex((o) => o.value === value && !o.disabled);
+    setQuery(null);
+    setCursor(at >= 0 ? at : next(-1, 1, options));
+    setOpen(true);
+  };
+  const close = () => { setOpen(false); setQuery(null); };
+  const choose = (option: ComboboxOption) => {
+    if (option.disabled) return;
+    close();
+    if (option.value !== value) setValue(option.value);
+  };
+
+  React.useEffect(() => {
+    if (active >= 0) document.getElementById(`${list}-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active, list]);
+
+  const type = (text: string) => {
+    setQuery(text);
+    setOpen(true);
+    setCursor(search(options, text).findIndex((o) => !o.disabled));
+  };
+  const keys = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || e.nativeEvent.isComposing) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return show();
+      setCursor(next(active, e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter" && open) {
+      e.preventDefault(); // choosing an option does not send the form
+      if (active >= 0) choose(matches[active]);
+    }
+  };
+
+  return (
+    <PopoverPrimitive.Root open={open} onOpenChange={(o) => { if (!o) close(); }}>
+      <PopoverPrimitive.Anchor asChild>
+        <div ref={anchor} data-slot="combobox" data-state={open ? "open" : "closed"} className={cn("gz-combobox", className)}>
+          <Input
+            ref={ref}
+            autoComplete="off"
+            spellCheck={false}
+            {...props}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={open}
+            aria-controls={open ? list : undefined}
+            aria-activedescendant={active >= 0 ? `${list}-${active}` : undefined}
+            disabled={disabled}
+            value={query ?? chosen?.label ?? ""}
+            onChange={(e) => type(e.target.value)}
+            onClick={(e) => { onClick?.(e); if (!open) e.currentTarget.select(); show(); }}
+            onKeyDown={keys}
+            onBlur={(e) => {
+              if (query !== null && query.trim() === "" && value !== null) setValue(null); // emptied by hand: nothing is chosen
+              close();
+              onBlur?.(e);
+            }}
+          />
+          <button
+            type="button" tabIndex={-1} className="gz-combobox__toggle" aria-label={L.toggle} aria-expanded={open} disabled={disabled || props.readOnly}
+            onMouseDown={(e) => e.preventDefault()} // the text field keeps the focus
+            onClick={(e) => { (e.currentTarget.previousElementSibling as HTMLInputElement).focus(); if (open) close(); else show(); }}
+          >
+            <ChevronRight tint={false} strokeWidth={3.2} />
+          </button>
+          {name && <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />}
+        </div>
+      </PopoverPrimitive.Anchor>
+      <PortalTheme>{(theme) => (
+        <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Content
+            {...theme}
+            role="presentation"
+            data-slot="combobox-content"
+            align="start"
+            sideOffset={6}
+            className="gz-menu gz-menu--combobox"
+            onOpenAutoFocus={(e) => e.preventDefault()}
+            onCloseAutoFocus={(e) => e.preventDefault()}
+            onInteractOutside={(e) => { if (anchor.current?.contains(e.target as Node)) e.preventDefault(); }}
+            onMouseDown={(e) => e.preventDefault()}
+            onWheel={(e) => e.stopPropagation()} // a dialog around it locks the wheel outside itself
+            onTouchMove={(e) => e.stopPropagation()}
+          >
+            <div role="listbox" id={list} aria-label={props["aria-label"] ?? L.toggle}>
+              {matches.map((o, i) => (
+                <React.Fragment key={o.value}>
+                  {o.group && o.group !== matches[i - 1]?.group && <div role="presentation" className="gz-menu__label">{o.group}</div>}
+                  <div
+                    id={`${list}-${i}`} role="option" className="gz-menu__item"
+                    aria-selected={o.value === value} aria-disabled={o.disabled || undefined}
+                    data-highlighted={i === active ? "" : undefined} data-disabled={o.disabled ? "" : undefined}
+                    onPointerMove={() => { if (!o.disabled && i !== cursor) setCursor(i); }}
+                    onClick={() => choose(o)}
+                  >
+                    {o.value === value && <span className="gz-menu__indicator"><Check tint={false} strokeWidth={3.2} /></span>}
+                    {o.label}
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
+            {!matches.length && <div role="status" className="gz-menu__empty">{L.empty}</div>}
+          </PopoverPrimitive.Content>
+        </PopoverPrimitive.Portal>
+      )}</PortalTheme>
+    </PopoverPrimitive.Root>
+  );
+});
+
+export { Combobox };
+export type { ComboboxProps };
+```
+
 ## Dropdown Menu
 
 Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items, and an optional full-text search.
@@ -10555,6 +11264,7 @@ import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { fold } from "@/lib/fold";
 import { CheckGlyph, SearchGlyph } from "./glyphs";
 
 /* ---------- Full-text search ----------
@@ -10562,8 +11272,6 @@ import { CheckGlyph, SearchGlyph } from "./glyphs";
    `keywords`) does not contain every typed word are left out; matching ignores
    case and accents (for example "Café" matches "cafe"). Labels and
    separators hide while a query is typed. */
-
-const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
 
 function textOf(node: React.ReactNode): string {
   if (node == null || typeof node === "boolean") return "";

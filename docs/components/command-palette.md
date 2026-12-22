@@ -60,6 +60,7 @@ import * as React from "react";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "./dialog";
 import { Input } from "./input";
 import { useControllable } from "@/lib/controllable";
+import { fold } from "@/lib/fold";
 
 export type PaletteCommand = {
   id: string;
@@ -78,12 +79,6 @@ export type CommandPaletteProps = {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
-const fold = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replaceAll("đ", "d");
 export function CommandPalette({
   commands,
   trigger,

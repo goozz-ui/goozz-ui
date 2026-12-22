@@ -68,6 +68,7 @@ import { PortalTheme } from "./portal-theme";
 import * as React from "react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
+import { fold } from "@/lib/fold";
 import { CheckGlyph, SearchGlyph } from "./glyphs";
 
 /* ---------- Full-text search ----------
@@ -75,8 +76,6 @@ import { CheckGlyph, SearchGlyph } from "./glyphs";
    `keywords`) does not contain every typed word are left out; matching ignores
    case and accents (for example "Café" matches "cafe"). Labels and
    separators hide while a query is typed. */
-
-const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
 
 function textOf(node: React.ReactNode): string {
   if (node == null || typeof node === "boolean") return "";

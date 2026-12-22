@@ -24,6 +24,8 @@ Install `@goozz-ui/ui` in a React TypeScript project and use the downloaded `App
 
 Load the styles and fonts once. Apply this preset to one workspace to keep the rest of your app unchanged.
 
+[Dashboard](https://www.goozz.io/docs/components/dashboard/)[Data table](https://www.goozz.io/docs/components/data-table/)[App shell](https://www.goozz.io/docs/components/app-shell/)
+
 Workspace.tsx:
 
 ```tsx
@@ -35,8 +37,6 @@ import "@goozz-ui/ui/fonts.css";
   {/* Your workspace */}
 </GoozzProvider>
 ```
-
-[Dashboard](https://www.goozz.io/docs/components/dashboard/)[Data table](https://www.goozz.io/docs/components/data-table/)[App shell](https://www.goozz.io/docs/components/app-shell/)
 
 ## Ready to build with Goozz For Business?
 

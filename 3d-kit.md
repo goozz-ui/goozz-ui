@@ -4,19 +4,31 @@ Build an interactive panel in Spatial Studio. Try it with a mouse, VR controller
 
 [Try 3D Kit](https://www.goozz.io/3d-kit/#try)[Read the docs](https://www.goozz.io/docs/spatial/)
 
-### Turn a 3D surface into a working panel.
+![A small island with a house and trees, rendered in 3D by Goozz Spatial](https://www.goozz.io/media/spatial-island.webp)
 
-Buttons, gauges, labels and panels as real meshes on React Three Fiber, from `@goozz-ui/ui/spatial`. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.
+### Working panels in 3D, in a headset or on a table.
 
-[Open the Pump Station](https://www.goozz.io/demos/pump-station/)
+Buttons, gauges, labels and panels as real meshes on React Three Fiber, from `@goozz-ui/ui/spatial`. They drop into your three.js r159+ scene, and 2D apps never download three.js.
 
-[Goozz Spatial docs](https://www.goozz.io/docs/spatial/)[Install Spatial](https://www.goozz.io/docs/installation/#spatial)
+[Read the Spatial docs](https://www.goozz.io/docs/spatial/)
 
-### The same controls, in a headset or on a table.
+![A pump in 3D with a gauge, buttons and a detail panel mounted on it, all from Goozz Spatial](https://www.goozz.io/media/spatial-stage.webp)
 
-One input model drives Desktop 3D, VR controller rays and AR placement, with keyboard and screen reader mirrors. This panel asks your browser what it can do.
-
-[Try VR and AR modes](https://www.goozz.io/demos/pump-station/)
+- **Desktop 3D**
+   
+   Mouse, touch and keyboard, orbiting the scene.
+   
+   Always
+- **VR**
+   
+   Point at a control with the controller ray.
+   
+   Checking…
+- **AR**
+   
+   Tap the tabletop to place the controls.
+   
+   Checking…
 
 ## Spatial Studio
 

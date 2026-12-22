@@ -4,6 +4,8 @@ Build an app from a single button to a complete workspace. Give forms, tables an
 
 [Try Core UI](https://www.goozz.io/core-ui/#try)[Read the docs](https://www.goozz.io/docs/installation/)
 
+- Project name: Template: Seats: Region: Weekly summary
+
 ### Dashboards and tools people enjoy using.
 
 Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and Radix: keyboard, screen readers and every palette included.
@@ -20,22 +22,16 @@ The same components, switched live. Pick a material, then a palette (5 of them, 
 
 ## 160 cozy line icons, tinted in your palette.
 
-Original icons drawn on Lucide's grid with lucide-react names and props, so moving over is one import line. A soft tint sits under the line by default, in four colour roles that follow your palette or take your own colours. Small details drop out below 20 px, and Goozz Spatial paints the same paths in 3D.
-
-- Lucide-compatible names and props
-- Tint on by default, or `tint={false}`
-- 4 roles: `--gz-icon-primary`, secondary, accent, soft
-- Details from 20 px (`minSize`)
-- 3D-ready in Goozz Spatial
-
-[Browse the icons](https://www.goozz.io/docs/icons/)
+Drawn on Lucide's grid with lucide-react names and props, so moving over is one import line. The soft tint follows your palette, takes your own colours, or turns off.
 
 ```bash
 npm install @goozz-ui/icons
 
-- import { House, Heart } from "lucide-react";
-+ import { House, Heart } from "@goozz-ui/icons";
+- import { House } from "lucide-react";
++ import { House } from "@goozz-ui/icons";
 ```
+
+[Browse the icons](https://www.goozz.io/docs/icons/)
 
 ## Ready to build with Core UI?
 

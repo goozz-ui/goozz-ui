@@ -1,0 +1,1 @@
+import{t as e}from"./badge-DBKDC-QL.js";import{n as t}from"./art-BIyInjZI.js";import{$t as n}from"./index-CRx5HE1p.js";var r=n();function i(){return r.jsxs(e,{bounce:!0,variant:`outline`,children:[r.jsx(t,{}),` +120`]})}export{i as default};

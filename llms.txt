@@ -1,12 +1,12 @@
 # Goozz UI
 
-> Goozz UI is an open-source (MIT) React UI kit: 161 tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, 160 matching icons, 5 palettes and 4 materials. Install with npm, the shadcn GitHub Registry or plain CSS.
+> Goozz UI is an open-source (MIT) React UI kit: 165 tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, 160 matching icons, 5 palettes and 4 materials. Install with npm, the shadcn GitHub Registry or plain CSS.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.34.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.39 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 161 components (45 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.35.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.40 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 165 components (49 core UI and simulation, 38 Game Kit, 78 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -332,7 +332,9 @@ https://www.goozz.io/play/ is a game-store style showcase of the finished games,
 ### Forms
 
 - [Button](https://www.goozz.io/docs/components/button.md): A chunky pressable block. It lifts on hover and sinks into its own wall when pressed. Exports: `Button`.
+- [Field](https://www.goozz.io/docs/components/field.md): One form row: a label, a control, a hint and a message. Field gives them ids and wires them together, so a click on the label, a screen reader and the invalid look all find the same control. Exports: `Field`, `FieldControl`, `FieldDescription`, `FieldError`, `FieldLabel`.
 - [Input](https://www.goozz.io/docs/components/input.md): A text field carved into the surface: the opposite of a button, it sinks in. Exports: `Input`.
+- [Number Field](https://www.goozz.io/docs/components/number-field.md): A number in a well between two keys. Press a key for one step or hold it to keep going, type the number, or use the arrows. Exports: `NumberField`, `DEFAULT_NUMBER_FIELD_LABELS`.
 - [Textarea](https://www.goozz.io/docs/components/textarea.md): Multi-line version of Input with the same sunken well. Exports: `Textarea`.
 - [Label](https://www.goozz.io/docs/components/label.md): Accessible label that also lays out an inline control and its text. Exports: `Label`.
 - [Checkbox](https://www.goozz.io/docs/components/checkbox.md): Ticks with a little jelly wobble and a stamped check mark. Exports: `Checkbox`.
@@ -340,6 +342,7 @@ https://www.goozz.io/play/ is a game-store style showcase of the finished games,
 - [Switch](https://www.goozz.io/docs/components/switch.md): A marble that rolls along a sunken groove and squashes as it lands. Exports: `Switch`.
 - [Slider](https://www.goozz.io/docs/components/slider.md): Groove and marble thumbs. Supports one value or a range. Exports: `Slider`.
 - [Select](https://www.goozz.io/docs/components/select.md): A raised trigger that presses in while open, and a floating board of options. The highlighted option lifts. Exports: `Select`, `SelectContent`, `SelectGroup`, `SelectItem`, `SelectLabel`, `SelectSeparator`, `SelectTrigger`, `SelectValue`.
+- [Combobox](https://www.goozz.io/docs/components/combobox.md): A select you can type in, for lists too long to scan. Accents do not matter: jalapeno finds Jalapeño. Exports: `Combobox`, `DEFAULT_COMBOBOX_LABELS`. Types: `ComboboxOption`.
 - [Toggle Group](https://www.goozz.io/docs/components/toggle-group.md): A tray of keys: pressed keys stay pressed. Single or multiple choice, plus a standalone Toggle. Exports: `Toggle`, `ToggleGroup`, `ToggleGroupItem`.
 - [Calendar](https://www.goozz.io/docs/components/calendar.md): A board of date tiles. Pick one day or a range; marked days get a dot. Full keyboard support and no date library. Exports: `Calendar`. Types: `DateRange`.
 
@@ -367,6 +370,7 @@ https://www.goozz.io/play/ is a game-store style showcase of the finished games,
 ### Overlays
 
 - [Dialog](https://www.goozz.io/docs/components/dialog.md): A framed board that bounces in over a warm dimmed backdrop, and drops away on close. Exports: `Dialog`, `DialogClose`, `DialogContent`, `DialogDescription`, `DialogFooter`, `DialogHeader`, `DialogOverlay`, `DialogPortal`, `DialogTitle`, `DialogTrigger`.
+- [Alert Dialog](https://www.goozz.io/docs/components/alert-dialog.md): A question that needs an answer: before a delete, a purchase or anything that cannot be undone. Focus starts on the safe answer, and a click outside does not close it. Exports: `AlertDialog`, `AlertDialogAction`, `AlertDialogCancel`, `AlertDialogContent`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogHeader`, `AlertDialogTitle`, `AlertDialogTrigger`.
 - [Sheet](https://www.goozz.io/docs/components/sheet.md): A framed board that slides in from an edge with a springy settle. Use it for create and edit forms; the bottom sheet suits phones. Exports: `Sheet`, `SheetTrigger`, `SheetClose`, `SheetContent`, `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`.
 - [Popover](https://www.goozz.io/docs/components/popover.md): A small board that pops out of its trigger. Exports: `Popover`, `PopoverTrigger`, `PopoverContent`, `PopoverAnchor`.
 - [Dropdown Menu](https://www.goozz.io/docs/components/dropdown-menu.md): Actions and options on a floating board: items, labels, separators, shortcuts, checkbox and radio items, and an optional full-text search. Exports: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSearch`.

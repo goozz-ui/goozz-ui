@@ -2,6 +2,28 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.35.0
+
+December 22, 2026
+
+Four parts a form was missing, and product pages that show them at work.
+
+### New
+
+- Field: a label, a hint and an error message wired to their control for the keyboard and for screen readers. Works with Input, Textarea, Select, Combobox and Number Field.
+- Number Field: type, press or hold the buttons, or use the arrow keys. Takes a comma or a point, stays between `min` and `max`, and gives `null` when empty.
+- Combobox: a Select you can type in. It finds "Đà Lạt" from "da lat", groups its options and says when nothing matches.
+- Alert Dialog: asks before a step that cannot be undone. A click outside does not close it, and the focus starts on Cancel.
+
+### Changed
+
+- Docs: the home, the four product pages and the showcase are laid out again. The demos run at full width, the 3D block shows its real scene before it loads, and the showcase lists each piece with a sample of it.
+
+### Fixed
+
+- A Select, a menu, a popover or a tooltip inside a Dialog or a Sheet lies over it. The edge of the dialog cut off its first row.
+- Docs: the Play button above a demo has light words on red again.
+
 ## 0.34.2
 
 December 22, 2026

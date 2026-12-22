@@ -10,7 +10,7 @@ Give players a backpack, a map and a reason to come back. Connect quests, reward
 
 [Build game UI](https://www.goozz.io/docs/game-ui/)
 
-[Inventory](https://www.goozz.io/docs/components/inventory/)[Shop](https://www.goozz.io/docs/components/shop/)[Skill tree](https://www.goozz.io/docs/components/skill-tree/)[World map](https://www.goozz.io/docs/components/game-map/)[Quest log](https://www.goozz.io/docs/components/quest-log/)[Crafting](https://www.goozz.io/docs/components/crafting/)[Play Tiny Farm](https://www.goozz.io/play/tiny-farm/)[All games on goozz.io/play →](https://www.goozz.io/play/)
+[Inventory](https://www.goozz.io/docs/components/inventory/)[Shop](https://www.goozz.io/docs/components/shop/)[Skill tree](https://www.goozz.io/docs/components/skill-tree/)[World map](https://www.goozz.io/docs/components/game-map/)[Quest log](https://www.goozz.io/docs/components/quest-log/)[Crafting](https://www.goozz.io/docs/components/crafting/)[Play Tiny Farm](https://www.goozz.io/play/tiny-farm/)[All games on goozz.io/play](https://www.goozz.io/play/)
 
 ![A snug village yard with a tiled cottage, trees and a green field](https://www.goozz.io/art/plastic/village-scene.webp)
 

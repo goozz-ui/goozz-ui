@@ -26,7 +26,9 @@
   <url><loc>https://www.goozz.io/business/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.goozz.io/showcase/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.goozz.io/docs/components/button/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/field/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/input/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/number-field/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/textarea/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/label/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/checkbox/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -45,12 +47,14 @@
   <url><loc>https://www.goozz.io/docs/components/avatar/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/tooltip/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/dialog/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/alert-dialog/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/toast/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/table/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/data-table/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/sheet/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/calendar/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/select/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.goozz.io/docs/components/combobox/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/dropdown-menu/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/popover/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.goozz.io/docs/components/accordion/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>

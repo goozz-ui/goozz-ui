@@ -21,6 +21,8 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Dialog
 | modal | `boolean` | – | Keep focus inside the dialog while open. |
 | children | `ReactNode` | – | Pair DialogTrigger with DialogContent and give it a DialogTitle. |
 
+To ask before an act that cannot be undone, use Alert Dialog: it starts on the safe answer and stays open until there is one.
+
 ### Example
 
 ```tsx
