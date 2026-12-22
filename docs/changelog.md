@@ -2,6 +2,15 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.38.1
+
+December 22, 2026
+
+### Fixed
+
+- Spatial Gauge: the number and its caption stay readable at every size. In 0.38.0 the number shrank to a third of its size on the default dial.
+- Spatial Gauge: text is centred on the dial and on its marks, and the number keeps one size while the needle moves.
+
 ## 0.38.0
 
 December 22, 2026

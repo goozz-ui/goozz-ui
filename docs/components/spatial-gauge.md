@@ -118,13 +118,11 @@ import type { GaugeZone } from "@/components/ui/gauge";
 import { useOptionalSpatialContext } from "../input";
 import { colorWithAlpha, spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { createPointerShape, extrudeShape } from "../shapes";
-import { fitDialMarks, fitDialRows, type LayoutBox } from "../layout";
+import { fitDialMarks, fitDialReadout } from "../layout";
 import {
   SPATIAL_PLANE_GAP,
   SpatialOrderContext,
   SpatialSurface,
-  SpatialSurfaceFrameContext,
-  offsetFrame,
   useSpatialFrame,
 } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
@@ -221,44 +219,36 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
     height: block.height * tickFit,
   }));
 
-  const value = measure(readout, "value");
+  // As wide as the widest number on the scale, so the readout keeps one size while the needle moves.
+  const value = {
+    width: Math.max(...[readout, ...tickValues.map((tick) => tick.text)].map((text) => measure(text, "value").width)),
+    height: measure(readout, "value").height,
+  };
   const label = measure(caption, "small");
   const top = (DIAL.hub.radius + DIAL.hub.ring) * unit + tokens.border.thin / 2;
-  const fit = fitDialRows([value, label], {
+  const rows = fitDialReadout(value, label, {
     centre: { x: c, y: c },
     radius: c - tokens.border.thick - tokens.border.thin / 2,
     top,
-    gap: tokens.space["1"],
-    margin: tokens.space["1"],
+    under: (DIAL.track.radius * Math.SQRT1_2 + DIAL.track.width / 2) * unit + clear,
+    gap: clear,
+    margin: clear,
     obstacles: tickBoxes,
   });
-
-  const stack = offsetFrame(frame, frame.place({ x: c, y: c + top, width: 0, height: 0 }));
-  const valueBox: LayoutBox = { x: c - value.width / 2, y: c + top, width: value.width, height: value.height };
-  const labelBox: LayoutBox = {
-    x: c - label.width / 2,
-    y: c + top + value.height + tokens.space["1"],
-    width: label.width,
-    height: label.height,
-  };
 
   return (
     <>
       {ticks.map((tick) => (
-        <SpatialText key={tick.deg} variant="caption" tone="muted" scale={tickFit} box={{ x: tick.x, y: tick.y }}>
+        <SpatialText key={tick.deg} variant="caption" tone="muted" align="center" scale={tickFit} box={{ x: tick.x, y: tick.y }}>
           {tick.text}
         </SpatialText>
       ))}
-      <group position={frame.place({ x: c, y: c + top, width: 0, height: 0 })} scale={[fit, fit, 1]}>
-        <SpatialSurfaceFrameContext.Provider value={stack}>
-          <SpatialText variant="value" box={valueBox}>
-            {readout}
-          </SpatialText>
-          <SpatialText variant="small" tone="muted" box={labelBox}>
-            {caption}
-          </SpatialText>
-        </SpatialSurfaceFrameContext.Provider>
-      </group>
+      <SpatialText variant="value" align="center" scale={rows.value.scale} box={{ x: c, y: rows.value.y }}>
+        {readout}
+      </SpatialText>
+      <SpatialText variant="small" tone="muted" align="center" scale={rows.caption.scale} box={{ x: c, y: rows.caption.y }}>
+        {caption}
+      </SpatialText>
     </>
   );
 }

@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.38.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.45 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.38.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.46 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -280,6 +280,15 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.38.1
+
+December 22, 2026
+
+#### Fixed
+
+- Spatial Gauge: the number and its caption stay readable at every size. In 0.38.0 the number shrank to a third of its size on the default dial.
+- Spatial Gauge: text is centred on the dial and on its marks, and the number keeps one size while the needle moves.
 
 ### 0.38.0
 
@@ -31930,13 +31939,11 @@ import type { GaugeZone } from "@/components/ui/gauge";
 import { useOptionalSpatialContext } from "../input";
 import { colorWithAlpha, spatialAccent, type GoozzSpatialMaterial, type SpatialAccent } from "../material";
 import { createPointerShape, extrudeShape } from "../shapes";
-import { fitDialMarks, fitDialRows, type LayoutBox } from "../layout";
+import { fitDialMarks, fitDialReadout } from "../layout";
 import {
   SPATIAL_PLANE_GAP,
   SpatialOrderContext,
   SpatialSurface,
-  SpatialSurfaceFrameContext,
-  offsetFrame,
   useSpatialFrame,
 } from "../surface";
 import { SpatialText, useSpatialMeasure } from "../text";
@@ -32033,44 +32040,36 @@ function GaugeText({ face, unit, tickValues, readout, caption }: GaugeTextProps)
     height: block.height * tickFit,
   }));
 
-  const value = measure(readout, "value");
+  // As wide as the widest number on the scale, so the readout keeps one size while the needle moves.
+  const value = {
+    width: Math.max(...[readout, ...tickValues.map((tick) => tick.text)].map((text) => measure(text, "value").width)),
+    height: measure(readout, "value").height,
+  };
   const label = measure(caption, "small");
   const top = (DIAL.hub.radius + DIAL.hub.ring) * unit + tokens.border.thin / 2;
-  const fit = fitDialRows([value, label], {
+  const rows = fitDialReadout(value, label, {
     centre: { x: c, y: c },
     radius: c - tokens.border.thick - tokens.border.thin / 2,
     top,
-    gap: tokens.space["1"],
-    margin: tokens.space["1"],
+    under: (DIAL.track.radius * Math.SQRT1_2 + DIAL.track.width / 2) * unit + clear,
+    gap: clear,
+    margin: clear,
     obstacles: tickBoxes,
   });
-
-  const stack = offsetFrame(frame, frame.place({ x: c, y: c + top, width: 0, height: 0 }));
-  const valueBox: LayoutBox = { x: c - value.width / 2, y: c + top, width: value.width, height: value.height };
-  const labelBox: LayoutBox = {
-    x: c - label.width / 2,
-    y: c + top + value.height + tokens.space["1"],
-    width: label.width,
-    height: label.height,
-  };
 
   return (
     <>
       {ticks.map((tick) => (
-        <SpatialText key={tick.deg} variant="caption" tone="muted" scale={tickFit} box={{ x: tick.x, y: tick.y }}>
+        <SpatialText key={tick.deg} variant="caption" tone="muted" align="center" scale={tickFit} box={{ x: tick.x, y: tick.y }}>
           {tick.text}
         </SpatialText>
       ))}
-      <group position={frame.place({ x: c, y: c + top, width: 0, height: 0 })} scale={[fit, fit, 1]}>
-        <SpatialSurfaceFrameContext.Provider value={stack}>
-          <SpatialText variant="value" box={valueBox}>
-            {readout}
-          </SpatialText>
-          <SpatialText variant="small" tone="muted" box={labelBox}>
-            {caption}
-          </SpatialText>
-        </SpatialSurfaceFrameContext.Provider>
-      </group>
+      <SpatialText variant="value" align="center" scale={rows.value.scale} box={{ x: c, y: rows.value.y }}>
+        {readout}
+      </SpatialText>
+      <SpatialText variant="small" tone="muted" align="center" scale={rows.caption.scale} box={{ x: c, y: rows.caption.y }}>
+        {caption}
+      </SpatialText>
     </>
   );
 }
