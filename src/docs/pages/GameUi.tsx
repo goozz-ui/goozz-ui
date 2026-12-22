@@ -46,7 +46,6 @@ export function GameUi() {
                 <strong className="kit-card__title">
                   <span className="kit-card__icon"><NavIcon name={g.art.icon} size={18} /></span>
                   {g.title}
-                  <span className="kit-card__arrow" aria-hidden="true">→</span>
                 </strong>
                 <span className="kit-card__focus">{g.tagline}</span>
               </div>

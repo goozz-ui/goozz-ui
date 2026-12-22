@@ -21,7 +21,7 @@ const GROUPS = [
  * buildAgentPrompt (src/docs/agent-prompt.ts), the same template the READMEs, llms.txt and the MCP data are generated from.
  * A ?material= in the link ticks only that material.
  */
-export function AgentPromptConfigurator({ className }: { className?: string }) {
+export function AgentPromptConfigurator() {
   const id = useId();
   const [selection, setSelection] = useState<AgentSelection>(DEFAULT_AGENT_SELECTION);
 
@@ -37,7 +37,7 @@ export function AgentPromptConfigurator({ className }: { className?: string }) {
   const count = GROUPS.reduce((n, g) => n + selection[g.key].length, 0);
 
   return (
-    <section className={className ? `doc-agent home-agent ${className}` : "doc-agent home-agent"} aria-labelledby={`${id}-title`}>
+    <section className="doc-agent home-agent" aria-labelledby={`${id}-title`}>
       <h3 className="doc-agent__title" id={`${id}-title`}>Copy prompt for your AI agent</h3>
       <p className="doc-agent__lead">Everything ticked means no restriction: your agent reads the docs and decides. Untick what you do not want.</p>
       <div className="home-agent__grid">

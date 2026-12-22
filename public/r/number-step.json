@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-step",
+  "title": "Number step",
+  "description": "Read a typed number, and step it inside a range without rounding noise.",
+  "files": [
+    {
+      "path": "src/lib/number-step.ts",
+      "content": "/** What a typed text means as a number: \"1,5\" and \"1.5\" are 1.5, an empty text is null, and anything else is undefined. */\nexport function readNumber(text: string): number | null | undefined {\n  const t = text.trim().replace(\",\", \".\").replace(\"−\", \"-\");\n  if (t === \"\") return null;\n  return /^[+-]?(\\d+\\.?\\d*|\\.\\d+)$/.test(t) ? Number(t) : undefined;\n}\n\n/** Decimals of a number: 0.25 has 2, 1e-7 has 7. */\nfunction decimals(n: number) {\n  const [digits, power = \"0\"] = String(n).split(\"e\");\n  return Math.max(0, (digits.split(\".\")[1]?.length ?? 0) - Number(power));\n}\n\nexport const clampNumber = (n: number, min = -Infinity, max = Infinity) => Math.max(min, Math.min(max, n));\n\n/** One step from `value`, held in the range. The sum is rounded to the decimals in play: 0.1 + 0.2 is 0.3. An empty field starts at 0, or at the edge nearest to it. */\nexport function stepNumber(value: number | null, by: number, min = -Infinity, max = Infinity): number {\n  if (value === null) return clampNumber(0, min, max);\n  const places = Math.min(20, Math.max(decimals(value), decimals(by)));\n  return clampNumber(Number((value + by).toFixed(places)), min, max);\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

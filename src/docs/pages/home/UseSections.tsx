@@ -1,25 +1,26 @@
 import { NavIcon } from "../../site/nav-icons";
-import { Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardTitle } from "@/components/ui/card";
+import { Combobox } from "@/components/ui/combobox";
 import { DataTable, DataTableColumnHeader, facetFilter, type DataTableColumnDef } from "@/components/ui/data-table";
+import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
+import { NumberField } from "@/components/ui/number-field";
 import { Switch } from "@/components/ui/switch";
-import { Lantern, Teapot } from "@/docs/art/game";
 import { example, GAME_COMPONENTS } from "../../content";
 import { plots, statusTone, type Plot } from "../../examples/data-table-plots";
-import { Link } from "../../site/router";
+import { Link, withBase } from "../../site/router";
 import { StageLoading } from "../../site/StageLoading";
 
-/** One kind of project: words and one next step on one side, a live demo on the other. */
-function UseBlock({ id, title, text, action, more, flip, flush, children }: {
-  id: string; title: string; text: ReactNode; action: ReactNode; more?: ReactNode; flip?: boolean; flush?: boolean; children: ReactNode;
+/** One kind of project: words and one next step, and a live demo. Beside each other, or with `wide` the demo under the words at full width. */
+function UseBlock({ id, title, text, action, more, flip, wide, flush, children }: {
+  id: string; title: string; text: ReactNode; action: ReactNode; more?: ReactNode; flip?: boolean; wide?: boolean; flush?: boolean; children: ReactNode;
 }) {
   return (
-    <div id={id} className="home-use" data-flip={flip || undefined}>
+    <div id={id} className="home-use" data-flip={flip || undefined} data-wide={wide || undefined}>
       <div className="home-use__copy">
         <h3 className="home-use__title">{title}</h3>
         <p className="home-p">{text}</p>
@@ -31,32 +32,62 @@ function UseBlock({ id, title, text, action, more, flip, flush, children }: {
   );
 }
 
-function MiniTable() {
+function PlotTable({ rows }: { rows: Plot[] }) {
   const columns = useMemo<DataTableColumnDef<Plot>[]>(() => [
     { accessorKey: "id", size: 88, meta: { title: "ID" }, header: ({ column }) => <DataTableColumnHeader column={column} title="ID" /> },
     { accessorKey: "crop", meta: { title: "Crop" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Crop" /> },
     { accessorKey: "status", meta: { title: "Status" }, filterFn: facetFilter as never, header: ({ column }) => <DataTableColumnHeader column={column} title="Status" />, cell: ({ row }) => <Badge variant={statusTone[row.original.status]}>{row.original.status}</Badge> },
     { accessorKey: "yield", meta: { title: "Yield", align: "end" }, header: ({ column }) => <DataTableColumnHeader column={column} title="Yield" /> },
   ], []);
-  return <DataTable aria-label="Plots preview" columns={columns} data={plots} pin={{ left: ["id"] }} facets={[{ column: "status", title: "Status" }]} pageSizes={[5, 10]} defaultSorting={[{ id: "yield", desc: true }]} maxHeight={320} />;
+  return <DataTable aria-label="Plots preview" columns={columns} data={rows} pin={{ left: ["id"] }} facets={[{ column: "status", title: "Status" }]} pageSizes={[5, 10]} defaultSorting={[{ id: "yield", desc: true }]} maxHeight={320} />;
+}
+
+const CROPS = [...new Set(plots.map((p) => p.crop))].filter((c) => c !== "—").map((c) => ({ value: c, label: c }));
+
+/** A form and the table it writes to. */
+function PlotDesk() {
+  const [rows, setRows] = useState(plots);
+  const [crop, setCrop] = useState<string | null>(null);
+  const [harvest, setHarvest] = useState<number | null>(750);
+  const [error, setError] = useState("");
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!crop) return setError("Choose a crop first.");
+    const id = `P-${String(rows.length + 1).padStart(3, "0")}`;
+    setRows([{ ...plots[0], id, crop, status: "Growing", yield: harvest ?? 0 }, ...rows]);
+    setCrop(null);
+    toast.success(`${id} added`, { description: `${crop}, now growing.` });
+  };
+  return (
+    <div className="home-desk">
+      <form className="gz-card" onSubmit={add} noValidate>
+        <CardTitle>New plot</CardTitle>
+        <Field required>
+          <FieldLabel>Crop</FieldLabel>
+          <FieldControl><Combobox options={CROPS} value={crop} onValueChange={(v) => { setCrop(v); setError(""); }} placeholder="Type to search" /></FieldControl>
+          <FieldError>{error}</FieldError>
+        </Field>
+        <Field>
+          <FieldLabel>Expected yield</FieldLabel>
+          <FieldControl><NumberField value={harvest} onValueChange={setHarvest} min={0} max={999} step={10} /></FieldControl>
+          <FieldDescription>Hold a button to go faster.</FieldDescription>
+        </Field>
+        <Label className="cursor-pointer"><Switch defaultChecked /> Water it at dawn</Label>
+        <Button type="submit">Add plot</Button>
+      </form>
+      <PlotTable rows={rows} />
+    </div>
+  );
 }
 
 export function UseApp() {
   return (
     <UseBlock
-      id="web-app" title="Dashboards and tools people enjoy using."
+      id="web-app" wide title="Dashboards and tools people enjoy using."
       text="Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and Radix: keyboard, screen readers and every palette included."
       action={<Button asChild><Link to="/docs/components/button"><NavIcon name="Grid3x3"/>Browse components</Link></Button>}
     >
-      <div className="home-use__stack">
-        <Card>
-          <CardHeader><CardTitle>Settings</CardTitle><CardDescription>Switches, slider and a press.</CardDescription></CardHeader>
-          <Label className="cursor-pointer"><Switch defaultChecked /> Music</Label>
-          <div className="grid gap-1"><Label>Volume</Label><Slider defaultValue={[60]} aria-label="Volume" /></div>
-          <div><Button onClick={() => toast.success("Harvested!", { description: "+120 coins, +8 XP" })}>Harvest</Button></div>
-        </Card>
-        <MiniTable />
-      </div>
+      <PlotDesk />
     </UseBlock>
   );
 }
@@ -70,7 +101,7 @@ export function UseGame() {
       id="web-game" flip flush title="The UI of your game, already built."
       text={<>{GAME_COMPONENTS.length} game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.</>}
       action={<Button asChild variant="reward"><Link to="/docs/game-ui"><NavIcon name="Gamepad2"/>Build game UI</Link></Button>}
-      more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<a href="/play/tiny-farm/">Play Tiny Farm</a><a href="/play/">All games on goozz.io/play →</a></p>}
+      more={<p className="home-use__links">{KIT_LINKS.map(([slug, label]) => <Link key={slug} to={`/docs/components/${slug}`}>{label}</Link>)}<a href="/play/tiny-farm/">Play Tiny Farm</a><a href="/play/">All games on goozz.io/play</a></p>}
     >
       <Suspense fallback={<StageLoading />}><Village /></Suspense>
     </UseBlock>
@@ -79,28 +110,15 @@ export function UseGame() {
 
 const PumpStation = example("demo-pump-station").Component;
 
-/** Mounts a heavy lazy stage only after the visitor asks: until then nothing 3D is requested. */
-function LazyStage({ Stage, label }: { Stage: ComponentType; label: string }) {
+/** Mounts the 3D scene only after the visitor asks: until then nothing 3D is requested, only a still of it. */
+function LazyPumpStation() {
   const [on, setOn] = useState(false);
-  if (on) return <Suspense fallback={<StageLoading />}><Stage /></Suspense>;
+  if (on) return <div className="home-lazy__scene"><Suspense fallback={<StageLoading />}><PumpStation /></Suspense></div>;
   return (
     <div className="home-lazy">
-      <div className="home-lazy__art" aria-hidden="true"><Lantern /><Teapot /></div>
-      <Button variant="reward" onClick={() => setOn(true)}>{label}</Button>
+      <img src={withBase("/media/spatial-stage.webp")} width={1920} height={1096} loading="lazy" alt="A pump in 3D with a gauge, buttons and a detail panel mounted on it, all from Goozz Spatial" />
+      <Button size="lg" variant="reward" onClick={() => setOn(true)}><NavIcon name="Play" />Start the 3D demo</Button>
     </div>
-  );
-}
-
-export function Use3d() {
-  return (
-    <UseBlock
-      id="web-3d" title="Turn a 3D surface into a working panel."
-      text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. Works with three.js r159+ and drops into your existing scene. 2D apps never download three.js.</>}
-      action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Activity"/>Open the Pump Station</Link></Button>}
-      more={<p className="home-use__links"><Link to="/docs/spatial">Goozz Spatial docs</Link><Link to="/docs/installation#spatial">Install Spatial</Link></p>}
-    >
-      <LazyStage Stage={PumpStation} label="Start the 3D demo" />
-    </UseBlock>
   );
 }
 
@@ -127,19 +145,22 @@ function XrRow({ name, mode, text }: { name: string; mode: "immersive-vr" | "imm
   );
 }
 
-export function UseXr() {
+export function Use3d() {
   return (
-    <UseBlock
-      id="web-xr" flip title="The same controls, in a headset or on a table."
-      text="One input model drives Desktop 3D, VR controller rays and AR placement, with keyboard and screen reader mirrors. This panel asks your browser what it can do."
-      action={<Button asChild variant="reward"><Link to="/demos/pump-station"><NavIcon name="Globe"/>Try VR and AR modes</Link></Button>}
-    >
-      <ul className="home-xr" aria-label="WebXR support on this device">
+    <div className="home-spatial">
+      <UseBlock
+        id="web-3d" wide flush title="Working panels in 3D, in a headset or on a table."
+        text={<>Buttons, gauges, labels and panels as real meshes on React Three Fiber, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. They drop into your three.js r159+ scene, and 2D apps never download three.js.</>}
+        action={<Button asChild variant="reward"><Link to="/docs/spatial"><NavIcon name="Globe"/>Read the Spatial docs</Link></Button>}
+      >
+        <LazyPumpStation />
+      </UseBlock>
+      <ul id="web-xr" className="home-xr" aria-label="WebXR support on this device">
+        <li className="home-xr__row"><div><strong>Desktop 3D</strong><p className="home-xr__text">Mouse, touch and keyboard, orbiting the scene.</p></div><Badge variant="success">Always</Badge></li>
         <XrRow name="VR" mode="immersive-vr" text="Point at a control with the controller ray." />
         <XrRow name="AR" mode="immersive-ar" text="Tap the tabletop to place the controls." />
-        <li className="home-xr__row"><div><strong>Desktop 3D</strong><p className="home-xr__text">Mouse and touch, orbit around the scene.</p></div><Badge variant="success">Always</Badge></li>
       </ul>
-    </UseBlock>
+    </div>
   );
 }
 
@@ -151,7 +172,7 @@ export function UsesSection() {
         <p className="home-p">Web apps, web games, 3D scenes and AR / VR: one kit, one look, each with a live demo.</p>
       </div>
       <div className="home-uses">
-        <UseApp /><UseGame /><Use3d /><UseXr />
+        <UseApp /><UseGame /><Use3d />
       </div>
     </section>
   );

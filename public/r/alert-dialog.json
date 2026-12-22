@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A question that needs an answer before anything else.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/button",
+    "goozz-ui/goozz-ui/portal-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/alert-dialog.tsx",
+      "content": "import { PortalTheme } from \"./portal-theme\";\nimport * as React from \"react\";\nimport { AlertDialog as AlertDialogPrimitive } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\nimport { Button, type ButtonProps } from \"./button\";\n\nfunction AlertDialog(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {\n  return <AlertDialogPrimitive.Root data-slot=\"alert-dialog\" {...props} />;\n}\nfunction AlertDialogTrigger(props: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {\n  return <AlertDialogPrimitive.Trigger data-slot=\"alert-dialog-trigger\" {...props} />;\n}\n/** Focus starts on the cancel button, and a click outside does not close it: the question needs an answer. */\nfunction AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {\n  return (\n    <PortalTheme>{(theme) => (\n      <AlertDialogPrimitive.Portal>\n        <AlertDialogPrimitive.Overlay data-slot=\"alert-dialog-overlay\" className=\"gz-overlay\" />\n        <AlertDialogPrimitive.Content {...theme} data-slot=\"alert-dialog-content\" className={cn(\"gz-dialog\", className)} {...props} />\n      </AlertDialogPrimitive.Portal>\n    )}</PortalTheme>\n  );\n}\nfunction AlertDialogHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-dialog-header\" className={cn(\"grid gap-2\", className)} {...props} />;\n}\nfunction AlertDialogFooter({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-dialog-footer\" className={cn(\"flex flex-col-reverse gap-3 sm:flex-row sm:justify-end\", className)} {...props} />;\n}\nfunction AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {\n  return <AlertDialogPrimitive.Title data-slot=\"alert-dialog-title\" className={cn(\"gz-dialog__title\", className)} {...props} />;\n}\nfunction AlertDialogDescription({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {\n  return <AlertDialogPrimitive.Description data-slot=\"alert-dialog-description\" className={cn(\"gz-dialog__description\", className)} {...props} />;\n}\n/** Does it. Name the act (\"Remove coop\"), never \"OK\". Red by default: pass `variant` for an act that destroys nothing. */\nfunction AlertDialogAction({ variant = \"destructive\", ...props }: ButtonProps) {\n  return <AlertDialogPrimitive.Action asChild><Button variant={variant} {...props} /></AlertDialogPrimitive.Action>;\n}\nfunction AlertDialogCancel({ variant = \"secondary\", ...props }: ButtonProps) {\n  return <AlertDialogPrimitive.Cancel asChild><Button variant={variant} {...props} /></AlertDialogPrimitive.Cancel>;\n}\n\nexport {\n  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

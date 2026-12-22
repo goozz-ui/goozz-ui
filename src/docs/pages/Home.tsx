@@ -36,14 +36,17 @@ export function Home() {
             <h2 id="install-title" className="home-h2">Install it in one prompt.</h2>
             <p className="home-p">Paste this into Claude Code, Cursor or Copilot. Your agent picks npm, the shadcn registry or plain CSS, wires the imports and checks the build. Prefer doing it yourself? It is one command.</p>
           </div>
-          <AgentPromptConfigurator className="home-install" />
-          <CodeBlock className="home-install" code={`npm install @goozz-ui/ui\n# or copy the source with the shadcn CLI\nnpx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/button`} />
+          <AgentPromptConfigurator />
+          <CodeBlock code={`npm install @goozz-ui/ui\n# or copy the source with the shadcn CLI\nnpx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/button`} />
         </section>
 
         <CommunityQuest />
 
         <section className="home-faq" aria-labelledby="faq">
-          <h2 id="faq" className="home-h2">Questions</h2>
+          <div>
+            <h2 id="faq" className="home-h2">Questions</h2>
+            <p className="home-p">Missing yours? <a href="https://github.com/goozz-ui/goozz-ui/issues/new/choose" rel="noopener">Ask on GitHub</a>.</p>
+          </div>
           <Accordion type="multiple" defaultValue={["q0"]}>
             {faq.map((f, i) => (
               <AccordionItem key={f.q} value={`q${i}`}>
@@ -71,7 +74,6 @@ export function ProductShelf() {
             <strong className="kit-card__title">
               <span className="kit-card__icon"><NavIcon name={p.icon} size={18} /></span>
               {p.title}
-              <span className="kit-card__arrow" aria-hidden="true">→</span>
             </strong>
             <span className="kit-card__focus">{p.focus}</span>
           </div>

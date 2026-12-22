@@ -159,8 +159,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: { install: npm, samples: [SAMPLES.install, SAMPLES.gamekit] },
     },
     {
-      id: "materials", category: "style", title: "Materials", tagline: "Plastic, Glass, Paper", art: { icon: "Droplet", tone: "info", kit: "tree" },
-      pitch: `${materials.length} materials for every component: soft Plastic, Liquid Glass and Paper, a coloured-pencil look.`,
+      id: "materials", category: "style", title: "Materials", tagline: "Plastic, Glass, Paper, Business", art: { icon: "Droplet", tone: "info", kit: "tree" },
+      pitch: `${materials.length} materials for every component: soft Plastic, Liquid Glass, coloured-pencil Paper and flat Business.`,
       description: `One attribute re-skins everything. Plastic is the default (no attribute), Liquid Glass is data-material="glass" and Paper is data-material="paper", with a pencil painter that can draw components in. Switch it with the look button in the site header.`,
       tags: ["theming", "Plastic", "Glass", "Paper"], inside: materials.map((m) => m[0].toUpperCase() + m.slice(1)),
       play: { to: "/docs/materials", label: "Try materials" }, source: "src/styles/paper.css",
