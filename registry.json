@@ -3145,6 +3145,36 @@
           "path": "src/spatial/number-field-state.ts",
           "type": "registry:file",
           "target": "spatial/number-field-state.ts"
+        },
+        {
+          "path": "src/spatial/context-menu-state.ts",
+          "type": "registry:file",
+          "target": "spatial/context-menu-state.ts"
+        },
+        {
+          "path": "src/spatial/copy-button-state.ts",
+          "type": "registry:file",
+          "target": "spatial/copy-button-state.ts"
+        },
+        {
+          "path": "src/spatial/hover-card-state.ts",
+          "type": "registry:file",
+          "target": "spatial/hover-card-state.ts"
+        },
+        {
+          "path": "src/spatial/rating-state.ts",
+          "type": "registry:file",
+          "target": "spatial/rating-state.ts"
+        },
+        {
+          "path": "src/spatial/scale-group.tsx",
+          "type": "registry:file",
+          "target": "spatial/scale-group.tsx"
+        },
+        {
+          "path": "src/spatial/stepper-state.ts",
+          "type": "registry:file",
+          "target": "spatial/stepper-state.ts"
         }
       ]
     },
@@ -3166,6 +3196,27 @@
           "path": "src/spatial/components/spatial-button.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-copy-button",
+      "type": "registry:ui",
+      "title": "Spatial Copy Button",
+      "description": "3D copy button: copies a text, turns its icon into a check and says so.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-copy-button.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-copy-button.tsx"
         }
       ]
     },
@@ -3289,6 +3340,27 @@
           "path": "src/spatial/components/spatial-radio-group.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-rating",
+      "type": "registry:ui",
+      "title": "Spatial Rating",
+      "description": "3D rating: a score in stars, picked with a press or the arrows, or shown down to a part of a star.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-rating.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-rating.tsx"
         }
       ]
     },
@@ -3662,6 +3734,26 @@
       ]
     },
     {
+      "name": "spatial-hover-card",
+      "type": "registry:ui",
+      "title": "Spatial Hover Card",
+      "description": "3D hover card: a preview on a floating board, on hover or keyboard focus.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-hover-card.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-hover-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "spatial-tooltip",
       "type": "registry:ui",
       "title": "Spatial Tooltip",
@@ -3698,6 +3790,27 @@
           "path": "src/spatial/components/spatial-dropdown-menu.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-context-menu",
+      "type": "registry:ui",
+      "title": "Spatial Context Menu",
+      "description": "3D context menu: the actions of a thing, at the point pressed.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core",
+        "goozz-ui/goozz-ui/spatial-dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-context-menu.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-context-menu.tsx"
         }
       ]
     },
@@ -3927,6 +4040,26 @@
           "path": "src/spatial/components/spatial-tabs.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-stepper",
+      "type": "registry:ui",
+      "title": "Spatial Stepper",
+      "description": "3D stepper: where you are in a task of several steps, in a row or, in a narrow place, in a column.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-stepper.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-stepper.tsx"
         }
       ]
     },

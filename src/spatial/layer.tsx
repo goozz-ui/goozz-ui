@@ -92,6 +92,8 @@ export type SpatialLayerProps = {
   fitSide?: boolean;
   /** Whether a press on the board leaves the focus where it is. */
   keepFocus?: boolean;
+  /** Told when the pointer comes onto the board and leaves it (a hover card stays while it is on it). */
+  onHover?: (on: boolean) => void;
   /** The DOM id of the node that describes the layer. */
   describedby?: string;
   /** The face a toast is cut from (.gz-toast--success and the like). Every other kind keeps the surface. */
@@ -325,6 +327,7 @@ function SpatialLayer({
   closeOnOutside = true,
   autoFocus = true,
   keepFocus = false,
+  onHover,
   fitSide = false,
   describedby,
   tone,
@@ -732,7 +735,20 @@ function SpatialLayer({
                     band={0}
                     wall={colors.outline}
                     animate={false}
-                    handlers={keepFocus ? { ...HOLD, onPointerDown: keep } : HOLD}
+                    handlers={{
+                      ...HOLD,
+                      ...(keepFocus && { onPointerDown: keep }),
+                      ...(onHover && {
+                        onPointerOver: (event) => {
+                          event.stopPropagation();
+                          onHover(true);
+                        },
+                        onPointerOut: (event) => {
+                          event.stopPropagation();
+                          onHover(false);
+                        },
+                      }),
+                    }}
                     name={`${id}-board`}
                   >
                     {/* What the board holds: cut to the board, inside its border, and scrolling when the rule of the board scrolls.
