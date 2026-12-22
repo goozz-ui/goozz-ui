@@ -19,11 +19,11 @@ Nine more parts for forms and actions, and a bottom Sheet you can drag shut.
 - Sheet: a bottom sheet closes with a drag or a flick on its bar. The bar was only drawn before.
 - EmptyState takes `art` and a `title`.
 - PaginationLink takes `asChild`, for your router's link.
-- Words you can translate: `labels` on Calendar, `closeLabel` on Dialog and Sheet, `thumbLabels` on Slider, and the text of the Pagination steps.
+- Words you can translate: `labels` on Calendar, every word of DataTable through its `labels`, `closeLabel` on Dialog and Sheet, `thumbLabels` on Slider, and the text of the Pagination steps.
 
 ### Changed
 
-- Pagination: more room between the pages on a wide screen. Spatial Pagination too.
+- Pagination and DataTable: more room between the page buttons, in Spatial too.
 - Table and DataTable: the sort buttons and the row checkboxes are easier to hit with a finger.
 - Menus: a long item that wraps keeps its distance from the next one.
 

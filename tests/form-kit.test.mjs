@@ -60,3 +60,9 @@ test("a file size reads in the language of the page", () => {
   assert.match(formatBytes(1_240_000, "vi"), /^1,2\sMB$/);
   assert.match(formatBytes(0, "en"), /^0 bytes?$/);
 });
+
+test("DataTable writes no English outside its default labels", () => {
+  const source = readFileSync(new URL("../src/components/ui/data-table.tsx", import.meta.url), "utf8");
+  const body = source.slice(source.indexOf("const LabelsContext"));
+  assert.deepEqual(body.match(/(?:label|placeholder|valuetext)=(?:"|\{`)[A-Z][^"`]*|>\s*[A-Z][a-z]+[^<>{}()=;]*</g) ?? [], []);
+});

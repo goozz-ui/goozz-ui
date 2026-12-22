@@ -1110,7 +1110,7 @@
 
   .gz-dt__pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-3); color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
   .gz-dt__pager-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gz-space-3); }
-  .gz-dt__size { display: inline-flex; align-items: center; gap: var(--gz-space-2); white-space: nowrap; }
+  .gz-dt__size { display: inline-flex; align-items: center; gap: var(--gz-space-3); white-space: nowrap; }
   .gz-dt__size-trigger.gz-select { width: 78px; min-height: 38px; margin-bottom: 4px; font-size: var(--gz-font-size-sm); }
   .gz-dt__range { font-variant-numeric: tabular-nums; }
 

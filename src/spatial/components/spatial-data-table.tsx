@@ -1069,17 +1069,16 @@ function SpatialDataTable<T>({
   const canPrevious = pageAt > 0;
   const canNext = pageAt < pages - 1;
   const pageWords = `Page ${pageAt + 1} of ${pages}`;
-  const stepsGap = 4;
   let right = width;
   const lastBox: SpatialBox = { x: right - DT.iconButton, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const prevBox: SpatialBox = { x: nextBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
-  const firstBox: SpatialBox = { x: prevBox.x - DT.iconButton - stepsGap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const nextBox: SpatialBox = { x: lastBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const prevBox: SpatialBox = { x: nextBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
+  const firstBox: SpatialBox = { x: prevBox.x - DT.iconButton - gap, y: pagerY, width: DT.iconButton, height: DT.iconButton };
   right = firstBox.x - gap;
   const pageAt2 = { x: right - measure(pageWords, "small").width, y: pagerY + pagerHeight / 2 };
   right -= measure(pageWords, "small").width + gap;
   const sizeBox: SpatialBox = { x: right - DT.sizeTriggerWidth, y: pagerY + lines.pager.top(DT.sizeTriggerHeight, DT.actionMargin), width: DT.sizeTriggerWidth, height: DT.sizeTriggerHeight };
-  right -= DT.sizeTriggerWidth + tokens.space["2"];
+  right -= DT.sizeTriggerWidth + gap;
   const rowsWordsAt = { x: right - measure("Rows per page", "small").width, y: pagerY + pagerHeight / 2 };
 
   return (

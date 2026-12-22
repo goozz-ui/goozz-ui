@@ -24,7 +24,7 @@
   "components/ui/cut-in.d.ts": "d23297e0f554ccf01fb43230882f485da3b00d60b73b4342551773199c60920c",
   "components/ui/daily-reward.d.ts": "a6bcfb1a89ccbef30765f4e80d8ad38252132a5d7347d0fbe1ed0923e3dd8ba1",
   "components/ui/dashboard.d.ts": "e4c142503383cf2e300037e1ecefa907207380d24bffa6f44dc92ac602d54524",
-  "components/ui/data-table.d.ts": "12b601e4df01b1ab1f2b85521fc352dc0d7655681d0094fa022aaf43cda38718",
+  "components/ui/data-table.d.ts": "3621b2d369d9e400b1b170ae5b24b95782d538c0c6766dad8147311342df6984",
   "components/ui/date-picker.d.ts": "dd20ad76992cc8625aded1fa87f0b03c8b865a478599a8db1c97e58aca4ef2f3",
   "components/ui/day-clock.d.ts": "206e66a21f960a3ec055048c9767c3da031e081263a466f8e25e04b8d4fc67c1",
   "components/ui/dialog.d.ts": "2a9ee5eff1b079b0575ea2d56921ac0cd7143d49c60f378083e133aa33dc97be",

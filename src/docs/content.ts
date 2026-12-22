@@ -599,7 +599,7 @@ const columns: DataTableColumnDef<Plot>[] = [
 />`,
     props: [
       { name: "aria-label", type: "string", description: "Accessible name of the table, e.g. \"Plots\"." },
-      { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Visible text: searchPlaceholder for the search field, error for the error state." },
+      { name: "labels", type: "Partial<DataTableLabels>", default: '{ searchPlaceholder: "Search…", error: "Couldn’t load this list." }', description: "Every word the table says, visible or for screen readers: search, filters, sorting, selection, paging, empty and error. Pass the ones to change; those that hold a number or a name are functions." },
       { name: "columns / data", type: "DataTableColumnDef<T>[] / T[]", description: "TanStack Table v9 columns and rows. `meta: { title, align: \"end\", skeleton }` per column." },
       { name: "pin", type: "{ left?: string[]; right?: string[] }", description: "Columns frozen to the edges (ID/name left, actions right). The middle scrolls." },
       { name: "facets", type: "{ column; title; options? }[]", description: "One faceted filter per fixed-value column, with counts. Give the column `filterFn: facetFilter`." },
