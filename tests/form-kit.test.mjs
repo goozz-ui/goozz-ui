@@ -71,3 +71,9 @@ test("a range of days reads the same from the server and in the browser", () => 
   const source = readFileSync(new URL("../src/components/ui/date-picker.tsx", import.meta.url), "utf8");
   assert.ok(source.includes('formatRange(from, range.to).replace(/\\u2009/g, " ")'), "the thin spaces only Node writes are made plain");
 });
+
+test("with reduced motion a closed layer has no exit animation to wait for", () => {
+  const css = readFileSync(new URL("../src/styles/components.css", import.meta.url), "utf8");
+  assert.ok(css.includes(':is([data-motion="reduced"],[data-motion="reduced"] *)[data-state="closed"] { animation: none !important; }'));
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\n  \[class\*="gz-"\]\[data-state="closed"\] \{ animation: none !important; \}/);
+});
