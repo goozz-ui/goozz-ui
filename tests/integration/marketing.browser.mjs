@@ -82,6 +82,18 @@ try {
   await page.locator('button[title="Material"][aria-haspopup="menu"]').click({timeout:5000});
   await page.locator(".site-mat-item").first().waitFor({timeout:4000});
   assert.equal(await page.locator('.site-mat-item[aria-label="Business"]').count(),0);
+  // The Business starter wears the page's palette, whether it comes from the link, its own select or the docs header.
+  const starter=palette=>page.locator(`html[data-palette="${palette}"] .business-studio [data-slot="goozz-provider"][data-palette="${palette}"]`).waitFor({timeout:5000});
+  await page.goto(base+"/business/?palette=black");
+  await starter("black");
+  await page.getByRole("combobox",{name:"Palette"}).click();
+  await page.getByRole("option",{name:"White"}).click();
+  await starter("white");
+  await page.goto(base+"/docs/palettes/");
+  await page.locator('button[title="Palette"][aria-haspopup="menu"]').click();
+  await page.getByRole("menuitemradio",{name:"Meadow"}).click();
+  await page.goto(base+"/business/");
+  await starter("meadow");
   assert.deepEqual(errors,[]);
 } finally {
   await browser.close();
