@@ -62,8 +62,8 @@ or `soft` (calm backgrounds). Its colour is, most specific first:
 
 `--gz-icon-tint` scales the whole tint layer: `1` by default, `0` hides it.
 
-Goozz UI's five palettes set the four variables for you (Village, Meadow, Lotus and River warm, soft and light; Lantern
-muted, so its light line still reads), each at 3:1 or more against `--gz-text`; `pnpm contrast` checks them.
+Goozz UI's seven palettes set the four variables for you (Village, Meadow, Lotus and River warm, soft and light; Lantern
+muted, so its light line still reads; White and Black greys), each at 3:1 or more against `--gz-text`; `pnpm contrast` checks them.
 
 ## Materials
 

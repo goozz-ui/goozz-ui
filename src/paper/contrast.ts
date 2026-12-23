@@ -1,7 +1,7 @@
 // Label safety for the Paper painter. Ported from prototypes/paper/paper-pencil.js (lines 371-382).
 // Change from the prototype: the target is a parameter (the painter passes --gz-paper-cta-contrast).
 import type { RGB } from "./types";
-import { mix, PAPER, shade } from "./color";
+import { isGrey, mix, PAPER, shade } from "./color";
 
 export const relL = (c: RGB): number => {
   const f = (v: number): number => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -22,10 +22,10 @@ export function labelSafe(fill: RGB, label: RGB, target: number = CTA_CONTRAST):
   return t;
 }
 
-/** The sheet the pencil draws on. Light palettes: the cream paper (specks are paper-white, the face is solved around them).
+/** The sheet the pencil draws on. Light palettes: the cream paper, white for a palette with no tint (specks are paper-white, the face is solved around them).
  *  Dark palettes: bare grain must not light up a dark face under pale text (the near-white specks measured ~2.7:1 against
  *  the Lantern text), so the sheet is the face colour pulled toward black and the specks stay dark. */
 export const DARK_SHEET = 0.45;
 export function sheetFor(fill: RGB, surface: RGB): RGB {
-  return relL(surface) < 0.2 ? mix(fill, [0, 0, 0], DARK_SHEET) : PAPER;
+  return relL(surface) < 0.2 ? mix(fill, [0, 0, 0], DARK_SHEET) : isGrey(surface) ? [255, 255, 255] : PAPER;
 }

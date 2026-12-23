@@ -83,8 +83,8 @@ for (const [name, p] of Object.entries(palettes)) {
 const businessCss = readFileSync(new URL("../src/styles/business.css", import.meta.url), "utf8");
 const share = (re) => { const m = businessCss.match(re); if (!m) throw new Error(`check-contrast: ${re} is not in business.css`); return m[1] / 100; };
 const rim = share(/--gz-business-edge: color-mix\(in srgb, var\(--gz-text\) ([\d.]+)%/);
-const badge = { ink: share(/\.gz-badge \{ --ink: ([\d.]+)%/), tint: share(/\.gz-badge \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
-const soft = { ink: share(/gz-badge--accent\) \{ --ink: ([\d.]+)%/), tint: share(/gz-badge--accent\) \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
+const soft = { ink: share(/\.gz-badge \{ --ink: ([\d.]+)%/), tint: share(/\.gz-badge \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
+const badge = { ink: share(/gz-badge--destructive\) \{ --ink: ([\d.]+)%/), tint: share(/gz-badge--destructive\) \{ --ink: [\d.]+%; --tint: ([\d.]+)%/) };
 const dangerTint = share(/--face: color-mix\(in srgb, var\(--gz-danger\) ([\d.]+)%/), dangerRim = share(/border-color: color-mix\(in srgb, var\(--gz-danger\) ([\d.]+)%/);
 for (const [name, p] of Object.entries(palettes)) {
   const c = p.colors;
@@ -121,12 +121,12 @@ for (const [name, p] of Object.entries(palettes)) {
   const c = p.colors;
   const rows = [];
   // (1) text and text-muted on the pale sheet: surface tinted 42% toward secondary, then the speck colours the painter really
-  // makes (src/paper/painter.ts + contrast.ts sheetFor): the bare grain is the sheet's paper (cream PAPER on light palettes; on
+  // makes (src/paper/painter.ts + contrast.ts sheetFor): the bare grain is the sheet's paper (cream PAPER on light palettes, white when the surface has no tint; on
   // dark palettes the face pulled DARK_SHEET toward black). Wax peaks and the rest of the grain are measured on real pixels by
   // check-paper-pixels.mjs, run below.
   const sheet = toward(c.surface, c.secondary, 0.42);
   const dark = luminance(c.surface) < 0.2;
-  const paperSheet = dark ? toward(sheet, "#000000", DARK_SHEET) : PAPER;
+  const paperSheet = dark ? toward(sheet, "#000000", DARK_SHEET) : /^#(..)\1\1$/i.test(c.surface) ? WHITE : PAPER;
   const specks = [sheet, paperSheet];
   const paperFg = { text: c.text, "text-muted": c["text-muted"] };
   for (const fg of ["text", "text-muted"]) {

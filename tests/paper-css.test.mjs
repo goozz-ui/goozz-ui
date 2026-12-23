@@ -84,7 +84,8 @@ test("no animation, and every transition lists only the allowed properties", () 
 test("colour: only the --gz-* tokens, the kit's warm shadow tints and the pencil outline hex", () => {
   const colourText = bare
     .replace(/:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
-    .replace(/--gz-outline:\s*#[0-9A-Fa-f]{6};/g, "")      // the five static pencil outlines (checked against tokens below)
+    .replace(/\[data-palette="\w+"\]/g, "")                // a palette's name is not a colour (White, Black)
+    .replace(/--gz-outline:\s*#[0-9A-Fa-f]{6};/g, "")      // the static pencil outlines (checked against tokens below)
     .replace(/rgb\(255 255 255(?: \/ [\d.]+)?\)/g, "")     // white at any alpha
     .replace(/rgb\(120 (?:40|60) 60 \/ [\d.]+\)/g, "")      // the warm shadow tint of the prototype
     .replace(/url\("[^"]*"\)/g, "");                        // the crayon tiles and the wobble filters

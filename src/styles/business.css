@@ -138,8 +138,8 @@
     .gz-button::before, .gz-card::before, .gz-select::before { display: none; }
     :is(.gz-button, .gz-badge) { text-shadow: none; font-weight: 600; }
     /* A badge is a note on a record, not an action: a tint with ink of its own colour. */
-    .gz-badge { --ink: 70%; --tint: 16%; padding: 1px 8px; font-size: 12px; }
-    .gz-badge:is(.gz-badge--reward, .gz-badge--secondary, .gz-badge--accent) { --ink: 30%; --tint: 30%; }
+    .gz-badge { --ink: 30%; --tint: 30%; padding: 1px 8px; font-size: 12px; } /* pale faces; a badge with no variant is a reward one */
+    .gz-badge:is(.gz-badge--primary, .gz-badge--success, .gz-badge--info, .gz-badge--destructive) { --ink: 70%; --tint: 16%; }
     .gz-badge:not(.gz-badge--outline) {
       border: 1px solid color-mix(in srgb, var(--face) calc(var(--tint) + 24%), var(--gz-surface));
       background: color-mix(in srgb, var(--face) var(--tint), var(--gz-surface));

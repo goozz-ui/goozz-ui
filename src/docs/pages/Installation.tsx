@@ -165,7 +165,7 @@ npx @goozz-ui/ui upgrade --dry-run`}/>
       <p className="doc-p">Keep one visual language between your web pages and your game. Tokens become USS variables and class names stay the same: <Link to="/docs/unity">Unity guide</Link>.</p>
 
       <h2 className="doc-h2" id="design">Designer: tokens</h2>
-      <p className="doc-p"><code className="doc-inline">@goozz-ui/ui/tokens.json</code> holds radius, depth, shadows, spacing, type, motion and the five palettes. See <Link to="/docs/tokens">Tokens</Link> and <Link to="/docs/palettes">Palettes</Link>.</p>
+      <p className="doc-p"><code className="doc-inline">@goozz-ui/ui/tokens.json</code> holds radius, depth, shadows, spacing, type, motion and the seven palettes. See <Link to="/docs/tokens">Tokens</Link> and <Link to="/docs/palettes">Palettes</Link>.</p>
 
       <h2 className="doc-h2" id="palette">Choose a palette, material &amp; theme</h2>
       <p className="doc-p">

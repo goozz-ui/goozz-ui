@@ -24,7 +24,7 @@ export const sections = (name) => {
 export const counts = { components: 100, gameComponents: 34, spatialComponents: 75, icons: 160 };
 export const items = buildInventory({
   demos, blocks, spatialDemos, fonts: FONT_FAMILIES, gameSections: sections("GAME_SECTIONS"), spatialSections: [["Controls", ["spatial-button"]]],
-  palettes: ["village", "meadow", "lotus", "river", "lantern"], materials: ["plastic", "glass", "paper"], counts,
+  palettes: ["village", "meadow", "lotus", "river", "lantern", "white", "black"], materials: ["plastic", "glass", "paper"], counts,
 });
 
 export const store = storeItems(items), library = libraryItems(items);

@@ -53,7 +53,7 @@ Details, the monorepo and Next.js App Router (`"use client"`) checks: [reference
 
 - Material, with `data-material` on `<html>` or on one section: Plastic is the default (no attribute),
   `data-material="glass"` is Liquid Glass, `data-material="paper"` is Paper.
-- Palette, with `data-palette`: `village`, `meadow`, `lotus`, `river`, `lantern` (dark). No attribute: Village in light
+- Palette, with `data-palette`: `village`, `meadow`, `lotus`, `river`, `lantern` (dark), `white`, `black` (dark). No attribute: Village in light
   mode and Lantern in dark mode, following the system.
 
 More in [references/materials-and-palettes.md](references/materials-and-palettes.md).

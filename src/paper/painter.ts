@@ -1,6 +1,6 @@
 // Paper painter: binds the canvas painter to the DOM. Every DOM access stays inside a function, so importing this
 // module on the server is safe (prerender): nothing is painted until initPaperPencil runs in the browser.
-import { clamp, jitterColor, mix, rng, shade, toRGB } from "./color";
+import { clamp, isGrey, jitterColor, mix, rng, shade, toRGB } from "./color";
 import { CTA_CONTRAST, labelSafe, relL, sheetFor } from "./contrast";
 import { paintPencil, type PaintOptions, type PaperMotionData } from "./grain";
 import { detectFeatures, kitMotionScale, resolveMotionMode, resolvePencilShown } from "./modes";
@@ -203,13 +203,14 @@ function measure(el: PaperEl, o: Readonly<TargetOptions>, motionDefault: PaperMo
   if (o.kind === "button") fill = mix(fill, [255, 255, 255], 0.06);
   if (o.light && relL(surface) >= 0.2) fill = mix(fill, [255, 255, 255], o.light);   // (light palettes only: on a dark sheet a field stays dark)
   const pencil = resolveVar(el, "--gz-outline", [140, 90, 104], cs);
-  let line = strong ? mix(fill, [60, 24, 36], 0.65) : mix(shade(fill, -0.66), pencil, 0.35);   // border: darker, so it reads clearly
+  const dark: RGB | undefined = isGrey(surface) ? [20, 20, 20] : undefined;   // undefined: the plum shade
+  let line = strong ? mix(fill, dark ?? [60, 24, 36], 0.65) : mix(shade(fill, -0.66, dark), pencil, 0.35);   // border: darker, so it reads clearly
   // on a dark sheet "darker" vanishes into the fill: a form control's frame is a lighter pencil, so it can still be seen (Lantern)
   if (o.frame && !strong && relL(surface) < 0.2) line = mix(fill, resolveVar(el, "--gz-text-muted", [190, 180, 200], cs), 0.55);
   // an invalid field is told by its frame: the pencil takes the danger colour (one frame, not a second line around it)
   if (o.bg && el.matches('[aria-invalid="true"], :has(> [aria-invalid="true"])')) line = mix(line, resolveVar(el, "--gz-danger", [168, 52, 40], cs), 0.9);
   const wallVar = resolveVar(el, strong ? "--wall" : "--gz-surface-wall", mix(fill, [120, 60, 70], 0.3), cs);
-  const wall = strong ? mix(wallVar, shade(fill, -0.3), 0.55) : mix(shade(wallVar, -0.06), surface, 0.35);
+  const wall = strong ? mix(wallVar, shade(fill, -0.3, dark), 0.55) : mix(shade(wallVar, -0.06, dark), surface, 0.35);
   // a big sheet (a panel, a table, a board) is drawn at 1x: four times the pixels cost four times the freeze, and a very large
   // canvas is what a phone's browser fails to encode (the sheet then came out blank)
   const dpr = w * h > BIG_SHEET ? 1 : Math.min(2, window.devicePixelRatio || 1);

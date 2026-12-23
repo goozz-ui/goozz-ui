@@ -12,7 +12,7 @@ type GoozzFrameProps = React.ComponentProps<"div"> & {
   /** The time to draw, in seconds: in Remotion, `useCurrentFrame() / fps`. */
   time: number;
   /** Goozz palette to paint with (data-palette). */
-  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
 };
 
 /**

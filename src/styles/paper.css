@@ -34,6 +34,8 @@
 :is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]):not(#_) { --gz-outline: #9D6975; }
 :is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]):not(#_) { --gz-outline: #678292; }
 :is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]):not(#_) { --gz-outline: #3F3858; }
+:is([data-palette="white"] [data-material="paper"], [data-material="paper"][data-palette="white"]):not(#_) { --gz-outline: #7F7F7F; }
+:is([data-palette="black"] [data-material="paper"], [data-material="paper"][data-palette="black"]):not(#_) { --gz-outline: #5F5F5F; }
 /* Dark palettes: nothing to lift here. The painter draws dark sheets on a dark paper (sheetFor in src/paper/contrast.ts), so
    the grain never lights up under the text: --gz-text-muted keeps the palette's own value (checked by scripts/check-paper-pixels.mjs). */
 
@@ -56,6 +58,8 @@
 :where(:is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #5B2E3C; }
 :where(:is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #2B4150; }
 :where(:is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #0C0A14; }
+:where(:is([data-palette="white"] [data-material="paper"], [data-material="paper"][data-palette="white"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #1F1F1F; }
+:where(:is([data-palette="black"] [data-material="paper"], [data-material="paper"][data-palette="black"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #474747; }
 
 @layer components {
   @scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"], [data-material="business"]) {

@@ -41,7 +41,7 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 
 | Path | What |
 |---|---|
-| `src/tokens/tokens.json` | Source of truth: base tokens and the five palettes. |
+| `src/tokens/tokens.json` | Source of truth: base tokens and the seven palettes. |
 | `src/styles/components.css` | Component skins and motion as plain classes (`gz-button`, `gz-card`, …). |
 | `public/r/goozz.css` | Generated: tokens + skins in one file, what users install. |
 | `src/components/ui/` | The components (shadcn APIs). |

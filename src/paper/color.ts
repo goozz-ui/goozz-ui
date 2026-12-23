@@ -43,7 +43,9 @@ function parseColor(css: string): RGBA {
   return [d[0], d[1], d[2], d[3] / 255];
 }
 export const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-export const shade = (c: RGB, t: number): RGB => (t >= 0 ? mix(c, [255, 255, 255], t) : mix(c, [40, 12, 24], -t));
+export const shade = (c: RGB, t: number, dark: RGB = [40, 12, 24]): RGB => (t >= 0 ? mix(c, [255, 255, 255], t) : mix(c, dark, -t));
+/** A colour with no tint. A palette whose surface is one (White, Black) is drawn with grey shadows on white paper, not plum on cream. */
+export const isGrey = (c: RGB): boolean => c[0] === c[1] && c[1] === c[2];
 export const css = (c: RGB | RGBA, a = 1): string => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 
 export const PAPER: RGB = [255, 251, 244];

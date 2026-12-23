@@ -134,7 +134,7 @@ async function axe(page, selector) {
 }
 
 const browser = await chromium.launch();
-for (const palette of ["village", "lantern"]) {
+for (const palette of ["village", "lantern", "white", "black"]) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   for (const path of PAGES) {
