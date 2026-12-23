@@ -1,6 +1,6 @@
 # Palettes
 
-Five palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on any element to theme just that part.
+Seven palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on any element to theme just that part.
 
 ```html
 <html data-palette="meadow">
@@ -31,6 +31,14 @@ Morning river and sky: clear blues with sandy banks.
 
 Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 
+## White
+
+Pure white with black ink. Only states such as success, danger and rewards keep a colour.
+
+## Black · dark
+
+Dark. Pure black with white ink. Only states such as success, danger and rewards keep a colour.
+
 ## Icon colours
 
 Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
@@ -42,6 +50,8 @@ Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz
 | Lotus |  | #F2C2CF | #F5D79A | #F3B7C3 | #CFE6D2 |
 | River |  | #BCD7EA | #EEDCB0 | #F2C8C0 | #C6E6D9 |
 | Lantern |  | #6F5634 | #64583A | #6E4540 | #3D5470 |
+| White |  | #D6D6D6 | #EBEBEB | #BDBDBD | #F2F2F2 |
+| Black |  | #5C5C5C | #404040 | #707070 | #333333 |
 
 ```text
 /* recolour the icons of one section */
@@ -371,5 +381,107 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-icon-secondary`: #64583A
 - `--gz-icon-accent`: #6E4540
 - `--gz-icon-soft`: #3D5470
+
+### White (`white`, light)
+
+Pure white with black ink. Only states such as success, danger and rewards keep a colour.
+
+- `--gz-page`: #FFFFFF
+- `--gz-page-sky`: #FFFFFF
+- `--gz-surface`: #FFFFFF
+- `--gz-surface-top`: #FFFFFF
+- `--gz-surface-bottom`: #F5F5F5
+- `--gz-surface-wall`: #C2C2C2
+- `--gz-surface-sunken`: #EDEDED
+- `--gz-text`: #0A0A0A
+- `--gz-text-muted`: #565656
+- `--gz-text-inverse`: #FFFFFF
+- `--gz-outline`: #1F1F1F
+- `--gz-outline-soft`: #6E6E6E
+- `--gz-primary`: #2B2B2B
+- `--gz-primary-wall`: #000000
+- `--gz-primary-text`: #FFFFFF
+- `--gz-secondary`: #E6E6E6
+- `--gz-secondary-wall`: #B3B3B3
+- `--gz-secondary-text`: #0A0A0A
+- `--gz-success`: #1F7A45
+- `--gz-success-wall`: #125430
+- `--gz-success-text`: #FFFFFF
+- `--gz-success-bright`: #4CB978
+- `--gz-reward`: #F0B93A
+- `--gz-reward-wall`: #BC8A1C
+- `--gz-reward-text`: #0A0A0A
+- `--gz-danger`: #B3261E
+- `--gz-danger-wall`: #7F1812
+- `--gz-danger-text`: #FFFFFF
+- `--gz-info`: #4A6A8A
+- `--gz-info-text`: #FFFFFF
+- `--gz-warning`: #8A5F00
+- `--gz-accent`: #D6D6D6
+- `--gz-accent-text`: #0A0A0A
+- `--gz-tint-success`: #E8F5EC
+- `--gz-tint-info`: #EBF0F5
+- `--gz-tint-danger`: #FBE9E7
+- `--gz-tint-warning`: #FFF3D1
+- `--gz-ring`: #0A0A0A
+- `--gz-overlay`: rgb(0 0 0 / 0.5)
+- `--gz-contact`: rgb(0 0 0 / 0.3)
+- `--gz-tooltip`: #1F1F1F
+- `--gz-tooltip-text`: #FFFFFF
+- `--gz-icon-primary`: #D6D6D6
+- `--gz-icon-secondary`: #EBEBEB
+- `--gz-icon-accent`: #BDBDBD
+- `--gz-icon-soft`: #F2F2F2
+
+### Black (`black`, dark)
+
+Dark. Pure black with white ink. Only states such as success, danger and rewards keep a colour.
+
+- `--gz-page`: #000000
+- `--gz-page-sky`: #000000
+- `--gz-surface`: #141414
+- `--gz-surface-top`: #1F1F1F
+- `--gz-surface-bottom`: #0F0F0F
+- `--gz-surface-wall`: #2E2E2E
+- `--gz-surface-sunken`: #0A0A0A
+- `--gz-text`: #F5F5F5
+- `--gz-text-muted`: #ABABAB
+- `--gz-text-inverse`: #0A0A0A
+- `--gz-outline`: #474747
+- `--gz-outline-soft`: #6B6B6B
+- `--gz-primary`: #F2F2F2
+- `--gz-primary-wall`: #A3A3A3
+- `--gz-primary-text`: #0A0A0A
+- `--gz-secondary`: #333333
+- `--gz-secondary-wall`: #1C1C1C
+- `--gz-secondary-text`: #F5F5F5
+- `--gz-success`: #5FBF80
+- `--gz-success-wall`: #357A4D
+- `--gz-success-text`: #0A0A0A
+- `--gz-success-bright`: #83D69F
+- `--gz-reward`: #F5C451
+- `--gz-reward-wall`: #A87F22
+- `--gz-reward-text`: #0A0A0A
+- `--gz-danger`: #F07F72
+- `--gz-danger-wall`: #A34438
+- `--gz-danger-text`: #0A0A0A
+- `--gz-info`: #93AECB
+- `--gz-info-text`: #0A0A0A
+- `--gz-warning`: #F5C451
+- `--gz-accent`: #454545
+- `--gz-accent-text`: #F5F5F5
+- `--gz-tint-success`: #14261A
+- `--gz-tint-info`: #182029
+- `--gz-tint-danger`: #2E1714
+- `--gz-tint-warning`: #2B2210
+- `--gz-ring`: #F5F5F5
+- `--gz-overlay`: rgb(0 0 0 / 0.72)
+- `--gz-contact`: rgb(0 0 0 / 0.6)
+- `--gz-tooltip`: #F5F5F5
+- `--gz-tooltip-text`: #0A0A0A
+- `--gz-icon-primary`: #5C5C5C
+- `--gz-icon-secondary`: #404040
+- `--gz-icon-accent`: #707070
+- `--gz-icon-soft`: #333333
 
 Docs: https://www.goozz.io/docs/palettes/

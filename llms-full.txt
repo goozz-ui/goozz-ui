@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.38.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.47 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.39.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.48 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -40,7 +40,7 @@ Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). Lice
 
 ### Every path
 
-New project: let the kit own the page with `body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: `data-palette="village|meadow|lotus|river|lantern"` on `<html>` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is `data-material="glass"`, Paper is `data-material="paper"`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in the Paper material; `data-font="sans|paper"` picks one over the material.
+New project: let the kit own the page with `body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: `data-palette="village|meadow|lotus|river|lantern|white|black"` on `<html>` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is `data-material="glass"`, Paper is `data-material="paper"`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in the Paper material; `data-font="sans|paper"` picks one over the material.
 
 ### Agent install prompt
 
@@ -101,7 +101,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
    - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. Use data-material="business" for compact 2D applications. A page can mix them by section.
-   - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
+   - Palettes, with data-palette: village, meadow, lotus, river, lantern (dark), white (pure white) or black (pure black, dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
    - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
 
@@ -147,9 +147,9 @@ Mount physical 3D buttons, gauges, labels and panels on objects in WebGL, VR and
 
 ![The Pump Station app: the 3D pump with valves and gauges, the 2D schematic and the Inspector with a pressure chart.](https://www.goozz.io/play/art/pump-station.webp)
 
-#### Five palettes & four materials
+#### Seven palettes & four materials
 
-Every component works in each [palette](https://www.goozz.io/docs/palettes/), dark Lantern included, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
+Every component works in each [palette](https://www.goozz.io/docs/palettes/), from pure White to pure Black, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
 
 #### Goozz Icons
 
@@ -281,6 +281,18 @@ Docs: https://www.goozz.io/docs/migration/
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+### 0.39.0
+
+December 23, 2026
+
+#### New
+
+- White and Black, palettes without a tint: White (`data-palette="white"`, pure white with black ink) and Black (`data-palette="black"`, pure black with white ink). Only states such as success, danger and rewards keep a colour. Both work in every material, in 2D and 3D, and pass WCAG AA.
+
+#### Fixed
+
+- Business: a Badge with no `variant` had text at 2.5:1 to 3.1:1 on its tint in the light palettes. It now reads at 4.5:1 or more.
+
 ### 0.38.1
 
 December 22, 2026
@@ -299,7 +311,7 @@ The Business material, gone over part by part, and four new starters to go with 
 #### Changed
 
 - Business: a filled button is the main action. Destructive buttons and badges are now a light tint with a clear edge.
-- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in all five palettes. Focus and error rims are 2px.
+- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in every palette. Focus and error rims are 2px.
 - Business: disabled controls, tracks, Stepper, Rating, File Upload, Number Field, Time Series Chart, Gauge and Data Table are calmer, and chart text is easier to read.
 - Business Studio: CRM, Analytics, Admin and Operations each open with their own overview. Records are added and edited in a sheet, and every change can be undone.
 - A selected interactive Card (`aria-checked`, `aria-pressed` or `aria-selected`) shows its own ring.
@@ -570,7 +582,7 @@ Build a page with the same roles and scales as Goozz controls. Switch the palett
 
 ### Colour
 
-Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all five themes in [Palettes](https://www.goozz.io/docs/palettes/).
+Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all seven themes in [Palettes](https://www.goozz.io/docs/palettes/).
 
 **primary**: Aa
 
@@ -722,7 +734,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.38.1
+### Rendering on v0.39.0
 
 Ready
 
@@ -730,15 +742,15 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic22.7 ms
+plastic24.7 ms
 
-glass16.1 ms
+glass18.6 ms
 
-paper16.9 ms
+paper19.5 ms
 
-business19.5 ms
+business20.5 ms
 
-**60.01 FPS**: during button transform
+**60 FPS**: during button transform
 
 **0 / 60**: frames over 25 ms
 
@@ -746,54 +758,54 @@ business19.5 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 4.5 | 0.2 |
-| Button | plastic | 500 | 22.7 | 0.5 |
-| Button | plastic | 1000 | 39.4 | 0.7 |
-| Card | plastic | 100 | 2.1 | 0 |
-| Card | plastic | 500 | 9.4 | 0.3 |
-| Card | plastic | 1000 | 20.2 | 0.5 |
-| Input | plastic | 100 | 3.1 | 0.1 |
-| Input | plastic | 500 | 12.8 | 0.3 |
-| Input | plastic | 1000 | 26.9 | 0.6 |
-| Button | glass | 100 | 3.5 | 0.1 |
-| Button | glass | 500 | 16.1 | 0.3 |
-| Button | glass | 1000 | 33 | 0.6 |
-| Card | glass | 100 | 2.1 | 0.1 |
-| Card | glass | 500 | 9.8 | 0.3 |
-| Card | glass | 1000 | 25.2 | 0.6 |
-| Input | glass | 100 | 2.6 | 0.1 |
-| Input | glass | 500 | 12.6 | 0.3 |
-| Input | glass | 1000 | 26.8 | 0.7 |
-| Button | paper | 100 | 3.7 | 0.2 |
-| Button | paper | 500 | 16.9 | 0.3 |
-| Button | paper | 1000 | 34.5 | 0.8 |
-| Card | paper | 100 | 2.4 | 0.2 |
-| Card | paper | 500 | 11.3 | 0.4 |
-| Card | paper | 1000 | 22.9 | 0.7 |
-| Input | paper | 100 | 3.3 | 0.1 |
-| Input | paper | 500 | 17.5 | 0.4 |
-| Input | paper | 1000 | 35.1 | 0.7 |
-| Button | business | 100 | 4.3 | 0.1 |
-| Button | business | 500 | 19.5 | 0.4 |
-| Button | business | 1000 | 39.8 | 0.7 |
-| Card | business | 100 | 2.6 | 0.1 |
-| Card | business | 500 | 20.7 | 0.4 |
-| Card | business | 1000 | 24.4 | 0.6 |
-| Input | business | 100 | 3.6 | 0.1 |
-| Input | business | 500 | 15.9 | 0.4 |
-| Input | business | 1000 | 33.1 | 0.7 |
+| Button | plastic | 100 | 4.8 | 0.2 |
+| Button | plastic | 500 | 24.7 | 0.5 |
+| Button | plastic | 1000 | 43.9 | 0.8 |
+| Card | plastic | 100 | 2.3 | 0.2 |
+| Card | plastic | 500 | 11.1 | 0.4 |
+| Card | plastic | 1000 | 28.9 | 0.7 |
+| Input | plastic | 100 | 3.2 | 0.2 |
+| Input | plastic | 500 | 14 | 0.4 |
+| Input | plastic | 1000 | 34.5 | 0.6 |
+| Button | glass | 100 | 3.6 | 0.1 |
+| Button | glass | 500 | 18.6 | 0.4 |
+| Button | glass | 1000 | 36.5 | 0.7 |
+| Card | glass | 100 | 2.3 | 0.1 |
+| Card | glass | 500 | 11 | 0.3 |
+| Card | glass | 1000 | 25.3 | 0.7 |
+| Input | glass | 100 | 2.9 | 0.1 |
+| Input | glass | 500 | 14.9 | 0.5 |
+| Input | glass | 1000 | 30.1 | 0.8 |
+| Button | paper | 100 | 4.2 | 0.1 |
+| Button | paper | 500 | 19.5 | 0.4 |
+| Button | paper | 1000 | 40 | 0.8 |
+| Card | paper | 100 | 2.6 | 0.1 |
+| Card | paper | 500 | 11.1 | 0.3 |
+| Card | paper | 1000 | 23.3 | 0.8 |
+| Input | paper | 100 | 3.4 | 0 |
+| Input | paper | 500 | 18.4 | 0.4 |
+| Input | paper | 1000 | 36.5 | 0.6 |
+| Button | business | 100 | 4.3 | 0.2 |
+| Button | business | 500 | 20.5 | 0.4 |
+| Button | business | 1000 | 40.9 | 0.7 |
+| Card | business | 100 | 2.9 | 0.1 |
+| Card | business | 500 | 21.2 | 0.3 |
+| Card | business | 1000 | 26.2 | 0.6 |
+| Input | business | 100 | 3.3 | 0.1 |
+| Input | business | 500 | 16.8 | 0.3 |
+| Input | business | 1000 | 34.2 | 0.7 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**42.7 ms**: mount · 7.5 ms scroll · 21 DOM rows
+1,000 records**16.4 ms**: mount · 15.5 ms scroll · 21 DOM rows
 
-10,000 records**14.4 ms**: mount · 19.9 ms scroll · 21 DOM rows
+10,000 records**13.7 ms**: mount · 19.4 ms scroll · 21 DOM rows
 
-100,000 records**125.2 ms**: mount · 19.9 ms scroll · 21 DOM rows
+100,000 records**127.2 ms**: mount · 15.4 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.38.1
+### Sizes and checks on v0.39.0
 
 Measured on 2026-12-23, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
@@ -801,11 +813,11 @@ linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 hea
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**1.47 ms**: Median of 7 warm runs
+Server render (100 buttons)**2.53 ms**: Median of 7 warm runs
 
-Heap delta after GC**325.1 kB**: Single run · not leak proof
+Heap delta after GC**340.7 kB**: Single run · not leak proof
 
-WebGL spatial**44.44 ms**: 57 draw calls · 44330 tris
+WebGL spatial**63.88 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -815,18 +827,18 @@ WebGL spatial**44.44 ms**: 57 draw calls · 44330 tris
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
-| `All` | 958.5 kB | 247.0 kB | 195.6 kB |
-| `Styles` | 445.3 kB | 67.4 kB | 52.1 kB |
+| `All` | 961.4 kB | 247.7 kB | 196.0 kB |
+| `Styles` | 447.9 kB | 68.0 kB | 52.5 kB |
 
 #### Interaction to next animation callback
 
-Hover**15.1 ms**
+Hover**15.4 ms**
 
-Click**15.1 ms**
+Click**13.5 ms**
 
-Input**11.5 ms**
+Input**9 ms**
 
-Drag**11.5 ms**
+Drag**9.5 ms**
 
 ### Method
 
@@ -842,7 +854,7 @@ Docs: https://www.goozz.io/docs/benchmarks/
 
 ## Palettes
 
-Five palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on any element to theme just that part.
+Seven palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on any element to theme just that part.
 
 ```html
 <html data-palette="meadow">
@@ -873,6 +885,14 @@ Morning river and sky: clear blues with sandy banks.
 
 Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 
+### White
+
+Pure white with black ink. Only states such as success, danger and rewards keep a colour.
+
+### Black · dark
+
+Dark. Pure black with white ink. Only states such as success, danger and rewards keep a colour.
+
 ### Icon colours
 
 Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz.io/docs/icons/), the soft tint under each icon's line: `--gz-icon-primary` (the main body), `--gz-icon-secondary` (the second part), `--gz-icon-accent` (small highlights) and `--gz-icon-soft` (calm backgrounds). Set them on any element to recolour the icons inside it, or give one icon its own colours with the `colors` prop. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide.
@@ -884,6 +904,8 @@ Every palette also sets the four colour roles of [Goozz Icons](https://www.goozz
 | Lotus |  | #F2C2CF | #F5D79A | #F3B7C3 | #CFE6D2 |
 | River |  | #BCD7EA | #EEDCB0 | #F2C8C0 | #C6E6D9 |
 | Lantern |  | #6F5634 | #64583A | #6E4540 | #3D5470 |
+| White |  | #D6D6D6 | #EBEBEB | #BDBDBD | #F2F2F2 |
+| Black |  | #5C5C5C | #404040 | #707070 | #333333 |
 
 ```text
 /* recolour the icons of one section */
@@ -1214,6 +1236,108 @@ Dark. An evening lit by an oil lamp: deep indigo, warm amber.
 - `--gz-icon-accent`: #6E4540
 - `--gz-icon-soft`: #3D5470
 
+#### White (`white`, light)
+
+Pure white with black ink. Only states such as success, danger and rewards keep a colour.
+
+- `--gz-page`: #FFFFFF
+- `--gz-page-sky`: #FFFFFF
+- `--gz-surface`: #FFFFFF
+- `--gz-surface-top`: #FFFFFF
+- `--gz-surface-bottom`: #F5F5F5
+- `--gz-surface-wall`: #C2C2C2
+- `--gz-surface-sunken`: #EDEDED
+- `--gz-text`: #0A0A0A
+- `--gz-text-muted`: #565656
+- `--gz-text-inverse`: #FFFFFF
+- `--gz-outline`: #1F1F1F
+- `--gz-outline-soft`: #6E6E6E
+- `--gz-primary`: #2B2B2B
+- `--gz-primary-wall`: #000000
+- `--gz-primary-text`: #FFFFFF
+- `--gz-secondary`: #E6E6E6
+- `--gz-secondary-wall`: #B3B3B3
+- `--gz-secondary-text`: #0A0A0A
+- `--gz-success`: #1F7A45
+- `--gz-success-wall`: #125430
+- `--gz-success-text`: #FFFFFF
+- `--gz-success-bright`: #4CB978
+- `--gz-reward`: #F0B93A
+- `--gz-reward-wall`: #BC8A1C
+- `--gz-reward-text`: #0A0A0A
+- `--gz-danger`: #B3261E
+- `--gz-danger-wall`: #7F1812
+- `--gz-danger-text`: #FFFFFF
+- `--gz-info`: #4A6A8A
+- `--gz-info-text`: #FFFFFF
+- `--gz-warning`: #8A5F00
+- `--gz-accent`: #D6D6D6
+- `--gz-accent-text`: #0A0A0A
+- `--gz-tint-success`: #E8F5EC
+- `--gz-tint-info`: #EBF0F5
+- `--gz-tint-danger`: #FBE9E7
+- `--gz-tint-warning`: #FFF3D1
+- `--gz-ring`: #0A0A0A
+- `--gz-overlay`: rgb(0 0 0 / 0.5)
+- `--gz-contact`: rgb(0 0 0 / 0.3)
+- `--gz-tooltip`: #1F1F1F
+- `--gz-tooltip-text`: #FFFFFF
+- `--gz-icon-primary`: #D6D6D6
+- `--gz-icon-secondary`: #EBEBEB
+- `--gz-icon-accent`: #BDBDBD
+- `--gz-icon-soft`: #F2F2F2
+
+#### Black (`black`, dark)
+
+Dark. Pure black with white ink. Only states such as success, danger and rewards keep a colour.
+
+- `--gz-page`: #000000
+- `--gz-page-sky`: #000000
+- `--gz-surface`: #141414
+- `--gz-surface-top`: #1F1F1F
+- `--gz-surface-bottom`: #0F0F0F
+- `--gz-surface-wall`: #2E2E2E
+- `--gz-surface-sunken`: #0A0A0A
+- `--gz-text`: #F5F5F5
+- `--gz-text-muted`: #ABABAB
+- `--gz-text-inverse`: #0A0A0A
+- `--gz-outline`: #474747
+- `--gz-outline-soft`: #6B6B6B
+- `--gz-primary`: #F2F2F2
+- `--gz-primary-wall`: #A3A3A3
+- `--gz-primary-text`: #0A0A0A
+- `--gz-secondary`: #333333
+- `--gz-secondary-wall`: #1C1C1C
+- `--gz-secondary-text`: #F5F5F5
+- `--gz-success`: #5FBF80
+- `--gz-success-wall`: #357A4D
+- `--gz-success-text`: #0A0A0A
+- `--gz-success-bright`: #83D69F
+- `--gz-reward`: #F5C451
+- `--gz-reward-wall`: #A87F22
+- `--gz-reward-text`: #0A0A0A
+- `--gz-danger`: #F07F72
+- `--gz-danger-wall`: #A34438
+- `--gz-danger-text`: #0A0A0A
+- `--gz-info`: #93AECB
+- `--gz-info-text`: #0A0A0A
+- `--gz-warning`: #F5C451
+- `--gz-accent`: #454545
+- `--gz-accent-text`: #F5F5F5
+- `--gz-tint-success`: #14261A
+- `--gz-tint-info`: #182029
+- `--gz-tint-danger`: #2E1714
+- `--gz-tint-warning`: #2B2210
+- `--gz-ring`: #F5F5F5
+- `--gz-overlay`: rgb(0 0 0 / 0.72)
+- `--gz-contact`: rgb(0 0 0 / 0.6)
+- `--gz-tooltip`: #F5F5F5
+- `--gz-tooltip-text`: #0A0A0A
+- `--gz-icon-primary`: #5C5C5C
+- `--gz-icon-secondary`: #404040
+- `--gz-icon-accent`: #707070
+- `--gz-icon-soft`: #333333
+
 Docs: https://www.goozz.io/docs/palettes/
 
 ## Materials
@@ -1536,7 +1660,7 @@ The same part, in each material:
 
 ### Readable by default
 
-- Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all five palettes, over the page and over the backdrop's colour pools (checked by `pnpm contrast`).
+- Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all seven palettes, over the page and over the backdrop's colour pools (checked by `pnpm contrast`).
 - Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
 
@@ -2088,7 +2212,7 @@ Small sizes stay clean: fine details (the coin's star, the sun's face, the mail'
 
 ### Colour roles
 
-Every tint path belongs to one of four roles. A role's colour comes from the `colors` prop first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the five palettes sets the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads.
+Every tint path belongs to one of four roles. A role's colour comes from the `colors` prop first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the seven palettes sets the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads, greys in White and Black.
 
 | Role | CSS variable | Used for |
 |---|---|---|
@@ -3295,7 +3419,7 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 - Rarity colours come from the palette (`--gz-rarity-common` … `--gz-rarity-legendary`). Pass `rarities` to use your own names and colours.
 - Card elements come from `DEFAULT_ELEMENTS`; pass `elements` with your own set.
 - Every `render*` prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.
-- All five [palettes](https://www.goozz.io/docs/palettes/) and the [glass material](https://www.goozz.io/docs/materials/) apply to the game components too.
+- All seven [palettes](https://www.goozz.io/docs/palettes/) and the [glass material](https://www.goozz.io/docs/materials/) apply to the game components too.
 
 ### Input and accessibility
 
@@ -3363,7 +3487,7 @@ fusermount3 -u -- /tmp/goozz
 |---|---|
 | `goozz-ui://overview.md` | What Goozz UI is and every page of the docs |
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
-| `goozz-ui://palettes.md` | The five palettes and their colour roles |
+| `goozz-ui://palettes.md` | The seven palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
 | `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, migration, changelog, fundamentals, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
@@ -6500,7 +6624,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 187 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, five palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 187 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -8329,7 +8453,7 @@ export const Stack = layout("stack");
 export const Inline = layout("inline");
 
 export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
-  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
   material?: "plastic" | "glass" | "paper" | "business";
   density?: "compact" | "comfortable";
   motionProfile?: MotionProfile;
@@ -9701,7 +9825,7 @@ function Scene() {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | time | `number` | – | The moment to draw, in seconds. |
-| palette | `"village" \| "meadow" \| "lotus" \| "river" \| "lantern"` | – | Sets data-palette on the frame. |
+| palette | `"village" \| "meadow" \| "lotus" \| "river" \| "lantern" \| "white" \| "black"` | – | Sets data-palette on the frame. |
 | useGoozzTime({ paused? }) | `() => number` | – | The frame's time inside a GoozzFrame, else seconds since mount on a live clock. |
 | useIsGoozzFrame() | `() => boolean` | – | Whether the caller is drawn one frame at a time. |
 | @/lib/timeline | `progress, pop, pulse, keyframes, ease, lerp, within` | – | Pure helpers that turn a time into a number: eased progress between two times, a springy pop, a pulse, keyframed numbers and tuples. |
@@ -9772,7 +9896,7 @@ type GoozzFrameProps = React.ComponentProps<"div"> & {
   /** The time to draw, in seconds: in Remotion, `useCurrentFrame() / fps`. */
   time: number;
   /** Goozz palette to paint with (data-palette). */
-  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
 };
 
 /**
@@ -25717,7 +25841,7 @@ Static art: no clock, so it needs no `at`.
 
 Pass `aria-label` when the face carries meaning (for example the speaker of a cut-in); otherwise it is hidden from assistive tech.
 
-Colours default to the palette; the face checks out in all five palettes, including Lantern.
+Colours default to the palette; the face checks out in all seven palettes, including Lantern and Black.
 
 Characters are recipes: make your own from `topper`, `skin`, `hair` and `topperColor`.
 
@@ -31005,7 +31129,7 @@ import { SpatialLabel, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 Set `userData={{ spatialOccluder: true }}` on machine housings or walls so `occlusion="hide"` and `occlusion="fade"` raycast cleanly against them.
 
-Colors read from `--gz-*` CSS variables and update automatically across all five Goozz palettes including Lantern dark.
+Colors read from `--gz-*` CSS variables and update automatically across all seven Goozz palettes, the dark Lantern and Black included.
 
 The pill follows the 2D `StatusIndicator` (`.gz-status`): a 12px jewel lamp in an outline ring, 8px before its label, set in the type of `.gz-status__label`. A selected label wears the same 3px `--gz-ring` band as `.gz-status[data-selected]`.
 
@@ -69382,7 +69506,7 @@ A 40-second tour of the Paper material: the three ways components appear (at onc
 index.html:
 
 ```html
-<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark). -->
+<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark), white, black (dark). -->
 <html data-material="glass" data-palette="lantern">
 ```
 

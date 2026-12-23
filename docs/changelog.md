@@ -2,6 +2,18 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.39.0
+
+December 23, 2026
+
+### New
+
+- White and Black, palettes without a tint: White (`data-palette="white"`, pure white with black ink) and Black (`data-palette="black"`, pure black with white ink). Only states such as success, danger and rewards keep a colour. Both work in every material, in 2D and 3D, and pass WCAG AA.
+
+### Fixed
+
+- Business: a Badge with no `variant` had text at 2.5:1 to 3.1:1 on its tint in the light palettes. It now reads at 4.5:1 or more.
+
 ## 0.38.1
 
 December 22, 2026
@@ -20,7 +32,7 @@ The Business material, gone over part by part, and four new starters to go with 
 ### Changed
 
 - Business: a filled button is the main action. Destructive buttons and badges are now a light tint with a clear edge.
-- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in all five palettes. Focus and error rims are 2px.
+- Business: the rim of every control reaches 3:1 contrast on a card and on the page, in every palette. Focus and error rims are 2px.
 - Business: disabled controls, tracks, Stepper, Rating, File Upload, Number Field, Time Series Chart, Gauge and Data Table are calmer, and chart text is easier to read.
 - Business Studio: CRM, Analytics, Admin and Operations each open with their own overview. Records are added and edited in a sheet, and every change can be undone.
 - A selected interactive Card (`aria-checked`, `aria-pressed` or `aria-selected`) shows its own ring.

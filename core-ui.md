@@ -14,7 +14,7 @@ Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and 
 
 ## One kit, 4 feels.
 
-The same components, switched live. Pick a material, then a palette (5 of them, plus Auto for light and dark).
+The same components, switched live. Pick a material, then a palette (7 of them, plus Auto for light and dark).
 
 **Original.** Soft plastic: a face, a solid wall and a shadow that sinks when you press.
 

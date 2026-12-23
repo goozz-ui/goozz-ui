@@ -51,7 +51,7 @@ import { SpatialLabel, SpatialOrbitControls } from "@goozz-ui/ui/spatial"
 
 Set `userData={{ spatialOccluder: true }}` on machine housings or walls so `occlusion="hide"` and `occlusion="fade"` raycast cleanly against them.
 
-Colors read from `--gz-*` CSS variables and update automatically across all five Goozz palettes including Lantern dark.
+Colors read from `--gz-*` CSS variables and update automatically across all seven Goozz palettes, the dark Lantern and Black included.
 
 The pill follows the 2D `StatusIndicator` (`.gz-status`): a 12px jewel lamp in an outline ring, 8px before its label, set in the type of `.gz-status__label`. A selected label wears the same 3px `--gz-ring` band as `.gz-status[data-selected]`.
 

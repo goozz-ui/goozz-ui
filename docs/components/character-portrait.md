@@ -36,7 +36,7 @@ Static art: no clock, so it needs no `at`.
 
 Pass `aria-label` when the face carries meaning (for example the speaker of a cut-in); otherwise it is hidden from assistive tech.
 
-Colours default to the palette; the face checks out in all five palettes, including Lantern.
+Colours default to the palette; the face checks out in all seven palettes, including Lantern and Black.
 
 Characters are recipes: make your own from `topper`, `skin`, `hair` and `topperColor`.
 

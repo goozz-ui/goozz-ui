@@ -43,7 +43,7 @@ Materials, palettes, fonts, icons and sound, all made for the kit.
    [Try materials](https://www.goozz.io/docs/materials/)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/styles/paper.css)
 - ### Palettes
    
-   5 colour palettes (Village, Meadow, Lotus, River and the dark Lantern) on one set of colour roles.
+   7 colour palettes (Village, Meadow, Lotus, River, the dark Lantern, pure White and pure Black) on one set of colour roles.
    
    [Try palettes](https://www.goozz.io/docs/palettes/)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/tokens/tokens.json)
 - ### Goozz Sans

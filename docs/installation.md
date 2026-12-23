@@ -256,7 +256,7 @@ Keep one visual language between your web pages and your game. Tokens become USS
 
 ## Designer: tokens
 
-`@goozz-ui/ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the five palettes. See [Tokens](https://www.goozz.io/docs/tokens/) and [Palettes](https://www.goozz.io/docs/palettes/).
+`@goozz-ui/ui/tokens.json` holds radius, depth, shadows, spacing, type, motion and the seven palettes. See [Tokens](https://www.goozz.io/docs/tokens/) and [Palettes](https://www.goozz.io/docs/palettes/).
 
 ## Choose a palette, material & theme
 

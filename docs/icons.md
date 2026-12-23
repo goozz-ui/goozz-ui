@@ -241,7 +241,7 @@ Small sizes stay clean: fine details (the coin's star, the sun's face, the mail'
 
 ## Colour roles
 
-Every tint path belongs to one of four roles. A role's colour comes from the `colors` prop first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the five palettes sets the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads.
+Every tint path belongs to one of four roles. A role's colour comes from the `colors` prop first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the seven palettes sets the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads, greys in White and Black.
 
 | Role | CSS variable | Used for |
 |---|---|---|

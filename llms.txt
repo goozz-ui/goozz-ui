@@ -1,12 +1,12 @@
 # Goozz UI
 
-> Goozz UI is an open-source (MIT) React UI kit: 187 tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, 160 matching icons, 5 palettes and 4 materials. Install with npm, the shadcn GitHub Registry or plain CSS.
+> Goozz UI is an open-source (MIT) React UI kit: 187 tactile components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR, 160 matching icons, 7 palettes and 4 materials. Install with npm, the shadcn GitHub Registry or plain CSS.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.38.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.47 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 5 palettes (village, meadow, lotus, river, lantern), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.39.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.48 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -19,7 +19,7 @@ Quick install:
 - npm (React 19, no Tailwind needed): `npm install @goozz-ui/ui`, then in the root entry file `import "@goozz-ui/ui/fonts.css"` and `import "@goozz-ui/ui/styles.css"` (on Tailwind CSS v4 import `@goozz-ui/ui/goozz.css` instead of `styles.css`). Components: `import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@goozz-ui/ui"`; 3D / VR / AR Spatial: `npm install three @react-three/fiber @react-three/xr` and `import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@goozz-ui/ui/spatial"`. Mount `<Toaster />` once for `toast`; wrap the app in `<TooltipProvider>` for tooltips.
 - shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run `npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/<component>` (including `game-shell`, `knob`, `gauge`, `sound`, `spatial-button`, `spatial-gauge`, `spatial-label`, `spatial-panel`) and `npm install @goozz-ui/ui` (for the font files), then in the global CSS after the shadcn variables: `@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";`.
 - CSS only (any stack): `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />` and `<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />`, then classes such as `gz-button gz-button--reward`.
-- Palettes: `data-palette="village|meadow|lotus|river|lantern"` on `<html>` or on a section. 4 materials, set with `data-material` on the page or a section: Plastic (the default, no attribute), Liquid Glass (`glass`), Paper (`paper`), Business (`business`).
+- Palettes: `data-palette="village|meadow|lotus|river|lantern|white|black"` on `<html>` or on a section. 4 materials, set with `data-material` on the page or a section: Plastic (the default, no attribute), Liquid Glass (`glass`), Paper (`paper`), Business (`business`).
 - Icons (`npm install @goozz-ui/icons`, 160 icons, MIT): lucide-react names and props on Lucide's grid (swap the import line), small details dropped below 20 px, with a tint layer in four colour roles (`colors` prop, then `--gz-icon-primary|secondary|accent|soft` on an ancestor, then the icon's own colour). Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. Docs: https://www.goozz.io/docs/icons.md
 - MCP server: `claude mcp add goozz-ui -- npx -y @goozz-ui/mcp`, or `{ "command": "npx", "args": ["-y", "@goozz-ui/mcp"] }` in other clients.
 
@@ -86,7 +86,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
    - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. Use data-material="business" for compact 2D applications. A page can mix them by section.
-   - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
+   - Palettes, with data-palette: village, meadow, lotus, river, lantern (dark), white (pure white) or black (pure black, dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
    - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
 
@@ -115,7 +115,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
 - [Changelog](https://www.goozz.io/docs/changelog.md): What is new, changed and fixed in each release of Goozz UI, with dates and links to the migration guide.
 - [Fundamentals](https://www.goozz.io/docs/fundamentals.md): Colour, typography, spacing, radius, elevation, motion and responsive 2D layout.
 - [Benchmarks](https://www.goozz.io/docs/benchmarks.md): Measure rendering, layout and motion on your device and compare published Goozz UI results.
-- [Palettes](https://www.goozz.io/docs/palettes.md): Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute.
+- [Palettes](https://www.goozz.io/docs/palettes.md): Seven colour palettes (Village, Meadow, Lotus, River, Lantern dark, pure White and pure Black) on one set of colour roles. Switch with one attribute.
 - [Materials](https://www.goozz.io/docs/materials.md): Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette.
 - [Motion](https://www.goozz.io/docs/motion.md): Springy, physical motion for every component and gz-motion utilities, with reduced-motion support.
 - [Tokens](https://www.goozz.io/docs/tokens.md): Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file.

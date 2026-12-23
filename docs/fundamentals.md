@@ -4,7 +4,7 @@ Build a page with the same roles and scales as Goozz controls. Switch the palett
 
 ## Colour
 
-Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all five themes in [Palettes](https://www.goozz.io/docs/palettes/).
+Pair each fill with its matching text role. For ordinary copy use `--gz-text` on `--gz-surface`. Explore all seven themes in [Palettes](https://www.goozz.io/docs/palettes/).
 
 **primary**: Aa
 

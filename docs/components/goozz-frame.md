@@ -30,7 +30,7 @@ function Scene() {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | time | `number` | – | The moment to draw, in seconds. |
-| palette | `"village" \| "meadow" \| "lotus" \| "river" \| "lantern"` | – | Sets data-palette on the frame. |
+| palette | `"village" \| "meadow" \| "lotus" \| "river" \| "lantern" \| "white" \| "black"` | – | Sets data-palette on the frame. |
 | useGoozzTime({ paused? }) | `() => number` | – | The frame's time inside a GoozzFrame, else seconds since mount on a live clock. |
 | useIsGoozzFrame() | `() => boolean` | – | Whether the caller is drawn one frame at a time. |
 | @/lib/timeline | `progress, pop, pulse, keyframes, ease, lerp, within` | – | Pure helpers that turn a time into a number: eased progress between two times, a springy pop, a pulse, keyframed numbers and tuples. |
@@ -101,7 +101,7 @@ type GoozzFrameProps = React.ComponentProps<"div"> & {
   /** The time to draw, in seconds: in Remotion, `useCurrentFrame() / fps`. */
   time: number;
   /** Goozz palette to paint with (data-palette). */
-  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
 };
 
 /**

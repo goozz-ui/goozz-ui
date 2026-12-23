@@ -22,9 +22,9 @@ Mount physical 3D buttons, gauges, labels and panels on objects in WebGL, VR and
 
 ![The Pump Station app: the 3D pump with valves and gauges, the 2D schematic and the Inspector with a pressure chart.](https://www.goozz.io/play/art/pump-station.webp)
 
-### Five palettes & four materials
+### Seven palettes & four materials
 
-Every component works in each [palette](https://www.goozz.io/docs/palettes/), dark Lantern included, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
+Every component works in each [palette](https://www.goozz.io/docs/palettes/), from pure White to pure Black, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
 
 ### Goozz Icons
 

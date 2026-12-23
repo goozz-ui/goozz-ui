@@ -414,7 +414,7 @@ import { PerkPicker, SkillTree, BuffBar, spentPoints } from "@goozz-ui/ui"
 - Rarity colours come from the palette (`--gz-rarity-common` … `--gz-rarity-legendary`). Pass `rarities` to use your own names and colours.
 - Card elements come from `DEFAULT_ELEMENTS`; pass `elements` with your own set.
 - Every `render*` prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.
-- All five [palettes](https://www.goozz.io/docs/palettes/) and the [glass material](https://www.goozz.io/docs/materials/) apply to the game components too.
+- All seven [palettes](https://www.goozz.io/docs/palettes/) and the [glass material](https://www.goozz.io/docs/materials/) apply to the game components too.
 
 ## Input and accessibility
 
