@@ -5,6 +5,7 @@ import { BusinessWorkspace, type Settings, type Template } from "../examples/bus
 import source from "../examples/business.tsx?raw";
 import { CodeBlock } from "../site/CodeBlock";
 import { NavIcon } from "../site/nav-icons";
+import { setPalette, usePalette } from "../site/palette";
 
 const starters: Record<Template, string> = {
   CRM: "Users",
@@ -29,7 +30,9 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
 
 export function BusinessStudio() {
   const compact = useId();
-  const [settings, set] = useState<Settings>({ template: "CRM", palette: "village", compact: true, pageSize: 10 });
+  const [chosen, set] = useState<Settings>({ template: "CRM", compact: true, pageSize: 10 });
+  const palette = usePalette() as NonNullable<Settings["palette"]> | "auto";   // the site's palette, so the starter never disagrees with the page
+  const settings: Settings = { ...chosen, palette: palette === "auto" ? undefined : palette };
   const [state, setState] = useState<(typeof states)[number]>("ready");
   const [opened, remember] = useState<Template[]>(["CRM"]);
   const code = `"use client";
@@ -53,7 +56,7 @@ export default function App() {
             const template = next as Template;
             if (!template) return;
             if (!opened.includes(template)) remember([...opened, template]);
-            set({ ...settings, template });
+            set({ ...chosen, template });
           }}
         >
           {(Object.keys(starters) as Template[]).map((template) => (
@@ -63,11 +66,11 @@ export default function App() {
         {file("App.tsx", code, "Download App.tsx", true)}
       </div>
       <div className="business-studio__controls">
-        <Choice label="Palette" value={settings.palette} options={["village", "meadow", "lotus", "river", "lantern", "white", "black"]} onChange={(palette) => set({ ...settings, palette })} />
-        <Choice label="Page size" value={String(settings.pageSize)} options={["5", "10", "20"]} onChange={(size) => set({ ...settings, pageSize: Number(size) })} />
+        <Choice label="Palette" value={palette} options={["auto", "village", "meadow", "lotus", "river", "lantern", "white", "black"]} onChange={setPalette} />
+        <Choice label="Page size" value={String(settings.pageSize)} options={["5", "10", "20"]} onChange={(size) => set({ ...chosen, pageSize: Number(size) })} />
         <Choice label="Table state" value={state} options={states} onChange={setState} />
         <div className="business-studio__switch">
-          <Switch id={compact} checked={settings.compact} onCheckedChange={(on) => set({ ...settings, compact: on })} />
+          <Switch id={compact} checked={settings.compact} onCheckedChange={(on) => set({ ...chosen, compact: on })} />
           <Label htmlFor={compact}>Compact rows</Label>
         </div>
       </div>
