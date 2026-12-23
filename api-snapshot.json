@@ -320,7 +320,7 @@
   "spatial/layer-order.d.ts": "5d25a1e5557eeb0dc8c31498d1effd48807b47f97196ec6efbfa191e5e74e141",
   "spatial/layer-rule.d.ts": "ea0ed275969a2f605a4cfdfb388c52c7dbfae330449c94f8dcc86942264fd5f3",
   "spatial/layer.d.ts": "ffe601c2a4a92e7558d0f3e4d7b64d63a2647c40aac22e199658bd0fbde0bc86",
-  "spatial/layout.d.ts": "1f3bc4c79f3fdc5dec331aa8099939b01f1ecfcdc85a95e25f5def6b798944fe",
+  "spatial/layout.d.ts": "6bd8225938a7eff732ea0be2cf6b279e25261dc3f7875476664a7ccf6558154f",
   "spatial/leaderboard-state.d.ts": "6de834ae2f9ea1e070d822e67129b105bfed4cfff003a34cf93425f2c5338dca",
   "spatial/list-context.d.ts": "b56398f1a6170e438dc1d20130d263b13b70eb69bf0ccaad348e62da5628329c",
   "spatial/list-set.d.ts": "776afe178992598ec40a7ec31c7f811e9038e0cb205cfdcf7b5757d6ceac24d2",
