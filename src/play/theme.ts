@@ -7,6 +7,7 @@ export const MATERIALS = [{ id: "plastic", label: "Plastic" }, { id: "glass", la
 export const PALETTES = [
   { id: "auto", label: "Automatic" }, { id: "village", label: "Village" }, { id: "meadow", label: "Meadow" },
   { id: "lotus", label: "Lotus" }, { id: "river", label: "River" }, { id: "lantern", label: "Lantern (dark)" },
+  { id: "white", label: "White" }, { id: "black", label: "Black (dark)" },
 ] as const;
 
 const KEYS = { material: "gz-material", palette: "gz-palette" } as const;

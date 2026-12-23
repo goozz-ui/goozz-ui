@@ -396,7 +396,7 @@ const GLASS_SKIN = ["--gz-glass-backdrop", "--gz-glass-board-filter", "--gz-glas
 test("every box-shadow, background, text-shadow and text stroke of the kit reads, once its rule's own properties are given", () => {
   // What glass.css defines for itself, read from its own words; a card 240 design px wide, for the cqw of .gz-tcard.
   const own = {};
-  for (const [, name, value] of glass.text.replace(/\/\*[^]*?\*\//g, " ").matchAll(/(--[\w-]+)\s*:\s*([^;}]+)[;}]/g)) if (!own[name]) own[name] = value.trim();
+  for (const [, name, value] of glass.text.replace(/\/\*[^]*?\*\//g, " ").matchAll(/(--[\w-]+)\s*:\s*([^;}]+)[;}]/g)) if (!own[name] && value.trim() !== "initial") own[name] = value.trim();   // "initial" is an unset property, as in the browser
   const read = withScheme(cssReadFrom(palette, tokens, own, undefined, 240), "light");
   const unreadable = [];
   let readCount = 0;

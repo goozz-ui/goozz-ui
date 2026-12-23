@@ -273,8 +273,8 @@ export function IconsPage() {
       <h2 className="doc-h2">Colour roles</h2>
       <p className="doc-p">
         Every tint path belongs to one of four roles. A role's colour comes from the <code className="doc-inline">colors</code> prop
-        first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the five palettes sets
-        the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads.
+        first, then the role's CSS variable on any ancestor, then the icon's own natural colour. Each of the seven palettes sets
+        the four variables: warm and light in Village, Meadow, Lotus and River, muted in Lantern so the light line still reads, greys in White and Black.
       </p>
       <div className="doc-table-wrap">
         <table className="doc-table">

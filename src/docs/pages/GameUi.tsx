@@ -248,7 +248,7 @@ useRegionChange(world.regions, world.player, (r) => r && toast(\`Entering \${r.n
         <li>Rarity colours come from the palette (<code className="doc-inline">--gz-rarity-common</code> … <code className="doc-inline">--gz-rarity-legendary</code>). Pass <code className="doc-inline">rarities</code> to use your own names and colours.</li>
         <li>Card elements come from <code className="doc-inline">DEFAULT_ELEMENTS</code>; pass <code className="doc-inline">elements</code> with your own set.</li>
         <li>Every <code className="doc-inline">render*</code> prop (renderCard, renderDetail, renderArt, renderMarker, renderDetails…) swaps one part and keeps the rest.</li>
-        <li>All five <Link to="/docs/palettes">palettes</Link> and the <Link to="/docs/materials">glass material</Link> apply to the game components too.</li>
+        <li>All seven <Link to="/docs/palettes">palettes</Link> and the <Link to="/docs/materials">glass material</Link> apply to the game components too.</li>
       </ul>
 
       <h2 className="doc-h2" id="input">Input and accessibility</h2>

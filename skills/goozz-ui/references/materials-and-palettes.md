@@ -33,7 +33,8 @@ or a section picks one over the material (the nearest wins); Goozz Spatial follo
 
 ## Palettes
 
-Five share one set of colour roles: `village`, `meadow`, `lotus`, `river`, `lantern` (dark). Set `data-palette` on
+Seven share one set of colour roles: `village`, `meadow`, `lotus`, `river`, `lantern` (dark), `white` (pure white,
+black ink) and `black` (dark: pure black, white ink). Set `data-palette` on
 `<html>` or on one section; the CSS rule is `[data-palette="..."]`, a plain attribute selector, so it works on any
 element. With no attribute the page follows the system: Village in light mode, Lantern in dark mode (that default is
 defined on `:root` only).

@@ -7,7 +7,7 @@ const GUIDE_SLUGS = pages.filter((p) => p.group === "Getting started" || p.group
 const resources: [string, string][] = [
   ["goozz-ui://overview.md", "What Goozz UI is and every page of the docs"],
   ["goozz-ui://install.md", "npm and shadcn CLI install steps"],
-  ["goozz-ui://palettes.md", "The five palettes and their colour roles"],
+  ["goozz-ui://palettes.md", "The seven palettes and their colour roles"],
   ["goozz-ui://tokens.json", "All design tokens"],
   ["goozz-ui://guides/<slug>.md", `One per guide: ${GUIDE_SLUGS.join(", ")}`],
   ["goozz-ui://components/<slug>.md", "One per component: description, install, usage, props, example and source"],

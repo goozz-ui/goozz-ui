@@ -465,7 +465,7 @@ import { Input } from "@/components/ui/input"
     usage: `import { GoozzFrame, useGoozzTime } from "@/components/ui/goozz-frame"\nimport { pop, progress, ease } from "@/lib/timeline"\n\n// In a Remotion composition\nconst time = useCurrentFrame() / fps\n\n<GoozzFrame time={time} palette="village">\n  <Scene />\n</GoozzFrame>\n\nfunction Scene() {\n  const t = useGoozzTime()\n  return <DisplayText style={{ scale: pop(t, 1.2) }}>LEVEL UP!</DisplayText>\n}`,
     props: [
       { name: "time", type: "number", default: "", description: "The moment to draw, in seconds." },
-      { name: "palette", type: '"village" | "meadow" | "lotus" | "river" | "lantern"', default: "", description: "Sets data-palette on the frame." },
+      { name: "palette", type: '"village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black"', default: "", description: "Sets data-palette on the frame." },
       { name: "useGoozzTime({ paused? })", type: "() => number", default: "", description: "The frame's time inside a GoozzFrame, else seconds since mount on a live clock." },
       { name: "useIsGoozzFrame()", type: "() => boolean", default: "", description: "Whether the caller is drawn one frame at a time." },
       { name: "@/lib/timeline", type: "progress, pop, pulse, keyframes, ease, lerp, within", default: "", description: "Pure helpers that turn a time into a number: eased progress between two times, a springy pop, a pulse, keyframed numbers and tuples." },
@@ -1024,7 +1024,7 @@ export const SITE = {
   /** The meta description of the home page: short enough for a search snippet. `description` below is the long form (JSON-LD, the package page). */
   summary: `${components.length} tactile React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
   description:
-    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, five palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
 /** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
@@ -1061,7 +1061,7 @@ export const pages: Page[] = [
   gs("changelog", "Changelog", "What is new, changed and fixed in each release of Goozz UI, with dates and links to the migration guide."),
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
-  gs("palettes", "Palettes", "Five colour palettes (Village, Meadow, Lotus, River, Lantern dark) on one set of colour roles. Switch with one attribute."),
+  gs("palettes", "Palettes", "Seven colour palettes (Village, Meadow, Lotus, River, Lantern dark, pure White and pure Black) on one set of colour roles. Switch with one attribute."),
   gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),

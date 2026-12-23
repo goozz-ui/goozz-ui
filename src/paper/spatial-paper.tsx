@@ -14,7 +14,7 @@
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
-import { PAPER } from "./color";
+import { isGrey, PAPER } from "./color";
 import { paintWaxTile } from "./grain";
 import type { PaperMotion, RGB } from "./types";
 import { land, lineColor, pieceStart, resolveStyle } from "./spatial-paper-math";
@@ -135,6 +135,7 @@ function maskFor(src: THREE.Texture): { mask: THREE.DataTexture; near: THREE.Dat
   } catch { return old || blankMask(); }   // a tainted canvas cannot be read: no text search
 }
 const paperLinear: THREE.Color = new THREE.Color().setRGB(PAPER[0] / 255, PAPER[1] / 255, PAPER[2] / 255, THREE.SRGBColorSpace);
+const whiteLinear = new THREE.Color(1, 1, 1);   // the sheet of a palette with no tint, as in 2D (sheetFor)
 
 /** Re-skin one material in place.
  *  Lit meshes (panel walls, rims, gauge, outline hull): the whole surface becomes one pencil on paper.
@@ -146,7 +147,7 @@ export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.
   if (!lit && !painted) return false;
   if (lit) { m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0.3; }
   const search = painted && quality === "full";   // look for text and icons? (the baked mask)
-  const uniforms: Record<string, { value: any }> = { ppMap: { value: wax.map }, ppScale: { value: scale }, ppCov: { value: wax.coverage }, ppInk: { value: ink }, ppPaper: { value: paperLinear }, ppCta: { value: SPATIAL_TOKEN_DEFAULTS.paper.ctaContrast }, ppFloor: { value: SPATIAL_TOKEN_DEFAULTS.paper.labelFloor }, ppOff: { value: new THREE.Vector2(Math.random() * 10, Math.random() * 10) }, ppBoxMin: { value: box ? box.min.clone() : new THREE.Vector3(-1, -1, -1) }, ppBoxMax: { value: box ? box.max.clone() : new THREE.Vector3(1, 1, 1) }, ppReveal: { value: 1 }, ppLitMax: { value: 1 }, ppOutS: { value: vec3Of(unitRgb(outline || [-9, -9, -9])) }, ppLineL: { value: lineLinear(outline) }, ppSee: { value: painted && seeThrough(m.map.image) ? 1 : 0 }, ppTint: { value: vec3Of(unitRgb(tint || PAPER)) }, ppTintAmt: { value: tint ? tintAmount : 0 }, ppMask: { value: search ? maskFor(m.map).mask : null }, ppNear: { value: search ? maskFor(m.map).near : null }, ppTexel: { value: new THREE.Vector2(1 / ((m.map && m.map.image && m.map.image.width) || 512), 1 / ((m.map && m.map.image && m.map.image.height) || 512)) } };
+  const uniforms: Record<string, { value: any }> = { ppMap: { value: wax.map }, ppScale: { value: scale }, ppCov: { value: wax.coverage }, ppInk: { value: ink }, ppPaper: { value: outline && isGrey(outline) ? whiteLinear : paperLinear }, ppCta: { value: SPATIAL_TOKEN_DEFAULTS.paper.ctaContrast }, ppFloor: { value: SPATIAL_TOKEN_DEFAULTS.paper.labelFloor }, ppOff: { value: new THREE.Vector2(Math.random() * 10, Math.random() * 10) }, ppBoxMin: { value: box ? box.min.clone() : new THREE.Vector3(-1, -1, -1) }, ppBoxMax: { value: box ? box.max.clone() : new THREE.Vector3(1, 1, 1) }, ppReveal: { value: 1 }, ppLitMax: { value: 1 }, ppOutS: { value: vec3Of(unitRgb(outline || [-9, -9, -9])) }, ppLineL: { value: lineLinear(outline) }, ppSee: { value: painted && seeThrough(m.map.image) ? 1 : 0 }, ppTint: { value: vec3Of(unitRgb(tint || PAPER)) }, ppTintAmt: { value: tint ? tintAmount : 0 }, ppMask: { value: search ? maskFor(m.map).mask : null }, ppNear: { value: search ? maskFor(m.map).near : null }, ppTexel: { value: new THREE.Vector2(1 / ((m.map && m.map.image && m.map.image.width) || 512), 1 / ((m.map && m.map.image && m.map.image.height) || 512)) } };
   m.onBeforeCompile = (sh: any) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = sh.vertexShader

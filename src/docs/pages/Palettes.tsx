@@ -19,7 +19,7 @@ export function Palettes({ onPick }: { onPick: (p: string) => void }) {
     <article>
       <h1 className="doc-h1">Palettes</h1>
       <p className="doc-lead">
-        Five palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on
+        Seven palettes share one set of colour roles, so every component works in all of them. Set one on the page, or on
         any element to theme just that part.
       </p>
       <CodeBlock code={`<html data-palette="meadow">\n\n<!-- or only a section -->\n<section data-palette="lantern">…</section>`} />

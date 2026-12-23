@@ -52,7 +52,7 @@ export function Fundamentals() {
       </header>
 
       <h2 className="doc-h2" id="colour">Colour</h2>
-      <p className="doc-p">Pair each fill with its matching text role. For ordinary copy use <code className="doc-inline">--gz-text</code> on <code className="doc-inline">--gz-surface</code>. Explore all five themes in <Link to="/docs/palettes">Palettes</Link>.</p>
+      <p className="doc-p">Pair each fill with its matching text role. For ordinary copy use <code className="doc-inline">--gz-text</code> on <code className="doc-inline">--gz-surface</code>. Explore all seven themes in <Link to="/docs/palettes">Palettes</Link>.</p>
       <div className="fund-colour-grid">
         {COLOUR_ROLES.map(({ role, hint }) => (
           <div key={role} className="fund-colour-card">

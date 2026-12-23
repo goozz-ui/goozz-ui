@@ -38,7 +38,7 @@ export const Stack = layout("stack");
 export const Inline = layout("inline");
 
 export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
-  palette?: "village" | "meadow" | "lotus" | "river" | "lantern";
+  palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
   material?: "plastic" | "glass" | "paper" | "business";
   density?: "compact" | "comfortable";
   motionProfile?: MotionProfile;

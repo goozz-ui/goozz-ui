@@ -53,7 +53,7 @@ const md = (uri, name, title, description, body) => {
 
 md("goozz-ui://overview.md", "overview", "Goozz UI overview", "What Goozz UI is, the component list and where the docs live.", data.overview);
 md("goozz-ui://install.md", "install", "Install Goozz UI", "npm package and shadcn CLI install steps.", data.install);
-md("goozz-ui://palettes.md", "palettes", "Palettes", "The five colour palettes and their roles.", data.palettes);
+md("goozz-ui://palettes.md", "palettes", "Palettes", "The seven colour palettes and their roles.", data.palettes);
 server.registerResource("tokens", "goozz-ui://tokens.json", { title: "Design tokens", description: "Base tokens and palette colour roles (tokens.json).", mimeType: "application/json" },
   async (u) => ({ contents: [{ uri: u.href, mimeType: "application/json", text: tokenText }] }));
 for (const g of data.guides ?? []) {

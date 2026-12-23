@@ -108,7 +108,7 @@ test("one material only: it is listed, the others are 'do not use'", () => {
 test("surfaces and palettes list the chosen ones and exclude the rest", () => {
   const text = buildAgentPrompt({ surfaces: ["web-app", "web-game"], palettes: ["lantern"] });
   assert.ok(text.includes("- Surfaces: Web app, Web game. Do not use: Simulation, 3D, VR / AR."));
-  assert.ok(text.includes("- Palettes: Lantern. Do not use: Village, Meadow, Lotus, River."));
+  assert.ok(text.includes("- Palettes: Lantern. Do not use: Village, Meadow, Lotus, River, White, Black."));
   assert.ok(buildAgentPrompt({ surfaces: [] }).includes("Surfaces: none chosen"));
   assert.ok(buildAgentPrompt({ materials: [] }).includes("Do not set data-material"));
   assert.ok(buildAgentPrompt({ palettes: [] }).includes("Do not set data-palette"));
@@ -121,7 +121,7 @@ test("extras off: sound and the MCP server are 'do not set up'", () => {
 });
 
 test("every ticked option has a label (the selection model covers the configurator)", () => {
-  assert.deepEqual([AGENT_SURFACES.length, AGENT_MATERIALS.length, AGENT_PALETTES.length, AGENT_EXTRAS.length], [5, 4, 5, 2]);
+  assert.deepEqual([AGENT_SURFACES.length, AGENT_MATERIALS.length, AGENT_PALETTES.length, AGENT_EXTRAS.length], [5, 4, 7, 2]);
 });
 
 // ---- the procedure the prompt points to (llms.txt)

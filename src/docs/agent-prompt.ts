@@ -13,7 +13,7 @@ import { TINT_DEFAULT_SENTENCE } from "../../packages/goozz-ui-icons/src/roles";
 
 export const AGENT_SURFACES = ["web-app", "web-game", "simulation", "3d", "vr-ar"] as const;
 export const AGENT_MATERIALS = ["plastic", "glass", "paper", "business"] as const;
-export const AGENT_PALETTES = ["village", "meadow", "lotus", "river", "lantern"] as const;
+export const AGENT_PALETTES = ["village", "meadow", "lotus", "river", "lantern", "white", "black"] as const;
 export const AGENT_EXTRAS = ["sound", "mcp"] as const;
 
 export type AgentSurface = (typeof AGENT_SURFACES)[number];
@@ -37,7 +37,7 @@ export const DEFAULT_AGENT_SELECTION: AgentSelection = {
 export const AGENT_LABELS: Record<AgentSurface | AgentMaterial | AgentPalette | AgentExtra, string> = {
   "web-app": "Web app", "web-game": "Web game", simulation: "Simulation", "3d": "3D", "vr-ar": "VR / AR",
   plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business",
-  village: "Village", meadow: "Meadow", lotus: "Lotus", river: "River", lantern: "Lantern",
+  village: "Village", meadow: "Meadow", lotus: "Lotus", river: "River", lantern: "Lantern", white: "White", black: "Black",
   sound: "UI sound", mcp: "MCP server",
 };
 
@@ -114,7 +114,7 @@ export const AGENT_PROCEDURE = `1. Detect the stack and take a baseline, before 
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
    - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. Use data-material="business" for compact 2D applications. A page can mix them by section.
-   - Palettes, with data-palette: village, meadow, lotus, river or lantern (dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
+   - Palettes, with data-palette: village, meadow, lotus, river, lantern (dark), white (pure white) or black (pure black, dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
    - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
 

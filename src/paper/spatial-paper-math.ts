@@ -26,11 +26,12 @@ export function land(t: number): [number, number] {
   return [1, 1];
 }
 
-/** the outline pencil: --gz-outline taken 45% toward a deep plum, as dark as the plastic outline (sRGB 0..255) */
+/** the outline pencil: --gz-outline taken 45% toward a deep plum (a dark grey when it has no tint), as dark as the plastic outline (sRGB 0..255) */
 export function lineColor(outline: [number, number, number] | null): [number, number, number] {
   if (!outline) return [0, 0, 0];
   const toward = (v: number, target: number): number => v + (target - v) * 0.45;
-  return [toward(outline[0], 40), toward(outline[1], 12), toward(outline[2], 24)];
+  const [r, g, b] = outline[0] === outline[1] && outline[1] === outline[2] ? [20, 20, 20] : [40, 12, 24];
+  return [toward(outline[0], r), toward(outline[1], g), toward(outline[2], b)];
 }
 
 function isStyle(v: unknown): v is PaperStyle {

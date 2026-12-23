@@ -99,7 +99,7 @@ const templates = {
 } as const satisfies Record<string, { records: Sample[]; [text: string]: unknown }>;
 
 export type Template = keyof typeof templates;
-export type Settings = { template: Template; palette: "village" | "meadow" | "lotus" | "river" | "lantern"; compact: boolean; pageSize: number };
+export type Settings = { template: Template; palette: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black"; compact: boolean; pageSize: number };
 
 const seed = (template: Template): Row[] =>
   (templates[template].records as readonly Sample[]).map(([name, owner, amount, date, done = false]) => ({ id: name, name, owner, amount, date, done }));

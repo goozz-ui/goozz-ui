@@ -47,7 +47,7 @@ export function CollectionPage() {
 
       <section aria-labelledby="ach-h" className="pl-section">
         <h2 id="ach-h" className="pl-h2">Achievements</h2>
-        <p className="pl-muted">They unlock as you open items, try the three materials and five palettes, watch the launch film and finish the quest. This is the kit&rsquo;s own Achievements component.</p>
+        <p className="pl-muted">They unlock as you open items, try the three materials and seven palettes, watch the launch film and finish the quest. This is the kit&rsquo;s own Achievements component.</p>
         <div className="pl-ach">
           <Achievements achievements={achievements} selectedId={selected} onSelect={(a) => setSelected(a?.id ?? null)} labels={{ grid: "Goozz Play achievements" }} />
         </div>

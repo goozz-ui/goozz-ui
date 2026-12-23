@@ -113,6 +113,7 @@ test("initPaperPencil: two inits do not share a controller; .pp-motion stays unt
 test("sheetFor: light palettes keep the cream paper, dark palettes get a dark sheet so grain cannot light up under pale text", () => {
   const lightFill = [250, 220, 225], lanternFill = [54, 48, 80], lanternSurface = [44, 39, 64], lightSurface = [255, 245, 232];
   assert.deepEqual(sheetFor(lightFill, lightSurface), PAPER);
+  assert.deepEqual(sheetFor([240, 240, 240], [255, 255, 255]), [255, 255, 255], "a palette with no tint (White) is drawn on white paper");
   const sheet = sheetFor(lanternFill, lanternSurface), text = [243, 231, 201];
   assert.ok(relL(sheet) < relL(lanternFill), "darker than the face");
   assert.ok(contrast(sheet, text) >= contrast(lanternFill, text), "bare grain reads at least as well as the face");

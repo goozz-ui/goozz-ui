@@ -14,7 +14,7 @@ if (!base) {
   base = `http://127.0.0.1:${port}`;
 }
 base = base.replace(/\/$/, "");
-const palettes = (process.env.PAPER_PALETTES || "village,lantern").split(",");
+const palettes = (process.env.PAPER_PALETTES || "village,lantern,white,black").split(",");
 const pages = (process.env.PAPER_PAGES || "docs/materials/,docs/components/card/,docs/components/button/,docs/components/badge/").split(",");
 const MIN = Number(process.env.PAPER_MIN || 4.5), PCT = Number(process.env.PAPER_P || 5);
 

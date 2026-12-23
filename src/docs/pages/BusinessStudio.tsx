@@ -63,7 +63,7 @@ export default function App() {
         {file("App.tsx", code, "Download App.tsx", true)}
       </div>
       <div className="business-studio__controls">
-        <Choice label="Palette" value={settings.palette} options={["village", "meadow", "lotus", "river", "lantern"]} onChange={(palette) => set({ ...settings, palette })} />
+        <Choice label="Palette" value={settings.palette} options={["village", "meadow", "lotus", "river", "lantern", "white", "black"]} onChange={(palette) => set({ ...settings, palette })} />
         <Choice label="Page size" value={String(settings.pageSize)} options={["5", "10", "20"]} onChange={(size) => set({ ...settings, pageSize: Number(size) })} />
         <Choice label="Table state" value={state} options={states} onChange={setState} />
         <div className="business-studio__switch">

@@ -167,8 +167,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: { install: npm, samples: [SAMPLES.look, SAMPLES.section] },
     },
     {
-      id: "palettes", category: "style", title: "Palettes", tagline: `${palettes.length} palettes, one dark`, art: { icon: "Palette", tone: "primary", kit: "sun" },
-      pitch: `${palettes.length} colour palettes (Village, Meadow, Lotus, River and the dark Lantern) on one set of colour roles.`,
+      id: "palettes", category: "style", title: "Palettes", tagline: `${palettes.length} palettes, two dark`, art: { icon: "Palette", tone: "primary", kit: "sun" },
+      pitch: `${palettes.length} colour palettes (Village, Meadow, Lotus, River, the dark Lantern, pure White and pure Black) on one set of colour roles.`,
       description: `Every palette fills the same colour roles, so a component never changes, only its colours do. With no attribute the page follows the system (Village in light mode, Lantern in dark mode). Switch with data-palette on the page or any section.`,
       tags: ["theming", "dark mode", "tokens"], inside: palettes.map((p) => p[0].toUpperCase() + p.slice(1)),
       play: { to: "/docs/palettes", label: "Try palettes" }, source: "src/tokens/tokens.json",

@@ -1,4 +1,4 @@
-// The paint of a prop is decided in the foundation from the palette's roles: these invariants hold in all five palettes.
+// The paint of a prop is decided in the foundation from the palette's roles: these invariants hold in all seven palettes.
 // Run: node --import ./tests/resolve-ts.mjs --test tests/spatial-prop-look.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { treePaint } from "../src/spatial/prop-look.ts";
 import { parseHexRgb } from "../src/spatial/material.ts";
 
 const tokens = loadTokens();
-const NAMES = ["village", "meadow", "lotus", "river", "lantern"];
+const NAMES = ["village", "meadow", "lotus", "river", "lantern", "white", "black"];
 const palette = (name) => Object.fromEntries(Object.entries(tokens.palettes[name].colors).map(([k, v]) => [camelCase(k), v]));
 
 const channels = (hex) => {
