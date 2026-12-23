@@ -176,7 +176,7 @@ export default function Benchmarks() {
         </div>
       </div>
 
-      <h3 className="doc-h3 mt-8 mb-3">Bundle sizes</h3>
+      <h3 className="doc-h3">Bundle sizes</h3>
       <div className="doc-table-wrap" tabIndex={0}>
         <table className="doc-table">
           <thead>
@@ -193,7 +193,7 @@ export default function Benchmarks() {
         </table>
       </div>
 
-      <h3 className="doc-h3 mt-8 mb-3">Interaction to next animation callback</h3>
+      <h3 className="doc-h3">Interaction to next animation callback</h3>
       <div className="bench-kpi-grid">
         {Object.entries(result.latency).map(([k, v]) => (
           <div key={k} className="bench-kpi bench-kpi--compact">
@@ -209,7 +209,7 @@ export default function Benchmarks() {
         <p className="doc-p m-0">Run <code className="doc-inline">pnpm benchmark</code> for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only.</p>
       </div>
 
-      <h3 className="doc-h3 mt-8 mb-3">Interaction samples</h3>
+      <h3 className="doc-h3">Interaction samples</h3>
       <div id="bench-controls" className="bench-samples">
         <Button onClick={(e) => { e.currentTarget.dataset.clicked = "yes"; }}>Apply</Button>
         <Input aria-label="Benchmark input" placeholder="Type to test input latency…" />
