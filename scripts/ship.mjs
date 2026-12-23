@@ -4,13 +4,13 @@
 // 1. Merges each PR in order. A PR that no longer merges cleanly (generated files from an earlier PR)
 //    gets main merged into its branch, the generated files rebuilt and pushed; then it waits for CI.
 //    --skip-ci merges without waiting for CI; the pre-commit hook and the release step still run the tests.
-// 2. Opens a release PR that bumps @goozz-ui/ui (--bump, default minor) and @goozz-ui/mcp (patch),
-//    waits for CI and merges it.
+// 2. Opens a release PR that bumps @goozz-ui/ui (--bump, default minor) and @goozz-ui/mcp (patch) and
+//    measures the benchmarks of the new version, waits for CI and merges it.
 // 3. Deploys the docs (scripts/deploy-docs.mjs) and publishes to npm (scripts/release.mjs).
 // Needs `gh` logged in and a clean checkout. Commit trailers can be passed in COMMIT_TRAILERS.
 import { execSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { hostname, tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO = "goozz-ui/goozz-ui";
@@ -110,8 +110,10 @@ async function releasePr() {
     const text = readFileSync(file, "utf8");
     writeFileSync(file, file.endsWith("server.json") ? text.replaceAll(`"version": "${from}"`, `"version": "${to}"`) : text.replace(`"version": "${from}"`, `"version": "${to}"`));
   }
+  run(`BENCH_MACHINE=${process.env.BENCH_MACHINE ?? hostname()} pnpm benchmark --publish`); // the docs show the benchmark of this very version
+  run("node scripts/api-snapshot.mjs"); // release.mjs stops on this too, but only after the docs are live
   run("pnpm build"); // data.json quotes the package versions; release.mjs refuses a build that changes it
-  run("git add packages/goozz-ui/package.json packages/goozz-ui-mcp/package.json packages/goozz-ui-mcp/server.json packages/goozz-ui-mcp/data.json");
+  run("git add README.md benchmarks/current.json packages/goozz-ui/package.json packages/goozz-ui-mcp/package.json packages/goozz-ui-mcp/server.json packages/goozz-ui-mcp/data.json");
   commit(`chore(release): bump goozz-ui to ${uiV} and goozz-ui-mcp to ${mcpV}`);
   run(`git push -q -u origin ${branch}`);
   const body = [

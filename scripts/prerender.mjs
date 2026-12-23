@@ -12,11 +12,8 @@ import { auditAgentFiles, auditSourceDocs, factsMarkdown, lastModified, robotsTx
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const samples = join(root, "benchmarks/results");
 mkdirSync(join(dist, "benchmarks"), { recursive: true });
-for (const file of readdirSync(samples).filter(name => name.endsWith(".json"))) {
-  writeFileSync(join(dist, "benchmarks", file), readFileSync(join(samples, file)));
-}
+writeFileSync(join(dist, "benchmarks/current.json"), readFileSync(join(root, "benchmarks/current.json")));
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playerRoutes, playerIdOf, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
