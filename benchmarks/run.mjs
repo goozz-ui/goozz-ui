@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { Button } from "../packages/goozz-ui/dist/components/ui/button.js";
 import { build, preview } from "vite";
 import { chromium } from "playwright";
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createRequire } from "node:module";
 import { gzipSync, brotliCompressSync } from "node:zlib";
@@ -55,12 +55,16 @@ try {
   async function run(){
     await page.locator("#bench-run").click();
     await page.waitForFunction(()=>document.querySelector("#bench-status").textContent==="Complete",null,{timeout:180000});
+    return page.locator("#bench-local").evaluate(a=>JSON.parse(decodeURIComponent(a.href.split(",")[1])));
   }
-  await run();
+  const passes = [await run()];
   const before = await heap();
-  await run();
+  passes.push(await run());
   const heapDelta = await heap()-before;
-  const timing = await page.locator("#bench-local").evaluate(a=>JSON.parse(decodeURIComponent(a.href.split(",")[1])));
+  passes.push(await run());
+  // The middle pass by total mount time: a busy machine can triple the numbers of a single pass.
+  const total = t => t.rows.flatMap(r=>r.mounts).reduce((a,b)=>a+b,0);
+  const timing = passes.sort((a,b)=>total(a)-total(b))[1];
   assert.equal(timing.rows.length,36);
   const controls = page.locator("#bench-controls");
   await controls.scrollIntoViewIfNeeded();
@@ -119,8 +123,8 @@ try {
   const environment=[process.env.BENCH_MACHINE || "Local",platform(),arch(),cpus()[0].model,"Chromium "+browser.version(),"1280×900 headless"].join(" · ");
   const result={version,date:new Date().toISOString(),environment,sizes,ssr100Ms,...timing,latency,heapDelta,keyboard,violations:violations.length,spatial};
   console.log({environment,spatial,heapDelta});
-  const folder="benchmarks/results";
-  const previous=readdirSync(folder).filter(f=>f.endsWith(".json")).map(f=>json(folder+"/"+f)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const published="benchmarks/current.json";
+  const previous=existsSync(published)&&json(published);
   writeFileSync("benchmarks/latest.json",JSON.stringify(result,null,2)+"\n");
   assert.deepEqual(timing.grids.map(g=>g.count), [1000,10000,100000]);
   for (const grid of timing.grids) assert.ok(grid.rendered <= 22, "Grid DOM window exceeded");
@@ -129,6 +133,15 @@ try {
   for(const [name,limit] of Object.entries(json("benchmarks/budgets.json"))){
     assert.ok(sizes[name][1]<=limit,name+" over gzip budget");
     if(previous)assert.ok(sizes[name][1]<=previous.sizes[name][1]*1.15,name+" gzip grew over 15%");
+  }
+  // --publish (pnpm ship): this run becomes the one sample on the docs page and in the README.
+  if(process.argv.includes("--publish")){
+    writeFileSync(published,JSON.stringify(result,null,2)+"\n");
+    const bytes=name=>sizes[name][1].toLocaleString("en-US");
+    const readme=readFileSync("README.md","utf8");
+    const line=/The v[\d.]+ production consumer build measured [\d,]+ bytes gzip for Button, [\d,]+ bytes for the full JS entry and [\d,]+ bytes/;
+    assert.match(readme,line,"README benchmark line not found");
+    writeFileSync("README.md",readme.replace(line,`The v${version} production consumer build measured ${bytes("Button")} bytes gzip for Button, ${bytes("All")} bytes for the full JS entry and ${bytes("Styles")} bytes`));
   }
 } finally {
   await browser?.close();

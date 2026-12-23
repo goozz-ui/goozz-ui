@@ -13,11 +13,13 @@ Install the locked dependencies with `pnpm install --frozen-lockfile` and Chromi
 
 ## Releases
 
-The CI job archives every run. It fails on an accessibility violation, broken Button tree shaking, an absolute gzip limit in budgets.json or growth above 15% from the newest published sample. Timings remain informational across different hardware.
+The page, the README and `current.json` always show the newest release and nothing older. Past releases are in the [changelog](../CHANGELOG.md).
 
-Review latest.json on the reference machine, then copy it into results/ using the package version as the filename. Keep previous versions, update the README summary and rebuild the docs. The dashboard reads all published JSON files at build time. Compare only like environments and workloads.
+`pnpm ship` measures each new version with `pnpm benchmark --publish`, which rewrites `current.json` and the README line. `tests/benchmarks.test.mjs` fails when the sample is not of the version in `packages/goozz-ui/package.json`, so a bump without a measurement can neither be committed nor published. After a manual bump run the same command on an idle machine and rebuild.
 
-The reference machine is `linux-dev` since 0.36.1 (`BENCH_MACHINE=linux-dev pnpm benchmark`); it was `gumpbox-dev` before. Byte sizes compare across the two, timings do not. Take a new sample from the released version when a size comes near 15% growth.
+The CI job archives every run. It fails on an accessibility violation, broken Button tree shaking, an absolute gzip limit in budgets.json or growth above 15% from the published sample. Timings remain informational across different hardware.
+
+The reference machine is `linux-dev`. Its timings vary between runs, so each run keeps the middle of three passes.
 
 ### Studio quality checks
 
