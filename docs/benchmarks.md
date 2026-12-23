@@ -10,13 +10,13 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic21.7 ms
+plastic22.7 ms
 
-glass17.8 ms
+glass16.1 ms
 
-paper18.2 ms
+paper16.9 ms
 
-business19.2 ms
+business19.5 ms
 
 **60.01 FPS**: during button transform
 
@@ -26,72 +26,66 @@ business19.2 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 5.4 | 0.1 |
-| Button | plastic | 500 | 21.7 | 0.5 |
-| Button | plastic | 1000 | 39.3 | 1.3 |
-| Card | plastic | 100 | 2.3 | 0.1 |
-| Card | plastic | 500 | 10.6 | 0.3 |
-| Card | plastic | 1000 | 25.2 | 0.7 |
-| Input | plastic | 100 | 3.3 | 0.2 |
-| Input | plastic | 500 | 14.3 | 0.4 |
-| Input | plastic | 1000 | 34.7 | 0.6 |
-| Button | glass | 100 | 3.9 | 0.1 |
-| Button | glass | 500 | 17.8 | 0.7 |
-| Button | glass | 1000 | 38.4 | 0.8 |
-| Card | glass | 100 | 2.5 | 0.1 |
-| Card | glass | 500 | 10.2 | 0.4 |
-| Card | glass | 1000 | 22.5 | 0.7 |
-| Input | glass | 100 | 3.1 | 0.1 |
-| Input | glass | 500 | 15.9 | 0.5 |
-| Input | glass | 1000 | 28.7 | 0.7 |
-| Button | paper | 100 | 4 | 0.1 |
-| Button | paper | 500 | 18.2 | 0.4 |
-| Button | paper | 1000 | 38.8 | 0.9 |
-| Card | paper | 100 | 2.4 | 0.1 |
-| Card | paper | 500 | 11 | 0.3 |
-| Card | paper | 1000 | 25.6 | 0.8 |
+| Button | plastic | 100 | 4.5 | 0.2 |
+| Button | plastic | 500 | 22.7 | 0.5 |
+| Button | plastic | 1000 | 39.4 | 0.7 |
+| Card | plastic | 100 | 2.1 | 0 |
+| Card | plastic | 500 | 9.4 | 0.3 |
+| Card | plastic | 1000 | 20.2 | 0.5 |
+| Input | plastic | 100 | 3.1 | 0.1 |
+| Input | plastic | 500 | 12.8 | 0.3 |
+| Input | plastic | 1000 | 26.9 | 0.6 |
+| Button | glass | 100 | 3.5 | 0.1 |
+| Button | glass | 500 | 16.1 | 0.3 |
+| Button | glass | 1000 | 33 | 0.6 |
+| Card | glass | 100 | 2.1 | 0.1 |
+| Card | glass | 500 | 9.8 | 0.3 |
+| Card | glass | 1000 | 25.2 | 0.6 |
+| Input | glass | 100 | 2.6 | 0.1 |
+| Input | glass | 500 | 12.6 | 0.3 |
+| Input | glass | 1000 | 26.8 | 0.7 |
+| Button | paper | 100 | 3.7 | 0.2 |
+| Button | paper | 500 | 16.9 | 0.3 |
+| Button | paper | 1000 | 34.5 | 0.8 |
+| Card | paper | 100 | 2.4 | 0.2 |
+| Card | paper | 500 | 11.3 | 0.4 |
+| Card | paper | 1000 | 22.9 | 0.7 |
 | Input | paper | 100 | 3.3 | 0.1 |
-| Input | paper | 500 | 17.2 | 0.4 |
-| Input | paper | 1000 | 35.7 | 0.8 |
-| Button | business | 100 | 4.4 | 0.1 |
-| Button | business | 500 | 19.2 | 0.4 |
-| Button | business | 1000 | 41.2 | 0.7 |
-| Card | business | 100 | 2.7 | 0.1 |
-| Card | business | 500 | 12.1 | 0.3 |
-| Card | business | 1000 | 26.2 | 0.6 |
+| Input | paper | 500 | 17.5 | 0.4 |
+| Input | paper | 1000 | 35.1 | 0.7 |
+| Button | business | 100 | 4.3 | 0.1 |
+| Button | business | 500 | 19.5 | 0.4 |
+| Button | business | 1000 | 39.8 | 0.7 |
+| Card | business | 100 | 2.6 | 0.1 |
+| Card | business | 500 | 20.7 | 0.4 |
+| Card | business | 1000 | 24.4 | 0.6 |
 | Input | business | 100 | 3.6 | 0.1 |
-| Input | business | 500 | 16.1 | 0.3 |
-| Input | business | 1000 | 33.4 | 0.7 |
+| Input | business | 500 | 15.9 | 0.4 |
+| Input | business | 1000 | 33.1 | 0.7 |
 
 ## Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**31.2 ms**: mount · 19.8 ms scroll · 21 DOM rows
+1,000 records**42.7 ms**: mount · 7.5 ms scroll · 21 DOM rows
 
-10,000 records**19.6 ms**: mount · 10.3 ms scroll · 21 DOM rows
+10,000 records**14.4 ms**: mount · 19.9 ms scroll · 21 DOM rows
 
-100,000 records**99 ms**: mount · 12.3 ms scroll · 21 DOM rows
+100,000 records**125.2 ms**: mount · 19.9 ms scroll · 21 DOM rows
 
-## Release history
+## Sizes and checks on v0.38.1
 
-2026-12-23[JSON](https://www.goozz.io/benchmarks/0.38.1.json)
-
-2026-12-22[JSON](https://www.goozz.io/benchmarks/0.36.1.json)
-
-2026-12-20[JSON](https://www.goozz.io/benchmarks/0.31.0.json)
-
-2026-12-20[JSON](https://www.goozz.io/benchmarks/0.30.0.json)
+Measured on 2026-12-23, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
 linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**2.2 ms**: Median of 7 warm runs
+Server render (100 buttons)**1.47 ms**: Median of 7 warm runs
 
-Heap delta after GC**308.8 kB**: Single run · not leak proof
+Heap delta after GC**325.1 kB**: Single run · not leak proof
 
-WebGL spatial**50 ms**: 57 draw calls · 44330 tris
+WebGL spatial**44.44 ms**: 57 draw calls · 44330 tris
 
 ### Bundle sizes
 
@@ -106,13 +100,13 @@ WebGL spatial**50 ms**: 57 draw calls · 44330 tris
 
 ### Interaction to next animation callback
 
-Hover**12.5 ms**
+Hover**15.1 ms**
 
-Click**12.9 ms**
+Click**15.1 ms**
 
-Input**9.1 ms**
+Input**11.5 ms**
 
-Drag**9.3 ms**
+Drag**11.5 ms**
 
 ## Method
 
