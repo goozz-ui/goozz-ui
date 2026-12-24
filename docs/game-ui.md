@@ -1,6 +1,6 @@
 # Goozz Game Kit
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 38 components and 3 full screens, separate from the core UI primitives.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 39 components and 3 full screens, separate from the core UI primitives.
 
 Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -29,6 +29,10 @@ Local lobby, team and ready controls, chat, friends, menus, character and level 
 Trading and season rewards
 
 Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.
+
+Radial Menu New
+
+Actions on a ring around the button that opens them, for a tile, a unit or a tool.
 
 ### Items
 
@@ -206,6 +210,7 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 | [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `BossBar: icon`, `TargetFrame: icon / level / shield / side / children`, `HealthBar: shield`, `AbilityBar: abilities`, `DamageNumber: floating`, `CombatLog: events` |
 | [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `TeamSelector: options.players / options.seats / onInvite`, `GamePlayer: avatar`, `SaveSlot: thumbnail / detail / current` |
 | [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `progress`, `entries`, `season`, `rewards`, `onClaim`, `durability` |
+| [Radial Menu](https://www.goozz.io/docs/components/radial-menu/) | Actions on a ring around the button that opens them, for a tile, a unit or a tool. | `RadialMenuContent · radius`, `RadialMenuItem · label`, `RadialMenuItem · icon`, `onSelect / disabled` |
 | [Inventory](https://www.goozz.io/docs/components/inventory/) | A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled. | `items / defaultItems`, `onItemsChange`, `slots`, `lockedFrom`, `columns / slotSize`, `selectedIndex / defaultSelectedIndex / onSelect` |
 | [Item Info](https://www.goozz.io/docs/components/item-info/) | The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel. | `item`, `compareTo`, `actions`, `variant`, `formatValue`, `renderStats / children` |
 | [Item Card](https://www.goozz.io/docs/components/item-card/) | Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder. | `card`, `size`, `onSelect / selected / disabled`, `flipped / defaultFlipped / onFlippedChange`, `flipped / defaultFlipped / onFlippedChange / flipOnClick`, `back` |
@@ -264,7 +269,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
 ```
 
 ## Game tokens

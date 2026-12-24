@@ -235,6 +235,79 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that snap, with drag, keys, buttons and dots.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/controllable"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time code in separate cells.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/input"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial Menu",
+      "description": "Actions on a ring around their button.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/radial",
+        "goozz-ui/goozz-ui/portal-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/radial-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radial",
+      "type": "registry:lib",
+      "title": "Radial layout",
+      "description": "Places round items on a ring.",
+      "files": [
+        {
+          "path": "src/lib/radial.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "file-upload",
       "type": "registry:ui",
       "title": "File Upload",
@@ -254,6 +327,76 @@
       "files": [
         {
           "path": "src/components/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "media-library",
+      "type": "registry:ui",
+      "title": "Media Library",
+      "description": "Every file of an app: search, filter, details, delete, upload and choose.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/alert-dialog",
+        "goozz-ui/goozz-ui/breadcrumb",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/checkbox",
+        "goozz-ui/goozz-ui/copy-button",
+        "goozz-ui/goozz-ui/file-upload",
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/input-group",
+        "goozz-ui/goozz-ui/label",
+        "goozz-ui/goozz-ui/pagination",
+        "goozz-ui/goozz-ui/progress",
+        "goozz-ui/goozz-ui/select",
+        "goozz-ui/goozz-ui/table",
+        "goozz-ui/goozz-ui/textarea",
+        "goozz-ui/goozz-ui/toggle-group",
+        "goozz-ui/goozz-ui/file-accept",
+        "goozz-ui/goozz-ui/fold",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/use-locale"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/media-library.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/media.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "photo-gallery",
+      "type": "registry:ui",
+      "title": "Photo Gallery",
+      "description": "Pictures in a grid with a big view, and an uploader when you want one.",
+      "dependencies": [
+        "@goozz-ui/icons",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/carousel",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/file-upload",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/progress",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/file-accept"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/photo-gallery.tsx",
           "type": "registry:ui"
         }
       ]
@@ -613,6 +756,18 @@
       "files": [
         {
           "path": "src/lib/fold.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "trace-summary",
+      "type": "registry:lib",
+      "title": "Trace summary",
+      "description": "Which step a folded trace names, and the count.",
+      "files": [
+        {
+          "path": "src/lib/trace-summary.ts",
           "type": "registry:lib"
         }
       ]
@@ -1418,6 +1573,70 @@
       "files": [
         {
           "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Chat messages and a list that stays at the newest one.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "The field you write a message in.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/input-group",
+        "goozz-ui/goozz-ui/controllable"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/composer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace",
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "The steps a job is taking, folded to one line.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/accordion",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/trace-summary"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/trace.tsx",
           "type": "registry:ui"
         }
       ]

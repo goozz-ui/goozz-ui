@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace-summary",
+  "title": "Trace summary",
+  "description": "Which step a folded trace names, and the count.",
+  "files": [
+    {
+      "path": "src/lib/trace-summary.ts",
+      "content": "/** What a collapsed trace says: how many steps are done, and the one to name (the running one, else the failed one). */\nexport function traceSummary<S extends { status: \"pending\" | \"running\" | \"done\" | \"failed\" }>(steps: readonly S[]) {\n  return {\n    done: steps.filter((s) => s.status === \"done\").length,\n    total: steps.length,\n    current: steps.find((s) => s.status === \"running\") ?? steps.find((s) => s.status === \"failed\"),\n  };\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 187 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 195 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
 - Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.39.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.48 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 187 components (58 core UI and simulation, 38 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
+- Size: 195 components (65 core UI and simulation, 39 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 187 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 195 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -3005,7 +3005,7 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 38 components and 3 full screens, separate from the core UI primitives.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 39 components and 3 full screens, separate from the core UI primitives.
 
 Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -3034,6 +3034,10 @@ Local lobby, team and ready controls, chat, friends, menus, character and level 
 Trading and season rewards
 
 Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards.
+
+Radial Menu New
+
+Actions on a ring around the button that opens them, for a tile, a unit or a tool.
 
 #### Items
 
@@ -3211,6 +3215,7 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 | [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `BossBar: icon`, `TargetFrame: icon / level / shield / side / children`, `HealthBar: shield`, `AbilityBar: abilities`, `DamageNumber: floating`, `CombatLog: events` |
 | [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `TeamSelector: options.players / options.seats / onInvite`, `GamePlayer: avatar`, `SaveSlot: thumbnail / detail / current` |
 | [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `progress`, `entries`, `season`, `rewards`, `onClaim`, `durability` |
+| [Radial Menu](https://www.goozz.io/docs/components/radial-menu/) | Actions on a ring around the button that opens them, for a tile, a unit or a tool. | `RadialMenuContent · radius`, `RadialMenuItem · label`, `RadialMenuItem · icon`, `onSelect / disabled` |
 | [Inventory](https://www.goozz.io/docs/components/inventory/) | A bag of item slots with drag and drop (mouse, pen and touch), keyboard moving, stack merging, locked slots, category tabs, search, sort and item tooltips. Controlled or uncontrolled. | `items / defaultItems`, `onItemsChange`, `slots`, `lockedFrom`, `columns / slotSize`, `selectedIndex / defaultSelectedIndex / onSelect` |
 | [Item Info](https://www.goozz.io/docs/components/item-info/) | The details of an item: rarity, type, description, stats with +/- against the equipped one, value and action buttons. As a card, a compact tooltip or a panel. | `item`, `compareTo`, `actions`, `variant`, `formatValue`, `renderStats / children` |
 | [Item Card](https://www.goozz.io/docs/components/item-card/) | Ready-made collectible cards for games: an original frame with a rarity edge, an element tint, big art, abilities, flavour text and a set footer. Cards tilt toward the pointer with a foil shine, flip to a custom back, and scale every part from one width. CardHand fans them like a hand; CardGrid lays out a binder. | `card`, `size`, `onSelect / selected / disabled`, `flipped / defaultFlipped / onFlippedChange`, `flipped / defaultFlipped / onFlippedChange / flipOnClick`, `back` |
@@ -3269,7 +3274,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
 ```
 
 ### Game tokens
@@ -6624,7 +6629,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 187 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 195 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -7412,6 +7417,638 @@ export { TagInput };
 export type { TagInputProps };
 ```
 
+## Carousel
+
+Slides that snap into place. Swipe, drag with the mouse, use the arrow keys, the two buttons or the dots.
+
+Docs: https://www.goozz.io/docs/components/carousel/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/carousel`
+
+### Usage
+
+```tsx
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel"
+
+<Carousel>
+  <CarouselContent>
+    <CarouselItem>One</CarouselItem>
+    <CarouselItem>Two</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselDots />
+  <CarouselNext />
+</Carousel>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| index / defaultIndex | `number` | – | The slide shown, from 0. |
+| onIndexChange | `(index: number) => void` | – | Called when another slide is shown, however it got there. |
+| --carousel-item | `CSS length` | – | Width of a slide. Default 100%; 80% lets the next one peek. |
+| CarouselPrevious / CarouselNext | `Button props` | – | They stop at the ends; the carousel does not loop. |
+| labels | `Partial<CarouselLabels>` | – | carousel, previous, next, slide and goTo. |
+
+It never moves by itself.
+
+With one slide or none, the buttons and dots are not shown.
+
+Keep a slide at least half as wide as the view.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Mushroom, Rice, Seed, Sprout } from "@goozz-ui/icons";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+
+const CROPS = [
+  { name: "Rice", note: "Likes a flooded paddy. Ready in 4 days.", price: 12, Icon: Rice },
+  { name: "Mushroom", note: "Grows in the shade of the barn.", price: 20, Icon: Mushroom },
+  { name: "Luffa", note: "Climbs the trellis by the well.", price: 9, Icon: Sprout },
+  { name: "Sesame", note: "Wants a dry, sunny bed.", price: 15, Icon: Seed },
+];
+
+export default function CarouselDemo() {
+  const [index, setIndex] = useState(0);
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Carousel index={index} onIndexChange={setIndex} labels={{ carousel: "Seeds for sale" }}>
+        <CarouselContent>
+          {CROPS.map(({ name, note, price, Icon }) => (
+            <CarouselItem key={name}>
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle>{name}</CardTitle>
+                  <CardDescription>{note}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex items-end justify-between">
+                  <Icon width={72} height={72} aria-hidden />
+                  <Badge variant="reward">{price} coins</Badge>
+                </CardContent>
+              </Card>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselDots />
+        <CarouselNext />
+      </Carousel>
+      <p className="m-0 text-center text-sm text-[var(--gz-text-muted)]">Looking at {CROPS[index].name}. Swipe, drag or use the arrow keys.</p>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/carousel.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { Button } from "./button";
+import { ChevronGlyph } from "./glyphs";
+
+export type CarouselLabels = { carousel: string; previous: string; next: string; slide: (n: number, total: number) => string; goTo: (n: number) => string };
+export const DEFAULT_CAROUSEL_LABELS: CarouselLabels = { carousel: "Carousel", previous: "Previous slide", next: "Next slide", slide: (n, total) => `${n} of ${total}`, goTo: (n) => `Go to slide ${n}` };
+
+export type CarouselProps = React.ComponentProps<"div"> & {
+  index?: number;
+  defaultIndex?: number;
+  onIndexChange?: (index: number) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<CarouselLabels>;
+};
+
+type Ctx = {
+  index: number; count: number; setCount: (n: number) => void; go: (n: number) => void; labels: CarouselLabels;
+  viewport: React.RefObject<HTMLDivElement | null>; target: React.RefObject<number | null>; report: (n: number) => void;
+};
+const CarouselContext = React.createContext<Ctx | null>(null);
+const SlideContext = React.createContext("");
+function useCarousel() {
+  const ctx = React.useContext(CarouselContext);
+  if (!ctx) throw new Error("Carousel parts must be inside <Carousel>");
+  return ctx;
+}
+
+/** How far slide `i` is from the start edge of the view. The sign is the way to scroll, also right to left. */
+function offsetOf(view: HTMLElement, i: number) {
+  const slide = view.children[i];
+  if (!slide) return 0;
+  const edge = getComputedStyle(view).direction === "rtl" ? "right" : "left";
+  return slide.getBoundingClientRect()[edge] - view.getBoundingClientRect()[edge];
+}
+
+/** True when the view shows slide `i`, or has scrolled as far towards it as it can: a last slide may never reach the start edge. */
+function arrived(view: HTMLElement, i: number) {
+  const max = view.scrollWidth - view.clientWidth;
+  const rtl = getComputedStyle(view).direction === "rtl";
+  const to = Math.min(rtl ? 0 : max, Math.max(rtl ? -max : 0, view.scrollLeft + offsetOf(view, i)));
+  return Math.abs(to - view.scrollLeft) < 2; // scrollWidth and clientWidth are rounded
+}
+
+/** Moves the view to slide `i`. */
+function scrollToSlide(view: HTMLElement, i: number, smooth: boolean) {
+  const still = !smooth || matchMedia("(prefers-reduced-motion: reduce)").matches || !!view.closest('[data-motion="reduced"]');
+  view.scrollBy({ left: offsetOf(view, i), behavior: still ? "auto" : "smooth" });
+}
+
+/** Slides that snap: swipe, drag, arrow keys, buttons and dots. It never moves by itself. */
+function Carousel({ className, index: indexProp, defaultIndex = 0, onIndexChange, labels, children, ...props }: CarouselProps) {
+  const L = { ...DEFAULT_CAROUSEL_LABELS, ...labels };
+  const [index, setIndex] = useControllable(indexProp, defaultIndex, onIndexChange);
+  const [count, setCount] = React.useState(0);
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const target = React.useRef<number | null>(null); // where a move is heading, so the slides it passes are not reported
+  const at = React.useRef(index); // the slide the view shows
+  const first = React.useRef(true);
+
+  const report = (n: number) => { at.current = n; setIndex(n); };
+  const go = (n: number) => {
+    const next = Math.max(0, Math.min(count - 1, n));
+    const view = viewport.current;
+    if (view) {
+      target.current = arrived(view, next) ? null : next;
+      scrollToSlide(view, next, true);
+    }
+    report(next);
+  };
+
+  // An index set from outside (and the starting one) moves the view.
+  React.useLayoutEffect(() => {
+    const view = viewport.current;
+    if (!view || !count) return;
+    if (first.current || at.current !== index) {
+      at.current = index;
+      target.current = first.current || arrived(view, index) ? null : index;
+      scrollToSlide(view, index, !first.current);
+      first.current = false;
+    }
+  }, [index, count]);
+
+  return (
+    <CarouselContext.Provider value={{ index, count, setCount, go, labels: L, viewport, target, report }}>
+      <div data-slot="carousel" role="region" aria-roledescription="carousel" aria-label={L.carousel} className={cn("gz-carousel", className)} {...props}>
+        {children}
+      </div>
+    </CarouselContext.Provider>
+  );
+}
+
+/** The view that scrolls. Its children are CarouselItem. */
+function CarouselContent({ className, children, onScroll, onKeyDown, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onClickCapture, onDragStart, ...props }: React.ComponentProps<"div">) {
+  const { index, count, setCount, go, labels, viewport, target, report } = useCarousel();
+  const drag = React.useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const items = React.Children.toArray(children);
+  React.useLayoutEffect(() => setCount(items.length), [items.length, setCount]);
+
+  const release = (e: React.PointerEvent<HTMLDivElement>) => {
+    const view = e.currentTarget;
+    const moved = drag.current?.moved;
+    if (!moved) { drag.current = null; return; }
+    let near = 0;
+    for (let i = 1; i < view.children.length; i++) if (Math.abs(offsetOf(view, i)) < Math.abs(offsetOf(view, near))) near = i;
+    go(near);
+    if (target.current === null) delete view.dataset.dragging; // else snapping returns when the slide arrives
+    setTimeout(() => { drag.current = null; }); // after the click that ends the drag
+  };
+
+  return (
+    <div
+      ref={viewport}
+      data-slot="carousel-content"
+      className={cn("gz-carousel__viewport", className)}
+      tabIndex={0}
+      {...props}
+      onScroll={(e) => {
+        onScroll?.(e);
+        const view = e.currentTarget;
+        if (drag.current?.moved && target.current === null) return;
+        if (target.current !== null) {
+          if (arrived(view, target.current)) { target.current = null; delete view.dataset.dragging; }
+          return;
+        }
+        let near = 0;
+        for (let i = 1; i < view.children.length; i++) if (Math.abs(offsetOf(view, i)) < Math.abs(offsetOf(view, near))) near = i;
+        // shortcut: at the far end the last slide counts as shown; slides narrower than half the view would need stops instead.
+        if (Math.abs(view.scrollLeft) >= view.scrollWidth - view.clientWidth - 1 && view.scrollWidth > view.clientWidth) near = view.children.length - 1;
+        if (near !== index) report(near);
+      }}
+      onWheel={() => { target.current = null; }}
+      onTouchStart={() => { target.current = null; }}
+      onKeyDown={(e) => {
+        onKeyDown?.(e);
+        if (e.defaultPrevented || e.target !== e.currentTarget) return;
+        const ahead = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+        const to = e.key === "ArrowRight" ? index + ahead : e.key === "ArrowLeft" ? index - ahead : e.key === "Home" ? 0 : e.key === "End" ? count - 1 : null;
+        if (to === null) return;
+        e.preventDefault();
+        go(to);
+      }}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        target.current = null;
+        drag.current = null;
+        if (e.defaultPrevented || e.pointerType !== "mouse" || e.button !== 0 || (e.target as Element).closest('input,textarea,select,[role="slider"]')) return; // touch scrolls natively
+        drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
+      }}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        const d = drag.current;
+        if (!d || !(e.buttons & 1)) return;
+        if (!d.moved) {
+          if (Math.abs(e.clientX - d.x) <= 5) return;
+          d.moved = true;
+          e.currentTarget.dataset.dragging = "";
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        e.currentTarget.scrollLeft = d.left - (e.clientX - d.x);
+      }}
+      onPointerUp={(e) => { onPointerUp?.(e); release(e); }}
+      onPointerCancel={(e) => { onPointerCancel?.(e); release(e); }}
+      onClickCapture={(e) => {
+        onClickCapture?.(e);
+        if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); }
+      }}
+      onDragStart={(e) => { onDragStart?.(e); e.preventDefault(); }}
+    >
+      {items.map((item, i) => (
+        <SlideContext.Provider key={(item as React.ReactElement).key ?? i} value={labels.slide(i + 1, items.length)}>{item}</SlideContext.Provider>
+      ))}
+    </div>
+  );
+}
+
+function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
+  const label = React.useContext(SlideContext);
+  return <div data-slot="carousel-item" role="group" aria-roledescription="slide" aria-label={label} className={cn("gz-carousel__item", className)} {...props} />;
+}
+
+/* At an end the button is aria-disabled, not disabled, so keyboard focus stays on it. */
+function CarouselStep({ step, className, onClick, ...props }: React.ComponentProps<typeof Button> & { step: 1 | -1 }) {
+  const { index, count, go, labels } = useCarousel();
+  if (count < 2) return null;
+  const off = step < 0 ? index <= 0 : index >= count - 1;
+  return (
+    <Button
+      variant="secondary"
+      size="icon"
+      data-slot={step < 0 ? "carousel-previous" : "carousel-next"}
+      aria-label={step < 0 ? labels.previous : labels.next}
+      {...props}
+      aria-disabled={off || undefined}
+      className={cn(step < 0 ? "gz-carousel__prev" : "gz-carousel__next", className)}
+      onClick={(e) => { onClick?.(e); if (!e.defaultPrevented && !off) go(index + step); }}
+    >
+      {props.children ?? <ChevronGlyph style={step < 0 ? { rotate: "180deg" } : undefined} />}
+    </Button>
+  );
+}
+function CarouselPrevious(props: React.ComponentProps<typeof Button>) {
+  return <CarouselStep step={-1} {...props} />;
+}
+function CarouselNext(props: React.ComponentProps<typeof Button>) {
+  return <CarouselStep step={1} {...props} />;
+}
+
+function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
+  const { index, count, go, labels } = useCarousel();
+  if (count < 2) return null;
+  return (
+    <div data-slot="carousel-dots" className={cn("gz-carousel__dots", className)} {...props}>
+      {Array.from({ length: count }, (_, i) => (
+        <button key={i} type="button" className="gz-carousel__dot" aria-label={labels.goTo(i + 1)} aria-current={i === index || undefined} onClick={() => go(i)} />
+      ))}
+    </div>
+  );
+}
+
+export { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots };
+```
+
+## Input OTP
+
+A one-time code in separate cells, with paste and SMS autofill.
+
+Docs: https://www.goozz.io/docs/components/input-otp/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/input-otp`
+
+### Usage
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
+
+<InputOTP aria-label="Code" name="code" autoSubmit onAutoSubmit={check}>
+  <InputOTPGroup>
+    <InputOTPSlot />
+    <InputOTPSlot />
+    <InputOTPSlot />
+    <InputOTPSlot />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value / defaultValue | `string` | – | The code so far. |
+| onValueChange / onAutoSubmit | `(value: string) => void` | – | Each change, and the full code when autoSubmit is set. |
+| validationType | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | – | Which characters it takes. Default numeric. |
+| type / name | `"text" \| "password" / string` | – | Hide the characters; name the value the form sends. |
+| aria-invalid | `InputOTPSlot prop` | – | Marks the cells of a wrong code. Say why in text too. |
+
+Built on Radix OneTimePasswordField, which Radix still exports as unstable_.
+
+Give the whole field a name with aria-label. Each cell is read as Character 1 of 6.
+
+The cells read left to right also on a right to left page.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
+
+const slots = (n: number, invalid?: boolean) => Array.from({ length: n }, (_, i) => <InputOTPSlot key={i} aria-invalid={invalid || undefined} />);
+
+export default function InputOTPDemo() {
+  const [code, setCode] = useState("");
+  const full = code.length === 6;
+  const wrong = full && code !== "246810";
+  return (
+    <div className="grid justify-items-center gap-6">
+      <div className="grid justify-items-center gap-2">
+        <span className="gz-label">Code from your message</span>
+        <InputOTP aria-label="Code from your message" name="code" value={code} onValueChange={setCode}>
+          <InputOTPGroup>{slots(3, wrong)}</InputOTPGroup>
+          <InputOTPSeparator />
+          <InputOTPGroup>{slots(3, wrong)}</InputOTPGroup>
+        </InputOTP>
+        <p role="status" className={wrong ? "gz-hint gz-hint--error m-0" : "gz-hint m-0"}>
+          {wrong ? "That code does not match. Check the message and try again." : full ? "The barn is open." : "Try 246810."}
+        </p>
+      </div>
+      <div className="grid justify-items-center gap-2">
+        <span className="gz-label">Last season's code</span>
+        <InputOTP aria-label="Last season's code" defaultValue="7Q2K" validationType="alphanumeric" disabled>
+          <InputOTPGroup>{slots(4)}</InputOTPGroup>
+        </InputOTP>
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/input-otp.tsx)
+
+```tsx
+import * as React from "react";
+import { unstable_OneTimePasswordField as OTP } from "radix-ui";
+import { cn } from "@/lib/utils";
+
+/** A short code, one cell for each character. Paste, SMS autofill and the keys are Radix's. Digits read left to right in any language. */
+/* Radix reads `dir` for its keys and leaves it off the element, so the cells get the direction as a style. */
+function InputOTP({ className, children, dir = "ltr", style, ...props }: React.ComponentProps<typeof OTP.Root>) {
+  return (
+    <OTP.Root data-slot="input-otp" className={cn("gz-otp", className)} dir={dir} style={{ direction: dir, ...style }} {...props}>
+      {children}
+      <OTP.HiddenInput />
+    </OTP.Root>
+  );
+}
+function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="input-otp-group" className={cn("gz-otp__group", className)} {...props} />;
+}
+function InputOTPSeparator({ className, children = "–", ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="input-otp-separator" role="separator" className={cn("gz-otp__separator", className)} {...props}>{children}</div>;
+}
+/** One cell. Its accessible name is "Character 2 of 6". */
+function InputOTPSlot({ className, ...props }: React.ComponentProps<typeof OTP.Input>) {
+  return <OTP.Input data-slot="input-otp-slot" className={cn("gz-input gz-otp__slot", className)} {...props} />;
+}
+
+export { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };
+```
+
+## Radial Menu
+
+Actions on a ring around the button that opens them, for a tile, a unit or a tool.
+
+Docs: https://www.goozz.io/docs/components/radial-menu/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/radial-menu`
+
+### Usage
+
+```tsx
+import { RadialMenu, RadialMenuTrigger, RadialMenuContent, RadialMenuItem } from "@/components/ui/radial-menu"
+
+<RadialMenu>
+  <RadialMenuTrigger asChild><Button>Actions</Button></RadialMenuTrigger>
+  <RadialMenuContent>
+    <RadialMenuItem label="Water" icon={<Droplets />} onSelect={water} />
+    <RadialMenuItem label="Plant" icon={<Sprout />} onSelect={plant} />
+  </RadialMenuContent>
+</RadialMenu>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| RadialMenuContent · radius | `number` | – | Distance in px from the centre to each item. Default 88; it grows when items would touch. |
+| RadialMenuItem · label | `string` | – | Shown under the icon. Keep it to one short word. |
+| RadialMenuItem · icon | `ReactNode` | – | Decoration above the label. |
+| onSelect / disabled | `DropdownMenu item props` | – | As on a Dropdown Menu item. |
+
+Right and Left go round the ring; Up, Down, typing and Escape work as in a menu.
+
+Up to 8 items. Only RadialMenuItem goes inside.
+
+Near the edge of the screen the ring moves just enough to stay on it.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Droplets, Search, ShoppingBasket, Sprout, Trash2, Wrench } from "@goozz-ui/icons";
+import { Button } from "@/components/ui/button";
+import { RadialMenu, RadialMenuContent, RadialMenuItem, RadialMenuTrigger } from "@/components/ui/radial-menu";
+
+export default function RadialMenuDemo() {
+  const [done, setDone] = useState("Tile has four actions, Tools has six.");
+  return (
+    <div className="grid justify-items-center gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
+        <RadialMenu>
+          <RadialMenuTrigger asChild><Button>Tile</Button></RadialMenuTrigger>
+          <RadialMenuContent aria-label="Tile actions">
+            <RadialMenuItem label="Water" icon={<Droplets />} onSelect={() => setDone("Watered the tile.")} />
+            <RadialMenuItem label="Plant" icon={<Sprout />} onSelect={() => setDone("Planted rice.")} />
+            <RadialMenuItem label="Harvest" icon={<ShoppingBasket />} disabled />
+            <RadialMenuItem label="Look" icon={<Search />} onSelect={() => setDone("Dry soil, rich in clay.")} />
+          </RadialMenuContent>
+        </RadialMenu>
+        <RadialMenu>
+          <RadialMenuTrigger asChild><Button variant="secondary">Tools</Button></RadialMenuTrigger>
+          <RadialMenuContent aria-label="Tools">
+            <RadialMenuItem label="Can" icon={<Droplets />} onSelect={() => setDone("Holding the watering can.")} />
+            <RadialMenuItem label="Seeds" icon={<Sprout />} onSelect={() => setDone("Holding the seed bag.")} />
+            <RadialMenuItem label="Basket" icon={<ShoppingBasket />} onSelect={() => setDone("Holding the basket.")} />
+            <RadialMenuItem label="Lens" icon={<Search />} onSelect={() => setDone("Holding the lens.")} />
+            <RadialMenuItem label="Wrench" icon={<Wrench />} onSelect={() => setDone("Holding the wrench.")} />
+            <RadialMenuItem label="Clear" icon={<Trash2 />} onSelect={() => setDone("Cleared your hands.")} />
+          </RadialMenuContent>
+        </RadialMenu>
+      </div>
+      <p role="status" className="gz-hint m-0">{done}</p>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/radial-menu.tsx)
+
+```tsx
+import * as React from "react";
+import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { radialPoints } from "@/lib/radial";
+import { PortalTheme } from "./portal-theme";
+
+const ITEM = 64; // px, the size of .gz-radial__item
+const EDGE = 8;
+
+type Ctx = {
+  open: boolean; setOpen: (open: boolean) => void; trigger: React.RefObject<HTMLButtonElement | null>;
+  /** Where the press that opened the ring went down. */
+  press: React.RefObject<{ x: number; y: number } | null>;
+};
+const RadialContext = React.createContext<Ctx | null>(null);
+const PointContext = React.createContext({ x: 0, y: 0 });
+function useRadial() {
+  const ctx = React.useContext(RadialContext);
+  if (!ctx) throw new Error("RadialMenu parts must be inside <RadialMenu>");
+  return ctx;
+}
+
+/** A menu whose actions sit on a ring around the button that opens it. Built on DropdownMenu. */
+function RadialMenu({ open: openProp, defaultOpen = false, onOpenChange, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const press = React.useRef<{ x: number; y: number } | null>(null);
+  return (
+    <RadialContext.Provider value={{ open, setOpen, trigger, press }}>
+      <DropdownMenuPrimitive.Root data-slot="radial-menu" {...props} open={open} onOpenChange={setOpen} />
+    </RadialContext.Provider>
+  );
+}
+
+const RadialMenuTrigger = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>>(function RadialMenuTrigger(props, ref) {
+  const { trigger, press } = useRadial();
+  React.useImperativeHandle(ref, () => trigger.current!);
+  return (
+    <DropdownMenuPrimitive.Trigger
+      ref={trigger}
+      data-slot="radial-menu-trigger"
+      {...props}
+      onPointerDown={(e) => { press.current = { x: e.clientX, y: e.clientY }; props.onPointerDown?.(e); }}
+    />
+  );
+});
+
+/** A clear square centred on the trigger. Its children are RadialMenuItem only; up to 8 read well. */
+function RadialMenuContent({ className, children, radius = 88, style, onKeyDown, onClick, onPointerDown, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & { radius?: number }) {
+  const { open, setOpen, trigger, press } = useRadial();
+  const items = React.Children.toArray(children);
+  const ring = radialPoints(items.length, radius, ITEM);
+  const side = 2 * ring.radius + ITEM;
+  // The trigger's height, and how far up or down the ring must move to stay on the screen (Radix only shifts it sideways).
+  const [place, setPlace] = React.useState({ height: 0, nudge: 0 });
+  React.useLayoutEffect(() => {
+    if (!open || !trigger.current) return;
+    const box = trigger.current.getBoundingClientRect();
+    const centre = box.top + box.height / 2;
+    const pad = EDGE * 2 + side / 2; // the second EDGE absorbs the trigger's press travel; touching the collision edge would flip the ring
+    const nudge = Math.max(pad, Math.min(window.innerHeight - pad, centre)) - centre;
+    setPlace({ height: trigger.current.offsetHeight, nudge });
+  }, [open, side, trigger]);
+  return (
+    <PortalTheme>{(theme) => (
+      <DropdownMenuPrimitive.Portal>
+        <DropdownMenuPrimitive.Content {...theme}
+          data-slot="radial-menu-content"
+          side="bottom"
+          align="center"
+          sideOffset={place.nudge - (side + place.height) / 2}
+          collisionPadding={EDGE}
+          loop
+          className={cn("gz-radial", className)}
+          style={{ width: side, height: side, ...style }}
+          onKeyDown={(e) => {
+            onKeyDown?.(e);
+            if (e.defaultPrevented || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+            e.preventDefault(); // Right goes clockwise, Left the other way
+            const all = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]:not([data-disabled])')];
+            const at = all.indexOf(document.activeElement as HTMLElement);
+            const next = e.key === "ArrowRight" ? at + 1 : Math.max(at, 0) - 1;
+            all[(next + all.length) % all.length]?.focus();
+          }}
+          onPointerDown={(e) => { press.current = null; onPointerDown?.(e); }}
+          onClick={(e) => {
+            onClick?.(e);
+            // the middle of the ring covers the trigger: a new press there closes (a tap's late click from the opening does not)
+            if (e.target === e.currentTarget && !press.current) setOpen(false);
+          }}
+          {...props}
+        >
+          {items.map((item, i) => (
+            <PointContext.Provider key={(item as React.ReactElement).key ?? i} value={ring.points[i]}>{item}</PointContext.Provider>
+          ))}
+        </DropdownMenuPrimitive.Content>
+      </DropdownMenuPrimitive.Portal>
+    )}</PortalTheme>
+  );
+}
+
+/** One action: an icon over a short visible label. */
+function RadialMenuItem({ className, label, icon, style, onPointerUp, onClick, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & { label: string; icon?: React.ReactNode }) {
+  const { x, y } = React.useContext(PointContext);
+  const { press } = useRadial();
+  return (
+    <DropdownMenuPrimitive.Item
+      data-slot="radial-menu-item"
+      textValue={label}
+      className={cn("gz-radial__item", className)}
+      style={{ left: `calc(50% + ${x - ITEM / 2}px)`, top: `calc(50% + ${y - ITEM / 2}px)`, "--gz-radial-from": `${-x}px ${-y}px`, ...style } as React.CSSProperties}
+      {...props}
+      onClick={(e) => {
+        onClick?.(e);
+        if (press.current && e.detail > 0) e.preventDefault(); // a touch screen sends the opening tap's click to what appeared under it
+      }}
+      onPointerUp={(e) => {
+        onPointerUp?.(e);
+        // A wide trigger reaches under the ring: letting go where the opening press went down picks nothing. Dragging to an item does.
+        if (press.current && Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) < 10) e.preventDefault();
+      }}
+    >
+      {icon && <span className="gz-radial__icon" aria-hidden>{icon}</span>}
+      <span className="gz-radial__label">{label}</span>
+    </DropdownMenuPrimitive.Item>
+  );
+}
+
+export { RadialMenu, RadialMenuTrigger, RadialMenuContent, RadialMenuItem };
+```
+
 ## File Upload
 
 Drop files or press to choose them, with a row for each: its size, its progress, its check or what went wrong.
@@ -7443,20 +8080,29 @@ import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file
 | label / children | `ReactNode` | – | The invitation, and the small print under it. |
 | FileUploadItem · progress | `number` | – | 0 to 100. A bar until it is 100, then a check. |
 | FileUploadItem · error | `ReactNode` | – | Why this file failed. Takes the place of the bar. |
+| FileUploadItem · preview | `string` | – | A picture URL, shown small in place of the file icon. You revoke an object URL when the row goes. |
+
+One file or many: without multiple it hands over one file, and you replace the one you had.
+
+The kit never sends files. You keep them and do the upload.
+
+For a grid of pictures with the same rules, use [Photo Gallery](/docs/components/photo-gallery).
 
 accept is read from the name and the type the browser reports. Check the content of a file again on your server.
 
 ### Example
 
 ```tsx
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileUpload, FileUploadItem, FileUploadList } from "@/components/ui/file-upload";
 
-type Upload = { id: number; name: string; size: number; progress: number; error?: string };
+type Upload = { id: number; name: string; size: number; progress: number; error?: string; preview?: string };
+
+const TERRACE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#9fd4f5" d="M0 0h8v8H0z"/><path fill="#6fb357" d="M0 5q4-3 8 0v3H0z"/></svg>')}`;
 
 export default function FileUploadDemo() {
   const [files, setFiles] = useState<Upload[]>([
-    { id: 1, name: "rice-terrace-north.jpg", size: 1_240_000, progress: 100 },
+    { id: 1, name: "rice-terrace-north.jpg", size: 1_240_000, progress: 100, preview: TERRACE },
     { id: 2, name: "harvest-video.mov", size: 88_400_000, progress: 0, error: "Larger than 5 MB." },
   ]);
   const busy = files.some((f) => !f.error && f.progress < 100);
@@ -7468,8 +8114,23 @@ export default function FileUploadDemo() {
     return () => clearInterval(timer);
   }, [busy]);
 
-  const add = (more: File[], error?: (file: File) => string) =>
-    setFiles((all) => [...all, ...more.map((f, i) => ({ id: Date.now() + i + (error ? 0.5 : 0), name: f.name, size: f.size, progress: 0, error: error?.(f) }))]);
+  // Each object URL holds its file in memory until it is revoked: on removal, and when the list goes.
+  const urls = useRef(new Set<string>());
+  useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), []);
+
+  const add = (more: File[], error?: (file: File) => string) => {
+    const rows = more.map((f, i) => {
+      const preview = f.type.startsWith("image/") ? URL.createObjectURL(f) : undefined;
+      if (preview) urls.current.add(preview);
+      return { id: Date.now() + i + (error ? 0.5 : 0), name: f.name, size: f.size, progress: 0, error: error?.(f), preview };
+    });
+    setFiles((all) => [...all, ...rows]);
+  };
+
+  const remove = (file: Upload) => {
+    if (file.preview && urls.current.delete(file.preview)) URL.revokeObjectURL(file.preview);
+    setFiles((all) => all.filter((x) => x.id !== file.id));
+  };
 
   return (
     <div className="grid w-full max-w-md gap-4">
@@ -7481,7 +8142,7 @@ export default function FileUploadDemo() {
         Pictures up to 5 MB
       </FileUpload>
       <FileUploadList>
-        {files.map((f) => <FileUploadItem key={f.id} name={f.name} size={f.size} progress={f.progress} error={f.error} onRemove={() => setFiles((all) => all.filter((x) => x.id !== f.id))} />)}
+        {files.map((f) => <FileUploadItem key={f.id} name={f.name} preview={f.preview} size={f.size} progress={f.progress} error={f.error} onRemove={() => remove(f)} />)}
       </FileUploadList>
     </div>
   );
@@ -7567,6 +8228,8 @@ export const DEFAULT_FILE_UPLOAD_ITEM_LABELS: FileUploadItemLabels = { remove: (
 
 type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   name: string;
+  /** A picture URL, shown small in place of the file icon. With `URL.createObjectURL`, you revoke it. */
+  preview?: string;
   /** In bytes. */
   size?: number;
   /** 0 to 100. Shows a bar until it is 100, then a check. */
@@ -7580,13 +8243,16 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   labels?: Partial<FileUploadItemLabels>;
 };
 
-function FileUploadItem({ name, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
+function FileUploadItem({ name, preview, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
   const L = { ...DEFAULT_FILE_UPLOAD_ITEM_LABELS, ...labels };
   const locale = useLocale(localeProp);
   const done = !error && progress !== undefined && progress >= 100;
+  const [broken, setBroken] = React.useState<string>();
   return (
     <li data-slot="file-upload-item" data-error={error ? true : undefined} className={cn("gz-files__item", className)} {...props}>
-      <FileIcon tint={false} aria-hidden />
+      {preview && preview !== broken
+        ? <img className="gz-files__thumb" src={preview} alt="" onError={() => setBroken(preview)} />
+        : <FileIcon tint={false} aria-hidden />}
       <span className="gz-files__name" title={name}>{name}</span>
       {error
         ? <span role="alert" className="gz-files__note gz-hint gz-hint--error">{error}</span>
@@ -7601,6 +8267,940 @@ function FileUploadItem({ name, size, progress, error, onRemove, locale: localeP
 
 export { FileUpload, FileUploadItem, FileUploadList };
 export type { FileRejection, FileUploadItemProps, FileUploadProps };
+```
+
+## Photo Gallery
+
+A grid of pictures that open in a big view, with an uploader when you want one.
+
+Docs: https://www.goozz.io/docs/components/photo-gallery/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/photo-gallery`
+
+### Usage
+
+```tsx
+import { PhotoGallery } from "@/components/ui/photo-gallery"
+
+<PhotoGallery
+  photos={photos}            // { id?, src, alt, thumb?, caption?, progress?, error? }
+  onFiles={upload}           // leave out for a plain gallery
+  onReject={explain}
+  onRemove={(photo) => remove(photo.id)}
+  maxSize={5_000_000}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| photos | `Photo[]` | – | { id?, src, alt, thumb?, caption?, progress?, error? }. thumb is the grid picture; default src. |
+| openIndex / defaultOpenIndex / onOpenIndexChange | `number \| null` | – | The photo in the big view, as an index into photos. |
+| size | `number` | – | Minimum thumbnail width in px. Default 132. |
+| onFiles | `(files: File[]) => void` | – | Turns the uploader on: an add tile and dropping anywhere on the gallery. |
+| accept / multiple / maxSize / disabled / onReject | `as File Upload` | – | Same meaning. accept is image/* and multiple is true by default. |
+| progress / error | `number / ReactNode` | – | On a photo. Under 100 the tile shows a bar; an error is shown and read out. Neither opens. |
+| onRemove | `(photo, index) => void` | – | Puts a remove button on each tile. |
+| labels | `Partial<PhotoGalleryLabels>` | – | gallery, add, photo, count, remove, previous, next and close. |
+
+The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.
+
+This is the preview grid of an uploader. For the place that keeps every file of an app, use [Media Library](/docs/components/media-library).
+
+This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery).
+
+### Example
+
+```tsx
+import { PhotoGallery } from "@/components/ui/photo-gallery";
+
+/** A drawn scene, so the demo needs no picture files. Use your own URLs. */
+const scene = (sky: string, hill: string, sunX: number) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><path fill="${sky}" d="M0 0h800v600H0z"/><circle fill="#ffd95e" cx="${sunX}" cy="170" r="70"/><path fill="${hill}" d="M0 390q200-150 420-10t380-40v260H0z"/></svg>`)}`;
+
+const PHOTOS = [
+  { src: scene("#9fd4f5", "#6fb357", 610), alt: "Rice terraces at noon", caption: "The north terraces, a week before harvest." },
+  { src: scene("#f7b58a", "#7a5c8e", 200), alt: "Dusk over the hills" },
+  { src: scene("#cfe8d8", "#3f8f7a", 420), alt: "Morning at the pond", caption: "The ducks are just out of the picture." },
+  { src: scene("#2f3b66", "#1d2440", 660), alt: "Night by the barn" },
+  { src: scene("#bfe3ff", "#d9a441", 140), alt: "The wheat field" },
+];
+
+export default function PhotoGalleryDemo() {
+  return <PhotoGallery className="w-full max-w-lg" size={110} photos={PHOTOS} />;
+}
+```
+
+### Source (components/ui/photo-gallery.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { sortFiles, type FileRejection } from "@/lib/file-accept";
+import { Button } from "./button";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "./carousel";
+import { Dialog, DialogContent, DialogTitle } from "./dialog";
+import { FileUpload } from "./file-upload";
+import { CloseGlyph } from "./glyphs";
+import { Progress } from "./progress";
+
+export type Photo = {
+  id?: string;
+  src: string;
+  alt: string;
+  /** A smaller picture for the grid. Default `src`. */
+  thumb?: string;
+  caption?: React.ReactNode;
+  /** 0 to 100 while you upload it. Under 100 the tile shows a bar and does not open. */
+  progress?: number;
+  /** Why the upload failed. The tile shows it and does not open. */
+  error?: React.ReactNode;
+};
+
+export type PhotoGalleryLabels = {
+  gallery: string; add: string; photo: (n: number) => string; count: (n: number, total: number) => string;
+  remove: (name: string) => string; previous: string; next: string; close: string;
+};
+export const DEFAULT_PHOTO_GALLERY_LABELS: PhotoGalleryLabels = {
+  gallery: "Photos", add: "Add a photo", photo: (n) => `Photo ${n}`, count: (n, total) => `${n} of ${total}`,
+  remove: (name) => `Remove ${name}`, previous: "Previous photo", next: "Next photo", close: "Close",
+};
+
+export type PhotoGalleryProps = Omit<React.ComponentProps<"div">, "children" | "onError"> & {
+  photos: readonly Photo[];
+  /** The photo open in the big view, as an index into `photos`; null for none. */
+  openIndex?: number | null;
+  defaultOpenIndex?: number | null;
+  onOpenIndexChange?: (index: number | null) => void;
+  /** Minimum thumbnail width in px; thumbnails grow to fill the row. Default 132. */
+  size?: number;
+  /** Turns the uploader on: an add tile, and files dropped on the gallery. You add them to `photos` and send them. */
+  onFiles?: (files: File[]) => void;
+  /** The files turned away, each with its reason: "type", "size" or "count". */
+  onReject?: (rejected: FileRejection[]) => void;
+  /** Which files the uploader takes. Default "image/*". */
+  accept?: string;
+  /** Largest size of one file, in bytes. */
+  maxSize?: number;
+  /** More than one file at a time. Default true. */
+  multiple?: boolean;
+  /** Turns the add tile and dropping off. */
+  disabled?: boolean;
+  /** Shows a remove button on each tile. */
+  onRemove?: (photo: Photo, index: number) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<PhotoGalleryLabels>;
+};
+
+/** A grid of pictures that open in a big view. With `onFiles` it also takes new ones; it never sends them itself. */
+function PhotoGallery({ photos, openIndex, defaultOpenIndex = null, onOpenIndexChange, size = 132, onFiles, onReject, accept = "image/*", maxSize, multiple = true, disabled, onRemove, labels, className, style, ...props }: PhotoGalleryProps) {
+  const L = { ...DEFAULT_PHOTO_GALLERY_LABELS, ...labels };
+  const [open, setOpen] = useControllable<number | null>(openIndex, defaultOpenIndex, onOpenIndexChange);
+  const [over, setOver] = React.useState(false);
+  const grid = React.useRef<HTMLUListElement>(null);
+  const removed = React.useRef<number | null>(null);
+  const last = React.useRef(0); // the photo last shown: still drawn while the view closes, and its thumbnail gets the focus back
+
+  const name = (i: number) => photos[i]?.alt || L.photo(i + 1);
+  // Photos still uploading, or failed, are not part of the big view.
+  const ready = photos.map((photo, i) => ({ photo, i })).filter(({ photo: p }) => !p.error && (p.progress === undefined || p.progress >= 100));
+  const at = ready.findIndex((r) => r.i === open);
+  if (at >= 0) last.current = ready[at].i;
+  const pos = Math.max(0, ready.findIndex((r) => r.i === last.current));
+
+  // After a removal the focus goes to the tile that took its place, or the one before, or the add tile.
+  React.useLayoutEffect(() => {
+    const i = removed.current;
+    if (i === null) return;
+    removed.current = null;
+    if (document.activeElement !== document.body) return;
+    const tiles = grid.current?.children;
+    if (tiles?.length) tiles[Math.min(i, tiles.length - 1)].querySelector<HTMLElement>("button, input")?.focus();
+  }, [photos.length]);
+
+  if (!photos.length && !onFiles) return null;
+
+  return (
+    <>
+      <div
+        data-slot="photo-gallery"
+        data-over={over || undefined}
+        className={cn("gz-photos", className)}
+        style={{ "--photos-min": `${size}px`, ...style } as React.CSSProperties}
+        {...props}
+        onDragOver={(e) => {
+          props.onDragOver?.(e);
+          if (!onFiles || !e.dataTransfer.types.includes("Files")) return;
+          if (!e.defaultPrevented) e.dataTransfer.dropEffect = disabled ? "none" : "copy";
+          e.preventDefault(); // also when disabled: the browser would open the file in place of the page
+          setOver(!disabled);
+        }}
+        onDragLeave={(e) => { props.onDragLeave?.(e); if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+        onDrop={(e) => {
+          props.onDrop?.(e);
+          setOver(false);
+          if (!onFiles || e.defaultPrevented) return; // the add tile has taken it
+          e.preventDefault();
+          if (disabled) return;
+          const { kept, rejected } = sortFiles([...e.dataTransfer.files], { accept, maxSize, multiple });
+          if (kept.length) onFiles(kept);
+          if (rejected.length) onReject?.(rejected);
+        }}
+      >
+        <ul ref={grid} className="gz-photos__grid" aria-label={L.gallery}>
+          {photos.map((photo, i) => {
+            const failed = !!photo.error;
+            const busy = !failed && photo.progress !== undefined && photo.progress < 100;
+            const img = <img src={photo.thumb ?? photo.src} alt={failed || busy ? name(i) : ""} loading="lazy" draggable={false} />;
+            return (
+              <li key={photo.id ?? photo.src} data-slot="photo-gallery-item">
+                {failed || busy ? (
+                  <div className="gz-photos__thumb" data-state={failed ? "error" : "uploading"}>
+                    {img}
+                    {failed
+                      ? <span role="alert" className="gz-photos__status gz-hint gz-hint--error">{photo.error}</span>
+                      : <Progress className="gz-photos__status" size="sm" value={photo.progress} aria-label={name(i)} />}
+                  </div>
+                ) : (
+                  <button type="button" className="gz-photos__thumb" aria-label={name(i)} aria-haspopup="dialog" onClick={() => setOpen(i)}>{img}</button>
+                )}
+                {onRemove && (
+                  <Button type="button" variant="secondary" size="icon-sm" className="gz-photos__remove" aria-label={L.remove(name(i))} onClick={() => { removed.current = i; onRemove(photo, i); }}>
+                    <CloseGlyph />
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+          {onFiles && (
+            <li>
+              <FileUpload className="gz-photos__add" label={L.add} accept={accept} maxSize={maxSize} multiple={multiple} disabled={disabled} onFiles={onFiles} onReject={onReject} />
+            </li>
+          )}
+        </ul>
+      </div>
+      <Dialog open={at >= 0} onOpenChange={(o) => { if (!o) setOpen(null); }}>
+        <DialogContent
+          className="gz-photos__view"
+          closeLabel={L.close}
+          aria-describedby={undefined}
+          onOpenAutoFocus={(e) => (e.currentTarget as HTMLElement).querySelector<HTMLElement>(".gz-carousel__viewport")?.focus()}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            grid.current?.children[last.current]?.querySelector<HTMLElement>("button")?.focus();
+          }}
+          onKeyDown={(e) => {
+            // the view itself takes the arrows; this is for when the focus is on a button
+            if (e.defaultPrevented || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+            const ahead = (e.key === "ArrowRight") === (getComputedStyle(e.currentTarget).direction !== "rtl") ? 1 : -1;
+            if (ready[pos + ahead]) setOpen(ready[pos + ahead].i);
+          }}
+        >
+          <DialogTitle className="gz-sr-only">{name(last.current)}</DialogTitle>
+          <Carousel index={pos} onIndexChange={(p) => { if (at >= 0 && ready[p]) setOpen(ready[p].i); }} labels={{ carousel: L.gallery, previous: L.previous, next: L.next, slide: L.count }}>
+            <CarouselContent>
+              {ready.map(({ photo, i }, p) => (
+                <CarouselItem key={photo.id ?? photo.src}>
+                  <div className="gz-photos__slide">{Math.abs(p - pos) <= 1 && <img src={photo.src} alt={name(i)} draggable={false} />}</div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            {ready.length > 1 && <p className="gz-photos__count" dir="auto" aria-live="polite">{L.count(pos + 1, ready.length)}</p>}
+            <CarouselNext />
+          </Carousel>
+          {ready[pos]?.photo.caption && <p className="gz-photos__caption" dir="auto">{ready[pos].photo.caption}</p>}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+export { PhotoGallery };
+```
+
+## Media Library
+
+Every file an app has: search and filter them, read and describe them, delete, upload and choose.
+
+Docs: https://www.goozz.io/docs/components/media-library/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/media-library`
+
+### Usage
+
+```tsx
+import { MediaLibrary } from "@/components/ui/media-library"
+
+<MediaLibrary
+  items={files}              // { id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }
+  onFiles={upload}           // leave a callback out and its controls are not shown
+  onEdit={(id, edit) => save(id, edit)}
+  onDelete={(ids) => remove(ids)}
+  onSelect={(chosen) => insert(chosen)}
+  maxSize={5_000_000}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| items | `MediaItem[]` | – | { id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }. type is the MIME type. Newest first. |
+| onFiles / onReject / accept / maxSize / multiple | `as File Upload` | – | The Upload button and dropping. multiple is true by default. |
+| onEdit | `(id, { alt?, title?, caption? }) => void` | – | Makes the text fields editable. Saved on leaving a field, and on Enter in a one-line field. |
+| onDelete | `(ids: string[]) => void` | – | Shows Delete, for one file or the ticked ones. Called after a confirmation. |
+| onSelect / chooseMultiple | `(items: MediaItem[]) => void / boolean` | – | Shows Choose: the ticked files, or the open one. One file unless chooseMultiple. |
+| defaultView | `"grid" \| "list"` | – | Default grid. |
+| pageSize | `number` | – | Files on one page. Default 24. |
+| openId / defaultOpenId / onOpenIdChange | `string \| null` | – | The file open on its own page: give each file an address. An id that is not in items shows the files. |
+| locale / labels | `string / Partial<MediaLibraryLabels>` | – | Dates and sizes, and every built-in string. |
+
+This is where an app keeps every uploaded file. To show the pictures of one upload or one post in a grid, use [Photo Gallery](/docs/components/photo-gallery).
+
+The kit never sends, stores or deletes files. You keep items and do the network. You revoke object URLs.
+
+A link or a player is only made for http(s), blob, data: pictures, video and sound, and relative URLs. Check uploaded files again on your server.
+
+A file opens on its own page inside the library, with breadcrumbs back. Page, search, filters and ticked files are kept. The page has two columns when the library is 600 px wide or more.
+
+### Example
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+import { MediaLibrary, type MediaItem } from "@/components/ui/media-library";
+import { FILES } from "./media-library-files";
+
+export default function MediaLibraryDemo() {
+  const [items, setItems] = useState(FILES);
+  const [note, setNote] = useState("");
+  const urls = useRef(new Set<string>());
+  const busy = items.some((i) => !i.error && i.progress !== undefined && i.progress < 100);
+
+  useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), []);
+
+  // Nothing is sent here: a timer moves the bars. Put your upload in its place.
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setInterval(() => setItems((all) => all.map((i) => {
+      if (i.error || i.progress === undefined || i.progress >= 100) return i;
+      const progress = i.progress + 8;
+      return /fail/i.test(i.name) && progress >= 60 ? { ...i, error: "Upload failed." } : { ...i, progress: Math.min(100, progress) };
+    })), 250);
+    return () => clearInterval(timer);
+  }, [busy]);
+
+  const add = (files: File[]) => {
+    const more = files.map((file): MediaItem => {
+      const src = URL.createObjectURL(file);
+      urls.current.add(src);
+      return { id: src, name: file.name, type: file.type, src, size: file.size, uploadedAt: new Date(), progress: 0 };
+    });
+    setNote("");
+    setItems((all) => [...more, ...all]);
+  };
+
+  const remove = (ids: string[]) => {
+    for (const item of items) if (ids.includes(item.id) && urls.current.delete(item.src)) URL.revokeObjectURL(item.src);
+    setItems((all) => all.filter((i) => !ids.includes(i.id)));
+  };
+
+  return (
+    <div className="grid w-full min-w-0 gap-3">
+      <MediaLibrary
+        items={items}
+        pageSize={12}
+        maxSize={5_000_000}
+        onFiles={add}
+        onReject={(rejected) => setNote(rejected.map((r) => `${r.file.name}: ${r.reason === "size" ? "larger than 5 MB" : "not taken"}.`).join(" "))}
+        onEdit={(id, edit) => setItems((all) => all.map((i) => (i.id === id ? { ...i, ...edit } : i)))}
+        onDelete={remove}
+      />
+      <p role="status" className="m-0 text-sm text-[var(--gz-text-muted)]">{note || "Files up to 5 MB."}</p>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/media-library.tsx)
+
+```tsx
+import * as React from "react";
+import { ExternalLink, File as FileIcon, FileText, Grid3x3, Image as ImageIcon, List, Play, Search, Trash, Upload, Volume2, X } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { formatBytes, sortFiles, type FileRejection } from "@/lib/file-accept";
+import { filterMedia, isReady, isUploading, MEDIA_KINDS, mediaKind, mediaMonths, mediaTime, pageList, safeMediaUrl, sortMedia, type MediaKind } from "@/lib/media";
+import { useControllable } from "@/lib/controllable";
+import { useLocale } from "@/lib/use-locale";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "./alert-dialog";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./breadcrumb";
+import { Button } from "./button";
+import { Checkbox } from "./checkbox";
+import { CopyButton } from "./copy-button";
+import { FileUpload } from "./file-upload";
+import { Input } from "./input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
+import { Label } from "./label";
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "./pagination";
+import { Progress } from "./progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
+import { Textarea } from "./textarea";
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+
+export type MediaItem = {
+  id: string;
+  name: string;
+  /** MIME type. */
+  type: string;
+  src: string;
+  /** A smaller picture for the grid and the list. Default `src`. */
+  thumb?: string;
+  /** In bytes. */
+  size?: number;
+  width?: number;
+  height?: number;
+  uploadedAt?: Date | string | number;
+  alt?: string;
+  title?: string;
+  caption?: string;
+  /** 0 to 100 while you upload it. */
+  progress?: number;
+  /** Why the upload failed. */
+  error?: React.ReactNode;
+};
+export type MediaEdit = Partial<Pick<MediaItem, "alt" | "title" | "caption">>;
+export type MediaView = "grid" | "list";
+
+export const DEFAULT_MEDIA_LIBRARY_LABELS = {
+  library: "Media library",
+  search: "Search files",
+  clearSearch: "Clear search",
+  kind: "File type",
+  kinds: { all: "All types", image: "Images", video: "Video", audio: "Audio", document: "Documents" } as Record<MediaKind | "all", string>,
+  kindName: { image: "Image", video: "Video", audio: "Audio", document: "Document" } as Record<MediaKind, string>,
+  month: "Upload month",
+  allMonths: "All dates",
+  view: "View",
+  grid: "Grid",
+  list: "List",
+  upload: "Upload",
+  drop: "Drop files to upload",
+  invite: "Drop files here, or choose them",
+  count: (n: number) => (n === 1 ? "1 file" : `${n} files`),
+  range: (from: number, to: number, total: number) => `${from}–${to} of ${total} files`,
+  pages: "Pages",
+  page: (n: number) => `Page ${n}`,
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  empty: "No files yet",
+  noMatch: "Nothing found",
+  clearFilters: "Clear filters",
+  select: (name: string) => `Select ${name}`,
+  selected: (n: number) => `${n} selected`,
+  clear: "Clear",
+  selection: "Selection",
+  delete: "Delete",
+  cancel: "Cancel",
+  confirmOne: (name: string) => `Delete ${name}?`,
+  confirmMany: (n: number) => `Delete ${n} files?`,
+  confirmText: "This cannot be undone.",
+  choose: (n: number) => (n > 1 ? `Choose ${n} files` : "Choose"),
+  name: "Name",
+  type: "Type",
+  size: "Size",
+  dimensions: "Dimensions",
+  uploaded: "Uploaded",
+  alt: "Alternative text",
+  title: "Title",
+  caption: "Caption",
+  copy: "Copy link",
+  copied: "Link copied",
+  open: "Open file",
+};
+export type MediaLibraryLabels = typeof DEFAULT_MEDIA_LIBRARY_LABELS;
+
+export type MediaLibraryProps = Omit<React.ComponentProps<"div">, "children" | "onError" | "onSelect"> & {
+  /** Every file. You keep them, send them and store them. */
+  items: readonly MediaItem[];
+  /** Turns uploading on: the Upload button and files dropped on the library. */
+  onFiles?: (files: File[]) => void;
+  /** The files turned away, each with its reason: "type", "size" or "count". */
+  onReject?: (rejected: FileRejection[]) => void;
+  /** Which files the uploader takes. Default: any. */
+  accept?: string;
+  /** Largest size of one file, in bytes. */
+  maxSize?: number;
+  /** More than one file at a time. Default true. */
+  multiple?: boolean;
+  /** Makes alternative text, title and caption editable. */
+  onEdit?: (id: string, edit: MediaEdit) => void;
+  /** Shows Delete. It is called after the reader has confirmed. */
+  onDelete?: (ids: string[]) => void;
+  /** Shows the Choose button, for a library that picks files. */
+  onSelect?: (items: MediaItem[]) => void;
+  /** More than one file can be chosen. Default false. */
+  chooseMultiple?: boolean;
+  defaultView?: MediaView;
+  /** Files on one page. Default 24. */
+  pageSize?: number;
+  /** The file open on its own page, for an app that gives each file an address. An id not in `items` shows the files. */
+  openId?: string | null;
+  defaultOpenId?: string | null;
+  onOpenIdChange?: (id: string | null) => void;
+  /** Locale of dates and sizes. Default: the browser's. */
+  locale?: string;
+  /** Built-in strings (localisation). */
+  labels?: Partial<MediaLibraryLabels>;
+};
+
+/** The widths, of the library itself, from which the list shows every column, a file's page has two columns and the toolbar is one row. */
+const LIST_AT = 520, TWO_AT = 600, ROW_AT = 720;
+
+const kindIcon = { image: ImageIcon, video: Play, audio: Volume2, document: FileText };
+
+/** The picture of an item, or the icon of its kind when it has none or it does not load. */
+function Thumb({ item, className }: { item: MediaItem; className?: string }) {
+  const src = item.thumb ?? (mediaKind(item.type) === "image" ? item.src : undefined);
+  const [broken, setBroken] = React.useState<string>();
+  if (src && src !== broken) return <img className={className} src={src} alt="" loading="lazy" draggable={false} onError={() => setBroken(src)} />;
+  const Icon = kindIcon[mediaKind(item.type)] ?? FileIcon;
+  return <Icon className={className} tint={false} aria-hidden />;
+}
+
+function Preview({ item }: { item: MediaItem }) {
+  const kind = mediaKind(item.type);
+  const url = safeMediaUrl(item.src);
+  if (url && kind === "video") return <video className="gz-media__preview" src={url} controls preload="metadata" aria-label={item.name} />;
+  if (url && kind === "audio") return (
+    <div className="gz-media__preview gz-media__preview--audio">
+      <Volume2 tint={false} aria-hidden />
+      <audio className="gz-media__audio" src={url} controls preload="metadata" aria-label={item.name} />
+    </div>
+  );
+  return <div className="gz-media__preview"><Thumb key={item.id} item={kind === "image" ? { ...item, thumb: undefined } : item} /></div>;
+}
+
+/** A text field that saves on blur, on Enter in one line, and when it goes away with unsaved text. */
+function MediaField({ label, value, multiline, onSave }: { label: string; value: string; multiline?: boolean; onSave: (value: string) => void }) {
+  const id = React.useId();
+  const [state, setState] = React.useState({ value, draft: value });
+  if (state.value !== value) setState({ value, draft: value }); // the app's value changed: show it
+  const latest = React.useRef({ draft: value, saved: value, onSave });
+  latest.current.onSave = onSave;
+  if (state.value === value) latest.current.draft = state.draft;
+  React.useEffect(() => { latest.current.saved = value; }, [value]);
+  const save = React.useCallback(() => {
+    const { draft, saved, onSave } = latest.current;
+    if (draft === saved) return;
+    latest.current.saved = draft;
+    onSave(draft);
+  }, []);
+  React.useEffect(() => save, [save]);
+  const props = { id, value: state.draft, onChange: (e: { target: { value: string } }) => setState({ value, draft: e.target.value }), onBlur: save };
+  return (
+    <div className="gz-field">
+      <Label htmlFor={id}>{label}</Label>
+      {multiline
+        ? <Textarea rows={3} {...props} />
+        : <Input {...props} onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); save(); } }} />}
+    </div>
+  );
+}
+
+/** Every file of an app, to search, look at, describe, delete and choose from. It never sends or stores anything itself. */
+function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = true, onEdit, onDelete, onSelect, chooseMultiple = false, defaultView = "grid", pageSize = 24, openId: openProp, defaultOpenId = null, onOpenIdChange, locale: localeProp, labels, className, ...props }: MediaLibraryProps) {
+  const L = { ...DEFAULT_MEDIA_LIBRARY_LABELS, ...labels };
+  const locale = useLocale(localeProp);
+  const [view, setView] = React.useState<MediaView>(defaultView);
+  const [query, setQuery] = React.useState("");
+  const [kindWanted, setKind] = React.useState("all");
+  const [monthWanted, setMonth] = React.useState("all");
+  const [checked, setChecked] = React.useState<ReadonlySet<string>>(new Set());
+  const [openId, setOpenId] = useControllable<string | null>(openProp, defaultOpenId, onOpenIdChange);
+  const [page, setPage] = React.useState(1);
+  const [asking, setAsking] = React.useState<string[] | null>(null);
+  const [over, setOver] = React.useState(false);
+  const [width, setWidth] = React.useState(0);
+  const root = React.useRef<HTMLDivElement>(null);
+  const file = React.useRef<HTMLInputElement>(null);
+  const search = React.useRef<HTMLInputElement>(null);
+  const anchor = React.useRef<string | null>(null);
+  const shift = React.useRef(false);
+  const asker = React.useRef<HTMLElement | null>(null);
+  const main = React.useRef<HTMLDivElement>(null);
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const turned = React.useRef(false);
+  const ids = React.useRef(new Set<string>());
+  ids.current = new Set(items.map((i) => i.id));
+
+  React.useLayoutEffect(() => {
+    const el = root.current!;
+    const measure = () => setWidth(el.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const kinds = MEDIA_KINDS.filter((k) => items.some((i) => mediaKind(i.type) === k));
+  const months = mediaMonths(items);
+  // a filter whose last file has gone no longer filters
+  const kind = kinds.includes(kindWanted as MediaKind) ? kindWanted : "all";
+  const month = months.includes(monthWanted) ? monthWanted : "all";
+  const shown = filterMedia(sortMedia(items), { query, kind: kind === "all" ? undefined : kind, month: month === "all" ? undefined : month });
+
+  const checkable = !!(onDelete || onSelect);
+  const single = !!onSelect && !chooseMultiple;
+  const picked = items.filter((i) => checked.has(i.id));
+  const open = items.find((i) => i.id === openId);
+  const columns = width >= LIST_AT;
+  const choosable = (picked.length ? picked : open ? [open] : []).filter(isReady);
+
+  const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+  const current = Math.min(page, pages);
+  if (page > pages && shown.length) setPage(pages); // the last page was emptied: stay on the one before
+  const from = (current - 1) * pageSize;
+  const visible = shown.slice(from, from + pageSize);
+  const goTo = (n: number) => {
+    if (n < 1 || n > pages || n === current) return;
+    turned.current = true;
+    setPage(n);
+  };
+  // a new page starts at its top; the focus stays on the pages
+  React.useLayoutEffect(() => {
+    const el = main.current;
+    if (!turned.current || !el) return;
+    turned.current = false;
+    el.scrollTop = 0;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  }, [current]);
+
+  // Opening a file moves the focus to its page; coming back, to the tile it came from. Not when the focus is elsewhere in the app.
+  const shownId = open?.id ?? null;
+  const before = React.useRef(shownId);
+  React.useLayoutEffect(() => {
+    const was = before.current;
+    before.current = shownId;
+    const el = root.current!;
+    if (was === shownId || !(document.activeElement === document.body || el.contains(document.activeElement) || el.closest('[role="dialog"]') === document.activeElement)) return;
+    if (shownId) {
+      heading.current?.focus({ preventScroll: true });
+      if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    } else (tile(was) ?? search.current)?.focus();
+  }, [shownId]);
+
+  const tile = (id: string | null) => [...(root.current?.querySelectorAll<HTMLElement>("[data-open-id]") ?? [])].find((el) => el.dataset.openId === id);
+  const back = () => setOpenId(null);
+  const filter = <V,>(set: (v: V) => void) => (value: V) => { set(value); setPage(1); };
+  const clearFilters = () => { setQuery(""); setKind("all"); setMonth("all"); setPage(1); search.current?.focus(); };
+  const ask = (list: string[]) => { asker.current = document.activeElement as HTMLElement | null; setAsking(list); };
+
+  // Escape closes the details, then clears the selection. It is read on the window, ahead of a Dialog around the library.
+  const escape = React.useRef<(e: KeyboardEvent) => void>(undefined);
+  escape.current = (e) => {
+    const el = root.current, at = e.target as Node;
+    // inside the library, or on the Dialog that holds it
+    if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !el || !(el.contains(at) || el.closest('[role="dialog"]') === at)) return;
+    if (open) back();
+    else if (picked.length) setChecked(new Set());
+    else return;
+    e.preventDefault();
+  };
+  React.useEffect(() => {
+    const listen = (e: KeyboardEvent) => escape.current?.(e);
+    window.addEventListener("keydown", listen, true);
+    return () => window.removeEventListener("keydown", listen, true);
+  }, []);
+
+  const take = (list: FileList) => {
+    const { kept, rejected } = sortFiles([...list], { accept, maxSize, multiple });
+    if (kept.length) { setPage(1); onFiles?.(kept); }
+    if (rejected.length) onReject?.(rejected);
+  };
+
+  const check = (id: string, on: boolean) => {
+    if (single) return setChecked(new Set(on ? [id] : []));
+    const order = visible.map((i) => i.id); // a range stays inside the page
+    const from = shift.current && anchor.current ? order.indexOf(anchor.current) : -1;
+    const to = order.indexOf(id);
+    const range = from < 0 ? [id] : order.slice(Math.min(from, to), Math.max(from, to) + 1);
+    anchor.current = id;
+    setChecked((was) => {
+      const next = new Set([...was].filter((x) => ids.current.has(x)));
+      for (const x of range) if (on) next.add(x); else next.delete(x);
+      return next;
+    });
+  };
+  const checkbox = (item: MediaItem) => checkable && (
+    <Checkbox
+      className="gz-media__check"
+      aria-label={L.select(item.name)}
+      checked={checked.has(item.id)}
+      onClick={(e) => { shift.current = e.shiftKey; }}
+      onCheckedChange={(on) => check(item.id, on === true)}
+    />
+  );
+  const status = (item: MediaItem) => item.error
+    ? <span role="alert" className="gz-photos__status gz-hint gz-hint--error">{item.error}</span>
+    : isUploading(item) && <Progress className="gz-photos__status" size="sm" value={item.progress} aria-label={item.name} />;
+  const opener = (item: MediaItem) => ({
+    type: "button" as const,
+    "data-open-id": item.id,
+    onClick: () => setOpenId(item.id),
+  });
+
+  const date = (item: MediaItem) => {
+    const at = mediaTime(item);
+    return at === undefined ? undefined : new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(at);
+  };
+  const monthName = (key: string) => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(Number(key.slice(0, 4)), Number(key.slice(5)) - 1, 1));
+
+  const chooseButton = onSelect && (
+    <Button type="button" variant="success" disabled={!choosable.length} onClick={() => onSelect(choosable)}>{L.choose(choosable.length)}</Button>
+  );
+
+  const details = (item: MediaItem) => {
+    const url = safeMediaUrl(item.src);
+    const facts: [string, React.ReactNode][] = [
+      [L.name, item.title ? item.name : undefined], // without a title the heading says it
+      [L.type, item.type],
+      [L.size, item.size === undefined ? undefined : formatBytes(item.size, locale)],
+      [L.dimensions, item.width && item.height ? `${item.width} × ${item.height}` : undefined],
+      [L.uploaded, date(item)],
+    ];
+    const fields: [keyof MediaEdit, string][] = [["alt", L.alt], ["title", L.title], ["caption", L.caption]];
+    return (
+      <div className="gz-media__sub" data-two={width >= TWO_AT || undefined} key={item.id}>
+        <Preview item={item} />
+        <div className="gz-media__info">
+          <h2 ref={heading} tabIndex={-1} className="gz-media__title" dir="auto">{item.title || item.name}</h2>
+          {item.error
+            ? <p className="gz-hint gz-hint--error gz-media__text">{item.error}</p>
+            : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
+          <dl className="gz-media__facts">
+            {facts.map(([term, value]) => value !== undefined && <React.Fragment key={term}><dt>{term}</dt><dd dir="auto">{value}</dd></React.Fragment>)}
+          </dl>
+          {fields.map(([field, label]) => {
+            if (field === "alt" && mediaKind(item.type) !== "image") return null;
+            if (onEdit) return <MediaField key={field} label={label} multiline={field === "caption"} value={item[field] ?? ""} onSave={(value) => { if (ids.current.has(item.id)) onEdit(item.id, { [field]: value }); }} />;
+            return item[field] ? <p key={field} className="gz-media__text" dir="auto"><span className="gz-hint">{label}</span>{item[field]}</p> : null;
+          })}
+          <div className="gz-media__actions">
+            {url && <CopyButton value={url} labels={{ copy: L.copy, copied: L.copied }}>{L.copy}</CopyButton>}
+            {url && !url.startsWith("data:") && <Button asChild variant="outline" size="sm"><a href={url} target="_blank" rel="noreferrer"><ExternalLink tint={false} aria-hidden />{L.open}</a></Button>}
+            {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask([item.id])}><Trash tint={false} aria-hidden />{L.delete}</Button>}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // the question keeps its words while it closes, after the files are gone
+  const question = React.useRef("");
+  if (asking) question.current = asking.length === 1 ? L.confirmOne(items.find((i) => i.id === asking[0])?.name ?? "") : L.confirmMany(asking.length);
+
+  return (
+    <div
+      ref={root}
+      data-slot="media-library"
+      role="group"
+      aria-label={L.library}
+      data-checking={picked.length ? "" : undefined}
+      data-narrow={width >= ROW_AT ? undefined : ""}
+      data-over={over ? L.drop : undefined}
+      className={cn("gz-media", className)}
+      {...props}
+      onDragOver={(e) => {
+        props.onDragOver?.(e);
+        if (!onFiles || !e.dataTransfer.types.includes("Files")) return;
+        e.preventDefault();
+        if (open) e.dataTransfer.dropEffect = "none"; // a file's own page takes no uploads
+        else setOver(true);
+      }}
+      onDragLeave={(e) => { props.onDragLeave?.(e); if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+      onDrop={(e) => {
+        props.onDrop?.(e);
+        setOver(false);
+        if (!onFiles || e.defaultPrevented) return; // the empty library's drop area has taken it
+        e.preventDefault();
+        if (!open) take(e.dataTransfer.files);
+      }}
+    >
+      {open ? (
+        <div className="gz-media__page">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={back}>{L.library}</button></BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem className="gz-media__crumb"><BreadcrumbPage title={open.name} dir="auto">{open.name}</BreadcrumbPage></BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div className="gz-media__scroll">{details(open)}</div>
+        </div>
+      ) : (
+        <>
+          <div className="gz-media__bar">
+            <InputGroup className="gz-media__search">
+              <InputGroupAddon aria-hidden><Search tint={false} /></InputGroupAddon>
+              <InputGroupInput ref={search} type="search" aria-label={L.search} placeholder={L.search} value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
+              {query && <Button type="button" variant="ghost" size="icon-sm" aria-label={L.clearSearch} onClick={() => { filter(setQuery)(""); search.current?.focus(); }}><X tint={false} strokeWidth={3.2} /></Button>}
+            </InputGroup>
+            {kinds.length > 0 && (
+              <Select value={kind} onValueChange={filter(setKind)}>
+                <SelectTrigger aria-label={L.kind}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {(["all", ...kinds] as const).map((k) => <SelectItem key={k} value={k}>{L.kinds[k]}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            )}
+            {months.length > 0 && (
+              <Select value={month} onValueChange={filter(setMonth)}>
+                <SelectTrigger aria-label={L.month}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{L.allMonths}</SelectItem>
+                  {months.map((m) => <SelectItem key={m} value={m}>{monthName(m)}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            )}
+            <ToggleGroup type="single" value={view} onValueChange={(v) => { if (v) setView(v as MediaView); }} aria-label={L.view}>
+              <ToggleGroupItem value="grid" aria-label={L.grid}><Grid3x3 tint={false} aria-hidden /></ToggleGroupItem>
+              <ToggleGroupItem value="list" aria-label={L.list}><List tint={false} aria-hidden /></ToggleGroupItem>
+            </ToggleGroup>
+            {onFiles && (
+              <>
+                <Button type="button" onClick={() => file.current?.click()}><Upload tint={false} aria-hidden />{L.upload}</Button>
+                <input ref={file} type="file" hidden accept={accept} multiple={multiple} onChange={(e) => { if (e.target.files) take(e.target.files); e.target.value = ""; }} />
+              </>
+            )}
+          </div>
+          <div className="gz-media__status">
+            <p role="status" className="gz-hint">{pages > 1 ? L.range(from + 1, from + visible.length, shown.length) : L.count(shown.length)}</p>
+            {picked.length > 0 && (
+              <div className="gz-media__selection">
+                <span role="status">{L.selected(picked.length)}</span>
+                <Button type="button" variant="ghost" size="sm" onClick={() => { setChecked(new Set()); search.current?.focus(); }}>{L.clear}</Button>
+                {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask(picked.map((i) => i.id))}>{L.delete}</Button>}
+              </div>
+            )}
+          </div>
+
+          <div className="gz-media__main" ref={main}>
+            {!items.length ? (
+              onFiles
+                ? <FileUpload className="gz-media__invite" label={L.invite} accept={accept} maxSize={maxSize} multiple={multiple} onFiles={(list) => { setPage(1); onFiles(list); }} onReject={onReject}>{L.empty}</FileUpload>
+                : <p className="gz-media__none">{L.empty}</p>
+            ) : !shown.length ? (
+              <div className="gz-media__none">
+                <p>{L.noMatch}</p>
+                <Button type="button" variant="secondary" onClick={clearFilters}>{L.clearFilters}</Button>
+              </div>
+            ) : view === "grid" ? (
+              <ul className="gz-media__grid" aria-label={L.library}>
+                {visible.map((item) => (
+                  <li key={item.id} data-checked={checked.has(item.id) || undefined}>
+                    <button {...opener(item)} className="gz-photos__thumb" data-state={item.error ? "error" : isUploading(item) ? "uploading" : undefined} aria-label={item.name}>
+                      <Thumb item={item} />
+                      {mediaKind(item.type) !== "image" && isReady(item) && <span className="gz-media__name" dir="auto">{item.name}</span>}
+                    </button>
+                    {status(item)}
+                    {checkbox(item)}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Table className="gz-media__table" aria-label={L.library}>
+                <TableHeader>
+                  <TableRow>
+                    {checkable && <TableHead><span className="gz-sr-only">{L.selection}</span></TableHead>}
+                    <TableHead>{L.name}</TableHead>
+                    {columns && <TableHead>{L.type}</TableHead>}
+                    <TableHead className="is-num">{L.size}</TableHead>
+                    {columns && <TableHead>{L.uploaded}</TableHead>}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {visible.map((item) => (
+                    <TableRow key={item.id} data-state={checked.has(item.id) ? "selected" : undefined}>
+                      {checkable && <TableCell>{checkbox(item)}</TableCell>}
+                      <TableCell className="gz-media__cell">
+                        <button {...opener(item)} className="gz-media__row"><Thumb item={item} className="gz-files__thumb" /><span dir="auto">{item.name}</span></button>
+                        {item.error
+                          ? <span role="alert" className="gz-hint gz-hint--error">{item.error}</span>
+                          : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
+                      </TableCell>
+                      {columns && <TableCell>{L.kindName[mediaKind(item.type)]}</TableCell>}
+                      <TableCell className="is-num">{item.size === undefined ? "" : formatBytes(item.size, locale)}</TableCell>
+                      {columns && <TableCell>{date(item)}</TableCell>}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </div>
+        </>
+      )}
+
+      {(onSelect || (!open && pages > 1)) && (
+        <div className="gz-media__foot">
+          {!open && pages > 1 && (
+            <Pagination aria-label={L.pages}>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious asChild aria-label={L.previousPage} aria-disabled={current === 1 || undefined} onClick={() => goTo(current - 1)}><button type="button" /></PaginationPrevious>
+                </PaginationItem>
+                {pageList(current, pages, columns ? 1 : 0).map((n, i) => (
+                  <PaginationItem key={n ?? `gap-${i}`}>
+                    {n === null
+                      ? <PaginationEllipsis />
+                      : <PaginationLink asChild isActive={n === current}><button type="button" aria-label={L.page(n)} onClick={() => goTo(n)}>{n}</button></PaginationLink>}
+                  </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext asChild aria-label={L.nextPage} aria-disabled={current === pages || undefined} onClick={() => goTo(current + 1)}><button type="button" /></PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
+          {chooseButton}
+        </div>
+      )}
+
+      <AlertDialog open={!!asking} onOpenChange={(o) => { if (!o) setAsking(null); }}>
+        <AlertDialogContent
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            (asker.current?.isConnected ? asker.current : search.current)?.focus();
+          }}
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle>{question.current}</AlertDialogTitle>
+            <AlertDialogDescription>{L.confirmText}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{L.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const gone = asking!;
+                asker.current = null;
+                setChecked((was) => new Set([...was].filter((id) => !gone.includes(id))));
+                if (openId && gone.includes(openId)) setOpenId(null);
+                onDelete?.(gone);
+              }}
+            >
+              {L.delete}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
+
+export { MediaLibrary };
 ```
 
 ## Number Field
@@ -13146,6 +14746,557 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
 ```
 
+## Message
+
+Chat messages from you, from them and from an assistant, in a list that stays at the newest one.
+
+Docs: https://www.goozz.io/docs/components/message/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/message`
+
+### Usage
+
+```tsx
+import { Message, MessageList } from "@/components/ui/message"
+
+<MessageList className="h-96">
+  <Message from="them" name="Mi" time="09:12">The rice is ready.</Message>
+  <Message from="me">On my way.</Message>
+  <Message from="assistant" streaming />
+</MessageList>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| MessageList | `div props` | – | Give it a height. It follows new messages while the reader is at the end; scrolled up, it offers Jump to latest. |
+| from | `"me" \| "them" \| "assistant"` | – | Side and colour. Default them. |
+| name / avatar / time | `ReactNode` | – | Who and when. The name is read aloud even where it is not shown. |
+| grouped | `boolean` | – | Same sender as the one above. Pass the same avatar: it is hidden and keeps its place. |
+| streaming | `boolean` | – | Still being written: aria-busy, and three dots while there is no text. |
+| labels | `Partial<MessageLabels> / Partial<MessageListLabels>` | – | me, them, assistant, typing; list, latest. |
+
+### Example
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Composer } from "@/components/ui/composer";
+import { Message, MessageList } from "@/components/ui/message";
+import { Trace, type TraceStatus } from "@/components/ui/trace";
+
+const ANSWER = "Terrace 3 is low on water. Open the upper gate for twenty minutes, then the rice can wait until Friday.";
+const STEPS = [["water", "Read the water gauges"], ["sky", "Look at the weather"], ["plan", "Plan the gate"]];
+type Turn = { id: number; ask: string; step: number; answer: string; stopped?: boolean };
+
+const avatar = (initials: string) => <Avatar size="sm"><AvatarFallback>{initials}</AvatarFallback></Avatar>;
+
+export default function MessageDemo() {
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearInterval(timer.current), []);
+
+  const stop = () => {
+    clearInterval(timer.current);
+    setBusy(false);
+    setTurns((all) => all.map((t, i) => (i === all.length - 1 ? { ...t, stopped: true } : t)));
+  };
+  const send = (ask: string) => {
+    let tick = 0;
+    const words = ANSWER.split(" ");
+    setBusy(true);
+    setTurns((all) => [...all, { id: all.length, ask, step: 0, answer: "" }]);
+    timer.current = window.setInterval(() => {
+      tick += 1;
+      const step = Math.min(STEPS.length, Math.floor(tick / 6));
+      const said = Math.max(0, tick - STEPS.length * 6);
+      setTurns((all) => all.map((t, i) => (i === all.length - 1 ? { ...t, step, answer: words.slice(0, said).join(" ") } : t)));
+      if (said >= words.length) { clearInterval(timer.current); setBusy(false); }
+    }, 110);
+  };
+
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <MessageList className="h-96">
+        <Message name="Mi" avatar={avatar("MI")} time="09:12">Morning! The mud on terrace 3 is cracking.</Message>
+        <Message name="Mi" avatar={avatar("MI")} grouped>Can you have a look before noon?</Message>
+        <Message from="me" time="09:14">On it. Let me ask the field helper.</Message>
+        <Message from="assistant" name="Field helper" avatar={avatar("FH")} time="09:14">I can read the gauges and the forecast. What should I check?</Message>
+        {turns.map((t, n) => {
+          const writing = busy && n === turns.length - 1;
+          return [
+            <Message key={`ask-${t.id}`} from="me">{t.ask}</Message>,
+            <Trace
+              key={`trace-${t.id}`}
+              className="ms-10 shrink-0"
+              title="Checking the field"
+              steps={STEPS.map(([id, label], i) => ({ id, label, status: (i < t.step ? "done" : i === t.step && writing ? "running" : "pending") as TraceStatus }))}
+            />,
+            <Message key={`answer-${t.id}`} from="assistant" name="Field helper" avatar={avatar("FH")} streaming={writing}>{t.answer || (t.stopped ? "Stopped before an answer." : "")}</Message>,
+          ];
+        })}
+      </MessageList>
+      <Composer placeholder="Ask the field helper" busy={busy} onStop={stop} onSend={send} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/message.tsx)
+
+```tsx
+import * as React from "react";
+import { ArrowDown } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { Button } from "./button";
+
+export type MessageListLabels = { list: string; latest: string };
+export const DEFAULT_MESSAGE_LIST_LABELS: MessageListLabels = { list: "Messages", latest: "Jump to latest" };
+
+type MessageListProps = React.ComponentProps<"div"> & {
+  /** Built-in strings (localisation). */
+  labels?: Partial<MessageListLabels>;
+};
+
+/** A scrolling conversation that stays at the newest message, until the reader scrolls up. Give it a height. */
+function MessageList({ className, labels, children, ...props }: MessageListProps) {
+  const L = { ...DEFAULT_MESSAGE_LIST_LABELS, ...labels };
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const content = React.useRef<HTMLDivElement>(null);
+  const atEnd = React.useRef(true);
+  const [away, setAway] = React.useState(false);
+  const measure = () => {
+    const v = viewport.current!;
+    atEnd.current = v.scrollHeight - v.scrollTop - v.clientHeight <= 40;
+    setAway(!atEnd.current);
+  };
+  React.useLayoutEffect(() => {
+    const v = viewport.current!;
+    const follow = () => { if (atEnd.current) v.scrollTop = v.scrollHeight; else measure(); };
+    follow();
+    const watch = new ResizeObserver(follow);
+    watch.observe(v); // a composer that grows below takes height from the list
+    watch.observe(content.current!);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <div data-slot="message-list" className={cn("gz-messages", className)} {...props}>
+      <div ref={viewport} className="gz-messages__viewport" role="log" aria-label={L.list} tabIndex={0} onScroll={measure}>
+        <div ref={content} className="gz-messages__content">{children}</div>
+      </div>
+      {away && (
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          className="gz-messages__latest"
+          onClick={() => {
+            const v = viewport.current!;
+            v.focus({ preventScroll: true }); // this button goes away
+            v.scrollTo({ top: v.scrollHeight, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          }}
+        >
+          <ArrowDown tint={false} strokeWidth={3} aria-hidden />
+          {L.latest}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+export type MessageLabels = { me: string; them: string; assistant: string; typing: string };
+export const DEFAULT_MESSAGE_LABELS: MessageLabels = { me: "You", them: "Them", assistant: "Assistant", typing: "Writing" };
+
+type MessageProps = React.ComponentProps<"div"> & {
+  from?: "me" | "them" | "assistant";
+  name?: React.ReactNode;
+  /** An `<Avatar size="sm">`. A grouped message hides it and keeps its place. */
+  avatar?: React.ReactNode;
+  time?: React.ReactNode;
+  /** Same sender as the one above: no avatar or name shown, a tighter gap. */
+  grouped?: boolean;
+  /** Still being written. Without children it shows three dots. */
+  streaming?: boolean;
+  /** Built-in strings (localisation). */
+  labels?: Partial<MessageLabels>;
+};
+
+function Message({ from = "them", name, avatar, time, grouped, streaming, labels, className, children, ...props }: MessageProps) {
+  const L = { ...DEFAULT_MESSAGE_LABELS, ...labels };
+  const shown = !grouped && from !== "me" && name != null;
+  const empty = children == null || children === false || children === "";
+  return (
+    <div
+      data-slot="message"
+      data-from={from}
+      data-grouped={grouped || undefined}
+      data-streaming={streaming || undefined}
+      aria-busy={streaming || undefined}
+      className={cn("gz-message", className)}
+      {...props}
+    >
+      {avatar && <span className="gz-message__avatar" aria-hidden>{avatar}</span>}
+      <div className="gz-message__body">
+        <div className="gz-message__meta">
+          <span className={shown ? undefined : "gz-sr-only"}>{name ?? L[from]}</span>
+          {time && <span>{time}</span>}
+        </div>
+        <div className="gz-message__bubble">
+          {streaming && empty
+            ? <span className="gz-message__typing"><svg viewBox="0 0 31 7" aria-hidden>{[3.5, 15.5, 27.5].map((x) => <circle key={x} className="gz-motion-float" cx={x} cy="3.5" r="3.5" />)}</svg><span className="gz-sr-only">{L.typing}</span></span>
+            : children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export { Message, MessageList };
+export type { MessageListProps, MessageProps };
+```
+
+## Composer
+
+The field you write a message in: it grows with the text, takes attachments, sends and stops.
+
+Docs: https://www.goozz.io/docs/components/composer/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/composer`
+
+### Usage
+
+```tsx
+import { Composer } from "@/components/ui/composer"
+
+<Composer placeholder="Write to Mi" onSend={send} busy={answering} onStop={stop} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| onSend | `(text: string) => void` | – | Enter or the send key. The text is trimmed; an uncontrolled field then clears. |
+| value / defaultValue / onValueChange | `string` | – | Hold the text yourself, or let the field. |
+| busy / onStop | `boolean / () => void` | – | While busy the send key is Stop and Enter does nothing. |
+| onAttach / accept | `(files: File[]) => void / string` | – | The attach key shows only when onAttach is given. |
+| attachments / canSend | `ReactNode / boolean` | – | Rows above the text, such as a FileUploadList; canSend lets them go without text. |
+| maxRows / maxLength | `number` | – | Rows before the text scrolls (6), and the most characters. |
+| labels | `Partial<ComposerLabels>` | – | message, send, stop and attach. |
+
+Shift+Enter starts a new line. Inside a Field, wrap the Composer in FieldControl: the id and the aria attributes go to the text.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Composer } from "@/components/ui/composer";
+import { Field, FieldControl, FieldError, FieldLabel } from "@/components/ui/field";
+import { FileUploadItem, FileUploadList } from "@/components/ui/file-upload";
+
+export default function ComposerDemo() {
+  const [files, setFiles] = useState<File[]>([]);
+  const [sent, setSent] = useState("");
+  const [note, setNote] = useState("Meet at the old mill at dawn, and bring the long rope.");
+  return (
+    <div className="grid w-full max-w-md gap-6">
+      <div className="grid gap-2">
+        <Composer
+          placeholder="Write to Mi"
+          onAttach={(added) => setFiles((all) => [...all, ...added])}
+          canSend={files.length > 0}
+          attachments={files.length > 0 && (
+            <FileUploadList>
+              {files.map((f, i) => <FileUploadItem key={`${f.name}-${i}`} name={f.name} size={f.size} onRemove={() => setFiles((all) => all.filter((_, n) => n !== i))} />)}
+            </FileUploadList>
+          )}
+          onSend={(text) => { setSent(text || `${files.length} file(s)`); setFiles([]); }}
+        />
+        <p className="gz-hint" role="status">{sent ? `Sent: ${sent}` : "Enter sends, Shift+Enter starts a new line."}</p>
+      </div>
+      <Field>
+        <FieldLabel>Note for the village board</FieldLabel>
+        <FieldControl><Composer value={note} onValueChange={setNote} onSend={() => setNote("")} /></FieldControl>
+        <FieldError>{note.length > 40 && `Keep it under 40 characters: it has ${note.length}.`}</FieldError>
+      </Field>
+      <Composer disabled placeholder="Mi is away until harvest" onSend={() => {}} labels={{ message: "Message, closed" }} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/composer.tsx)
+
+```tsx
+import * as React from "react";
+import { Paperclip, Send, Square } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { Button } from "./button";
+import { InputGroup } from "./input-group";
+
+export type ComposerLabels = { message: string; send: string; stop: string; attach: string };
+export const DEFAULT_COMPOSER_LABELS: ComposerLabels = { message: "Message", send: "Send", stop: "Stop", attach: "Attach files" };
+
+type ComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "defaultValue" | "onChange"> & {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** The trimmed text. An uncontrolled field then clears. */
+  onSend: (text: string) => void;
+  /** An answer is on its way: the send key becomes Stop and Enter does nothing. */
+  busy?: boolean;
+  onStop?: () => void;
+  disabled?: boolean;
+  required?: boolean;
+  placeholder?: string;
+  maxLength?: number;
+  /** The most rows before the text scrolls. */
+  maxRows?: number;
+  /** Rows above the text, such as a FileUploadList. */
+  attachments?: React.ReactNode;
+  /** Shows the attach key. */
+  onAttach?: (files: File[]) => void;
+  accept?: string;
+  /** True sends even with no text (attachments only). */
+  canSend?: boolean;
+  /** Built-in strings (localisation). */
+  labels?: Partial<ComposerLabels>;
+};
+
+/** The field you write a message in. Enter sends, Shift+Enter starts a new line. */
+const Composer = React.forwardRef<HTMLTextAreaElement, ComposerProps>(function Composer(
+  { value, defaultValue = "", onValueChange, onSend, busy, onStop, disabled, required, placeholder, maxLength, maxRows = 6, attachments, onAttach, accept, canSend, labels, className,
+    id, name, autoFocus, "aria-label": ariaLabel, "aria-labelledby": labelledBy, "aria-describedby": describedBy, "aria-invalid": invalid, "aria-required": ariaRequired, ...props }, ref,
+) {
+  const L = { ...DEFAULT_COMPOSER_LABELS, ...labels };
+  const [text, setText] = useControllable(value, defaultValue, onValueChange);
+  const field = React.useRef<HTMLTextAreaElement>(null);
+  const picker = React.useRef<HTMLInputElement>(null);
+  React.useImperativeHandle(ref, () => field.current!, []);
+  const ready = !disabled && !busy && (canSend || !!text.trim());
+
+  const fit = React.useCallback(() => {
+    const t = field.current!;
+    if (CSS.supports("field-sizing", "content")) return; // the stylesheet grows it, also when a late font wraps it anew
+    t.style.height = "auto";
+    t.style.height = `${t.scrollHeight}px`; // max-height in the stylesheet caps it at maxRows
+  }, []);
+  React.useLayoutEffect(fit, [fit, text]);
+  React.useEffect(() => { // a turned phone wraps the same text into other rows
+    let width = 0;
+    const watch = new ResizeObserver(([entry]) => { if (entry.contentRect.width !== width) { width = entry.contentRect.width; fit(); } });
+    watch.observe(field.current!.parentElement!);
+    return () => watch.disconnect();
+  }, [fit]);
+
+  const send = () => {
+    if (!ready) return;
+    onSend(text.trim());
+    if (value === undefined) setText("");
+    field.current?.focus(); // the send key turns disabled and would drop the focus
+  };
+
+  return (
+    <form data-slot="composer" className={cn("gz-composer", className)} {...props} onSubmit={(e) => { e.preventDefault(); send(); }}>
+      <InputGroup className="gz-composer__field">
+        {attachments && <div className="gz-composer__attachments">{attachments}</div>}
+        <textarea
+          ref={field}
+          rows={1}
+          className="gz-input-group__control gz-composer__text"
+          style={{ "--composer-rows": maxRows } as React.CSSProperties}
+          id={id}
+          name={name}
+          autoFocus={autoFocus}
+          aria-label={ariaLabel ?? (id || labelledBy ? undefined : L.message)}
+          aria-labelledby={labelledBy}
+          aria-describedby={describedBy}
+          aria-invalid={invalid}
+          aria-required={ariaRequired}
+          required={required}
+          disabled={disabled}
+          placeholder={placeholder}
+          maxLength={maxLength}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return; // 229: Safari ends composing before this Enter
+            e.preventDefault();
+            send();
+          }}
+        />
+        <div className="gz-composer__bar">
+          {onAttach && (
+            <>
+              <Button type="button" variant="ghost" size="icon-sm" aria-label={L.attach} disabled={disabled} onClick={() => picker.current?.click()}>
+                <Paperclip tint={false} strokeWidth={2.6} />
+              </Button>
+              <input
+                ref={picker}
+                type="file"
+                multiple
+                hidden
+                accept={accept}
+                onChange={(e) => {
+                  if (e.target.files?.length) onAttach([...e.target.files]);
+                  e.target.value = ""; // the same file can be chosen again after it was removed
+                }}
+              />
+            </>
+          )}
+          {busy
+            ? <Button key="stop" type="button" variant="secondary" size="icon" aria-label={L.stop} disabled={!onStop} onClick={() => { field.current?.focus(); onStop?.(); }}><Square tint={false} strokeWidth={3.2} fill="currentColor" /></Button>
+            : <Button key="send" type="submit" size="icon" aria-label={L.send} disabled={!ready}><Send tint={false} strokeWidth={2.6} /></Button>}
+        </div>
+      </InputGroup>
+    </form>
+  );
+});
+
+export { Composer };
+export type { ComposerProps };
+```
+
+## Trace
+
+The steps an assistant or a job is taking: running, done or failed, folded to one line.
+
+Docs: https://www.goozz.io/docs/components/trace/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/trace`
+
+### Usage
+
+```tsx
+import { Trace } from "@/components/ui/trace"
+
+<Trace title="Checking the field" steps={[{ id: "water", label: "Read the water level", status: "running" }]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| steps | `TraceStep[]` | – | id, label, status (pending, running, done, failed), and detail and time if you have them. |
+| title | `ReactNode` | – | The name of the job. Under it: the running step, else the failed one, else how many are done. |
+| open / defaultOpen / onOpenChange | `boolean` | – | Whether the steps show. Closed at first. |
+| labels | `Partial<TraceLabels>` | – | title, the four status words and progress(done, total). |
+
+### Example
+
+```tsx
+import { Trace } from "@/components/ui/trace";
+
+export default function TraceDemo() {
+  return (
+    <div className="grid w-full max-w-md gap-4">
+      <Trace
+        title="Checking the field"
+        defaultOpen
+        steps={[
+          { id: "water", label: "Read the water gauges", status: "done", time: "2 s" },
+          { id: "sky", label: "Look at the weather", status: "running", detail: "Clouds from the east, no rain before dusk." },
+          { id: "plan", label: "Plan the gate", status: "pending" },
+        ]}
+      />
+      <Trace
+        title="Send the harvest to market"
+        steps={[
+          { id: "pack", label: "Pack 40 sacks", status: "done", time: "8 s" },
+          { id: "cart", label: "Load the cart", status: "failed", detail: "The left wheel is broken. Fix it and try again." },
+          { id: "road", label: "Drive to town", status: "pending" },
+        ]}
+      />
+      <Trace title="Morning chores" steps={[{ id: "ducks", label: "Feed the ducks", status: "done" }, { id: "gate", label: "Close the gate", status: "done" }]} />
+      <Trace title="Evening chores" steps={[]} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/trace.tsx)
+
+```tsx
+import * as React from "react";
+import { Check, X } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { traceSummary } from "@/lib/trace-summary";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion";
+
+export type TraceStatus = "pending" | "running" | "done" | "failed";
+export type TraceStep = { id: string; label: React.ReactNode; status: TraceStatus; detail?: React.ReactNode; time?: React.ReactNode };
+export type TraceLabels = { title: string; pending: string; running: string; done: string; failed: string; progress: (done: number, total: number) => string };
+export const DEFAULT_TRACE_LABELS: TraceLabels = { title: "Steps", pending: "Waiting", running: "Running", done: "Done", failed: "Failed", progress: (done, total) => `${done} of ${total}` };
+
+type TraceProps = Omit<React.ComponentProps<"div">, "title"> & {
+  steps: readonly TraceStep[];
+  title?: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<TraceLabels>;
+};
+
+/** Each state has its own shape, so colour is never the only sign. */
+function Mark({ status, label }: { status: TraceStatus; label?: string }) {
+  return (
+    <span className="gz-trace__mark" data-status={status}>
+      {status === "running" ? <svg className="gz-motion-spin" viewBox="0 0 16 16" aria-hidden><path d="M8 2.5a5.5 5.5 0 1 0 5.5 5.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg>
+        : status === "done" ? <Check tint={false} strokeWidth={3.6} aria-hidden />
+          : status === "failed" ? <X tint={false} strokeWidth={3.6} aria-hidden />
+            : <svg viewBox="0 0 16 16" aria-hidden><circle cx="8" cy="8" r="3.5" fill="currentColor" /></svg>}
+      {label && <span className="gz-sr-only">{label}</span>}
+    </span>
+  );
+}
+
+/** The steps an assistant or a job is taking, folded to one line until it is opened. */
+function Trace({ steps, title, open: openProp, defaultOpen = false, onOpenChange, labels, className, ...props }: TraceProps) {
+  const L = { ...DEFAULT_TRACE_LABELS, ...labels };
+  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
+  const { done, total, current } = traceSummary(steps);
+  const state = current?.status ?? (total && done === total ? "done" : "pending");
+  const summary = current ? current.label : L.progress(done, total);
+  return (
+    <div data-slot="trace" className={cn("gz-trace", className)} {...props}>
+      <Accordion type="single" collapsible value={open ? "trace" : ""} onValueChange={(v) => setOpen(v === "trace")}>
+        <AccordionItem value="trace">
+          <AccordionTrigger>
+            <Mark status={state} />
+            <span className="gz-trace__summary">
+              <span>{title ?? L.title}</span>
+              <span>{summary}</span>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            {total > 0 && (
+              <ol className="gz-trace__steps">
+                {steps.map((step) => (
+                  <li key={step.id} className="gz-trace__step" data-status={step.status}>
+                    <Mark status={step.status} label={L[step.status]} />
+                    <span>{step.label}</span>
+                    {step.time && <span className="gz-trace__time">{step.time}</span>}
+                    {step.detail && <span className="gz-trace__detail">{step.detail}</span>}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <span role="status" className="gz-sr-only">{current && <>{L[current.status]}: </>}{summary}</span>
+    </div>
+  );
+}
+
+export { Trace };
+export type { TraceProps };
+```
+
 ## Radio Group
 
 Marbles dropped into sunken cups. Works as plain rows or as choice cards.
@@ -14523,6 +16674,8 @@ import { Gallery } from "@/components/ui/gallery"
 | labels | `Partial<GalleryLabels>` | `{ all: "All", progress: "Found", locked: "???" }` | `all` names the first group tab, `progress` the found/total bar, `locked` the name of locked entries. |
 | openId / defaultOpenId / onOpenIdChange | `string \| null / string \| null / (id, entry) => void` | – | The open entry. Controlled when openId is given. |
 | renderCard / renderDetail / detailActions | `(entry) => ReactNode` | – | Your own card inside, big-view body and buttons. |
+
+This is a game collection book. For a grid of pictures, with an uploader, use [Photo Gallery](/docs/components/photo-gallery).
 
 ### Example
 
@@ -18697,6 +20850,8 @@ const MAX_ZOOM = 2.5;
 const EDGE_PAD = 24;
 /** The strip the zoom keys stand in, kept clear of nodes, and the room the last row's names need below it. */
 const ZOOM_GUTTER = 62, NAME_PAD = 20;
+/** In a narrow box the keys lie in a strip above the tree instead (components.css). */
+const ZOOM_STRIP = 56;
 const DRAG_START = 6;
 
 const nodeText = (n: SkillNode<any>) => n.label ?? (typeof n.name === "string" ? n.name : n.id);
@@ -18824,8 +20979,10 @@ function SkillTree<T = unknown>({
   }, []);
 
   // scale and position (always clamped, so a resize can never leave the tree out of reach)
-  const area = { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
-  const base = area.w <= 0 ? 1 : pannable ? clamp(area.w / W, MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
+  const area = pannable && !wide && nodes.length
+    ? { w: box.w, h: Math.max(0, box.h - ZOOM_STRIP) }
+    : { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
+  const base = area.w <= 0 ? 1 : pannable ? clamp(wide ? area.w / W : Math.min(area.w / W, area.h / H), MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
   const z = pannable ? zoom : 1;
   const s = base * z;
   const pos = { x: clampAxis(pan.x, W * s, area.w), y: clampAxis(pan.y, H * s, area.h) };
@@ -18854,7 +21011,7 @@ function SkillTree<T = unknown>({
     const onWheel = (e: WheelEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return;
       e.preventDefault();
-      const r = st.getBoundingClientRect();
+      const r = st.firstElementChild!.getBoundingClientRect(); // the viewport: the tree's own origin
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       setZoomAt(Math.exp(-dy * 0.002), e.clientX - r.left, e.clientY - r.top);
     };

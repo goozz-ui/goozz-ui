@@ -18,7 +18,7 @@ The collections and engine guides behind the games and apps.
 
 - ### Game Kit
    
-   38 components made for games, from inventory and item cards to shops, quests and victory banners.
+   39 components made for games, from inventory and item cards to shops, quests and victory banners.
    
    [See the Game Kit](https://www.goozz.io/docs/game-ui/)[Source](https://github.com/goozz-ui/goozz-ui/tree/main/src/components/ui)
 - ### Goozz Spatial

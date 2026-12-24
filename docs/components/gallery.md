@@ -28,6 +28,8 @@ import { Gallery } from "@/components/ui/gallery"
 | openId / defaultOpenId / onOpenIdChange | `string \| null / string \| null / (id, entry) => void` | – | The open entry. Controlled when openId is given. |
 | renderCard / renderDetail / detailActions | `(entry) => ReactNode` | – | Your own card inside, big-view body and buttons. |
 
+This is a game collection book. For a grid of pictures, with an uploader, use [Photo Gallery](/docs/components/photo-gallery).
+
 ### Example
 
 ```tsx

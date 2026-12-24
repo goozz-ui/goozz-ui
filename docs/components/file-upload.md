@@ -29,20 +29,29 @@ import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file
 | label / children | `ReactNode` | – | The invitation, and the small print under it. |
 | FileUploadItem · progress | `number` | – | 0 to 100. A bar until it is 100, then a check. |
 | FileUploadItem · error | `ReactNode` | – | Why this file failed. Takes the place of the bar. |
+| FileUploadItem · preview | `string` | – | A picture URL, shown small in place of the file icon. You revoke an object URL when the row goes. |
+
+One file or many: without multiple it hands over one file, and you replace the one you had.
+
+The kit never sends files. You keep them and do the upload.
+
+For a grid of pictures with the same rules, use [Photo Gallery](/docs/components/photo-gallery).
 
 accept is read from the name and the type the browser reports. Check the content of a file again on your server.
 
 ### Example
 
 ```tsx
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileUpload, FileUploadItem, FileUploadList } from "@/components/ui/file-upload";
 
-type Upload = { id: number; name: string; size: number; progress: number; error?: string };
+type Upload = { id: number; name: string; size: number; progress: number; error?: string; preview?: string };
+
+const TERRACE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#9fd4f5" d="M0 0h8v8H0z"/><path fill="#6fb357" d="M0 5q4-3 8 0v3H0z"/></svg>')}`;
 
 export default function FileUploadDemo() {
   const [files, setFiles] = useState<Upload[]>([
-    { id: 1, name: "rice-terrace-north.jpg", size: 1_240_000, progress: 100 },
+    { id: 1, name: "rice-terrace-north.jpg", size: 1_240_000, progress: 100, preview: TERRACE },
     { id: 2, name: "harvest-video.mov", size: 88_400_000, progress: 0, error: "Larger than 5 MB." },
   ]);
   const busy = files.some((f) => !f.error && f.progress < 100);
@@ -54,8 +63,23 @@ export default function FileUploadDemo() {
     return () => clearInterval(timer);
   }, [busy]);
 
-  const add = (more: File[], error?: (file: File) => string) =>
-    setFiles((all) => [...all, ...more.map((f, i) => ({ id: Date.now() + i + (error ? 0.5 : 0), name: f.name, size: f.size, progress: 0, error: error?.(f) }))]);
+  // Each object URL holds its file in memory until it is revoked: on removal, and when the list goes.
+  const urls = useRef(new Set<string>());
+  useEffect(() => () => urls.current.forEach(URL.revokeObjectURL), []);
+
+  const add = (more: File[], error?: (file: File) => string) => {
+    const rows = more.map((f, i) => {
+      const preview = f.type.startsWith("image/") ? URL.createObjectURL(f) : undefined;
+      if (preview) urls.current.add(preview);
+      return { id: Date.now() + i + (error ? 0.5 : 0), name: f.name, size: f.size, progress: 0, error: error?.(f), preview };
+    });
+    setFiles((all) => [...all, ...rows]);
+  };
+
+  const remove = (file: Upload) => {
+    if (file.preview && urls.current.delete(file.preview)) URL.revokeObjectURL(file.preview);
+    setFiles((all) => all.filter((x) => x.id !== file.id));
+  };
 
   return (
     <div className="grid w-full max-w-md gap-4">
@@ -67,7 +91,7 @@ export default function FileUploadDemo() {
         Pictures up to 5 MB
       </FileUpload>
       <FileUploadList>
-        {files.map((f) => <FileUploadItem key={f.id} name={f.name} size={f.size} progress={f.progress} error={f.error} onRemove={() => setFiles((all) => all.filter((x) => x.id !== f.id))} />)}
+        {files.map((f) => <FileUploadItem key={f.id} name={f.name} preview={f.preview} size={f.size} progress={f.progress} error={f.error} onRemove={() => remove(f)} />)}
       </FileUploadList>
     </div>
   );
@@ -153,6 +177,8 @@ export const DEFAULT_FILE_UPLOAD_ITEM_LABELS: FileUploadItemLabels = { remove: (
 
 type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   name: string;
+  /** A picture URL, shown small in place of the file icon. With `URL.createObjectURL`, you revoke it. */
+  preview?: string;
   /** In bytes. */
   size?: number;
   /** 0 to 100. Shows a bar until it is 100, then a check. */
@@ -166,13 +192,16 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   labels?: Partial<FileUploadItemLabels>;
 };
 
-function FileUploadItem({ name, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
+function FileUploadItem({ name, preview, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
   const L = { ...DEFAULT_FILE_UPLOAD_ITEM_LABELS, ...labels };
   const locale = useLocale(localeProp);
   const done = !error && progress !== undefined && progress >= 100;
+  const [broken, setBroken] = React.useState<string>();
   return (
     <li data-slot="file-upload-item" data-error={error ? true : undefined} className={cn("gz-files__item", className)} {...props}>
-      <FileIcon tint={false} aria-hidden />
+      {preview && preview !== broken
+        ? <img className="gz-files__thumb" src={preview} alt="" onError={() => setBroken(preview)} />
+        : <FileIcon tint={false} aria-hidden />}
       <span className="gz-files__name" title={name}>{name}</span>
       {error
         ? <span role="alert" className="gz-files__note gz-hint gz-hint--error">{error}</span>
