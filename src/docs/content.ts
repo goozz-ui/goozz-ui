@@ -296,7 +296,31 @@ import { Input } from "@/components/ui/input"
       { name: "onRemove", type: "(photo, index) => void", description: "Puts a remove button on each tile." },
       { name: "labels", type: "Partial<PhotoGalleryLabels>", description: "gallery, add, photo, count, remove, previous, next and close." },
     ],
-    notes: ["The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.", "This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery)."],
+    notes: ["The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.", "This is the preview grid of an uploader. For the place that keeps every file of an app, use [Media Library](/docs/components/media-library).", "This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery)."],
+  },
+  {
+    slug: "media-library", title: "Media Library", file: "media-library", extraFiles: ["alert-dialog", "button", "checkbox", "copy-button", "file-upload", "input", "input-group", "label", "progress", "select", "sheet", "table", "textarea", "toggle-group", "lib/media", "lib/fold", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
+    description: "Every file an app has: search and filter them, read and describe them, delete, upload and choose.",
+    examples: [
+      { id: "media-library-demo", title: "Library", description: "Press a file for its details; tick several to delete them (Shift ticks a range). Upload is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
+      { id: "media-library-choose", title: "Choose files", description: "With onSelect, in a Dialog: the library picks files for something else." },
+    ],
+    usage: `import { MediaLibrary } from "@/components/ui/media-library"\n\n<MediaLibrary\n  items={files}              // { id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }\n  onFiles={upload}           // leave a callback out and its controls are not shown\n  onEdit={(id, edit) => save(id, edit)}\n  onDelete={(ids) => remove(ids)}\n  onSelect={(chosen) => insert(chosen)}\n  maxSize={5_000_000}\n/>`,
+    props: [
+      { name: "items", type: "MediaItem[]", description: "{ id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }. type is the MIME type. Newest first." },
+      { name: "onFiles / onReject / accept / maxSize / multiple", type: "as File Upload", description: "The Upload button and dropping. multiple is true by default." },
+      { name: "onEdit", type: "(id, { alt?, title?, caption? }) => void", description: "Makes the text fields editable. Saved on leaving a field, and on Enter in a one-line field." },
+      { name: "onDelete", type: "(ids: string[]) => void", description: "Shows Delete, for one file or the ticked ones. Called after a confirmation." },
+      { name: "onSelect / chooseMultiple", type: "(items: MediaItem[]) => void / boolean", description: "Shows Choose: the ticked files, or the open one. One file unless chooseMultiple." },
+      { name: "defaultView", type: '"grid" | "list"', description: "Default grid." },
+      { name: "locale / labels", type: "string / Partial<MediaLibraryLabels>", description: "Dates and sizes, and every built-in string." },
+    ],
+    notes: [
+      "This is where an app keeps every uploaded file. To show the pictures of one upload or one post in a grid, use [Photo Gallery](/docs/components/photo-gallery).",
+      "The kit never sends, stores or deletes files. You keep items and do the network. You revoke object URLs.",
+      "A link or a player is only made for http(s), blob, data: pictures, video and sound, and relative URLs. Check uploaded files again on your server.",
+      "The details stand beside the files when the library is 720 px wide or more, and open in a Sheet from the bottom below that.",
+    ],
   },
   {
     slug: "number-field", title: "Number Field", file: "number-field", extraFiles: ["button", "input", "lib/controllable", "lib/number-step"], dependencies: ["@goozz-ui/icons"],
@@ -1196,7 +1220,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
-  ["Data display", ["table", "data-table", "badge", "avatar", "carousel", "photo-gallery"]],
+  ["Data display", ["table", "data-table", "badge", "avatar", "carousel", "photo-gallery", "media-library"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
   ["Chat", ["message", "composer", "trace"]],
@@ -1257,7 +1281,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

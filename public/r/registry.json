@@ -332,6 +332,46 @@
       ]
     },
     {
+      "name": "media-library",
+      "type": "registry:ui",
+      "title": "Media Library",
+      "description": "Every file of an app: search, filter, details, delete, upload and choose.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/alert-dialog",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/checkbox",
+        "goozz-ui/goozz-ui/copy-button",
+        "goozz-ui/goozz-ui/file-upload",
+        "goozz-ui/goozz-ui/input",
+        "goozz-ui/goozz-ui/input-group",
+        "goozz-ui/goozz-ui/label",
+        "goozz-ui/goozz-ui/progress",
+        "goozz-ui/goozz-ui/select",
+        "goozz-ui/goozz-ui/sheet",
+        "goozz-ui/goozz-ui/table",
+        "goozz-ui/goozz-ui/textarea",
+        "goozz-ui/goozz-ui/toggle-group",
+        "goozz-ui/goozz-ui/file-accept",
+        "goozz-ui/goozz-ui/fold",
+        "goozz-ui/goozz-ui/use-locale"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/media-library.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/lib/media.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "photo-gallery",
       "type": "registry:ui",
       "title": "Photo Gallery",

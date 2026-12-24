@@ -12,6 +12,7 @@ Parts for chat, three more controls, and a Game Kit that looks finished in Paper
 - Carousel: swipe, drag, arrow keys, buttons and dots.
 - Input OTP: a code in separate cells. Paste the whole code into any of them.
 - Radial Menu: up to eight actions on a ring around the button that opens them.
+- Media Library: every file of an app, with search, filters, details, delete, upload and choose.
 - Photo Gallery: pictures in a grid with a big view. Pass `onFiles` and it takes new ones, with progress, errors and remove.
 
 ### Changed
@@ -23,6 +24,7 @@ Parts for chat, three more controls, and a Game Kit that looks finished in Paper
 
 ### Fixed
 
+- Paper: a bottom sheet had no drawn background.
 - Paper: pencil lines no longer run across the amounts in Daily Reward, the Growth Timer, the time on an order or the names in the Skill Tree. Skill nodes keep their round, square and diamond shapes.
 - Contrast: Scoreboard names and combat bars in Business, and today in Day Clock, your own Leaderboard row and the Paper card foot on Lantern now read at 4.5:1 or more.
 - Tabs with long labels wrap inside their track on narrow screens.

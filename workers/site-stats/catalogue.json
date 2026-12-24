@@ -182,6 +182,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/media-library",
+      "title": "Media Library",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/number-field",
       "title": "Number Field",
       "group": "Components"

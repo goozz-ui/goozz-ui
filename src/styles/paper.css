@@ -235,6 +235,9 @@
   background: var(--pp-art, none) 0 0 / 100% 100% no-repeat !important;   /* the drawing itself: a rule the painter adds (data-pp-a), or --pp-art */
 }
 
+/* A bottom sheet draws its handle on ::before: the drawing that takes it over must not keep the handle's place */
+[data-material="paper"] .gz-sheet--bottom[data-paper-art]::before { align-self: stretch; margin: 0; border: 0; }
+
 /* ---- per-component randomness from repetition (no CSS random() needed) -------------------------
    Each element gets its position in four co-prime cycles. Together they only repeat every 2*3*5*7 = 210
    siblings, so neighbours never look alike (the "cicada principle"). The painter turns the combination into
