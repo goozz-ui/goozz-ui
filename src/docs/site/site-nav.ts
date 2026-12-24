@@ -108,6 +108,7 @@ export const SIDEBAR_ICONS: Record<string, string> = {
   "Data display": "Table",
   "Navigation": "Compass",
   "Motion & video": "Zap",
+  "Chat": "MessageCircle",
   "Props & camera": "Camera",
   // game kit sections
   "Items": "InventoryBag",

@@ -219,9 +219,53 @@ import { Input } from "@/components/ui/input"
     notes: ["A word that is already there is not added again. Capitals do not count as a difference; accents do.", "To choose from a known list, use Combobox."],
   },
   {
+    slug: "carousel", title: "Carousel", file: "carousel", extraFiles: ["button", "glyphs", "lib/controllable"], dependencies: [],
+    description: "Slides that snap into place. Swipe, drag with the mouse, use the arrow keys, the two buttons or the dots.",
+    examples: [{ id: "carousel-demo" }],
+    usage: `import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselDots } from "@/components/ui/carousel"\n\n<Carousel>\n  <CarouselContent>\n    <CarouselItem>One</CarouselItem>\n    <CarouselItem>Two</CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselDots />\n  <CarouselNext />\n</Carousel>`,
+    props: [
+      { name: "index / defaultIndex", type: "number", description: "The slide shown, from 0." },
+      { name: "onIndexChange", type: "(index: number) => void", description: "Called when another slide is shown, however it got there." },
+      { name: "--carousel-item", type: "CSS length", description: "Width of a slide. Default 100%; 80% lets the next one peek." },
+      { name: "CarouselPrevious / CarouselNext", type: "Button props", description: "They stop at the ends; the carousel does not loop." },
+      { name: "labels", type: "Partial<CarouselLabels>", description: "carousel, previous, next, slide and goTo." },
+    ],
+    notes: ["It never moves by itself.", "With one slide or none, the buttons and dots are not shown.", "Keep a slide at least half as wide as the view."],
+  },
+  {
+    slug: "input-otp", title: "Input OTP", file: "input-otp", extraFiles: ["input"], dependencies: ["radix-ui"],
+    description: "A one-time code in separate cells, with paste and SMS autofill.",
+    examples: [{ id: "input-otp-demo" }],
+    usage: `import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"\n\n<InputOTP aria-label="Code" name="code" autoSubmit onAutoSubmit={check}>\n  <InputOTPGroup>\n    <InputOTPSlot />\n    <InputOTPSlot />\n    <InputOTPSlot />\n    <InputOTPSlot />\n  </InputOTPGroup>\n</InputOTP>`,
+    props: [
+      { name: "value / defaultValue", type: "string", description: "The code so far." },
+      { name: "onValueChange / onAutoSubmit", type: "(value: string) => void", description: "Each change, and the full code when autoSubmit is set." },
+      { name: "validationType", type: '"numeric" | "alpha" | "alphanumeric" | "none"', description: "Which characters it takes. Default numeric." },
+      { name: "type / name", type: '"text" | "password" / string', description: "Hide the characters; name the value the form sends." },
+      { name: "aria-invalid", type: "InputOTPSlot prop", description: "Marks the cells of a wrong code. Say why in text too." },
+    ],
+    notes: ["Built on Radix OneTimePasswordField, which Radix still exports as unstable_.", "Give the whole field a name with aria-label. Each cell is read as Character 1 of 6.", "The cells read left to right also on a right to left page."],
+  },
+  {
+    slug: "radial-menu", title: "Radial Menu", file: "radial-menu", extraFiles: ["portal-theme", "lib/controllable", "lib/radial"], dependencies: ["radix-ui"],
+    description: "Actions on a ring around the button that opens them, for a tile, a unit or a tool.",
+    examples: [{ id: "radial-menu-demo" }],
+    usage: `import { RadialMenu, RadialMenuTrigger, RadialMenuContent, RadialMenuItem } from "@/components/ui/radial-menu"\n\n<RadialMenu>\n  <RadialMenuTrigger asChild><Button>Actions</Button></RadialMenuTrigger>\n  <RadialMenuContent>\n    <RadialMenuItem label="Water" icon={<Droplets />} onSelect={water} />\n    <RadialMenuItem label="Plant" icon={<Sprout />} onSelect={plant} />\n  </RadialMenuContent>\n</RadialMenu>`,
+    props: [
+      { name: "RadialMenuContent · radius", type: "number", description: "Distance in px from the centre to each item. Default 88; it grows when items would touch." },
+      { name: "RadialMenuItem · label", type: "string", description: "Shown under the icon. Keep it to one short word." },
+      { name: "RadialMenuItem · icon", type: "ReactNode", description: "Decoration above the label." },
+      { name: "onSelect / disabled", type: "DropdownMenu item props", description: "As on a Dropdown Menu item." },
+    ],
+    notes: ["Right and Left go round the ring; Up, Down, typing and Escape work as in a menu.", "Up to 8 items. Only RadialMenuItem goes inside.", "Near the edge of the screen the ring moves just enough to stay on it."],
+  },
+  {
     slug: "file-upload", title: "File Upload", file: "file-upload", extraFiles: ["input", "button", "progress", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
     description: "Drop files or press to choose them, with a row for each: its size, its progress, its check or what went wrong.",
-    examples: [{ id: "file-upload-demo", description: "Nothing leaves your computer in this example." }],
+    examples: [
+      { id: "file-upload-demo", title: "Many files", description: "Nothing leaves your computer in this example." },
+      { id: "file-upload-single", title: "One file", description: "Choosing again replaces it." },
+    ],
     usage: `import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file-upload"\n\n<FileUpload multiple accept="image/*" maxSize={5_000_000} onFiles={send} onReject={explain}>\n  Pictures up to 5 MB\n</FileUpload>\n<FileUploadList>\n  <FileUploadItem name="terrace.jpg" size={1_240_000} progress={40} onRemove={cancel} />\n</FileUploadList>`,
     props: [
       { name: "onFiles", type: "(files: File[]) => void", description: "The files that pass accept, maxSize and multiple. You keep and send them." },
@@ -230,8 +274,55 @@ import { Input } from "@/components/ui/input"
       { name: "label / children", type: "ReactNode", description: "The invitation, and the small print under it." },
       { name: "FileUploadItem · progress", type: "number", description: "0 to 100. A bar until it is 100, then a check." },
       { name: "FileUploadItem · error", type: "ReactNode", description: "Why this file failed. Takes the place of the bar." },
+      { name: "FileUploadItem · preview", type: "string", description: "A picture URL, shown small in place of the file icon. You revoke an object URL when the row goes." },
     ],
-    notes: ["accept is read from the name and the type the browser reports. Check the content of a file again on your server."],
+    notes: ["One file or many: without multiple it hands over one file, and you replace the one you had.", "The kit never sends files. You keep them and do the upload.", "For a grid of pictures with the same rules, use [Photo Gallery](/docs/components/photo-gallery).", "accept is read from the name and the type the browser reports. Check the content of a file again on your server."],
+  },
+  {
+    slug: "photo-gallery", title: "Photo Gallery", file: "photo-gallery", extraFiles: ["button", "carousel", "dialog", "file-upload", "glyphs", "progress", "lib/controllable", "lib/file-accept"], dependencies: ["@goozz-ui/icons", "radix-ui"],
+    description: "A grid of pictures that open in a big view, with an uploader when you want one.",
+    examples: [
+      { id: "photo-gallery-demo", title: "Gallery", description: "Press a picture. Arrow keys, the two buttons or a swipe go through them; Escape closes." },
+      { id: "photo-gallery-upload", title: "With an uploader", description: "Progress is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
+    ],
+    usage: `import { PhotoGallery } from "@/components/ui/photo-gallery"\n\n<PhotoGallery\n  photos={photos}            // { id?, src, alt, thumb?, caption?, progress?, error? }\n  onFiles={upload}           // leave out for a plain gallery\n  onReject={explain}\n  onRemove={(photo) => remove(photo.id)}\n  maxSize={5_000_000}\n/>`,
+    props: [
+      { name: "photos", type: "Photo[]", description: "{ id?, src, alt, thumb?, caption?, progress?, error? }. thumb is the grid picture; default src." },
+      { name: "openIndex / defaultOpenIndex / onOpenIndexChange", type: "number | null", description: "The photo in the big view, as an index into photos." },
+      { name: "size", type: "number", description: "Minimum thumbnail width in px. Default 132." },
+      { name: "onFiles", type: "(files: File[]) => void", description: "Turns the uploader on: an add tile and dropping anywhere on the gallery." },
+      { name: "accept / multiple / maxSize / disabled / onReject", type: "as File Upload", description: "Same meaning. accept is image/* and multiple is true by default." },
+      { name: "progress / error", type: "number / ReactNode", description: "On a photo. Under 100 the tile shows a bar; an error is shown and read out. Neither opens." },
+      { name: "onRemove", type: "(photo, index) => void", description: "Puts a remove button on each tile." },
+      { name: "labels", type: "Partial<PhotoGalleryLabels>", description: "gallery, add, photo, count, remove, previous, next and close." },
+    ],
+    notes: ["The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.", "This is the preview grid of an uploader. For the place that keeps every file of an app, use [Media Library](/docs/components/media-library).", "This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery)."],
+  },
+  {
+    slug: "media-library", title: "Media Library", file: "media-library", extraFiles: ["alert-dialog", "breadcrumb", "button", "checkbox", "copy-button", "file-upload", "glyphs", "input", "input-group", "label", "pagination", "progress", "select", "table", "textarea", "toggle-group", "lib/controllable", "lib/media", "lib/fold", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
+    description: "Every file an app has: search and filter them, read and describe them, delete, upload and choose.",
+    examples: [
+      { id: "media-library-demo", title: "Library", description: "Press a file to open its page; tick several to delete them (Shift ticks a range). Upload is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
+      { id: "media-library-choose", title: "Choose files", description: "With onSelect, in a Dialog: the library picks files for something else." },
+    ],
+    usage: `import { MediaLibrary } from "@/components/ui/media-library"\n\n<MediaLibrary\n  items={files}              // { id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }\n  onFiles={upload}           // leave a callback out and its controls are not shown\n  onEdit={(id, edit) => save(id, edit)}\n  onDelete={(ids) => remove(ids)}\n  onSelect={(chosen) => insert(chosen)}\n  maxSize={5_000_000}\n/>`,
+    props: [
+      { name: "items", type: "MediaItem[]", description: "{ id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }. type is the MIME type. Newest first." },
+      { name: "onFiles / onReject / accept / maxSize / multiple", type: "as File Upload", description: "The Upload button and dropping. multiple is true by default." },
+      { name: "onEdit", type: "(id, { alt?, title?, caption? }) => void", description: "Makes the text fields editable. Saved on leaving a field, and on Enter in a one-line field." },
+      { name: "onDelete", type: "(ids: string[]) => void", description: "Shows Delete, for one file or the ticked ones. Called after a confirmation." },
+      { name: "onSelect / chooseMultiple", type: "(items: MediaItem[]) => void / boolean", description: "Shows Choose: the ticked files, or the open one. One file unless chooseMultiple." },
+      { name: "defaultView", type: '"grid" | "list"', description: "Default grid." },
+      { name: "pageSize", type: "number", description: "Files on one page. Default 24." },
+      { name: "openId / defaultOpenId / onOpenIdChange", type: "string | null", description: "The file open on its own page: give each file an address. An id that is not in items shows the files." },
+      { name: "locale / labels", type: "string / Partial<MediaLibraryLabels>", description: "Dates and sizes, and every built-in string." },
+    ],
+    notes: [
+      "This is where an app keeps every uploaded file. To show the pictures of one upload or one post in a grid, use [Photo Gallery](/docs/components/photo-gallery).",
+      "The kit never sends, stores or deletes files. You keep items and do the network. You revoke object URLs.",
+      "A link or a player is only made for http(s), blob, data: pictures, video and sound, and relative URLs. Check uploaded files again on your server.",
+      "A file opens on its own page inside the library, with breadcrumbs back. Page, search, filters and ticked files are kept. The page has two columns when the library is 600 px wide or more.",
+    ],
   },
   {
     slug: "number-field", title: "Number Field", file: "number-field", extraFiles: ["button", "input", "lib/controllable", "lib/number-step"], dependencies: ["@goozz-ui/icons"],
@@ -759,6 +850,48 @@ const columns: DataTableColumnDef<Plot>[] = [
     usage: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"`,
   },
   {
+    slug: "message", title: "Message", file: "message", extraFiles: ["button"], dependencies: ["@goozz-ui/icons"],
+    description: "Chat messages from you, from them and from an assistant, in a list that stays at the newest one.",
+    examples: [{ id: "message-demo", description: "Send a message: the assistant takes a few steps, then answers. Stop ends it." }, { id: "message-states", title: "Grouped, writing and empty" }],
+    usage: `import { Message, MessageList } from "@/components/ui/message"\n\n<MessageList className="h-96">\n  <Message from="them" name="Mi" time="09:12">The rice is ready.</Message>\n  <Message from="me">On my way.</Message>\n  <Message from="assistant" streaming />\n</MessageList>`,
+    props: [
+      { name: "MessageList", type: "div props", description: "Give it a height. It follows new messages while the reader is at the end; scrolled up, it offers Jump to latest." },
+      { name: "from", type: '"me" | "them" | "assistant"', description: "Side and colour. Default them." },
+      { name: "name / avatar / time", type: "ReactNode", description: "Who and when. The name is read aloud even where it is not shown." },
+      { name: "grouped", type: "boolean", description: "Same sender as the one above. Pass the same avatar: it is hidden and keeps its place." },
+      { name: "streaming", type: "boolean", description: "Still being written: aria-busy, and three dots while there is no text." },
+      { name: "labels", type: "Partial<MessageLabels> / Partial<MessageListLabels>", description: "me, them, assistant, typing; list, latest." },
+    ],
+  },
+  {
+    slug: "composer", title: "Composer", file: "composer", extraFiles: ["button", "input-group", "input", "lib/controllable"], dependencies: ["@goozz-ui/icons"],
+    description: "The field you write a message in: it grows with the text, takes attachments, sends and stops.",
+    examples: [{ id: "composer-demo" }],
+    usage: `import { Composer } from "@/components/ui/composer"\n\n<Composer placeholder="Write to Mi" onSend={send} busy={answering} onStop={stop} />`,
+    props: [
+      { name: "onSend", type: "(text: string) => void", description: "Enter or the send key. The text is trimmed; an uncontrolled field then clears." },
+      { name: "value / defaultValue / onValueChange", type: "string", description: "Hold the text yourself, or let the field." },
+      { name: "busy / onStop", type: "boolean / () => void", description: "While busy the send key is Stop and Enter does nothing." },
+      { name: "onAttach / accept", type: "(files: File[]) => void / string", description: "The attach key shows only when onAttach is given." },
+      { name: "attachments / canSend", type: "ReactNode / boolean", description: "Rows above the text, such as a FileUploadList; canSend lets them go without text." },
+      { name: "maxRows / maxLength", type: "number", description: "Rows before the text scrolls (6), and the most characters." },
+      { name: "labels", type: "Partial<ComposerLabels>", description: "message, send, stop and attach." },
+    ],
+    notes: ["Shift+Enter starts a new line. Inside a Field, wrap the Composer in FieldControl: the id and the aria attributes go to the text."],
+  },
+  {
+    slug: "trace", title: "Trace", file: "trace", extraFiles: ["accordion", "glyphs", "lib/controllable", "lib/trace-summary"], dependencies: ["@goozz-ui/icons", "radix-ui"],
+    description: "The steps an assistant or a job is taking: running, done or failed, folded to one line.",
+    examples: [{ id: "trace-demo" }],
+    usage: `import { Trace } from "@/components/ui/trace"\n\n<Trace title="Checking the field" steps={[{ id: "water", label: "Read the water level", status: "running" }]} />`,
+    props: [
+      { name: "steps", type: "TraceStep[]", description: "id, label, status (pending, running, done, failed), and detail and time if you have them." },
+      { name: "title", type: "ReactNode", description: "The name of the job. Under it: the running step, else the failed one, else how many are done." },
+      { name: "open / defaultOpen / onOpenChange", type: "boolean", description: "Whether the steps show. Closed at first." },
+      { name: "labels", type: "Partial<TraceLabels>", description: "title, the four status words and progress(done, total)." },
+    ],
+  },
+  {
     slug: "radio-group", title: "Radio Group", file: "radio-group", dependencies: ["radix-ui"],
     props: [
       { name: "value / defaultValue", type: "string", description: "Choose a RadioGroupItem by value." },
@@ -907,6 +1040,7 @@ const columns: DataTableColumnDef<Plot>[] = [
   {
     slug: "gallery", title: "Gallery", file: "gallery", extraFiles: ["game-core", "dialog", "button", "lib/controllable"], dependencies: ["radix-ui"],
     description: "A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.",
+    notes: ["This is a game collection book. For a grid of pictures, with an uploader, use [Photo Gallery](/docs/components/photo-gallery)."],
     examples: [
       { id: "gallery-demo", description: "Group tabs, search over found entries and a found/total bar. Arrow keys move between cards; in the big view, Prev and Next skip locked entries." },
       { id: "gallery-characters", title: "Characters", description: "Generic over your data: `renderDetail` shows a `CharacterInfo` for each villager." },
@@ -1082,20 +1216,21 @@ export const pages: Page[] = [
 
 /** Sidebar and index sections for components, in reading order. */
 export const COMPONENT_SECTIONS: [string, string[]][] = [
-  ["Forms", ["button", "copy-button", "field", "input", "input-group", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker"]],
+  ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
-  ["Data display", ["table", "data-table", "badge", "avatar"]],
+  ["Data display", ["table", "data-table", "badge", "avatar", "carousel", "photo-gallery", "media-library"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
+  ["Chat", ["message", "composer", "trace"]],
 ];
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
 export const GAME_SECTIONS: [string, string[]][] = [
-  ["Game systems", ["game-input", "game-combat", "game-flow", "game-economy"]],
+  ["Game systems", ["game-input", "game-combat", "game-flow", "game-economy", "radial-menu"]],
   ["Items", ["inventory", "item-info", "item-card", "gallery"]],
   ["Characters and progression", ["character-info", "perk-picker", "skill-tree", "buff-bar"]],
   ["Quests and goals", ["quest-log", "achievements", "daily-reward"]],
@@ -1148,7 +1283,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

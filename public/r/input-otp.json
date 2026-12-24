@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "A one-time code in separate cells.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/input"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input-otp.tsx",
+      "content": "import * as React from \"react\";\nimport { unstable_OneTimePasswordField as OTP } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\n/** A short code, one cell for each character. Paste, SMS autofill and the keys are Radix's. Digits read left to right in any language. */\n/* Radix reads `dir` for its keys and leaves it off the element, so the cells get the direction as a style. */\nfunction InputOTP({ className, children, dir = \"ltr\", style, ...props }: React.ComponentProps<typeof OTP.Root>) {\n  return (\n    <OTP.Root data-slot=\"input-otp\" className={cn(\"gz-otp\", className)} dir={dir} style={{ direction: dir, ...style }} {...props}>\n      {children}\n      <OTP.HiddenInput />\n    </OTP.Root>\n  );\n}\nfunction InputOTPGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"input-otp-group\" className={cn(\"gz-otp__group\", className)} {...props} />;\n}\nfunction InputOTPSeparator({ className, children = \"–\", ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"input-otp-separator\" role=\"separator\" className={cn(\"gz-otp__separator\", className)} {...props}>{children}</div>;\n}\n/** One cell. Its accessible name is \"Character 2 of 6\". */\nfunction InputOTPSlot({ className, ...props }: React.ComponentProps<typeof OTP.Input>) {\n  return <OTP.Input data-slot=\"input-otp-slot\" className={cn(\"gz-input gz-otp__slot\", className)} {...props} />;\n}\n\nexport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

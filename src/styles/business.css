@@ -187,6 +187,8 @@
     .gz-input.gz-dropzone { border: 1px dashed var(--gz-business-edge); border-radius: 10px; }
     .gz-input.gz-dropzone[data-over] { border: 1px solid var(--gz-text); background: var(--gz-business-selected); }
     .gz-dropzone > svg { width: 24px; height: 24px; }
+    .gz-photos__thumb { border: 1px solid var(--gz-business-edge); box-shadow: none; }
+    @media (hover: hover) { button.gz-photos__thumb:hover { translate: none; } }
     .gz-files { gap: 0; }
     .gz-files__item { min-height: 52px; padding-block: 6px; }
     .gz-files__item + .gz-files__item { border-top: 1px solid var(--gz-business-line); }
@@ -444,6 +446,9 @@
       border-color: var(--gz-business-edge);
       box-shadow: inset 0 0 0 1px var(--gz-text);
     }
+    /* contrast: the info hue needs ink on a flat surface, and the plate's white health figure needs its own ground on the light track */
+    .gz-scoreboard__name[data-tone="info"] { color: color-mix(in srgb, var(--gz-info) 88%, var(--gz-text)); }
+    .gz-plate .gz-health .gz-statbar__value { color: var(--gz-text); -webkit-text-stroke-width: 0; background: var(--gz-surface); border-radius: var(--gz-radius-full); padding: 0 6px; }
     .gz-table, .gz-metric-card, output { font-variant-numeric: tabular-nums; }
     .gz-dt__widths { margin-block: -6px; }
     .gz-dt__widths:not([open]) > summary { width: fit-content; line-height: 28px; font-weight: 500; }

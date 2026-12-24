@@ -15,6 +15,9 @@
     outline: 2px solid Highlight !important;
     outline-offset: 2px;
   }
+  .gz-carousel__dot::before { border-color: CanvasText; }
+  .gz-carousel__dot[aria-current]::before { background: Highlight; }
+  .gz-radial__item[data-highlighted] { outline: 2px solid Highlight !important; }
   .gz-craft__ready, .gz-perks__level, .gz-shop__badge, .gz-shop__discount,
   .gz-shop__deal > span, .gz-shop__bonus, .gz-ranks__you, .gz-calendar__day[data-outside] {
     color: CanvasText !important;

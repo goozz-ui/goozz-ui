@@ -29,6 +29,7 @@ const glassClasses = [...new Set([...glassBare.matchAll(/\.gz-[a-z0-9_-]+/g)].ma
  * here must be a glass class, and must not be drawn by paper.css (the test fails when a listed name gains a rule).
  */
 const PLASTIC_WITH_PAPER_TOKENS = {
+  ".gz-skill__node": "the button around the drawn face; no surface of its own",
   ".gz-breadcrumb__link": "text link, no surface of its own",
   ".gz-gamemenu__overlay": "dimming scrim over the page",
   ".gz-gamemenu__value": "value text inside a drawn row",
@@ -246,7 +247,7 @@ test("the painter covers every component on the component and game-kit pages", (
     ".gz-table-wrap", ".gz-calendar", ".gz-calendar__day", ".gz-calendar__nav", ".gz-tooltip", ".gz-avatar",
     ".gz-tcard__front", ".gz-tcard__back", ".gz-tcard__head", ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-tcard__badge", ".gz-tcard__cost", ".gz-tcard__element",
     ".gz-gallery", ".gz-gallery__card", ".gz-gallery__badge", ".gz-inventory", ".gz-slot", ".gz-iteminfo", ".gz-iteminfo__icon", ".gz-rarity", ".gz-character", ".gz-shop__item",
-    ".gz-perks__card", ".gz-skill__node", ".gz-quests__row", ".gz-ach__badge", ".gz-daily", ".gz-dialogue", ".gz-gamemenu__panel", ".gz-map__panel", ".gz-timer", ".gz-portrait--framed",
+    ".gz-perks__card", ".gz-skill__face", ".gz-quests__row", ".gz-ach__badge", ".gz-daily", ".gz-dialogue", ".gz-gamemenu__panel", ".gz-map__panel", ".gz-timer", ".gz-portrait--framed",
   ];
   assert.deepEqual(must.filter((c) => !listed(c)), [], "classes with no painter target");
   // an input and a textarea hold no ::before: their drawing is their own background

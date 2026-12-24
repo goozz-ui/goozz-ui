@@ -74,6 +74,8 @@ export const DEFAULT_FILE_UPLOAD_ITEM_LABELS: FileUploadItemLabels = { remove: (
 
 type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   name: string;
+  /** A picture URL, shown small in place of the file icon. With `URL.createObjectURL`, you revoke it. */
+  preview?: string;
   /** In bytes. */
   size?: number;
   /** 0 to 100. Shows a bar until it is 100, then a check. */
@@ -87,13 +89,16 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   labels?: Partial<FileUploadItemLabels>;
 };
 
-function FileUploadItem({ name, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
+function FileUploadItem({ name, preview, size, progress, error, onRemove, locale: localeProp, labels, className, ...props }: FileUploadItemProps) {
   const L = { ...DEFAULT_FILE_UPLOAD_ITEM_LABELS, ...labels };
   const locale = useLocale(localeProp);
   const done = !error && progress !== undefined && progress >= 100;
+  const [broken, setBroken] = React.useState<string>();
   return (
     <li data-slot="file-upload-item" data-error={error ? true : undefined} className={cn("gz-files__item", className)} {...props}>
-      <FileIcon tint={false} aria-hidden />
+      {preview && preview !== broken
+        ? <img className="gz-files__thumb" src={preview} alt="" onError={() => setBroken(preview)} />
+        : <FileIcon tint={false} aria-hidden />}
       <span className="gz-files__name" title={name}>{name}</span>
       {error
         ? <span role="alert" className="gz-files__note gz-hint gz-hint--error">{error}</span>
