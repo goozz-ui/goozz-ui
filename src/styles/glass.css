@@ -1,8 +1,8 @@
 /* ==========================================================================
    Goozz UI: Liquid Glass material, after Apple's guidance:
    - Glass is a functional layer that floats over content: buttons, toggles,
-     tabs, thumbs, menus, popovers, dialogs, sheets and toasts. The content
-     layer (cards, inputs, tables, calendar) keeps the Goozz UI plastic look.
+     tabs, thumbs, menus, popovers, dialogs, sheets and toasts. Panels (cards,
+     gauges, alerts, tables, calendar) and fields are regular glass too.
    - Controls use "clear" glass: almost no tint, light blur, a bright thin rim,
      a soft floating shadow and capsule shapes. Prominent actions (primary,
      success, destructive, reward) are tinted glass.
@@ -126,7 +126,7 @@
     .gz-popover__arrow, .gz-tooltip__arrow { opacity: 0; }
 
     /* ---------- Panels: cards, alerts, accordions, tables, calendar (regular glass) ---------- */
-    .gz-card, .gz-alert, .gz-accordion__item, .gz-table-wrap, .gz-dt__board, .gz-calendar {
+    .gz-card, .gz-gauge, .gz-alert, .gz-accordion__item, .gz-table-wrap, .gz-dt__board, .gz-calendar {
       border-width: 0;
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--tone, var(--gz-surface)) var(--gz-glass-board), transparent);
       -webkit-backdrop-filter: var(--gz-glass-board-filter);
@@ -134,6 +134,9 @@
       box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.06);
     }
     .gz-card { border-radius: calc(var(--gz-radius-lg) + var(--gz-glass-board-radius-extra)); }
+    /* the panel rule drops border and shadow, which carried the gauge's two states */
+    .gz-gauge[data-error="true"] { box-shadow: var(--gz-glass-rim), 0 0 0 2px var(--gz-danger); }
+    .gz-gauge[data-selected="true"] { box-shadow: var(--gz-glass-rim), 0 0 0 4px var(--gz-ring); }
     @media (hover: hover) { .gz-card--interactive:hover { translate: 0 -2px; filter: brightness(1.03); box-shadow: var(--gz-glass-rim), 0 22px 40px -16px rgb(0 0 0 / 0.32), 0 3px 8px rgb(0 0 0 / 0.07); } }
     .gz-card--interactive:active { translate: 0 0; scale: 1.015; }
     .gz-accordion__trigger { background: transparent; }
@@ -224,6 +227,17 @@
     @media (hover: hover) { .gz-breadcrumb__link:hover { background: var(--gz-glass-fill); border-radius: var(--gz-radius-full); } }
     .gz-dt__select-bar { background: color-mix(in srgb, var(--gz-reward) 24%, transparent); }
 
+    /* ---------- Chat ---------- */
+    .gz-message__bubble {
+      border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent);
+      background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim);
+    }
+    [data-from="me"] > * > .gz-message__bubble { border-color: color-mix(in srgb, var(--gz-primary) 65%, transparent); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-primary) 16%, color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)); }
+    [data-from="assistant"] > * > .gz-message__bubble { background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent); }
+
     /* ---------- Game components ---------- */
     .gz-inventory, .gz-character, .gz-gallery, .gz-iteminfo:not([data-variant="compact"]) {
       border-width: 0;
@@ -276,6 +290,17 @@
     .gz-tcard__back { border-color: color-mix(in srgb, var(--gz-outline) 35%, transparent); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-primary) var(--gz-glass-tint), transparent); box-shadow: var(--gz-glass-rim), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35); }
     .gz-tcard[data-unowned] .gz-tcard__front { border-color: color-mix(in srgb, var(--gz-outline) 40%, transparent); background: var(--gz-glass-fill); box-shadow: var(--gz-glass-rim); }
     .gz-tcard[data-selected] .gz-tcard__front { box-shadow: var(--gz-glass-rim), 0 0 0 1.6cqw color-mix(in srgb, var(--gz-reward) 70%, transparent), 0 6cqw 12cqw -5cqw rgb(0 0 0 / 0.35); }
+
+    /* ---------- Radial menu and carousel dots: each floats on its own ---------- */
+    .gz-radial__item {
+      border-width: 0;
+      background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
+    }
+    .gz-radial__item[data-highlighted] { background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-secondary) 85%, transparent); }
+    .gz-carousel__dot::before { border-color: color-mix(in srgb, var(--gz-outline) 45%, transparent); box-shadow: var(--gz-glass-rim); }
 
     /* ---------- Game map: the map is content; search, chips, buttons and the panel float as glass ---------- */
     .gz-map { border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent); box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3); }
@@ -355,7 +380,13 @@
     }
     .gz-buffs__buff[data-kind="debuff"] { background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-danger) 22%, color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)); }
     /* skill tree: glass nodes and panel over the tree */
-    .gz-skill__stage { border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent); box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3); }
+    .gz-skill__stage {
+      border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent);
+      background: color-mix(in srgb, var(--gz-surface-sunken) var(--gz-glass-track), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim), 0 18px 36px -16px rgb(0 0 0 / 0.3);
+    }
     .gz-skill__node[data-state="locked"] .gz-skill__face, .gz-skill__node[data-state="available"] .gz-skill__face {
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);
       -webkit-backdrop-filter: var(--gz-glass-control-filter);
@@ -364,11 +395,52 @@
     /* available keeps its ring and glow (it says "you can take this"); the plastic outline under the face is dropped */
     .gz-skill__node[data-state="available"] .gz-skill__face { box-shadow: var(--gz-glass-rim), 0 0 0 4px color-mix(in srgb, var(--sk) 38%, transparent); }
     .gz-skill__node[data-state="available"][data-learnable] .gz-skill__face { box-shadow: var(--gz-glass-rim), 0 0 0 4px color-mix(in srgb, var(--sk) 55%, transparent), 0 0 18px 4px color-mix(in srgb, var(--sk) 55%, transparent); }
+    /* nearly solid: the prerequisite lines run to the centre of every node */
+    .gz-skill__node:is([data-state="learned"], [data-state="maxed"]) .gz-skill__face { background: var(--gz-glass-sheen), color-mix(in srgb, color-mix(in srgb, var(--sk) var(--gz-glass-tint-soft), var(--gz-surface-top)) 92%, transparent); }
+    /* a plate behind the name shows as a box on the translucent stage; a halo keeps it readable over the lines */
+    .gz-skill__name { background: none; text-shadow: 0 0 2px var(--gz-surface-sunken), 0 0 5px var(--gz-surface-sunken), 0 0 8px var(--gz-surface-sunken); }
+    .gz-skill__node[data-state="learned"] .gz-skill__face { box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
+    .gz-skill__node[data-state="maxed"] .gz-skill__face { box-shadow: var(--gz-glass-rim), 0 0 0 3px var(--gz-reward), 0 0 0 5.5px color-mix(in srgb, var(--gz-outline) 45%, transparent), var(--gz-glass-float); }
+    .gz-skill__legend.gz-skill__legend li { border-color: transparent; background: var(--gz-glass-sheen), var(--gz-glass-fill); box-shadow: var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.25); }
+    .gz-skill__points { border-color: transparent; background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-reward) var(--gz-glass-tint-soft), transparent); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
+    .gz-skill__points[data-empty] { background: color-mix(in srgb, var(--gz-surface-sunken) 62%, transparent); box-shadow: var(--gz-glass-rim); }
+    .gz-skill__zoom {
+      border-width: 0;
+      border-radius: var(--gz-radius-full);
+      background: var(--gz-glass-sheen), var(--gz-glass-fill-hover);
+      -webkit-backdrop-filter: var(--gz-glass-control-filter);
+      backdrop-filter: var(--gz-glass-control-filter);
+      box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
+    }
     .gz-skill__panel, .gz-skill__sheet {
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);
       -webkit-backdrop-filter: var(--gz-glass-board-filter);
       backdrop-filter: var(--gz-glass-board-filter);
     }
+
+    /* ---------- Game Flow teams: a glass board under a tinted glass banner ---------- */
+    .gz-team {
+      border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent);
+      background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
+    }
+    /* deepened toward black, as Plastic does: the label is white in every palette */
+    .gz-team__head { border-bottom-width: 0; background: var(--gz-glass-sheen), color-mix(in srgb, color-mix(in srgb, var(--choice) var(--gz-glass-deepen), #000) var(--gz-glass-tint), transparent); }
+    .gz-team__seat { background: color-mix(in srgb, var(--gz-surface-sunken) 55%, transparent); }
+
+    /* ---------- Season Pass: glass tiles with the rarity rim, control-glass nodes ---------- */
+    .gz-pass__tile {
+      border-color: color-mix(in srgb, var(--rarity, var(--gz-outline)) 70%, transparent);
+      background: var(--gz-glass-sheen), color-mix(in srgb, var(--rarity, var(--gz-surface)) 12%, color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent));
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
+    }
+    .gz-pass > li:is([data-state="claimed"], [data-state="locked"]) .gz-pass__tile { background: color-mix(in srgb, var(--gz-surface-sunken) 65%, transparent); box-shadow: var(--gz-glass-rim); }
+    /* nearly solid: the progress rail runs behind the node */
+    .gz-pass__node { border-color: color-mix(in srgb, var(--gz-outline) 45%, transparent); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface-top) 92%, transparent); box-shadow: var(--gz-glass-rim), 0 3px 8px -3px rgb(0 0 0 / 0.3); }
 
     /* ---------- Crafting (v0.7) ---------- */
     .gz-craft__bench:where(:not([data-empty])), .gz-craft__job {

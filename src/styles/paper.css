@@ -126,6 +126,9 @@
       rotate: 0deg;
     }
 
+    /* ---- Carousel dots are too small to draw: a plain pencil ring ---- */
+    .gz-carousel__dot::before { border-width: 1.5px; }
+
     /* ---- The shapes the painter traces: its outline follows the element's own radius ---- */
     :is(.gz-card, .gz-dialog, .gz-popover, .gz-toast, .gz-menu, .gz-sheet, .gz-alert, .gz-select, .gz-iteminfo, .gz-daily, .gz-gauge, .gz-accordion__item) { border-width: 2.5px; border-radius: 19px; }
     :is(.gz-input, .gz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; }
@@ -145,10 +148,11 @@
        on a dark palette the drawn track came out olive. Its one colour is the bright success green, as a ticked box's is. */
     .gz-switch[data-state="checked"] { background: var(--gz-success-bright); }
     .gz-orders__note { border-radius: 7px; }
-    :is(.gz-slot, .gz-reward__item, .gz-skill__node, .gz-skill__face, .gz-tcard__art) { border-radius: 14px; }
+    :is(.gz-slot, .gz-reward__item, .gz-tcard__art) { border-radius: 14px; }
     .gz-badge { border-width: 2px; border-radius: 10px; }
     /* a collectible card's frame is its element's colour (plastic paints it as a gradient into the outline colour: the painter would average that to grey) */
-    .gz-tcard__front { background: var(--frame); }
+    /* on a dark sheet the full frame colour is too light behind the foot's text */
+    .gz-tcard__front { background: light-dark(var(--frame), color-mix(in srgb, var(--element) 30%, var(--gz-surface-top))); }
     .gz-tcard__back { background: var(--gz-primary); }
     .gz-tcard__foil, .gz-tcard__glare { display: none; }   /* foil and glare are plastic gloss and specular */
     .gz-avatar__fallback { background-image: none; }
@@ -188,6 +192,15 @@
     .gz-accordion__trigger[data-state="open"] { background-image: none; background-color: color-mix(in srgb, var(--gz-secondary) 30%, transparent); }
     @media (hover: hover) { .gz-accordion__trigger:hover { background-image: none; background-color: color-mix(in srgb, var(--gz-secondary) 30%, transparent); } }
     .gz-accordion__trigger[data-state="open"] { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--gz-outline) 35%, transparent); }
+    /* a skill's name is a label, not a surface: a halo keeps it readable over the lines */
+    .gz-skill__name { background: none; text-shadow: 0 0 2px var(--gz-surface-sunken), 0 0 3px var(--gz-surface-sunken), 0 0 4px var(--gz-surface-sunken), 0 0 6px var(--gz-surface-sunken); }
+    /* a unit plate's side (ally, enemy) is an inset ring the drawing replaces: the drawn disc carries its tint */
+    .gz-plate__face { background: color-mix(in srgb, var(--side) 45%, var(--gz-surface-top)); }
+    /* a pass tile's rarity is its border colour, which the drawing replaces: the drawn tile carries the tint */
+    .gz-pass > li[data-state] .gz-pass__tile { background: color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 30%, var(--gz-surface-top)); }
+    /* an ability's key and pill write their text in ::before, which the drawing takes: ::after writes it instead */
+    .gz-ability [data-paper-art][data-text]::after { content: attr(data-text); }
+    .gz-orders__time[data-urgent] { filter: none !important; }   /* the glint is a gloss on plastic; urgent stays red ink (!important: it beats the animation) */
     .gz-gauge[data-selected="true"] { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
     /* the stages a game or a map draws in are plain frames: a pencil line, no wall */
     :is(.gz-map, .gz-gameshell) { border-color: var(--paper-line); box-shadow: none; }

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial",
+  "title": "Radial layout",
+  "description": "Places round items on a ring.",
+  "files": [
+    {
+      "path": "src/lib/radial.ts",
+      "content": "/** Where `count` round items sit on a ring: the first straight up, then clockwise, in px from the centre (y down).\n *  The ring grows past `radius` when the items would otherwise touch. */\nexport function radialPoints(count: number, radius: number, itemSize: number, gap = 8) {\n  const r = count > 1 ? Math.max(radius, (itemSize + gap) / (2 * Math.sin(Math.PI / count))) : radius;\n  return {\n    radius: r,\n    points: Array.from({ length: count }, (_, i) => {\n      const angle = (i * 2 * Math.PI) / count;\n      return { x: r * Math.sin(angle), y: -r * Math.cos(angle) };\n    }),\n  };\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

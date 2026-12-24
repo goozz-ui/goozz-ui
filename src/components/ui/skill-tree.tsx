@@ -257,6 +257,8 @@ const MAX_ZOOM = 2.5;
 const EDGE_PAD = 24;
 /** The strip the zoom keys stand in, kept clear of nodes, and the room the last row's names need below it. */
 const ZOOM_GUTTER = 62, NAME_PAD = 20;
+/** In a narrow box the keys lie in a strip above the tree instead (components.css). */
+const ZOOM_STRIP = 56;
 const DRAG_START = 6;
 
 const nodeText = (n: SkillNode<any>) => n.label ?? (typeof n.name === "string" ? n.name : n.id);
@@ -384,8 +386,10 @@ function SkillTree<T = unknown>({
   }, []);
 
   // scale and position (always clamped, so a resize can never leave the tree out of reach)
-  const area = { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
-  const base = area.w <= 0 ? 1 : pannable ? clamp(area.w / W, MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
+  const area = pannable && !wide && nodes.length
+    ? { w: box.w, h: Math.max(0, box.h - ZOOM_STRIP) }
+    : { w: pannable ? Math.max(0, box.w - ZOOM_GUTTER) : box.w, h: box.h };
+  const base = area.w <= 0 ? 1 : pannable ? clamp(wide ? area.w / W : Math.min(area.w / W, area.h / H), MIN_FIT, 1) : Math.min(1, area.w / W, area.h > 0 ? area.h / H : 1);
   const z = pannable ? zoom : 1;
   const s = base * z;
   const pos = { x: clampAxis(pan.x, W * s, area.w), y: clampAxis(pan.y, H * s, area.h) };
@@ -414,7 +418,7 @@ function SkillTree<T = unknown>({
     const onWheel = (e: WheelEvent) => {
       if (!(e.ctrlKey || e.metaKey)) return;
       e.preventDefault();
-      const r = st.getBoundingClientRect();
+      const r = st.firstElementChild!.getBoundingClientRect(); // the viewport: the tree's own origin
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       setZoomAt(Math.exp(-dy * 0.002), e.clientX - r.left, e.clientY - r.top);
     };

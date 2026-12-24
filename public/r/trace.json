@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace",
+  "title": "Trace",
+  "description": "The steps a job is taking, folded to one line.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/accordion",
+    "goozz-ui/goozz-ui/controllable",
+    "goozz-ui/goozz-ui/trace-summary"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/trace.tsx",
+      "content": "import * as React from \"react\";\nimport { Check, X } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\nimport { useControllable } from \"@/lib/controllable\";\nimport { traceSummary } from \"@/lib/trace-summary\";\nimport { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"./accordion\";\n\nexport type TraceStatus = \"pending\" | \"running\" | \"done\" | \"failed\";\nexport type TraceStep = { id: string; label: React.ReactNode; status: TraceStatus; detail?: React.ReactNode; time?: React.ReactNode };\nexport type TraceLabels = { title: string; pending: string; running: string; done: string; failed: string; progress: (done: number, total: number) => string };\nexport const DEFAULT_TRACE_LABELS: TraceLabels = { title: \"Steps\", pending: \"Waiting\", running: \"Running\", done: \"Done\", failed: \"Failed\", progress: (done, total) => `${done} of ${total}` };\n\ntype TraceProps = Omit<React.ComponentProps<\"div\">, \"title\"> & {\n  steps: readonly TraceStep[];\n  title?: React.ReactNode;\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  /** Built-in strings (localisation). */\n  labels?: Partial<TraceLabels>;\n};\n\n/** Each state has its own shape, so colour is never the only sign. */\nfunction Mark({ status, label }: { status: TraceStatus; label?: string }) {\n  return (\n    <span className=\"gz-trace__mark\" data-status={status}>\n      {status === \"running\" ? <svg className=\"gz-motion-spin\" viewBox=\"0 0 16 16\" aria-hidden><path d=\"M8 2.5a5.5 5.5 0 1 0 5.5 5.5\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2.5\" strokeLinecap=\"round\" /></svg>\n        : status === \"done\" ? <Check tint={false} strokeWidth={3.6} aria-hidden />\n          : status === \"failed\" ? <X tint={false} strokeWidth={3.6} aria-hidden />\n            : <svg viewBox=\"0 0 16 16\" aria-hidden><circle cx=\"8\" cy=\"8\" r=\"3.5\" fill=\"currentColor\" /></svg>}\n      {label && <span className=\"gz-sr-only\">{label}</span>}\n    </span>\n  );\n}\n\n/** The steps an assistant or a job is taking, folded to one line until it is opened. */\nfunction Trace({ steps, title, open: openProp, defaultOpen = false, onOpenChange, labels, className, ...props }: TraceProps) {\n  const L = { ...DEFAULT_TRACE_LABELS, ...labels };\n  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);\n  const { done, total, current } = traceSummary(steps);\n  const state = current?.status ?? (total && done === total ? \"done\" : \"pending\");\n  const summary = current ? current.label : L.progress(done, total);\n  return (\n    <div data-slot=\"trace\" className={cn(\"gz-trace\", className)} {...props}>\n      <Accordion type=\"single\" collapsible value={open ? \"trace\" : \"\"} onValueChange={(v) => setOpen(v === \"trace\")}>\n        <AccordionItem value=\"trace\">\n          <AccordionTrigger>\n            <Mark status={state} />\n            <span className=\"gz-trace__summary\">\n              <span>{title ?? L.title}</span>\n              <span>{summary}</span>\n            </span>\n          </AccordionTrigger>\n          <AccordionContent>\n            {total > 0 && (\n              <ol className=\"gz-trace__steps\">\n                {steps.map((step) => (\n                  <li key={step.id} className=\"gz-trace__step\" data-status={step.status}>\n                    <Mark status={step.status} label={L[step.status]} />\n                    <span>{step.label}</span>\n                    {step.time && <span className=\"gz-trace__time\">{step.time}</span>}\n                    {step.detail && <span className=\"gz-trace__detail\">{step.detail}</span>}\n                  </li>\n                ))}\n              </ol>\n            )}\n          </AccordionContent>\n        </AccordionItem>\n      </Accordion>\n      <span role=\"status\" className=\"gz-sr-only\">{current && <>{L[current.status]}: </>}{summary}</span>\n    </div>\n  );\n}\n\nexport { Trace };\nexport type { TraceProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

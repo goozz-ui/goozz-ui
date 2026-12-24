@@ -157,6 +157,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/carousel",
+      "title": "Carousel",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/input-otp",
+      "title": "Input OTP",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/radial-menu",
+      "title": "Radial Menu",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/file-upload",
       "title": "File Upload",
       "group": "Components"
@@ -334,6 +349,21 @@
     {
       "path": "/docs/components/accordion",
       "title": "Accordion",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/message",
+      "title": "Message",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/composer",
+      "title": "Composer",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/trace",
+      "title": "Trace",
       "group": "Components"
     },
     {

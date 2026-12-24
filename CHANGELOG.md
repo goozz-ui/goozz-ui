@@ -1,5 +1,30 @@
 # Goozz UI changelog
 
+## Unreleased
+
+Parts for chat, three more controls, and a Game Kit that looks finished in Paper and Liquid Glass.
+
+### New
+
+- Message and MessageList: chat bubbles for you, others and an assistant. The list stays at the newest message, and offers a way back when you scroll up.
+- Composer: a message field that grows with the text, with attachments, send and stop.
+- Trace: the steps a job or an assistant is taking, each running, done or failed.
+- Carousel: swipe, drag, arrow keys, buttons and dots.
+- Input OTP: a code in separate cells. Paste the whole code into any of them.
+- Radial Menu: up to eight actions on a ring around the button that opens them.
+
+### Changed
+
+- Liquid Glass: Gauge, Skill Tree, teams and the season pass are glass. They kept the plastic look before.
+- Paper: teams, the season pass and the Skill Tree legend are drawn in pencil.
+- Skill Tree on a phone: the zoom keys have their own row above the tree and no longer cover a skill.
+
+### Fixed
+
+- Paper: pencil lines no longer run across the amounts in Daily Reward, the Growth Timer, the time on an order or the names in the Skill Tree. Skill nodes keep their round, square and diamond shapes.
+- Contrast: Scoreboard names and combat bars in Business, and today in Day Clock, your own Leaderboard row and the Paper card foot on Lantern now read at 4.5:1 or more.
+- Tabs with long labels wrap inside their track on narrow screens.
+
 ## 0.39.0 · 2026-12-23
 
 ### New
