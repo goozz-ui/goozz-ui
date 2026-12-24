@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-Dd58Yp9W.js";var t=e(`menu`,[`M4.5 6.5h15`,`M4.5 12h15`,`M4.5 17.5h15`]);export{t};
