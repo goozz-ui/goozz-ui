@@ -1,6 +1,6 @@
 # Goozz UI changelog
 
-## Unreleased
+## 0.40.0 · 2026-12-24
 
 Parts for chat, three more controls, and a Game Kit that looks finished in Paper and Liquid Glass.
 
