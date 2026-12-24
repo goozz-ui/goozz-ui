@@ -2,9 +2,11 @@ import * as React from "react";
 import { ExternalLink, File as FileIcon, FileText, Grid3x3, Image as ImageIcon, List, Play, Search, Trash, Upload, Volume2, X } from "@goozz-ui/icons";
 import { cn } from "@/lib/utils";
 import { formatBytes, sortFiles, type FileRejection } from "@/lib/file-accept";
-import { filterMedia, isReady, isUploading, MEDIA_KINDS, mediaKind, mediaMonths, mediaTime, safeMediaUrl, sortMedia, type MediaKind } from "@/lib/media";
+import { filterMedia, isReady, isUploading, MEDIA_KINDS, mediaKind, mediaMonths, mediaTime, pageList, safeMediaUrl, sortMedia, type MediaKind } from "@/lib/media";
+import { useControllable } from "@/lib/controllable";
 import { useLocale } from "@/lib/use-locale";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "./alert-dialog";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "./breadcrumb";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
 import { CopyButton } from "./copy-button";
@@ -12,9 +14,9 @@ import { FileUpload } from "./file-upload";
 import { Input } from "./input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
 import { Label } from "./label";
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "./pagination";
 import { Progress } from "./progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
-import { Sheet, SheetContent, SheetTitle } from "./sheet";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./table";
 import { Textarea } from "./textarea";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
@@ -59,6 +61,11 @@ export const DEFAULT_MEDIA_LIBRARY_LABELS = {
   drop: "Drop files to upload",
   invite: "Drop files here, or choose them",
   count: (n: number) => (n === 1 ? "1 file" : `${n} files`),
+  range: (from: number, to: number, total: number) => `${from}–${to} of ${total} files`,
+  pages: "Pages",
+  page: (n: number) => `Page ${n}`,
+  previousPage: "Previous page",
+  nextPage: "Next page",
   empty: "No files yet",
   noMatch: "Nothing found",
   clearFilters: "Clear filters",
@@ -72,8 +79,6 @@ export const DEFAULT_MEDIA_LIBRARY_LABELS = {
   confirmMany: (n: number) => `Delete ${n} files?`,
   confirmText: "This cannot be undone.",
   choose: (n: number) => (n > 1 ? `Choose ${n} files` : "Choose"),
-  details: "File details",
-  close: "Close",
   name: "Name",
   type: "Type",
   size: "Size",
@@ -110,14 +115,20 @@ export type MediaLibraryProps = Omit<React.ComponentProps<"div">, "children" | "
   /** More than one file can be chosen. Default false. */
   chooseMultiple?: boolean;
   defaultView?: MediaView;
+  /** Files on one page. Default 24. */
+  pageSize?: number;
+  /** The file open on its own page, for an app that gives each file an address. An id not in `items` shows the files. */
+  openId?: string | null;
+  defaultOpenId?: string | null;
+  onOpenIdChange?: (id: string | null) => void;
   /** Locale of dates and sizes. Default: the browser's. */
   locale?: string;
   /** Built-in strings (localisation). */
   labels?: Partial<MediaLibraryLabels>;
 };
 
-/** The widths, of the library itself, from which the list shows every column, the details stand beside the files and the toolbar is one row. */
-const LIST_AT = 520, WIDE_AT = 600, ROW_AT = 720;
+/** The widths, of the library itself, from which the list shows every column, a file's page has two columns and the toolbar is one row. */
+const LIST_AT = 520, TWO_AT = 600, ROW_AT = 720;
 
 const kindIcon = { image: ImageIcon, video: Play, audio: Volume2, document: FileText };
 
@@ -134,7 +145,12 @@ function Preview({ item }: { item: MediaItem }) {
   const kind = mediaKind(item.type);
   const url = safeMediaUrl(item.src);
   if (url && kind === "video") return <video className="gz-media__preview" src={url} controls preload="metadata" aria-label={item.name} />;
-  if (url && kind === "audio") return <audio className="gz-media__audio" src={url} controls preload="metadata" aria-label={item.name} />;
+  if (url && kind === "audio") return (
+    <div className="gz-media__preview gz-media__preview--audio">
+      <Volume2 tint={false} aria-hidden />
+      <audio className="gz-media__audio" src={url} controls preload="metadata" aria-label={item.name} />
+    </div>
+  );
   return <div className="gz-media__preview"><Thumb key={item.id} item={kind === "image" ? { ...item, thumb: undefined } : item} /></div>;
 }
 
@@ -166,7 +182,7 @@ function MediaField({ label, value, multiline, onSave }: { label: string; value:
 }
 
 /** Every file of an app, to search, look at, describe, delete and choose from. It never sends or stores anything itself. */
-function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = true, onEdit, onDelete, onSelect, chooseMultiple = false, defaultView = "grid", locale: localeProp, labels, className, ...props }: MediaLibraryProps) {
+function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = true, onEdit, onDelete, onSelect, chooseMultiple = false, defaultView = "grid", pageSize = 24, openId: openProp, defaultOpenId = null, onOpenIdChange, locale: localeProp, labels, className, ...props }: MediaLibraryProps) {
   const L = { ...DEFAULT_MEDIA_LIBRARY_LABELS, ...labels };
   const locale = useLocale(localeProp);
   const [view, setView] = React.useState<MediaView>(defaultView);
@@ -174,7 +190,8 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
   const [kindWanted, setKind] = React.useState("all");
   const [monthWanted, setMonth] = React.useState("all");
   const [checked, setChecked] = React.useState<ReadonlySet<string>>(new Set());
-  const [openId, setOpenId] = React.useState<string | null>(null);
+  const [openId, setOpenId] = useControllable<string | null>(openProp, defaultOpenId, onOpenIdChange);
+  const [page, setPage] = React.useState(1);
   const [asking, setAsking] = React.useState<string[] | null>(null);
   const [over, setOver] = React.useState(false);
   const [width, setWidth] = React.useState(0);
@@ -184,6 +201,9 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
   const anchor = React.useRef<string | null>(null);
   const shift = React.useRef(false);
   const asker = React.useRef<HTMLElement | null>(null);
+  const main = React.useRef<HTMLDivElement>(null);
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const turned = React.useRef(false);
   const ids = React.useRef(new Set<string>());
   ids.current = new Set(items.map((i) => i.id));
 
@@ -196,7 +216,6 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const wide = width >= WIDE_AT;
 
   const kinds = MEDIA_KINDS.filter((k) => items.some((i) => mediaKind(i.type) === k));
   const months = mediaMonths(items);
@@ -209,21 +228,55 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
   const single = !!onSelect && !chooseMultiple;
   const picked = items.filter((i) => checked.has(i.id));
   const open = items.find((i) => i.id === openId);
-  const columns = width - (wide && open ? 272 : 0) >= LIST_AT; // the details take their width from the list
-  const last = React.useRef<string | null>(null); // the file last open: its tile gets the focus back from the sheet
-  if (openId) last.current = openId;
+  const columns = width >= LIST_AT;
   const choosable = (picked.length ? picked : open ? [open] : []).filter(isReady);
 
+  const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+  const current = Math.min(page, pages);
+  if (page > pages && shown.length) setPage(pages); // the last page was emptied: stay on the one before
+  const from = (current - 1) * pageSize;
+  const visible = shown.slice(from, from + pageSize);
+  const goTo = (n: number) => {
+    if (n < 1 || n > pages || n === current) return;
+    turned.current = true;
+    setPage(n);
+  };
+  // a new page starts at its top; the focus stays on the pages
+  React.useLayoutEffect(() => {
+    const el = main.current;
+    if (!turned.current || !el) return;
+    turned.current = false;
+    el.scrollTop = 0;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  }, [current]);
+
+  // Opening a file moves the focus to its page; coming back, to the tile it came from. Not when the focus is elsewhere in the app.
+  const shownId = open?.id ?? null;
+  const before = React.useRef(shownId);
+  React.useLayoutEffect(() => {
+    const was = before.current;
+    before.current = shownId;
+    const el = root.current!;
+    if (was === shownId || !(document.activeElement === document.body || el.contains(document.activeElement) || el.closest('[role="dialog"]') === document.activeElement)) return;
+    if (shownId) {
+      heading.current?.focus({ preventScroll: true });
+      if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    } else (tile(was) ?? search.current)?.focus();
+  }, [shownId]);
+
   const tile = (id: string | null) => [...(root.current?.querySelectorAll<HTMLElement>("[data-open-id]") ?? [])].find((el) => el.dataset.openId === id);
-  const close = () => { tile(openId)?.focus(); setOpenId(null); };
-  const clearFilters = () => { setQuery(""); setKind("all"); setMonth("all"); search.current?.focus(); };
+  const back = () => setOpenId(null);
+  const filter = <V,>(set: (v: V) => void) => (value: V) => { set(value); setPage(1); };
+  const clearFilters = () => { setQuery(""); setKind("all"); setMonth("all"); setPage(1); search.current?.focus(); };
   const ask = (list: string[]) => { asker.current = document.activeElement as HTMLElement | null; setAsking(list); };
 
   // Escape closes the details, then clears the selection. It is read on the window, ahead of a Dialog around the library.
   const escape = React.useRef<(e: KeyboardEvent) => void>(undefined);
   escape.current = (e) => {
-    if (e.key !== "Escape" || e.defaultPrevented || !root.current?.contains(e.target as Node)) return;
-    if (open) close();
+    const el = root.current, at = e.target as Node;
+    // inside the library, or on the Dialog that holds it
+    if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || !el || !(el.contains(at) || el.closest('[role="dialog"]') === at)) return;
+    if (open) back();
     else if (picked.length) setChecked(new Set());
     else return;
     e.preventDefault();
@@ -236,13 +289,13 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
 
   const take = (list: FileList) => {
     const { kept, rejected } = sortFiles([...list], { accept, maxSize, multiple });
-    if (kept.length) onFiles?.(kept);
+    if (kept.length) { setPage(1); onFiles?.(kept); }
     if (rejected.length) onReject?.(rejected);
   };
 
   const check = (id: string, on: boolean) => {
     if (single) return setChecked(new Set(on ? [id] : []));
-    const order = shown.map((i) => i.id);
+    const order = visible.map((i) => i.id); // a range stays inside the page
     const from = shift.current && anchor.current ? order.indexOf(anchor.current) : -1;
     const to = order.indexOf(id);
     const range = from < 0 ? [id] : order.slice(Math.min(from, to), Math.max(from, to) + 1);
@@ -268,7 +321,6 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
   const opener = (item: MediaItem) => ({
     type: "button" as const,
     "data-open-id": item.id,
-    "aria-current": item.id === openId || undefined,
     onClick: () => setOpenId(item.id),
   });
 
@@ -285,7 +337,7 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
   const details = (item: MediaItem) => {
     const url = safeMediaUrl(item.src);
     const facts: [string, React.ReactNode][] = [
-      [L.name, item.name],
+      [L.name, item.title ? item.name : undefined], // without a title the heading says it
       [L.type, item.type],
       [L.size, item.size === undefined ? undefined : formatBytes(item.size, locale)],
       [L.dimensions, item.width && item.height ? `${item.width} × ${item.height}` : undefined],
@@ -293,23 +345,26 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
     ];
     const fields: [keyof MediaEdit, string][] = [["alt", L.alt], ["title", L.title], ["caption", L.caption]];
     return (
-      <div className="gz-media__info" key={item.id}>
+      <div className="gz-media__sub" data-two={width >= TWO_AT || undefined} key={item.id}>
         <Preview item={item} />
-        {item.error
-          ? <p className="gz-hint gz-hint--error gz-media__text">{item.error}</p>
-          : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
-        <dl className="gz-media__facts">
-          {facts.map(([term, value]) => value !== undefined && <React.Fragment key={term}><dt>{term}</dt><dd dir="auto">{value}</dd></React.Fragment>)}
-        </dl>
-        {fields.map(([field, label]) => {
-          if (field === "alt" && mediaKind(item.type) !== "image") return null;
-          if (onEdit) return <MediaField key={field} label={label} multiline={field === "caption"} value={item[field] ?? ""} onSave={(value) => { if (ids.current.has(item.id)) onEdit(item.id, { [field]: value }); }} />;
-          return item[field] ? <p key={field} className="gz-media__text" dir="auto"><span className="gz-hint">{label}</span>{item[field]}</p> : null;
-        })}
-        <div className="gz-media__actions">
-          {url && <CopyButton value={url} labels={{ copy: L.copy, copied: L.copied }}>{L.copy}</CopyButton>}
-          {url && !url.startsWith("data:") && <Button asChild variant="outline" size="sm"><a href={url} target="_blank" rel="noreferrer"><ExternalLink tint={false} aria-hidden />{L.open}</a></Button>}
-          {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask([item.id])}><Trash tint={false} aria-hidden />{L.delete}</Button>}
+        <div className="gz-media__info">
+          <h2 ref={heading} tabIndex={-1} className="gz-media__title" dir="auto">{item.title || item.name}</h2>
+          {item.error
+            ? <p className="gz-hint gz-hint--error gz-media__text">{item.error}</p>
+            : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
+          <dl className="gz-media__facts">
+            {facts.map(([term, value]) => value !== undefined && <React.Fragment key={term}><dt>{term}</dt><dd dir="auto">{value}</dd></React.Fragment>)}
+          </dl>
+          {fields.map(([field, label]) => {
+            if (field === "alt" && mediaKind(item.type) !== "image") return null;
+            if (onEdit) return <MediaField key={field} label={label} multiline={field === "caption"} value={item[field] ?? ""} onSave={(value) => { if (ids.current.has(item.id)) onEdit(item.id, { [field]: value }); }} />;
+            return item[field] ? <p key={field} className="gz-media__text" dir="auto"><span className="gz-hint">{label}</span>{item[field]}</p> : null;
+          })}
+          <div className="gz-media__actions">
+            {url && <CopyButton value={url} labels={{ copy: L.copy, copied: L.copied }}>{L.copy}</CopyButton>}
+            {url && !url.startsWith("data:") && <Button asChild variant="outline" size="sm"><a href={url} target="_blank" rel="noreferrer"><ExternalLink tint={false} aria-hidden />{L.open}</a></Button>}
+            {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask([item.id])}><Trash tint={false} aria-hidden />{L.delete}</Button>}
+          </div>
         </div>
       </div>
     );
@@ -334,7 +389,8 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
         props.onDragOver?.(e);
         if (!onFiles || !e.dataTransfer.types.includes("Files")) return;
         e.preventDefault();
-        setOver(true);
+        if (open) e.dataTransfer.dropEffect = "none"; // a file's own page takes no uploads
+        else setOver(true);
       }}
       onDragLeave={(e) => { props.onDragLeave?.(e); if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
       onDrop={(e) => {
@@ -342,135 +398,147 @@ function MediaLibrary({ items, onFiles, onReject, accept, maxSize, multiple = tr
         setOver(false);
         if (!onFiles || e.defaultPrevented) return; // the empty library's drop area has taken it
         e.preventDefault();
-        take(e.dataTransfer.files);
+        if (!open) take(e.dataTransfer.files);
       }}
     >
-      <div className="gz-media__bar">
-        <InputGroup className="gz-media__search">
-          <InputGroupAddon aria-hidden><Search tint={false} /></InputGroupAddon>
-          <InputGroupInput ref={search} type="search" aria-label={L.search} placeholder={L.search} value={query} onChange={(e) => setQuery(e.target.value)} />
-          {query && <Button type="button" variant="ghost" size="icon-sm" aria-label={L.clearSearch} onClick={() => { setQuery(""); search.current?.focus(); }}><X tint={false} strokeWidth={3.2} /></Button>}
-        </InputGroup>
-        {kinds.length > 0 && (
-          <Select value={kind} onValueChange={setKind}>
-            <SelectTrigger aria-label={L.kind}><SelectValue /></SelectTrigger>
-            <SelectContent>
-              {(["all", ...kinds] as const).map((k) => <SelectItem key={k} value={k}>{L.kinds[k]}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        )}
-        {months.length > 0 && (
-          <Select value={month} onValueChange={setMonth}>
-            <SelectTrigger aria-label={L.month}><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{L.allMonths}</SelectItem>
-              {months.map((m) => <SelectItem key={m} value={m}>{monthName(m)}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        )}
-        <ToggleGroup type="single" value={view} onValueChange={(v) => { if (v) setView(v as MediaView); }} aria-label={L.view}>
-          <ToggleGroupItem value="grid" aria-label={L.grid}><Grid3x3 tint={false} aria-hidden /></ToggleGroupItem>
-          <ToggleGroupItem value="list" aria-label={L.list}><List tint={false} aria-hidden /></ToggleGroupItem>
-        </ToggleGroup>
-        {onFiles && (
-          <>
-            <Button type="button" onClick={() => file.current?.click()}><Upload tint={false} aria-hidden />{L.upload}</Button>
-            <input ref={file} type="file" hidden accept={accept} multiple={multiple} onChange={(e) => { if (e.target.files) take(e.target.files); e.target.value = ""; }} />
-          </>
-        )}
-      </div>
-      <div className="gz-media__status">
-        <p role="status" className="gz-hint">{L.count(shown.length)}</p>
-        {picked.length > 0 && (
-          <div className="gz-media__selection">
-            <span role="status">{L.selected(picked.length)}</span>
-            <Button type="button" variant="ghost" size="sm" onClick={() => { setChecked(new Set()); search.current?.focus(); }}>{L.clear}</Button>
-            {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask(picked.map((i) => i.id))}>{L.delete}</Button>}
-          </div>
-        )}
-      </div>
-
-      <div className="gz-media__body">
-        <div className="gz-media__main">
-          {!items.length ? (
-            onFiles
-              ? <FileUpload className="gz-media__invite" label={L.invite} accept={accept} maxSize={maxSize} multiple={multiple} onFiles={onFiles} onReject={onReject}>{L.empty}</FileUpload>
-              : <p className="gz-media__none">{L.empty}</p>
-          ) : !shown.length ? (
-            <div className="gz-media__none">
-              <p>{L.noMatch}</p>
-              <Button type="button" variant="secondary" onClick={clearFilters}>{L.clearFilters}</Button>
-            </div>
-          ) : view === "grid" ? (
-            <ul className="gz-media__grid" aria-label={L.library}>
-              {shown.map((item) => (
-                <li key={item.id} data-checked={checked.has(item.id) || undefined}>
-                  <button {...opener(item)} className="gz-photos__thumb" data-state={item.error ? "error" : isUploading(item) ? "uploading" : undefined} aria-label={item.name}>
-                    <Thumb item={item} />
-                    {mediaKind(item.type) !== "image" && isReady(item) && <span className="gz-media__name" dir="auto">{item.name}</span>}
-                  </button>
-                  {status(item)}
-                  {checkbox(item)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Table className="gz-media__table" aria-label={L.library}>
-              <TableHeader>
-                <TableRow>
-                  {checkable && <TableHead><span className="gz-sr-only">{L.selection}</span></TableHead>}
-                  <TableHead>{L.name}</TableHead>
-                  {columns && <TableHead>{L.type}</TableHead>}
-                  <TableHead className="is-num">{L.size}</TableHead>
-                  {columns && <TableHead>{L.uploaded}</TableHead>}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {shown.map((item) => (
-                  <TableRow key={item.id} data-state={checked.has(item.id) || item.id === openId ? "selected" : undefined}>
-                    {checkable && <TableCell>{checkbox(item)}</TableCell>}
-                    <TableCell className="gz-media__cell">
-                      <button {...opener(item)} className="gz-media__row"><Thumb item={item} className="gz-files__thumb" /><span dir="auto">{item.name}</span></button>
-                      {item.error
-                        ? <span role="alert" className="gz-hint gz-hint--error">{item.error}</span>
-                        : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
-                    </TableCell>
-                    {columns && <TableCell>{L.kindName[mediaKind(item.type)]}</TableCell>}
-                    <TableCell className="is-num">{item.size === undefined ? "" : formatBytes(item.size, locale)}</TableCell>
-                    {columns && <TableCell>{date(item)}</TableCell>}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          )}
+      {open ? (
+        <div className="gz-media__page">
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink asChild><button type="button" onClick={back}>{L.library}</button></BreadcrumbLink></BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem className="gz-media__crumb"><BreadcrumbPage title={open.name} dir="auto">{open.name}</BreadcrumbPage></BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <div className="gz-media__scroll">{details(open)}</div>
         </div>
-        {wide && open && (
-          <section className="gz-media__panel" aria-label={L.details}>
-            <Button type="button" variant="ghost" size="icon-sm" className="gz-media__close" aria-label={L.close} onClick={close}><X tint={false} strokeWidth={3.2} /></Button>
-            {details(open)}
-          </section>
-        )}
-      </div>
+      ) : (
+        <>
+          <div className="gz-media__bar">
+            <InputGroup className="gz-media__search">
+              <InputGroupAddon aria-hidden><Search tint={false} /></InputGroupAddon>
+              <InputGroupInput ref={search} type="search" aria-label={L.search} placeholder={L.search} value={query} onChange={(e) => filter(setQuery)(e.target.value)} />
+              {query && <Button type="button" variant="ghost" size="icon-sm" aria-label={L.clearSearch} onClick={() => { filter(setQuery)(""); search.current?.focus(); }}><X tint={false} strokeWidth={3.2} /></Button>}
+            </InputGroup>
+            {kinds.length > 0 && (
+              <Select value={kind} onValueChange={filter(setKind)}>
+                <SelectTrigger aria-label={L.kind}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {(["all", ...kinds] as const).map((k) => <SelectItem key={k} value={k}>{L.kinds[k]}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            )}
+            {months.length > 0 && (
+              <Select value={month} onValueChange={filter(setMonth)}>
+                <SelectTrigger aria-label={L.month}><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{L.allMonths}</SelectItem>
+                  {months.map((m) => <SelectItem key={m} value={m}>{monthName(m)}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            )}
+            <ToggleGroup type="single" value={view} onValueChange={(v) => { if (v) setView(v as MediaView); }} aria-label={L.view}>
+              <ToggleGroupItem value="grid" aria-label={L.grid}><Grid3x3 tint={false} aria-hidden /></ToggleGroupItem>
+              <ToggleGroupItem value="list" aria-label={L.list}><List tint={false} aria-hidden /></ToggleGroupItem>
+            </ToggleGroup>
+            {onFiles && (
+              <>
+                <Button type="button" onClick={() => file.current?.click()}><Upload tint={false} aria-hidden />{L.upload}</Button>
+                <input ref={file} type="file" hidden accept={accept} multiple={multiple} onChange={(e) => { if (e.target.files) take(e.target.files); e.target.value = ""; }} />
+              </>
+            )}
+          </div>
+          <div className="gz-media__status">
+            <p role="status" className="gz-hint">{pages > 1 ? L.range(from + 1, from + visible.length, shown.length) : L.count(shown.length)}</p>
+            {picked.length > 0 && (
+              <div className="gz-media__selection">
+                <span role="status">{L.selected(picked.length)}</span>
+                <Button type="button" variant="ghost" size="sm" onClick={() => { setChecked(new Set()); search.current?.focus(); }}>{L.clear}</Button>
+                {onDelete && <Button type="button" variant="destructive" size="sm" onClick={() => ask(picked.map((i) => i.id))}>{L.delete}</Button>}
+              </div>
+            )}
+          </div>
 
-      {onSelect && <div className="gz-media__foot">{chooseButton}</div>}
+          <div className="gz-media__main" ref={main}>
+            {!items.length ? (
+              onFiles
+                ? <FileUpload className="gz-media__invite" label={L.invite} accept={accept} maxSize={maxSize} multiple={multiple} onFiles={(list) => { setPage(1); onFiles(list); }} onReject={onReject}>{L.empty}</FileUpload>
+                : <p className="gz-media__none">{L.empty}</p>
+            ) : !shown.length ? (
+              <div className="gz-media__none">
+                <p>{L.noMatch}</p>
+                <Button type="button" variant="secondary" onClick={clearFilters}>{L.clearFilters}</Button>
+              </div>
+            ) : view === "grid" ? (
+              <ul className="gz-media__grid" aria-label={L.library}>
+                {visible.map((item) => (
+                  <li key={item.id} data-checked={checked.has(item.id) || undefined}>
+                    <button {...opener(item)} className="gz-photos__thumb" data-state={item.error ? "error" : isUploading(item) ? "uploading" : undefined} aria-label={item.name}>
+                      <Thumb item={item} />
+                      {mediaKind(item.type) !== "image" && isReady(item) && <span className="gz-media__name" dir="auto">{item.name}</span>}
+                    </button>
+                    {status(item)}
+                    {checkbox(item)}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Table className="gz-media__table" aria-label={L.library}>
+                <TableHeader>
+                  <TableRow>
+                    {checkable && <TableHead><span className="gz-sr-only">{L.selection}</span></TableHead>}
+                    <TableHead>{L.name}</TableHead>
+                    {columns && <TableHead>{L.type}</TableHead>}
+                    <TableHead className="is-num">{L.size}</TableHead>
+                    {columns && <TableHead>{L.uploaded}</TableHead>}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {visible.map((item) => (
+                    <TableRow key={item.id} data-state={checked.has(item.id) ? "selected" : undefined}>
+                      {checkable && <TableCell>{checkbox(item)}</TableCell>}
+                      <TableCell className="gz-media__cell">
+                        <button {...opener(item)} className="gz-media__row"><Thumb item={item} className="gz-files__thumb" /><span dir="auto">{item.name}</span></button>
+                        {item.error
+                          ? <span role="alert" className="gz-hint gz-hint--error">{item.error}</span>
+                          : isUploading(item) && <Progress size="sm" value={item.progress} aria-label={item.name} />}
+                      </TableCell>
+                      {columns && <TableCell>{L.kindName[mediaKind(item.type)]}</TableCell>}
+                      <TableCell className="is-num">{item.size === undefined ? "" : formatBytes(item.size, locale)}</TableCell>
+                      {columns && <TableCell>{date(item)}</TableCell>}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </div>
+        </>
+      )}
 
-      <Sheet open={!wide && !!open} onOpenChange={(o) => { if (!o) setOpenId(null); }}>
-        <SheetContent
-          side="bottom"
-          className="gz-media__sheet"
-          closeLabel={L.close}
-          aria-describedby={undefined}
-          onCloseAutoFocus={(e) => {
-            e.preventDefault();
-            (tile(last.current) ?? search.current)?.focus();
-          }}
-        >
-          <SheetTitle>{L.details}</SheetTitle>
-          {/* the details scroll, not the sheet: a sheet's drawn or glass face stays whole */}
-          <div className="gz-media__scroll">{open && details(open)}</div>
-          {onSelect && <div className="gz-media__foot">{chooseButton}</div>}
-        </SheetContent>
-      </Sheet>
+      {(onSelect || (!open && pages > 1)) && (
+        <div className="gz-media__foot">
+          {!open && pages > 1 && (
+            <Pagination aria-label={L.pages}>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious asChild aria-label={L.previousPage} aria-disabled={current === 1 || undefined} onClick={() => goTo(current - 1)}><button type="button" /></PaginationPrevious>
+                </PaginationItem>
+                {pageList(current, pages, columns ? 1 : 0).map((n, i) => (
+                  <PaginationItem key={n ?? `gap-${i}`}>
+                    {n === null
+                      ? <PaginationEllipsis />
+                      : <PaginationLink asChild isActive={n === current}><button type="button" aria-label={L.page(n)} onClick={() => goTo(n)}>{n}</button></PaginationLink>}
+                  </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext asChild aria-label={L.nextPage} aria-disabled={current === pages || undefined} onClick={() => goTo(current + 1)}><button type="button" /></PaginationNext>
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
+          {chooseButton}
+        </div>
+      )}
 
       <AlertDialog open={!!asking} onOpenChange={(o) => { if (!o) setAsking(null); }}>
         <AlertDialogContent

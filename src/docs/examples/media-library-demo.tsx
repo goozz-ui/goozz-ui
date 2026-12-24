@@ -40,6 +40,7 @@ export default function MediaLibraryDemo() {
     <div className="grid w-full min-w-0 gap-3">
       <MediaLibrary
         items={items}
+        pageSize={12}
         maxSize={5_000_000}
         onFiles={add}
         onReject={(rejected) => setNote(rejected.map((r) => `${r.file.name}: ${r.reason === "size" ? "larger than 5 MB" : "not taken"}.`).join(" "))}

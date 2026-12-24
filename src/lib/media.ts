@@ -45,6 +45,13 @@ export function filterMedia<T extends Entry>(items: readonly T[], { query = "", 
     && (!wanted || [item.name, item.title, item.alt, item.caption].some((text) => text && fold(text).includes(wanted))));
 }
 
+/** The page numbers to show: the first, the last, the current one and `around` it; null stands for those left out. */
+export function pageList(current: number, total: number, around = 1) {
+  const shown = Array.from({ length: total }, (_, i) => i + 1).filter((n) => n === 1 || n === total || Math.abs(n - current) <= around);
+  // a gap of one page shows that page: it takes no more room than the dots
+  return shown.flatMap((n, i): (number | null)[] => (i && n - shown[i - 1] > 2 ? [null, n] : i && n - shown[i - 1] === 2 ? [n - 1, n] : [n]));
+}
+
 /**
  * The absolute URL when it is safe to link to or play: http(s), blob, data: of a picture, video or sound, or a relative one.
  * Anything else (`javascript:` above all) gives undefined. The URL is read as the browser reads it, tabs and leading spaces included.

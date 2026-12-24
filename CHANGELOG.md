@@ -12,7 +12,7 @@ Parts for chat, three more controls, and a Game Kit that looks finished in Paper
 - Carousel: swipe, drag, arrow keys, buttons and dots.
 - Input OTP: a code in separate cells. Paste the whole code into any of them.
 - Radial Menu: up to eight actions on a ring around the button that opens them.
-- Media Library: every file of an app, with search, filters, details, delete, upload and choose.
+- Media Library: every file of an app, with search, filters, pages, a page for each file, delete, upload and choose.
 - Photo Gallery: pictures in a grid with a big view. Pass `onFiles` and it takes new ones, with progress, errors and remove.
 
 ### Changed

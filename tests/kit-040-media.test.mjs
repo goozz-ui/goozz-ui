@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filterMedia, mediaKind, mediaMonths, safeMediaUrl, sortMedia } from "../src/lib/media.ts";
+import { filterMedia, mediaKind, mediaMonths, pageList, safeMediaUrl, sortMedia } from "../src/lib/media.ts";
 
 const item = (name, more) => ({ name, type: "image/png", ...more });
 
@@ -32,4 +32,12 @@ test("only safe URLs are linked to or played", () => {
   for (const src of ["javascript:alert(1)", " JavaScript:alert(1)", "java\tscript:alert(1)", "\u0001javascript:alert(1)", "vbscript:x", "data:text/html,<script>", "data:application/pdf,x", "file:///etc/passwd", "", "  "]) {
     assert.equal(safeMediaUrl(src, base), undefined, src);
   }
+});
+
+test("the pages shown keep the first, the last and the current one, with dots for the rest", () => {
+  assert.deepEqual(pageList(1, 3), [1, 2, 3]);
+  assert.deepEqual(pageList(1, 10), [1, 2, null, 10]);
+  assert.deepEqual(pageList(5, 10), [1, null, 4, 5, 6, null, 10]);
+  assert.deepEqual(pageList(4, 10), [1, 2, 3, 4, 5, null, 10]);
+  assert.deepEqual(pageList(5, 10, 0), [1, null, 5, null, 10]);
 });

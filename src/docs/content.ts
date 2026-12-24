@@ -299,10 +299,10 @@ import { Input } from "@/components/ui/input"
     notes: ["The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.", "This is the preview grid of an uploader. For the place that keeps every file of an app, use [Media Library](/docs/components/media-library).", "This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery)."],
   },
   {
-    slug: "media-library", title: "Media Library", file: "media-library", extraFiles: ["alert-dialog", "button", "checkbox", "copy-button", "file-upload", "input", "input-group", "label", "progress", "select", "sheet", "table", "textarea", "toggle-group", "lib/media", "lib/fold", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
+    slug: "media-library", title: "Media Library", file: "media-library", extraFiles: ["alert-dialog", "breadcrumb", "button", "checkbox", "copy-button", "file-upload", "glyphs", "input", "input-group", "label", "pagination", "progress", "select", "table", "textarea", "toggle-group", "lib/controllable", "lib/media", "lib/fold", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
     description: "Every file an app has: search and filter them, read and describe them, delete, upload and choose.",
     examples: [
-      { id: "media-library-demo", title: "Library", description: "Press a file for its details; tick several to delete them (Shift ticks a range). Upload is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
+      { id: "media-library-demo", title: "Library", description: "Press a file to open its page; tick several to delete them (Shift ticks a range). Upload is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
       { id: "media-library-choose", title: "Choose files", description: "With onSelect, in a Dialog: the library picks files for something else." },
     ],
     usage: `import { MediaLibrary } from "@/components/ui/media-library"\n\n<MediaLibrary\n  items={files}              // { id, name, type, src, thumb?, size?, width?, height?, uploadedAt?, alt?, title?, caption?, progress?, error? }\n  onFiles={upload}           // leave a callback out and its controls are not shown\n  onEdit={(id, edit) => save(id, edit)}\n  onDelete={(ids) => remove(ids)}\n  onSelect={(chosen) => insert(chosen)}\n  maxSize={5_000_000}\n/>`,
@@ -313,13 +313,15 @@ import { Input } from "@/components/ui/input"
       { name: "onDelete", type: "(ids: string[]) => void", description: "Shows Delete, for one file or the ticked ones. Called after a confirmation." },
       { name: "onSelect / chooseMultiple", type: "(items: MediaItem[]) => void / boolean", description: "Shows Choose: the ticked files, or the open one. One file unless chooseMultiple." },
       { name: "defaultView", type: '"grid" | "list"', description: "Default grid." },
+      { name: "pageSize", type: "number", description: "Files on one page. Default 24." },
+      { name: "openId / defaultOpenId / onOpenIdChange", type: "string | null", description: "The file open on its own page: give each file an address. An id that is not in items shows the files." },
       { name: "locale / labels", type: "string / Partial<MediaLibraryLabels>", description: "Dates and sizes, and every built-in string." },
     ],
     notes: [
       "This is where an app keeps every uploaded file. To show the pictures of one upload or one post in a grid, use [Photo Gallery](/docs/components/photo-gallery).",
       "The kit never sends, stores or deletes files. You keep items and do the network. You revoke object URLs.",
       "A link or a player is only made for http(s), blob, data: pictures, video and sound, and relative URLs. Check uploaded files again on your server.",
-      "The details stand beside the files when the library is 720 px wide or more, and open in a Sheet from the bottom below that.",
+      "A file opens on its own page inside the library, with breadcrumbs back. Page, search, filters and ticked files are kept. The page has two columns when the library is 600 px wide or more.",
     ],
   },
   {
