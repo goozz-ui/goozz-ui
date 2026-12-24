@@ -49,7 +49,7 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
     ".gz-buffs__buff", ".gz-gamemenu__row", ".gz-radio-card", ".gz-cal__item", ".gz-character__attr", ".gz-purchase__item", ".gz-purchase__need", ".gz-purchase__total", ".gz-ranks__step",
     ".gz-ranks__row", ".gz-map__chip", ".gz-map__fab", ".gz-map__results", ".gz-map__panel-close", ".gz-map__zoom", ".gz-minimap__zoom", ".gz-craft__job", ".gz-dialogue__next",
     ".gz-dialogue__portrait", ".gz-orders__portrait", ".gz-orders__refresh", ".gz-quests__back", ".gz-calendar__nav", ".gz-inventory__sort", ".gz-clock__tag", ".gz-dt__facet",
-    ".gz-dt__select-bar", ".gz-character__portrait", ".gz-ach__detail", ".gz-chart__tooltip", ".gz-skill__face", ".gz-skill__points", ".gz-skill__zoom", ".gz-skill__legend li", ".gz-team", ".gz-pass__tile", ".gz-player__face", ".gz-plate__face", ".gz-game-key", ".gz-cal__day", ".gz-craft__recipe-icon", ".gz-craft__title-icon", ".gz-perks__icon", ".gz-currency__add", ".gz-shop__refresh", ".gz-ranks__avatar", ".gz-timer[data-variant=\"chip\"]", ".gz-timer__dial", ".gz-iteminfo__icon", ".gz-portrait--framed", ".gz-minimap__view", ".gz-iteminfo__kbd", ".gz-toggle", ".gz-avatar", ".gz-switch__thumb"), TILE],
+    ".gz-dt__select-bar", ".gz-character__portrait", ".gz-ach__detail", ".gz-chart__tooltip", ".gz-skill__face", ".gz-skill__points", ".gz-skill__zoom", ".gz-skill__legend li", ".gz-team", ".gz-photos__thumb", ".gz-pass__tile", ".gz-player__face", ".gz-plate__face", ".gz-game-key", ".gz-cal__day", ".gz-craft__recipe-icon", ".gz-craft__title-icon", ".gz-perks__icon", ".gz-currency__add", ".gz-shop__refresh", ".gz-ranks__avatar", ".gz-timer[data-variant=\"chip\"]", ".gz-timer__dial", ".gz-iteminfo__icon", ".gz-portrait--framed", ".gz-minimap__view", ".gz-iteminfo__kbd", ".gz-toggle", ".gz-avatar", ".gz-switch__thumb"), TILE],
   [sel(".gz-radio", ".gz-checkbox"), { ...TILE, frame: true }],
   [".gz-slot, .gz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
   [".gz-message__bubble", TILE],
@@ -59,7 +59,7 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   [".gz-player__ready:not([data-on])", { ...FIELD, frame: true }],
   [sel(".gz-menu__search", ".gz-map__search", ".gz-toggle-group", ".gz-tabs__list", ".gz-ranks__tabs", ".gz-shop__tabs", ".gz-inventory__tabs", ".gz-gamemenu__tabs", ".gz-craft__tabs",
     ".gz-progress", ".gz-statbar__track", ".gz-timer__bar", ".gz-team__seat", ".gz-game-choice__art", ".gz-ach__meter", ".gz-qtrack", ".gz-tcard__head",
-    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar", ".gz-empty-state", ".gz-inspector", ".gz-bar-chart__track"), FIELD],
+    ".gz-tcard__body", ".gz-tcard__art", ".gz-tcard__type", ".gz-iteminfo__stats", ".gz-slot__meter", ".gz-chart__plot", ".gz-currency__cap", ".gz-gauge__bar", ".gz-quests__row-bar", ".gz-empty-state", ".gz-inspector", ".gz-bar-chart__track", "span.gz-photos__status"), FIELD],
   [sel(".gz-skeleton", ".gz-ranks__skeleton"), SKEL],
   [".gz-radial__item", TILE],
   // ---- colour

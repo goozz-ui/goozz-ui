@@ -177,6 +177,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/photo-gallery",
+      "title": "Photo Gallery",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/number-field",
       "title": "Number Field",
       "group": "Components"

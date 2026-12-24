@@ -332,6 +332,34 @@
       ]
     },
     {
+      "name": "photo-gallery",
+      "type": "registry:ui",
+      "title": "Photo Gallery",
+      "description": "Pictures in a grid with a big view, and an uploader when you want one.",
+      "dependencies": [
+        "@goozz-ui/icons",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/carousel",
+        "goozz-ui/goozz-ui/dialog",
+        "goozz-ui/goozz-ui/file-upload",
+        "goozz-ui/goozz-ui/glyphs",
+        "goozz-ui/goozz-ui/progress",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/file-accept"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/photo-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",

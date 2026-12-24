@@ -84,6 +84,7 @@ export * from "./components/ui/item-info";
 export * from "./components/ui/label";
 export * from "./components/ui/number-field";
 export * from "./components/ui/pagination";
+export * from "./components/ui/photo-gallery";
 export * from "./components/ui/popover";
 export * from "./components/ui/progress";
 export * from "./components/ui/radio-group";

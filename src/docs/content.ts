@@ -262,7 +262,10 @@ import { Input } from "@/components/ui/input"
   {
     slug: "file-upload", title: "File Upload", file: "file-upload", extraFiles: ["input", "button", "progress", "lib/file-accept", "lib/use-locale"], dependencies: ["@goozz-ui/icons"],
     description: "Drop files or press to choose them, with a row for each: its size, its progress, its check or what went wrong.",
-    examples: [{ id: "file-upload-demo", description: "Nothing leaves your computer in this example." }],
+    examples: [
+      { id: "file-upload-demo", title: "Many files", description: "Nothing leaves your computer in this example." },
+      { id: "file-upload-single", title: "One file", description: "Choosing again replaces it." },
+    ],
     usage: `import { FileUpload, FileUploadList, FileUploadItem } from "@/components/ui/file-upload"\n\n<FileUpload multiple accept="image/*" maxSize={5_000_000} onFiles={send} onReject={explain}>\n  Pictures up to 5 MB\n</FileUpload>\n<FileUploadList>\n  <FileUploadItem name="terrace.jpg" size={1_240_000} progress={40} onRemove={cancel} />\n</FileUploadList>`,
     props: [
       { name: "onFiles", type: "(files: File[]) => void", description: "The files that pass accept, maxSize and multiple. You keep and send them." },
@@ -271,8 +274,29 @@ import { Input } from "@/components/ui/input"
       { name: "label / children", type: "ReactNode", description: "The invitation, and the small print under it." },
       { name: "FileUploadItem · progress", type: "number", description: "0 to 100. A bar until it is 100, then a check." },
       { name: "FileUploadItem · error", type: "ReactNode", description: "Why this file failed. Takes the place of the bar." },
+      { name: "FileUploadItem · preview", type: "string", description: "A picture URL, shown small in place of the file icon. You revoke an object URL when the row goes." },
     ],
-    notes: ["accept is read from the name and the type the browser reports. Check the content of a file again on your server."],
+    notes: ["One file or many: without multiple it hands over one file, and you replace the one you had.", "The kit never sends files. You keep them and do the upload.", "For a grid of pictures with the same rules, use [Photo Gallery](/docs/components/photo-gallery).", "accept is read from the name and the type the browser reports. Check the content of a file again on your server."],
+  },
+  {
+    slug: "photo-gallery", title: "Photo Gallery", file: "photo-gallery", extraFiles: ["button", "carousel", "dialog", "file-upload", "glyphs", "progress", "lib/controllable", "lib/file-accept"], dependencies: ["@goozz-ui/icons", "radix-ui"],
+    description: "A grid of pictures that open in a big view, with an uploader when you want one.",
+    examples: [
+      { id: "photo-gallery-demo", title: "Gallery", description: "Press a picture. Arrow keys, the two buttons or a swipe go through them; Escape closes." },
+      { id: "photo-gallery-upload", title: "With an uploader", description: "Progress is simulated and nothing leaves your computer. A file with \"fail\" in its name fails." },
+    ],
+    usage: `import { PhotoGallery } from "@/components/ui/photo-gallery"\n\n<PhotoGallery\n  photos={photos}            // { id?, src, alt, thumb?, caption?, progress?, error? }\n  onFiles={upload}           // leave out for a plain gallery\n  onReject={explain}\n  onRemove={(photo) => remove(photo.id)}\n  maxSize={5_000_000}\n/>`,
+    props: [
+      { name: "photos", type: "Photo[]", description: "{ id?, src, alt, thumb?, caption?, progress?, error? }. thumb is the grid picture; default src." },
+      { name: "openIndex / defaultOpenIndex / onOpenIndexChange", type: "number | null", description: "The photo in the big view, as an index into photos." },
+      { name: "size", type: "number", description: "Minimum thumbnail width in px. Default 132." },
+      { name: "onFiles", type: "(files: File[]) => void", description: "Turns the uploader on: an add tile and dropping anywhere on the gallery." },
+      { name: "accept / multiple / maxSize / disabled / onReject", type: "as File Upload", description: "Same meaning. accept is image/* and multiple is true by default." },
+      { name: "progress / error", type: "number / ReactNode", description: "On a photo. Under 100 the tile shows a bar; an error is shown and read out. Neither opens." },
+      { name: "onRemove", type: "(photo, index) => void", description: "Puts a remove button on each tile." },
+      { name: "labels", type: "Partial<PhotoGalleryLabels>", description: "gallery, add, photo, count, remove, previous, next and close." },
+    ],
+    notes: ["The kit never sends files. You keep photos, do the upload and set progress and error. You revoke object URLs.", "This is for pictures. For a collection book of found and locked entries, use [Gallery](/docs/components/gallery)."],
   },
   {
     slug: "number-field", title: "Number Field", file: "number-field", extraFiles: ["button", "input", "lib/controllable", "lib/number-step"], dependencies: ["@goozz-ui/icons"],
@@ -990,6 +1014,7 @@ const columns: DataTableColumnDef<Plot>[] = [
   {
     slug: "gallery", title: "Gallery", file: "gallery", extraFiles: ["game-core", "dialog", "button", "lib/controllable"], dependencies: ["radix-ui"],
     description: "A collection book for anything: items, characters, fish, recipes. Locked entries are silhouettes, a progress bar counts what is found, and opening an entry shows a big view with previous and next.",
+    notes: ["This is a game collection book. For a grid of pictures, with an uploader, use [Photo Gallery](/docs/components/photo-gallery)."],
     examples: [
       { id: "gallery-demo", description: "Group tabs, search over found entries and a found/total bar. Arrow keys move between cards; in the big view, Prev and Next skip locked entries." },
       { id: "gallery-characters", title: "Characters", description: "Generic over your data: `renderDetail` shows a `CharacterInfo` for each villager." },
@@ -1171,7 +1196,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
-  ["Data display", ["table", "data-table", "badge", "avatar", "carousel"]],
+  ["Data display", ["table", "data-table", "badge", "avatar", "carousel", "photo-gallery"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
   ["Chat", ["message", "composer", "trace"]],
@@ -1232,7 +1257,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

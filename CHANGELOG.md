@@ -12,9 +12,11 @@ Parts for chat, three more controls, and a Game Kit that looks finished in Paper
 - Carousel: swipe, drag, arrow keys, buttons and dots.
 - Input OTP: a code in separate cells. Paste the whole code into any of them.
 - Radial Menu: up to eight actions on a ring around the button that opens them.
+- Photo Gallery: pictures in a grid with a big view. Pass `onFiles` and it takes new ones, with progress, errors and remove.
 
 ### Changed
 
+- File Upload: a row can show a small preview of its picture, with the new `preview` prop.
 - Liquid Glass: Gauge, Skill Tree, teams and the season pass are glass. They kept the plastic look before.
 - Paper: teams, the season pass and the Skill Tree legend are drawn in pencil.
 - Skill Tree on a phone: the zoom keys have their own row above the tree and no longer cover a skill.

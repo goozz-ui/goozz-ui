@@ -187,6 +187,8 @@
     .gz-input.gz-dropzone { border: 1px dashed var(--gz-business-edge); border-radius: 10px; }
     .gz-input.gz-dropzone[data-over] { border: 1px solid var(--gz-text); background: var(--gz-business-selected); }
     .gz-dropzone > svg { width: 24px; height: 24px; }
+    .gz-photos__thumb { border: 1px solid var(--gz-business-edge); box-shadow: none; }
+    @media (hover: hover) { button.gz-photos__thumb:hover { translate: none; } }
     .gz-files { gap: 0; }
     .gz-files__item { min-height: 52px; padding-block: 6px; }
     .gz-files__item + .gz-files__item { border-top: 1px solid var(--gz-business-line); }

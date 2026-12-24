@@ -126,6 +126,9 @@
       rotate: 0deg;
     }
 
+    /* ---- Photo tiles: the frame is drawn around the picture, not over it ---- */
+    .gz-photos__thumb { overflow: visible; padding: 6px; }
+
     /* ---- Carousel dots are too small to draw: a plain pencil ring ---- */
     .gz-carousel__dot::before { border-width: 1.5px; }
 

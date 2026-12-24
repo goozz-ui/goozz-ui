@@ -257,6 +257,7 @@
       box-shadow: var(--gz-glass-rim), inset 0 2px 6px rgb(0 0 0 / 0.08);
     }
     .gz-slot[data-selected] { border-color: var(--gz-reward); box-shadow: var(--gz-glass-rim), 0 0 0 3px color-mix(in srgb, var(--gz-reward) 55%, transparent), var(--gz-glass-float); }
+    .gz-photos__thumb { border: var(--gz-border-thin) solid color-mix(in srgb, var(--gz-outline) 30%, transparent); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }
     .gz-gallery__card:where(:not([data-locked])) {
       border-color: color-mix(in srgb, var(--rarity, rgb(255 255 255)) 50%, transparent);
       background: var(--gz-glass-sheen), color-mix(in srgb, var(--rarity, var(--gz-surface)) 12%, color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent));
