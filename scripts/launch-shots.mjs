@@ -180,7 +180,7 @@ async function shoot(scene, q, out, { w, h } = {}, actions = [], crop = null, ds
   await p.waitForSelector("body[data-ready]", { timeout: 60_000 });
   for (const a of actions) await act(p, a);
   // The docs' "Emulated Quest 3 session" bar floats over the view, toasts pop over the games, and the frame rate is swiftshader's: not part of the shot.
-  await p.addStyleTag({ content: "[data-slot=xr-emulated-bar],[data-sonner-toaster],.us-fps{display:none!important}" });
+  await p.addStyleTag({ content: "[data-slot=xr-emulated-bar],[data-sonner-toaster],[data-slot=frame-rate]{display:none!important}" });
   // The scene's target (the 3D stage), inside its 3px border; else the whole #shot.
   const clip = await p.evaluate((c) => {
     const t = document.body.dataset.target;

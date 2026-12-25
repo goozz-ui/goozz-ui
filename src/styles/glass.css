@@ -67,6 +67,8 @@
       --face-glass: color-mix(in srgb, var(--face) var(--gz-glass-tint-soft), transparent);
       color: var(--fg);
     }
+    /* over a photo or a 3D picture there is no light page behind the glass, so the tint carries the text */
+    [data-on-picture] :is(.gz-button--reward, .gz-button--secondary) { --face-glass: color-mix(in srgb, var(--face) 86%, transparent); }
     /* liquid feel: hover brightens, press swells like a drop instead of sinking */
     /* box-shadow is restated: the plastic hover draws a wall and an outline under the face, which glass has none of */
     .gz-button[data-force="hover"] { translate: 0 0; filter: brightness(var(--gz-glass-hover-brightness)) saturate(var(--gz-glass-hover-saturate)); box-shadow: var(--gz-glass-rim), var(--gz-glass-float); }

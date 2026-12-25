@@ -3,7 +3,7 @@
 /** Vertex helpers: wind and the instance frame (`ia` = place + scale, `ib` = cos, sin, seed, fade). */
 export const VERT = /* glsl */ `
 precision highp float;
-uniform float uTime; uniform vec4 uWind; uniform vec4 uPush,uWake; uniform float uClipY;
+uniform float uTime; uniform vec4 uWind; uniform vec4 uPush,uWake,uLegL,uLegR; uniform float uClipY;
 varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vC; varying vec4 vI;
 vec3 spin(vec3 p, vec4 b){ return vec3(p.x*b.x+p.z*b.y, p.y, -p.x*b.y+p.z*b.x); }
 vec3 sway(vec3 w, vec3 root, float flex, float phase, float stiff){
@@ -13,12 +13,11 @@ vec3 sway(vec3 w, vec3 root, float flex, float phase, float stiff){
   float a=t*2.1+phase*6.283+root.x*.7, f=flex*g;
   return w+vec3(lean.x,0.,lean.y)+vec3(sin(a),sin(a*1.31+1.)*.7,cos(a*.87))*f*.07;
 }
-/* a body among leaves (uPush) and where it was a moment ago (uWake): what can bend moves out to the skin, the rest stays; flex 0 = wood, 1 = tip */
+/* legs among leaves: each leg runs from its foot to the hips, uWake is where the body was a moment ago. A stem turns about its root: what goes aside comes down, and nothing piles up at a rim. flex 0 = wood, 1 = tip */
 vec3 part(vec3 w, vec3 root, float flex){
-  if(flex<.02||distance(root.xz,uPush.xz)>4.) return w;
-  for(int i=0;i<2;i++){ vec4 b=i==0?uPush:uWake; float y=w.y-b.y; vec2 e=w.xz-b.xz; float l=length(e); if(l>=b.w||y<-.5||y>2.) continue;
-    vec2 r=root.xz-b.xz, d=normalize(e+r*(.45/max(length(r),.2))+1e-4); float k=(b.w-l)*smoothstep(.0,.3,flex)*smoothstep(2.,1.55,y); w.xz+=d*k; w.y-=k*.55*min(w.y-root.y,.6); }
-  return w;
+  float y=w.y-uPush.y; if(flex<.02||y<-.5||y>2.||distance(root.xz,uPush.xz)>3.) return w;
+  vec2 o=vec2(0.); for(int i=0;i<3;i++){ vec4 b=i==0?uLegL:i==1?uLegR:uWake; float up=i<2?clamp((w.y-b.y)/.95,0.,1.):0.; vec2 at=mix(b.xz,uPush.xz,up), e=w.xz-at; float s=.24+.16*up, q=dot(e,e)/(s*s); if(q<6.) o+=normalize(e+(root.xz-at)*.3+1e-4)*exp(-q)*b.w*(1.+.3*up)*smoothstep(-.14,.02,w.y-b.y); }
+  float h=max(w.y-root.y,0.), m=length(o)*smoothstep(0.,.3,flex); if(m<1e-4) return w; m=min(m,h*.92); w.xz+=normalize(o)*m; w.y-=h-sqrt(h*h-m*m); return w;
 }`;
 
 export const FRAG = /* glsl */ `

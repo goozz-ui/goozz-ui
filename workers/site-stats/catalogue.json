@@ -527,6 +527,16 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/game-hud",
+      "title": "Game HUD",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/key-hint",
+      "title": "Key Hint",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/plot-grid",
       "title": "Plot Grid",
       "group": "Components"

@@ -29,11 +29,11 @@ test("countdown locks cars, drift release spends charge and boost expires", () =
   advance(g, 180);
   assert.equal(g.me.s, 0);
   advance(g, 200);
-  g.keys.add("d");
-  g.keys.add("shift");
+  g.controls.press("right");
+  g.controls.press("drift");
   advance(g, 48);
   assert.equal(g.tier, 1);
-  g.keys.clear();
+  g.controls.clear();
   advance(g, 1);
   assert.ok(g.me.boost > 0);
   assert.equal(g.tier, 0);
@@ -89,9 +89,9 @@ test("the three modes finish, freeze the result and reward active driving", () =
       assert.ok(g.place > 1);
       const pilot = race();
       for (let i = 0; i < 9000 && !pilot.done; i++) {
-        pilot.keys.clear();
+        pilot.controls.clear();
         if (Math.abs(pilot.me.x) > 0.7)
-          pilot.keys.add(pilot.me.x > 0 ? "a" : "d");
+          pilot.controls.press(pilot.me.x > 0 ? "left" : "right");
         pilot.use();
         pilot.step(1 / 90);
       }

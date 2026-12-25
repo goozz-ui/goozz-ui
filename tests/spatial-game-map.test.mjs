@@ -84,7 +84,7 @@ test("the board is the sheet its rule draws, in its own colours whatever the pal
     "background: var(--gz-map-paper)",
     "box-shadow: 0 5px 0 var(--gz-map-ink), 0 12px 18px -8px var(--gz-contact)",
     "font-family: var(--gz-font-family)",
-    "min-height: 260px",
+    "min-height: 160px",
   );
   for (const name of ["paper", "halo", "ink", "route", "fog"]) {
     assert.equal(plastic.declaration(".gz-map", `--gz-map-${name}`), MAP_LOOK[name], `--gz-map-${name} is kept as its rule writes it`);
@@ -558,6 +558,13 @@ test("the pins gather, their labels take a free side, and the chosen one always 
   );
   assert.deepEqual(gathered.clusters.map((c) => c.members.map((m) => m.id)), [["near", "also"]]);
   assert.deepEqual([gathered.clusters[0].x, gathered.clusters[0].y], [113, 107.5], "a bubble stands at the average of its pins");
+  // A name that would pass the right edge of the map stands on the left of its pin, the chosen one too.
+  const edge = [
+    { id: "chosen", x: 380, y: 100, label: "Lake camp" },
+    { id: "goal", x: 380, y: 200, label: "Waterfall" },
+  ];
+  assert.deepEqual([...mapMarkerLayout(edge, 1, measure, "chosen", 34, [], 400).labels.values()], ["left", "left"]);
+  assert.ok(map.includes("const cut = right[2] > mapWidth * zoom && left[0] >= 0;"), "the 2D component keeps the same edge");
   assert.match(gathered.clusters[0].id, /^cluster-near-also$/, "a bubble is named by its pins, as the 2D one is");
   // Without gathering every pin stands alone, and an alert one sorts ahead of a plain neighbour.
   const loose = mapMarkerLayout(

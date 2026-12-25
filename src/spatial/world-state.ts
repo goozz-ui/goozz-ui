@@ -48,6 +48,19 @@ export function worldView(
     target[2] + radius * Math.cos(angle),
   ];
 }
+/** Behind something that faces +Z when `heading` is 0 (a three.js model), `height` above it. */
+export function followView(at: WorldPoint, heading: number, distance: number, height: number): WorldPoint {
+  return [at[0] - Math.sin(heading) * distance, at[1] + height, at[2] - Math.cos(heading) * distance];
+}
+/**
+ * Where the play space goes for the viewer's own feet to land on a point of the floor: they may stand away from
+ * the middle of their room (`offset`). The landing stays within `radius` of the middle of the scene.
+ */
+export function landingPoint(point: WorldPoint, radius: number, offset: readonly [x: number, z: number] = [0, 0]): WorldPoint {
+  const far = Math.hypot(point[0], point[2]);
+  const k = far > radius ? radius / far : 1;
+  return [point[0] * k - offset[0], 0, point[2] * k - offset[1]];
+}
 export function worldParticle(
   index: number,
   time: number,

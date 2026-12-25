@@ -7,6 +7,7 @@ import { useSpatialTime } from "./clock";
 import { useGoozzSpatialColors } from "./theme";
 import { SpatialOrbitControls } from "./xr";
 import {
+  followView,
   worldBudget,
   worldMaterials,
   worldParticle,
@@ -61,76 +62,145 @@ export function SpatialPerformance() {
   return null;
 }
 const aim: WorldPoint = [0, 0.52, 0];
+/** A fixed point, or a ref to an object that moves: the camera and the light go with it. */
+export type WorldTarget = WorldPoint | React.RefObject<THREE.Object3D | null>;
+const scratch = new THREE.Vector3();
+function targetPoint(target: WorldTarget): WorldPoint {
+  if (Array.isArray(target)) return target;
+  return target.current ? target.current.getWorldPosition(scratch).toArray() : aim;
+}
 export function SpatialCamera({
   preset = "orbit",
   target = aim,
   t,
   transition = 0.45,
+  distance = 4,
+  height = 1.8,
+  damping = 6,
 }: {
   preset?: WorldCamera;
-  target?: WorldPoint;
+  /** With `preset="follow"`, a ref to an object keeps the camera behind it as it moves and turns. */
+  target?: WorldTarget;
   t?: number;
   transition?: number;
+  /** Behind a followed object, in metres. */
+  distance?: number;
+  /** Above a followed object, in metres. The camera looks at a point half as high. */
+  height?: number;
+  /** How fast the camera catches up with a followed object: higher is tighter. */
+  damping?: number;
 }) {
   const { comfort } = React.useContext(WorldContext);
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   const motion = preset === "slow-orbit" || preset === "cinematic";
   const time = useSpatialTime(t, { active: motion && !comfort });
-  const pos = worldView(preset, comfort ? 0 : time, aspect, target);
+  const view = (at: WorldPoint) => worldView(preset, comfort ? 0 : time, aspect, at);
   const previous = React.useRef<WorldCamera>(preset);
   const moving = React.useRef(false);
+  // The point a following camera looks at, and the heading it keeps under comfort: null until the first frame.
+  const look = React.useRef<THREE.Vector3 | null>(null);
+  const heading = React.useRef(0);
   useFrame(({ gl, camera }, dt) => {
     if (gl.xr.isPresenting || preset === "orbit") {
       previous.current = preset;
+      look.current = null;
       return;
     }
     if (previous.current !== preset) {
       previous.current = preset;
       moving.current = true;
     }
-    const dest = new THREE.Vector3(...pos);
+    const at = targetPoint(target);
+    if (preset === "follow" && !Array.isArray(target)) {
+      if (!target.current) return;
+      const first = !look.current;
+      const seen = (look.current ??= new THREE.Vector3());
+      // Comfort holds the heading, so the world never swings round the viewer.
+      if (first || !comfort) {
+        const face = target.current.getWorldDirection(scratch);
+        heading.current = Math.atan2(face.x, face.z);
+      }
+      const k = first || t !== undefined ? 1 : 1 - Math.exp(-damping * dt);
+      camera.position.lerp(scratch.set(...followView(at, heading.current, distance, height)), k);
+      camera.lookAt(seen.lerp(scratch.set(at[0], at[1] + height / 2, at[2]), k));
+      return;
+    }
+    look.current = null;
+    const dest = new THREE.Vector3(...view(at));
     if (moving.current && t === undefined && !comfort && transition > 0) {
       camera.position.lerp(dest, 1 - Math.exp((-6 * dt) / transition));
       if (camera.position.distanceToSquared(dest) < 0.0001)
         moving.current = false;
     } else camera.position.copy(dest);
-    camera.lookAt(...target);
+    camera.lookAt(...at);
   });
+  const still = Array.isArray(target) ? target : aim;
   return preset === "orbit" ? (
     <SpatialOrbitControls
-      cameraPosition={pos}
-      target={target}
+      cameraPosition={view(still)}
+      target={still}
       maxDistance={20}
     />
   ) : null;
 }
+/** Metres round the target that the shadows cover, and the fog starts and ends at. */
+const REACH = 2.4;
+const FOG: [near: number, far: number] = [10, 24];
 export function SpatialLighting({
   preset = "morning",
+  reach = REACH,
+  target,
 }: {
   preset?: WorldMood;
+  /** Metres round the target that cast and take shadows. A wider reach spreads the same shadow map thinner. */
+  reach?: number;
+  /** What the shadows stay round: the middle of the scene when omitted. */
+  target?: WorldTarget;
 }) {
   const c = useGoozzSpatialColors();
   const { shadow } = useBudget();
   const night = preset === "moonlight",
     warm = preset === "golden-hour";
+  const sun = React.useRef<THREE.DirectionalLight>(null);
+  const far = reach / REACH;
+  const [x, y, z] = [(warm ? -4 : 3) * far, (warm ? 3 : 6) * far, 3 * far];
+  const turn = React.useMemo(
+    () => new THREE.Quaternion().setFromRotationMatrix(
+      new THREE.Matrix4().lookAt(new THREE.Vector3(x, y, z), new THREE.Vector3(), THREE.Object3D.DEFAULT_UP),
+    ),
+    [x, y, z],
+  );
+  const back = React.useMemo(() => turn.clone().invert(), [turn]);
+  useFrame(() => {
+    const light = sun.current;
+    if (!light || !target) return;
+    // Moves by whole texels of the shadow map, so the edges of the shadows hold still while the light travels.
+    const texel = (reach * 2) / shadow;
+    const at = scratch.set(...targetPoint(target)).applyQuaternion(back);
+    at.set(Math.round(at.x / texel) * texel, Math.round(at.y / texel) * texel, at.z).applyQuaternion(turn);
+    light.target.position.copy(at);
+    light.target.updateMatrixWorld();
+    light.position.set(at.x + x, at.y + y, at.z + z);
+  });
   return (
     <>
       <hemisphereLight
         args={[night ? c.info : c.surfaceTop, c.surfaceWall, night ? 1 : 1.6]}
       />
       <directionalLight
-        key={shadow}
+        ref={sun}
+        key={`${shadow}-${reach}`}
         color={night ? c.tintInfo : warm ? c.reward : c.surfaceTop}
-        position={[warm ? -4 : 3, warm ? 3 : 6, 3]}
+        position={[x, y, z]}
         intensity={night ? 1.4 : 2.5}
         castShadow
         shadow-mapSize-width={shadow}
         shadow-mapSize-height={shadow}
-        shadow-normalBias={0.018}
-        shadow-camera-left={-2.4}
-        shadow-camera-right={2.4}
-        shadow-camera-top={2.4}
-        shadow-camera-bottom={-2.4}
+        shadow-normalBias={0.018 * far}
+        shadow-camera-left={-reach}
+        shadow-camera-right={reach}
+        shadow-camera-top={reach}
+        shadow-camera-bottom={-reach}
       />
       <directionalLight
         intensity={night ? 0.72 : 1.05}
@@ -143,9 +213,15 @@ export function SpatialLighting({
 export function SpatialEnvironment({
   mood = "morning",
   fog = true,
+  reach = REACH,
+  target,
 }: {
   mood?: WorldMood;
-  fog?: boolean;
+  /** On by default; [near, far] sets where it starts and where it hides everything, in metres from the camera. */
+  fog?: boolean | [near: number, far: number];
+  /** Metres round the target that take shadows; the default fog moves out with it. */
+  reach?: number;
+  target?: WorldTarget;
 }) {
   const c = useGoozzSpatialColors();
   const sky =
@@ -156,17 +232,18 @@ export function SpatialEnvironment({
         : c.pageSky;
   const { scene, gl } = useThree();
   const ar = gl.xr.getSession()?.environmentBlendMode === "alpha-blend";
+  const [near, end] = Array.isArray(fog) ? fog : FOG.map((m) => (m * reach) / REACH);
   React.useLayoutEffect(() => {
     const before = scene.background,
       haze = scene.fog;
     scene.background = ar ? null : new THREE.Color(sky);
-    scene.fog = ar || !fog ? null : new THREE.Fog(sky, 10, 24);
+    scene.fog = ar || !fog ? null : new THREE.Fog(sky, near, end);
     return () => {
       scene.background = before;
       scene.fog = haze;
     };
-  }, [scene, sky, ar, fog]);
-  return <SpatialLighting preset={mood} />;
+  }, [scene, sky, ar, !fog, near, end]);
+  return <SpatialLighting preset={mood} reach={reach} target={target} />;
 }
 export function SpatialWeather({
   type = "leaves",

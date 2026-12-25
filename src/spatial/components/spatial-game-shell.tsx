@@ -61,7 +61,7 @@ export type SpatialGameShellOverlay = {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnEscape?: boolean;
   /** Default true: a press outside closes the overlay, as the 2D backdrop does. */
   closeOnBackdrop?: boolean;

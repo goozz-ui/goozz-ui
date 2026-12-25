@@ -66,5 +66,7 @@ The forest game's files in `public/play/understory/` are built from these source
 - Raven (`raven.glb`): made for this game.
 - Player (`ranger.glb`): body, head, clothes (reshaped and recoloured) and the idle, walk and run motion from Microsoft Rocketbox
   (https://github.com/microsoft/Microsoft-Rocketbox), MIT License, Copyright (c) 2020 Microsoft; the full text is in
-  `public/play/understory/LICENSE-Microsoft-Rocketbox.md`. Crouch, jump, fall and land motion from the Universal Animation Library by
-  Quaternius, CC0 1.0. Climb and pull-up are made for this game.
+  `public/play/understory/LICENSE-Microsoft-Rocketbox.md`. Crouch and fall motion from the Universal Animation Library by
+  Quaternius, CC0 1.0. Jump and landing motion: the data used in this project was obtained from mocap.cs.cmu.edu. The database was
+  created with funding from NSF EIA-0196217. It is free for use in research and commercial projects worldwide; BVH conversion by
+  B. Hahne. Climb and pull-up are made for this game.

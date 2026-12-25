@@ -1,5 +1,31 @@
 # Goozz UI changelog
 
+## 0.42.0 · 2026-12-25
+
+What building Understory, a 3D forest game, asked of the kit.
+
+### New
+
+- Held controls: `useGameControls` for walking, running, jumping and aiming, from keys, mouse, gamepad and touch, with your own action names. Your game loop reads them each frame, and nothing stays pressed when the window loses focus.
+- Key Hint: a key as it is printed, "Shift" for `ShiftLeft` and "Right click" for `Mouse2`.
+- Game HUD: `InteractPrompt` shows the key, the gamepad button or a plain button, by what the player used last. `Cinematic` has film captions with Skip, `ChapterTitle` the name of a place, and `FrameRate` the frames per second.
+- Game Shell: `onPicture` keeps a HUD readable over a photo or a 3D scene. `autoHide` and `watch` let it leave and come back. Overlays have a wide size, `xl`.
+- Virtual Joystick: `floating`, `deadZone` and `runAt`, past which the player runs. Action Button: `onPress` and `onRelease`.
+- 3D: a camera with `preset="follow"` and a ref as its `target` stays behind an object as it moves and turns. `reach` widens the shadows and the fog.
+- VR: with `teleport`, point at any place on the floor to stand there.
+
+### Fixed
+
+- Buttons, inputs and selects are at least 44 px tall on touch screens without a `GoozzProvider` too.
+- Game Shell overlays take the focus when they open, however they were opened, and keep Tab inside.
+- Game Map: a place name near the right edge of the map moves to the left of its pin, in 3D too. A small map may be 160 px tall; the minimum was 260.
+- Virtual Joystick works while another finger is on the screen.
+
+### Changed
+
+- VR: the three fixed landing rings are gone. The ring follows where the controller points.
+- Understory: rock faces are solid, grass stays full around the player, Shift runs through bushes and shallow water, and jumps come from motion capture. Feet stand on slopes and stones, and the body leans into turns and hills.
+
 ## 0.41.0 · 2026-12-25
 
 A new look for the maps, and better drawn fonts.

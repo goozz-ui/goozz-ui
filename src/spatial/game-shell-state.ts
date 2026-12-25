@@ -52,8 +52,8 @@ export const GAME_SHELL = {
   titleLineHeight: 1.25,
   /** .gz-gameshell__panel-desc { font-size: var(--gz-font-size-sm) } */
   descSize: 14,
-  /** .gz-gameshell__overlay--sm / --md / --lg: max-width 360, 480, 660 */
-  overlayWidth: { sm: 360, md: 480, lg: 660 } as const,
+  /** .gz-gameshell__overlay--sm / --md / --lg / --xl: max-width 360, 480, 660, 900 */
+  overlayWidth: { sm: 360, md: 480, lg: 660, xl: 900 } as const,
   /** .gz-gameshell__overlay-wrap { padding: var(--gz-space-4) } */
   overlayWrapPad: 16,
   /** .gz-gameshell__backdrop { backdrop-filter: blur(3px) } */
@@ -104,6 +104,7 @@ export const GAME_SHELL_RULE = {
   overlaySm: "max-width: 360px",
   overlayMd: "max-width: 480px",
   overlayLg: "max-width: 660px",
+  overlayXl: "max-width: 900px",
 } as const;
 
 /** The glass declarations of the shell's panels and overlays (glass.css: .gz-gameshell__panel, .gz-gameshell__overlay). */
@@ -177,7 +178,7 @@ export function panelSide(side: "left" | "right", viewWidth: number, breakpoint:
   return viewWidth < breakpoint ? "bottom" : side;
 }
 
-/** The width of an overlay of a size: 360, 480 or 660 design px. */
-export function overlayWidth(size: "sm" | "md" | "lg" = "md"): number {
+/** The width of an overlay of a size: 360, 480, 660 or 900 design px. */
+export function overlayWidth(size: "sm" | "md" | "lg" | "xl" = "md"): number {
   return GAME_SHELL.overlayWidth[size];
 }

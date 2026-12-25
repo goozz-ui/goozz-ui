@@ -1,3 +1,13 @@
+import { createGameControls } from "../../lib/game-controls";
+
+export const bindings = {
+  left: ["KeyA", "ArrowLeft", "Pad14"],
+  right: ["KeyD", "ArrowRight", "Pad15"],
+  brake: ["KeyS", "ArrowDown", "Pad6"],
+  drift: ["ShiftLeft", "ShiftRight", "Pad7"],
+  item: ["KeyE", "Pad0"],
+  pause: ["KeyP", "Pad9"],
+} as const;
 export const drivers = [
   "Pip",
   "Mochi",
@@ -91,12 +101,12 @@ export function race(
     finish: 0,
   }));
   const me = cars[0],
-    keys = new Set<string>(),
+    controls = createGameControls(bindings),
     laps = mode === 0 ? 3 : 1;
   const g = {
     cars,
     me,
-    keys,
+    controls,
     laps,
     mode,
     time: -3,
@@ -153,8 +163,8 @@ export function race(
       if (c.finish) continue;
       const s = wrap(c.s),
         turn = bend(s + 6);
-      const steer = Number(keys.has("d")) - Number(keys.has("a"));
-      const drift = !i && keys.has("shift") && !!steer && c.v > 12;
+      const steer = controls.move().x;
+      const drift = !i && controls.held("drift") && !!steer && c.v > 12;
       if (!i) {
         g.drift = drift;
         if (drift) {
@@ -203,7 +213,7 @@ export function race(
           ? 49
           : i
             ? 31 + i * 0.78 + 2 * Math.sin(i + g.time)
-            : keys.has("s")
+            : controls.held("brake")
               ? 8
               : drift
                 ? 31

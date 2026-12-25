@@ -61,6 +61,7 @@ test("the board of the shell and its panels and overlays are drawn with the decl
   plastic.declares(".gz-gameshell__overlay--sm", GAME_SHELL_RULE.overlaySm);
   plastic.declares(".gz-gameshell__overlay--md", GAME_SHELL_RULE.overlayMd);
   plastic.declares(".gz-gameshell__overlay--lg", GAME_SHELL_RULE.overlayLg);
+  plastic.declares(".gz-gameshell__overlay--xl", GAME_SHELL_RULE.overlayXl);
 });
 
 test("under Liquid Glass the panels and overlays lose their border and take the glass rim", () => {
@@ -85,10 +86,11 @@ test("the numbers are the rule's own, in design px", () => {
   assert.equal(GAME_SHELL.hudPad, 12);
   assert.equal(GAME_SHELL.hudGap, 8);
   assert.equal(GAME_SHELL.mobileBreakpoint, 768);
-  assert.deepEqual(GAME_SHELL.overlayWidth, { sm: 360, md: 480, lg: 660 });
+  assert.deepEqual(GAME_SHELL.overlayWidth, { sm: 360, md: 480, lg: 660, xl: 900 });
   assert.equal(overlayWidth("sm"), 360);
   assert.equal(overlayWidth(), 480);
   assert.equal(overlayWidth("lg"), 660);
+  assert.equal(overlayWidth("xl"), 900);
 });
 
 test("the numbers the state keeps are the ones the stylesheet writes", () => {

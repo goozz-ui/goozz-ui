@@ -70,6 +70,9 @@ const phone = useGameShellMobile()
     { name: "GameShellHud position", type: '"top" | "bottom" | "top-left" | "top-right" | "bottom-left" | "bottom-right" | "full"', default: '"top"', description: "HUD anchor slot. The wrapper uses pointer-events: none so empty space passes clicks and touch to the stage." },
     { name: "GameShellHud compact", type: "boolean", default: "false", description: "One row that never wraps: small gaps, safe-area padding, the top-left inset kept free; what does not fit scrolls sideways." },
     { name: "GameShellHud docked", type: "boolean", default: "false", description: 'With position "top" or "bottom": the HUD takes its own row above or below the stage instead of floating over it, so it never covers a target.' },
+    { name: "GameShellHud onPicture", type: "boolean", default: "false", description: "Over a photo or a 3D scene: loose words turn white with a soft dark edge, and ghost buttons and the joystick see-through." },
+    { name: "GameShellHud autoHide / watch", type: "number / unknown", default: "", description: "Leaves after `autoHide` milliseconds and comes back whenever `watch` changes (the quest step, the score). Focus inside keeps it on screen." },
+    { name: "GameShellHud quiet", type: "boolean", default: "false", description: "Steps back until pointed at or focused." },
     { name: "GameShellMenu", type: "{ title?, merge?, order?, open?, defaultOpen?, onOpenChange? }", default: "", description: 'The "⋯" pause / overflow menu: a modal dialog in the layer stack, a bottom sheet on phones and a card under the button on wider screens. Escape or the backdrop closes it and focus returns to the button. In a GameShell nested in another that shows a menu, its entries join that menu (under `title`) and no second button is drawn; `merge={false}` keeps it separate.' },
     { name: "GameShellMenuItem", type: "{ icon?, detail?, pressed?, closeOnSelect?, asChild?, variant? }", default: "", description: "A 48 px row of the menu. `pressed` makes it a toggle (aria-pressed; toggles keep the menu open); `asChild` renders a router link as the item; `detail` is the trailing state or count; `variant=\"destructive\"` draws it in the danger colour." },
     { name: "GameShellMenuLabel", type: "div props", default: "", description: "A small heading between groups of menu items." },
@@ -79,7 +82,7 @@ const phone = useGameShellMobile()
     { name: "labels.menu", type: "string", default: '"Game menu"', description: "Accessible name of the ⋯ button and the menu's heading when no title is given." },
     { name: "GameShellPanel / GameShellOverlay open", type: "boolean / boolean / (open) => void", default: "undefined / false", description: "Controlled when `open` is set, like Dialog; otherwise the layer keeps its own state from `defaultOpen`." },
     { name: "GameShellPanel side / backdrop", type: '"left" | "right" / "auto" | "always" | "never"', default: '"right" / "auto"', description: '"auto" docks non-blockingly on desktop so you can still interact with the stage, and adds a tap-to-close backdrop on mobile.' },
-    { name: "GameShellOverlay size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Modal layer that always stacks above open panels; Escape closes only the top layer." },
+    { name: "GameShellOverlay size", type: '"sm" | "md" | "lg" | "xl"', default: '"md"', description: "360, 480, 660 or 900 px wide. A modal layer above any open panel: it takes the focus, keeps Tab inside, and gives the focus back when it closes. Escape closes only the top layer." },
     { name: "useGameShell()", type: "hook", default: "", description: "Returns { layers, topLayerId, isMobile, closeTop, focusStage } for HUD indicators or custom actions." },
   ],
   notes: [

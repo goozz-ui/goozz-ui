@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "keys",
+  "title": "Key names",
+  "description": "The name printed on a key, a mouse button or a gamepad button.",
+  "files": [
+    {
+      "path": "src/lib/keys.ts",
+      "content": "/** Names of keys, mouse buttons and gamepad buttons, by the code a binding uses. */\nconst NAMES: Record<string, string> = {\n  Space: \"Space\", Enter: \"Enter\", Escape: \"Esc\", Backspace: \"⌫\", Tab: \"Tab\", CapsLock: \"Caps\",\n  ArrowUp: \"↑\", ArrowDown: \"↓\", ArrowLeft: \"←\", ArrowRight: \"→\",\n  Minus: \"-\", Equal: \"=\", BracketLeft: \"[\", BracketRight: \"]\", Semicolon: \";\", Quote: \"'\", Comma: \",\", Period: \".\", Slash: \"/\", Backslash: \"\\\\\", Backquote: \"`\",\n  Mouse0: \"Left click\", Mouse1: \"Middle click\", Mouse2: \"Right click\",\n};\nconst PAD = [\"A\", \"B\", \"X\", \"Y\", \"LB\", \"RB\", \"LT\", \"RT\", \"View\", \"Menu\", \"L3\", \"R3\", \"↑\", \"↓\", \"←\", \"→\"];\n\n/** \"KeyW\" → \"W\", \"ShiftLeft\" → \"Shift\", \"Mouse2\" → \"Right click\", \"Pad0\" → \"A\". Anything else is returned as it is. */\nexport function keyLabel(code: string): string {\n  const pad = /^Pad(\\d+)$/.exec(code);\n  if (pad) return PAD[Number(pad[1])] ?? code;\n  return NAMES[code] ?? code.replace(/^(Key|Digit)(?=.)/, \"\").replace(/^Numpad(?=.)/, \"Num \").replace(/^Control(Left|Right)$/, \"Ctrl\").replace(/^(Shift|Alt|Meta)(Left|Right)$/, \"$1\");\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

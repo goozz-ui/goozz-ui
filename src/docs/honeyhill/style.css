@@ -164,7 +164,7 @@
     translate: 0 4px;
     filter: brightness(0.86);
   }
-  .hh-controls .hh-shift {
+  .hh-controls .hh-drift {
     background: #ffa62d;
   }
   .hh-controls .hh-item {
@@ -227,8 +227,8 @@
   .hh-result h2 {
     font-size: clamp(19px, 4.2cqh, 40px);
   }
-  .hh-stage .hh-controls .hh-a,
-  .hh-stage .hh-controls .hh-d {
+  .hh-stage .hh-controls .hh-left,
+  .hh-stage .hh-controls .hh-right {
     font-family: Arial, sans-serif;
   }
 }

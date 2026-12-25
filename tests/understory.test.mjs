@@ -23,8 +23,8 @@ test("three.js and the engine load only once the game is mounted", () => {
 
 test("jumping is told on both kinds of screen, and the frame rate shows", () => {
   const page = read("src/docs/examples/demo-understory.tsx"), game = read("src/docs/understory/game.ts");
-  assert.match(page, /\["Space", "Jump/); assert.match(page, /\["Jump", /); assert.match(page, /game\.jump\(\)/); assert.match(page, /us-fps[^>]*>\{hud\.fps\} FPS/);
-  assert.match(game, /k === " "\) this\.jump\(\)/); assert.match(game, /this\.set\(\{ fps:/);
+  assert.match(page, /BINDINGS\.jump\[0\], "Jump/); assert.match(page, /\["Jump", /); assert.match(page, /game\.jump\(\)/); assert.match(page, /<FrameRate fps=\{hud\.fps\}/);
+  assert.match(game, /this\.set\(\{ fps:/);
 });
 
 test("every goal has what the engine needs to finish it, and every note can be found", async () => {
@@ -49,4 +49,14 @@ test("every goal has what the engine needs to finish it, and every note can be f
 test("the sound rings close without a seam, so wind and water never tick or start over", async () => {
   const { hiss, bubbles } = await import("../src/docs/understory/sound.ts"); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (const a of [hiss(1, rnd), bubbles(1, 300, 400, 3000, rnd)]) { const n = a.length, jump = (i) => Math.abs(a[(i + 1) % n] - a[i]); let max = 0; for (let i = 0; i < n - 1; i++) max = Math.max(max, jump(i)); assert.ok(max > 0 && jump(n - 1) <= max); assert.ok(a.every(Number.isFinite)); }
+});
+
+test("the recorded jumps are in the hiker, as long as the game's clock needs them", () => {
+  const b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString()), long = (n) => { const a = j.animations.find((x) => x.name === n); assert.ok(a, `no clip ${n}`); return Math.max(...a.samplers.map((s) => j.accessors[s.input].max[0])); };
+  const hops = [...read("src/docs/understory/game.ts").matchAll(/clip: "(\w+)", go: ([\d.]+), off: ([\d.]+), down: ([\d.]+), end: ([\d.]+)/g)]; assert.equal(hops.length, 3);
+  for (const [, clip, go, off, down, end] of hops) { assert.ok(+go <= +off && +off < +down && +down < +end, clip); assert.ok(long(clip) >= +end - 0.01, `${clip} ends at ${long(clip)}`); }
+});
+
+test("rock faces are solid, and thin grass keeps its fuller picture near the player", () => {
+  const w = read("src/docs/understory/world.ts"); assert.match(w, /\^\(rock_moss\|rock_face\|boulder/); assert.match(w, /keep: t === "sedge" \|\| t === "grass"/);
 });

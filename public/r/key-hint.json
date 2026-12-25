@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "key-hint",
+  "title": "Key Hint",
+  "description": "A key as it is printed on the keyboard, the mouse or the gamepad.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/keys"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/key-hint.tsx",
+      "content": "import * as React from \"react\";\nimport { keyLabel } from \"@/lib/keys\";\nimport { cn } from \"@/lib/utils\";\n\nexport type KeyHintProps = React.ComponentProps<\"kbd\"> & {\n  /** A `KeyboardEvent.code` (\"KeyE\", \"ShiftLeft\"), \"Mouse0\" to \"Mouse2\", \"Pad0\" to \"Pad15\", or the text to show. */\n  code: string;\n};\n\n/** A key as it is printed on the keyboard, the mouse or the gamepad. */\nexport function KeyHint({ code, className, children, ...props }: KeyHintProps) {\n  return <kbd data-slot=\"key-hint\" className={cn(\"gz-game-key\", className)} {...props}>{children ?? keyLabel(code)}</kbd>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

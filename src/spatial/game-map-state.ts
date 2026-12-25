@@ -378,8 +378,8 @@ export type MapMarkerLayout = {
  * Where the pins, the clusters and their labels stand, as the 2D component's useLayout lays them out, at
  * `unit` design px to a map unit: the chosen pin first, then by priority, by alert and by order; pins nearer
  * than `cluster` screen px gather into one bubble at the average of their places (the chosen pin never joins);
- * a label takes the side of its pin that touches nothing shown before it, and the chosen one always stands on
- * the right. `taken` is what the board has already promised room to, in map units.
+ * a label takes the side of its pin that touches nothing shown before it, and the chosen one always shows, on
+ * the right; a name that would pass the right edge of the map (`mapWidth`) stands on the left. `taken` is what the board has already promised room to, in map units.
  */
 export function mapMarkerLayout(
   markers: readonly MapMarkerLike[],
@@ -388,6 +388,7 @@ export function mapMarkerLayout(
   selectedId: string | null,
   cluster: number,
   taken: readonly MapBox[] = [],
+  mapWidth = Infinity,
 ): MapMarkerLayout {
   const order = markers
     .map((marker, i) => ({ marker, i }))
@@ -443,10 +444,11 @@ export function mapMarkerLayout(
     const right: Box = { x0: marker.x * unit + half, y0: sy, x1: marker.x * unit + half + width, y1: sy + height };
     const left: Box = { x0: marker.x * unit - half - width, y0: sy, x1: marker.x * unit - half, y1: sy + height };
     const free = (b: Box) => !boxes.some((t) => t !== own && hits(b, t));
-    if (marker.id === selectedId || free(right)) {
+    const cut = right.x1 > mapWidth * unit && left.x0 >= 0;
+    if (!cut && (marker.id === selectedId || free(right))) {
       labels.set(marker.id, "right");
       boxes.push(right);
-    } else if (free(left)) {
+    } else if (marker.id === selectedId || free(left)) {
       labels.set(marker.id, "left");
       boxes.push(left);
     }

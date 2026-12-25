@@ -4,6 +4,7 @@ import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { XROrigin, useXRHitTest, useXRInputSourceEvent } from "@react-three/xr";
 import { useOptionalSpatialContext } from "./input";
 import {
+  landingPoint,
   worldPlacement,
   type PlacementPhase,
   snapWorld,
@@ -121,32 +122,53 @@ export function SpatialBillboard({
   );
 }
 
+/** The floor a viewer may land on when `teleport` is on: metres round the middle of the scene. */
+const LANDING_RADIUS = 6;
 export function WorldOrigin({
   reset,
-  teleport, yaw=0,
+  teleport,
+  yaw = 0,
 }: {
-  yaw?:number;
+  yaw?: number;
   reset: number;
-  teleport: boolean;
+  teleport: boolean | number;
 }) {
   const [feet, setFeet] = React.useState<WorldPoint>([0, 0, 3]);
   const c = useGoozzSpatialColors();
+  const camera = useThree((s) => s.camera);
+  const ring = React.useRef<THREE.Mesh>(null);
   React.useEffect(() => setFeet([0, 0, 3]), [reset]);
+  const radius = teleport === true ? LANDING_RADIUS : teleport || 0;
   return (
     <>
       <XROrigin position={feet} rotation={[0,Math.round(yaw/30)*Math.PI/6,0]} />
-      {teleport &&
-        [-1, 0, 1].map((x) => (
+      {radius > 0 && (
+        <>
+          {/* Seen by the controller's ray and not by the eye: the ring shows where the feet would land. */}
           <mesh
-            key={x}
             rotation={[-Math.PI / 2, 0, 0]}
-            position={[x, 0.015, 2]}
-            onClick={() => setFeet([x, 0, 2])}
+            onPointerMove={(e) => {
+              if (!ring.current) return;
+              ring.current.position.set(e.point.x, 0.015, e.point.z);
+              ring.current.visible = true;
+            }}
+            onPointerOut={() => {
+              if (ring.current) ring.current.visible = false;
+            }}
+            onClick={(e) => {
+              const head = camera.getWorldPosition(new THREE.Vector3());
+              setFeet(landingPoint([e.point.x, 0, e.point.z], radius, [head.x - feet[0], head.z - feet[2]]));
+            }}
           >
-            <ringGeometry args={[0.12, 0.17, 24]} />
+            <circleGeometry args={[radius, 48]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+          <mesh ref={ring} visible={false} rotation={[-Math.PI / 2, 0, 0]} raycast={() => null}>
+            <ringGeometry args={[0.18, 0.25, 32]} />
             <meshBasicMaterial color={c.reward} />
           </mesh>
-        ))}
+        </>
+      )}
     </>
   );
 }
