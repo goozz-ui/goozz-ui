@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { Actor, bodies } from "./actors";
+import { Hiker } from "./hiker";
 import { Film } from "./render";
 import { LAKE } from "./land";
 import { World } from "./world";
@@ -30,14 +31,14 @@ const STEP = 0.4;
 const G = 9.81;
 /** The recorded jumps, in seconds of their clips: where the hands of the clock stand at the start, when the feet leave and come down, where they may run on, and the step of the run it begins and ends in (0..1). */
 type Hop = { clip: string; go: number; off: number; down: number; end: number; up: number; from?: number; to?: number };
-const HOPS = { stand: { clip: "jump", go: 0.24, off: 0.467, down: 1.1, end: 1.93, up: 2.85 }, left: { clip: "run_jump", go: 0.1, off: 0.233, down: 0.833, end: 1.26, up: 2.95, from: 0.704, to: 0.185 }, right: { clip: "run_jump_m", go: 0.1, off: 0.233, down: 0.833, end: 1.26, up: 2.95, from: 0.185, to: 0.704 } } satisfies Record<string, Hop>;
+const HOPS = { stand: { clip: "jump", go: 0.24, off: 0.467, down: 1.1, end: 1.93, up: 2.85 }, left: { clip: "run_jump", go: 0.1, off: 0.233, down: 0.833, end: 1.26, up: 2.95, from: 0.944, to: 0.444 }, right: { clip: "run_jump_m", go: 0.1, off: 0.233, down: 0.833, end: 1.26, up: 2.95, from: 0.5, to: 0.944 } } satisfies Record<string, Hop>;
 export class Game {
   readonly world: World; film!: Film; readonly cam = new THREE.PerspectiveCamera(lens(35), 1, 0.12, 4200); readonly sound = new Forest(); readonly actors = new THREE.Group();
   hud: Hud = { phase: "loading", load: 0, chapter: 0, far: saved().far, step: 0, prompt: null, hint: null, watching: 0, task: null, mood: "calm", minutes: 340, x: 505, z: 560, heading: 0, entries: saved().notes.map((n) => NOTES[n]), caption: null, arriving: false, lamp: false, fps: 60 };
   private ch = 0; private going: number | null = null; private lk = 0; private lit = new V(); private rain = 0; private hush = 0; private pond: number = POND.dry; private roaming = false; private card = 0; private crack = 9; wolves: Wolf[] = []; ravens: Raven[] = []; private lantern: THREE.Mesh | null = null;
   private get C() { return CHAPTERS[this.ch]; } private get goal(): Goal | undefined { return this.ch ? this.C.goals[this.hud.step] : undefined; }
   private subs = new Set<() => void>(); private raf = 0; stepOnly = false; touch = false; private last = 0; private clock = 0; paused = false; dead = false; calm = false;
-  p = new V(505, 18, 560); private vel = new V(); yaw = 4.74; private pitch = -0.04; private face = 4.4; private crouch = false; ranger: Actor | null = null; private stub: THREE.Mesh | null = null; deer: Deer[] = [];
+  p = new V(505, 18, 560); private vel = new V(); yaw = 4.74; private pitch = -0.04; private face = 4.4; private crouch = false; ranger: Hiker | null = null; private stub: THREE.Mesh | null = null; deer: Deer[] = [];
   private act: null | { kind: "vault" | "climb" | "top"; t: number; from: THREE.Vector3; to: THREE.Vector3; h: number } = null; private crags: Crag[] = [{ x: 436, z: 500.2, foot: PLACES.foot, wall: [], y: 0 }, { x: 276, z: 246, foot: [279.4, 246], wall: [], y: 0 }]; private K = this.crags[0]; private watch = 0; private dist = 3.1; private side = 0.5; private rise = 1.62; private fov = lens(35); private sunAlt = 3.4; private sunShown = -9; private vista = 0; filmT = 0; private stepped = 0; private hintT = 0; private seen = new V(); private wet = 0; private ran = false; private fpsN = 0; private fpsT = 0; private seenN = 0; private seenT = 0; private slow = 0; private spare = 0; private shake = 0;
 
   constructor(private canvas: HTMLCanvasElement, base: string, readonly controls = createGameControls(BINDINGS)) { this.world = new World(base); }
@@ -47,7 +48,7 @@ export class Game {
   async load(skipFilm = false) {
     const W = this.world; const [noise, b] = await Promise.all([fetch(W.base + "noise.bin").then((r) => r.arrayBuffer()), bodies(W), W.load((load) => this.set({ load })), this.sound.prepare()]); if (this.dead) return;
     this.film = new Film(this.canvas, W, new Uint8Array(noise)); W.scene.add(this.actors); this.film.actors = this.actors; this.film.bodies = [];
-    if (b.ranger) { this.ranger = new Actor(W, b.ranger); this.actors.add(this.ranger.root); this.film.bodies.push(this.ranger); }
+    if (b.ranger) { this.ranger = new Hiker(W, b.ranger); this.actors.add(this.ranger.root); this.film.bodies.push(this.ranger); }
     if (b.hind) { const stags = [2, 5]; for (let i = 0; i < 7; i++) { const stag = stags.includes(i), a = new Actor(W, stag && b.stag ? b.stag : b.hind, true); this.actors.add(a.root); this.film.bodies.push(a); this.deer.push({ a, x: 0, z: 0, yaw: 0, home: [0, 0], mode: "none", t: 0, v: 0, drink: false, stag, seed: i }); } }
     if (b.wolf) for (let i = 0; i < 4; i++) { const a = new Actor(W, b.wolf, true); this.actors.add(a.root); this.film.bodies.push(a); this.wolves.push(new Wolf(a, W)); }
     if (b.raven) for (let i = 0; i < 4; i++) { const a = new Actor(W, b.raven); this.actors.add(a.root); this.film.bodies.push(a); this.ravens.push(new Raven(a, (i + 0.35) / 4)); }
@@ -83,7 +84,7 @@ export class Game {
   /** leap; in front of the fallen trunk or the rock it is the start of the climb instead */
   jump() {
     if (this.hud.phase !== "play" || this.act || this.going !== null || this.paused || this.air || this.wind > 0) return; const o = this.offer(); if (o?.id === "vault" || o?.id === "climb") { this.use(); return; }
-    if (this.wade(this.p.x, this.p.z) > 0.55) return; this.crouch = false; this.bent = 0; const at = this.ranger?.clip === "run" ? this.ranger.phase() : 0, far = (h: Hop) => Math.abs(((at - h.from! + 1.5) % 1) - 0.5); this.hop = Math.hypot(this.vel.x, this.vel.z) < 2.2 ? HOPS.stand : far(HOPS.left) < far(HOPS.right) ? HOPS.left : HOPS.right; this.wind = this.hop.go; this.hopT = this.hop.off - this.hop.go; this.sound.cloth();
+    if (this.wade(this.p.x, this.p.z) > 0.55) return; this.crouch = false; this.bent = 0; const at = this.ranger?.step ?? 0, far = (h: Hop) => Math.abs(((at - h.from! + 1.5) % 1) - 0.5); this.hop = Math.hypot(this.vel.x, this.vel.z) < 2.2 ? HOPS.stand : far(HOPS.left) < far(HOPS.right) ? HOPS.left : HOPS.right; this.wind = this.hop.go; this.hopT = this.hop.off - this.hop.go; this.sound.cloth();
   }
   private wade(x: number, z: number) { return Math.max(this.world.still(x, z) - this.world.land.height(x, z), this.brookDepth(x, z)); }
   /** what carries the feet: the ground, or a rock or log no higher than a step */
@@ -154,7 +155,7 @@ export class Game {
 
   /* ---- each frame ---- */
   private loop = (now: number) => {
-    if (this.dead) return; this.raf = requestAnimationFrame(this.loop); const dt = Math.min((now - this.last) / 1000, 0.066); this.last = now; if (this.stepOnly) return; this.tick(this.paused ? 0 : dt);
+    if (this.dead) return; this.raf = requestAnimationFrame(this.loop); const dt = Math.min(Math.max(now - this.last, 0) / 1000, 0.066); this.last = now; if (this.stepOnly) return; this.tick(this.paused ? 0 : dt);
     this.fpsN++; if (now - this.fpsT > 1500) { const f = (this.fpsN * 1000) / (now - this.fpsT); this.fpsN = 0; this.fpsT = now; this.slow = f < 42 ? this.slow + 1 : 0; if (this.slow >= 2 && document.visibilityState === "visible" && this.film.scale > 0.55) { this.film.scale = Math.max(0.55, this.film.scale * 0.85); this.world.quality = Math.max(0.6, this.world.quality * 0.92); this.slow = 0; this.spare = -1; }
       /* time to spare: draw finer, up to two pixels a point, until the first dip says that was the limit */
       if (this.spare >= 0 && this.hud.phase !== "film") { const top = Math.max(1, Math.min(window.devicePixelRatio || 1, 2) / 1.5); if (f < 52 && this.film.scale > 1) { this.film.scale = Math.max(1, this.film.scale / 1.16); this.spare = -1; } else if (f > 57 && this.film.scale < top && ++this.spare > 2) { this.film.scale = Math.min(top, this.film.scale * 1.16); this.spare = 0; } } }
@@ -189,12 +190,12 @@ export class Game {
     for (const o of this.world.near(x, z)) { const dx = x - o.x, dz = z - o.z, d = Math.hypot(dx, dz), r = o.r + 0.3; if (d < r) { x = o.x + (dx / (d || 1)) * r; z = o.z + (dz / (d || 1)) * r; } }
     { const n = this.world.trunk, q = (px: number, pz: number) => (px - n.x) * n.nx + (pz - n.z) * n.nz, al = (x - n.x) * -n.nz + (z - n.z) * n.nx, was = q(this.p.x, this.p.z), is = q(x, z), side = was < 0 ? -1 : 1; if (Math.abs(al) < 3.4 && is * side < 0.85 && !fly) { x += n.nx * (0.85 * side - is); z += n.nz * (0.85 * side - is); } }
     const out = (a: number, b: number) => this.roaming ? Math.max(Math.abs(a - 320), Math.abs(b - 320)) - 312 : this.ch ? this.off_(a, b) - 38 : Math.hypot(a - 462, b - 528) - 105, far = out(x, z); if (far > 0 && far > out(this.p.x, this.p.z)) { x = this.p.x; z = this.p.z; if (this.hintT <= 0) this.say(this.ch ? "Nothing for you out here. The trail lies behind you." : "The mist is too thick out here. The trail lies behind you.", 4); }
-    /* the legs go as fast as the ground passes, so against a rock he stands */ const v = (this.pace = damp(this.pace, Math.min(Math.hypot(this.vel.x, this.vel.z), Math.hypot(x - this.p.x, z - this.p.z) / dt), 18, dt)), foot = this.floor(x, z, held && !sunk ? 0.75 : STEP);
+    /* the legs go as fast as the ground passes, so against a rock he stands */ const v = (this.pace = damp(this.pace, Math.min(Math.hypot(this.vel.x, this.vel.z), Math.hypot(x - this.p.x, z - this.p.z) / Math.max(dt, 1e-4)), 18, dt)), foot = this.floor(x, z, held && !sunk ? 0.75 : STEP);
     if (this.wind > 0 && (this.wind -= dt) <= 0) { this.air = dt; this.up = this.hop?.up ?? 2.85; this.from.copy(this.p); this.sound.step(0.9, this.soil(wade), 1); this.sound.rustle(this.thick); }
     if (this.air > 0) { this.air += dt; this.up -= 9.81 * dt; const y = this.p.y + this.up * dt; if (y <= foot && this.up < 0) this.touch_(x, z); this.p.set(x, this.air ? y : Math.max(y, foot - 0.12), z); }
     else if (this.p.y - foot > 0.6) { this.air = dt; this.up = 0; this.hop = null; this.from.copy(this.p); this.p.set(x, this.p.y, z); } else this.p.set(x, damp(this.p.y, foot, 14, dt), z);
     if (!this.air && (this.rubbed += v * dt * this.thick) > 0.2) { this.rubbed = 0; this.sound.rustle(this.thick * clamp(v / 2.5, 0.25, 1)); } if (v > 0.15) { const want = Math.atan2(this.vel.x, this.vel.z); this.face += Math.atan2(Math.sin(want - this.face), Math.cos(want - this.face)) * (1 - Math.exp(-9 * dt)); }
-    this.pose(dt, v); this.steps(dt, v, wade);
+    this.pose(dt, v); this.steps(v, wade);
     if (this.ch) { this.errand(dt, v); if (this.hud.phase === "play") this.observe(dt, watching); return; }
     // the story moves with the feet
     const st = this.hud.step; if (st === 0 && near(x, z, PLACES.prints, 5.5)) this.next(1); if (st <= 2 && brook > 0.05) { this.wet += dt * v; if (this.wet > 1.4 && !this.hud.entries.some((e) => e.id === "water")) this.learn("water"); } if (st <= 2 && near(x, z, [488.6, 537.9], 3.2) && brook < 0.02) this.next(3); if (st === 3 && this.p.x < 464) this.next(4); if (st === 4 && near(x, z, PLACES.hide, 7) && this.hintT <= 0 && this.watch === 0) this.say(this.touch ? (this.crouch ? "Hold Watch and keep the deer in view" : "Crouch in the ferns, then hold Watch") : this.crouch ? "Hold F or the right mouse button to watch" : "Press C to crouch in the ferns, then hold F to watch", 4); if (this.p.y > 24.5 && near(x, z, PLACES.top, 9)) this.next(6);
@@ -221,22 +222,21 @@ export class Game {
     const R = this.ranger; this.turn(dt); if (!R) { if (!this.stub) { this.stub = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.2), this.world.mat("void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); vUv=uv; vC=vI=vec4(1.); gl_Position=projectionMatrix*viewMatrix*w; }", "void main(){ gl_FragColor=pack(lit(vec3(.045,.05,.03),normalize(vN),.95,.7,sunlight(vW,vN,.8),.03),1.); }")); this.actors.add(this.stub); } this.stub.position.set(this.p.x, this.p.y + (this.crouch ? 0.5 : 0.9), this.p.z); return; }
     R.root.position.copy(this.p); R.root.rotation.set(0, this.shown, 0); const h = this.hop;
     if (h) {
-      const T = (2 * h.up) / G, late = this.air - T; this.hopT = this.wind > 0 ? h.off - this.wind : this.air ? h.off + (h.down - 0.04 - h.off) * clamp(this.air / T, 0, 1) : this.hopT + dt;
+      const T = (2 * h.up) / G, late = this.air - T; this.hopT = this.wind > 0 ? h.off - this.wind : this.air ? h.off + (h.down - h.off) * clamp(this.air / T, 0, 1) : this.hopT + dt;
       // a drop at the end of it, the pace of someone who walks on, or the end of the clip
-      if (this.air && late > 0.25) this.hop = null; else if (this.wind <= 0 && !this.air && (this.hopT >= h.end || (h.to === undefined ? this.hopT > h.down + 0.3 && v > 0.5 : v < 2))) { this.hop = null; if (h.to !== undefined && v >= 2) { R.play("run", 0.16, false, clamp(v / this.speeds.run, 0.7, 1.35), h.to); return; } } else { R.hold(h.clip, this.hopT, h.to === undefined ? 0.12 : 0.09); return; }
+      if (this.air && late > 0.25) this.hop = null; else if (this.wind <= 0 && !this.air && (this.hopT >= h.end || (h.to === undefined ? this.hopT > h.down + 0.3 && v > 0.5 : v < 2))) { this.hop = null; if (h.to !== undefined && v >= 2) { R.move(dt, v, false, 0.2, h.to); return; } } else { R.hold(h.clip, this.hopT, h.to === undefined ? 0.24 : 0.18); return; }
     }
-    if (this.air > 0.12) R.play("fall", 0.3); else if (this.bent > 0) R.play("land", 0.08, true, 1); else if (v < 0.12) R.play(this.crouch ? "crouch_idle" : "idle", 0.35); else if (this.crouch) R.play("crouch_walk", 0.25, false, clamp(v / 0.76, 0.5, 1.4)); else if (v < (R.clip === "run" ? 2.05 : 2.3)) R.play("walk", 0.25, false, clamp(v / this.speeds.walk, 0.45, 1.55)); else R.play("run", 0.25, false, clamp(v / this.speeds.run, 0.62, 1.35));
+    if (this.air > 0.12) R.play("fall", 0.3); else if (this.bent > 0) R.play("land", 0.08, true, 1); else R.move(dt, v, this.crouch);
   }
   private foot(n: string) { return this.ranger?.bones.get(n)?.getWorldPosition(new V()) ?? this.p; }
   /** after the clip: feet on the ground they are over, weight into the turn, the start and the hill, eyes where the player looks */
   private plant(dt: number) {
-    const R = this.ranger; if (!R || dt <= 0) return; const free = !this.act && !this.air, v = Math.hypot(this.vel.x, this.vel.z), a = Math.sin(this.shown), b = Math.cos(this.shown), L = this.world.land, d = 1 / dt, ahead = ((this.vel.x - this.was.x) * a + (this.vel.z - this.was.z) * b) * d, spin = Math.atan2(Math.sin(this.shown - this.wasFace), Math.cos(this.shown - this.wasFace)) * d, hill = v > 0.3 ? clamp((L.height(this.p.x + a * 0.6, this.p.z + b * 0.6) - L.height(this.p.x - a * 0.6, this.p.z - b * 0.6)) / 1.2, -0.7, 0.7) : 0;
-    this.was.copy(this.vel); this.wasFace = this.shown; this.tilt = damp(this.tilt, free ? clamp((ahead / G) * 0.5, -0.12, 0.14) + hill * 0.24 : 0, 6, dt); this.roll = damp(this.roll, free ? clamp((v * spin) / G, -1, 1) * 0.17 : 0, 6, dt); this.feet = damp(this.feet, free ? 1 : 0, free ? 14 : 24, dt);
+    const R = this.ranger; if (!R) return; const free = !this.act && !this.air, v = Math.hypot(this.vel.x, this.vel.z), a = Math.sin(this.shown), b = Math.cos(this.shown), L = this.world.land, d = dt > 0 ? 1 / dt : 0, ahead = ((this.vel.x - this.was.x) * a + (this.vel.z - this.was.z) * b) * d, spin = Math.atan2(Math.sin(this.shown - this.wasFace), Math.cos(this.shown - this.wasFace)) * d, hill = v > 0.3 ? clamp((L.height(this.p.x + a * 0.6, this.p.z + b * 0.6) - L.height(this.p.x - a * 0.6, this.p.z - b * 0.6)) / 1.2, -0.7, 0.7) : 0;
+    this.was.copy(this.vel); this.wasFace = this.shown; this.tilt = damp(this.tilt, free ? clamp((ahead / G) * 0.5, -0.12, 0.14) + hill * 0.24 + /* a runner leans into his run */ clamp(v - 2, 0, 3) * 0.022 : 0, 6, dt); this.roll = damp(this.roll, free ? clamp((v * spin) / G, -1, 1) * 0.17 : 0, 6, dt); this.feet = damp(this.feet, free ? 1 : 0, free ? 14 : 24, dt);
     const side = Math.atan2(Math.sin(this.yaw - this.shown), Math.cos(this.yaw - this.shown)), calm = this.act || this.hud.phase !== "play" ? 0 : Math.abs(side) > 2.2 ? 0 : v > 2.3 ? 0.35 : 0.7; this.gaze = damp(this.gaze, clamp(side, -1.15, 1.15) * calm, 4, dt);
     if (this.act) { this.feet = 0; return; } R.stand(dt, this.feet, (x, z) => this.floor(x, z), this.tilt, this.roll, this.gaze, clamp(-this.pitch, -0.35, 0.35) * calm * 0.8, clamp(v, 0, 1) * 0.8);
   }
-  speeds = { walk: 1.435, run: 3.7 };
-  private steps(dt: number, v: number, wade: number) { if (v < 0.3 || this.air) return; this.stepped += dt * v; const stride = v > 2.2 ? 1.25 : this.crouch ? 0.55 : 0.74; if (this.stepped > stride) { this.stepped = 0; this.sound.step(this.crouch ? 0.3 : v > 2.2 ? 1.2 : 0.7, this.soil(wade), 1); if (this.world.still(this.p.x, this.p.z) - this.world.land.height(this.p.x, this.p.z) > 0.04) this.world.drop(this.p.x, this.p.z, 0.8); } }
+  private steps(v: number, wade: number) { if (v < 0.3 || this.air) return; if (this.ranger?.landed) { this.sound.step(this.crouch ? 0.3 : v > 2.2 ? 1.2 : 0.7, this.soil(wade), 1); if (this.world.still(this.p.x, this.p.z) - this.world.land.height(this.p.x, this.p.z) > 0.04) this.world.drop(this.p.x, this.p.z, 0.8); } }
 
   private observe(dt: number, on: boolean) {
     const g = this.goal, due = this.ch ? g?.kind === "watch" : this.hud.step <= 4, whom = this.ch && g?.see === "wolves" ? this.wolves.filter((w) => w.here) : this.deer.filter((d) => d.mode === "calm" || d.mode === "alert"), show = () => { if (due || !this.ch) this.set({ watching: due ? Math.round(this.watch * 20) / 20 : 0, task: g?.see === "wolves" ? "Keep it in view" : null }); };

@@ -60,3 +60,19 @@ test("the recorded jumps are in the hiker, as long as the game's clock needs the
 test("rock faces are solid, and thin grass keeps its fuller picture near the player", () => {
   const w = read("src/docs/understory/world.ts"); assert.match(w, /\^\(rock_moss\|rock_face\|boulder/); assert.match(w, /keep: t === "sedge" \|\| t === "grass"/);
 });
+
+test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", async () => {
+  const { gait, GAITS } = await import("../src/docs/understory/hiker.ts"), b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
+  for (const { clip, T } of GAITS) { const a = j.animations.find((x) => x.name === clip); assert.ok(a, `no clip ${clip}`); assert.ok(Math.abs(Math.max(...a.samplers.map((s) => j.accessors[s.input].max[0])) - T) < 0.02, `${clip} is not ${T} s`); }
+  let was = 0; for (let v = 0; v <= 5.6; v += 0.1) { const { share, rate } = gait(v); assert.ok(Number.isFinite(rate) && share.every((x) => x >= 0 && x <= 1) && share[0] + share[1] + share[2] < 1.0001, `at ${v}`); assert.ok(rate >= was - 0.02, `slower steps at ${v}`); was = rate; }
+  for (const { v, T } of GAITS) assert.ok(Math.abs(gait(v).rate * T - 1) < 0.001);
+  assert.deepEqual(gait(0), { share: [0, 0, 0], rate: 0 });
+});
+
+test("a paused frame has no length, and nothing on the hiker divides by it", () => {
+  for (const f of ["game.ts", "hiker.ts"]) assert.ok(!/\/ dt\b/.test(read(`src/docs/understory/${f}`).replace(/dt > 0 \? [^:;]*\/ dt :/g, "")), `${f} divides by dt without asking whether it is 0`);
+});
+
+test("the shade under straps, cap and arms is in the hiker", () => {
+  const b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString()); assert.ok(j.meshes.flatMap((m) => m.primitives).every((p) => "_SHADE" in p.attributes));
+});

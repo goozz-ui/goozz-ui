@@ -75,7 +75,7 @@ export function moss() {
   const t = new THREE.DataTexture(out, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
 }
 
-const LIB = /* glsl */ `uniform sampler2D uCol,uDep,uWav,uMirror; uniform mat4 uP,uMirrorM; uniform vec4 uCam,uRing[6],uPush,uAir;
+const LIB = /* glsl */ `uniform sampler2D uCol,uDep,uWav,uMirror; uniform mat4 uP,uMirrorM; uniform vec4 uCam,uRing[6],uAir;
 float lz(vec2 q){ float d=textureLod(uDep,q,0.).r; return uCam.x*uCam.y/(uCam.y-d*(uCam.y-uCam.x)); }
 vec3 open(vec4 c){ return c.rgb/max(1.-max(c.r,max(c.g,c.b)),.012); }
 vec4 wav(vec2 p){ vec4 c=texture2D(uWav,p); return vec4(c.rg*2.-1.,c.ba); }
