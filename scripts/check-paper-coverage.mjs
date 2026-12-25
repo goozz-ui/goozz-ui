@@ -30,7 +30,7 @@ export const PLAIN = {
   "gz-tcard__flavor": "dashed rule above the flavour text on a drawn card", "gz-tcard__ability": "dashed rule between abilities on a drawn card", "gz-tcard__gem": "rarity gem, a glyph",
   "gz-cutin__bg": "the game moment's own scenery (a band of colour)", "gz-charge__bg": "the game moment's own scenery",
   "gz-frame": "a GoozzFrame stage: the picture it holds is the content",
-  "gz-map": "the map's own art", "gz-map__chip-icon": "icon on a drawn chip", "gz-map__player-icon": "map symbol", "gz-map__region-name": "label written on the map", "gz-map__scale-bar": "map symbol",
+  "gz-map": "the map's own art", "gz-map__bar": "the inked foot of the map sheet", "gz-map__reticle": "map symbol", "gz-map__index-go": "row on the drawn Index", "gz-map__index-eye": "row on the drawn Index", "gz-map__steps": "ruled foot of the drawn place sheet", "gz-map__player-icon": "map symbol", "gz-map__region-name": "label written on the map", "gz-map__scale-bar": "map symbol",
   "gz-plot__grid": "the soil bed: scenery under the drawn plot tiles", "gz-plot__furrows": "soil lines, scenery", "gz-plot__crop": "a crop on a plot: an illustration",
   "gz-skill__viewport": "the pannable canvas the skill nodes sit on", "gz-confetti__bit": "a particle of the confetti effect",
   "gz-gameshell": "the game shell is the stage a game draws in; its panels and HUD are drawn", "gz-gameshell__panel-head": "ruled head of a drawn panel", "gz-orders__reward": "dashed rule above the reward on a drawn note",

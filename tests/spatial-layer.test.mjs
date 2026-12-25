@@ -501,10 +501,10 @@ test("what an anchor shows of itself is not a layer opened from it, nor the volu
 });
 
 test("a board that grows with its content stops where its rule says, past the frame's own room", () => {
-  // .gz-map[data-layout="narrow"] .gz-map__panel: max-height min(50%, 230px). Grown with its content alone, the map's
+  // .gz-map[data-layout="narrow"] .gz-map__panel: max-height min(58%, 300px). Grown with its content alone, the map's
   // sheet was as tall as the frame and covered the board it was opened from.
   const layer = source("../src/spatial/layer.tsx");
-  declares(css, '.gz-map[data-layout="narrow"] .gz-map__panel', "max-height: min(50%, 230px)");
+  declares(css, '.gz-map[data-layout="narrow"] .gz-map__panel', "max-height: min(58%, 300px)");
   assert.ok(layer.includes("maxHeight?: number;"), "the layer takes the most it may grow");
   assert.ok(
     layer.includes("const auto = Math.min(grownRef.current ?? empty, maxHeight ?? Infinity, Math.max(0, frame.height - 2 * collisionPadding));"),

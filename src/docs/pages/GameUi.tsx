@@ -188,7 +188,7 @@ const toCard = (c: MyCard): CardData<MyCard> => ({
       <h2 className="doc-h2" id="map">Map and minimap from one world</h2>
       <p className="doc-p">
         Use your game's own coordinates. Both components take the same object, so the minimap and the full map never disagree.
-        Mark a region <code className="doc-inline">discovered: false</code> to keep it under clouds until the player gets there.
+        Mark a region <code className="doc-inline">discovered: false</code> to leave it blank until the player gets there.
       </p>
       <CodeBlock title="WorldMap.tsx" code={`import { GameMap, MiniMap, useRegionChange } from "@goozz-ui/ui"
 

@@ -1,15 +1,14 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
-import { Flag as FlagIcon, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Flag as FlagIcon, List, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
 
-/* A world map and a HUD minimap that share one set of data, laid out like a
-   modern maps app: small pins with labels that make room for each other,
-   clusters when zoomed out, a place panel (side panel on wide screens, bottom
-   sheet on phones) that never covers the place you picked, filter chips,
-   zoom and "find me" buttons and a scale bar. Everything is in your game's
-   own units (x right, y down), so markers come straight from game state.
-   Regions can sit under clouds until discovered. Data in, events out. */
+/* A world map and a HUD minimap that share one set of data, laid out like the
+   map of an open-world game: a survey sheet with ink marks and red routes, an
+   Index of every kind of place, a sheet for the place you picked, a reticle for
+   keys and gamepads, and one bar with find me, zoom and the scale. Everything
+   is in your game's own units (x right, y down), so markers come straight from
+   game state. Regions can stay blank until discovered. Data in, events out. */
 
 export type MapPoint = [x: number, y: number];
 
@@ -25,7 +24,7 @@ export type MapMarker<T = unknown> = {
   x: number;
   y: number;
   label: string;
-  /** Key into `kinds` (filter chips, default icon and colour). */
+  /** Key into `kinds` (its row in the Index, default icon and colour). */
   kind?: string;
   /** Overrides the kind icon: a React node or an image URL. */
   icon?: React.ReactNode;
@@ -51,7 +50,7 @@ export type MapRegion = {
   /** Polygon in map units. */
   points: MapPoint[];
   color?: string;
-  /** false covers the region with clouds and hides markers inside it. Default true. */
+  /** false leaves the region blank on the sheet and hides markers inside it. Default true. */
   discovered?: boolean;
   /** Where to put the name. Default: the centre of the points. */
   labelAt?: MapPoint;
@@ -88,7 +87,7 @@ export type MapPath = {
   id: string;
   points: MapPoint[];
   color?: string;
-  /** Dashed line, e.g. a quest route. Default false. */
+  /** Dashed line, e.g. a trail. Default false. */
   dashed?: boolean;
   /** Stroke width in screen px. Default 4. */
   width?: number;
@@ -166,7 +165,7 @@ function textWidth(text: string, px: number, family: string) {
 
 /* ---------- label and cluster layout ---------- */
 
-const PIN_W = 30, PIN_H = 38, LABEL_PX = 13.5, REGION_PX = 17;
+const PIN = 30, LABEL_PX = 13.5, REGION_PX = 18, REGION_SPACING = 0.2;
 
 type Box = [x0: number, y0: number, x1: number, y1: number];
 const hits = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
@@ -221,23 +220,23 @@ function useLayout<T>(opts: {
     if (!enabled) return { singles, clusters, labels, regionNames };
     // Everything below is in screen px relative to the map origin.
     const taken: Box[] = [];
-    for (const m of singles) taken.push([m.x * zoom - PIN_W / 2, m.y * zoom - PIN_H, m.x * zoom + PIN_W / 2, m.y * zoom]);
+    for (const m of singles) taken.push([m.x * zoom - PIN / 2, m.y * zoom - PIN / 2, m.x * zoom + PIN / 2, m.y * zoom + PIN / 2]);
     for (const c of clusters) taken.push([c.x * zoom - 22, c.y * zoom - 22, c.x * zoom + 22, c.y * zoom + 22]);
     for (const m of singles) {
       if (m.id !== selectedId && zoom < labelZoom) continue;
       const w = textWidth(m.label, LABEL_PX, family) + 6, h = 20;
-      const sx = m.x * zoom, sy = m.y * zoom - PIN_H / 2 - h / 2 - 2;
-      const own: Box = [sx - PIN_W / 2, m.y * zoom - PIN_H, sx + PIN_W / 2, m.y * zoom];
-      const right: Box = [sx + PIN_W / 2 - 2, sy, sx + PIN_W / 2 - 2 + w, sy + h];
-      const left: Box = [sx - PIN_W / 2 + 2 - w, sy, sx - PIN_W / 2 + 2, sy + h];
+      const sx = m.x * zoom, sy = m.y * zoom - h / 2;
+      const own: Box = [sx - PIN / 2, m.y * zoom - PIN / 2, sx + PIN / 2, m.y * zoom + PIN / 2];
+      const right: Box = [sx + PIN / 2, sy, sx + PIN / 2 + w, sy + h];
+      const left: Box = [sx - PIN / 2 - w, sy, sx - PIN / 2, sy + h];
       const free = (b: Box) => !taken.some((t) => t !== own && hits(b, t) && !(t[0] === own[0] && t[1] === own[1]));
       if (m.id === selectedId || free(right)) { labels.set(m.id, "right"); taken.push(right); }
       else if (free(left)) { labels.set(m.id, "left"); taken.push(left); }
     }
     for (const r of regions) {
       const [x, y] = r.labelAt ?? centroid(r.points);
-      const text = r.discovered === false ? "???" : r.name;
-      const w = textWidth(text, REGION_PX, family) + 12, h = 26;
+      const text = (r.discovered === false ? "???" : r.name).toUpperCase();
+      const w = textWidth(text, REGION_PX, family) + text.length * REGION_PX * REGION_SPACING + 12, h = 26;
       const box: Box = [x * zoom - w / 2, y * zoom - h / 2, x * zoom + w / 2, y * zoom + h / 2];
       if (r.discovered === false || !taken.some((t) => hits(box, t))) { regionNames.add(r.id); taken.push(box); }
     }
@@ -269,7 +268,6 @@ type LayerProps<T> = MapData<T> & {
   onCluster?: (c: Cluster<T>) => void;
   renderMarker?: (m: MapMarker<T>, state: { selected: boolean }) => React.ReactNode;
   lockedName: React.ReactNode;
-  fogId: string;
   /** Extra screen-px scale for pins (the minimap draws smaller pins). */
   pinScale?: number;
   /** Counter-rotation for pins and labels when the layer is rotated. */
@@ -278,7 +276,7 @@ type LayerProps<T> = MapData<T> & {
 
 function MapLayer<T>({
   mapWidth: width, mapHeight: height, background, regions, paths, player, waypoint, kinds, layout, selectedId, interactive, onMarker, onCluster,
-  renderMarker, lockedName, fogId, pinScale = 1, counterRotate = 0,
+  renderMarker, lockedName, pinScale = 1, counterRotate = 0,
 }: LayerProps<T>) {
   const fogged = (regions ?? []).filter((r) => r.discovered === false);
   const bg = typeof background === "string" ? <img src={background} alt="" draggable={false} /> : background;
@@ -288,15 +286,6 @@ function MapLayer<T>({
     <>
       <div className="gz-map__bg" aria-hidden>{bg}</div>
       <svg className="gz-map__shapes" viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden>
-        <defs>
-          <pattern id={fogId} width="120" height="90" patternUnits="userSpaceOnUse">
-            <rect width="120" height="90" fill="var(--gz-map-fog)" />
-            <g fill="var(--gz-map-cloud)">
-              <circle cx="22" cy="30" r="20" /><circle cx="46" cy="22" r="24" /><circle cx="70" cy="34" r="18" />
-              <circle cx="90" cy="72" r="16" /><circle cx="110" cy="66" r="20" /><circle cx="2" cy="70" r="14" />
-            </g>
-          </pattern>
-        </defs>
         {(regions ?? []).filter((r) => r.discovered !== false).map((r) => (
           <path key={r.id} className="gz-map__region" d={roundedPolygonPath(r.points, r.radius)} style={{ "--rc": r.color ?? "var(--gz-primary)" } as React.CSSProperties} />
         ))}
@@ -306,12 +295,13 @@ function MapLayer<T>({
             className="gz-map__path"
             data-dashed={p.dashed || undefined}
             points={p.points.join(" ")}
-            style={{ "--pc": p.color ?? "var(--gz-reward)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
+            style={{ "--pc": p.color ?? "var(--gz-map-route)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
           >
             {p.label && <title>{p.label}</title>}
           </polyline>
         ))}
-        {fogged.map((r) => <path key={r.id} className="gz-map__fog" d={roundedPolygonPath(r.points, r.radius)} fill={`url(#${fogId})`} />)}
+        {fogged.map((r) => <path key={r.id} className="gz-map__fog" d={roundedPolygonPath(r.points, r.radius)} />)}
+        {player && waypoint && <polyline className="gz-map__path" points={`${player.x},${player.y} ${waypoint.join(",")}`} style={{ "--pc": "var(--gz-map-route)", "--pw": "4px" } as React.CSSProperties} />}
       </svg>
       {(regions ?? []).filter((r) => layout.regionNames.has(r.id)).map((r) => {
         const [x, y] = r.labelAt ?? centroid(r.points);
@@ -322,9 +312,7 @@ function MapLayer<T>({
         );
       })}
       {layout.clusters.map((c) => {
-        const k = c.members[0].kind ? kinds?.[c.members[0].kind!] : undefined;
-        const same = c.members.every((m) => m.kind === c.members[0].kind);
-        const style = { left: c.x, top: c.y, "--kc": same ? k?.color ?? "var(--gz-primary)" : "var(--gz-surface-top)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
+        const style = { left: c.x, top: c.y, "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
         const names = c.members.map((m) => m.label).join(", ");
         return interactive ? (
           <button key={c.id} type="button" className="gz-map__cluster" style={style} aria-label={`${c.members.length} places: ${names}. Zoom in`} onClick={() => onCluster?.(c)}>
@@ -376,7 +364,7 @@ function MapLayer<T>({
   );
 }
 
-/** Markers that are not hidden, filtered out, or under clouds. */
+/** Markers that are not hidden, filtered out, or in an undiscovered region. */
 function useVisible<T>(markers: MapMarker<T>[] | undefined, regions: MapRegion[] | undefined, hidden?: Set<string>) {
   return React.useMemo(() => {
     const fogged = (regions ?? []).filter((r) => r.discovered === false);
@@ -413,7 +401,7 @@ function ScaleBar({ zoom, perUnit, unit }: { zoom: number; perUnit: number; unit
 /* ---------- GameMap ---------- */
 
 export type GameMapLabels = {
-  /** Name for regions still under clouds. Default "???". */
+  /** Name for undiscovered regions. Default "???". */
   locked: string;
 };
 
@@ -447,14 +435,14 @@ type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children" | "onSelect"
   renderDetails?: (marker: MapMarker<T>) => React.ReactNode;
   /** Buttons in the place panel, e.g. "Travel" or "Set waypoint". */
   markerActions?: (marker: MapMarker<T>) => React.ReactNode;
-  /** Right-click or long-press on the map sets a waypoint there. */
+  /** Right-click, long-press, or Enter under the reticle sets a waypoint there; null when it is placed on the one already set. */
   onWaypointChange?: (point: MapPoint | null) => void;
-  /** Filter chips, one per kind. Default true when kinds are given. */
+  /** The Index: one row per kind, to step through its places or hide them. Default true when kinds are given. */
   legend?: boolean;
   hiddenKinds?: string[];
   defaultHiddenKinds?: string[];
   onHiddenKindsChange?: (kinds: string[]) => void;
-  /** Search box for place names (true or a placeholder). */
+  /** Search for place names in the Index (true or a placeholder). */
   search?: boolean | string;
   /** Zoom and "find me" buttons. Default true. */
   controls?: boolean;
@@ -480,25 +468,15 @@ function GameMap<T = unknown>({
   const rootRef = React.useRef<HTMLDivElement>(null);
   const boxRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const topRef = React.useRef<HTMLDivElement>(null);
-  const [topH, setTopH] = React.useState(0);
   const [box, setBox] = React.useState({ w: 0, h: 0 });
   const [panelSize, setPanelSize] = React.useState({ w: 0, h: 0 });
-  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
+  const uid = `gz-map-${React.useId().replace(/:/g, "")}`;
   const family = useFontFamily(rootRef);
 
   React.useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  React.useEffect(() => {
-    const el = topRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setTopH(el.offsetHeight));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -514,6 +492,9 @@ function GameMap<T = unknown>({
   const [selInner, setSelInner] = React.useState<string | null>(defaultSelectedId);
   const selectedId = selProp !== undefined ? selProp : selInner;
   const selected = (markers ?? []).find((m) => m.id === selectedId) ?? null;
+  // The Index and the place sheet share one spot: a chosen place takes it over.
+  const [indexOpen, setIndexOpen] = React.useState(false);
+  const showIndex = indexOpen && !selected;
 
   React.useEffect(() => {
     const el = panelRef.current;
@@ -521,17 +502,17 @@ function GameMap<T = unknown>({
     const ro = new ResizeObserver(() => setPanelSize({ w: el.offsetWidth, h: el.offsetHeight }));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [selected?.id, wide]);
+  }, [selected?.id, showIndex, wide]);
 
   // The part of the box not covered by the panel. Clamping allows the map to slide under the panel.
-  // While a place is open the map may slide past its edges by the size of the panel and the buttons,
+  // While a panel is open the map may slide past its edges by the size of the panel,
   // so a pin in a corner can still be brought into the free area.
-  const chrome = { l: 12, r: controls ? 64 : 12, t: (topH ? topH + 12 : 0) + 8, b: 12 };
-  const padFor = (panel: { w: number; h: number }) => ({
-    l: chrome.l + (wide ? panel.w + 12 : 0), r: chrome.r, t: chrome.t, b: chrome.b + (wide ? 0 : panel.h),
-  });
+  const padFor = (panel: { w: number; h: number }) => ({ l: 12 + (wide ? panel.w : 0), r: 12, t: 12, b: 12 + (wide ? 0 : panel.h) });
   const zeroPad = { l: 0, r: 0, t: 0, b: 0 };
-  const pad = selected ? padFor(panelSize) : zeroPad;
+  // Moving by keys aims the reticle in the middle, so then every edge of the map may reach the middle.
+  const [aiming, setAiming] = React.useState(false);
+  const aimPad = { l: box.w / 2, r: box.w / 2, t: box.h / 2, b: box.h / 2 };
+  const pad = aiming ? aimPad : selected || showIndex ? padFor(panelSize) : zeroPad;
 
   const [inner, setInner] = React.useState<MapView | null>(null);
   const raw: MapView = viewProp ?? inner ?? { x: defaultView?.x ?? player?.x ?? mapWidth / 2, y: defaultView?.y ?? player?.y ?? mapHeight / 2, zoom: defaultView?.zoom ?? fill };
@@ -558,18 +539,21 @@ function GameMap<T = unknown>({
     setView({ x: wx - (px - box.w / 2) / z2, y: wy - (py - box.h / 2) / z2, zoom: z2 });
   };
 
-  // Show a point inside the free area (not under the panel, search bar or buttons), centring it if it is outside.
+  // Show a point inside the free area (not under the panel), centring it if it is outside.
   const reveal = (x: number, y: number, z = viewRef.current.zoom, p = pad) => {
     const v = viewRef.current;
-    const fx0 = p.l + PIN_W, fx1 = box.w - p.r - PIN_W, fy0 = p.t + PIN_H * 1.6, fy1 = box.h - p.b - 8;
+    const fx0 = p.l + PIN, fx1 = box.w - p.r - PIN, fy0 = p.t + PIN, fy1 = box.h - p.b - PIN;
     const sx = box.w / 2 + (x - v.x) * z, sy = box.h / 2 + (y - v.y) * z;
     if (sx >= fx0 && sx <= fx1 && sy >= fy0 && sy <= fy1 && z === v.zoom) return;
     const cx = (fx0 + fx1) / 2, cy = (fy0 + fy1) / 2;
     setView({ x: x - (cx - box.w / 2) / z, y: y - (cy - box.h / 2) / z, zoom: z }, p);
   };
-  const panelPadFor = () => padFor(wide ? { w: Math.min(340, box.w * 0.45), h: 0 } : { w: 0, h: Math.min(box.h * 0.5, 230) });
+  const panelPadFor = () => padFor(wide ? { w: Math.min(320, box.w * 0.46), h: 0 } : { w: 0, h: Math.min(box.h * 0.58, 300) });
+  /** A place chosen from inside a panel keeps the focus in the panel that replaces it. */
+  const fromPanel = React.useRef(false);
   const select = (m: MapMarker<T> | null, opts: { fly?: boolean } = {}) => {
     if (selProp === undefined) setSelInner(m?.id ?? null);
+    if (m) { fromPanel.current = !!panelRef.current?.contains(document.activeElement); setIndexOpen(false); setAiming(false); }
     onSelect?.(m);
     if (m) reveal(m.x, m.y, opts.fly ? Math.max(viewRef.current.zoom, focZ) : viewRef.current.zoom, panelPadFor());
   };
@@ -636,6 +620,8 @@ function GameMap<T = unknown>({
     const v = viewRef.current;
     return [v.x + (p.x - box.w / 2) / v.zoom, v.y + (p.y - box.h / 2) / v.zoom];
   };
+  const placeWaypoint = (p: MapPoint) =>
+    onWaypointChange?.(waypoint && Math.hypot(waypoint[0] - p[0], waypoint[1] - p[1]) * viewRef.current.zoom < 24 ? null : p);
   const startGesture = () => {
     const pts = [...pointers.current.values()];
     const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
@@ -656,6 +642,7 @@ function GameMap<T = unknown>({
       return;
     }
     cancelAnimationFrame(glide.current);
+    setAiming(false);
     const p = local(e);
     pointers.current.set(e.pointerId, p);
     suppressClick.current = false;
@@ -663,7 +650,7 @@ function GameMap<T = unknown>({
     startGesture();
     clearTimeout(press.current);
     if (onWaypointChange && e.pointerType !== "mouse" && pointers.current.size === 1) {
-      press.current = setTimeout(() => { if (!gesture.current?.dragged) { onWaypointChange(toMap(p)); suppressClick.current = true; } }, 550);
+      press.current = setTimeout(() => { if (!gesture.current?.dragged) { placeWaypoint(toMap(p)); suppressClick.current = true; } }, 550);
     }
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -733,7 +720,7 @@ function GameMap<T = unknown>({
   };
   React.useEffect(() => () => { cancelAnimationFrame(glide.current); clearTimeout(press.current); clearTimeout(wheelTimer.current); clearTimeout(hintTimer.current); }, []);
 
-  // Filter chips.
+  // The Index: what it shows and hides.
   const [hiddenInner, setHiddenInner] = React.useState<string[]>(defaultHiddenKinds);
   const hidden = hiddenProp ?? hiddenInner;
   const hiddenSet = React.useMemo(() => new Set(hidden), [hidden]);
@@ -744,29 +731,53 @@ function GameMap<T = unknown>({
     if (selected?.kind === k && !hidden.includes(k)) select(null);
   };
   const kindIds = Object.keys(kinds ?? {});
-  const showChips = (legend ?? kindIds.length > 0) && kindIds.length > 0;
+  const showKinds = (legend ?? kindIds.length > 0) && kindIds.length > 0;
 
   const visible = useVisible(markers, regions, hiddenSet);
   const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true });
 
-  // Search over places that are not under clouds.
+  // Search over discovered places.
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
   const searchable = useVisible(markers, regions);
   const q = query.trim().toLowerCase();
   const results = q ? searchable.filter((m) => m.label.toLowerCase().includes(q)).slice(0, 6) : [];
-  const listId = `${fogId}-results`;
+  const listId = `${uid}-results`;
   const pick = (m: MapMarker<T>) => {
     if (m.kind && hiddenSet.has(m.kind)) toggleKind(m.kind);
     select(m, { fly: true });
     setQuery("");
   };
 
+  // Steps through the places of a kind: the one after (or before) the chosen place, else the first.
+  const stepKind = (k: string, by: 1 | -1) => {
+    const of = searchable.filter((m) => m.kind === k), i = of.findIndex((m) => m.id === selectedId);
+    if (!of.length) return;
+    if (hiddenSet.has(k)) toggleKind(k);
+    select(of[i < 0 ? 0 : (i + by + of.length) % of.length], { fly: true });
+  };
+  const siblings = selected?.kind ? searchable.filter((m) => m.kind === selected.kind) : [];
+  const hasIndex = !!search || showKinds;
+  const toggleIndex = () => {
+    if (!showIndex) { if (selected) select(null); setIndexOpen(true); }
+    else { setIndexOpen(false); boxRef.current?.focus(); }
+  };
+  React.useEffect(() => {
+    if ((showIndex || fromPanel.current) && !panelRef.current?.contains(document.activeElement)) panelRef.current?.focus({ preventScroll: true });
+    fromPanel.current = false;
+  }, [showIndex, selected?.id]);
+
+  // The place under the reticle, if any.
+  const target = visible.map((m) => ({ m, d: Math.hypot(m.x - view.x, m.y - view.y) * view.zoom })).filter((o) => o.d < PIN).sort((a, b) => a.d - b.d)[0]?.m;
+
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.target !== boxRef.current) return;
+    if (e.target !== boxRef.current || e.altKey || e.ctrlKey || e.metaKey) return;
     const step = 80 / view.zoom;
     const pan: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-    if (e.key in pan) { e.preventDefault(); setView({ ...view, x: view.x + pan[e.key][0], y: view.y + pan[e.key][1] }); }
+    if (e.key in pan) { e.preventDefault(); setAiming(true); setView({ ...view, x: view.x + pan[e.key][0], y: view.y + pan[e.key][1] }, aimPad); }
+    else if (e.key === "Enter" && target) { e.preventDefault(); select(target); }
+    else if (e.key === "Enter" && onWaypointChange) { e.preventDefault(); placeWaypoint([view.x, view.y]); }
+    else if (e.key.toLowerCase() === "i" && hasIndex) { e.preventDefault(); toggleIndex(); }
     else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(view.zoom * 1.5); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(view.zoom / 1.5); }
     else if (e.key === "0" || e.key === "Home") { e.preventDefault(); findMe(); }
@@ -784,18 +795,21 @@ function GameMap<T = unknown>({
   const [sheetDy, setSheetDy] = React.useState(0);
 
   const kindOf = (m: MapMarker<T>) => (m.kind ? kinds?.[m.kind] : undefined);
+  const away = selected && player && scale ? Math.hypot(selected.x - player.x, selected.y - player.y) * scale.perUnit : null;
   const where = selected ? regionAt(regions, selected.x, selected.y) : undefined;
+  const here = selected ? where : regionAt(regions, view.x, view.y);
 
   return (
     <div ref={rootRef} data-slot="game-map" className={cn("gz-map", className)} data-layout={wide ? "wide" : "narrow"} style={{ height: typeof height === "number" ? `${height}px` : height, ...style }}
-      onKeyDown={(e) => { if (e.key === "Escape" && selected && !e.defaultPrevented) { e.preventDefault(); select(null); boxRef.current?.focus(); } }}
+      onKeyDown={(e) => { if (e.key === "Escape" && (selected || showIndex) && !e.defaultPrevented) { e.preventDefault(); select(null); setIndexOpen(false); boxRef.current?.focus(); } }}
       {...props}>
+      <div className="gz-map__stage">
       <div
         ref={boxRef}
         className="gz-map__viewport"
         role="application"
         aria-roledescription="map"
-        aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself.`}
+        aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself, Enter to ${onWaypointChange ? "open the place in the middle or set a waypoint there" : "open the place in the middle"}${hasIndex ? ", I for the index" : ""}.`}
         tabIndex={0}
         data-moving={moving || undefined}
         data-gestures={gestures}
@@ -804,9 +818,9 @@ function GameMap<T = unknown>({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onDoubleClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; const p = local(e); zoomAt(view.zoom * 2, p.x, p.y); }}
-        onContextMenu={onWaypointChange ? (e) => { e.preventDefault(); onWaypointChange(toMap(local(e))); } : undefined}
+        onContextMenu={onWaypointChange ? (e) => { e.preventDefault(); placeWaypoint(toMap(local(e))); } : undefined}
         onClickCapture={(e) => { if (suppressClick.current) { e.stopPropagation(); e.preventDefault(); suppressClick.current = false; } }}
-        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) select(null); }}
+        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { select(null); setIndexOpen(false); } }}
         onKeyDown={onKeyDown}
       >
         <div
@@ -816,14 +830,19 @@ function GameMap<T = unknown>({
           <MapLayer
             mapWidth={mapWidth} mapHeight={mapHeight} background={background} regions={regions} paths={paths} player={player} waypoint={waypoint} kinds={kinds}
             layout={layout} selectedId={selectedId} interactive onMarker={(m) => select(selectedId === m.id ? null : m)} onCluster={onCluster}
-            renderMarker={renderMarker} lockedName={lockedName} fogId={fogId}
+            renderMarker={renderMarker} lockedName={lockedName}
           />
         </div>
+        <span className="gz-map__reticle" data-on={target ? "" : undefined}><span aria-live="polite">{target?.label}</span></span>
       </div>
 
-      {(search || showChips) && (
-        <div ref={topRef} className="gz-map__top">
-          {search ? (
+      {showIndex && (
+        <div ref={panelRef} id={`${uid}-index`} className="gz-map__panel" role="dialog" aria-label="Index" tabIndex={-1}>
+          <div className="gz-map__index-head">
+            <h3>Index</h3>
+            <button type="button" className="gz-map__panel-close" aria-label="Close" onClick={toggleIndex}>×</button>
+          </div>
+          {search && (
             <div className="gz-map__search">
               <Search className="gz-map__search-icon" size={20} strokeWidth={2.6} tint={false} />
               <input
@@ -845,30 +864,36 @@ function GameMap<T = unknown>({
                 }}
               />
               {query && <button type="button" className="gz-map__search-clear" aria-label="Clear search" onClick={() => setQuery("")}>×</button>}
-              {q && (
-                <ul id={listId} className="gz-map__results" role="listbox" aria-label="Places">
-                  {results.length ? results.map((m, i) => (
-                    <li key={m.id} id={`${listId}-${m.id}`} role="option" aria-selected={i === active} data-active={i === active || undefined} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(m)}>
-                      <span className="gz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--gz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
-                      <span className="gz-map__results-text">
-                        <span>{m.label}</span>
-                        <small>{[kindOf(m)?.label, regionAt(regions, m.x, m.y)?.name].filter(Boolean).join(" · ")}</small>
-                      </span>
-                    </li>
-                  )) : <li className="gz-map__results-empty" role="presentation">No places found</li>}
-                </ul>
-              )}
             </div>
-          ) : null}
-          {showChips && (
-            <div className="gz-map__chips" role="group" aria-label="Show on map">
-              {kindIds.map((k) => (
-                <button key={k} type="button" className="gz-map__chip" aria-pressed={!hiddenSet.has(k)} onClick={() => toggleKind(k)} style={{ "--kc": kinds![k].color ?? "var(--gz-primary)" } as React.CSSProperties}>
-                  <span className="gz-map__chip-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
-                  {kinds![k].label}
-                </button>
-              ))}
-            </div>
+          )}
+          {q ? (
+            <ul id={listId} className="gz-map__results" role="listbox" aria-label="Places">
+              {results.length ? results.map((m, i) => (
+                <li key={m.id} id={`${listId}-${m.id}`} role="option" aria-selected={i === active} data-active={i === active || undefined} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(m)}>
+                  <span className="gz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--gz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
+                  <span className="gz-map__results-text">
+                    <span>{m.label}</span>
+                    <small>{[kindOf(m)?.label, regionAt(regions, m.x, m.y)?.name].filter(Boolean).join(" · ")}</small>
+                  </span>
+                </li>
+              )) : <li className="gz-map__results-empty" role="presentation">No places found</li>}
+            </ul>
+          ) : showKinds && (
+            <ul className="gz-map__index" aria-label="Show on map">
+              {kindIds.map((k) => {
+                const count = searchable.filter((m) => m.kind === k).length, off = hiddenSet.has(k);
+                return (
+                  <li key={k} data-off={off || undefined} style={{ "--kc": kinds![k].color ?? "var(--gz-primary)" } as React.CSSProperties}>
+                    <button type="button" className="gz-map__index-go" aria-label={`${kinds![k].label}, ${count} ${count === 1 ? "place" : "places"}. Go to the first`} disabled={!count} onClick={() => stepKind(k, 1)}>
+                      <span className="gz-map__results-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
+                      <span>{kinds![k].label}</span>
+                      <small>{count}</small>
+                    </button>
+                    <button type="button" className="gz-map__index-eye" aria-label={`Show ${kinds![k].label}`} aria-pressed={!off} onClick={() => toggleKind(k)}>{off ? <EyeOff size={20} /> : <Eye size={20} />}</button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       )}
@@ -879,6 +904,7 @@ function GameMap<T = unknown>({
           className="gz-map__panel"
           role="dialog"
           aria-label={selected.label}
+          tabIndex={-1}
           style={sheetDy ? { translate: `0 ${sheetDy}px`, transition: "none" } : undefined}
         >
           {!wide && (
@@ -903,7 +929,7 @@ function GameMap<T = unknown>({
                 </span>
                 <div className="gz-map__panel-title">
                   <h3>{selected.label}</h3>
-                  <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined].filter(Boolean).join(" · ")}</small>
+                  <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined, away != null ? `${Math.round(away).toLocaleString("en")} ${scale!.unit} away` : undefined].filter(Boolean).join(" · ")}</small>
                 </div>
               </div>
               {selected.subtitle != null && <div className="gz-map__panel-sub">{selected.subtitle}</div>}
@@ -911,23 +937,36 @@ function GameMap<T = unknown>({
               {selected.description != null && <div className="gz-map__panel-desc">{selected.description}</div>}
             </>
           )}
+          {siblings.length > 1 && (
+            <div className="gz-map__steps" role="group" aria-label={kindOf(selected)?.label}>
+              <button type="button" aria-label="Previous place" onClick={() => stepKind(selected.kind!, -1)}><ChevronLeft size={20} /></button>
+              <span>{siblings.findIndex((m) => m.id === selected.id) + 1} of {siblings.length}</span>
+              <button type="button" aria-label="Next place" onClick={() => stepKind(selected.kind!, 1)}><ChevronRight size={20} /></button>
+            </div>
+          )}
         </div>
       )}
 
-      {controls && (
-        <div className="gz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
-          <button type="button" className="gz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
-            <LocateFixed strokeWidth={2.4} />
-          </button>
-          <div className="gz-map__zoom" role="group" aria-label="Zoom">
-            <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
-            <button type="button" aria-label="Zoom out" onClick={() => zoomAt(view.zoom / 1.5)} disabled={view.zoom <= minZ + 1e-6}>−</button>
-          </div>
-        </div>
-      )}
-      {scale && !(selected && !wide) && <div className="gz-map__scale-wrap" style={selected && wide ? { left: panelSize.w + 24 } : undefined}><ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} /></div>}
       {hint && <div className="gz-map__hint" role="status">{hint}</div>}
       {children}
+      </div>
+
+      {(hasIndex || controls || scale) && (
+        <div className="gz-map__bar">
+          {hasIndex && (
+            <button type="button" className="gz-map__bar-index" aria-expanded={showIndex} aria-controls={showIndex ? `${uid}-index` : undefined} onClick={toggleIndex}><List size={20} />Index</button>
+          )}
+          <span className="gz-map__where">{here ? (here.discovered === false ? lockedName : here.name) : ""}</span>
+          {scale && <ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} />}
+          {controls && (
+            <>
+              <button type="button" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}><LocateFixed size={22} strokeWidth={2.2} /></button>
+              <button type="button" aria-label="Zoom out" onClick={() => zoomAt(view.zoom / 1.5)} disabled={view.zoom <= minZ + 1e-6}>−</button>
+              <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -977,7 +1016,6 @@ function MiniMap<T = unknown>({
     if (zoomProp === undefined) setZInner(c);
     onZoomChange?.(c);
   };
-  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
   const [cx, cy] = center ?? (player ? [player.x, player.y] : [mapWidth / 2, mapHeight / 2]);
   const turn = rotate ? player?.heading ?? 0 : 0;
   const half = size / 2;
@@ -1008,7 +1046,7 @@ function MiniMap<T = unknown>({
     >
       <MapLayer
         mapWidth={mapWidth} mapHeight={mapHeight} background={background} regions={regions} paths={paths} player={player} waypoint={waypoint} kinds={kinds}
-        layout={layout} interactive={false} lockedName={lockedName} fogId={fogId} pinScale={0.6} counterRotate={turn}
+        layout={layout} interactive={false} lockedName={lockedName} pinScale={0.6} counterRotate={turn}
       />
     </div>
   );

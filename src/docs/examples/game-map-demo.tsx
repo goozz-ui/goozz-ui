@@ -2,11 +2,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GameMap, type MapPlayer, type MapPoint } from "@/components/ui/game-map";
-import { VillageMapArt } from "@/docs/art/map";
-import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
 export default function GameMapDemo() {
-  const [player, setPlayer] = useState<MapPlayer>({ x: 520, y: 300, heading: 120, label: "Mai (you)", icon: PLAYER_ICON });
+  const [player, setPlayer] = useState<MapPlayer>({ x: 520, y: 300, heading: 120, label: "Mai (you)" });
   const [regions, setRegions] = useState(REGIONS);
   const [waypoint, setWaypoint] = useState<MapPoint | null>(null);
   const hidden = regions.filter((r) => r.discovered === false);
@@ -16,14 +15,14 @@ export default function GameMapDemo() {
       <GameMap
         mapWidth={MAP_W}
         mapHeight={MAP_H}
-        background={<VillageMapArt />}
+        background={MAP_ART}
         markers={MARKERS}
         regions={regions}
         paths={ROUTE}
         kinds={KINDS}
         player={player}
         waypoint={waypoint}
-        onWaypointChange={(p) => { setWaypoint(p); toast("Waypoint set"); }}
+        onWaypointChange={(p) => { setWaypoint(p); toast(p ? "Waypoint set" : "Waypoint cleared"); }}
         scale={{ perUnit: 0.5, unit: "m" }}
         search
         markerActions={(m) => (
@@ -44,10 +43,10 @@ export default function GameMapDemo() {
             toast.success(`Discovered ${next.name}`);
           }}
         >
-          {hidden.length ? `Explore (${hidden.length} left under clouds)` : "Everything explored"}
+          {hidden.length ? `Explore (${hidden.length} left to survey)` : "Everything explored"}
         </Button>
         {waypoint && <Button size="sm" variant="outline" onClick={() => setWaypoint(null)}>Clear waypoint</Button>}
-        <span className="text-sm text-text-muted">Drag, scroll or pinch. Double-click to zoom in, right-click (or long-press) to drop a waypoint.</span>
+        <span className="text-sm text-text-muted">Drag, scroll or pinch. Right-click or long-press to drop a waypoint. On keys: arrows aim, Enter picks, I opens the Index.</span>
       </div>
     </div>
   );

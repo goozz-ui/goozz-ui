@@ -34,7 +34,7 @@ function recorder() {
 }
 
 test("the stroke of a rule's letters is read as it writes it: a width and a colour, or nothing", () => {
-  // .gz-map__region-name: 4px of the map's halo, a property the map itself sets (--gz-map-halo).
+  // .gz-map__label: a stroke of the map's halo, a property the map itself sets (--gz-map-halo).
   const map = withVars(theme, { "--gz-map-halo": palette.page });
   assert.deepEqual(cssTextStroke("4px var(--gz-map-halo)", map), { width: 4, color: palette.page.toLowerCase() });
   // .gz-slot__qty: 3px, a colour of the rule's own.
@@ -55,7 +55,7 @@ test("the stroke of a rule's letters is read as it writes it: a width and a colo
     // The kit writes "paint-order: stroke" (.gz-slot__qty) or "stroke fill" (.gz-map): either way the stroke goes under.
     if (!/^0$/.test(written)) assert.match(body, /paint-order:\s*stroke\b/, `${selectors[0]} draws its stroke under its fill`);
   });
-  assert.deepEqual(strokes.map(([selector]) => selector), [".gz-slot__qty", ".gz-map__region-name", ".gz-map__region-name[data-fog]", ".gz-map__label", ".gz-map__marker:focus-visible .gz-map__label[data-hidden]", ".gz-map__marker:hover .gz-map__label[data-hidden]", ".gz-map__scale", ".gz-plate .gz-statbar__value"]);
+  assert.deepEqual(strokes.map(([selector]) => selector), [".gz-slot__qty", ".gz-map__region-name", ".gz-map__label", ".gz-map__marker:focus-visible .gz-map__label[data-hidden]", ".gz-map__marker:hover .gz-map__label[data-hidden]", ".gz-plate .gz-statbar__value"]);
 });
 
 test("the shadows of a rule's letters are read as a box-shadow's are: never inside, never spread", () => {
@@ -81,7 +81,7 @@ test("the shadows of a rule's letters are read as a box-shadow's are: never insi
   assert.deepEqual(cssTextShadows(underGlass, theme), []);
   plastic.declares('.gz-button:disabled:not([data-pending="true"])', "text-shadow: none");
   // A region name of the map has both: a stroke 4 wide, and a shade 1px down, both in the halo.
-  plastic.declares(".gz-map__region-name", "-webkit-text-stroke: 4px var(--gz-map-halo)", "text-shadow: 0 1px 0 var(--gz-map-halo)");
+  plastic.declares(".gz-map__region-name", "-webkit-text-stroke: 3px color-mix(in srgb, var(--gz-map-halo) 70%, transparent)");
 });
 
 test("the letters are stroked under their fill, and their shadows are cast apart and laid under them", () => {

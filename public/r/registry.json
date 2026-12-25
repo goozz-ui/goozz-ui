@@ -4441,7 +4441,7 @@
       "name": "spatial-game-map",
       "type": "registry:ui",
       "title": "Spatial Game Map",
-      "description": "3D game map: the board, what stands on it, and the sheet a chosen place opens — water, regions, routes, clouds, pins, bubbles, the player, a waypoint.",
+      "description": "3D game map: the board, what stands on it, and the sheet a chosen place opens — a survey sheet, regions, routes, pins, bubbles, the player, a waypoint.",
       "dependencies": [
         "three",
         "@react-three/fiber",

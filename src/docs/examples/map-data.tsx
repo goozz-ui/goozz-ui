@@ -6,6 +6,8 @@ import { CatFace, Lantern, RabbitFace } from "@/docs/art/game";
 
 export const MAP_W = 1200;
 export const MAP_H = 800;
+/** The survey sheet, drawn by scripts/village-map.mjs in the same units. */
+export const MAP_ART = `${import.meta.env.BASE_URL}art/map/village.svg`;
 
 export const KINDS: Record<string, MapKind> = {
   home: { label: "Homes", icon: <Barn />, color: "#F2C14E" },
@@ -31,16 +33,14 @@ export const MARKERS: MapMarker[] = [
 ];
 
 export const REGIONS: MapRegion[] = [
-  { id: "village", name: "Village", points: [[360, 190], [800, 190], [820, 520], [360, 440]], color: "#E9A23B", labelAt: [600, 205] },
-  { id: "paddies", name: "Rice paddies", points: [[60, 610], [500, 610], [500, 780], [60, 780]], color: "#5E9E3E", labelAt: [190, 640] },
-  { id: "river", name: "River bend", points: [[0, 470], [420, 555], [600, 545], [1000, 425], [1200, 375], [1200, 465], [1000, 515], [600, 632], [420, 645], [0, 560]], color: "#4F97C7", labelAt: [880, 500] },
+  { id: "village", name: "Village", points: [[360, 190], [800, 190], [820, 520], [360, 440]], color: "#E9A23B", labelAt: [590, 146] },
+  { id: "paddies", name: "Rice paddies", points: [[60, 610], [500, 610], [500, 780], [60, 780]], color: "#5E9E3E", labelAt: [300, 632] },
+  { id: "river", name: "River bend", points: [[0, 470], [420, 555], [600, 545], [1000, 425], [1200, 375], [1200, 465], [1000, 515], [600, 632], [420, 645], [0, 560]], color: "#4F97C7", labelAt: [800, 556] },
   { id: "grove", name: "Bamboo grove", points: [[20, 140], [230, 140], [230, 280], [20, 280]], discovered: false },
   { id: "hill", name: "Temple hill", points: [[880, 0], [1200, 0], [1200, 280], [960, 240]], discovered: false },
 ];
 
 export const ROUTE: MapPath[] = [
   { id: "to-festival", label: "Quest route", dashed: true, points: [[470, 290], [500, 320], [560, 340]] },
-  { id: "to-paddy", label: "To the south paddy", dashed: true, color: "#6FB0D6", points: [[600, 430], [600, 650], [500, 720], [420, 720]] },
+  { id: "to-paddy", label: "To the south paddy", dashed: true, color: "#2F5D73", points: [[600, 430], [600, 650], [500, 720], [420, 720]] },
 ];
-
-export const PLAYER_ICON = <CatFace />;

@@ -161,7 +161,7 @@ test("a length is read as CSS writes it: px, a bare 0, cqw, and calc() over leng
     ["calc(var(--lift) + 4px)", "calc(var(--lift) - 1px)", "calc(var(--gz-depth-lift) + 10px)", "calc(4px + 2px)", "calc((8px - 2px) / -2)", "calc(1px * -3)", "calc(8px / 2)", "calc(2 * (3px + 1px))", "-4px", "calc(var(--lift) + 12px)"].map((text) => cssPx(text, read)),
     [12, 7, tokens.depth.lift + 10, 6, -3, -3, 4, 8, -4, 20],
   );
-  // A share and px together (.gz-map__chips' mask), a share alone, and degrees for a stop that goes round.
+  // A share and px together (a mask), a share alone, and degrees for a stop that goes round.
   assert.deepEqual([cssAmount("calc(100% - 24px)", read), cssAmount("55%", read), cssAmount("9deg", read)], [place(-24, 100), place(0, 55), place(0, 0, 0, 9)]);
   // What cannot be read: a property nothing defines, another unit, a value left over.
   for (const unreadable of ["calc(var(--nothing) + 4px)", "calc(1px + 1em)", "calc(8px 2px)", "calc(8px / 0)", "calc(", "var(--nothing)", "8px 4px", "calc(8px) 4px"]) {
@@ -365,9 +365,11 @@ test("a background is painted layer by layer, the last of the rule first, and a 
 const RULE_OWN = [
   "--gz-scene-x", "--gz-scene-y", "--gz-scene-glow", "--gz-scene-fill",
   "--gz-gauge-tone",
-  "--gz-map-cloud",
+  "--gz-map-fog",
   "--gz-map-halo",
-  "--gz-map-water",
+  "--gz-map-ink",
+  "--gz-map-paper",
+  "--gz-map-route",
   "--edge",
   "--element",
   "--face",

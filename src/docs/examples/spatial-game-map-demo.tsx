@@ -1,21 +1,14 @@
 import * as React from "react";
 import { useArt } from "@/docs/art/plate";
-import type { MapMarker, MapPoint } from "@/components/ui/game-map";
+import type { MapMarker } from "@/components/ui/game-map";
 import { Button } from "@/components/ui/button";
-import { SpatialButton, SpatialGameMap, iconMarkup } from "@/spatial";
-import { villageMapImage } from "@/docs/art/map";
-import { useMaterial } from "@/docs/site/palette";
+import { SpatialButton, SpatialGameMap } from "@/spatial";
 import type { MapView } from "@/spatial/game-map-state";
 import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
-import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
 /** Where the player stands, as the 2D demo holds it. */
 const PLAYER = { x: 520, y: 300, heading: 120, label: "Mai (you)" };
-
-/** The ferry across the river: the one solid route of the board, the kind its dashed ones are dashed against. */
-const FERRY = { id: "ferry", label: "River ferry", points: [[300, 560], [420, 600]] as MapPoint[] };
-
-
 
 /** The places of the 2D demo, each where the 2D demo has it: "Your house" with its picture as an image URL, the only form a
  *  WebGL face draws (the 2D demo gives the same painted picture as a React node, <Scene />). */
@@ -37,19 +30,10 @@ export default function SpatialGameMapDemo() {
   const hiddenNote = hiddenKinds.length ? ` · hidden ${hiddenKinds.join(", ")}` : "";
   const viewNote = view ? ` · zoom ${view.zoom.toFixed(2)} · centre ${Math.round(view.x)}, ${Math.round(view.y)}` : "";
   const art = useArt();
-  // The village map and home picture of the 2D demo, as the image URLs a WebGL face draws: the map's terrain and painted
-  // objects are put together on a canvas once, again when the material changes.
-  const material = useMaterial();
-  const [mapArt, setMapArt] = React.useState<string>();
-  React.useEffect(() => {
-    let live = true;
-    villageMapImage(material, iconMarkup).then((url) => live && setMapArt(url), (error: unknown) => console.error("The village map could not be drawn", error));
-    return () => { live = false; };
-  }, [material]);
   const homePicture = art("village-scene");
   const places = React.useMemo(() => placesWith(homePicture), [homePicture]);
-  const underClouds = regions.filter((region) => region.discovered === false).length;
-  const cloudsAtFirst = REGIONS.filter((region) => region.discovered === false).length;
+  const unsurveyed = regions.filter((region) => region.discovered === false).length;
+  const blankAtFirst = REGIONS.filter((region) => region.discovered === false).length;
   const chosen = places.find((marker: MapMarker) => marker.id === selected);
 
   return (
@@ -60,14 +44,14 @@ export default function SpatialGameMapDemo() {
           <Button
             size="sm"
             variant="secondary"
-            disabled={!underClouds}
+            disabled={!unsurveyed}
             onClick={() => setRegions((rs) => rs.map((region) => (region.discovered === false ? { ...region, discovered: true } : region)))}
           >
-            {underClouds ? `Explore (${underClouds} under clouds)` : "Everything explored"}
+            {unsurveyed ? `Explore (${unsurveyed} to survey)` : "Everything explored"}
           </Button>
-          {underClouds < cloudsAtFirst && (
+          {unsurveyed < blankAtFirst && (
             <Button size="sm" variant="outline" onClick={() => setRegions(REGIONS)}>
-              Clouds again
+              Blank again
             </Button>
           )}
           {selected && (
@@ -80,7 +64,7 @@ export default function SpatialGameMapDemo() {
       status={
         chosen
           ? `${chosen.label}${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
-          : `${regions.length - underClouds} of ${regions.length} regions named${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
+          : `${regions.length - unsurveyed} of ${regions.length} regions named${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
       }
       camera={{ position: [0.15, 0.85, 1.85], fov: 38 }}
       target={[0, 0.45, 0]}
@@ -93,12 +77,12 @@ export default function SpatialGameMapDemo() {
         label="Village map"
         mapWidth={MAP_W}
         mapHeight={MAP_H}
-        background={mapArt}
+        background={MAP_ART}
         regions={regions}
-        paths={[...ROUTE, FERRY]}
+        paths={ROUTE}
         markers={places}
         kinds={KINDS}
-        player={{ x: PLAYER.x, y: PLAYER.y, heading: PLAYER.heading, label: PLAYER.label, icon: PLAYER_ICON }}
+        player={{ x: PLAYER.x, y: PLAYER.y, heading: PLAYER.heading, label: PLAYER.label }}
         waypoint={waypoint ? [560, 360] : null}
         selectedId={selected}
         search

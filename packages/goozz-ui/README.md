@@ -175,7 +175,7 @@ Goozz UI ships ready-made game screens and simulation widgets, not just buttons.
 | [Quest Log](https://www.goozz.io/docs/components/quest-log/) | Quest journal with tabs, objectives, rewards, time left, claim, track and abandon, plus a HUD QuestTracker |
 | [Achievements](https://www.goozz.io/docs/components/achievements/) | Badge grid with locked, hidden and unlocked states, progress, points, filter and an unlock toast |
 | [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | Login calendar with claimed, today, missed and upcoming days, streak and countdown; inline or in a dialog |
-| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | A world map that works like a maps app (pins, clusters, place panel, search, filter chips, waypoints, clouds over unexplored land) and a HUD minimap with edge arrows |
+| [Game Map and MiniMap](https://www.goozz.io/docs/components/game-map/) | An open-world map drawn as a survey sheet (inked pins, clusters, an Index with search, place panel, waypoints with a red route, a reticle for keys and gamepads, blank unexplored land) and a HUD minimap with edge arrows |
 | [Game Moments](https://www.goozz.io/docs/components/game-moments/) | Full-screen beats for game feel: a cut-in, skill charge, victory banner, combo counter, scoreboard, character portrait, speed lines and screen flash, or all together with `GameMoments` |
 
 ```tsx

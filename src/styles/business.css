@@ -389,7 +389,7 @@
     :is(.gz-knob__cap, .gz-status--pill, .gz-chart__pill, .gz-chart__plot, .gz-timer__dial,
         .gz-clock__tag, .gz-price, .gz-rarity, .gz-currency, .gz-currency__add, .gz-scoreboard__row,
         .gz-combo__badge, .gz-slot, .gz-gallery__card, .gz-tcard__face, .gz-portrait__frame,
-        .gz-character__level, .gz-map__controls, .gz-map__fab, .gz-map__zoom, .gz-map__chip,
+        .gz-character__level,
         .gz-minimap, .gz-inventory__tabs, .gz-inventory__sort, .gz-shop__tabs, .gz-shop__item,
         .gz-perks__card, .gz-buffs__buff, .gz-skill__face, .gz-skill__side, .gz-craft__tabs,
         .gz-craft__recipe, .gz-orders__note, .gz-ranks__tabs, .gz-ranks__row, .gz-quests__row,
@@ -400,7 +400,7 @@
       text-shadow: none;
     }
     :is(.gz-ach__medal, .gz-character__portrait, .gz-craft__bench, .gz-clock__sky, .gz-dialogue__portrait,
-        .gz-dialogue__name, .gz-map, .gz-map__pin, .gz-minimap__view, .gz-orders__pin, .gz-perks__check,
+        .gz-dialogue__name, .gz-map, .gz-minimap__view, .gz-orders__pin, .gz-perks__check,
         .gz-quests__giver, .gz-ranks__step, .gz-shop__ribbon, .gz-skill__points, .gz-skill__stage,
         .gz-skill__badge, .gz-skill__zoom, .gz-tcard__head, .gz-tcard__art, .gz-tcard__back-mark) {
       box-shadow: none;
@@ -413,7 +413,6 @@
       background: color-mix(in srgb, var(--rarity, var(--gz-text)) 7%, var(--gz-surface));
       border-color: var(--edge);
     }
-    .gz-map__pin { background: var(--kc); }
     :scope[data-material] :is(.gz-gallery__card, .gz-shop__item, .gz-perks__card, .gz-quests__row,
         .gz-ach__badge, .gz-daily__tile, .gz-buffs__buff, .gz-dialogue__choice, .gz-cal__day,
         .gz-inventory__tab, .gz-ranks__tab, .gz-shop__tab, .gz-craft__tab, .gz-craft__recipe):is(:hover, :active) {
