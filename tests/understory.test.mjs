@@ -61,7 +61,8 @@ test("rock faces are solid, and thin grass keeps its fuller picture near the pla
   const w = read("src/docs/understory/world.ts"); assert.match(w, /\^\(rock_moss\|rock_face\|boulder/); assert.match(w, /keep: t === "sedge" \|\| t === "grass"/);
 });
 
-test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", async () => {
+// the quick CI job installs no packages
+test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", { skip: !existsSync(new URL("node_modules/three", root)) }, async () => {
   const { gait, GAITS } = await import("../src/docs/understory/hiker.ts"), b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
   for (const { clip, T } of GAITS) { const a = j.animations.find((x) => x.name === clip); assert.ok(a, `no clip ${clip}`); assert.ok(Math.abs(Math.max(...a.samplers.map((s) => j.accessors[s.input].max[0])) - T) < 0.02, `${clip} is not ${T} s`); }
   let was = 0; for (let v = 0; v <= 5.6; v += 0.1) { const { share, rate } = gait(v); assert.ok(Number.isFinite(rate) && share.every((x) => x >= 0 && x <= 1) && share[0] + share[1] + share[2] < 1.0001, `at ${v}`); assert.ok(rate >= was - 0.02, `slower steps at ${v}`); was = rate; }
