@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 12 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 13 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -9,6 +9,39 @@ Machine-readable: https://www.goozz.io/play/catalog.json
 ## Games
 
 Small games you can play right now, built only from kit parts.
+
+### Understory
+
+A walk through a photoreal forest valley, from one dawn to the next, in five levels: a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves and a summit above the clouds. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
+
+- Store page: https://www.goozz.io/play/understory/
+- Play: https://www.goozz.io/play/understory/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-understory.tsx
+- Shelf: Games
+- Tags: game, exploration, 3D
+- License: MIT
+
+#### What is inside
+
+- Five levels, from dawn mist to a night with wolves
+- Red deer, wolves and ravens that react to you
+- Field notes, a valley map and touch controls
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, GameShellStage, QuestTracker, GameMap, DayClock, Progress, Button, Card } from "@goozz-ui/ui";
+```
+
+The full source of this game is the file below: read it, copy it, change it.
 
 ### Mochi Moon
 

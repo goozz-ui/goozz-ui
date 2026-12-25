@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 12 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 13 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -12,6 +12,7 @@
       "title": "Games",
       "description": "Small games you can play right now, built only from kit parts.",
       "items": [
+        "understory",
         "mochi-moon",
         "honeyhill",
         "bloomguard",
@@ -42,6 +43,44 @@
     }
   ],
   "items": [
+    {
+      "id": "understory",
+      "title": "Understory",
+      "shelf": "Games",
+      "tagline": "One day in a wild valley",
+      "pitch": "A walk through a photoreal forest valley, from one dawn to the next, in five levels: a misty lakeshore, an old spruce forest, a white water…",
+      "description": "A walk through a photoreal forest valley, from one dawn to the next, in five levels: a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves and a summit above the clouds. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.",
+      "tags": [
+        "game",
+        "exploration",
+        "3D"
+      ],
+      "inside": [
+        "Five levels, from dawn mist to a night with wolves",
+        "Red deer, wolves and ravens that react to you",
+        "Field notes, a valley map and touch controls"
+      ],
+      "url": "https://www.goozz.io/play/understory/",
+      "play": {
+        "label": "Play",
+        "url": "https://www.goozz.io/play/understory/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-understory.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-understory.tsx"
+      },
+      "license": "MIT",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage, QuestTracker, GameMap, DayClock, Progress, Button, Card } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
     {
       "id": "mochi-moon",
       "title": "Mochi Moon",
