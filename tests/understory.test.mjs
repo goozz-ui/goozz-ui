@@ -28,22 +28,23 @@ test("jumping is told on both kinds of screen, and the frame rate shows", () => 
 });
 
 test("every goal has what the engine needs to finish it, and every note can be found", async () => {
-  const { CHAPTERS, NOTES, FOUND } = await import("../src/docs/understory/chapters.ts"); assert.equal(CHAPTERS.length, 6); assert.equal(FOUND.length, 6);
+  const { CHAPTERS, NOTES } = await import("../src/docs/understory/chapters.ts"); assert.equal(CHAPTERS.length, 6); const found = [["print", "water", "deer"], ...CHAPTERS.slice(1).map((c) => c.goals.flatMap((g) => g.note ?? []))];
   CHAPTERS.forEach((c, i) => {
     if (i) assert.ok(c.light, `${c.id} has its own light`);
     c.goals.forEach((g, k) => {
       const name = `${c.id} ${k}`; if (g.kind === "own") return assert.equal(i, 0, name);
+      if (g.kind === "vista") assert.ok(k < c.goals.length - 1, `${name}: a story ends with the hiker still walking`);
       if (g.kind === "use" || g.kind === "vista") assert.ok(g.prompt, `${name} prompt`);
       if (g.kind === "vista") assert.ok(g.view, `${name} view`);
       if (g.kind === "still") assert.ok(g.secs, `${name} secs`);
       if (g.kind === "watch") assert.ok(g.see, `${name} see`);
       if (g.kind === "dark") assert.ok(c.lamp, `${name} lamp`);
       assert.ok(Math.min(...c.path.map((p) => Math.hypot(p[0] - g.at[0], p[1] - g.at[1]))) < 20, `${name} lies near the path`);
-      if (g.note) assert.ok(NOTES[g.note] && FOUND[i].includes(g.note), `${name} note ${g.note}`);
+      if (g.note) assert.ok(NOTES[g.note] && found[i].includes(g.note), `${name} note ${g.note}`);
     });
-    assert.ok(c.end.title && c.end.text);
+    assert.ok(Math.max(...c.start.slice(0, 2).map((v) => Math.abs(v - 320))) < 312, `${c.id} starts inside the map`);
   });
-  assert.deepEqual(FOUND.flat().sort(), Object.keys(NOTES).sort());
+  assert.deepEqual(found.flat().sort(), Object.keys(NOTES).sort());
 });
 
 test("the sound rings close without a seam, so wind and water never tick or start over", async () => {

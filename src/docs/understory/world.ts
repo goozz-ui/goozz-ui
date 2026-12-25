@@ -133,14 +133,15 @@ void main(){ ${CLIP}
   float wet=smoothstep(2.2,.0,water-uWet*.4)*.9+uWet*uWet*.45+wt*.2; alb*=mix(1.,.5,clamp(wet,0.,1.));
   // five animals went down to drink: pairs of cloven prints pressed into the mud
   float dent=0.; { vec2 q=vW.xz-vec2(493.1,547.6); q=vec2(dot(q,vec2(.86,-.51)),dot(q,vec2(.51,.86))); if(abs(q.x)<.8&&abs(q.y)<2.6) for(int k=0;k<4;k++){ float f=float(k), s=q.y+f*.137, i=floor(s/.44); vec2 e=vec2(q.x-(f-1.5)*.34-(mod(i,2.)-.5)*.12-.05*(h21(vec2(i,f))-.5),s-(i+.5)*.44); float a=(h21(vec2(f,i+9.))-.5)*.5; e=vec2(e.x*cos(a)-e.y*sin(a),e.x*sin(a)+e.y*cos(a)); e.x=abs(e.x)-.025-.008*e.y/.055; float l=length(e/vec2(.022,.056)); dent=max(dent,smoothstep(1.12,.72,l)); } } if(dent>0.){ alb*=1.-.6*dent; wet=max(wet,dent); hh*=1.-.7*dent; N=normalize(mix(N,n,dent*.8)); }
-  float rough=mix(.95,mix(.75,.28,clamp(wet-hh*.4,0.,1.)),clamp(wet,0.,1.)); float ao=(.28+.72*hh)*mix(1.,.80,trees*(1.-far*.4)); if(!out_){ under_(0.); stood_(); }
+  float rough=mix(.95,mix(.75,.28,clamp(wet-hh*.4,0.,1.)),clamp(wet,0.,1.)); float ao=(.28+.72*hh)*mix(1.,.80,trees*(1.-far*.4)); if(!out_) under_(0.); stood_();
   gl_FragColor=pack(lit(alb,N,rough,ao,sunlight(vW,n,1.),.035),1.); }`, { uAlb: { value: alb }, uNrm: { value: nrm }, uMask: { value: L.maskTex }, uZone: { value: L.zoneTex } });
     const patch = (x0: number, z0: number, s: number, n: number) => {
-      const w = n + 3, pos = new Float32Array(w * w * 3), nor = new Float32Array(w * w * 3), v = new THREE.Vector3(), idx: number[] = [], st = s / n;
-      for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) { const o = (j * w + i) * 3, skirt = i === 0 || j === 0 || i === w - 1 || j === w - 1, x = x0 + Math.min(Math.max(i - 1, 0), n) * st, z = z0 + Math.min(Math.max(j - 1, 0), n) * st; L.normal(x, z, v, Math.max(0.5, st)); pos[o] = x; pos[o + 1] = L.height(x, z) - (skirt ? st * 0.8 : 0); pos[o + 2] = z; nor[o] = v.x; nor[o + 1] = v.y; nor[o + 2] = v.z; }
+      const w = n + 3, pos = new Float32Array(w * w * 3), nor = new Float32Array(w * w * 3), v = new THREE.Vector3(), idx: number[] = [], st = s / n, Y = new Float32Array(w * w); for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) Y[j * w + i] = L.height(x0 + (i - 1) * st, z0 + (j - 1) * st);
+      for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) { const o = (j * w + i) * 3, skirt = i === 0 || j === 0 || i === w - 1 || j === w - 1, a = Math.min(Math.max(i, 1), n + 1), b = Math.min(Math.max(j, 1), n + 1), c = b * w + a; v.set(Y[c - 1] - Y[c + 1], 2 * st, Y[c - w] - Y[c + w]).normalize(); pos[o] = x0 + (a - 1) * st; pos[o + 1] = Y[c] - (skirt ? st * 0.8 : 0); pos[o + 2] = z0 + (b - 1) * st; nor[o] = v.x; nor[o + 1] = v.y; nor[o + 2] = v.z; }
       for (let j = 0; j < w - 1; j++) for (let i = 0; i < w - 1; i++) { const a = j * w + i; idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); g.setIndex(idx); g.computeBoundingSphere(); return g;
     };
+    this.piece = patch;
     this.cut = (x0, z0, s, n) => {
       if (n < 32 || !crags(x0, z0)) return patch(x0, z0, s, n);
       /* where rock stands steep the ground is no longer a sheet: every point is pushed out or in along its normal, bed by bed */
@@ -153,13 +154,18 @@ void main(){ ${CLIP}
     };
     for (let z = 0; z < SIZE; z += 32) for (let x = 0; x < SIZE; x += 32) { const e = new THREE.BufferGeometry(), m = new THREE.Mesh(e, mat), t = new THREE.Mesh(e, mat), c = new THREE.Mesh(e, this.solidDepth); this.scene.add(m); this.mirrorScene.add(t); this.casters.add(c); this.patches.push({ x, z, n: 0, m, t, c }); }
     this.focus(465, 530, true);
-    for (let z = -2560; z < 3200; z += 320) for (let x = -2560; x < 3200; x += 320) if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) { const near = x >= -320 && z >= -320 && x < 960 && z < 960; this.scene.add(new THREE.Mesh(patch(x, z, 320, near ? 64 : 26), mat)); }
+    for (let z = -2560; z < 3200; z += 320) for (let x = -2560; x < 3200; x += 320) if (x < 0 || z < 0 || x >= SIZE || z >= SIZE) { const near = x >= -320 && z >= -320 && x < 960 && z < 960, m = new THREE.Mesh(patch(x, z, 320, near ? 64 : 26), mat); this.scene.add(m); this.hills.push({ x, z, m, parts: [] }); }
   }
+  /** the country round the map: big coarse squares, cut into small ones where someone walks */
+  private hills: { x: number; z: number; m: THREE.Mesh; parts: { x: number; z: number; n: number; m: THREE.Mesh }[] }[] = []; private piece!: (x: number, z: number, s: number, n: number) => THREE.BufferGeometry;
   private cut!: (x: number, z: number, s: number, n: number) => THREE.BufferGeometry; private patches: { x: number; z: number; n: number; m: THREE.Mesh; t: THREE.Mesh; c: THREE.Mesh }[] = []; private eye = new THREE.Vector2(1e9, 0); private todo: (() => void)[] = [];
   /** Give the ground round this place its finest grain. In play it is cut one patch a frame, so nobody feels it. */
   focus(x: number, z: number, now = false) {
-    if (now || Math.hypot(this.eye.x - x, this.eye.y - z) > 24) { this.eye.set(x, z); this.todo = this.patches.map((p) => ({ p, d: Math.hypot(p.x + 16 - x, p.z + 16 - z) })).sort((a, b) => a.d - b.d).flatMap(({ p, d }) => { p.c.visible = d < 85; const n = d < 95 ? 64 : d < 200 ? 32 : 16; return p.n === n ? [] : [() => { p.m.geometry.dispose(); p.n = n; p.m.geometry = p.t.geometry = p.c.geometry = this.cut(p.x, p.z, 32, n); }]; }); }
-    if (now) { this.todo.forEach((f) => f()); this.todo = []; } else this.todo.shift()?.();
+    if (now || Math.hypot(this.eye.x - x, this.eye.y - z) > 24) { this.eye.set(x, z); this.todo = this.patches.map((p) => ({ p, d: Math.hypot(p.x + 16 - x, p.z + 16 - z) })).sort((a, b) => a.d - b.d).flatMap(({ p, d }) => { p.c.visible = d < 85; const n = d < 95 ? 64 : d < 200 ? 32 : 16; return p.n === n ? [] : [() => { p.m.geometry.dispose(); p.n = n; p.m.geometry = p.t.geometry = p.c.geometry = this.cut(p.x, p.z, 32, n); }]; });
+      const off = (h: { x: number; z: number }, s: number) => Math.hypot(Math.max(h.x - x, x - h.x - s, 0), Math.max(h.z - z, z - h.z - s, 0));
+      for (const h of this.hills) { const d = off(h, 320), all = h.parts; if (d < 150 && !all.length) this.todo.push(() => { for (let k = 0; k < 16; k++) { const q = { x: h.x + (k % 4) * 80, z: h.z + (k >> 2) * 80, n: 16, m: h.m }; q.m = new THREE.Mesh(this.piece(q.x, q.z, 80, 16), h.m.material); this.scene.add(q.m); all.push(q); } h.m.visible = false; this.eye.x = 1e9; /* and look again which of them are close */ }); else if (d > 420 && all.length) this.todo.push(() => { for (const q of all.splice(0)) { this.scene.remove(q.m); q.m.geometry.dispose(); } h.m.visible = true; }); else for (const q of all) { const n = off(q, 80) < 45 ? 80 : off(q, 80) < 110 ? 32 : 16; if (n !== q.n) this.todo[n > 32 ? "unshift" : "push"](() => { q.m.geometry.dispose(); q.n = n; q.m.geometry = this.piece(q.x, q.z, 80, n); }); } }
+    }
+    if (now) { for (let f; (f = this.todo.shift()); ) f(); } else { this.todo.shift()?.(); this.spread(x, z); }
   }
   readonly solidDepth = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: "void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "void main(){ gl_FragColor=vec4(1.); }", colorWrite: false });
 
@@ -272,17 +278,23 @@ void main(){ ${CLIP}
   /** how thick the growth is round a body here: 0 = open ground, 1 = as thick as it gets */
   brush(x: number, z: number) {
     let k = 0; for (let j = Math.floor((z - 0.8) / 6); j <= (z + 0.8) / 6; j++) for (let i = Math.floor((x - 0.8) / 6); i <= (x + 0.8) / 6; i++) for (const o of this.tile(i, j)) { const d = Math.hypot(o.v[0] - x, o.v[2] - z); if (d < 0.8 && (o.k[0] !== "b" || o.v[3] > 0.6)) k += BRUSH[o.k[0]] * o.v[3] * (1 - d / 0.8); }
-    for (let j = -1; j <= 1; j += 2) for (let i = -1; i <= 1; i += 2) for (const t of this.cells.get(Math.floor((x + i * 1.2 + 320) / 20) * 1000 + Math.floor((z + j * 1.2 + 320) / 20)) ?? []) { const n = this.treeKind[t]; if (!/^(b[abc]|y.)$/.test(n)) continue; const v = this.treeData[t], d = Math.hypot(v[0] - x, v[2] - z), r = (n[0] === "b" ? 0.95 : 1.3) * v[3]; if (d < r) k += 0.45 * (1 - d / r); }
+    for (let j = -1; j <= 1; j += 2) for (let i = -1; i <= 1; i += 2) for (const t of this.cells.get(Math.floor((x + i * 1.2 + 3200) / 20) * 1000 + Math.floor((z + j * 1.2 + 3200) / 20)) ?? []) { const n = this.treeKind[t]; if (!/^(b[abc]|y.)$/.test(n)) continue; const v = this.treeData[t], d = Math.hypot(v[0] - x, v[2] - z), r = (n[0] === "b" ? 0.95 : 1.3) * v[3]; if (d < r) k += 0.45 * (1 - d / r); }
     return Math.min(1, k);
   }
   set(k: string, x: number, y: number, z: number, s: number, a: number, seed = 0.3) { this.props.push({ k, v: [x, y, z, s, Math.cos(a), Math.sin(a), seed] }); }
+  /** the forest goes on wherever the walk does: the nearest squares without trees yet are planted, a few at a time */
+  private wood!: (i: number, j: number) => void; private wooded = new Set<number>(); private woodAt = new THREE.Vector2(1e9, 0); private bare: [number, number][] = [];
+  private spread(x: number, z: number) {
+    if (Math.max(Math.abs(x - 320), Math.abs(z - 320)) < 180) return; const W = 40, R = 440; if (Math.hypot(this.woodAt.x - x, this.woodAt.y - z) > 20) { this.woodAt.set(x, z); this.bare = []; for (let j = Math.floor((z - R) / W); j <= (z + R) / W; j++) for (let i = Math.floor((x - R) / W); i <= (x + R) / W; i++) if (!this.wooded.has(i * 4096 + j) && (i < -7 || j < -7 || i > 22 || j > 22)) this.bare.push([i, j]); const d = ([i, j]: [number, number]) => Math.hypot((i + 0.5) * W - x, (j + 0.5) * W - z); this.bare.sort((a, b) => d(b) - d(a)); }
+    for (let n = 0; n < 3; n++) { const q = this.bare.pop(); if (!q) return; this.wooded.add(q[0] * 4096 + q[1]); this.wood(...q); }
+  }
   /** one more tree, after the forest stands */
   grow!: (k: string, x: number, z: number, s: number) => void;
   put(k: string, x: number, z: number, s: number, a: number, dy = 0, seed = 0.3) { this.props.push({ k, v: [x, this.land.height(x, z) + dy, z, s, Math.cos(a), Math.sin(a), seed] }); }
 
   private plant() {
-    const L = this.land, r = rnd(77);
-    const tree = (k: string, x: number, z: number, s: number, by = false) => { const a = r() * 6.283, q = r(); if (!by && open(x, z)) return; if (!by && x > 440 && x < 600 && z > 290 && z < 436) s *= 1.28; const i = this.treeData.length; this.treeData.push([x, L.height(x, z) - 0.12, z, s, Math.cos(a), Math.sin(a), q]); this.treeKind.push(k); const c = Math.floor((x + 320) / 20) * 1000 + Math.floor((z + 320) / 20); (this.cells.get(c) ?? this.cells.set(c, []).get(c)!).push(i); if (k[0] === "s") this.solid(x, z, 0.34 * s); else if (k[0] === "y" || k === "bi") this.solid(x, z, 0.16); else if (/^b[abc]$/.test(k)) this.solid(x, z, 0.1 * s, true); };
+    const L = this.land; let r = rnd(77);
+    const tree = (k: string, x: number, z: number, s: number, by = false) => { const a = r() * 6.283, q = r(); if (!by && open(x, z)) return; if (!by && x > 440 && x < 600 && z > 290 && z < 436) s *= 1.28; const i = this.treeData.length; this.treeData.push([x, L.height(x, z) - 0.12, z, s, Math.cos(a), Math.sin(a), q]); this.treeKind.push(k); const c = Math.floor((x + 3200) / 20) * 1000 + Math.floor((z + 3200) / 20); (this.cells.get(c) ?? this.cells.set(c, []).get(c)!).push(i); if (k[0] === "s") this.solid(x, z, 0.34 * s); else if (k[0] === "y" || k === "bi") this.solid(x, z, 0.16); else if (/^b[abc]$/.test(k)) this.solid(x, z, 0.1 * s, true); };
     this.grow = (k, x, z, s) => tree(k, x, z, s, true);
     // frames of the first shot, by hand
     for (const [k, x, z, s] of [["sa", 509.6, 555.2, 1.02], ["sb", 510.4, 563.8, 1.1], ["sa", 499.4, 566.4, 0.95], ["sc", 497.2, 551.6, 1.05], ["bi", 488.4, 566.2, 1.5], ["bi", 473.5, 551.5, 1.25], ["ya", 494.6, 569.6, 0.9]] as [string, number, number, number][]) tree(k, x, z, s);
@@ -297,6 +309,8 @@ void main(){ ${CLIP}
       const wat = inside ? L.water(px, pz) : 12, edge = wat < 9 ? 0.3 : 0.06;
       if (t < edge) tree("bi", px, pz, 1.1 + r() * 0.9); else if (t < edge + 0.52) tree(["sa", "sb", "sc"][(r() * 3) | 0], px, pz, 0.72 + r() * 0.5); else if (t < edge + 0.78) tree(["ya", "yb"][(r() * 2) | 0], px, pz, 0.6 + r() * 0.5); else tree(["ba", "bb", "bc", "yc"][(r() * 4) | 0], px, pz, 0.7 + r() * 0.5);
     }
+    // the same forest further out, one square of 40 m at a time; what grows in a square never depends on the way there
+    this.wood = (i, j) => { r = rnd(hash(i, j)); for (let z = j * 40; z < j * 40 + 39; z += 3.3) for (let x = i * 40; x < i * 40 + 39; x += 3.3) { const px = x + r() * 3.3, pz = z + r() * 3.3, q = r(), t = r(); if (r() > 0.6 || q > 0.56 || (Math.min(px, pz) > -300 && Math.max(px, pz) < 942) || L.height(px, pz) < LAKE + 2 || steep(L, px, pz) > 1.6) continue; tree(t < 0.06 ? "bi" : t < 0.58 ? ["sa", "sb", "sc"][(r() * 3) | 0] : t < 0.84 ? ["ya", "yb"][(r() * 2) | 0] : ["ba", "bb", "bc", "yc"][(r() * 4) | 0], px, pz, t < 0.06 ? 1.1 + r() * 0.9 : 0.68 + r() * 0.5); } };
     // rocks and wood
     const rocks = ["rock01", "rock02", "rock03", "rock04", "rock05", "rock06"].map((n) => "rock_moss_set_01_" + n).concat(["07", "08", "09", "10", "11", "12", "13"].map((n) => "rock_moss_set_02_rock" + n));
     const strew = (r: () => number, x0: number, x1: number, z0: number, z1: number, bed = 0) => { for (let z = z0; z < z1; z += 4.4) for (let x = x0; x < x1; x += 4.4) {
@@ -367,9 +381,9 @@ void main(){ ${CLIP}
       const band = (e: number) => Math.min(Math.max((e * 1.08 - d) / (e * 0.16), 0), 1), n = band(a), m = band(b);
       if (n > 0) put(K.near, n); if ((K.keep || n < 1) && m > 0) put(K.mid, n > 0 && !K.keep ? -n : m); if (m < 1 && K.far.length && d < c) put(K.far, m > 0 ? -m : Math.min(1, (c - d) / (c * 0.12)));
     };
-    for (const [c, list] of this.cells) { const cx = Math.floor(c / 1000) * 20 - 310, cz = (c % 1000) * 20 - 310, d = Math.hypot(cx - p.x, cz - p.z); if (d > 950 || (d > 60 && !seen(cx, cz, 24))) continue; for (const i of list) { const v = this.treeData[i], e = Math.hypot(v[0] - p.x, v[2] - p.z); place(this.kinds[this.treeKind[i]], v, e, seen(v[0], v[2], 6)); } }
+    for (const [c, list] of this.cells) { const cx = Math.floor(c / 1000) * 20 - 3190, cz = (c % 1000) * 20 - 3190, d = Math.hypot(cx - p.x, cz - p.z); if (d > 950 || (d > 60 && !seen(cx, cz, 24))) continue; for (const i of list) { const v = this.treeData[i], e = Math.hypot(v[0] - p.x, v[2] - p.z); place(this.kinds[this.treeKind[i]], v, e, seen(v[0], v[2], 6)); } }
     for (const o of this.props) { const d = Math.hypot(o.v[0] - p.x, o.v[2] - p.z); place(this.kinds[o.k], o.v, d, seen(o.v[0], o.v[2], 6), o.k[5] === "f" ? Math.min(1.2, Math.max(1, o.v[3])) : Math.max(1, o.v[3])); }
-    const R = (p.x > 60 && p.x < 240 && p.z > 300 && p.z < 500 ? 76 : 46) * Math.min(1, Q + 0.2), T = 6; for (let tz = Math.floor((p.z - R) / T); tz <= (p.z + R) / T; tz++) for (let tx = Math.floor((p.x - R) / T); tx <= (p.x + R) / T; tx++) { const cx = (tx + 0.5) * T, cz = (tz + 0.5) * T; if (cx < 0 || cz < 0 || cx > SIZE || cz > SIZE || Math.hypot(cx - p.x, cz - p.z) > R + 5 || !seen(cx, cz, 5)) continue; for (const o of this.tile(tx, tz)) { const d = Math.hypot(o.v[0] - p.x, o.v[2] - p.z), K = this.kinds[o.k]; if (d < K.r[1] * 1.08) place(K, o.v, d, true, 1); } }
+    const R = (p.x > 60 && p.x < 240 && p.z > 300 && p.z < 500 ? 76 : 46) * Math.min(1, Q + 0.2), T = 6; for (let tz = Math.floor((p.z - R) / T); tz <= (p.z + R) / T; tz++) for (let tx = Math.floor((p.x - R) / T); tx <= (p.x + R) / T; tx++) { const cx = (tx + 0.5) * T, cz = (tz + 0.5) * T; if (Math.hypot(cx - p.x, cz - p.z) > R + 5 || !seen(cx, cz, 5)) continue; for (const o of this.tile(tx, tz)) { const d = Math.hypot(o.v[0] - p.x, o.v[2] - p.z), K = this.kinds[o.k]; if (d < K.r[1] * 1.08) place(K, o.v, d, true, 1); } }
     for (const k of Object.values(this.kinds)) for (const m of [...k.near, ...k.mid, ...k.far]) m.flush();
     for (const [a, b] of this.twins) b.visible = a.visible;
   }

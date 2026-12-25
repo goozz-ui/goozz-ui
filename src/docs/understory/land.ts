@@ -74,8 +74,9 @@ export class Land {
     return out.set(this.height(x - e, z) - this.height(x + e, z), 2 * e, this.height(x, z - e) - this.height(x, z + e)).normalize();
   }
 
+  /* past the edge of the map there is no mask: dry woodland without a trail, as the ground is painted there */
   private at(d: Uint8ClampedArray, x: number, z: number, c: number) {
-    return d[(Math.min(Math.max(z | 0, 0), SIZE - 1) * SIZE + Math.min(Math.max(x | 0, 0), SIZE - 1)) * 4 + c] / 255;
+    return x < 0 || z < 0 || x >= SIZE || z >= SIZE ? (c === 1 ? 0.75 : 1) : d[(Math.min(Math.max(z | 0, 0), SIZE - 1) * SIZE + Math.min(Math.max(x | 0, 0), SIZE - 1)) * 4 + c] / 255;
   }
   /** metres to open water, up to 12 */
   water(x: number, z: number) { return this.at(this.mask, x, z, 0) * 12; }

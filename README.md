@@ -112,7 +112,7 @@ Press dimples into eight 3D sweets, stretch the springy moon rabbit and follow a
 
 [![Understory on Goozz Play](public/play/art/understory.webp)](https://www.goozz.io/play/understory/play/)
 
-Walk through one day in a wild valley: a misty lakeshore at dawn, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves, and a summit above the clouds. Read tracks, watch red deer, mend a dam and find out why the valley changed. No fighting. [Play now](https://www.goozz.io/play/understory/play/).
+Walk anywhere in a wild valley: a misty lakeshore at dawn, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves, and a summit above the clouds. Read tracks, watch red deer, mend a dam and find out why the valley changed. Climb any cliff, swim the lake, or walk on past the edge of the map. No fighting. [Play now](https://www.goozz.io/play/understory/play/).
 
 Move with WASD, look with the mouse, run with Shift, jump with Space and crouch with C. On a phone, turn to landscape and use the stick. The forest is drawn with three.js from Poly Haven scans; the interface is Goozz Plastic. See the [demo](src/docs/examples/demo-understory.tsx), the [engine](src/docs/understory/) and the [asset credits](THIRD_PARTY_NOTICES.md).
 
