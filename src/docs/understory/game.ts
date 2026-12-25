@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { Actor, bodies } from "./actors";
 import { Hiker } from "./hiker";
 import { Film } from "./render";
+import { pace, sharp } from "./sharp";
 import { LAKE } from "./land";
 import { World } from "./world";
 import { Forest } from "./sound";
@@ -39,7 +40,7 @@ export class Game {
   private get C() { return CHAPTERS[this.ch]; } private get goal(): Goal | undefined { return this.ch ? this.C.goals[this.hud.step] : undefined; }
   private subs = new Set<() => void>(); private raf = 0; stepOnly = false; touch = false; private last = 0; private clock = 0; paused = false; dead = false; calm = false;
   p = new V(505, 18, 560); private vel = new V(); yaw = 4.74; private pitch = -0.04; private face = 4.4; private crouch = false; ranger: Hiker | null = null; private stub: THREE.Mesh | null = null; deer: Deer[] = [];
-  private act: null | { kind: "vault" | "climb" | "top"; t: number; from: THREE.Vector3; to: THREE.Vector3; h: number } = null; private crags: Crag[] = [{ x: 436, z: 500.2, foot: PLACES.foot, wall: [], y: 0 }, { x: 276, z: 246, foot: [279.4, 246], wall: [], y: 0 }]; private K = this.crags[0]; private watch = 0; private dist = 3.1; private side = 0.5; private rise = 1.62; private fov = lens(35); private sunAlt = 3.4; private sunShown = -9; private vista = 0; filmT = 0; private stepped = 0; private hintT = 0; private seen = new V(); private wet = 0; private ran = false; private fpsN = 0; private fpsT = 0; private seenN = 0; private seenT = 0; private slow = 0; private spare = 0; private shake = 0;
+  private act: null | { kind: "vault" | "climb" | "top"; t: number; from: THREE.Vector3; to: THREE.Vector3; h: number } = null; private crags: Crag[] = [{ x: 436, z: 500.2, foot: PLACES.foot, wall: [], y: 0 }, { x: 276, z: 246, foot: [279.4, 246], wall: [], y: 0 }]; private K = this.crags[0]; private watch = 0; private dist = 3.1; private side = 0.5; private rise = 1.62; private fov = lens(35); private sunAlt = 3.4; private sunShown = -9; private vista = 0; filmT = 0; private stepped = 0; private hintT = 0; private seen = new V(); private wet = 0; private ran = false; private fpsN = 0; private fpsT = 0; private seenN = 0; private seenT = 0; private sharp = sharp(); private shake = 0;
 
   constructor(private canvas: HTMLCanvasElement, base: string, readonly controls = createGameControls(BINDINGS)) { this.world = new World(base); }
   on = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
@@ -156,9 +157,7 @@ export class Game {
   /* ---- each frame ---- */
   private loop = (now: number) => {
     if (this.dead) return; this.raf = requestAnimationFrame(this.loop); const dt = Math.min(Math.max(now - this.last, 0) / 1000, 0.066); this.last = now; if (this.stepOnly) return; this.tick(this.paused ? 0 : dt);
-    this.fpsN++; if (now - this.fpsT > 1500) { const f = (this.fpsN * 1000) / (now - this.fpsT); this.fpsN = 0; this.fpsT = now; this.slow = f < 42 ? this.slow + 1 : 0; if (this.slow >= 2 && document.visibilityState === "visible" && this.film.scale > 0.55) { this.film.scale = Math.max(0.55, this.film.scale * 0.85); this.world.quality = Math.max(0.6, this.world.quality * 0.92); this.slow = 0; this.spare = -1; }
-      /* time to spare: draw finer, up to two pixels a point, until the first dip says that was the limit */
-      if (this.spare >= 0 && this.hud.phase !== "film") { const top = Math.max(1, Math.min(window.devicePixelRatio || 1, 2) / 1.5); if (f < 52 && this.film.scale > 1) { this.film.scale = Math.max(1, this.film.scale / 1.16); this.spare = -1; } else if (f > 57 && this.film.scale < top && ++this.spare > 2) { this.film.scale = Math.min(top, this.film.scale * 1.16); this.spare = 0; } } }
+    this.fpsN++; if (now - this.fpsT > 1500) { const f = (this.fpsN * 1000) / (now - this.fpsT), Q = this.sharp; this.fpsN = 0; this.fpsT = now; if (document.visibilityState === "visible") pace(Q, f, this.hud.phase === "film" ? 0 : Math.max(1, Math.min(window.devicePixelRatio || 1, 2) / 1.5)); this.film.scale = Q.scale; this.world.quality = Math.min(1, Math.sqrt(Q.scale)); }
     this.seenN++; if (now - this.seenT > 500) { this.set({ fps: Math.round((this.seenN * 1000) / (now - this.seenT)) }); this.seenN = 0; this.seenT = now; }
   };
   tick(dt: number) {
@@ -170,7 +169,7 @@ export class Game {
     if (this.card > 0 && (this.card -= dt) <= 0) this.set({ arriving: false }); const fade = this.going !== null ? 0 : this.hud.phase === "film" ? L.fade : 1; L.fade = damp(L.fade, fade, this.going !== null ? 6 : 3, dt); if (this.going !== null && L.fade < 0.02) this.arrive(this.going); if (this.hud.phase !== "film") this.world.focus(this.p.x, this.p.z); L.bars = damp(L.bars, this.hud.phase === "play" ? 0 : 1, 2.5, dt);
     (u.uPush.value as THREE.Vector4).set(this.p.x, this.p.y, this.p.z, 1); this.wake.lerp(this.p, 1 - Math.exp(-3.2 * dt)); if (this.wake.distanceTo(this.p) > 2.5) this.wake.copy(this.p); (u.uWake.value as THREE.Vector4).set(this.wake.x, this.wake.y, this.wake.z, 0.09); { const a = this.foot("foot_l"), b = this.foot("foot_r"), on = this.act ? 0 : 0.17; (u.uLegL.value as THREE.Vector4).set(a.x, a.y - 0.1, a.z, on); (u.uLegR.value as THREE.Vector4).set(b.x, b.y - 0.1, b.z, on); } this.ranger?.tick(dt); this.plant(dt); F.body.copy(this.ranger?.root.position ?? this.p); for (const d of this.deer) d.a.mixer.update(dt);
     this.sound.tick(dt, this.world.listen(this.cam), this.sunAlt, this.rain, !!this.C.light?.stars); (u.uWind.value as THREE.Vector4).z = 0.2 + 0.42 * this.sound.gust + 0.22 * this.rain; this.cam.updateProjectionMatrix(); F.draw(this.cam, this.hud.phase === "film" ? this.seen : this.p);
-    this.set({ minutes: Math.round(this.ch ? lerp(this.C.clock[0], this.C.clock[1], this.lk) : 340 + clamp((this.sunAlt - 3.4) / 6.4, 0, 1) * 72), x: Math.round(this.p.x * 2) / 2, z: Math.round(this.p.z * 2) / 2, heading: Math.round((((Math.PI - this.yaw) * 180) / Math.PI / 5)) * 5 });
+    this.set({ minutes: Math.round(this.ch ? lerp(this.C.clock[0], this.C.clock[1], this.lk) : 340 + clamp((this.sunAlt - 3.4) / 12.1, 0, 1) * 72), x: Math.round(this.p.x * 2) / 2, z: Math.round(this.p.z * 2) / 2, heading: Math.round((((Math.PI - this.yaw) * 180) / Math.PI / 5)) * 5 });
   }
 
   private walk(dt: number) {
@@ -263,10 +262,10 @@ export class Game {
   /* ---- light: the sun climbs as the story does ---- */
   private sun(now = false, dt = 0) {
     const U = this.world.u; (U.uZen.value as THREE.Vector4).w = 0; (U.uHor.value as THREE.Vector4).w = 0; (U.uCloud.value as THREE.Vector4).set(0, 0, 0, 0); U.uRain.value = 0; U.uWet.value = 0.5; this.world.level = LAKE; this.world.drops.visible = false;
-    const s = this.hud.step, want = this.hud.phase === "vista" || this.hud.phase === "end" ? 9.8 : this.sunFor ?? [3.4, 3.7, 4, 4.5, 5.2, 6.4, 7.4][s] ?? 7.4; const rate = this.hud.phase === "vista" ? 0.22 : 0.06; this.sunAlt = now ? want : this.sunAlt + clamp(want - this.sunAlt, -4, 4) * (1 - Math.exp(-rate * 21 * dt));
-    const e = (this.sunAlt * Math.PI) / 180, a = ((100.5 - (9.8 - this.sunAlt) * 0.6) * Math.PI) / 180, d = new V(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)), k = clamp((this.sunAlt - 1) / 9, 0, 1);
-    this.world.setSun(d, new THREE.Color(8.4 + 2 * k, 3.9 + 2 * k, 1.35 + 1.6 * k), lerp(0.46, 0.66, k), new THREE.Color(lerp(0.95, 1, k), lerp(0.98, 0.98, k), lerp(1.06, 1.0, k))); if (Math.abs(this.sunShown - this.sunAlt) > 0.09 || now) { this.sunShown = this.sunAlt; this.world.land.castShade(d); }
-    const L = this.film.look; L.exposure = lerp(7, 1.6, clamp((this.sunAlt - 3.4) / 5, 0, 1) ** 0.8) * (this.gain ?? 1); L.warm = 0.12 + k * 0.6; L.mist = lerp(0.8, 0.78, k) * this.thin; L.haze = 1; L.mistTop = lerp(4.2, 6, k); L.sea = 0; this.world.mirrors = true;
+    const s = this.hud.step, want = this.hud.phase === "vista" || this.hud.phase === "end" ? 15.5 : this.sunFor ?? [3.4, 8, 12, 14, 15, 15.5, 15.5][s] ?? 15.5, step = this.sunFor === null ? 0.1 * dt : 9; this.sunAlt = now ? want : this.sunAlt + clamp(want - this.sunAlt, -step, step); /* slow enough that nobody sees the shadows walk */
+    const e = (this.sunAlt * Math.PI) / 180, a = ((100.5 - (9.8 - this.sunAlt) * 0.6) * Math.PI) / 180, d = new V(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)), k = clamp((this.sunAlt - 1) / 9, 0, 1), hi = clamp((this.sunAlt - 8) / 6, 0, 1);
+    this.world.setSun(d, new THREE.Color(8.4 + 2 * k + 0.8 * hi, 3.9 + 2 * k + 1.9 * hi, 1.35 + 1.6 * k + 2.1 * hi), lerp(0.46, 0.66, k), new THREE.Color(lerp(0.95, 1, k), lerp(0.98, 0.98, k), lerp(1.06, 1.0, k))); if (Math.abs(this.sunShown - this.sunAlt) > 0.2 || now) { this.sunShown = this.sunAlt; this.world.land.castShade(d); }
+    const L = this.film.look; L.exposure = lerp(7, 1.6, clamp((this.sunAlt - 3.4) / 5, 0, 1) ** 0.8) * (this.gain ?? 1); L.warm = 0.12 + k * 0.6; L.mist = lerp(0.8, 0.78, k) * this.thin; L.haze = 1; L.mistTop = lerp(4.2, 6, k); L.sea = 0; L.adapt = 0.55; this.world.mirrors = true;
   }
   /** the light of a level that has its own hour: it moves from the first state to the second as the goals fall */
   private light(l: Light, now = false, dt = 0) {
@@ -276,7 +275,7 @@ export class Game {
     v3("zen", 1, U.uZen); v3("hor", l.stars, U.uHor); (U.uCloud.value as THREE.Vector4).set(m("cloud"), m("dark"), 0, 0); U.uWet.value = Math.max(m("wet"), this.rain); U.uRain.value = this.rain; W.drops.visible = this.rain > 0.02;
     // the dam holds: rain and river fill the basin
     if (this.C.id === "meadow") { const full = this.hud.step >= 9 ? POND.full : this.hud.step >= 7 ? lerp(POND.dry, POND.full, 0.22 * (this.hud.step - 6)) : POND.dry + 0.06 * this.rain; this.pond += clamp(full - this.pond, 0, (this.hud.phase === "vista" ? 0.16 : 0.07) * dt); if ((this.crack -= dt) < 0 && this.rain > 0.4) { this.crack = 9 + Math.random() * 14; this.sound.thunder(); } }
-    W.pond.position.y = this.pond; W.level = this.C.id === "meadow" ? this.pond : LAKE; const L = this.film.look; this.night = now ? 1 : damp(this.night, l.stars && !this.hud.lamp ? 1.75 : 1, 0.55, dt); L.exposure = m("exposure") * this.night; /* with the lamp out, the eye opens */ L.warm = m("warm"); L.mist = m("mist") * this.thin; L.haze = m("haze"); L.mistTop = l.top; L.sea = l.sea ?? 0; W.mirrors = this.C.id === "meadow" || (this.p.y < 40 && this.p.z > 430);
+    W.pond.position.y = this.pond; W.level = this.C.id === "meadow" ? this.pond : LAKE; const L = this.film.look; this.night = now ? 1 : damp(this.night, l.stars && !this.hud.lamp ? 1.75 : 1, 0.55, dt); L.exposure = m("exposure") * this.night; /* with the lamp out, the eye opens */ L.warm = m("warm"); L.mist = m("mist") * this.thin; L.haze = m("haze"); L.mistTop = l.top; L.sea = l.sea ?? 0; L.adapt = l.stars ? 0 : 0.55; W.mirrors = this.C.id === "meadow" || (this.p.y < 40 && this.p.z > 430);
   }
   /** the lamp hangs from the right hand */
   private carry(dt: number) {

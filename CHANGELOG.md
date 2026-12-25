@@ -1,5 +1,20 @@
 # Goozz UI changelog
 
+## 0.42.2 · 2026-12-25
+
+### Fixed
+
+- Understory: when the frame rate dropped once, the picture stayed less sharp until the page was reloaded. The sharpness now comes back when the frames come easily again.
+- Understory: a young tree between the camera and the hiker opens up, so he is never hidden behind a branch.
+- Understory: the forest floor no longer smears on slopes, or shows a repeating pattern far away.
+
+### Changed
+
+- Understory: in the first level the sun climbs above the hill while you walk, so it reaches the forest floor and throws long shadows.
+- Understory: light under the trees comes from the gaps between them, and the eye adapts slowly between shade and open ground.
+- Understory: low plants cover the floor between the ferns, and the needles of young trees are darker.
+- Understory: the mirror of the lake is drawn only where the lake can be seen, so the forest has less to draw.
+
 ## 0.42.1 · 2026-12-25
 
 ### Fixed

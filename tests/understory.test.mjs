@@ -61,6 +61,13 @@ test("rock faces are solid, and thin grass keeps its fuller picture near the pla
   const w = read("src/docs/understory/world.ts"); assert.match(w, /\^\(rock_moss\|rock_face\|boulder/); assert.match(w, /keep: t === "sedge" \|\| t === "grass"/);
 });
 
+test("sharpness lost in a slow moment comes back, and a machine at its limit is not teased for ever", async () => {
+  const { pace, sharp } = await import("../src/docs/understory/sharp.ts"), s = sharp(), run = (n, fps) => { for (let i = 0; i < n; i++) pace(s, fps, 4 / 3); };
+  run(2, 30); assert.equal(s.scale, 0.85); run(60, 60); assert.ok(Math.abs(s.scale - 4 / 3) < 1e-9); run(1, 48); assert.ok(s.scale >= 1 && s.scale < 1.2);
+  // frames come easily only while the picture is coarse: how often does it change its mind in an hour?
+  const m = sharp(); let turns = 0, was = 1; for (let i = 0; i < 2400; i++) { pace(m, m.scale > 0.9 ? 35 : 60, 1); if (m.scale !== was) turns++; was = m.scale; } assert.ok(turns < 40, `${turns} changes`); assert.ok(m.scale >= 0.55);
+});
+
 // the quick CI job installs no packages
 test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", { skip: !existsSync(new URL("node_modules/three", root)) }, async () => {
   const { gait, GAITS } = await import("../src/docs/understory/hiker.ts"), b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());

@@ -87,9 +87,9 @@ export class World {
       this.total += 3;
       const count = <T,>(p: Promise<T>) => p.then((x) => { this.loaded++; return x; });
       const [land, sky, alb, nrm, props, plants, sa, sb, sc, ya, yb, yc, ba, bb, bc, birch] = await Promise.all([count(Land.load(this.base)), fetch(this.base + "sky.json").then((r) => r.json() as Promise<{ sunU: number; sh: number[][] }>), count(this.layers(["g0", "g1", "g2", "g3", "g4"], true)), count(this.layers(["g0_n", "g1_n", "g2_n", "g3_n", "g4_n"], false)), glb("props"), glb("plants"), glb("spruce_a"), glb("spruce_b"), glb("spruce_c"), glb("young_a"), glb("young_b"), glb("young_c"), glb("baby_a"), glb("baby_b"), glb("baby_c"), glb("birch")]);
-      this.land = land; shape(land); this.streams = carve(land); this.sky = sky; this.u.uShade.value = land.shade; this.u.uCanopy.value = land.maskTex;
+      this.land = land; shape(land); this.streams = carve(land); this.sky = sky; this.u.uShade.value = land.shade;
       const st = this.img("sky"); st.wrapS = THREE.RepeatWrapping; st.anisotropy = 1; this.u.uSkyMap.value = st;
-      this.detail = { uAlb: { value: alb }, uNrm: { value: nrm } }; this.ground(alb, nrm); this.forest({ sa, sb, sc, ya, yb, yc, ba, bb, bc, birch }); this.plants(plants); this.rocks(props); this.plant(); dress(this); water(this, this.streams);
+      this.detail = { uAlb: { value: alb }, uNrm: { value: nrm } }; this.ground(alb, nrm); this.forest({ sa, sb, sc, ya, yb, yc, ba, bb, bc, birch }); this.plants(plants); this.rocks(props); this.plant(); this.u.uCanopy.value = land.canopy(this.treeData.map((v, i) => { const k = this.treeKind[i]; return [v[0], v[2], (k[0] === "b" && k !== "bi" ? 0.8 : k[0] === "s" ? 3.1 : 2.3) * v[3]]; })); dress(this); water(this, this.streams);
       await Promise.all(this.jobs);
     } finally { clearInterval(tick); }
     onProgress(1);
@@ -104,24 +104,27 @@ export class World {
 uniform sampler2DArray uAlb,uNrm; uniform sampler2D uMask,uZone; uniform float uRain;
 ${TIDE}
 vec4 A(vec2 p,float l){ return vec4(texture(uAlb,vec3(p,l),FINE).rgb,0.); }
+vec2 gx_,gy_; vec4 G(sampler2DArray t,vec2 p,float s,float o,float l){ return textureGrad(t,vec3(p*s+o,l),gx_*s*.6,gy_*s*.6); }
 void main(){ ${CLIP}
   vec3 n=normalize(vN); vec2 m2=vW.xz/640.; vec4 mk=texture2D(uMask,m2), zn=texture2D(uZone,m2); bool out_=any(greaterThan(abs(m2-.5),vec2(.5)));
   float d=distance(vW,uEye), water=out_?12.:mk.r*12., trail=out_?8.:mk.b*8., trees=out_?.75:mk.g;
   float n1=fbm(vW.xz*.23), n2=fbm(vW.xz*1.7+4.), slope=1.-n.y;
   float wt=smoothstep(1.25+n2*.9,.35,trail); wt=max(wt,smoothstep(1.9,.9,water+n2*1.4-.5)*.8);
-  float wp=smoothstep(1.1,.2,water+(n2-.5)*1.6), wr=smoothstep(.20,.34,slope+(n2-.5)*.12), wm=smoothstep(.42,.62,n1+.10*trees)*(1.-wt);
-  vec2 p=vW.xz; float far=smoothstep(26.,90.,d);
-  vec3 h; vec4 a0=A(p*.5,0.),a1=A(p*.42+.3,1.),a2=A(p*.55+.7,2.),a3=A(p*.5+.2,3.);
-  vec4 q0=texture(uNrm,vec3(p*.5,0.),FINE),q1=texture(uNrm,vec3(p*.42+.3,1.),FINE),q2=texture(uNrm,vec3(p*.55+.7,2.),FINE),q3=texture(uNrm,vec3(p*.5+.2,3.),FINE);
-  vec4 w=vec4((1.-wm)*(1.-wt),wt,wm*(1.-wt),0.); w.xyz*=1.-wp; w.w=wp; float mud=smoothstep(2.1,1.2,length((vW.xz-vec2(493.1,547.6))*vec2(1.,.8))+n2*.7); w=mix(w,vec4(0.,0.,1.,0.),mud); wm*=1.-mud;
+  float wp=smoothstep(1.1,.2,water+(n2-.5)*1.6), wr=smoothstep(.20,.34,slope+(n2-.5)*.12), wm=smoothstep(.46,.70,n1+.10*trees-.35*smoothstep(.05,.25,slope))*(1.-wt);
+  vec2 p=vW.xz; float far=smoothstep(40.,130.,d);
+  vec3 side=pow(abs(n),vec3(5.)); side/=side.x+side.y+side.z; float die=ign(gl_FragCoord.xy+uTick*5.588238); vec3 dx3=dFdx(vW),dy3=dFdy(vW); vec2 g=p; gx_=dx3.xz; gy_=dy3.xz; if(die>side.y){ if(die>side.y+side.x){ g=vec2(vW.x,vW.y); gx_=dx3.xy; gy_=dy3.xy; } else { g=vec2(vW.y,vW.z); gx_=dx3.yz; gy_=dy3.yz; } }
+  vec4 a0=G(uAlb,g,.5,0.,0.),a1=G(uAlb,g,.42,.3,1.),a2=G(uAlb,g,.55,.7,2.),a3=G(uAlb,g,.5,.2,3.);
+  vec4 q0=G(uNrm,g,.5,0.,0.),q1=G(uNrm,g,.42,.3,1.),q2=G(uNrm,g,.55,.7,2.),q3=G(uNrm,g,.5,.2,3.);
+  /* the same floor again, larger, so the eye finds no tile */ float big=G(uNrm,g,.071,.37,0.).b;
+  vec4 w=vec4((1.-.3*wm)*(1.-wt),wt,.3*wm*(1.-wt),0.); w.xyz*=1.-wp; w.w=wp; float mud=smoothstep(2.1,1.2,length((vW.xz-vec2(493.1,547.6))*vec2(1.,.8))+n2*.7); w=mix(w,vec4(0.,0.,1.,0.),mud); wm*=1.-mud;
   vec4 e=w*2.+vec4(q0.b,q1.b,q2.b,q3.b)*step(.001,w); float top=max(max(e.x,e.y),max(e.z,e.w))-.35; w=max(e-top,0.); w/=dot(w,vec4(1.));
-  a1.rgb=mix(a1.rgb,vec3(dot(a1.rgb,vec3(.4,.5,.1))),.45); vec3 alb=a0.rgb*vec3(.34,.36,.38)*w.x+a1.rgb*vec3(.62,.66,.70)*w.y+a2.rgb*vec3(.58,.62,.60)*w.z+a3.rgb*.7*w.w; vec4 q=q0*w.x+q1*w.y+q2*w.z+q3*w.w; float hh=q.b;
+  a1.rgb=mix(a1.rgb,vec3(dot(a1.rgb,vec3(.4,.5,.1))),.45); vec3 alb=a0.rgb*vec3(.30,.345,.345)*w.x+a1.rgb*vec3(.62,.66,.70)*w.y+a2.rgb*vec3(.38,.41,.36)*w.z+a3.rgb*.7*w.w; vec4 q=q0*w.x+q1*w.y+q2*w.z+q3*w.w; float hh=q.b;
   vec3 tn=vec3(q.xy*2.-1.,1.); tn.y=-tn.y; vec3 N=normalize(n+vec3(tn.x,0.,tn.y)*1.35*(1.-far*.7));
-  float mm=wm*(.55+.45*smoothstep(.2,.75,n2+.25*hh))*(1.-wp); alb=mossy(alb,clamp(mm*1.05,0.,.94),p,hh*.75+n2*.35);
+  alb*=.62+.76*big; float mm=wm*(.55+.45*smoothstep(.2,.75,n2+.25*hh))*(1.-wp); alb=mossy(alb,clamp(mm*(.25+.6*hh),0.,.55),p,hh*.75+n2*.35);
   if(wr>.01){ vec3 b=pow(abs(n),vec3(4.)); b/=b.x+b.y+b.z; float tilt=(fbm(vW.xz*.045)-.5)*9.; vec2 px=vec2(vW.z,-vW.y-tilt*.35)*.42,pz=vec2(vW.x,-vW.y-tilt*.35)*.42; vec4 rx=A(px,4.),rz=A(pz,4.),ry=A(p*.42,4.); vec4 nx=texture(uNrm,vec3(px,4.)),nz=texture(uNrm,vec3(pz,4.)),ny=texture(uNrm,vec3(p*.42,4.));
     /* the same scan four times larger underneath, so the cliff has big beds as well as small ones and the tile never shows */
     vec2 PX=px*.23+.37, PZ=pz*.23+.61; vec4 mx=texture(uNrm,vec3(PX,4.)),mz=texture(uNrm,vec3(PZ,4.)); float mb=(mx.b*b.x+mz.b*b.z+.5*b.y); nx.xy=mix(nx.xy,mx.xy,.45); nz.xy=mix(nz.xy,mz.xy,.45);
-    vec3 r=(rx.rgb*b.x+rz.rgb*b.z+ry.rgb*b.y); r*=(.45+1.1*mb)*(.7+.6*fbm(vW.xz*.4+vW.y*.6));
+    vec3 r=(rx.rgb*b.x+rz.rgb*b.z+ry.rgb*b.y); r*=(.45+1.1*mb)*(.7+.6*tri(vW*.5,n));
     vec3 rn=normalize(n+vec3((nz.x*2.-1.)*b.z+(ny.x*2.-1.)*b.y,-(nx.y*2.-1.)*b.x-(nz.y*2.-1.)*b.z,(nx.x*2.-1.)*b.x-(ny.y*2.-1.)*b.y)*1.9); if(vW.x<400.&&vW.x>205.&&vW.z>140.&&vW.z<345.){ /* beds of rock and the stains that run down them */ float bed=vnoise(vec2(vW.y*1.5+n1*3.,vW.x*.02))*.6+vnoise(vec2(vW.y*5.3+n1*5.,vW.z*.05))*.4, run=vnoise(vec2(dot(vW.xz,vec2(1.1,-.9))+n2*.6,vW.y*.07)); r*=(.62+.76*bed)*mix(1.,.52,smoothstep(.56,.80,run)*smoothstep(.25,.5,slope)); r=mix(r,r*vec3(1.12,.98,.82),smoothstep(.45,.75,n1)); } float rh=nx.b*b.x+nz.b*b.z+ny.b*b.y; r=mossy(r,smoothstep(.55,.85,rn.y+.4*(n2-.5))*.85,p,rh); float k=smoothstep(.3,.7,wr+(rh-hh)*.4); alb=mix(alb,r,k); N=normalize(mix(N,rn,k)); hh=mix(hh,rh,k); }
   if(vW.z<486.&&vW.x<226.&&vW.x>90.&&vW.z>320.){ /* the bed of the lost pond: silt that dried and split */
     alb=mix(alb,mix(vec3(.105,.088,.040),vec3(.165,.130,.058),n2)*(.55+.6*hh),smoothstep(1.06,.86,length((vW.xz-vec2(157.,404.))/vec2(56.,74.))+(n2-.5)*.2)*(1.-wt*.6)*.85); float bog=smoothstep(1.12,.80,length((vW.xz-vec2(157.,444.))/vec2(47.,27.))+(n2-.5)*.22)*step(vW.y,31.4+n2); if(bog>0.){ vec2 cp=vW.xz*1.55+vec2(fbm(vW.xz*.9),fbm(vW.zx*.9+3.))*.9, ci=floor(cp), cf=cp-ci; float e1=9.,e2=9.; for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){ vec2 g=vec2(i,j), o=g+vec2(h21(ci+g),h21(ci+g+17.))-cf; float l=dot(o,o); if(l<e1){ e2=e1; e1=l; } else if(l<e2) e2=l; } float ed=sqrt(e2)-sqrt(e1), damp_=clamp(uRain*1.2+smoothstep(.5,.0,vW.y-29.35),0.,1.), crack=smoothstep(.13,.02,ed)*(1.-damp_*.7)*smoothstep(34.,12.,d); vec3 silt=mix(vec3(.155,.128,.092),vec3(.225,.190,.140),n1*.6+hh*.4)*(.85+.3*smoothstep(.0,.35,ed)); silt=mix(silt,vec3(.040,.032,.024),damp_*.8); alb=mix(alb,silt*(1.-.86*crack),bog*.92); N=normalize(mix(N,n,bog*.55)); hh=mix(hh,1.-crack,bog*.8); wm*=1.-bog; } }
@@ -155,7 +158,7 @@ void main(){ ${CLIP}
   private cut!: (x: number, z: number, s: number, n: number) => THREE.BufferGeometry; private patches: { x: number; z: number; n: number; m: THREE.Mesh; t: THREE.Mesh; c: THREE.Mesh }[] = []; private eye = new THREE.Vector2(1e9, 0); private todo: (() => void)[] = [];
   /** Give the ground round this place its finest grain. In play it is cut one patch a frame, so nobody feels it. */
   focus(x: number, z: number, now = false) {
-    if (now || Math.hypot(this.eye.x - x, this.eye.y - z) > 24) { this.eye.set(x, z); this.todo = this.patches.map((p) => ({ p, d: Math.hypot(p.x + 16 - x, p.z + 16 - z) })).sort((a, b) => a.d - b.d).flatMap(({ p, d }) => { p.c.visible = d < 130; const n = d < 95 ? 64 : d < 200 ? 32 : 16; return p.n === n ? [] : [() => { p.m.geometry.dispose(); p.n = n; p.m.geometry = p.t.geometry = p.c.geometry = this.cut(p.x, p.z, 32, n); }]; }); }
+    if (now || Math.hypot(this.eye.x - x, this.eye.y - z) > 24) { this.eye.set(x, z); this.todo = this.patches.map((p) => ({ p, d: Math.hypot(p.x + 16 - x, p.z + 16 - z) })).sort((a, b) => a.d - b.d).flatMap(({ p, d }) => { p.c.visible = d < 85; const n = d < 95 ? 64 : d < 200 ? 32 : 16; return p.n === n ? [] : [() => { p.m.geometry.dispose(); p.n = n; p.m.geometry = p.t.geometry = p.c.geometry = this.cut(p.x, p.z, 32, n); }]; }); }
     if (now) { this.todo.forEach((f) => f()); this.todo = []; } else this.todo.shift()?.();
   }
   readonly solidDepth = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: "void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "void main(){ gl_FragColor=vec4(1.); }", colorWrite: false });
@@ -166,15 +169,15 @@ void main(){ ${CLIP}
     const vs = /* glsl */ `attribute vec4 ia,ib,color; varying vec2 vL; void main(){ vec3 p=spin(position,ib)*ia.w; vL=p.xz; vec3 w=p+ia.xyz; vN=spin(normal,ib); w=sway(w,ia.xyz,color.g*ia.w,color.b+ib.z,.0016); w=part(w,ia.xyz,color.g); vW=w; vUv=uv; vC=color; vI=vec4(ib.z,ib.w,ia.w,ia.y); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
     const fade = "if(faded(vI.y)) discard;";
     const fs = wood ? /* glsl */ `uniform sampler2D uMap,uNm; void main(){ ${CLIP} ${fade} vec3 n=normalize(vN); ${wrap ? "vec2 w2=abs(n.xz)+.02; w2*=w2*w2; w2/=w2.x+w2.y; vec2 ua=vW.zy*vec2(.9,.75),ub=vW.xy*vec2(.9,.75); vec3 c=texture2D(uMap,ua,FINE).rgb*w2.x+texture2D(uMap,ub,FINE).rgb*w2.y; vec3 qa=texture2D(uNm,ua,FINE).rgb*2.-1.,qb=texture2D(uNm,ub,FINE).rgb*2.-1.; c*=mix(.50,1.10,smoothstep(.62,.98,qa.z*w2.x+qb.z*w2.y)); vec3 N=normalize(n+vec3(qb.x*w2.y,-(qa.y*w2.x+qb.y*w2.y),qa.x*w2.x)*1.5);" : "vec3 c=keen(uMap,vUv,texture2D(uMap,vUv,FINE).rgb,.45); vec3 q=texture2D(uNm,vUv,FINE).rgb*2.-1.; c*=mix(.50,1.10,smoothstep(.62,.98,q.z)); q.xy*=1.7; vec3 N=bump(n,vW,vUv,q);"} float up=vW.y-vI.w; under_(up); stood_(); float b0=tri(vW*3.1,n), b1=tri(vW*30.,n); vec2 mp=vW.xz; float m=smoothstep(2.4,.0,up+2.6*b0-.7)*smoothstep(.30,.62,b0+.25*b1-.22*n.z); c=${tint}; c*=.72+.62*b1; c=mossy(c,m*.9,mp+vW.y*.8,b1); float lich=smoothstep(.50,.66,tri(vW*vec3(5.5,3.2,5.5)+vI.x*20.,n))*smoothstep(.25,.6,b1)*.55; c=mix(c,vec3(.22,.245,.19),lich*(1.-m)); gl_FragColor=pack(lit(c,N,.9,vC.r*mix(.55,.8,clamp(up/9.,0.,1.)),sunlight(vW,n,.5),.03),1.); }`
-      : /* glsl */ `uniform sampler2D uMap,uNm; varying vec2 vL; ${cut} void main(){ ${CLIP} ${fade} vec4 t=col(vUv); vec3 n=normalize(vN); vec3 q=texture2D(uNm,vUv,FINE).rgb*2.-1.; vec3 N=normalize(n*.75+bump(n,vW,vUv,vec3(q.xy*1.3,.55))*.85); under_(vW.y-vI.w); vec3 c=keen(uMap,vUv,t.rgb,.6)*(.66+.62*fract(vC.b*7.7))*mix(.5,1.,smoothstep(.15,.8,t.a)); ${tint}
-        float ao=pow(vC.r,2.6)*mix(.72,1.1,clamp((vW.y-vI.w)/14.,0.,1.)); vec3 v=normalize(uEye-vW); float s=sunlight(vW,vec3(0.,1.,0.),.35)*crown(vL,${sheet==="spruce"?"1.35":"1.05"}*vI.z); vec3 o=c*(shade(N,vC.r*vC.r)*ao+uSunCol*s*(max(dot(N,uSun),0.)*.98+.05*vC.r)); /* wax on the needles */ o+=uSunCol*s*max(dot(N,uSun),0.)*min(ggx(N,v,uSun,.42),1.4)*c*1.1*vC.r; float back=pow(max(dot(-v,uSun),0.),4.); o+=c*vec3(1.1,1.15,.45)*uSunCol*s*(back*${sheet==="birch"?"1.5":".8"}+.05)*vC.r; vec3 r=reflect(-v,N); o+=skylight(r)*.022*ao*leafy*leafy*(1.+1.5*uWet); gl_FragColor=pack(o,t.a); }`;
+      : /* glsl */ `uniform sampler2D uMap,uNm; varying vec2 vL; ${cut} void main(){ ${CLIP} ${fade} if(inway(vW)) discard; vec4 t=col(vUv); vec3 n=normalize(vN); vec3 q=texture2D(uNm,vUv,FINE).rgb*2.-1.; vec3 N=normalize(n*.75+bump(n,vW,vUv,vec3(q.xy*1.3,.55))*.85); under_(vW.y-vI.w); vec3 c=keen(uMap,vUv,t.rgb,.6)*(.66+.62*fract(vC.b*7.7))*mix(.5,1.,smoothstep(.15,.8,t.a)); ${tint}
+        float ao=pow(vC.r,2.6)*mix(.72,1.1,clamp((vW.y-vI.w)/14.,0.,1.)); vec3 v=normalize(uEye-vW); float s=sunlight(vW,vec3(0.,1.,0.),.35)*crown(vL,${sheet==="spruce"?"1.35":"1.05"}*vI.z); vec3 o=c*(shade(N,vC.r*vC.r)*ao+uSunCol*s*(max(dot(N,uSun),0.)*.80+.05*vC.r)); /* wax on the needles */ o+=uSunCol*s*max(dot(N,uSun),0.)*min(ggx(N,v,uSun,.42),1.4)*c*1.1*vC.r; float back=pow(max(dot(-v,uSun),0.),4.); o+=c*vec3(1.1,1.15,.45)*uSunCol*s*(back*${sheet==="birch"?"1.5":".8"}+.05)*vC.r; vec3 r=reflect(-v,N); o+=skylight(r)*.022*ao*leafy*leafy*(1.+1.5*uWet); gl_FragColor=pack(o,t.a); }`;
     const uni = { uMap: { value: map }, uNm: { value: nm } };
     return { m: this.mat(vs, fs, uni, wood ? {} : { side: THREE.DoubleSide, alphaToCoverage: true }), d: this.mat(vs, wood ? "void main(){ gl_FragColor=vec4(1.); }" : "uniform sampler2D uMap; void main(){ if(texture2D(uMap,vUv).a<.4) discard; gl_FragColor=vec4(1.); }", uni, { side: THREE.DoubleSide, colorWrite: false }) };
   }
 
   private forest(m: Record<string, Map<string, { g: THREE.BufferGeometry; m: string }[]>>) {
     const green = "c*=mix(vec3(.66,.74,.60),vec3(.90,.86,.62),fract(vI.x*7.3))*(.72+.5*fract(vI.x*13.7)); c*=LEAF;", gold = "float yl=fract(vI.x*3.7); c=mix(c*vec3(2.2,1.25,.42),c*vec3(2.7,1.0,.24),yl)*(.7+.3*fract(vI.x*13.7));", near_ = (t: string) => t.replace("LEAF", ".52"), far_ = (t: string) => t.replace("LEAF", ".72");
-    const leaf = { spruce: this.leafMat("spruce", near_(green)), young: this.leafMat("young", near_(green).replace(".52", ".62")), birch: this.leafMat("birch", gold) }, W = (n: string, t = "c*.86") => this.leafMat(n, t, true);
+    const leaf = { spruce: this.leafMat("spruce", near_(green)), young: this.leafMat("young", near_(green).replace(".52", ".44*mix(vec3(.72,.86,.80),vec3(1.16,1.14,.82),vC.r*vC.r)")), birch: this.leafMat("birch", gold) }, W = (n: string, t = "c*.86") => this.leafMat(n, t, true);
     const wood: Record<string, ReturnType<typeof W>> = { trunk_a: W("b_trunk_a"), trunk_b: W("b_trunk_b"), trunk_c: this.leafMat("b_pine", "mix(c,vec3(dot(c,vec3(.33))),.5)*.8", true, true), bark: W("b_bark"), dead: W("b_bark", "c*vec3(.62,.62,.58)"), young: W("b_young"), birch: W("b_birch", "mix(c,vec3(dot(c,vec3(.33))),.7)*1.12") };
     // the scanned crowns are cut off blunt; a spruce ends in a spire
     for (const [src, H] of [[m.sa, 19.21], [m.sb, 14.24], [m.sc, 14.71]] as const) for (const p of new Set([...src.values()].flat().map((q) => q.g.getAttribute("position")))) for (let i = 0; i < p.count; i++) { const k = spire(p.getY(i) / H); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); }
@@ -199,9 +202,9 @@ void main(){ ${CLIP}
 
   /* ---------- undergrowth ---------- */
   private plants(src: Map<string, { g: THREE.BufferGeometry; m: string }[]>) {
-    const tint: Record<string, string> = { fern: "c*=.8; float a=fract(vI.x*5.1); c=mix(c*vec3(1.1,1.05,.8),mix(c*vec3(3.4,1.5,.5),vec3(.20,.085,.022)*(.4+c.g*5.),.45),smoothstep(.42,.75,a));", grass: "c*=mix(vec3(.58,.66,.52),vec3(1.05,.86,.56),fract(vI.x*3.3));", sedge: "c*=mix(vec3(.42,.44,.32),vec3(.74,.64,.40),fract(vI.x*3.3));", berry: "float a=fract(vI.x*4.7); c=mix(c*vec3(.34,.46,.27),c*vec3(.80,.30,.20),smoothstep(.45,.85,a)*smoothstep(.15,.9,vC.g+.2));", moss: "c*=vec3(.85,.88,.5);" };
+    const tint: Record<string, string> = { fern: "c*=.8; float a=fract(vI.x*5.1); c=mix(c*vec3(1.1,1.05,.8),mix(c*vec3(3.4,1.5,.5),vec3(.20,.085,.022)*(.4+c.g*5.),.45),smoothstep(.42,.75,a));", grass: "c*=mix(vec3(.58,.66,.52),vec3(1.05,.86,.56),fract(vI.x*3.3));", sedge: "c*=mix(vec3(.42,.44,.32),vec3(.74,.64,.40),fract(vI.x*3.3));", berry: "float a=fract(vI.x*4.7); c=mix(c*vec3(.34,.46,.27),c*vec3(.80,.30,.20),smoothstep(.45,.85,a)*smoothstep(.15,.9,vC.g+.2));", moss: "c*=mix(vec3(.50,.62,.40),vec3(.74,.78,.44),fract(vI.x*3.3));" };
     const vs = /* glsl */ `attribute vec4 ia,ib,color; void main(){ vec3 p=spin(position,ib)*ia.w; vec3 w=p+ia.xyz; vN=normalize(spin(normal,ib)); w=sway(w,ia.xyz,color.g*1.1,color.b+ib.z,.06); w=part(w,ia.xyz,color.g); vW=w; vUv=uv; vC=color; vI=vec4(ib.z,ib.w,ia.w,ia.y); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
-    const make = (t: string) => { const map = this.img("pl_" + t); return this.mat(vs, /* glsl */ `uniform sampler2D uMap; ${cut} void main(){ if(faded(vI.y)) discard; vec4 t=col(vUv); vec3 n=normalize(vN),v=normalize(uEye-vW); if(!gl_FrontFacing&&vI.z<0.) n=-n; under_(0.); vec3 c=keen(uMap,vUv,t.rgb,.45); ${tint[t] ?? "float a=fract(vI.x*5.1);"} float ao=vC.r*.85; float s=sunlight(vW,n,.9); vec3 o=c*(shade(n,.35)*ao*(.35+.8*ao)*1.15+uSunCol*s*(max(dot(n,uSun),0.)*.75+.12*vC.g)); o+=c*vec3(1.3,1.15,.4)*uSunCol*s*pow(max(dot(-v,uSun),0.),3.)*1.1*vC.r; float rim=pow(1.-abs(dot(n,v)),4.); o+=skylight(reflect(-v,n))*(.018+.04*rim)*ao*leafy*leafy*(.6+uWet); gl_FragColor=pack(o,t.a); }`, { uMap: { value: map } }, { side: THREE.DoubleSide, alphaToCoverage: true }); };
+    const make = (t: string) => { const map = this.img("pl_" + t); return this.mat(vs, /* glsl */ `uniform sampler2D uMap; ${cut} void main(){ if(faded(vI.y)||inway(vW)) discard; vec4 t=col(vUv); vec3 n=normalize(vN),v=normalize(uEye-vW); if(!gl_FrontFacing&&vI.z<0.) n=-n; under_(0.); vec3 c=keen(uMap,vUv,t.rgb,.45); ${tint[t] ?? "float a=fract(vI.x*5.1);"} float ao=vC.r*.85; float s=sunlight(vW,n,.9); vec3 o=c*(shade(n,.35)*ao*(.35+.8*ao)*1.15+uSunCol*s*(max(dot(n,uSun),0.)*.75+.12*vC.g)); o+=c*vec3(1.3,1.15,.4)*uSunCol*s*pow(max(dot(-v,uSun),0.),3.)*1.1*vC.r; float rim=pow(1.-abs(dot(n,v)),4.); o+=skylight(reflect(-v,n))*(.018+.04*rim)*ao*leafy*leafy*(.6+uWet); gl_FragColor=pack(o,t.a); }`, { uMap: { value: map } }, { side: THREE.DoubleSide, alphaToCoverage: true }); };
     const shadow = this.mat(vs, "uniform sampler2D uMap; void main(){ if(texture2D(uMap,vUv).a<.4) discard; gl_FragColor=vec4(1.); }", { uMap: { value: null } }, { side: THREE.DoubleSide, colorWrite: false }), D: Record<string, Mat> = {}, M: Record<string, Mat> = {}; for (const t of ["fern", "grass", "sedge", "berry", "moss"]) { M[t] = make(t); D[t] = shadow.clone(); D[t].uniforms = { ...this.u, uMap: M[t].uniforms.uMap }; }
     const farMap = this.img("pl_far");
     for (const [k, v] of src) {
@@ -268,7 +271,7 @@ void main(){ ${CLIP}
   }
   /** how thick the growth is round a body here: 0 = open ground, 1 = as thick as it gets */
   brush(x: number, z: number) {
-    let k = 0; for (let j = Math.floor((z - 0.8) / 6); j <= (z + 0.8) / 6; j++) for (let i = Math.floor((x - 0.8) / 6); i <= (x + 0.8) / 6; i++) for (const o of this.tile(i, j)) { const d = Math.hypot(o.v[0] - x, o.v[2] - z); if (d < 0.8) k += BRUSH[o.k[0]] * o.v[3] * (1 - d / 0.8); }
+    let k = 0; for (let j = Math.floor((z - 0.8) / 6); j <= (z + 0.8) / 6; j++) for (let i = Math.floor((x - 0.8) / 6); i <= (x + 0.8) / 6; i++) for (const o of this.tile(i, j)) { const d = Math.hypot(o.v[0] - x, o.v[2] - z); if (d < 0.8 && (o.k[0] !== "b" || o.v[3] > 0.6)) k += BRUSH[o.k[0]] * o.v[3] * (1 - d / 0.8); }
     for (let j = -1; j <= 1; j += 2) for (let i = -1; i <= 1; i += 2) for (const t of this.cells.get(Math.floor((x + i * 1.2 + 320) / 20) * 1000 + Math.floor((z + j * 1.2 + 320) / 20)) ?? []) { const n = this.treeKind[t]; if (!/^(b[abc]|y.)$/.test(n)) continue; const v = this.treeData[t], d = Math.hypot(v[0] - x, v[2] - z), r = (n[0] === "b" ? 0.95 : 1.3) * v[3]; if (d < r) k += 0.45 * (1 - d / r); }
     return Math.min(1, k);
   }
@@ -340,7 +343,16 @@ void main(){ ${CLIP}
       else if (patch < -0.32) { if (q < 0.17) out.push({ k: "fern_" + "abcd"[(r() * 4) | 0], v: v(0.9 + r() * 0.7, -0.03) }); else if (q < 0.45) out.push({ k: "moss_" + "ab"[(r() * 2) | 0], v: v(1 + r(), -0.02) }); }
       else if (q < 0.3) out.push({ k: "moss_" + "ab"[(r() * 2) | 0], v: v(1 + r() * 0.8, -0.02) }); else if (q < 0.38) out.push({ k: "sedge_" + "abcd"[(r() * 4) | 0], v: v(0.8 + r() * 0.6) }); else if (q < 0.41) out.push({ k: "fern_" + "ad"[(r() * 2) | 0], v: v(0.7 + r() * 0.5, -0.03) });
     }
+    // between them a low carpet: young bilberry and sprigs, thicker away from the feet of the trees
+    for (let i = 0; i < 84; i++) { const x = (tx + r()) * T, z = (tz + r()) * T, q = r(), a = r() * 6.283, s = r(), c = r(), y = L.height(x, z); if ((L.trees(x, z) < 0.2 && !(z > 228 && z < 350 && x > 200 && x < 330)) || L.trail(x, z) < 1.15 + s || L.water(x, z) < 4 || y < LAKE + 0.4 || y > 150 || steep(L, x, z) > 1.6 || Math.hypot(x - 448.6, z - 540) < 5) continue; const thick = 0.5 + 0.5 * Math.sin(x * 0.9 + Math.sin(z * 0.7) * 2) * Math.cos(z * 0.8 - x * 0.3); if (q > 0.35 + 0.6 * thick) continue; out.push({ k: "berry_" + "abc"[(q * 1000) % 3 | 0], v: [x, y - 0.13, z, 0.30 + 0.26 * s, Math.cos(a), Math.sin(a), c] }); }
     this.tiles.set(id, out); return out;
+  }
+
+  private lake?: number[][];
+  /** can any of the lake be seen from here? Where it cannot, nobody misses its mirror, and that is a third of the work */
+  lakeSeen(cam: THREE.PerspectiveCamera) {
+    const L = this.land, p = cam.position, f = cam.getWorldDirection(new THREE.Vector3()), l = Math.hypot(f.x, f.z) || 1; this.lake ??= Array.from({ length: 1024 }, (_, i) => [(i % 32) * 20 + 10, (i >> 5) * 20 + 10]).filter(([x, z]) => L.height(x, z) < LAKE);
+    const open_ = Math.cos(Math.min(Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect) + 0.35, 3)); return this.lake.some(([x, z]) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d < 25) return true; if (l > 0.5 && (dx * f.x + dz * f.z) / (d * l) < open_) return false; for (let i = 1; i < 16; i++) { const t = (i / 16) ** 1.5; if (L.height(p.x + dx * t, p.z + dz * t) > p.y + (LAKE - p.y) * t + 1.5) return false; } return true; });
   }
 
   /** Choose what is drawn and how fine, for this camera. */

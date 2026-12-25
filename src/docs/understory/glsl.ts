@@ -23,9 +23,12 @@ vec3 part(vec3 w, vec3 root, float flex){
 export const FRAG = /* glsl */ `
 precision highp float; precision highp sampler2DShadow; precision highp sampler2DArray; precision highp sampler3D;
 uniform float uTime; uniform vec4 uWind; uniform vec3 uSun, uSunCol; uniform vec3 uSH[9]; uniform float uSky; uniform sampler2D uShade,uCanopy; uniform sampler2DShadow uShadow; uniform mat4 uShadowM; uniform float uShadowOn; uniform vec3 uEye; uniform float uClipY; uniform sampler2D uSkyMap; uniform vec4 uSkyTone; uniform float uWet; uniform sampler2D uMossy; uniform float uTick; uniform vec4 uZen,uHor,uCloud,uLamp; uniform vec3 uLampC;
+uniform vec4 uPush,uLegL,uLegR;
 varying vec3 vW; varying vec3 vN; varying vec2 vUv; varying vec4 vC; varying vec4 vI;
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 /* fade 0..1 keeps that share of the pixels; -f keeps exactly the pixels that f drops, so two levels of detail never leave a hole */
+/* leaves between the lens and the hiker thin out, so he is never lost behind a branch */
+bool inway(vec3 w){ vec3 a=uPush.xyz+vec3(0.,1.15,0.)-uEye; float L=length(a); if(uPush.w<=0.||L>6.) return false; vec3 q=w-uEye; float t=dot(q,a)/L; if(t<0.||t>L-.35) return false; float r=length(q-a/L*t), k=mix(.10,.62,t/L); return ign(gl_FragCoord.xy+uTick*5.588238)<.88*smoothstep(k,k*.45,r)||t<.45; }
 bool faded(float f){ float q=ign(gl_FragCoord.xy+uTick*5.588238); return f<0.?q<=-f:f<1.&&q>f; }
 float h21(vec2 p){ uvec2 q=uvec2(ivec2(floor(p)))*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; n^=n>>15; n*=2246822519u; return float(n>>8)/16777216.; }
 float vnoise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
@@ -35,11 +38,10 @@ float fbm(vec2 p){ return vnoise(p)*.5+vnoise(p*2.03+7.1)*.27+vnoise(p*4.1+3.7)*
 vec3 lamplight(vec3 n){ if(uLamp.w<=0.) return vec3(0.); vec3 l=uLamp.xyz-vW; float q=dot(l,l); return uLampC*uLamp.w*(.22+.78*max(dot(n,l*inversesqrt(q)),0.))/(q+.35); }
 /* uZen.w turns the scanned dawn into a sky painted for the hour: uZen above, uHor at the rim */
 /* how much of the sky is left under the trees; up = metres over the ground */
-float leafy=1.; void under_(float up){ leafy=1.-.56*smoothstep(.25,.95,texture2D(uCanopy,vW.xz/640.).g)*smoothstep(17.,4.,up); }
-uniform vec4 uPush,uLegL,uLegR;
+float leafy=1.; vec2 lean_=vec2(0.); void under_(float up){ vec4 o=any(greaterThan(abs(vW.xz-320.),vec2(320.)))?vec4(.45,.5,.5,1.):texture2D(uCanopy,vW.xz/640.); float k=smoothstep(17.,3.,up); leafy=mix(1.,.20+.80*o.r,k); lean_=(o.gb*2.-1.)*k*(1.-o.r); }
 /* the player keeps the sky from the ground he stands on: tight under each foot, wide under the body */
 void stood_(){ vec3 e=vW-uPush.xyz; if(dot(e.xz,e.xz)>2.5||abs(e.y)>1.2) return; float k=.34*exp(-dot(e.xz,e.xz)/.30); for(int i=0;i<2;i++){ vec4 f=i==0?uLegL:uLegR; float gap=max(f.y-vW.y,0.); vec2 d=vW.xz-f.xz; k+=step(.01,f.w)*.55*exp(-dot(d,d)/(.017+gap*.15))/(1.+gap*gap*60.); } leafy*=1.-min(k,.82)*smoothstep(.35,.02,vW.y-min(uLegL.y,uLegR.y)); }
-vec3 skylight(vec3 n){ vec3 c=uSH[0]*.282095+(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)*.488603+uSH[4]*1.092548*n.x*n.y+uSH[5]*1.092548*n.y*n.z+uSH[6]*.315392*(3.*n.y*n.y-1.)+uSH[7]*1.092548*n.x*n.z+uSH[8]*.546274*(n.x*n.x-n.z*n.z); c=(max(c,vec3(0.))+uSH[0]*.282095*vec3(.2,.19,.15)*(.5-.5*n.y))*uSkyTone.rgb*uSky; if(uZen.w>0.){ float u=n.y*.5+.5; vec3 o=mix(uHor.rgb*vec3(.26,.25,.20),mix(uHor.rgb,uZen.rgb,.45),smoothstep(.05,.95,u))*(1.-.35*uCloud.x*uCloud.y); c=mix(c,o,uZen.w); } return c+lamplight(n); }
+vec3 skylight(vec3 n){ vec3 c=uSH[0]*.282095+(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)*.488603+uSH[4]*1.092548*n.x*n.y+uSH[5]*1.092548*n.y*n.z+uSH[6]*.315392*(3.*n.y*n.y-1.)+uSH[7]*1.092548*n.x*n.z+uSH[8]*.546274*(n.x*n.x-n.z*n.z); c=(max(c,vec3(0.))+uSH[0]*.282095*vec3(.2,.19,.15)*(.5-.5*n.y))*uSkyTone.rgb*uSky; if(uZen.w>0.){ float u=n.y*.5+.5; vec3 o=mix(uHor.rgb*vec3(.26,.25,.20),mix(uHor.rgb,uZen.rgb,.45),smoothstep(.05,.95,u))*(1.-.35*uCloud.x*uCloud.y); c=mix(c,o,uZen.w); } /* among trees the light comes from the side that is open */ return c*(1.+.85*dot(n.xz,lean_))+lamplight(n); }
 float puff(vec2 p){ return 1.-abs(vnoise(p)*2.-1.); }
 float clouds(vec2 p){ vec2 q=p+(vec2(vnoise(p*1.7),vnoise(p*1.7+9.))-.5)*.55; return vnoise(q*.8)*.46+vnoise(q*1.9+3.)*.24+puff(q*4.1)*.14+puff(q*8.7+1.7)*.08+vnoise(q*18.)*.05+vnoise(q*39.)*.03; }
 vec3 skypaint(vec3 d,float lod){ float h=max(d.y,0.), m=max(dot(d,uSun),0.); vec3 c=mix(uHor.rgb,uZen.rgb,1.-exp(-h*3.4)); c+=uSunCol*(pow(m,6.)*.012+pow(m,40.)*.03)*(1.-uCloud.x*uCloud.y);
