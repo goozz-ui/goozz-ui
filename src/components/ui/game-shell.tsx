@@ -217,7 +217,8 @@ function GameShell({
       // Restore focus after React finishes unmounting the closed layer (only moving DOM focus for keyboard modality
       // so pointer clicks never trigger auto-focus square rings on 3D stages or panels).
       const restore = () => {
-        if (modalityRef.current !== "keyboard") {
+        const inside = closing.kind === "overlay" && (!document.activeElement || document.activeElement === document.body);
+        if (modalityRef.current !== "keyboard" && !inside) {
           if (!remainingTop) onStageFocusRef.current?.();
           return;
         }
@@ -367,15 +368,33 @@ export type GameShellHudProps = React.ComponentProps<"div"> & {
    * covers a target. Only for position "top" or "bottom".
    */
   docked?: boolean;
+  /** Over a photo or a 3D scene: loose words turn white with a soft dark edge, and the joystick and plain buttons see-through. */
+  onPicture?: boolean;
+  /** Step back until pointed at or focused, so the picture comes first. */
+  quiet?: boolean;
+  /** Leave after this many milliseconds and come back whenever `watch` changes. Focus inside keeps it on screen. */
+  autoHide?: number;
+  /** What brings an `autoHide` HUD back: the quest step, the score, whether a menu is open. Compared with Object.is. */
+  watch?: unknown;
 };
 
-function GameShellHud({ className, position = "top", compact, docked, children, ...props }: GameShellHudProps) {
+function GameShellHud({ className, position = "top", compact, docked, onPicture, quiet, autoHide, watch, children, ...props }: GameShellHudProps) {
+  const [away, setAway] = React.useState(false);
+  React.useEffect(() => {
+    setAway(false);
+    if (!autoHide) return;
+    const t = setTimeout(() => setAway(true), autoHide);
+    return () => clearTimeout(t);
+  }, [autoHide, watch]);
   return (
     <div
       data-slot="game-shell-hud"
       data-position={position}
       data-compact={compact || undefined}
       data-docked={docked || undefined}
+      data-on-picture={onPicture || undefined}
+      data-quiet={quiet || undefined}
+      data-away={away || undefined}
       className={cn(
         "gz-gameshell__hud",
         `gz-gameshell__hud--${position}`,
@@ -388,6 +407,16 @@ function GameShellHud({ className, position = "top", compact, docked, children, 
       {children}
     </div>
   );
+}
+
+/** Tab goes round inside a modal layer instead of leaving it. */
+function keepTabInside(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab" || e.defaultPrevented) return;
+  const box = e.currentTarget;
+  const items = [...box.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex^="-"])')].filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") && el.getClientRects().length);
+  const last = items.length - 1, at = items.indexOf(document.activeElement as HTMLElement);
+  if (last < 0) e.preventDefault();
+  else if (e.shiftKey ? at <= 0 : at === last) { e.preventDefault(); items[e.shiftKey ? last : 0].focus(); }
 }
 
 function useLayerRegistration(opts: {
@@ -421,7 +450,8 @@ function useLayerRegistration(opts: {
       const node = nodeRef.current;
       if (!node) return;
       updateLayerNode(opts.id, node);
-      if (isKeyboardModality() && !node.contains(document.activeElement)) {
+      // An overlay is modal, so focus always goes in: a letter key or a click opens it as often as Enter does.
+      if ((opts.kind === "overlay" || isKeyboardModality()) && !node.contains(document.activeElement)) {
         node.focus({ preventScroll: true });
       }
     };
@@ -560,7 +590,8 @@ export type GameShellOverlayProps = Omit<React.ComponentProps<"div">, "title"> &
   onOpenChange?: (open: boolean) => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  size?: "sm" | "md" | "lg";
+  /** 360, 480, 660 or 900 px wide at most. "xl" is for a map or a table. */
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
 };
@@ -627,6 +658,7 @@ function GameShellOverlay({
         style={style}
         className={cn("gz-gameshell__overlay", `gz-gameshell__overlay--${size}`, className)}
         {...props}
+        onKeyDown={(e) => { props.onKeyDown?.(e); keepTabInside(e); }}
       >
         {(title || description) && (
           <div className="gz-gameshell__overlay-head">
@@ -808,21 +840,6 @@ function GameShellMenuSheet() {
   const zIndex = 30 + depth * 10;
   const heading = sheet.title ?? labels.menu;
 
-  const trap = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "Tab") return;
-    const items = [...(nodeRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? [])];
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === nodeRef.current)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
   return (
     <MenuCloseContext.Provider value={closeValue}>
       <div
@@ -844,7 +861,7 @@ function GameShellMenuSheet() {
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ zIndex }}
-        onKeyDown={trap}
+        onKeyDown={keepTabInside}
         className={cn("gz-gameshell__menu", isMobile ? "gz-gameshell__panel gz-gameshell__panel--bottom" : "gz-gameshell__menu--card")}
       >
         {isMobile && <div className="gz-gameshell__grab" aria-hidden />}

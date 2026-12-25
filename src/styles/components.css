@@ -52,7 +52,7 @@
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
   }
   @media (pointer: coarse) {
-    [data-slot="goozz-provider"] :is(.gz-button,.gz-input,.gz-select) { min-height: var(--gz-size-touch); }
+    :root :is(.gz-button,.gz-input,.gz-select) { min-height: var(--gz-size-touch); }
   }
   :where(.gz-stack, .gz-inline, .gz-grid) > * { min-width: 0; }
 
@@ -1536,7 +1536,6 @@
   .gz-iteminfo__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gz-space-2); }
   .gz-iteminfo__value { color: var(--gz-text); font-variant-numeric: tabular-nums; }
   .gz-iteminfo__actions { display: flex; flex-wrap: wrap; gap: var(--gz-space-2); margin-left: auto; }
-  .gz-iteminfo__kbd { margin-left: 6px; padding: 0 5px; border-radius: 5px; background: rgb(0 0 0 / 0.12); font-size: 11px; }
   .gz-tooltip.gz-iteminfo-tip { max-width: none; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; }
 
   /* ---------- Character sheet ---------- */
@@ -1719,7 +1718,7 @@
   /* a picture, legible on its own: forced colours apply to the panels only */
   .gz-map__viewport, .gz-map__bar, .gz-minimap__view, .gz-minimap__region, .gz-minimap__north, .gz-minimap__arrow { forced-color-adjust: none; }
   .gz-map {
-    position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; width: 100%; min-height: 260px;
+    position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; width: 100%; min-height: 160px;
     border: 3px solid var(--gz-map-ink); border-radius: var(--gz-radius-lg);
     background: var(--gz-map-paper); box-shadow: 0 5px 0 var(--gz-map-ink), 0 12px 18px -8px var(--gz-contact);
     font-family: var(--gz-font-family); color: var(--gz-text); isolation: isolate;
@@ -3507,6 +3506,38 @@
   .gz-gameshell__hud--bottom-right { bottom: 0; right: 0; justify-content: flex-end; padding-bottom: max(var(--gz-space-3), env(safe-area-inset-bottom)); }
   .gz-gameshell__hud--full { inset: 0; align-items: stretch; justify-content: space-between; }
 
+  .gz-gameshell__hud[data-away]:not(:focus-within) { opacity: 0; visibility: hidden; }
+  .gz-gameshell__hud, :where([data-quiet]) { transition: opacity var(--gz-motion-base) ease-out, visibility var(--gz-motion-base); }
+  [data-quiet]:not(:focus-within, :focus-visible) { opacity: 0.74; }
+  @media (hover: hover) { [data-quiet]:hover { opacity: 1; } }
+
+  /* Over a photo or a 3D picture: loose words are white with a soft dark edge; raised blocks keep their own face. */
+  [data-on-picture] { color: #fff; text-shadow: 0 0 14px rgb(4 10 16 / 0.85), 0 0 3px rgb(4 10 16 / 0.9); }
+  :where([data-on-picture]) :where([class*="gz-"]:not(.gz-cinematic__caption, .gz-chapter__kicker, .gz-chapter__title)) { text-shadow: none; }
+  [data-on-picture] .gz-card { color: var(--gz-text); }
+  [data-on-picture] .gz-button--ghost { color: #fff; background: rgb(4 10 16 / 0.42); border-color: transparent; box-shadow: none; }
+  [data-on-picture] .gz-joystick { border-color: rgb(255 255 255 / 0.5); background: rgb(4 10 16 / 0.28); box-shadow: none; }
+  [data-on-picture] .gz-joystick span { border-color: rgb(4 10 16 / 0.35); background: rgb(255 255 255 / 0.86); }
+
+  .gz-fps { font: 700 14px/1.2 var(--gz-font-family); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .gz-cinematic { position: absolute; z-index: 25; inset: 0; pointer-events: none; }
+  .gz-cinematic[data-bars]::before, .gz-cinematic[data-bars]::after { content: ""; position: absolute; inset: 0 0 auto; height: 11%; background: #000; }
+  .gz-cinematic[data-bars]::after { inset: auto 0 0; }
+  .gz-cinematic__caption, .gz-chapter { font-family: var(--gz-font-family); font-weight: 600; line-height: 1.12; text-wrap: balance; }
+  .gz-cinematic .gz-cinematic__caption { position: absolute; inset: auto 0 15%; margin: 0; padding: 0 20px; font-size: clamp(18px, 2.6vw, 30px); text-align: center; animation: gz-rise 500ms var(--gz-motion-ease-out) both; }
+  .gz-cinematic .gz-cinematic__caption[data-size="title"] { bottom: 50%; translate: 0 50%; font-size: clamp(42px, 8vw, 112px); letter-spacing: -0.03em; animation: gz-fade-in 1.4s ease-out both; }
+  .gz-cinematic__skip { position: absolute; z-index: 1; right: 20px; bottom: 20px; pointer-events: auto; }
+  .gz-chapter { position: absolute; z-index: 15; left: clamp(20px, 6vw, 88px); top: clamp(80px, 20%, 176px); display: grid; justify-items: start; gap: 8px; pointer-events: none; animation: gz-rise 900ms 350ms var(--gz-motion-ease-out) both; }
+  .gz-chapter[data-leaves] { animation: gz-rise 900ms 350ms var(--gz-motion-ease-out) both, gz-fade-out 600ms var(--gz-hold) ease-in forwards; }
+  .gz-chapter > * { margin: 0; }
+  .gz-chapter > .gz-button { pointer-events: auto; }
+  .gz-chapter__kicker { font-size: clamp(16px, 1.6vw, 20px); }
+  .gz-chapter__title { font-size: clamp(34px, 5.4vw, 68px); font-weight: 600; letter-spacing: -0.03em; }
+  @media (prefers-reduced-motion: reduce) {
+    .gz-cinematic .gz-cinematic__caption, .gz-chapter { animation: none; }
+    .gz-chapter[data-leaves] { animation: gz-fade-out 1ms var(--gz-hold) forwards; }
+  }
+
   .gz-gameshell__backdrop {
     position: absolute;
     inset: 0;
@@ -3583,7 +3614,7 @@
     border-bottom: 2px solid color-mix(in srgb, var(--gz-outline) 14%, transparent);
     flex-shrink: 0;
   }
-  .gz-gameshell__panel-titles { display: grid; gap: 2px; min-width: 0; }
+  .gz-gameshell__panel-titles { display: grid; align-self: center; gap: 2px; min-width: 0; }
   .gz-gameshell__panel-title,
   .gz-gameshell__overlay-title { margin: 0; font-size: var(--gz-font-size-lg); line-height: 1.25; }
   .gz-gameshell__panel-desc { margin: 0; color: var(--gz-text-muted); font-size: var(--gz-font-size-sm); }
@@ -3628,6 +3659,7 @@
   .gz-gameshell__overlay--sm { max-width: 360px; }
   .gz-gameshell__overlay--md { max-width: 480px; }
   .gz-gameshell__overlay--lg { max-width: 660px; }
+  .gz-gameshell__overlay--xl { max-width: 900px; }
 
   /* Fill layout: exactly the parent's height, no frame, for a player, a fullscreen preview or a phone screen. */
   .gz-gameshell--fill {
@@ -4554,6 +4586,7 @@
   .gz-dpad { display:grid;grid-template-columns:repeat(3,48px);grid-auto-rows:48px;gap:4px; }
   .gz-dpad .gz-button { padding:0; }
   .gz-joystick { touch-action:none;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--gz-surface-sunken);border:2px solid var(--gz-outline);box-shadow:inset 0 4px 10px color-mix(in srgb,var(--gz-outline) 22%,transparent),0 3px 0 var(--gz-outline); }
+  .gz-joystick[data-run] { outline: 3px solid var(--gz-reward); outline-offset: 3px; }
   .gz-joystick span { width:36px;height:36px;border-radius:50%;background:var(--gz-primary);border:2px solid var(--gz-outline); }
   .gz-health .gz-statbar__track { background:var(--gz-surface-sunken); }
   .gz-health .gz-statbar__track::before { content:""; position:absolute; inset:0 auto 0 0; width:var(--gz-damage-trail); background:color-mix(in srgb,var(--gz-reward) 45%,var(--gz-surface-top)); transition:width var(--gz-motion-slow) ease-out var(--gz-motion-fast); }

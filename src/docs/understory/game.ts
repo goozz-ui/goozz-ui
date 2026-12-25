@@ -8,6 +8,8 @@ import { CUTS, film as intro, FILM_LENGTH } from "./film";
 import { CHAPTERS, FOUND, NOTES, type Entry, type Goal, type Light } from "./chapters";
 import { POND } from "./places";
 import { Raven, Wolf } from "./wild";
+import { createGameControls } from "@/lib/game-controls";
+import { BINDINGS } from "./controls";
 
 export type Phase = "loading" | "film" | "title" | "play" | "vista" | "end";
 export type Hud = { phase: Phase; load: number; chapter: number; far: number; step: number; prompt: string | null; hint: string | null; watching: number; task: string | null; mood: "calm" | "listening" | "gone"; minutes: number; x: number; z: number; heading: number; entries: Entry[]; caption: string | null; arriving: boolean; lamp: boolean; fps: number };
@@ -30,11 +32,11 @@ export class Game {
   hud: Hud = { phase: "loading", load: 0, chapter: 0, far: saved().far, step: 0, prompt: null, hint: null, watching: 0, task: null, mood: "calm", minutes: 340, x: 505, z: 560, heading: 0, entries: saved().notes.map((n) => NOTES[n]), caption: null, arriving: false, lamp: false, fps: 60 };
   private ch = 0; private going: number | null = null; private lk = 0; private lit = new V(); private rain = 0; private hush = 0; private pond: number = POND.dry; private roaming = false; private card = 0; private crack = 9; wolves: Wolf[] = []; ravens: Raven[] = []; private lantern: THREE.Mesh | null = null;
   private get C() { return CHAPTERS[this.ch]; } private get goal(): Goal | undefined { return this.ch ? this.C.goals[this.hud.step] : undefined; }
-  private subs = new Set<() => void>(); keys = new Set<string>(); stick = { x: 0, y: 0 }; private raf = 0; stepOnly = false; touch = false; private last = 0; private clock = 0; paused = false; dead = false; calm = false;
+  private subs = new Set<() => void>(); private raf = 0; stepOnly = false; touch = false; private last = 0; private clock = 0; paused = false; dead = false; calm = false;
   p = new V(505, 18, 560); private vel = new V(); yaw = 4.74; private pitch = -0.04; private face = 4.4; private crouch = false; ranger: Actor | null = null; private stub: THREE.Mesh | null = null; deer: Deer[] = [];
   private act: null | { kind: "vault" | "climb" | "top"; t: number; from: THREE.Vector3; to: THREE.Vector3; h: number } = null; private crags: Crag[] = [{ x: 436, z: 500.2, foot: PLACES.foot, wall: [], y: 0 }, { x: 276, z: 246, foot: [279.4, 246], wall: [], y: 0 }]; private K = this.crags[0]; private watch = 0; private dist = 3.1; private side = 0.5; private rise = 1.62; private fov = lens(35); private sunAlt = 3.4; private sunShown = -9; private vista = 0; filmT = 0; private stepped = 0; private hintT = 0; private seen = new V(); private wet = 0; private ran = false; private fpsN = 0; private fpsT = 0; private seenN = 0; private seenT = 0; private slow = 0; private spare = 0; private shake = 0;
 
-  constructor(private canvas: HTMLCanvasElement, base: string) { this.world = new World(base); }
+  constructor(private canvas: HTMLCanvasElement, base: string, readonly controls = createGameControls(BINDINGS)) { this.world = new World(base); }
   on = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f); }; };
   private set(p: Partial<Hud>) { let d = false; for (const k in p) if (this.hud[k as keyof Hud] !== p[k as keyof Hud]) d = true; if (!d) return; this.hud = { ...this.hud, ...p }; this.subs.forEach((f) => f()); }
 
@@ -65,12 +67,10 @@ export class Game {
   private off: (() => void)[] = [];
   private listen() {
     const c = this.canvas, on = <K extends keyof WindowEventMap>(t: Window | HTMLElement | Document, k: K, f: (e: WindowEventMap[K]) => void) => { t.addEventListener(k, f as EventListener); this.off.push(() => t.removeEventListener(k, f as EventListener)); };
-    on(window, "keydown", (e) => { if (this.paused || (e.target as HTMLElement | null)?.closest?.("input,textarea,[role=dialog]") || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (!["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift", "c", "e", "f", "l", " "].includes(k)) return; if (this.hud.phase === "film" && (k === " " || k === "e")) { e.preventDefault(); this.skip(); return; } if (this.hud.phase !== "play") return; e.preventDefault(); if (!e.repeat) { if (k === "c") this.duck(); if (k === "l") this.lamp(); if (k === "e") this.use(); if (k === " ") this.jump(); } this.keys.add(k); });
-    on(window, "keyup", (e) => { this.keys.delete(e.key.toLowerCase()); }); on(window, "blur", () => this.keys.clear());
     let drag: { id: number; x: number; y: number } | null = null;
-    on(c, "pointerdown", (e) => { if (this.hud.phase !== "play") return; if (e.pointerType === "mouse" && e.button === 2) { this.keys.add("f"); return; } drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === "mouse") void Promise.resolve(c.requestPointerLock?.()).catch(() => {}); });
+    on(c, "pointerdown", (e) => { if (this.hud.phase !== "play") return; if (e.pointerType === "mouse" && e.button === 2) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; if (e.pointerType === "mouse") void Promise.resolve(c.requestPointerLock?.()).catch(() => {}); });
     on(window, "pointermove", (e) => { const lock = document.pointerLockElement === c; if (!lock && drag?.id !== e.pointerId) return; const dx = lock ? e.movementX : e.clientX - drag!.x, dy = lock ? e.movementY : e.clientY - drag!.y; if (drag) { drag.x = e.clientX; drag.y = e.clientY; } this.look(dx, dy, e.pointerType === "touch" ? 0.006 : 0.0024); });
-    on(window, "pointerup", (e) => { if (e.button === 2) this.keys.delete("f"); if (drag?.id === e.pointerId) drag = null; }); on(c, "contextmenu" as "click", (e) => e.preventDefault());
+    on(window, "pointerup", (e) => { if (drag?.id === e.pointerId) drag = null; });
   }
   look(dx: number, dy: number, k: number) { if (this.paused || this.hud.phase !== "play") return; const z = this.fov / lens(35); this.yaw -= dx * k * z; this.pitch = clamp(this.pitch - dy * k * z, -0.95, 0.75); }
   duck() { this.crouch = !this.crouch; }
@@ -85,11 +85,10 @@ export class Game {
   /** what carries the feet: the ground, or a rock or log no higher than a step */
   private floor(x: number, z: number) { const h = this.world.land.height(x, z), t = this.world.topAt(x, z); return t > h && t < this.p.y + STEP ? t : h; }
   lamp() { if (this.C.lamp && this.hud.phase === "play") { this.set({ lamp: !this.hud.lamp }); this.sound.step(0.5, 2, 0.5); } }
-  hold(k: string, down: boolean) { if (down) this.keys.add(k); else this.keys.delete(k); }
   skip() { if (this.hud.phase === "film") { this.filmT = FILM_LENGTH; } }
   start() { this.sound.start(); this.sound.endScore(); this.set({ phase: "play", arriving: true }); this.card = 5; this.say(this.touch ? "Use the pad to walk, push it further to run, drag anywhere else to look" : "W A S D to walk, move the mouse to look, Shift to run, Space to jump", 9); }
   /** dip to black, then stand somewhere else in the valley */
-  go(i: number) { this.going = i; this.sound.endScore(); this.keys.clear(); this.set({ caption: null, prompt: null, hint: null, arriving: false }); }
+  go(i: number) { this.going = i; this.sound.endScore(); this.controls.clear(); this.set({ caption: null, prompt: null, hint: null, arriving: false }); }
   again() { this.go(this.ch); }
   roam() { this.roaming = this.hud.far >= CHAPTERS.length; this.set({ phase: "play" }); }
   private cast() {
@@ -161,7 +160,7 @@ export class Game {
     this.clock += dt; const u = this.world.u; u.uTime.value = this.clock; const F = this.film, L = F.look, w = this.canvas.clientWidth || 1, h = this.canvas.clientHeight || 1, dpr = Math.min(window.devicePixelRatio || 1, 1.5) * F.scale; F.size(Math.max(2, Math.round(w * dpr)), Math.max(2, Math.round(h * dpr))); this.cam.aspect = w / h;
     if (this.hud.phase === "film") { this.filmT += dt; const done = intro(this, this.filmT); if (done) { this.set({ phase: "title", caption: null }); this.sun(true); } }
     if (this.hud.phase === "play" && this.going === null) this.walk(dt); else if (this.ranger && !this.act) this.pose(dt, 0);
-    if (this.hud.phase !== "film") this.thin = damp(this.thin, this.keys.has("f") && this.hud.phase === "play" ? 0.3 : 1, 3, dt); this.herd(dt); const held = this.goal?.kind === "still" && this.hush <= 0 && Math.hypot(this.vel.x, this.vel.z) > 0.3; for (const w of this.wolves) w.tick(dt, held && this.C.id === "wolf"); for (const r of this.ravens) r.tick(dt); if (this.C.light) this.light(this.C.light, false, dt); else this.sun(false, dt); this.carry(dt); if (this.hud.phase === "vista") this.crane(dt); else if (this.hud.phase !== "film") this.follow(dt);
+    if (this.hud.phase !== "film") this.thin = damp(this.thin, this.controls.held("watch") && this.hud.phase === "play" ? 0.3 : 1, 3, dt); this.herd(dt); const held = this.goal?.kind === "still" && this.hush <= 0 && Math.hypot(this.vel.x, this.vel.z) > 0.3; for (const w of this.wolves) w.tick(dt, held && this.C.id === "wolf"); for (const r of this.ravens) r.tick(dt); if (this.C.light) this.light(this.C.light, false, dt); else this.sun(false, dt); this.carry(dt); if (this.hud.phase === "vista") this.crane(dt); else if (this.hud.phase !== "film") this.follow(dt);
     if (this.hintT > 0 && (this.hintT -= dt) <= 0) this.set({ hint: null });
     if (this.card > 0 && (this.card -= dt) <= 0) this.set({ arriving: false }); const fade = this.going !== null ? 0 : this.hud.phase === "film" ? L.fade : 1; L.fade = damp(L.fade, fade, this.going !== null ? 6 : 3, dt); if (this.going !== null && L.fade < 0.02) this.arrive(this.going); if (this.hud.phase !== "film") this.world.focus(this.p.x, this.p.z); L.bars = damp(L.bars, this.hud.phase === "play" ? 0 : 1, 2.5, dt);
     (u.uPush.value as THREE.Vector4).set(this.p.x, this.p.y, this.p.z, this.crouch ? 0.7 : 0.62); this.wake.lerp(this.p, 1 - Math.exp(-3.2 * dt)); if (this.wake.distanceTo(this.p) > 2.5) this.wake.copy(this.p); (u.uWake.value as THREE.Vector4).set(this.wake.x, this.wake.y, this.wake.z, 0.45); this.ranger?.mixer.update(dt); for (const d of this.deer) d.a.mixer.update(dt);
@@ -170,10 +169,10 @@ export class Game {
   }
 
   private walk(dt: number) {
-    const L = this.world.land, K = this.keys, a = this.act; const has = (...k: string[]) => k.some((q) => K.has(q)); let mx = (has("d", "arrowright") ? 1 : 0) - (has("a", "arrowleft") ? 1 : 0) + this.stick.x, mz = (has("w", "arrowup") ? 1 : 0) - (has("s", "arrowdown") ? 1 : 0) - this.stick.y;
+    const L = this.world.land, K = this.controls, a = this.act, go = K.move(), turn = K.look(), mx = go.x, mz = -go.y; if (turn.x || turn.y) this.look(turn.x * dt, turn.y * dt, 2.4);
     const offer = this.offer(); this.set({ prompt: offer?.text ?? null });
     if (a) { this.moveAct(dt, mz); return; }
-    const watching = has("f"); const len = Math.hypot(mx, mz); if (len > 1) { mx /= len; mz /= len; } const run = has("shift") || this.stickRun, brook = this.brookDepth(this.p.x, this.p.z), wade = this.wade(this.p.x, this.p.z), fly = this.air > 0;
+    const watching = K.held("watch"), len = Math.hypot(mx, mz), run = K.held("run"), brook = this.brookDepth(this.p.x, this.p.z), wade = this.wade(this.p.x, this.p.z), fly = this.air > 0;
     if (run && len > 0.2) this.crouch = false; let top = this.crouch ? 0.95 : run ? 4.4 : 1.6; if (watching) top = 0.5; if (wade > 0.12) top = Math.min(top, lerp(1.9, 0.8, clamp(wade / 0.9, 0, 1))); this.thick = damp(this.thick, fly ? 0 : this.world.brush(this.p.x, this.p.z), 7, dt); top *= 1 - 0.5 * this.thick; if ((this.bent -= dt) > 0) top *= 0.25;
     const s = Math.sin(this.yaw), c = Math.cos(this.yaw), wish = new V((s * mz - c * mx) * top, 0, (c * mz + s * mx) * top); const grip = fly ? (len ? 1.2 : 0.2) : len ? 6 : 9; this.vel.x = damp(this.vel.x, wish.x, grip, dt); this.vel.z = damp(this.vel.z, wish.z, grip, dt);
     let x = this.p.x + this.vel.x * dt, z = this.p.z + this.vel.z * dt; const here = L.height(this.p.x, this.p.z);
@@ -199,7 +198,6 @@ export class Game {
   /** the feet come down */
   private touch_(x: number, z: number, v: number) { const hit = -this.up, wet = this.wade(x, z); this.air = 0; this.bent = v < 1.2 || hit > 6 ? 0.42 : 0; if (this.bent) this.vel.multiplyScalar(0.3); this.shake = clamp(hit / 4, 0.4, 1.4); this.stepped = 0; this.sound.step(1.5, this.soil(wet), 1.2); this.sound.rustle(this.world.brush(x, z)); if (wet > 0.04) this.world.drop(x, z, 1.4); }
   private soil(wade: number) { const { x, z } = this.p; return wade > 0.04 ? 1 : this.ch === 2 || this.ch === 5 || this.world.topAt(x, z) > this.world.land.height(x, z) ? 2 : this.world.land.trail(x, z) < 1 ? 3 : 0; }
-  stickRun = false;
   /** metres from the line of this level */
   private off_(x: number, z: number) { const P = this.C.path; let d = 1e9; for (let i = 0; i < P.length - 1; i++) { const [a, b] = [P[i], P[i + 1]], ux = b[0] - a[0], uz = b[1] - a[1], t = clamp(((x - a[0]) * ux + (z - a[1]) * uz) / (ux * ux + uz * uz), 0, 1); d = Math.min(d, Math.hypot(x - a[0] - ux * t, z - a[1] - uz * t)); } return d; }
   brookDepth(x: number, z: number) { const b = this.world.brookY(x, z); return b === null ? 0 : b - this.world.land.height(x, z); }
@@ -268,7 +266,7 @@ export class Game {
 
   /* ---- the camera ---- */
   private follow(dt: number) {
-    const watching = this.hud.phase === "play" && this.keys.has("f") && !this.act, climb = this.act?.kind === "climb" || this.act?.kind === "top", v = Math.hypot(this.vel.x, this.vel.z), run = v > 2.8, title = this.hud.phase === "title", L = this.film.look, land = this.world.land;
+    const watching = this.hud.phase === "play" && this.controls.held("watch") && !this.act, climb = this.act?.kind === "climb" || this.act?.kind === "top", v = Math.hypot(this.vel.x, this.vel.z), run = v > 2.8, title = this.hud.phase === "title", L = this.film.look, land = this.world.land;
     const mm = watching ? 105 : climb ? 24 : this.crouch ? 45 : run ? 28 : 35; this.fov = damp(this.fov, lens(mm), watching ? 4 : 3, dt); this.dist = damp(this.dist, watching ? 0.15 : climb ? 3.7 : this.crouch ? 2.7 : run ? 3.5 : 3.05, 4, dt); this.side = damp(this.side, watching ? 0.2 : climb ? 0.9 : title || this.hud.phase === "end" ? -1.15 : 0.55, 4, dt); this.rise = damp(this.rise, this.crouch ? 1.02 : 1.58, 5, dt);
     if (title) { this.yaw = 4.74 + Math.sin(this.clock * 0.12) * 0.03; this.pitch = -0.02; } const yaw = climb ? damp(this.yaw, -Math.PI / 2 + 0.45, 2, dt) : this.yaw; if (climb) this.yaw = yaw; const cp = Math.cos(this.pitch), dir = new V(Math.sin(yaw) * cp, Math.sin(this.pitch), Math.cos(yaw) * cp), right = new V(-Math.cos(yaw), 0, Math.sin(yaw)), t = this.clock, k = (0.35 + v * 0.25) * (watching ? 0.35 : 1) * (this.calm ? 0 : 1);
     const eye = this.p.clone().addScaledVector(right, this.side * clamp(this.cam.aspect / 1.5, 0.2, 1)); eye.y += this.rise; let D = this.dist; for (let i = 1; i <= 10; i++) { const q = (this.dist * i) / 10, e = eye.clone().addScaledVector(dir, -q); if (e.y < land.height(e.x, e.z) + 0.32) { D = Math.max(0.35, q - 0.3); break; } if (this.world.near(e.x, e.z).some((o) => !o.thin && Math.hypot(e.x - o.x, e.z - o.z) < o.r + 0.12)) { D = Math.max(0.6, q - 0.3); break; } }
@@ -291,5 +289,5 @@ export class Game {
   /** for the film */
   shoot(pos: THREE.Vector3, at: THREE.Vector3, mm: number, focus: number, blur: number, fade: number, roll = 0) { this.cam.position.copy(pos); this.cam.up.set(Math.sin(roll), Math.cos(roll), 0); this.cam.lookAt(at); this.cam.up.set(0, 1, 0); this.cam.fov = this.fov = lens(mm); const L = this.film.look; L.focus = focus; L.blur = blur; L.fade = fade; this.seen.copy(at).lerp(pos, 0.5); }
   caption(c: string | null) { this.set({ caption: c }); }
-  freeze(on: boolean) { this.paused = on; if (on) { this.keys.clear(); if (document.pointerLockElement === this.canvas) document.exitPointerLock(); } this.sound.hush(on); }
+  freeze(on: boolean) { this.paused = on; if (on) { this.controls.clear(); if (document.pointerLockElement === this.canvas) document.exitPointerLock(); } this.sound.hush(on); }
 }

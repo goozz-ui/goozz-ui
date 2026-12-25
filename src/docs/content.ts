@@ -16,7 +16,9 @@ import { doc as leaderboardDoc } from "./entries/leaderboard";
 import { doc as dialogue_boxDoc } from "./entries/dialogue-box";
 import { doc as reward_revealDoc } from "./entries/reward-reveal";
 import { doc as game_menuDoc } from "./entries/game-menu";
+import { doc as game_hudDoc } from "./entries/game-hud";
 import { doc as game_inputDoc } from "./entries/game-input";
+import { doc as key_hintDoc } from "./entries/key-hint";
 import { doc as game_combatDoc } from "./entries/game-combat";
 import { doc as game_flowDoc } from "./entries/game-flow";
 import { doc as game_economyDoc } from "./entries/game-economy";
@@ -1118,7 +1120,7 @@ const columns: DataTableColumnDef<Plot>[] = [
   },
   currency_barDoc, purchase_dialogDoc, shopDoc, perk_pickerDoc, buff_barDoc, skill_treeDoc,
   craftingDoc, order_boardDoc, leaderboardDoc,
-  dialogue_boxDoc, reward_revealDoc, game_menuDoc, game_shellDoc, game_economyDoc, game_flowDoc, game_combatDoc, game_inputDoc,
+  dialogue_boxDoc, reward_revealDoc, game_menuDoc, game_shellDoc, game_economyDoc, game_flowDoc, game_combatDoc, game_inputDoc, game_hudDoc, key_hintDoc,
   plot_gridDoc, growth_timerDoc, day_clockDoc,
   game_momentsDoc, speed_linesDoc, screen_flashDoc, character_portraitDoc, cut_inDoc, combo_counterDoc, scoreboardDoc, skill_chargeDoc, victory_bannerDoc,
   quest_logDoc, achievementsDoc, daily_rewardDoc,
@@ -1223,7 +1225,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
-  ["Data display", ["table", "data-table", "badge", "avatar", "carousel", "photo-gallery", "media-library"]],
+  ["Data display", ["table", "data-table", "badge", "avatar", "key-hint", "carousel", "photo-gallery", "media-library"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
   ["Chat", ["message", "composer", "trace"]],
@@ -1231,7 +1233,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
 
 /** The game kit, grouped the way a game is built. Slugs are component pages. */
 export const GAME_SECTIONS: [string, string[]][] = [
-  ["Game systems", ["game-input", "game-combat", "game-flow", "game-economy", "radial-menu"]],
+  ["Game systems", ["game-input", "game-hud", "game-combat", "game-flow", "game-economy", "radial-menu"]],
   ["Items", ["inventory", "item-info", "item-card", "gallery"]],
   ["Characters and progression", ["character-info", "perk-picker", "skill-tree", "buff-bar"]],
   ["Quests and goals", ["quest-log", "achievements", "daily-reward"]],
@@ -1284,7 +1286,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

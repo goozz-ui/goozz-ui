@@ -334,9 +334,9 @@ test("a delay holds the piece back, and a fill shows a keyframe outside the run"
 });
 
 test("every animation the kit plays is read from its own rule, and the few things a pose cannot carry are these", () => {
-  assert.equal(played(css).length, 128, "animations components.css plays");
+  assert.equal(played(css).length, 134, "animations components.css plays");
   assert.equal(played(glass).length, 0, "animations glass.css plays");
-  assert.equal(shorthands.length, 97, "of them apart");
+  assert.equal(shorthands.length, 102, "of them apart");
   const missed = new Map();
   for (const shorthand of shorthands) {
     const read = kitAnimation(shorthand);
@@ -349,6 +349,9 @@ test("every animation the kit plays is read from its own rule, and the few thing
       ["gz-unfold var(--gz-motion-slow) var(--gz-motion-ease-out)", ["height: 0", "height: var(--radix-accordion-content-height)"]],
       ["gz-fold var(--gz-motion-base) ease-in", ["height: var(--radix-accordion-content-height)", "height: 0"]],
       ["gz-map-march 1.2s linear infinite", ["stroke-dashoffset: -28"]],
+      // Chapter Title (2D only) leaves after the hold its page gives it.
+      ["gz-fade-out 600ms var(--gz-hold) ease-in forwards", ["animation: var(--gz-hold)"]],
+      ["gz-fade-out 1ms var(--gz-hold) forwards", ["animation: var(--gz-hold)"]],
       ["gz-reward-pop 560ms var(--gz-motion-ease-bounce) calc(520ms + var(--i, 0) * var(--stagger, 140ms)) both", ["animation: calc(520ms + var(--i, 0) * var(--stagger, 140ms))"]],
       [
         "gz-reward-glow 2.2s ease-in-out calc(1080ms + var(--i, 0) * var(--stagger, 140ms)) infinite",

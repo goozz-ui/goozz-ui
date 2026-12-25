@@ -71,7 +71,8 @@ test("GameShellMenu: a real button and a modal dialog in the layer stack, with f
   assert.match(shell, /role="dialog"\s+aria-modal="true"\s+aria-labelledby=\{titleId\}/);
   assert.match(shell, /kind: "panel",\s+open,/, "the sheet is a layer: Escape and the backdrop close it, focus returns to the button");
   assert.match(shell, /restoreToOpener: true,/, "closing the menu gives focus back to its button, not the stage");
-  assert.match(shell, /if \(e\.key !== "Tab"\) return;/, "Tab cycles inside the sheet");
+  assert.match(shell, /role="dialog"[^>]*?onKeyDown=\{keepTabInside\}/s, "Tab cycles inside the sheet");
+  assert.match(shell, /props\.onKeyDown\?\.\(e\); keepTabInside\(e\);/, "and inside an overlay");
   assert.match(shell, /aria-pressed=\{pressed\}/, "toggle items say their state");
   assert.match(shell, /closeOnSelect \?\? pressed === undefined/, "toggles keep the menu open; actions close it");
   assert.match(shell, /if \(merged\) return null;/, "a merged menu draws no second button");

@@ -29,6 +29,7 @@ import {
   SpatialSurface,
   SpatialWeather,
   WorldContext,
+  type WorldTarget,
 } from "../world-render";
 import {
   worldBudget,
@@ -50,6 +51,10 @@ export type SpatialWorldProps = {
   material?: WorldMaterial;
   mood?: WorldMood;
   camera?: WorldCamera | false;
+  /** What the camera and the shadows stay round: a point, or a ref to a moving object. */
+  target?: WorldTarget;
+  /** Metres round the target that take shadows; the fog moves out with it. */
+  reach?: number;
   weather?: WorldWeather;
   comfort?: boolean;
   time?: number;
@@ -64,6 +69,8 @@ function SpatialWorld({
   material = preset === "paper-kingdom" ? "paper" : "clay",
   mood = preset === "paper-kingdom" ? "moonlight" : "morning",
   camera = "orbit",
+  target,
+  reach,
   weather = "none",
   comfort,
   adaptive = true,
@@ -85,8 +92,8 @@ function SpatialWorld({
       }}
     >
       {adaptive && time === undefined && <SpatialPerformance />}
-      <SpatialEnvironment mood={mood} />
-      {camera && !immersive && <SpatialCamera preset={camera} />}
+      <SpatialEnvironment mood={mood} reach={reach} target={target} />
+      {camera && !immersive && <SpatialCamera preset={camera} target={target} />}
       {preset && (
         <WorldArt
           preset={preset === "cozy-village" ? "forest-cottage" : preset}
@@ -158,7 +165,8 @@ export type SpatialStageProps = {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
-  teleport?: boolean;
+  /** VR: point a controller at the floor and select to stand there. A number is how far from the middle, in metres (6). */
+  teleport?: boolean | number;
   /** VR yaw in discrete degrees. The host maps controller buttons to changes. */
   snapTurn?: number;
   posture?: "seated"|"standing";
@@ -325,4 +333,5 @@ export type {
   WorldMaterial,
   WorldMood,
   WorldWeather,
+  WorldTarget,
 };

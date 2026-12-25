@@ -23,8 +23,8 @@ test("three.js and the engine load only once the game is mounted", () => {
 
 test("jumping is told on both kinds of screen, and the frame rate shows", () => {
   const page = read("src/docs/examples/demo-understory.tsx"), game = read("src/docs/understory/game.ts");
-  assert.match(page, /\["Space", "Jump/); assert.match(page, /\["Jump", /); assert.match(page, /game\.jump\(\)/); assert.match(page, /us-fps[^>]*>\{hud\.fps\} FPS/);
-  assert.match(game, /k === " "\) this\.jump\(\)/); assert.match(game, /this\.set\(\{ fps:/);
+  assert.match(page, /BINDINGS\.jump\[0\], "Jump/); assert.match(page, /\["Jump", /); assert.match(page, /game\.jump\(\)/); assert.match(page, /<FrameRate fps=\{hud\.fps\}/);
+  assert.match(game, /this\.set\(\{ fps:/);
 });
 
 test("every goal has what the engine needs to finish it, and every note can be found", async () => {

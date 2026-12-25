@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { keyLabel } from "@/lib/keys";
 import { StatBar, formatDuration } from "./game-core";
 import { Button } from "./button";
 import { useOptionalGoozzSound } from "./sound";
@@ -76,7 +77,7 @@ export function AbilityBar({abilities,onUse,labels,className,...props}:AbilityBa
       style={{"--gz-ability":a.color,"--gz-sweep":(left?a.total?Math.min(1,left/a.total)*360:360:0)+"deg"} as React.CSSProperties}>
       <span className="gz-ability__art" aria-hidden="true">{a.icon??a.label}</span>
       {left>0&&<span className="gz-ability__sweep" aria-hidden="true" data-text={seconds}/>}
-      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={a.hotkey}/>}
+      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={keyLabel(a.hotkey)}/>}
       {pill!=null&&<span className="gz-ability__pill" aria-hidden="true" data-text={pill}/>}
     </Button>})}</div>
 }

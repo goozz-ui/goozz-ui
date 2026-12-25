@@ -1809,7 +1809,8 @@
         "goozz-ui/goozz-ui/goozz-theme",
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
-        "goozz-ui/goozz-ui/tooltip"
+        "goozz-ui/goozz-ui/tooltip",
+        "goozz-ui/goozz-ui/key-hint"
       ],
       "files": [
         {
@@ -5361,16 +5362,80 @@
       ]
     },
     {
+      "name": "keys",
+      "type": "registry:lib",
+      "title": "Key names",
+      "description": "The name printed on a key, a mouse button or a gamepad button.",
+      "files": [
+        {
+          "path": "src/lib/keys.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "game-controls",
+      "type": "registry:lib",
+      "title": "Game controls core",
+      "description": "Controls that are held, from keys, mouse, gamepad and touch. No React.",
+      "files": [
+        {
+          "path": "src/lib/game-controls.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-hint",
+      "type": "registry:ui",
+      "title": "Key Hint",
+      "description": "A key as it is printed on the keyboard, the mouse or the gamepad.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/keys"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/key-hint.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "game-input",
       "type": "registry:ui",
       "title": "Game Input",
       "description": "Controlled game input components for Goozz Game Kit.",
       "registryDependencies": [
-        "goozz-ui/goozz-ui/button"
+        "utils",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/key-hint",
+        "goozz-ui/goozz-ui/game-controls"
       ],
       "files": [
         {
           "path": "src/components/ui/game-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "game-hud",
+      "type": "registry:ui",
+      "title": "Game HUD",
+      "description": "Over the picture of a game: the interact prompt, film captions with Skip, chapter titles and the frame rate.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/game-input",
+        "goozz-ui/goozz-ui/key-hint",
+        "goozz-ui/goozz-ui/game-controls"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/game-hud.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5384,7 +5449,8 @@
         "goozz-ui/goozz-ui/game-core",
         "goozz-ui/goozz-ui/button",
         "goozz-ui/goozz-ui/motion",
-        "goozz-ui/goozz-ui/sound"
+        "goozz-ui/goozz-ui/sound",
+        "goozz-ui/goozz-ui/keys"
       ],
       "files": [
         {
