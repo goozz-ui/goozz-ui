@@ -36,6 +36,9 @@ vec3 lamplight(vec3 n){ if(uLamp.w<=0.) return vec3(0.); vec3 l=uLamp.xyz-vW; fl
 /* uZen.w turns the scanned dawn into a sky painted for the hour: uZen above, uHor at the rim */
 /* how much of the sky is left under the trees; up = metres over the ground */
 float leafy=1.; void under_(float up){ leafy=1.-.56*smoothstep(.25,.95,texture2D(uCanopy,vW.xz/640.).g)*smoothstep(17.,4.,up); }
+uniform vec4 uPush,uLegL,uLegR;
+/* the player keeps the sky from the ground he stands on: tight under each foot, wide under the body */
+void stood_(){ vec3 e=vW-uPush.xyz; if(dot(e.xz,e.xz)>2.5||abs(e.y)>1.2) return; float k=.34*exp(-dot(e.xz,e.xz)/.30); for(int i=0;i<2;i++){ vec4 f=i==0?uLegL:uLegR; float gap=max(f.y-vW.y,0.); vec2 d=vW.xz-f.xz; k+=step(.01,f.w)*.55*exp(-dot(d,d)/(.017+gap*.15))/(1.+gap*gap*60.); } leafy*=1.-min(k,.82)*smoothstep(.35,.02,vW.y-min(uLegL.y,uLegR.y)); }
 vec3 skylight(vec3 n){ vec3 c=uSH[0]*.282095+(uSH[1]*n.y+uSH[2]*n.z+uSH[3]*n.x)*.488603+uSH[4]*1.092548*n.x*n.y+uSH[5]*1.092548*n.y*n.z+uSH[6]*.315392*(3.*n.y*n.y-1.)+uSH[7]*1.092548*n.x*n.z+uSH[8]*.546274*(n.x*n.x-n.z*n.z); c=(max(c,vec3(0.))+uSH[0]*.282095*vec3(.2,.19,.15)*(.5-.5*n.y))*uSkyTone.rgb*uSky; if(uZen.w>0.){ float u=n.y*.5+.5; vec3 o=mix(uHor.rgb*vec3(.26,.25,.20),mix(uHor.rgb,uZen.rgb,.45),smoothstep(.05,.95,u))*(1.-.35*uCloud.x*uCloud.y); c=mix(c,o,uZen.w); } return c+lamplight(n); }
 float puff(vec2 p){ return 1.-abs(vnoise(p)*2.-1.); }
 float clouds(vec2 p){ vec2 q=p+(vec2(vnoise(p*1.7),vnoise(p*1.7+9.))-.5)*.55; return vnoise(q*.8)*.46+vnoise(q*1.9+3.)*.24+puff(q*4.1)*.14+puff(q*8.7+1.7)*.08+vnoise(q*18.)*.05+vnoise(q*39.)*.03; }
