@@ -57,6 +57,7 @@ export default function ItemInfoDemo() {
 
 ```tsx
 import * as React from "react";
+import { KeyHint } from "./key-hint";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -130,7 +131,7 @@ function ItemInfo({ item, compareTo, actions, variant = "card", rarities, format
             <div className="gz-iteminfo__actions">
               {actions.map((a) => (
                 <Button key={a.id} size="sm" variant={a.variant ?? "secondary"} disabled={a.disabled || item.disabled} onClick={() => a.onSelect?.(item)} aria-keyshortcuts={a.shortcut}>
-                  {a.label}{a.shortcut && <kbd className="gz-iteminfo__kbd">{a.shortcut}</kbd>}
+                  {a.label}{a.shortcut && <KeyHint code={a.shortcut} />}
                 </Button>
               ))}
             </div>

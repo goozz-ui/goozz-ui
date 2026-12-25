@@ -976,7 +976,7 @@ function SpatialGameMap<T = unknown>({
       if (revealed.x !== was.x || revealed.y !== was.y || revealed.zoom !== was.zoom) setView(revealed);
     }
   };
-  const layout = React.useMemo(() => mapMarkerLayout(shown, unit, measureLabel, selectedId, cluster), [shown, unit, measureLabel, selectedId, cluster]);
+  const layout = React.useMemo(() => mapMarkerLayout(shown, unit, measureLabel, selectedId, cluster, [], mapWidth), [shown, unit, measureLabel, selectedId, cluster, mapWidth]);
   const selected = shown.find((marker) => marker.id === selectedId) ?? null;
   const deselect = React.useCallback(() => {
     if (selectedProp === undefined) setSelectedInner(null);

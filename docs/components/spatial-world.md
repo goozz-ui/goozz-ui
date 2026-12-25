@@ -21,7 +21,10 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | preset | `forest-cottage \| paper-kingdom \| toy-workshop \| tea-room` | – | SpatialDiorama defaults to the cottage. Omit on SpatialWorld for an empty stage with lighting. |
-| camera | `orbit \| slow-orbit \| cinematic \| isometric \| follow \| false` | `orbit` | Disable for an external camera. Use SpatialCamera with target for tracking. Isometric uses a perspective lens at an isometric angle. |
+| camera | `orbit \| slow-orbit \| cinematic \| isometric \| follow \| false` | `orbit` | Disable for an external camera. Isometric uses a perspective lens at an isometric angle. With follow and a target ref, the camera stays behind the object as it moves and turns. |
+| target | `[x, y, z] \| RefObject<Object3D>` | – | What the camera and the shadows stay round. A ref follows a moving object. SpatialCamera also takes distance, height and damping for the follow view. |
+| reach | `number` | `2.4` | Metres round the target that cast and take shadows. The fog moves out with it. A wider reach spreads the same shadow map thinner. SpatialEnvironment takes fog={[near, far]} to set the fog alone. |
+| teleport | `boolean \| number` | `false` | SpatialStage, in VR: point a controller at the floor and select to stand there. A number is how far from the middle one may go, in metres. True is 6. |
 | material | `paper \| clay \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
 | weather | `leaves \| snow \| rain \| fireflies \| burst \| none` | `none` | Instanced field. Set time in seconds to seek, or use SpatialWeather with seed and at. |
 | mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows. Enable shadows on a custom canvas. |
@@ -29,7 +32,7 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | mode | `desktop \| vr \| ar \| auto` | `auto` | SpatialStage offers supported entry buttons. In AR aim at a tracked surface and select to place. Select again to reposition. |
 | comfort | `boolean` | – | Freeze automatic motion. Defaults on in immersive sessions. Pass time for deterministic desktop frames. |
 
-SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Enable teleport on SpatialStage for VR landing rings. Test on your target headset.
+SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Test on your target headset.
 
 Use SpatialGrab with a controlled position and onMove to drag on a horizontal plane. Supply a keyboard alternative. SpatialBillboard faces the camera.
 
@@ -134,6 +137,7 @@ import {
   SpatialSurface,
   SpatialWeather,
   WorldContext,
+  type WorldTarget,
 } from "../world-render";
 import {
   worldBudget,
@@ -155,6 +159,10 @@ export type SpatialWorldProps = {
   material?: WorldMaterial;
   mood?: WorldMood;
   camera?: WorldCamera | false;
+  /** What the camera and the shadows stay round: a point, or a ref to a moving object. */
+  target?: WorldTarget;
+  /** Metres round the target that take shadows; the fog moves out with it. */
+  reach?: number;
   weather?: WorldWeather;
   comfort?: boolean;
   time?: number;
@@ -169,6 +177,8 @@ function SpatialWorld({
   material = preset === "paper-kingdom" ? "paper" : "clay",
   mood = preset === "paper-kingdom" ? "moonlight" : "morning",
   camera = "orbit",
+  target,
+  reach,
   weather = "none",
   comfort,
   adaptive = true,
@@ -190,8 +200,8 @@ function SpatialWorld({
       }}
     >
       {adaptive && time === undefined && <SpatialPerformance />}
-      <SpatialEnvironment mood={mood} />
-      {camera && !immersive && <SpatialCamera preset={camera} />}
+      <SpatialEnvironment mood={mood} reach={reach} target={target} />
+      {camera && !immersive && <SpatialCamera preset={camera} target={target} />}
       {preset && (
         <WorldArt
           preset={preset === "cozy-village" ? "forest-cottage" : preset}
@@ -263,7 +273,8 @@ export type SpatialStageProps = {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
-  teleport?: boolean;
+  /** VR: point a controller at the floor and select to stand there. A number is how far from the middle, in metres (6). */
+  teleport?: boolean | number;
   /** VR yaw in discrete degrees. The host maps controller buttons to changes. */
   snapTurn?: number;
   posture?: "seated"|"standing";
@@ -430,6 +441,7 @@ export type {
   WorldMaterial,
   WorldMood,
   WorldWeather,
+  WorldTarget,
 };
 ```
 

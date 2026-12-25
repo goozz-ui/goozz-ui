@@ -1,6 +1,6 @@
 # Goozz Game Kit
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 39 components and 3 full screens, separate from the core UI primitives.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 40 components and 3 full screens, separate from the core UI primitives.
 
 Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -16,7 +16,11 @@ Try all 9 full games built with Game Kit on [goozz.io/play](https://www.goozz.io
 
 Game controls
 
-Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+Keyboard, mouse, gamepad and touch controls: held ones for walking and running, single presses for menus, and keys the player can change.
+
+Game HUD New
+
+What stands over the picture of a game: the prompt to interact, film captions with Skip, the name of a place, and the frame rate.
 
 Combat HUD
 
@@ -206,7 +210,8 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game controls](https://www.goozz.io/docs/components/game-input/) | Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement. | `onDirection`, `onKeysChange`, `labels`, `className` |
+| [Game controls](https://www.goozz.io/docs/components/game-input/) | Keyboard, mouse, gamepad and touch controls: held ones for walking and running, single presses for menus, and keys the player can change. | `useGameControls(bindings`, `options)`, `bindings`, `options.enabled`, `options.root`, `options.onAction`, `useInputDevice()` |
+| [Game HUD](https://www.goozz.io/docs/components/game-hud/) | What stands over the picture of a game: the prompt to interact, film captions with Skip, the name of a place, and the frame rate. | `InteractPrompt · code`, `InteractPrompt · device`, `Cinematic · caption`, `Cinematic · size`, `Cinematic · bars`, `Cinematic · onSkip` |
 | [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `BossBar: icon`, `TargetFrame: icon / level / shield / side / children`, `HealthBar: shield`, `AbilityBar: abilities`, `DamageNumber: floating`, `CombatLog: events` |
 | [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `TeamSelector: options.players / options.seats / onInvite`, `GamePlayer: avatar`, `SaveSlot: thumbnail / detail / current` |
 | [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `progress`, `entries`, `season`, `rewards`, `onClaim`, `durability` |
@@ -269,7 +274,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-hud goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
 ```
 
 ## Game tokens

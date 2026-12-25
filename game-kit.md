@@ -6,7 +6,7 @@ Give players a backpack, a map and a reason to come back. Connect quests, reward
 
 ### The UI of your game, already built.
 
-39 game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.
+40 game components: inventory, cards, map, shop, quests, crafting and more. Plain data in, events out, so they fit any state or engine.
 
 [Build game UI](https://www.goozz.io/docs/game-ui/)
 

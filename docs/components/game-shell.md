@@ -63,6 +63,9 @@ const phone = useGameShellMobile()
 | GameShellHud position | `"top" \| "bottom" \| "top-left" \| "top-right" \| "bottom-left" \| "bottom-right" \| "full"` | `"top"` | HUD anchor slot. The wrapper uses pointer-events: none so empty space passes clicks and touch to the stage. |
 | GameShellHud compact | `boolean` | `false` | One row that never wraps: small gaps, safe-area padding, the top-left inset kept free; what does not fit scrolls sideways. |
 | GameShellHud docked | `boolean` | `false` | With position "top" or "bottom": the HUD takes its own row above or below the stage instead of floating over it, so it never covers a target. |
+| GameShellHud onPicture | `boolean` | `false` | Over a photo or a 3D scene: loose words turn white with a soft dark edge, and ghost buttons and the joystick see-through. |
+| GameShellHud autoHide / watch | `number / unknown` | – | Leaves after `autoHide` milliseconds and comes back whenever `watch` changes (the quest step, the score). Focus inside keeps it on screen. |
+| GameShellHud quiet | `boolean` | `false` | Steps back until pointed at or focused. |
 | GameShellMenu | `{ title?, merge?, order?, open?, defaultOpen?, onOpenChange? }` | – | The "⋯" pause / overflow menu: a modal dialog in the layer stack, a bottom sheet on phones and a card under the button on wider screens. Escape or the backdrop closes it and focus returns to the button. In a GameShell nested in another that shows a menu, its entries join that menu (under `title`) and no second button is drawn; `merge={false}` keeps it separate. |
 | GameShellMenuItem | `{ icon?, detail?, pressed?, closeOnSelect?, asChild?, variant? }` | – | A 48 px row of the menu. `pressed` makes it a toggle (aria-pressed; toggles keep the menu open); `asChild` renders a router link as the item; `detail` is the trailing state or count; `variant="destructive"` draws it in the danger colour. |
 | GameShellMenuLabel | `div props` | – | A small heading between groups of menu items. |
@@ -72,7 +75,7 @@ const phone = useGameShellMobile()
 | labels.menu | `string` | `"Game menu"` | Accessible name of the ⋯ button and the menu's heading when no title is given. |
 | GameShellPanel / GameShellOverlay open | `boolean / boolean / (open) => void` | `undefined / false` | Controlled when `open` is set, like Dialog; otherwise the layer keeps its own state from `defaultOpen`. |
 | GameShellPanel side / backdrop | `"left" \| "right" / "auto" \| "always" \| "never"` | `"right" / "auto"` | "auto" docks non-blockingly on desktop so you can still interact with the stage, and adds a tap-to-close backdrop on mobile. |
-| GameShellOverlay size | `"sm" \| "md" \| "lg"` | `"md"` | Modal layer that always stacks above open panels; Escape closes only the top layer. |
+| GameShellOverlay size | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | 360, 480, 660 or 900 px wide. A modal layer above any open panel: it takes the focus, keeps Tab inside, and gives the focus back when it closes. Escape closes only the top layer. |
 | useGameShell() | `hook` | – | Returns { layers, topLayerId, isMobile, closeTop, focusStage } for HUD indicators or custom actions. |
 
 Layers close strictly LIFO: pressing Escape while Inventory and Item Info are both open closes Item Info first and restores focus to the item trigger inside Inventory; pressing Escape again closes Inventory and returns focus to GameShellStage.
@@ -501,7 +504,8 @@ function GameShell({
       // Restore focus after React finishes unmounting the closed layer (only moving DOM focus for keyboard modality
       // so pointer clicks never trigger auto-focus square rings on 3D stages or panels).
       const restore = () => {
-        if (modalityRef.current !== "keyboard") {
+        const inside = closing.kind === "overlay" && (!document.activeElement || document.activeElement === document.body);
+        if (modalityRef.current !== "keyboard" && !inside) {
           if (!remainingTop) onStageFocusRef.current?.();
           return;
         }
@@ -651,15 +655,33 @@ export type GameShellHudProps = React.ComponentProps<"div"> & {
    * covers a target. Only for position "top" or "bottom".
    */
   docked?: boolean;
+  /** Over a photo or a 3D scene: loose words turn white with a soft dark edge, and the joystick and plain buttons see-through. */
+  onPicture?: boolean;
+  /** Step back until pointed at or focused, so the picture comes first. */
+  quiet?: boolean;
+  /** Leave after this many milliseconds and come back whenever `watch` changes. Focus inside keeps it on screen. */
+  autoHide?: number;
+  /** What brings an `autoHide` HUD back: the quest step, the score, whether a menu is open. Compared with Object.is. */
+  watch?: unknown;
 };
 
-function GameShellHud({ className, position = "top", compact, docked, children, ...props }: GameShellHudProps) {
+function GameShellHud({ className, position = "top", compact, docked, onPicture, quiet, autoHide, watch, children, ...props }: GameShellHudProps) {
+  const [away, setAway] = React.useState(false);
+  React.useEffect(() => {
+    setAway(false);
+    if (!autoHide) return;
+    const t = setTimeout(() => setAway(true), autoHide);
+    return () => clearTimeout(t);
+  }, [autoHide, watch]);
   return (
     <div
       data-slot="game-shell-hud"
       data-position={position}
       data-compact={compact || undefined}
       data-docked={docked || undefined}
+      data-on-picture={onPicture || undefined}
+      data-quiet={quiet || undefined}
+      data-away={away || undefined}
       className={cn(
         "gz-gameshell__hud",
         `gz-gameshell__hud--${position}`,
@@ -672,6 +694,16 @@ function GameShellHud({ className, position = "top", compact, docked, children, 
       {children}
     </div>
   );
+}
+
+/** Tab goes round inside a modal layer instead of leaving it. */
+function keepTabInside(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab" || e.defaultPrevented) return;
+  const box = e.currentTarget;
+  const items = [...box.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex^="-"])')].filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") && el.getClientRects().length);
+  const last = items.length - 1, at = items.indexOf(document.activeElement as HTMLElement);
+  if (last < 0) e.preventDefault();
+  else if (e.shiftKey ? at <= 0 : at === last) { e.preventDefault(); items[e.shiftKey ? last : 0].focus(); }
 }
 
 function useLayerRegistration(opts: {
@@ -705,7 +737,8 @@ function useLayerRegistration(opts: {
       const node = nodeRef.current;
       if (!node) return;
       updateLayerNode(opts.id, node);
-      if (isKeyboardModality() && !node.contains(document.activeElement)) {
+      // An overlay is modal, so focus always goes in: a letter key or a click opens it as often as Enter does.
+      if ((opts.kind === "overlay" || isKeyboardModality()) && !node.contains(document.activeElement)) {
         node.focus({ preventScroll: true });
       }
     };
@@ -844,7 +877,8 @@ export type GameShellOverlayProps = Omit<React.ComponentProps<"div">, "title"> &
   onOpenChange?: (open: boolean) => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  size?: "sm" | "md" | "lg";
+  /** 360, 480, 660 or 900 px wide at most. "xl" is for a map or a table. */
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
 };
@@ -911,6 +945,7 @@ function GameShellOverlay({
         style={style}
         className={cn("gz-gameshell__overlay", `gz-gameshell__overlay--${size}`, className)}
         {...props}
+        onKeyDown={(e) => { props.onKeyDown?.(e); keepTabInside(e); }}
       >
         {(title || description) && (
           <div className="gz-gameshell__overlay-head">
@@ -1092,21 +1127,6 @@ function GameShellMenuSheet() {
   const zIndex = 30 + depth * 10;
   const heading = sheet.title ?? labels.menu;
 
-  const trap = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "Tab") return;
-    const items = [...(nodeRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? [])];
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === nodeRef.current)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
   return (
     <MenuCloseContext.Provider value={closeValue}>
       <div
@@ -1128,7 +1148,7 @@ function GameShellMenuSheet() {
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ zIndex }}
-        onKeyDown={trap}
+        onKeyDown={keepTabInside}
         className={cn("gz-gameshell__menu", isMobile ? "gz-gameshell__panel gz-gameshell__panel--bottom" : "gz-gameshell__menu--card")}
       >
         {isMobile && <div className="gz-gameshell__grab" aria-hidden />}

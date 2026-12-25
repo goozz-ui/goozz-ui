@@ -9,11 +9,13 @@ Open Code to copy the example or Inspect to adjust the stage and appearance.
 ```tsx
 import { useState, useRef, useEffect, useReducer, lazy, Suspense } from "react";
 import {
+  ActionButton,
   GameShell,
   GameShellStage,
   Button,
   Progress,
   useGameShell,
+  connectGameControls,
 } from "@/index";
 import { useOptionalGoozzSound } from "@/components/ui/sound";
 import {
@@ -128,20 +130,12 @@ function Drive() {
     let last = performance.now(),
       pending = 0,
       frame = 0;
-    const down = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toLowerCase();
-      if (k === "p") {
-        set("pause");
-        return;
-      }
-      if (["a", "d", "shift", "s", "e"].includes(k)) {
-        e.preventDefault();
-        if (k === "e") game.use();
-        else game.keys.add(k);
-      }
-    };
-    const up = (e: KeyboardEvent) => game.keys.delete(e.key.toLowerCase());
+    const off = game.controls.on((action, pressed) => {
+      if (!pressed) return;
+      if (action === "pause") set("pause");
+      if (action === "item") game.use();
+    });
+    const unplug = connectGameControls(game.controls);
     const pause = () => set("pause");
     function tick(now: number) {
       pending += Math.min(0.25, (now - last) / 1000);
@@ -167,33 +161,26 @@ function Drive() {
       if (!muted) audio.current?.update(me.v, game.drift, game.time);
       frame = requestAnimationFrame(tick);
     }
-    window.addEventListener("keydown", down);
-    window.addEventListener("keyup", up);
     window.addEventListener("blur", pause);
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
-      game.keys.clear();
-      window.removeEventListener("keydown", down);
-      window.removeEventListener("keyup", up);
+      off();
+      unplug();
       window.removeEventListener("blur", pause);
     };
   }, [active, game, muted]);
-  function key(k: string, label: string) {
+  function key(action: "left" | "right" | "brake" | "drift", label: string, name = label) {
     return (
-      <Button
-        className={"hh-key hh-" + k}
-        aria-label={label}
-        key={k}
-        aria-pressed={game.keys.has(k)}
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          game.keys.add(k);
-        }}
-        onLostPointerCapture={() => game.keys.delete(k)}
+      <ActionButton
+        className={"hh-key hh-" + action}
+        aria-label={name}
+        key={action}
+        onPress={() => game.controls.press(action)}
+        onRelease={() => game.controls.release(action)}
       >
         {label}
-      </Button>
+      </ActionButton>
     );
   }
   return (
@@ -243,12 +230,12 @@ function Drive() {
           </div>
           <div className="hh-controls">
             <div>
-              {key("a", "◀︎")}
-              {key("d", "▶︎")}
+              {key("left", "◀︎", "Left")}
+              {key("right", "▶︎", "Right")}
             </div>
             <div>
-              {key("s", "Brake")}
-              {key("shift", "Drift")}
+              {key("brake", "Brake")}
+              {key("drift", "Drift")}
               <Button
                 className="hh-item"
                 disabled={!game.item}

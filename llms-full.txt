@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 195 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 197 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.41.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.50 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 195 components (65 core UI and simulation, 39 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 13 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.42.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.51 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 197 components (66 core UI and simulation, 40 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 13 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -125,7 +125,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 195 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 197 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -280,6 +280,34 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.42.0
+
+December 25, 2026
+
+What building Understory, a 3D forest game, asked of the kit.
+
+#### New
+
+- Held controls: `useGameControls` for walking, running, jumping and aiming, from keys, mouse, gamepad and touch, with your own action names. Your game loop reads them each frame, and nothing stays pressed when the window loses focus.
+- Key Hint: a key as it is printed, "Shift" for `ShiftLeft` and "Right click" for `Mouse2`.
+- Game HUD: `InteractPrompt` shows the key, the gamepad button or a plain button, by what the player used last. `Cinematic` has film captions with Skip, `ChapterTitle` the name of a place, and `FrameRate` the frames per second.
+- Game Shell: `onPicture` keeps a HUD readable over a photo or a 3D scene. `autoHide` and `watch` let it leave and come back. Overlays have a wide size, `xl`.
+- Virtual Joystick: `floating`, `deadZone` and `runAt`, past which the player runs. Action Button: `onPress` and `onRelease`.
+- 3D: a camera with `preset="follow"` and a ref as its `target` stays behind an object as it moves and turns. `reach` widens the shadows and the fog.
+- VR: with `teleport`, point at any place on the floor to stand there.
+
+#### Fixed
+
+- Buttons, inputs and selects are at least 44 px tall on touch screens without a `GoozzProvider` too.
+- Game Shell overlays take the focus when they open, however they were opened, and keep Tab inside.
+- Game Map: a place name near the right edge of the map moves to the left of its pin, in 3D too. A small map may be 160 px tall; the minimum was 260.
+- Virtual Joystick works while another finger is on the screen.
+
+#### Changed
+
+- VR: the three fixed landing rings are gone. The ring follows where the controller points.
+- Understory: rock faces are solid, grass stays full around the player, Shift runs through bushes and shallow water, and jumps come from motion capture. Feet stand on slopes and stones, and the body leans into turns and hills.
 
 ### 0.41.0
 
@@ -788,7 +816,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.41.0
+### Rendering on v0.42.0
 
 Ready
 
@@ -796,13 +824,13 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic43.1 ms
+plastic22.3 ms
 
-glass28.9 ms
+glass17.9 ms
 
-paper28.2 ms
+paper18.6 ms
 
-business31.3 ms
+business17.5 ms
 
 **60.01 FPS**: during button transform
 
@@ -812,66 +840,66 @@ business31.3 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 6.8 | 0.3 |
-| Button | plastic | 500 | 43.1 | 1.3 |
-| Button | plastic | 1000 | 75.2 | 1.5 |
-| Card | plastic | 100 | 3.5 | 0.2 |
-| Card | plastic | 500 | 20 | 0.7 |
-| Card | plastic | 1000 | 43.6 | 0.9 |
-| Input | plastic | 100 | 4.5 | 0.2 |
-| Input | plastic | 500 | 26.6 | 0.5 |
-| Input | plastic | 1000 | 50.6 | 1.3 |
-| Button | glass | 100 | 6.5 | 0.2 |
-| Button | glass | 500 | 28.9 | 0.7 |
-| Button | glass | 1000 | 65.7 | 1 |
-| Card | glass | 100 | 4.8 | 0.1 |
-| Card | glass | 500 | 20 | 0.5 |
-| Card | glass | 1000 | 34.5 | 0.9 |
-| Input | glass | 100 | 4.6 | 0.1 |
-| Input | glass | 500 | 20.4 | 0.5 |
-| Input | glass | 1000 | 62.9 | 1 |
-| Button | paper | 100 | 8.2 | 0.2 |
-| Button | paper | 500 | 28.2 | 0.7 |
-| Button | paper | 1000 | 64.8 | 1.3 |
-| Card | paper | 100 | 4.3 | 0.2 |
-| Card | paper | 500 | 18.8 | 0.6 |
-| Card | paper | 1000 | 47.4 | 1 |
-| Input | paper | 100 | 5.5 | 0.1 |
-| Input | paper | 500 | 26.2 | 0.5 |
-| Input | paper | 1000 | 52.3 | 1.2 |
-| Button | business | 100 | 5.8 | 0.2 |
-| Button | business | 500 | 31.3 | 0.5 |
-| Button | business | 1000 | 56.2 | 1 |
-| Card | business | 100 | 4.3 | 0.2 |
-| Card | business | 500 | 18 | 0.7 |
-| Card | business | 1000 | 41 | 1 |
-| Input | business | 100 | 6.4 | 0.2 |
-| Input | business | 500 | 24.8 | 0.6 |
-| Input | business | 1000 | 49.7 | 1.1 |
+| Button | plastic | 100 | 6.6 | 0.2 |
+| Button | plastic | 500 | 22.3 | 0.4 |
+| Button | plastic | 1000 | 34.2 | 0.7 |
+| Card | plastic | 100 | 2.3 | 0.1 |
+| Card | plastic | 500 | 15.8 | 0.4 |
+| Card | plastic | 1000 | 35.4 | 0.8 |
+| Input | plastic | 100 | 3.3 | 0.1 |
+| Input | plastic | 500 | 13.8 | 0.4 |
+| Input | plastic | 1000 | 27.1 | 0.7 |
+| Button | glass | 100 | 3.6 | 0.1 |
+| Button | glass | 500 | 17.9 | 0.5 |
+| Button | glass | 1000 | 34.5 | 0.7 |
+| Card | glass | 100 | 2.2 | 0.2 |
+| Card | glass | 500 | 10.9 | 0.3 |
+| Card | glass | 1000 | 20.8 | 0.6 |
+| Input | glass | 100 | 3 | 0.1 |
+| Input | glass | 500 | 13 | 0.3 |
+| Input | glass | 1000 | 28.4 | 0.7 |
+| Button | paper | 100 | 4.1 | 0.1 |
+| Button | paper | 500 | 18.6 | 0.3 |
+| Button | paper | 1000 | 36.7 | 0.8 |
+| Card | paper | 100 | 2.2 | 0.1 |
+| Card | paper | 500 | 11.3 | 0.3 |
+| Card | paper | 1000 | 25.2 | 0.7 |
+| Input | paper | 100 | 3.2 | 0.1 |
+| Input | paper | 500 | 15.1 | 0.3 |
+| Input | paper | 1000 | 32.1 | 0.7 |
+| Button | business | 100 | 3.7 | 0.1 |
+| Button | business | 500 | 17.5 | 0.3 |
+| Button | business | 1000 | 39.7 | 0.6 |
+| Card | business | 100 | 2.8 | 0.1 |
+| Card | business | 500 | 12.1 | 0.3 |
+| Card | business | 1000 | 24.1 | 0.6 |
+| Input | business | 100 | 3.6 | 0.1 |
+| Input | business | 500 | 15.7 | 0.5 |
+| Input | business | 1000 | 32 | 0.7 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**41 ms**: mount · 14.5 ms scroll · 21 DOM rows
+1,000 records**40.1 ms**: mount · 10.6 ms scroll · 21 DOM rows
 
-10,000 records**24.2 ms**: mount · 8.6 ms scroll · 21 DOM rows
+10,000 records**14.5 ms**: mount · 22.1 ms scroll · 21 DOM rows
 
-100,000 records**175.2 ms**: mount · 15.7 ms scroll · 21 DOM rows
+100,000 records**119.1 ms**: mount · 5.2 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.41.0
+### Sizes and checks on v0.42.0
 
 Measured on 2026-12-25, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
-cloud · linux · x64 · Intel(R) Xeon(R) Processor @ 2.30GHz · Chromium 159.0.8154.112 · 1280×900 headless
+linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**4.75 ms**: Median of 7 warm runs
+Server render (100 buttons)**1.74 ms**: Median of 7 warm runs
 
-Heap delta after GC**323.7 kB**: Single run · not leak proof
+Heap delta after GC**316.7 kB**: Single run · not leak proof
 
-WebGL spatial**141.66 ms**: 57 draw calls · 44330 tris
+WebGL spatial**50.55 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -881,18 +909,18 @@ WebGL spatial**141.66 ms**: 57 draw calls · 44330 tris
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
-| `All` | 1027.7 kB | 264.7 kB | 209.0 kB |
-| `Styles` | 470.4 kB | 71.8 kB | 55.2 kB |
+| `All` | 1037.6 kB | 267.8 kB | 211.3 kB |
+| `Styles` | 473.1 kB | 72.4 kB | 55.7 kB |
 
 #### Interaction to next animation callback
 
-Hover**13.4 ms**
+Hover**13.1 ms**
 
-Click**12 ms**
+Click**7.9 ms**
 
-Input**3.1 ms**
+Input**8.2 ms**
 
-Drag**6.4 ms**
+Drag**9.2 ms**
 
 ### Method
 
@@ -3059,7 +3087,7 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 39 components and 3 full screens, separate from the core UI primitives.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 40 components and 3 full screens, separate from the core UI primitives.
 
 Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -3075,7 +3103,11 @@ Try all 9 full games built with Game Kit on [goozz.io/play](https://www.goozz.io
 
 Game controls
 
-Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+Keyboard, mouse, gamepad and touch controls: held ones for walking and running, single presses for menus, and keys the player can change.
+
+Game HUD New
+
+What stands over the picture of a game: the prompt to interact, film captions with Skip, the name of a place, and the frame rate.
 
 Combat HUD
 
@@ -3265,7 +3297,8 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 
 | Component | What it does | Wire it with |
 |---|---|---|
-| [Game controls](https://www.goozz.io/docs/components/game-input/) | Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement. | `onDirection`, `onKeysChange`, `labels`, `className` |
+| [Game controls](https://www.goozz.io/docs/components/game-input/) | Keyboard, mouse, gamepad and touch controls: held ones for walking and running, single presses for menus, and keys the player can change. | `useGameControls(bindings`, `options)`, `bindings`, `options.enabled`, `options.root`, `options.onAction`, `useInputDevice()` |
+| [Game HUD](https://www.goozz.io/docs/components/game-hud/) | What stands over the picture of a game: the prompt to interact, film captions with Skip, the name of a place, and the frame rate. | `InteractPrompt · code`, `InteractPrompt · device`, `Cinematic · caption`, `Cinematic · size`, `Cinematic · bars`, `Cinematic · onSkip` |
 | [Combat HUD](https://www.goozz.io/docs/components/game-combat/) | Health, shield, resources, boss phases, abilities, cooldowns, targets, ammo, respawn, combat history and one-shot GameFX. | `BossBar: icon`, `TargetFrame: icon / level / shield / side / children`, `HealthBar: shield`, `AbilityBar: abilities`, `DamageNumber: floating`, `CombatLog: events` |
 | [Game flow and multiplayer](https://www.goozz.io/docs/components/game-flow/) | Local lobby, team and ready controls, chat, friends, menus, character and level selection, tutorials, saves and results. | `className / rest props / ref`, `labels`, `MainMenu / LevelSelect / CharacterSelect / TeamSelector: options / onSelect / selectedId`, `TeamSelector: options.players / options.seats / onInvite`, `GamePlayer: avatar`, `SaveSlot: thumbnail / detail / current` |
 | [Trading and season rewards](https://www.goozz.io/docs/components/game-economy/) | Split or drag stacks between two bags, compare upgrades, view item durability and loot weights, and claim seasonal rewards. | `progress`, `entries`, `season`, `rewards`, `onClaim`, `durability` |
@@ -3328,7 +3361,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-hud goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
 ```
 
 ### Game tokens
@@ -6683,7 +6716,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 195 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 197 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -16407,6 +16440,7 @@ export default function ItemInfoDemo() {
 
 ```tsx
 import * as React from "react";
+import { KeyHint } from "./key-hint";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -16480,7 +16514,7 @@ function ItemInfo({ item, compareTo, actions, variant = "card", rarities, format
             <div className="gz-iteminfo__actions">
               {actions.map((a) => (
                 <Button key={a.id} size="sm" variant={a.variant ?? "secondary"} disabled={a.disabled || item.disabled} onClick={() => a.onSelect?.(item)} aria-keyshortcuts={a.shortcut}>
-                  {a.label}{a.shortcut && <kbd className="gz-iteminfo__kbd">{a.shortcut}</kbd>}
+                  {a.label}{a.shortcut && <KeyHint code={a.shortcut} />}
                 </Button>
               ))}
             </div>
@@ -17606,8 +17640,9 @@ function useLayout<T>(opts: {
   labelZoom: number;
   family: string;
   enabled: boolean;
+  mapWidth: number;
 }): Layout<T> {
-  const { markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled } = opts;
+  const { markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled, mapWidth } = opts;
   return React.useMemo(() => {
     const order = markers
       .map((m, i) => ({ m, i }))
@@ -17648,8 +17683,10 @@ function useLayout<T>(opts: {
       const right: Box = [sx + PIN / 2, sy, sx + PIN / 2 + w, sy + h];
       const left: Box = [sx - PIN / 2 - w, sy, sx - PIN / 2, sy + h];
       const free = (b: Box) => !taken.some((t) => t !== own && hits(b, t) && !(t[0] === own[0] && t[1] === own[1]));
-      if (m.id === selectedId || free(right)) { labels.set(m.id, "right"); taken.push(right); }
-      else if (free(left)) { labels.set(m.id, "left"); taken.push(left); }
+      // Past the right edge of the map a name would be cut, so it moves to the left of its pin.
+      const cut = right[2] > mapWidth * zoom && left[0] >= 0;
+      if (!cut && (m.id === selectedId || free(right))) { labels.set(m.id, "right"); taken.push(right); }
+      else if (m.id === selectedId || free(left)) { labels.set(m.id, "left"); taken.push(left); }
     }
     for (const r of regions) {
       const [x, y] = r.labelAt ?? centroid(r.points);
@@ -17659,7 +17696,7 @@ function useLayout<T>(opts: {
       if (r.discovered === false || !taken.some((t) => hits(box, t))) { regionNames.add(r.id); taken.push(box); }
     }
     return { singles, clusters, labels, regionNames };
-  }, [markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled]);
+  }, [markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled, mapWidth]);
 }
 
 /* ---------- shared drawing layer ---------- */
@@ -18151,7 +18188,7 @@ function GameMap<T = unknown>({
   const showKinds = (legend ?? kindIds.length > 0) && kindIds.length > 0;
 
   const visible = useVisible(markers, regions, hiddenSet);
-  const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true });
+  const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true, mapWidth });
 
   // Search over discovered places.
   const [query, setQuery] = React.useState("");
@@ -18443,7 +18480,7 @@ function MiniMap<T = unknown>({
   const half = size / 2;
   const region = showRegion ? regionAt(regions, cx, cy) : undefined;
   const visible = useVisible(markers, regions);
-  const layout = useLayout({ markers: visible, regions: [], zoom, selectedId: null, cluster: 0, labelZoom: Infinity, family: "", enabled: false });
+  const layout = useLayout({ markers: visible, regions: [], zoom, selectedId: null, cluster: 0, labelZoom: Infinity, family: "", enabled: false, mapWidth });
 
   const rad = (-turn * Math.PI) / 180;
   const edge = half - 13;
@@ -23868,6 +23905,9 @@ const phone = useGameShellMobile()
 | GameShellHud position | `"top" \| "bottom" \| "top-left" \| "top-right" \| "bottom-left" \| "bottom-right" \| "full"` | `"top"` | HUD anchor slot. The wrapper uses pointer-events: none so empty space passes clicks and touch to the stage. |
 | GameShellHud compact | `boolean` | `false` | One row that never wraps: small gaps, safe-area padding, the top-left inset kept free; what does not fit scrolls sideways. |
 | GameShellHud docked | `boolean` | `false` | With position "top" or "bottom": the HUD takes its own row above or below the stage instead of floating over it, so it never covers a target. |
+| GameShellHud onPicture | `boolean` | `false` | Over a photo or a 3D scene: loose words turn white with a soft dark edge, and ghost buttons and the joystick see-through. |
+| GameShellHud autoHide / watch | `number / unknown` | – | Leaves after `autoHide` milliseconds and comes back whenever `watch` changes (the quest step, the score). Focus inside keeps it on screen. |
+| GameShellHud quiet | `boolean` | `false` | Steps back until pointed at or focused. |
 | GameShellMenu | `{ title?, merge?, order?, open?, defaultOpen?, onOpenChange? }` | – | The "⋯" pause / overflow menu: a modal dialog in the layer stack, a bottom sheet on phones and a card under the button on wider screens. Escape or the backdrop closes it and focus returns to the button. In a GameShell nested in another that shows a menu, its entries join that menu (under `title`) and no second button is drawn; `merge={false}` keeps it separate. |
 | GameShellMenuItem | `{ icon?, detail?, pressed?, closeOnSelect?, asChild?, variant? }` | – | A 48 px row of the menu. `pressed` makes it a toggle (aria-pressed; toggles keep the menu open); `asChild` renders a router link as the item; `detail` is the trailing state or count; `variant="destructive"` draws it in the danger colour. |
 | GameShellMenuLabel | `div props` | – | A small heading between groups of menu items. |
@@ -23877,7 +23917,7 @@ const phone = useGameShellMobile()
 | labels.menu | `string` | `"Game menu"` | Accessible name of the ⋯ button and the menu's heading when no title is given. |
 | GameShellPanel / GameShellOverlay open | `boolean / boolean / (open) => void` | `undefined / false` | Controlled when `open` is set, like Dialog; otherwise the layer keeps its own state from `defaultOpen`. |
 | GameShellPanel side / backdrop | `"left" \| "right" / "auto" \| "always" \| "never"` | `"right" / "auto"` | "auto" docks non-blockingly on desktop so you can still interact with the stage, and adds a tap-to-close backdrop on mobile. |
-| GameShellOverlay size | `"sm" \| "md" \| "lg"` | `"md"` | Modal layer that always stacks above open panels; Escape closes only the top layer. |
+| GameShellOverlay size | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | 360, 480, 660 or 900 px wide. A modal layer above any open panel: it takes the focus, keeps Tab inside, and gives the focus back when it closes. Escape closes only the top layer. |
 | useGameShell() | `hook` | – | Returns { layers, topLayerId, isMobile, closeTop, focusStage } for HUD indicators or custom actions. |
 
 Layers close strictly LIFO: pressing Escape while Inventory and Item Info are both open closes Item Info first and restores focus to the item trigger inside Inventory; pressing Escape again closes Inventory and returns focus to GameShellStage.
@@ -24306,7 +24346,8 @@ function GameShell({
       // Restore focus after React finishes unmounting the closed layer (only moving DOM focus for keyboard modality
       // so pointer clicks never trigger auto-focus square rings on 3D stages or panels).
       const restore = () => {
-        if (modalityRef.current !== "keyboard") {
+        const inside = closing.kind === "overlay" && (!document.activeElement || document.activeElement === document.body);
+        if (modalityRef.current !== "keyboard" && !inside) {
           if (!remainingTop) onStageFocusRef.current?.();
           return;
         }
@@ -24456,15 +24497,33 @@ export type GameShellHudProps = React.ComponentProps<"div"> & {
    * covers a target. Only for position "top" or "bottom".
    */
   docked?: boolean;
+  /** Over a photo or a 3D scene: loose words turn white with a soft dark edge, and the joystick and plain buttons see-through. */
+  onPicture?: boolean;
+  /** Step back until pointed at or focused, so the picture comes first. */
+  quiet?: boolean;
+  /** Leave after this many milliseconds and come back whenever `watch` changes. Focus inside keeps it on screen. */
+  autoHide?: number;
+  /** What brings an `autoHide` HUD back: the quest step, the score, whether a menu is open. Compared with Object.is. */
+  watch?: unknown;
 };
 
-function GameShellHud({ className, position = "top", compact, docked, children, ...props }: GameShellHudProps) {
+function GameShellHud({ className, position = "top", compact, docked, onPicture, quiet, autoHide, watch, children, ...props }: GameShellHudProps) {
+  const [away, setAway] = React.useState(false);
+  React.useEffect(() => {
+    setAway(false);
+    if (!autoHide) return;
+    const t = setTimeout(() => setAway(true), autoHide);
+    return () => clearTimeout(t);
+  }, [autoHide, watch]);
   return (
     <div
       data-slot="game-shell-hud"
       data-position={position}
       data-compact={compact || undefined}
       data-docked={docked || undefined}
+      data-on-picture={onPicture || undefined}
+      data-quiet={quiet || undefined}
+      data-away={away || undefined}
       className={cn(
         "gz-gameshell__hud",
         `gz-gameshell__hud--${position}`,
@@ -24477,6 +24536,16 @@ function GameShellHud({ className, position = "top", compact, docked, children, 
       {children}
     </div>
   );
+}
+
+/** Tab goes round inside a modal layer instead of leaving it. */
+function keepTabInside(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab" || e.defaultPrevented) return;
+  const box = e.currentTarget;
+  const items = [...box.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex^="-"])')].filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") && el.getClientRects().length);
+  const last = items.length - 1, at = items.indexOf(document.activeElement as HTMLElement);
+  if (last < 0) e.preventDefault();
+  else if (e.shiftKey ? at <= 0 : at === last) { e.preventDefault(); items[e.shiftKey ? last : 0].focus(); }
 }
 
 function useLayerRegistration(opts: {
@@ -24510,7 +24579,8 @@ function useLayerRegistration(opts: {
       const node = nodeRef.current;
       if (!node) return;
       updateLayerNode(opts.id, node);
-      if (isKeyboardModality() && !node.contains(document.activeElement)) {
+      // An overlay is modal, so focus always goes in: a letter key or a click opens it as often as Enter does.
+      if ((opts.kind === "overlay" || isKeyboardModality()) && !node.contains(document.activeElement)) {
         node.focus({ preventScroll: true });
       }
     };
@@ -24649,7 +24719,8 @@ export type GameShellOverlayProps = Omit<React.ComponentProps<"div">, "title"> &
   onOpenChange?: (open: boolean) => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  size?: "sm" | "md" | "lg";
+  /** 360, 480, 660 or 900 px wide at most. "xl" is for a map or a table. */
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnEscape?: boolean;
   closeOnBackdrop?: boolean;
 };
@@ -24716,6 +24787,7 @@ function GameShellOverlay({
         style={style}
         className={cn("gz-gameshell__overlay", `gz-gameshell__overlay--${size}`, className)}
         {...props}
+        onKeyDown={(e) => { props.onKeyDown?.(e); keepTabInside(e); }}
       >
         {(title || description) && (
           <div className="gz-gameshell__overlay-head">
@@ -24897,21 +24969,6 @@ function GameShellMenuSheet() {
   const zIndex = 30 + depth * 10;
   const heading = sheet.title ?? labels.menu;
 
-  const trap = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "Tab") return;
-    const items = [...(nodeRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]') ?? [])];
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === nodeRef.current)) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
   return (
     <MenuCloseContext.Provider value={closeValue}>
       <div
@@ -24933,7 +24990,7 @@ function GameShellMenuSheet() {
         aria-labelledby={titleId}
         tabIndex={-1}
         style={{ zIndex }}
-        onKeyDown={trap}
+        onKeyDown={keepTabInside}
         className={cn("gz-gameshell__menu", isMobile ? "gz-gameshell__panel gz-gameshell__panel--bottom" : "gz-gameshell__menu--card")}
       >
         {isMobile && <div className="gz-gameshell__grab" aria-hidden />}
@@ -25890,6 +25947,7 @@ export default function Demo() {
 ```tsx
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { keyLabel } from "@/lib/keys";
 import { StatBar, formatDuration } from "./game-core";
 import { Button } from "./button";
 import { useOptionalGoozzSound } from "./sound";
@@ -25966,7 +26024,7 @@ export function AbilityBar({abilities,onUse,labels,className,...props}:AbilityBa
       style={{"--gz-ability":a.color,"--gz-sweep":(left?a.total?Math.min(1,left/a.total)*360:360:0)+"deg"} as React.CSSProperties}>
       <span className="gz-ability__art" aria-hidden="true">{a.icon??a.label}</span>
       {left>0&&<span className="gz-ability__sweep" aria-hidden="true" data-text={seconds}/>}
-      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={a.hotkey}/>}
+      {a.hotkey&&<kbd className="gz-game-key gz-ability__key" aria-hidden="true" data-text={keyLabel(a.hotkey)}/>}
       {pill!=null&&<span className="gz-ability__pill" aria-hidden="true" data-text={pill}/>}
     </Button>})}</div>
 }
@@ -26021,7 +26079,7 @@ export function GameFX({effect,children,haptics=false,lowPower=false,combo=1,cla
 
 ## Game controls
 
-Unified keyboard, gamepad and touch controls. Drag the joystick, tap, hold or swipe, then select a key and press its replacement.
+Keyboard, mouse, gamepad and touch controls: held ones for walking and running, single presses for menus, and keys the player can change.
 
 Docs: https://www.goozz.io/docs/components/game-input/
 
@@ -26030,73 +26088,103 @@ Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-input`
 ### Usage
 
 ```tsx
-import { DPad } from "@/components/ui/game-input"
+import { defaultGameBindings, useGameControls, VirtualJoystick, ActionButton } from "@/components/ui/game-input"
 
-<DPad onDirection={direction => console.log(direction)} />
+const bindings = { ...defaultGameBindings, lamp: ["KeyF", "Pad3"] }
+
+// The object never changes and never renders: read it in your game loop.
+const controls = useGameControls(bindings, {
+  enabled: !menuOpen,
+  onAction: (action, pressed) => pressed && action === "lamp" && toggleLamp(),
+})
+useFrame((_, dt) => {
+  const { x, y } = controls.move()
+  walk(x, y, controls.held("run") ? 5 : 1.6, dt)
+})
+
+// Fingers feed the same controls.
+<VirtualJoystick floating runAt={1.4} onMove={(x, y, run) => {
+  controls.stick(x, y)
+  if (run) controls.press("run")
+  else controls.release("run")
+}} />
+<ActionButton onPress={() => controls.press("jump")} onRelease={() => controls.release("jump")}>Jump</ActionButton>
 ```
 
 ### Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| onDirection | `(direction: GameDirection) => void` | – | Use useGameInput with a focusable root and a controlled key map. Remapping swaps duplicate bindings. InputMapper reserves Escape for back. |
+| useGameControls(bindings, options) | `GameControls` | – | Controls that are held. `move()` and `look()` give a direction, `held(action)` a boolean, `press`, `release` and `stick` take on-screen buttons. Keep `bindings` the same object between renders. |
+| bindings | `Record<string, string[]>` | `defaultGameBindings` | Your own action names, each with its codes: `KeyboardEvent.code`, "Mouse0" to "Mouse2", "Pad0" to "Pad15". `up`, `down`, `left` and `right` are what `move()` reads. |
+| options.enabled | `boolean` | `true` | Off while a menu is open. Everything held is let go. |
+| options.root | `RefObject<HTMLElement>` | – | Only take presses that start inside this element. Default: the whole window. |
+| options.onAction | `(action, pressed) => void` | – | Called once when an action starts and once when it ends. |
+| useInputDevice() | `"keyboard" \| "touch" \| "pad"` | – | What the player used last. |
+| VirtualJoystick · onMove | `(x, y, run) => void` | – | x right and y down, length 0 to 1. |
+| VirtualJoystick · floating / deadZone / runAt | `boolean / number / number` | – | `floating` puts the middle where the thumb lands. `deadZone` is the part of the radius that does nothing. Past `runAt` radii, `run` is true. |
+| ActionButton · onPress / onRelease | `() => void` | – | The moment it goes down and the moment it is let go, also when the finger, the focus or the window is lost. |
+| ActionButton · onAction / onHold / onSwipe | `() => void / () => void / (direction) => void` | – | A tap, half a second down, or a swipe. |
+| DPad · onDirection | `(direction: GameDirection) => void` | – | Called once for each press of an arrow. |
 | onKeysChange | `(next: Record<GameAction, string>) => void` | – | InputMapper: called with the new key map after a rebind (renamed from onChange in 0.32.0). |
 | labels | `Partial<VirtualJoystickLabels>` | – | VirtualJoystick: override the built-in accessible name (move). |
 | className | `string` | – | Added to the root element of ControllerHint, KeyHint, InputMapper, DPad, VirtualJoystick and ActionButton. Other props spread onto that root. |
+
+Walking, running and aiming are held: use useGameControls. Menus, grids and dialogs take one press at a time: use useGameInput.
+
+Held keys are let go when the window loses focus, when the tab is hidden and when Cmd is released, so nobody keeps running on their own.
+
+`createGameControls` and `connectGameControls` do the same without React.
 
 Use useGameInput with a focusable root and a controlled key map. Remapping swaps duplicate bindings. InputMapper reserves Escape for back.
 
 ### Example
 
 ```tsx
-import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ActionButton, ControllerHint, DPad, InputMapper, VirtualJoystick, defaultGameKeys } from "@/components/ui/game-input";
+import { useEffect, useRef, useState } from "react";
+import { ActionButton, VirtualJoystick, defaultGameBindings, useGameControls, useInputDevice } from "@/components/ui/game-input";
+import { KeyHint } from "@/components/ui/key-hint";
 
 export default function Demo() {
-  const [value, set] = useState("Drag the stick, hold or swipe the button");
-  const [keys, remap] = useState(defaultGameKeys);
+  const field = useRef<HTMLDivElement>(null), walker = useRef<HTMLDivElement>(null);
+  const [doing, setDoing] = useState("Standing");
+  const device = useInputDevice();
+  // `root` keeps the arrow keys for the page until the field has the focus. A full-screen game leaves it out.
+  const controls = useGameControls(defaultGameBindings, { root: field });
+
+  useEffect(() => {
+    let frame = 0, last = performance.now(), x = 50, y = 50, said = "";
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000), move = controls.move(), run = controls.held("run");
+      last = now;
+      x = Math.min(94, Math.max(6, x + move.x * dt * (run ? 60 : 26)));
+      y = Math.min(88, Math.max(12, y + move.y * dt * (run ? 100 : 44)));
+      if (walker.current) {
+        walker.current.style.left = x + "%";
+        walker.current.style.top = y + "%";
+        walker.current.style.scale = controls.held("jump") ? "1.35" : controls.held("crouch") ? "0.75" : "1";
+      }
+      const next = controls.held("jump") ? "Jumping" : !move.x && !move.y ? "Standing" : run ? "Running" : "Walking";
+      if (next !== said) setDoing((said = next));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [controls]);
+
   return (
     <div className="gsys-demo grid w-full max-w-2xl gap-4">
-      <div className="gz-card gsys-panel">
-        <div className="gsys-subhead">
-          <strong>Touch &amp; gamepad deck</strong>
-          <output className="gsys-output">{value}</output>
-        </div>
-        <div className="gsys-pad-deck">
-          <div className="gsys-pad-group">
-            <VirtualJoystick onMove={(x, y) => set(x.toFixed(1) + ", " + y.toFixed(1))} />
-            <span className="gsys-caption">Analog stick</span>
-          </div>
-          <div className="gsys-pad-group">
-            <DPad onDirection={set} />
-            <span className="gsys-caption">D-Pad</span>
-          </div>
-          <div className="gsys-pad-group">
-            <ActionButton onAction={() => set("Tap")} onHold={() => set("Hold")} onSwipe={(d) => set("Swipe " + d)}>Action</ActionButton>
-            <span className="gsys-caption">Tap · Hold · Swipe</span>
-          </div>
-        </div>
-        <div className="gsys-hints">
-          <span>Confirm <ControllerHint action="confirm" layout="playstation" /> / <ControllerHint action="confirm" layout="xbox" /></span>
-          <span>Back <ControllerHint action="back" layout="playstation" /> / <ControllerHint action="back" layout="xbox" /></span>
-          <span>Primary <ControllerHint action="primary" layout="xbox" /></span>
-        </div>
+      <div ref={field} tabIndex={0} role="application" aria-label="Field. Walk with W, A, S and D." onPointerDown={() => field.current?.focus()}
+        className="relative h-56 overflow-hidden rounded-[var(--gz-radius-lg)] border-[3px] border-[var(--gz-outline)] bg-[var(--gz-surface-sunken)]">
+        <div ref={walker} className="absolute size-8 -translate-1/2 rounded-full border-[3px] border-[var(--gz-outline)] bg-[var(--gz-primary)]" />
+        <output className="gsys-output absolute left-3 top-3">{doing} · {device}</output>
       </div>
-
-      <div className="gz-card gsys-panel">
-        <div className="gsys-subhead">
-          <div>
-            <strong>Key bindings</strong>
-            <p className="m-0 text-xs text-[var(--gz-text-muted)]">Select any binding and press a new key to remap.</p>
-          </div>
-          <div className="inline-flex items-center gap-2">
-            <Badge variant="outline">8 actions</Badge>
-            <Button size="sm" variant="outline" onClick={() => remap(defaultGameKeys)}>Reset</Button>
-          </div>
-        </div>
-        <InputMapper keys={keys} onKeysChange={remap} />
+      <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
+        <span>Click the field, then <KeyHint code="KeyW" /> <KeyHint code="KeyA" /> <KeyHint code="KeyS" /> <KeyHint code="KeyD" /> to walk, <KeyHint code="ShiftLeft" /> to run, <KeyHint code="Space" /> to jump</span>
+      </div>
+      <div className="gsys-pad-deck">
+        <VirtualJoystick floating runAt={1.4} deadZone={0.12} onMove={(x, y, run) => { controls.stick(x, y); if (run) controls.press("run"); else controls.release("run"); }} />
+        <ActionButton onPress={() => controls.press("jump")} onRelease={() => controls.release("jump")}>Hold to jump</ActionButton>
       </div>
     </div>
   );
@@ -26108,7 +26196,12 @@ export default function Demo() {
 ```tsx
 import * as React from "react";
 import { Button } from "./button";
+import { KeyHint } from "./key-hint";
+import { connectGameControls, createGameControls, inputDevice, stickVector, watchInputDevice, type GameBindings, type GameControls, type InputDevice } from "@/lib/game-controls";
 import { cn } from "@/lib/utils";
+
+export { connectGameControls, createGameControls, defaultGameBindings, stickVector } from "@/lib/game-controls";
+export type { GameBindings, GameControls, InputDevice, StickPosition } from "@/lib/game-controls";
 
 export type GameDirection = "up"|"down"|"left"|"right";
 export type GameAction = GameDirection|"confirm"|"back"|"primary"|"secondary";
@@ -26124,8 +26217,32 @@ export function ControllerHint({action,layout="generic",className,...props}:Cont
   const labels={xbox:["A","B","LT","RT"],playstation:["×","○","L2","R2"],generic:["0","1","6","7"]};
   return <kbd aria-label={action} className={cn("gz-game-key",className)} {...props}>{labels[layout][["confirm","back","primary","secondary"].indexOf(action)]??action}</kbd>;
 }
-export type KeyHintProps = React.ComponentProps<"kbd"> & {code:string};
-export function KeyHint({code,className,...props}:KeyHintProps){return <kbd className={cn("gz-game-key",className)} {...props}>{code.replace(/^(Key|Digit)/,"")}</kbd>}
+export { KeyHint, type KeyHintProps } from "./key-hint";
+
+/** The device the player used last. "keyboard" on the server and until the page is live. */
+export function useInputDevice():InputDevice{return React.useSyncExternalStore(watchInputDevice,inputDevice,()=>"keyboard")}
+
+export type UseGameControlsOptions<A extends string> = {
+  /** Off while a menu is open: everything held is let go. Default true. */
+  enabled?:boolean;
+  /** Only take presses that start inside this element. Default: the whole window. */
+  root?:React.RefObject<HTMLElement|null>;
+  /** Called once when an action starts and once when it ends. */
+  onAction?:(action:A,pressed:boolean)=>void;
+};
+/**
+ * Controls that are held: walk, run, crouch, aim. The returned object never changes and never renders, so a game loop
+ * reads it each frame: `controls.move()`, `controls.held("run")`. For menus and grids use `useGameInput`.
+ */
+export function useGameControls<A extends string>(bindings:GameBindings<A>,{enabled=true,root,onAction}:UseGameControlsOptions<A>={}):GameControls<A>{
+  const [controls]=React.useState(()=>createGameControls(bindings));
+  const handler=React.useRef(onAction);
+  React.useLayoutEffect(()=>{handler.current=onAction},[onAction]);
+  React.useEffect(()=>controls.bind(bindings),[controls,bindings]);
+  React.useEffect(()=>controls.on((action,pressed)=>handler.current?.(action,pressed)),[controls]);
+  React.useEffect(()=>enabled?connectGameControls(controls,root?.current??window):undefined,[controls,enabled,root]);
+  return controls;
+}
 
 export type InputMapperProps = React.ComponentProps<"div"> & {keys:Record<GameAction,string>;onKeysChange:(next:Record<GameAction,string>)=>void};
 export function InputMapper({keys,onKeysChange,className,...props}:InputMapperProps){
@@ -26224,52 +26341,346 @@ export function DPad({onDirection,className,...props}:DPadProps){
 
 export type VirtualJoystickLabels = {move:string};
 export const DEFAULT_VIRTUAL_JOYSTICK_LABELS: VirtualJoystickLabels = {move:"Move with arrow keys or drag"};
-export type VirtualJoystickProps = React.ComponentProps<"button"> & {onMove:(x:number,y:number)=>void;labels?:Partial<VirtualJoystickLabels>};
-export function VirtualJoystick({onMove,labels:labelsProp,className,...props}:VirtualJoystickProps){
+export type VirtualJoystickProps = React.ComponentProps<"button"> & {
+  /** x right and y down, length 0 to 1. `run` is true past `runAt`, or with Shift on a keyboard. */
+  onMove:(x:number,y:number,run:boolean)=>void;
+  /** How much of the radius does nothing, 0 to 1. Default 0. */
+  deadZone?:number;
+  /** Push the thumb this many radii out to run, for example 1.5. Default: never. */
+  runAt?:number;
+  /** The middle is where the thumb lands, so a first touch off centre does not walk. */
+  floating?:boolean;
+  labels?:Partial<VirtualJoystickLabels>;
+};
+export function VirtualJoystick({onMove,deadZone,runAt,floating,labels:labelsProp,className,...props}:VirtualJoystickProps){
   const L={...DEFAULT_VIRTUAL_JOYSTICK_LABELS,...labelsProp};
-  const [point,set]=React.useState([0,0]);
-  function update(x:number,y:number){
-    const length=Math.max(1,Math.hypot(x,y));
-    set([x/length,y/length]);onMove(x/length,y/length);
+  const [point,set]=React.useState({x:0,y:0,run:false});
+  const middle=React.useRef([0,0]);
+  // any finger may hold the stick: the first one on the glass is often the one that looks around
+  const finger=React.useRef<number|null>(null);
+  function update(x:number,y:number,run=false){
+    const v=stickVector(x,y,{deadZone,runAt});
+    v.run||=run;
+    set(v);onMove(v.x,v.y,v.run);
   }
   function move(e:React.PointerEvent<HTMLButtonElement>){
     const r=e.currentTarget.getBoundingClientRect();
-    update((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);
+    update((e.clientX-middle.current[0])/r.width*2,(e.clientY-middle.current[1])/r.height*2);
   }
-  return <button className={cn("gz-joystick",className)} aria-label={L.move} {...props} type="button"
-    onPointerDown={e=>{if(e.isPrimary){e.currentTarget.setPointerCapture(e.pointerId);move(e)}}}
-    onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))move(e)}}
-    onLostPointerCapture={()=>update(0,0)} onBlur={()=>update(0,0)}
-    onKeyDown={e=>{const i=arrows.indexOf(e.key);if(i>=0){e.preventDefault();update([0,0,-1,1][i],[-1,1,0,0][i])}}}
+  return <button className={cn("gz-joystick",className)} aria-label={L.move} data-run={point.run||undefined} {...props} type="button"
+    onPointerDown={e=>{
+      if(finger.current!==null)return;
+      finger.current=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId);
+      const r=e.currentTarget.getBoundingClientRect();
+      middle.current=floating?[e.clientX,e.clientY]:[r.left+r.width/2,r.top+r.height/2];move(e);
+    }}
+    onPointerMove={e=>{if(finger.current===e.pointerId)move(e)}}
+    onLostPointerCapture={()=>{finger.current=null;update(0,0)}} onBlur={()=>update(0,0)}
+    onKeyDown={e=>{const i=arrows.indexOf(e.key);if(i>=0){e.preventDefault();update([0,0,-1,1][i],[-1,1,0,0][i],e.shiftKey)}}}
     onKeyUp={e=>{if(arrows.includes(e.key))update(0,0)}}>
-    <span style={{translate:point.map(n=>n*85+"%").join(" ")}}/>
+    <span style={{translate:`${point.x*85}% ${point.y*85}%`}}/>
   </button>
 }
 
 export type ActionButtonProps = Omit<React.ComponentProps<typeof Button>, "onClick"> & {
-  onAction:()=>void;onHold?:()=>void;onSwipe?:(d:GameDirection)=>void;
+  /** A tap, or Enter and Space. */
+  onAction?:()=>void;
+  /** Once, after half a second. */
+  onHold?:()=>void;onSwipe?:(d:GameDirection)=>void;
+  /** The moment it goes down, and the moment it is let go (or the finger, the focus or the window is lost). For actions that last while held. */
+  onPress?:()=>void;onRelease?:()=>void;
 };
-export function ActionButton({children,onAction,onHold,onSwipe,disabled,className,...props}:ActionButtonProps){
+export function ActionButton({children,onAction,onHold,onSwipe,onPress,onRelease,disabled,className,...props}:ActionButtonProps){
   const start=React.useRef<[number,number] | null>(null);
   const consumed=React.useRef(false);
   const timer=React.useRef<number|undefined>(undefined);
-  function cancel(){start.current=null;window.clearTimeout(timer.current)}
+  const down=React.useRef(false);
+  const release=React.useRef(onRelease);
+  React.useLayoutEffect(()=>{release.current=onRelease},[onRelease]);
+  const press=()=>{if(!down.current){down.current=true;onPress?.()}};
+  const cancel=React.useCallback(()=>{
+    start.current=null;window.clearTimeout(timer.current);
+    if(down.current){down.current=false;release.current?.()}
+  },[]);
   React.useEffect(()=>{
     window.addEventListener("blur",cancel);
     return ()=>{cancel();window.removeEventListener("blur",cancel)};
-  },[disabled]);
-  return <Button {...props} className={cn(className)} disabled={disabled} style={{touchAction:onSwipe?"none":"manipulation"}} onPointerDown={e=>{
-    if(!e.isPrimary||e.button!==0)return;
+  },[disabled,cancel]);
+  const lasts=!!(onPress||onRelease);
+  return <Button {...props} className={cn(className)} disabled={disabled} style={{touchAction:onSwipe||lasts?"none":"manipulation",...props.style}} onPointerDown={e=>{
+    if(e.button!==0||start.current)return;
     consumed.current=false;start.current=[e.clientX,e.clientY];e.currentTarget.setPointerCapture(e.pointerId);
+    press();
     if(onHold)timer.current=window.setTimeout(()=>{consumed.current=true;onHold()},500);
   }} onPointerMove={e=>{
-    if(!e.isPrimary||!start.current||!onSwipe||consumed.current)return;
+    if(!start.current||!onSwipe||consumed.current)return;
     const x=e.clientX-start.current[0],y=e.clientY-start.current[1];
     if(Math.max(Math.abs(x),Math.abs(y))<32)return;
     window.clearTimeout(timer.current);consumed.current=true;
     onSwipe(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
   }} onPointerCancel={cancel} onLostPointerCapture={cancel}
-    onClick={e=>{if(!e.detail||!consumed.current)onAction()}}>{children}</Button>
+    onContextMenu={lasts?e=>e.preventDefault():undefined}
+    onKeyDown={lasts?e=>{if(e.key===" "||e.key==="Enter")press()}:undefined} onKeyUp={lasts?cancel:undefined} onBlur={lasts?cancel:undefined}
+    onClick={e=>{if(!e.detail||!consumed.current)onAction?.()}}>{children}</Button>
+}
+```
+
+## Game HUD
+
+What stands over the picture of a game: the prompt to interact, film captions with Skip, the name of a place, and the frame rate.
+
+Docs: https://www.goozz.io/docs/components/game-hud/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/game-hud`
+
+### Usage
+
+```tsx
+import { ChapterTitle, Cinematic, FrameRate, InteractPrompt } from "@/components/ui/game-hud"
+
+<GameShell>
+  <GameShellStage><YourWorld /></GameShellStage>
+  <GameShellHud onPicture><FrameRate /></GameShellHud>
+  <GameShellHud position="top-right" onPicture autoHide={5000} watch={step}>{goal}</GameShellHud>
+  <GameShellHud position="bottom" onPicture><InteractPrompt code={bindings.use} onClick={climb}>Climb</InteractPrompt></GameShellHud>
+  <ChapterTitle key={chapter.id} kicker="Dawn, 06:10" title={chapter.name} />
+  {film && <Cinematic caption={film.line} onSkip={endFilm} />}
+</GameShell>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| InteractPrompt · code | `string \| string[]` | – | The key, and the gamepad button if there is one: ["KeyE", "Pad2"]. Pass the binding itself. On a touch screen no key is shown. |
+| InteractPrompt · device | `"keyboard" \| "touch" \| "pad"` | – | Default: the device the player used last. |
+| Cinematic · caption | `ReactNode` | – | The line on screen now, or null. Each new line plays its entrance and is read out by a screen reader. |
+| Cinematic · size | `"line" \| "title"` | `"line"` | "title" sets the caption large, in the middle. |
+| Cinematic · bars | `boolean` | `true` | The black bars of a wide picture. |
+| Cinematic · onSkip | `() => void` | – | Shows the Skip button. Its word is `labels.skip`. |
+| ChapterTitle · title / kicker | `ReactNode` | – | The name of the place, and the small line above it. |
+| ChapterTitle · hold | `number` | `4600` | Milliseconds before it leaves by itself. 0 stays. |
+| FrameRate · fps | `number` | – | Your engine's own reading. Without it the component counts the browser's frames. |
+| FrameRate · unit | `string` | `"FPS"` | The word after the number. |
+| useFrameRate(enabled?) | `number \| null` | – | The same count as a number. Null until the first half second has passed. |
+
+`onPicture` on GameShellHud, or `data-on-picture` on any element, sets loose words in white with a soft dark edge, and makes ghost buttons and the joystick see-through. Cards and raised buttons keep their own face.
+
+Cinematic and ChapterTitle fill the nearest positioned parent. Clicks pass through them.
+
+Give ChapterTitle a `key` per chapter, so that each one plays.
+
+### Example
+
+```tsx
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ChapterTitle, Cinematic, FrameRate, InteractPrompt } from "@/components/ui/game-hud";
+import { GameShell, GameShellHud, GameShellStage } from "@/components/ui/game-shell";
+
+const FILM = ["The first light comes up the valley.", "Nobody has walked this path since autumn.", "Into the mist."];
+
+export default function Demo() {
+  const [line, setLine] = useState(-1);
+  const [visit, setVisit] = useState(1);
+  const [found, setFound] = useState(0);
+  const film = line >= 0;
+
+  useEffect(() => {
+    if (!film) return;
+    const t = setTimeout(() => { if (line + 1 < FILM.length) setLine(line + 1); else { setLine(-1); setVisit((n) => n + 1); } }, 2600);
+    return () => clearTimeout(t);
+  }, [line, film]);
+
+  return (
+    <div className="grid w-full gap-4">
+      <GameShell layout="container">
+        <GameShellStage label="A forest path">
+          <img src={`${import.meta.env.BASE_URL}art/game/forest-path.webp`} alt="" className="absolute inset-0 size-full object-cover" />
+        </GameShellStage>
+        {film ? (
+          <Cinematic caption={FILM[line]} size={line === FILM.length - 1 ? "title" : "line"} onSkip={() => { setLine(-1); setVisit((n) => n + 1); }} />
+        ) : (
+          <>
+            <ChapterTitle key={visit} kicker="Dawn, 06:10" title="The old path" />
+            <GameShellHud position="top" onPicture>
+              <FrameRate />
+            </GameShellHud>
+            <GameShellHud position="top-right" onPicture autoHide={5000} watch={found}>
+              <strong>Mushrooms {found} of 5</strong>
+            </GameShellHud>
+            <GameShellHud position="bottom" onPicture className="!justify-center">
+              <InteractPrompt code={["KeyE", "Pad2"]} onClick={() => setFound((n) => (n + 1) % 6)}>Pick the mushroom</InteractPrompt>
+            </GameShellHud>
+          </>
+        )}
+      </GameShell>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button variant="secondary" onClick={() => setLine(0)}>Play the film</Button>
+        <Button variant="secondary" disabled={film} onClick={() => setVisit((n) => n + 1)}>Arrive again</Button>
+      </div>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/game-hud.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import type { InputDevice } from "@/lib/game-controls";
+import { Button } from "./button";
+import { useInputDevice } from "./game-input";
+import { KeyHint } from "./key-hint";
+
+export type InteractPromptProps = React.ComponentProps<typeof Button> & {
+  /** The key, and the gamepad button if there is one: "KeyE" or ["KeyE", "Pad2"]. Pass the binding itself. */
+  code?: string | readonly string[];
+  /** Default: the device the player used last. */
+  device?: InputDevice;
+};
+/** What the player can do here: "[E] Climb" with a keyboard, "[X] Climb" with a gamepad, a plain button to tap on a phone. */
+export function InteractPrompt({ code = [], device, className, children, ...props }: InteractPromptProps) {
+  const last = useInputDevice(), now = device ?? last;
+  const key = now === "touch" ? undefined : [code].flat().find((c) => c.startsWith("Pad") === (now === "pad"));
+  return <Button data-slot="interact-prompt" variant="reward" className={cn("gz-interact", className)} {...props}>{key && <KeyHint code={key} />}{children}</Button>;
+}
+
+export type CinematicLabels = { skip: string };
+export const DEFAULT_CINEMATIC_LABELS: CinematicLabels = { skip: "Skip" };
+export type CinematicProps = React.ComponentProps<"div"> & {
+  /** The line on screen now; null for none. A new line plays its entrance. */
+  caption?: React.ReactNode;
+  /** "title" sets the caption as the film's title. Default "line". */
+  size?: "line" | "title";
+  /** The black bars of a wide picture. Default true. */
+  bars?: boolean;
+  /** Shows the Skip button. */
+  onSkip?: () => void;
+  labels?: Partial<CinematicLabels>;
+};
+/** The frame of a film inside a game: wide bars, captions and Skip. It fills the nearest positioned parent, and clicks pass through it. */
+export function Cinematic({ caption, size = "line", bars = true, onSkip, labels, className, children, ...props }: CinematicProps) {
+  const L = { ...DEFAULT_CINEMATIC_LABELS, ...labels };
+  return (
+    <div data-slot="cinematic" data-on-picture data-bars={bars || undefined} className={cn("gz-cinematic", className)} {...props}>
+      <div aria-live="polite">
+        {caption != null && caption !== "" && <p key={typeof caption === "string" ? caption : undefined} data-size={size} className="gz-cinematic__caption">{caption}</p>}
+      </div>
+      {children}
+      {onSkip && <Button size="sm" variant="secondary" className="gz-cinematic__skip" onClick={onSkip}>{L.skip}</Button>}
+    </div>
+  );
+}
+
+export type ChapterTitleProps = Omit<React.ComponentProps<"div">, "title"> & {
+  title: React.ReactNode;
+  /** The small line above it: the chapter, the time, the place. */
+  kicker?: React.ReactNode;
+  /** Leaves by itself after this many milliseconds; 0 stays. Default 4600. */
+  hold?: number;
+};
+/** The name of a place as the player walks in. Give it a `key` per chapter so that each one plays. */
+export function ChapterTitle({ title, kicker, hold = 4600, className, children, style, ...props }: ChapterTitleProps) {
+  return (
+    <div data-slot="chapter-title" data-on-picture data-leaves={hold > 0 || undefined} role="status" className={cn("gz-chapter", className)} style={{ "--gz-hold": hold + "ms", ...style } as React.CSSProperties} {...props}>
+      {kicker != null && <p className="gz-chapter__kicker">{kicker}</p>}
+      <p className="gz-chapter__title">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+/** Frames drawn per second, read twice a second; null until the first reading. */
+export function useFrameRate(enabled = true): number | null {
+  const [fps, set] = React.useState<number | null>(null);
+  React.useEffect(() => {
+    if (!enabled) return;
+    let frame = 0, count = 0, since = performance.now();
+    const tick = (now: number) => {
+      count++;
+      if (now - since >= 500) { set(Math.round((count * 1000) / (now - since))); count = 0; since = now; }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [enabled]);
+  return enabled ? fps : null;
+}
+
+export type FrameRateProps = React.ComponentProps<"span"> & {
+  /** Your engine's own reading. Without it the component counts the browser's frames. */
+  fps?: number;
+  unit?: string;
+};
+/** The frame rate, for a corner of the picture. */
+export function FrameRate({ fps, unit = "FPS", className, ...props }: FrameRateProps) {
+  const counted = useFrameRate(fps === undefined);
+  return <span data-slot="frame-rate" data-on-picture className={cn("gz-fps", className)} {...props}>{fps ?? counted ?? "–"} {unit}</span>;
+}
+```
+
+## Key Hint
+
+A key as it is printed on the keyboard, the mouse or the gamepad.
+
+Docs: https://www.goozz.io/docs/components/key-hint/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/key-hint`
+
+### Usage
+
+```tsx
+import { KeyHint } from "@/components/ui/key-hint"
+
+<KeyHint code="ShiftLeft" /> to run
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| code | `string` | – | A `KeyboardEvent.code` ("KeyE", "ShiftLeft"), "Mouse0" to "Mouse2", or "Pad0" to "Pad15". Any other text is shown as it is. |
+| children | `ReactNode` | – | Shown in place of the name, for a word in another language or an icon. |
+| ...props | `React.ComponentProps<"kbd">` | – | Passed to the kbd element. |
+
+`keyLabel(code)` gives the name alone.
+
+Letters are named by their place on a US keyboard, because that is what a code is. On a French keyboard KeyW is the key marked Z.
+
+### Example
+
+```tsx
+import { KeyHint } from "@/components/ui/key-hint";
+
+export default function Demo() {
+  return (
+    <dl className="grid grid-cols-[auto_auto] items-center gap-x-6 gap-y-3 text-sm">
+      <dt className="flex gap-1">{["KeyW", "KeyA", "KeyS", "KeyD"].map((code) => <KeyHint key={code} code={code} />)}</dt><dd className="m-0">Walk</dd>
+      <dt><KeyHint code="ShiftLeft" /></dt><dd className="m-0">Run</dd>
+      <dt><KeyHint code="Mouse2" /></dt><dd className="m-0">Aim</dd>
+      <dt className="flex items-center gap-1"><KeyHint code="Pad2" /> <span className="text-[var(--gz-text-muted)]">or</span> <KeyHint code="Pad7" /></dt><dd className="m-0">Use, on a gamepad</dd>
+    </dl>
+  );
+}
+```
+
+### Source (components/ui/key-hint.tsx)
+
+```tsx
+import * as React from "react";
+import { keyLabel } from "@/lib/keys";
+import { cn } from "@/lib/utils";
+
+export type KeyHintProps = React.ComponentProps<"kbd"> & {
+  /** A `KeyboardEvent.code` ("KeyE", "ShiftLeft"), "Mouse0" to "Mouse2", "Pad0" to "Pad15", or the text to show. */
+  code: string;
+};
+
+/** A key as it is printed on the keyboard, the mouse or the gamepad. */
+export function KeyHint({ code, className, children, ...props }: KeyHintProps) {
+  return <kbd data-slot="key-hint" className={cn("gz-game-key", className)} {...props}>{children ?? keyLabel(code)}</kbd>;
 }
 ```
 
@@ -51607,7 +52018,7 @@ function SpatialGameMap<T = unknown>({
       if (revealed.x !== was.x || revealed.y !== was.y || revealed.zoom !== was.zoom) setView(revealed);
     }
   };
-  const layout = React.useMemo(() => mapMarkerLayout(shown, unit, measureLabel, selectedId, cluster), [shown, unit, measureLabel, selectedId, cluster]);
+  const layout = React.useMemo(() => mapMarkerLayout(shown, unit, measureLabel, selectedId, cluster, [], mapWidth), [shown, unit, measureLabel, selectedId, cluster, mapWidth]);
   const selected = shown.find((marker) => marker.id === selectedId) ?? null;
   const deselect = React.useCallback(() => {
     if (selectedProp === undefined) setSelectedInner(null);
@@ -63163,7 +63574,7 @@ export type SpatialGameShellOverlay = {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnEscape?: boolean;
   /** Default true: a press outside closes the overlay, as the 2D backdrop does. */
   closeOnBackdrop?: boolean;
@@ -70482,7 +70893,10 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | preset | `forest-cottage \| paper-kingdom \| toy-workshop \| tea-room` | – | SpatialDiorama defaults to the cottage. Omit on SpatialWorld for an empty stage with lighting. |
-| camera | `orbit \| slow-orbit \| cinematic \| isometric \| follow \| false` | `orbit` | Disable for an external camera. Use SpatialCamera with target for tracking. Isometric uses a perspective lens at an isometric angle. |
+| camera | `orbit \| slow-orbit \| cinematic \| isometric \| follow \| false` | `orbit` | Disable for an external camera. Isometric uses a perspective lens at an isometric angle. With follow and a target ref, the camera stays behind the object as it moves and turns. |
+| target | `[x, y, z] \| RefObject<Object3D>` | – | What the camera and the shadows stay round. A ref follows a moving object. SpatialCamera also takes distance, height and damping for the follow view. |
+| reach | `number` | `2.4` | Metres round the target that cast and take shadows. The fog moves out with it. A wider reach spreads the same shadow map thinner. SpatialEnvironment takes fog={[near, far]} to set the fog alone. |
+| teleport | `boolean \| number` | `false` | SpatialStage, in VR: point a controller at the floor and select to stand there. A number is how far from the middle one may go, in metres. True is 6. |
 | material | `paper \| clay \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
 | weather | `leaves \| snow \| rain \| fireflies \| burst \| none` | `none` | Instanced field. Set time in seconds to seek, or use SpatialWeather with seed and at. |
 | mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows. Enable shadows on a custom canvas. |
@@ -70490,7 +70904,7 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | mode | `desktop \| vr \| ar \| auto` | `auto` | SpatialStage offers supported entry buttons. In AR aim at a tracked surface and select to place. Select again to reposition. |
 | comfort | `boolean` | – | Freeze automatic motion. Defaults on in immersive sessions. Pass time for deterministic desktop frames. |
 
-SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Enable teleport on SpatialStage for VR landing rings. Test on your target headset.
+SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Test on your target headset.
 
 Use SpatialGrab with a controlled position and onMove to drag on a horizontal plane. Supply a keyboard alternative. SpatialBillboard faces the camera.
 
@@ -70595,6 +71009,7 @@ import {
   SpatialSurface,
   SpatialWeather,
   WorldContext,
+  type WorldTarget,
 } from "../world-render";
 import {
   worldBudget,
@@ -70616,6 +71031,10 @@ export type SpatialWorldProps = {
   material?: WorldMaterial;
   mood?: WorldMood;
   camera?: WorldCamera | false;
+  /** What the camera and the shadows stay round: a point, or a ref to a moving object. */
+  target?: WorldTarget;
+  /** Metres round the target that take shadows; the fog moves out with it. */
+  reach?: number;
   weather?: WorldWeather;
   comfort?: boolean;
   time?: number;
@@ -70630,6 +71049,8 @@ function SpatialWorld({
   material = preset === "paper-kingdom" ? "paper" : "clay",
   mood = preset === "paper-kingdom" ? "moonlight" : "morning",
   camera = "orbit",
+  target,
+  reach,
   weather = "none",
   comfort,
   adaptive = true,
@@ -70651,8 +71072,8 @@ function SpatialWorld({
       }}
     >
       {adaptive && time === undefined && <SpatialPerformance />}
-      <SpatialEnvironment mood={mood} />
-      {camera && !immersive && <SpatialCamera preset={camera} />}
+      <SpatialEnvironment mood={mood} reach={reach} target={target} />
+      {camera && !immersive && <SpatialCamera preset={camera} target={target} />}
       {preset && (
         <WorldArt
           preset={preset === "cozy-village" ? "forest-cottage" : preset}
@@ -70724,7 +71145,8 @@ export type SpatialStageProps = {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   height?: React.CSSProperties["height"];
-  teleport?: boolean;
+  /** VR: point a controller at the floor and select to stand there. A number is how far from the middle, in metres (6). */
+  teleport?: boolean | number;
   /** VR yaw in discrete degrees. The host maps controller buttons to changes. */
   snapTurn?: number;
   posture?: "seated"|"standing";
@@ -70891,6 +71313,7 @@ export type {
   WorldMaterial,
   WorldMood,
   WorldWeather,
+  WorldTarget,
 };
 ```
 

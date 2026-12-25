@@ -300,8 +300,9 @@ function useLayout<T>(opts: {
   labelZoom: number;
   family: string;
   enabled: boolean;
+  mapWidth: number;
 }): Layout<T> {
-  const { markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled } = opts;
+  const { markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled, mapWidth } = opts;
   return React.useMemo(() => {
     const order = markers
       .map((m, i) => ({ m, i }))
@@ -342,8 +343,10 @@ function useLayout<T>(opts: {
       const right: Box = [sx + PIN / 2, sy, sx + PIN / 2 + w, sy + h];
       const left: Box = [sx - PIN / 2 - w, sy, sx - PIN / 2, sy + h];
       const free = (b: Box) => !taken.some((t) => t !== own && hits(b, t) && !(t[0] === own[0] && t[1] === own[1]));
-      if (m.id === selectedId || free(right)) { labels.set(m.id, "right"); taken.push(right); }
-      else if (free(left)) { labels.set(m.id, "left"); taken.push(left); }
+      // Past the right edge of the map a name would be cut, so it moves to the left of its pin.
+      const cut = right[2] > mapWidth * zoom && left[0] >= 0;
+      if (!cut && (m.id === selectedId || free(right))) { labels.set(m.id, "right"); taken.push(right); }
+      else if (m.id === selectedId || free(left)) { labels.set(m.id, "left"); taken.push(left); }
     }
     for (const r of regions) {
       const [x, y] = r.labelAt ?? centroid(r.points);
@@ -353,7 +356,7 @@ function useLayout<T>(opts: {
       if (r.discovered === false || !taken.some((t) => hits(box, t))) { regionNames.add(r.id); taken.push(box); }
     }
     return { singles, clusters, labels, regionNames };
-  }, [markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled]);
+  }, [markers, regions, zoom, selectedId, cluster, labelZoom, family, enabled, mapWidth]);
 }
 
 /* ---------- shared drawing layer ---------- */
@@ -845,7 +848,7 @@ function GameMap<T = unknown>({
   const showKinds = (legend ?? kindIds.length > 0) && kindIds.length > 0;
 
   const visible = useVisible(markers, regions, hiddenSet);
-  const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true });
+  const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true, mapWidth });
 
   // Search over discovered places.
   const [query, setQuery] = React.useState("");
@@ -1137,7 +1140,7 @@ function MiniMap<T = unknown>({
   const half = size / 2;
   const region = showRegion ? regionAt(regions, cx, cy) : undefined;
   const visible = useVisible(markers, regions);
-  const layout = useLayout({ markers: visible, regions: [], zoom, selectedId: null, cluster: 0, labelZoom: Infinity, family: "", enabled: false });
+  const layout = useLayout({ markers: visible, regions: [], zoom, selectedId: null, cluster: 0, labelZoom: Infinity, family: "", enabled: false, mapWidth });
 
   const rad = (-turn * Math.PI) / 180;
   const edge = half - 13;
