@@ -3,8 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { GameMap, MiniMap, useRegionChange, type MapPlayer } from "@/components/ui/game-map";
-import { VillageMapArt } from "@/docs/art/map";
-import { KINDS, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
 /* A walk around the village: the minimaps follow the player, tracked places
    off the edge show as arrows, and clicking a minimap opens the full map. */
@@ -31,13 +30,13 @@ export default function MiniMapDemo() {
   }, [walking]);
 
   const step = (dx: number, dy: number) => setPlayer((p) => ({ ...p, x: Math.max(0, Math.min(MAP_W, p.x + dx)), y: Math.max(0, Math.min(MAP_H, p.y + dy)), heading: (Math.atan2(dx, -dy) * 180) / Math.PI }));
-  const data = { mapWidth: MAP_W, mapHeight: MAP_H, background: <VillageMapArt />, markers: MARKERS, regions: REGIONS, paths: ROUTE, kinds: KINDS, player };
+  const data = { mapWidth: MAP_W, mapHeight: MAP_H, background: MAP_ART, markers: MARKERS, regions: REGIONS, paths: ROUTE, kinds: KINDS, player };
 
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-10">
       <MiniMap {...data} onActivate={() => setOpen(true)} label="Minimap, north up" />
       <MiniMap {...data} shape="square" size={150} rotate zoom={0.8} onActivate={() => setOpen(true)} label="Minimap, heading up">
-        <span className="absolute -top-3 left-2 rounded-full border-2 border-outline bg-surface-top px-2 text-xs">6:40 am</span>
+        <span className="absolute -top-3 left-2 rounded-full border-2 border-outline bg-surface px-2 text-xs">6:40 am</span>
       </MiniMap>
       <div className="grid justify-items-center gap-2">
         <Button size="sm" variant={walking ? "secondary" : "reward"} onClick={() => setWalking((w) => !w)}>{walking ? "Stop walking" : "Walk around"}</Button>

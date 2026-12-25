@@ -401,11 +401,11 @@ test("an image is fitted to its box the way object-fit fits it: cover crops, con
 test("an image is filtered as its rule filters it: the rule's own words go to the canvas, over all the element draws", () => {
   const image = read("../src/spatial/image.tsx");
   // What the kit writes of a filter over an image: the locked art of a gallery card and of its stage is blacked
-  // out, and the icon of a map chip that is off is grey. The words are the rule's; the component keeps none.
+  // out, and the icon of a kind hidden in the map's Index is grey. The words are the rule's; the component keeps none.
   for (const [selector, written] of [
     ['.gz-gallery__card[data-locked] .gz-gallery__art > *', "filter: brightness(0)"],
     [".gz-gallery__stage[data-locked] > *", "filter: brightness(0)"],
-    ['.gz-map__chip[aria-pressed="false"] .gz-map__chip-icon', "filter: grayscale(1)"],
+    [".gz-map__index > [data-off] .gz-map__results-icon", "filter: grayscale(1)"],
   ]) {
     plastic.declares(selector, written);
   }

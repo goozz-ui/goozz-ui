@@ -205,8 +205,9 @@
     .gz-ability [data-paper-art][data-text]::after { content: attr(data-text); }
     .gz-orders__time[data-urgent] { filter: none !important; }   /* the glint is a gloss on plastic; urgent stays red ink (!important: it beats the animation) */
     .gz-gauge[data-selected="true"] { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
-    /* the stages a game or a map draws in are plain frames: a pencil line, no wall */
-    :is(.gz-map, .gz-gameshell) { border-color: var(--paper-line); box-shadow: none; }
+    /* the stage a game draws in is a plain frame: a pencil line, no wall */
+    .gz-gameshell { border-color: var(--paper-line); box-shadow: none; }
+    .gz-map { box-shadow: none; }   /* the sheet lies flat: no wall */
     .gz-plot__crop--withered { filter: grayscale(.85); }
     .gz-gameshell__panel, .gz-gameshell__menu--card { background-image: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface)); }
   }

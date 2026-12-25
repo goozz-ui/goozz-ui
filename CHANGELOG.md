@@ -1,5 +1,20 @@
 # Goozz UI changelog
 
+## Unreleased
+
+### Changed
+
+- Game Map and MiniMap have a new look: a survey sheet on old paper, with brown ink, round pins, red routes and region names in wide capitals. A region that is not discovered is left blank. The sheet keeps its colours in every palette and material.
+- Game Map: an Index replaces the floating search and filter chips. It lists each kind of place, with search, how many there are, a way to step to them and a way to hide them.
+- Game Map: the sheet of a place steps to the next and previous place of its kind, and says how far away it is when you pass `scale`.
+- Game Map: arrow keys aim a reticle, Enter opens the place in it or sets a waypoint, and I opens the Index.
+- Game Map: a red line joins the player and the waypoint. Setting a waypoint again on the flag clears it: `onWaypointChange` gets `null`.
+- 3D Game Map has the same sheet, pins and red line. It keeps its own search and chips.
+
+### Breaking
+
+- The CSS classes and variables of the old map controls are gone: `.gz-map__top`, `.gz-map__chip`, `.gz-map__zoom`, `.gz-map__fab`, `--gz-map-water` and `--gz-map-cloud`. No prop has changed. If you style the map, use `--gz-map-paper`, `--gz-map-halo`, `--gz-map-ink`, `--gz-map-route` and `--gz-map-fog`.
+
 ## 0.40.0 · 2026-12-24
 
 Parts for chat, three more controls, and a Game Kit that looks finished in Paper and Liquid Glass.

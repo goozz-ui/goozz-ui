@@ -86,7 +86,7 @@ test("the board is drawn through the view: the marks in a group at the map's ori
   assert.ok(board.includes("const unit = view.zoom;"), "one map unit is the view's zoom in design px");
   assert.ok(board.includes("const origin = mapOrigin(view, box);"), "the map's origin is the view's");
   assert.ok(board.includes("<group position={[(origin.x + border) * px(1), -(origin.y + border) * px(1), 0]}>"), "the marks stand in a group at that origin, past the border the board paints (y is up in the scene)");
-  assert.ok(board.includes("<SpatialWindow size={{ width: box.w, height: box.h }}"), "and are clipped to the water, so a label carried past its edge is not drawn over the frame");
+  assert.ok(board.includes("<SpatialWindow size={{ width: box.w, height: box.h }}"), "and are clipped to the sheet, so a label carried past its edge is not drawn over the frame");
   assert.ok(board.includes("layout.singles.filter((marker) => inWindow(marker.x, marker.y))"), "a pin off the board is not drawn");
   assert.ok(board.includes("origin: { x: (border + origin.x) * k, y: (border + origin.y) * k }"), "the board's paint is at the same origin");
 });
@@ -134,8 +134,8 @@ test("a chosen pin under the sheet is brought to the middle of the free band; a 
 
 test("the board's drag and wheel are the view arithmetic: a drag pans, the wheel zooms about the pointer, the pointer is held", () => {
   const board = readFileSync(new URL("../src/spatial/components/spatial-game-map.tsx", import.meta.url), "utf8");
-  assert.ok(board.includes("handlers={{ onPointerDown: onFaceDown, onPointerMove: onFaceMove, onPointerUp: onFaceUp, onPointerCancel: onFaceUp, onWheel: onFaceWheel }}"), "the water takes the press, the drag and the wheel");
+  assert.ok(board.includes("handlers={{ onPointerDown: onFaceDown, onPointerMove: onFaceMove, onPointerUp: onFaceUp, onPointerCancel: onFaceUp, onWheel: onFaceWheel }}"), "the sheet takes the press, the drag and the wheel");
   assert.ok(board.includes("setView(mapPanView(d.view0, dx, dy, box, mapSize, minZ, maxZ));"), "a drag pans from where it began");
   assert.ok(board.includes("setView(mapZoomAt(v, v.zoom * mapWheelFactor(e.deltaY, e.deltaMode), p.x, p.y, box, mapSize, minZ, maxZ));"), "the wheel zooms about the pointer");
-  assert.ok(board.includes("spatial?.holdNavigation?.(id);") && board.includes("spatial?.releaseNavigation?.(d.id);"), "the camera does not orbit under a drag on the water");
+  assert.ok(board.includes("spatial?.holdNavigation?.(id);") && board.includes("spatial?.releaseNavigation?.(d.id);"), "the camera does not orbit under a drag on the sheet");
 });
