@@ -1,9 +1,15 @@
 # Goozz UI changelog
 
-## Unreleased
+## 0.41.0 · 2026-12-25
+
+A new look for the maps, and better drawn fonts.
 
 ### Changed
 
+- Goozz Paper 0.6: letters are kerned, heavy weights keep their corners open, & and @ match the letters around them, and the Vietnamese hook above is clear in ổ, ẩ and ể.
+- Goozz Paper: figures now take their natural width, as in Goozz Sans. Where numbers must line up in a column, set `font-variant-numeric: tabular-nums`; the kit's own tables, scores and timers already do.
+- Goozz Sans 0.23: accents stand a little clear of the letters.
+- Number fields in the Paper material are set in Goozz Paper again. Skill Charge's percentage and Currency Bar's amounts keep their width as they count.
 - Game Map and MiniMap have a new look: a survey sheet on old paper, with brown ink, round pins, red routes and region names in wide capitals. A region that is not discovered is left blank. The sheet keeps its colours in every palette and material.
 - Game Map: an Index replaces the floating search and filter chips. It lists each kind of place, with search, how many there are, a way to step to them and a way to hide them.
 - Game Map: the sheet of a place steps to the next and previous place of its kind, and says how far away it is when you pass `scale`.
