@@ -4227,7 +4227,8 @@
 
   .gz-gameshell__hud[data-away]:not(:focus-within) { opacity: 0; visibility: hidden; }
   .gz-gameshell__hud, :where([data-quiet]) { transition: opacity var(--gz-motion-base) ease-out, visibility var(--gz-motion-base); }
-  [data-quiet]:not(:hover, :focus-within, :focus-visible) { opacity: 0.74; }
+  [data-quiet]:not(:focus-within, :focus-visible) { opacity: 0.74; }
+  @media (hover: hover) { [data-quiet]:hover { opacity: 1; } }
 
   /* Over a photo or a 3D picture: loose words are white with a soft dark edge; raised blocks keep their own face. */
   [data-on-picture] { color: #fff; text-shadow: 0 0 14px rgb(4 10 16 / 0.85), 0 0 3px rgb(4 10 16 / 0.9); }

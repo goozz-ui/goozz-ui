@@ -24,6 +24,7 @@ What building Understory, a 3D forest game, asked of the kit.
 ### Changed
 
 - VR: the three fixed landing rings are gone. The ring follows where the controller points.
+- Understory: rock faces are solid, grass stays full around the player, Shift runs through bushes and shallow water, and jumps come from motion capture. Feet stand on slopes and stones, and the body leans into turns and hills.
 
 ## 0.41.0 · 2026-12-25
 

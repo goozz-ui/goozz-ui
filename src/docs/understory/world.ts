@@ -32,10 +32,20 @@ class Many {
   flush() { this.g.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.cast) this.cast.visible = this.n > 0; for (const t of [this.ia, this.ib]) { t.clearUpdateRanges(); t.addUpdateRange(0, this.n * 4); t.needsUpdate = true; } }
 }
 
-export type Kind = { near: Many[]; mid: Many[]; far: Many[]; r: [number, number, number] };
+/** `keep`: the middle picture stays under the near model, which is too thin to stand alone */
+export type Kind = { near: Many[]; mid: Many[]; far: Many[]; r: [number, number, number]; keep?: boolean };
 /** something upright that stops a body; `thin` ones the camera may look past */
 export type Solid = { x: number; z: number; r: number; thin?: boolean };
 const BRUSH: Record<string, number> = { f: 0.45, b: 0.75, s: 0.2, g: 0.16, m: 0 };
+
+/** triangles by the square of ground they lie over */
+type Bins = { x: number; z: number; w: number; cells: Record<number, number[]> };
+function sort(p: Float32Array, i: ArrayLike<number>): Bins {
+  let x = 1e9, z = 1e9, X = -1e9, Z = -1e9; for (let k = 0; k < p.length; k += 3) { x = Math.min(x, p[k]); X = Math.max(X, p[k]); z = Math.min(z, p[k + 2]); Z = Math.max(Z, p[k + 2]); }
+  const w = Math.max(X - x, Z - z) / 20, cells: Record<number, number[]> = {}, at = (k: number, o: number, f: (...n: number[]) => number) => f(p[i[k] * 3 + o], p[i[k + 1] * 3 + o], p[i[k + 2] * 3 + o]);
+  for (let k = 0; k < i.length; k += 3) for (let a = Math.floor((at(k, 0, Math.min) - x) / w); a <= (at(k, 0, Math.max) - x) / w; a++) for (let b = Math.floor((at(k, 2, Math.min) - z) / w); b <= (at(k, 2, Math.max) - z) / w; b++) (cells[a * 1000 + b] ??= []).push(i[k], i[k + 1], i[k + 2]);
+  return { x, z, w, cells };
+}
 
 export class World {
   readonly scene = new THREE.Scene(); readonly casters = new THREE.Scene(); readonly mirrorScene = new THREE.Scene(); readonly waters = new THREE.Scene();
@@ -50,7 +60,7 @@ export class World {
 
   constructor(readonly base: string) {
     const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-    this.u = { uTime: { value: 0 }, uWind: { value: new THREE.Vector4(0.8, 0.6, 0.35, 0) }, uPush: { value: new THREE.Vector4(0, 0, 0, 0) }, uWake: { value: new THREE.Vector4(0, 0, 0, 0) }, uClipY: { value: -1e4 }, uSun: { value: v(1, 0.1, 0) }, uSunCol: { value: v() }, uSH: { value: Array.from({ length: 9 }, () => v()) }, uSky: { value: 1 }, uShade: { value: null }, uCanopy: { value: null }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowOn: { value: 0 }, uEye: { value: v() }, uSkyMap: { value: null }, uSkyTone: { value: new THREE.Vector4(1, 1, 1, 0) }, uWet: { value: 0.5 }, uMossy: { value: moss() }, uLake: { value: LAKE }, uRain: { value: 0 }, uZen: { value: new THREE.Vector4() }, uHor: { value: new THREE.Vector4() }, uCloud: { value: new THREE.Vector4() }, uLamp: { value: new THREE.Vector4() }, uLampC: { value: v(1, 0.62, 0.28) }, uSpray: { value: new THREE.Vector4() }, uTick: { value: 0 } };
+    this.u = { uTime: { value: 0 }, uWind: { value: new THREE.Vector4(0.8, 0.6, 0.35, 0) }, uPush: { value: new THREE.Vector4(0, 0, 0, 0) }, uWake: { value: new THREE.Vector4(0, 0, 0, 0) }, uLegL: { value: new THREE.Vector4(0, 0, 0, 0) }, uLegR: { value: new THREE.Vector4(0, 0, 0, 0) }, uClipY: { value: -1e4 }, uSun: { value: v(1, 0.1, 0) }, uSunCol: { value: v() }, uSH: { value: Array.from({ length: 9 }, () => v()) }, uSky: { value: 1 }, uShade: { value: null }, uCanopy: { value: null }, uShadow: { value: null }, uShadowM: { value: new THREE.Matrix4() }, uShadowOn: { value: 0 }, uEye: { value: v() }, uSkyMap: { value: null }, uSkyTone: { value: new THREE.Vector4(1, 1, 1, 0) }, uWet: { value: 0.5 }, uMossy: { value: moss() }, uLake: { value: LAKE }, uRain: { value: 0 }, uZen: { value: new THREE.Vector4() }, uHor: { value: new THREE.Vector4() }, uCloud: { value: new THREE.Vector4() }, uLamp: { value: new THREE.Vector4() }, uLampC: { value: v(1, 0.62, 0.28) }, uSpray: { value: new THREE.Vector4() }, uTick: { value: 0 } };
   }
 
   private img(name: string, srgb = true, wrap = false) {
@@ -197,7 +207,7 @@ void main(){ ${CLIP}
     for (const [k, v] of src) {
       if (!k.endsWith("_0")) continue; const n = k.slice(0, -2), t = v[0].m, f = src.get(n + "_1")![0];
       const fm = this.mat(vs, /* glsl */ `uniform sampler2D uMap; ${cut} void main(){ if(faded(vI.y)) discard; vec4 t=col(vUv); vec3 n=normalize(vN),v=normalize(uEye-vW); under_(0.); vec3 c=t.rgb; ${tint[t]} float s=sunlight(vW,n,.9); vec3 o=c*(shade(n,.35)*vC.r*vC.r*.95+uSunCol*s*(max(dot(n,uSun),0.)*.75+.1)); o+=c*vec3(1.3,1.15,.4)*uSunCol*s*pow(max(dot(-v,uSun),0.),3.)*1.2; gl_FragColor=pack(o,t.a); }`, { uMap: { value: farMap } }, { side: THREE.DoubleSide, alphaToCoverage: true });
-      const K: Kind = { near: [new Many(v[0].g, M[t], 700, t === "moss" ? undefined : D[t])], mid: [new Many(f.g, fm, 6000)], far: [], r: [t === "moss" ? 9 : t === "berry" ? 17 : 13, t === "moss" ? 26 : t === "sedge" || t === "grass" ? 76 : 46, 0] }; this.kinds[n] = K;
+      const K: Kind = { near: [new Many(v[0].g, M[t], 700, t === "moss" ? undefined : D[t])], mid: [new Many(f.g, fm, 6000)], far: [], keep: t === "sedge" || t === "grass", r: [t === "moss" ? 9 : t === "berry" ? 17 : 13, t === "moss" ? 26 : t === "sedge" || t === "grass" ? 76 : 46, 0] }; this.kinds[n] = K;
       for (const x of [...K.near, ...K.mid]) { this.scene.add(x.mesh); if (x.cast) this.casters.add(x.cast); }
     }
   }
@@ -247,13 +257,13 @@ void main(){ ${CLIP}
   private solid(x: number, z: number, r: number, thin = false) { const s = { x, z, r, thin }; this.solids.push(s); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const k = Math.floor(x / 8 + i) * 1000 + Math.floor(z / 8 + j); (this.solidCells.get(k) ?? this.solidCells.set(k, []).get(k)!).push(s); } }
   near(x: number, z: number) { return this.solidCells.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) ?? []; }
   block(x: number, z: number, r: number) { this.solid(x, z, r); }
-  private tops?: Map<number, { v: number[]; p: Float32Array; i: ArrayLike<number>; r: number }[]>;
+  private tops?: Map<number, { v: number[]; p: Float32Array; b: Bins; r: number }[]>;
   /** the top of the rock, stump or log over this point, or -1e9 */
   topAt(x: number, z: number) {
-    if (!this.tops) { this.tops = new Map(); for (const o of this.props) { if (!/^(rock_moss|boulder|tree_stump|dead_tree)/.test(o.k)) continue; const g = this.kinds[o.k].mid[0].mesh.geometry; g.computeBoundingSphere(); const s = g.boundingSphere!, e = { v: o.v, p: g.getAttribute("position").array as Float32Array, i: g.index!.array, r: (s.radius + Math.hypot(s.center.x, s.center.z)) * o.v[3] }, n = Math.ceil(e.r / 8); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const k = Math.floor(o.v[0] / 8 + i) * 1000 + Math.floor(o.v[2] / 8 + j); (this.tops.get(k) ?? this.tops.set(k, []).get(k)!).push(e); } } }
-    let best = -1e9; for (const { v, p, i, r } of this.tops.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) ?? []) {
+    if (!this.tops) { this.tops = new Map(); const bins = new Map<string, Bins>(); for (const o of this.props) { if (!/^(rock_moss|rock_face|boulder|tree_stump|dead_tree)/.test(o.k)) continue; const g = this.kinds[o.k].mid[0].mesh.geometry; g.computeBoundingSphere(); const s = g.boundingSphere!, p = g.getAttribute("position").array as Float32Array, b = bins.get(o.k) ?? bins.set(o.k, sort(p, g.index!.array)).get(o.k)!, e = { v: o.v, p, b, r: (s.radius + Math.hypot(s.center.x, s.center.z)) * o.v[3] }, n = Math.ceil(e.r / 8); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const k = Math.floor(o.v[0] / 8 + i) * 1000 + Math.floor(o.v[2] / 8 + j); (this.tops.get(k) ?? this.tops.set(k, []).get(k)!).push(e); } } }
+    let best = -1e9; for (const { v, p, b: B, r } of this.tops.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) ?? []) {
       const dx = x - v[0], dz = z - v[2]; if (dx * dx + dz * dz > r * r) continue; const X = (dx * v[4] - dz * v[5]) / v[3], Z = (dx * v[5] + dz * v[4]) / v[3];
-      for (let t = 0; t < i.length; t += 3) { const a = i[t] * 3, b = i[t + 1] * 3, c = i[t + 2] * 3, ax = p[a] - X, az = p[a + 2] - Z, bx = p[b] - X, bz = p[b + 2] - Z, cx = p[c] - X, cz = p[c + 2] - Z, u = bx * cz - cx * bz, w = cx * az - ax * cz, q = ax * bz - bx * az; if ((u < 0 || w < 0 || q < 0) && (u > 0 || w > 0 || q > 0)) continue; const S = u + w + q; if (S !== 0) best = Math.max(best, v[1] + ((u * p[a + 1] + w * p[b + 1] + q * p[c + 1]) / S) * v[3]); }
+      const i = B.cells[Math.floor((X - B.x) / B.w) * 1000 + Math.floor((Z - B.z) / B.w)]; if (i) for (let t = 0; t < i.length; t += 3) { const a = i[t] * 3, b = i[t + 1] * 3, c = i[t + 2] * 3, ax = p[a] - X, az = p[a + 2] - Z, bx = p[b] - X, bz = p[b + 2] - Z, cx = p[c] - X, cz = p[c + 2] - Z, u = bx * cz - cx * bz, w = cx * az - ax * cz, q = ax * bz - bx * az; if ((u < 0 || w < 0 || q < 0) && (u > 0 || w > 0 || q > 0)) continue; const S = u + w + q; if (S !== 0) best = Math.max(best, v[1] + ((u * p[a + 1] + w * p[b + 1] + q * p[c + 1]) / S) * v[3]); }
     } return best;
   }
   /** how thick the growth is round a body here: 0 = open ground, 1 = as thick as it gets */
@@ -343,7 +353,7 @@ void main(){ ${CLIP}
       const [r0, r1, r2] = K.r, a = r0 * Q * sc, b = r1 * Q * sc, c = r2 * sc, put = (M: Many[], fade: number) => { for (const m of M) m.add(v[0], v[1], v[2], v[3], v[4], v[5], v[6], fade); };
       if (!vis) { if (d < 34 && K.mid[0]?.cast) put(K.mid, 1); return; }
       const band = (e: number) => Math.min(Math.max((e * 1.08 - d) / (e * 0.16), 0), 1), n = band(a), m = band(b);
-      if (n > 0) put(K.near, n); if (n < 1 && m > 0) put(K.mid, n > 0 ? -n : m); if (m < 1 && K.far.length && d < c) put(K.far, m > 0 ? -m : Math.min(1, (c - d) / (c * 0.12)));
+      if (n > 0) put(K.near, n); if ((K.keep || n < 1) && m > 0) put(K.mid, n > 0 && !K.keep ? -n : m); if (m < 1 && K.far.length && d < c) put(K.far, m > 0 ? -m : Math.min(1, (c - d) / (c * 0.12)));
     };
     for (const [c, list] of this.cells) { const cx = Math.floor(c / 1000) * 20 - 310, cz = (c % 1000) * 20 - 310, d = Math.hypot(cx - p.x, cz - p.z); if (d > 950 || (d > 60 && !seen(cx, cz, 24))) continue; for (const i of list) { const v = this.treeData[i], e = Math.hypot(v[0] - p.x, v[2] - p.z); place(this.kinds[this.treeKind[i]], v, e, seen(v[0], v[2], 6)); } }
     for (const o of this.props) { const d = Math.hypot(o.v[0] - p.x, o.v[2] - p.z); place(this.kinds[o.k], o.v, d, seen(o.v[0], o.v[2], 6), o.k[5] === "f" ? Math.min(1.2, Math.max(1, o.v[3])) : Math.max(1, o.v[3])); }
