@@ -1105,7 +1105,7 @@ const columns: DataTableColumnDef<Plot>[] = [
       { name: "GameMap: renderMarker / renderDetails / markerActions", type: "fn", default: "", description: "Your own pin, place panel body, or buttons in the default panel." },
       { name: "GameMap: cluster", type: "number", default: "34", description: "Pins closer than this many px merge into a numbered bubble; clicking it zooms in. 0 turns it off." },
       { name: "GameMap: onWaypointChange", type: "(point | null) => void", default: "", description: "Right-click, long-press or Enter on the map gives you a point to store as `waypoint`. On the waypoint itself it gives null, to clear it." },
-      { name: "GameMap: scale", type: "{ perUnit, unit }", default: "", description: "One map unit is perUnit of unit, e.g. { perUnit: 0.5, unit: \"m\" }. Shows a scale bar (wide maps) and how far a chosen place is from the player." },
+      { name: "GameMap: scale", type: "{ perUnit, unit }", default: "", description: "One map unit is perUnit of unit, e.g. { perUnit: 0.5, unit: \"m\" }. Shows a scale bar and how far a chosen place is from the player." },
       { name: "GameMap: search / legend / controls / followPlayer", type: "boolean", default: "false / true / true / false", description: "Search in the Index, the kinds in the Index, zoom and find-me buttons, and keeping the player centred." },
       { name: "GameMap: hiddenKinds / onHiddenKindsChange", type: "string[]", default: "[]", description: "The kinds hidden in the Index. Controlled when given." },
       { name: "MiniMap: size / shape", type: 'number / "circle" | "square"', default: '168 / "circle"', description: "Box size in px and shape." },

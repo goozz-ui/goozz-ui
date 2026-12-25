@@ -642,7 +642,6 @@ function GameMap<T = unknown>({
       return;
     }
     cancelAnimationFrame(glide.current);
-    setAiming(false);
     const p = local(e);
     pointers.current.set(e.pointerId, p);
     suppressClick.current = false;
@@ -679,7 +678,7 @@ function GameMap<T = unknown>({
     }
     const dx = pts[0].x - g.x, dy = pts[0].y - g.y;
     if (!g.dragged && Math.hypot(dx, dy) < 6) return;
-    if (!g.dragged) { g.dragged = true; clearTimeout(press.current); boxRef.current?.setPointerCapture(e.pointerId); setMoving(true); }
+    if (!g.dragged) { g.dragged = true; setAiming(false); clearTimeout(press.current); boxRef.current?.setPointerCapture(e.pointerId); setMoving(true); }
     samples.current = [...samples.current.filter((s) => performance.now() - s.t < 100), { t: performance.now(), ...p }];
     setView({ x: g.view.x - dx / g.view.zoom, y: g.view.y - dy / g.view.zoom, zoom: g.view.zoom });
   };
@@ -757,14 +756,16 @@ function GameMap<T = unknown>({
     select(of[i < 0 ? 0 : (i + by + of.length) % of.length], { fly: true });
   };
   const siblings = selected?.kind ? searchable.filter((m) => m.kind === selected.kind) : [];
+  const nth = siblings.findIndex((m) => m.id === selectedId);
   const hasIndex = !!search || showKinds;
   const toggleIndex = () => {
     if (!showIndex) { if (selected) select(null); setIndexOpen(true); }
     else { setIndexOpen(false); boxRef.current?.focus(); }
   };
   React.useEffect(() => {
-    if ((showIndex || fromPanel.current) && !panelRef.current?.contains(document.activeElement)) panelRef.current?.focus({ preventScroll: true });
+    if ((showIndex || fromPanel.current) && !panelRef.current?.contains(document.activeElement)) (panelRef.current ?? boxRef.current)?.focus({ preventScroll: true });
     fromPanel.current = false;
+    if (selected) setIndexOpen(false);
   }, [showIndex, selected?.id]);
 
   // The place under the reticle, if any.
@@ -773,6 +774,8 @@ function GameMap<T = unknown>({
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.target !== boxRef.current || e.altKey || e.ctrlKey || e.metaKey) return;
     const step = 80 / view.zoom;
+    // Enter acts on the reticle, so it first shows one that is not there yet (the map was focused by a click).
+    if (e.key === "Enter" && !aiming && !boxRef.current?.matches(":focus-visible")) { e.preventDefault(); setAiming(true); return; }
     const pan: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     if (e.key in pan) { e.preventDefault(); setAiming(true); setView({ ...view, x: view.x + pan[e.key][0], y: view.y + pan[e.key][1] }, aimPad); }
     else if (e.key === "Enter" && target) { e.preventDefault(); select(target); }
@@ -812,6 +815,7 @@ function GameMap<T = unknown>({
         aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself, Enter to ${onWaypointChange ? "open the place in the middle or set a waypoint there" : "open the place in the middle"}${hasIndex ? ", I for the index" : ""}.`}
         tabIndex={0}
         data-moving={moving || undefined}
+        data-aiming={aiming || undefined}
         data-gestures={gestures}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -820,7 +824,7 @@ function GameMap<T = unknown>({
         onDoubleClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; const p = local(e); zoomAt(view.zoom * 2, p.x, p.y); }}
         onContextMenu={onWaypointChange ? (e) => { e.preventDefault(); placeWaypoint(toMap(local(e))); } : undefined}
         onClickCapture={(e) => { if (suppressClick.current) { e.stopPropagation(); e.preventDefault(); suppressClick.current = false; } }}
-        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { select(null); setIndexOpen(false); } }}
+        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { select(null); setIndexOpen(false); setAiming(false); } }}
         onKeyDown={onKeyDown}
       >
         <div
@@ -928,7 +932,7 @@ function GameMap<T = unknown>({
                   <GameIcon icon={selected.icon ?? kindOf(selected)?.icon} alt="" />
                 </span>
                 <div className="gz-map__panel-title">
-                  <h3>{selected.label}</h3>
+                  <h3 aria-live="polite">{selected.label}</h3>
                   <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined, away != null ? `${Math.round(away).toLocaleString("en")} ${scale!.unit} away` : undefined].filter(Boolean).join(" · ")}</small>
                 </div>
               </div>
@@ -937,10 +941,10 @@ function GameMap<T = unknown>({
               {selected.description != null && <div className="gz-map__panel-desc">{selected.description}</div>}
             </>
           )}
-          {siblings.length > 1 && (
+          {siblings.length > 1 && nth >= 0 && (
             <div className="gz-map__steps" role="group" aria-label={kindOf(selected)?.label}>
               <button type="button" aria-label="Previous place" onClick={() => stepKind(selected.kind!, -1)}><ChevronLeft size={20} /></button>
-              <span>{siblings.findIndex((m) => m.id === selected.id) + 1} of {siblings.length}</span>
+              <span>{nth + 1} of {siblings.length}</span>
               <button type="button" aria-label="Next place" onClick={() => stepKind(selected.kind!, 1)}><ChevronRight size={20} /></button>
             </div>
           )}

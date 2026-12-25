@@ -57,6 +57,11 @@ try {
     assert.deepEqual(at, [0, 800], "the corner of the 1200 x 800 map");
     await page.keyboard.press("Enter");
     assert.equal(await flag.count(), 0);
+    // A click on a pin lands on it although the map was aimed past its edge.
+    await page.keyboard.press("0");
+    for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
+    await map.getByRole("button", { name: /^Bao/ }).click();
+    assert.match(await title.textContent(), /^Bao/);
     await page.close();
   }
   {
@@ -64,6 +69,7 @@ try {
     const { page, map, panel, title } = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     await map.locator(".gz-map__marker").first().tap();
     assert.ok(await title.textContent());
+    assert.ok(await map.locator(".gz-map__scale").isVisible());
     const [frame, sheet] = [await map.boundingBox(), await panel.boundingBox()];
     assert.ok(sheet.width > frame.width - 8 && sheet.height < frame.height * 0.6);
     for (const key of await map.locator(".gz-map__bar > button, .gz-map__steps > button").all()) {
