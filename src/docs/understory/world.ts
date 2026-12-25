@@ -267,12 +267,13 @@ void main(){ ${CLIP}
   near(x: number, z: number) { return this.solidCells.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) ?? []; }
   block(x: number, z: number, r: number) { this.solid(x, z, r); }
   private tops?: Map<number, { v: number[]; p: Float32Array; b: Bins; r: number }[]>;
-  /** the top of the rock, stump or log over this point, or -1e9 */
-  topAt(x: number, z: number) {
+  /** the top of the rock, stump or log over this point, or -1e9. Rock whose underside is higher than `head` hangs over it and does not count */
+  topAt(x: number, z: number, head = Infinity) {
     if (!this.tops) { this.tops = new Map(); const bins = new Map<string, Bins>(); for (const o of this.props) { if (!/^(rock_moss|rock_face|boulder|tree_stump|dead_tree)/.test(o.k)) continue; const g = this.kinds[o.k].mid[0].mesh.geometry; g.computeBoundingSphere(); const s = g.boundingSphere!, p = g.getAttribute("position").array as Float32Array, b = bins.get(o.k) ?? bins.set(o.k, sort(p, g.index!.array)).get(o.k)!, e = { v: o.v, p, b, r: (s.radius + Math.hypot(s.center.x, s.center.z)) * o.v[3] }, n = Math.ceil(e.r / 8); for (let j = -n; j <= n; j++) for (let i = -n; i <= n; i++) { const k = Math.floor(o.v[0] / 8 + i) * 1000 + Math.floor(o.v[2] / 8 + j); (this.tops.get(k) ?? this.tops.set(k, []).get(k)!).push(e); } } }
     let best = -1e9; for (const { v, p, b: B, r } of this.tops.get(Math.floor(x / 8) * 1000 + Math.floor(z / 8)) ?? []) {
       const dx = x - v[0], dz = z - v[2]; if (dx * dx + dz * dz > r * r) continue; const X = (dx * v[4] - dz * v[5]) / v[3], Z = (dx * v[5] + dz * v[4]) / v[3];
-      const i = B.cells[Math.floor((X - B.x) / B.w) * 1000 + Math.floor((Z - B.z) / B.w)]; if (i) for (let t = 0; t < i.length; t += 3) { const a = i[t] * 3, b = i[t + 1] * 3, c = i[t + 2] * 3, ax = p[a] - X, az = p[a + 2] - Z, bx = p[b] - X, bz = p[b + 2] - Z, cx = p[c] - X, cz = p[c + 2] - Z, u = bx * cz - cx * bz, w = cx * az - ax * cz, q = ax * bz - bx * az; if ((u < 0 || w < 0 || q < 0) && (u > 0 || w > 0 || q > 0)) continue; const S = u + w + q; if (S !== 0) best = Math.max(best, v[1] + ((u * p[a + 1] + w * p[b + 1] + q * p[c + 1]) / S) * v[3]); }
+      const i = B.cells[Math.floor((X - B.x) / B.w) * 1000 + Math.floor((Z - B.z) / B.w)]; if (!i) continue; const ups: number[] = [], downs: number[] = []; for (let t = 0; t < i.length; t += 3) { const a = i[t] * 3, b = i[t + 1] * 3, c = i[t + 2] * 3, ax = p[a] - X, az = p[a + 2] - Z, bx = p[b] - X, bz = p[b + 2] - Z, cx = p[c] - X, cz = p[c + 2] - Z, u = bx * cz - cx * bz, w = cx * az - ax * cz, q = ax * bz - bx * az; if ((u < 0 || w < 0 || q < 0) && (u > 0 || w > 0 || q > 0)) continue; const S = u + w + q; if (S !== 0) (S < 0 ? ups : downs).push(v[1] + ((u * p[a + 1] + w * p[b + 1] + q * p[c + 1]) / S) * v[3]); }
+      for (const h of ups) if (h > best && (head === Infinity || /* an open shell ends at its foot */ downs.reduce((m, d) => (d < h ? Math.max(m, d) : m), v[1]) <= head)) best = h;
     } return best;
   }
   /** how thick the growth is round a body here: 0 = open ground, 1 = as thick as it gets */
