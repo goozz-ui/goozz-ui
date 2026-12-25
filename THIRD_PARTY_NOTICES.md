@@ -50,3 +50,21 @@ One exception is the Aegon film's art (`public/play/art/aegon-film-poster.jpg` a
 the thumbnail of the owner's own YouTube video ("Aegon conquest Westeros - created with Goozz UI", Solo Engineer,
 https://www.youtube.com/watch?v=aN1HLmfZhbU), unchanged. The video and its thumbnail belong to their publisher, Solo Engineer, and are
 shown here as the poster of a link to it; they are not covered by the repository's MIT licence on that account.
+
+## Understory (Goozz Play)
+
+The forest game's files in `public/play/understory/` are built from these sources:
+
+- Trees, plants, rocks, wood, ground and sky: scans by Poly Haven (https://polyhaven.com), CC0 1.0, cut down and
+  repacked. The valley, its map and every sound are made for this game.
+- Deer (`hind.glb`, `stag.glb`): based on "deer_full body" by zcxsad1
+  (https://sketchfab.com/3d-models/2205809f7e61444db62640b2d02c89f3), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed:
+  reshaped to red deer, simplified, repainted, with new antlers, skeleton and motion. The game shows this credit in its Pause sheet.
+- Wolf (`wolf.glb`): based on "Wolf Low Poly Model - Free Download" by DavidFalke
+  (https://sketchfab.com/3d-models/a2d1070c390b4da0a892da3c51c2c128), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed:
+  reshaped, repainted, with new fur, skeleton and motion. The game shows this credit in its Pause sheet.
+- Raven (`raven.glb`): made for this game.
+- Player (`ranger.glb`): body, head, clothes (reshaped and recoloured) and the idle, walk and run motion from Microsoft Rocketbox
+  (https://github.com/microsoft/Microsoft-Rocketbox), MIT License, Copyright (c) 2020 Microsoft; the full text is in
+  `public/play/understory/LICENSE-Microsoft-Rocketbox.md`. Crouch, jump, fall and land motion from the Universal Animation Library by
+  Quaternius, CC0 1.0. Climb and pull-up are made for this game.

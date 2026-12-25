@@ -72,6 +72,12 @@
       "file2x": "honeyhill@2x.webp",
       "file3x": "honeyhill@3x.webp",
       "alt": "Eight toy karts race through Honeyhill Village."
+    },
+    "understory": {
+      "file": "understory.webp",
+      "file2x": "understory@2x.webp",
+      "file3x": "understory@3x.webp",
+      "alt": "Understory: a young hiker with a red cap and a backpack looks over a misty lake at dawn, between spruces and birches."
     }
   },
   "heroes": {

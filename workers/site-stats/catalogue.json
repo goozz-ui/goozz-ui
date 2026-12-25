@@ -1102,6 +1102,11 @@
       "group": "Components"
     },
     {
+      "path": "/demos/understory",
+      "title": "Understory (forest exploration)",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/parallax",
       "title": "Parallax (camera, depth and paper tear)",
       "group": "Demos"

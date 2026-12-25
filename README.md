@@ -108,6 +108,14 @@ Needs React 19. Upgrading from an older version: see the [migration guide](https
 
 Press dimples into eight 3D sweets, stretch the springy moon rabbit and follow a musical trail across six flavours. Switch freely between Moon Rabbit, Jelly Cat, Carrot Patch, Toast Tunes, Choco Snap and Lily Pond with the tray or keys 1–6. The [shared example](src/docs/examples/demo-mochi-moon.tsx) supports touch and keyboard input and saves unlocks on the device.
 
+### [Understory](https://www.goozz.io/play/understory/)
+
+[![Understory on Goozz Play](public/play/art/understory.webp)](https://www.goozz.io/play/understory/play/)
+
+Walk through one day in a wild valley: a misty lakeshore at dawn, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves, and a summit above the clouds. Read tracks, watch red deer, mend a dam and find out why the valley changed. No fighting. [Play now](https://www.goozz.io/play/understory/play/).
+
+Move with WASD, look with the mouse, run with Shift, jump with Space and crouch with C. On a phone, turn to landscape and use the stick. The forest is drawn with three.js from Poly Haven scans; the interface is Goozz Plastic. See the [demo](src/docs/examples/demo-understory.tsx), the [engine](src/docs/understory/) and the [asset credits](THIRD_PARTY_NOTICES.md).
+
 ### [Goozz Grand Prix · Honeyhill Village](https://www.goozz.io/play/honeyhill/)
 
 [![Goozz Grand Prix on Goozz Play](public/play/art/honeyhill.webp)](https://www.goozz.io/play/honeyhill/play/)
