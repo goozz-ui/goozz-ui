@@ -50,8 +50,8 @@ test("a search field's clear button is drawn with the kit's ink, not the browser
   assert.match(components, /\.gz-input\[type="search"\]::-webkit-search-cancel-button \{[^}]*background: var\(--gz-text-muted\)/);
 });
 
-test("paper: a number field sets its figures in Goozz Sans (Goozz Paper's tabular 1 read as \"1 2\")", () => {
-  assert.match(paper, /\.gz-input\[type="number"\] \{ font-family: "Goozz Sans Text"/);
+test("paper: a number field sets its figures at their natural width (Goozz Paper's tabular 1 read as \"1 2\")", () => {
+  assert.match(paper, /\.gz-input\[type="number"\] \{ font-variant-numeric: proportional-nums/);
 });
 
 test("paper: a switch that is on is one bright colour, so the painter does not average plastic's dark gradient stop in", () => {
