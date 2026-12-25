@@ -1,0 +1,52 @@
+// Understory (Goozz Play): its files, its credits, its story, and that nobody pays for it before pressing Play.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import test from "node:test";
+
+const root = new URL("../", import.meta.url), read = (p) => readFileSync(new URL(p, root), "utf8"), dir = new URL("public/play/understory/", root);
+
+test("the bodies, the land and the licence are real files, and the whole game stays under 55 MB", () => {
+  for (const f of ["ranger.glb", "hind.glb", "stag.glb", "wolf.glb", "raven.glb", "height.png", "land.json", "props.glb", "plants.glb", "map.webp", "LICENSE-Microsoft-Rocketbox.md"]) assert.ok(existsSync(new URL(f, dir)), f);
+  assert.ok(readdirSync(dir).reduce((s, f) => s + statSync(new URL(f, dir)).size, 0) < 55e6);
+});
+
+test("the CC BY deer and wolf are credited where the player can see it, and in the notices", () => {
+  for (const f of ["src/docs/examples/demo-understory.tsx", "THIRD_PARTY_NOTICES.md"]) for (const who of [/deer_full body[\s\S]*zcxsad1[\s\S]*creativecommons\.org\/licenses\/by\/4\.0/, /Wolf Low Poly Model - Free Download[\s\S]*DavidFalke[\s\S]*creativecommons\.org\/licenses\/by\/4\.0/]) assert.match(read(f), who, f);
+});
+
+test("three.js and the engine load only once the game is mounted", () => {
+  const page = read("src/docs/examples/demo-understory.tsx");
+  assert.match(page, /import\("\.\.\/understory\/game"\)/);
+  assert.doesNotMatch(page, /^import (?!type)[^\n]*(understory\/(game|world|render|places)|from "three")/m);
+  assert.doesNotMatch(read("src/docs/understory/chapters.ts"), /^import /m);
+});
+
+test("jumping is told on both kinds of screen, and the frame rate shows", () => {
+  const page = read("src/docs/examples/demo-understory.tsx"), game = read("src/docs/understory/game.ts");
+  assert.match(page, /\["Space", "Jump/); assert.match(page, /\["Jump", /); assert.match(page, /game\.jump\(\)/); assert.match(page, /us-fps[^>]*>\{hud\.fps\} FPS/);
+  assert.match(game, /k === " "\) this\.jump\(\)/); assert.match(game, /this\.set\(\{ fps:/);
+});
+
+test("every goal has what the engine needs to finish it, and every note can be found", async () => {
+  const { CHAPTERS, NOTES, FOUND } = await import("../src/docs/understory/chapters.ts"); assert.equal(CHAPTERS.length, 6); assert.equal(FOUND.length, 6);
+  CHAPTERS.forEach((c, i) => {
+    if (i) assert.ok(c.light, `${c.id} has its own light`);
+    c.goals.forEach((g, k) => {
+      const name = `${c.id} ${k}`; if (g.kind === "own") return assert.equal(i, 0, name);
+      if (g.kind === "use" || g.kind === "vista") assert.ok(g.prompt, `${name} prompt`);
+      if (g.kind === "vista") assert.ok(g.view, `${name} view`);
+      if (g.kind === "still") assert.ok(g.secs, `${name} secs`);
+      if (g.kind === "watch") assert.ok(g.see, `${name} see`);
+      if (g.kind === "dark") assert.ok(c.lamp, `${name} lamp`);
+      assert.ok(Math.min(...c.path.map((p) => Math.hypot(p[0] - g.at[0], p[1] - g.at[1]))) < 20, `${name} lies near the path`);
+      if (g.note) assert.ok(NOTES[g.note] && FOUND[i].includes(g.note), `${name} note ${g.note}`);
+    });
+    assert.ok(c.end.title && c.end.text);
+  });
+  assert.deepEqual(FOUND.flat().sort(), Object.keys(NOTES).sort());
+});
+
+test("the sound rings close without a seam, so wind and water never tick or start over", async () => {
+  const { hiss, bubbles } = await import("../src/docs/understory/sound.ts"); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (const a of [hiss(1, rnd), bubbles(1, 300, 400, 3000, rnd)]) { const n = a.length, jump = (i) => Math.abs(a[(i + 1) % n] - a[i]); let max = 0; for (let i = 0; i < n - 1; i++) max = Math.max(max, jump(i)); assert.ok(max > 0 && jump(n - 1) <= max); assert.ok(a.every(Number.isFinite)); }
+});

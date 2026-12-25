@@ -22,6 +22,7 @@ import SkillTreeDemo from "@/docs/examples/skill-tree-demo";
 import Honeyhill from "@/docs/examples/demo-honeyhill";
 import Bloomguard from "@/docs/examples/demo-bloomguard";
 import LastVesper from "@/docs/examples/demo-last-vesper";
+import Understory from "@/docs/examples/demo-understory";
 import DuckSiege from "@/docs/examples/demo-duck-siege";
 import TinyFarm from "@/docs/examples/demo-farm";
 import MemoryMatch from "@/docs/examples/demo-memory";
@@ -156,6 +157,7 @@ export const SCENES: Record<string, SceneDef> = {
   "honeyhill": {about:"Goozz Grand Prix in Honeyhill",kind:"stage",target:".honeyhill",render:()=> <Honeyhill />},
   "bloomguard": {about:"Bloomguard in Lantern Vale",kind:"stage",target:".bloomguard",render:()=> <Bloomguard />},
   "last-vesper": {about:"The Last Vesper",kind:"stage",target:".vesper",render:()=> <LastVesper />},
+  "understory": {about:"Understory: the brook at dawn",kind:"stage",target:".understory",render:()=> <Understory />},
   "duck-siege": {about:"Duck Siege at Lotus Gate",kind:"stage",target:".duck-siege",render:()=> <DuckSiege />},
   "tiny-farm": game("Tiny Farm: plots, seed picker, coins and level", TinyFarm),
   "memory-match": game("Memory Match: a 12-card board", MemoryMatch),

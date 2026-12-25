@@ -102,6 +102,9 @@ const ACT = {
 /** The Goozz Play art: one capsule (616x353, written at 1x, 2x and 3x) and, for the featured items, one hero backdrop
  *  (1920x620, at 1x and 2x, in `heroPalette`). `scene` is a harness scene, played with `actions`; `frames` are real frames of a film. */
 const STORE = [
+  // The film opens the game: skip it, start walking, and let swiftshader finish a few slow frames.
+  { id: "understory", title: ["Into the", "mist."], scene: "understory", size: { w: 1180, h: 720 }, actions: [{ button: "Skip" }, { wait: 20000 }, { button: "Start walking" }, { wait: 75000 }], ...PLASTIC,
+    float: { scene: "score", q: "text=5 deer" }, alt: "Understory: a young hiker with a red cap and a backpack looks over a misty lake at dawn, between spruces and birches." },
   { id: "honeyhill", title: ["Goozz", "Grand Prix."], scene: "honeyhill", size: { w: 1180, h: 720 }, actions: [{ button: "Start race" }, { mouse: [5,5] }, { wait: 5100 }], ...PLASTIC, float: { scene: "score", q: "text=3 laps" }, alt: "Eight toy karts race through Honeyhill Village." },
   { id: "bloomguard", title: ["Guard", "the Vale."], scene: "bloomguard", size: { w: 1180, h: 800 }, actions: [{ button: "Enter battle" }, { mouse: [5,5] }, { wait: 850 }], ...PLASTIC,
     float: { scene: "score", q: "text=5v5" }, alt: "Bloomguard heroes and minions clash on the bridge in Lantern Vale." },
@@ -146,7 +149,7 @@ const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_C
 
 async function act(p, a) {
   if (a.click) await p.getByText(a.click, { exact: true }).first().click();
-  if (a.button) await p.getByRole("button", { name: a.button }).first().click({ force: true });
+  if (a.button) await p.getByRole("button", { name: a.button }).first().click({ force: true, noWaitAfter: true, timeout: 90_000 });
   if (a.radio) await p.getByRole("radio", { name: a.radio }).first().click({ force: true });
   if (a.mouse) await p.mouse.move(...a.mouse);
   if (a.xr) await p.evaluate((pose) => {
@@ -176,8 +179,8 @@ async function shoot(scene, q, out, { w, h } = {}, actions = [], crop = null, ds
   await p.goto(url, { waitUntil: "networkidle" });
   await p.waitForSelector("body[data-ready]", { timeout: 60_000 });
   for (const a of actions) await act(p, a);
-  // The docs' "Emulated Quest 3 session" bar floats over the view, and toasts pop over the games: not part of the shot.
-  await p.addStyleTag({ content: "[data-slot=xr-emulated-bar],[data-sonner-toaster]{display:none!important}" });
+  // The docs' "Emulated Quest 3 session" bar floats over the view, toasts pop over the games, and the frame rate is swiftshader's: not part of the shot.
+  await p.addStyleTag({ content: "[data-slot=xr-emulated-bar],[data-sonner-toaster],.us-fps{display:none!important}" });
   // The scene's target (the 3D stage), inside its 3px border; else the whole #shot.
   const clip = await p.evaluate((c) => {
     const t = document.body.dataset.target;
