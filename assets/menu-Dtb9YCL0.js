@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-CM5R6_3O.js";var t=e(`menu`,[`M4.5 6.5h15`,`M4.5 12h15`,`M4.5 17.5h15`]);export{t};

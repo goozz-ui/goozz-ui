@@ -2,6 +2,21 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.42.1
+
+December 25, 2026
+
+### Fixed
+
+- Understory: after a pause or a look at the map, the hiker's legs could stay folded until the game was reloaded.
+- Understory: on a slope the hiker stands with his feet closer together instead of folding one leg.
+- Understory: the outline of the hiker no longer has a saw-tooth edge.
+
+### Changed
+
+- Understory: walking, jogging and running are three recorded gaits, mixed by speed, and a foot on the ground stays where it came down. Jumps land in step with the run.
+- Understory: skin, cloth and the ground under the hiker have finer detail and contact shade, and the mist no longer veils what is close to the camera.
+
 ## 0.42.0
 
 December 25, 2026

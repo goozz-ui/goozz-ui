@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-CM5R6_3O.js";var t=e(`flask-round`,[`M9.5 3.5v5.7a6.5 6.5 0 1 0 5 0V3.5`,`M8.5 3.5h7`,`M5.6 14.5h12.8`,[`M11 17.5h.01`,20]],[[`soft`,`#C8DDB0`,`M5.55 14.5h12.9A6.5 6.5 0 1 1 5.55 14.5Z`]]);export{t};

@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{$t as e,Kt as t,cr as n}from"./index-CqECxRcA.js";import{t as r}from"./keys-CBUGVjWp.js";n();var i=e();function a({code:e,className:n,children:a,...o}){return i.jsx(`kbd`,{"data-slot":`key-hint`,className:t(`gz-game-key`,n),...o,children:a??r(e)})}export{a as t};
