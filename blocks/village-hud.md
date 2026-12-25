@@ -15,10 +15,9 @@ import { Map as MapIcon, RewardStar } from "@goozz-ui/icons";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { Coin, Grain, Scene, Sprout, Tools, Tree } from "@/docs/art";
-import { VillageMapArt } from "@/docs/art/map";
-import { KINDS, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
-const world = { mapWidth: MAP_W, mapHeight: MAP_H, background: <VillageMapArt />, markers: MARKERS, regions: REGIONS, paths: ROUTE, kinds: KINDS, player: { x: 520, y: 300, heading: 135, label: "You" } };
+const world = { mapWidth: MAP_W, mapHeight: MAP_H, background: MAP_ART, markers: MARKERS, regions: REGIONS, paths: ROUTE, kinds: KINDS, player: { x: 520, y: 300, heading: 135, label: "You" } };
 
 const perks = [
   { Icon: Sprout, title: "Wider paddy", text: "Rice plots yield 20% more grain." },

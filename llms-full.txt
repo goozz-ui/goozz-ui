@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 195 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.40.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.49 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.41.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.50 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 195 components (65 core UI and simulation, 39 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 12 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -280,6 +280,29 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.41.0
+
+December 25, 2026
+
+A new look for the maps, and better drawn fonts.
+
+#### Changed
+
+- Goozz Paper 0.6: letters are kerned, heavy weights keep their corners open, & and @ match the letters around them, and the Vietnamese hook above is clear in ổ, ẩ and ể.
+- Goozz Paper: figures now take their natural width, as in Goozz Sans. Where numbers must line up in a column, set `font-variant-numeric: tabular-nums`; the kit's own tables, scores and timers already do.
+- Goozz Sans 0.23: accents stand a little clear of the letters.
+- Number fields in the Paper material are set in Goozz Paper again. Skill Charge's percentage and Currency Bar's amounts keep their width as they count.
+- Game Map and MiniMap have a new look: a survey sheet on old paper, with brown ink, round pins, red routes and region names in wide capitals. A region that is not discovered is left blank. The sheet keeps its colours in every palette and material.
+- Game Map: an Index replaces the floating search and filter chips. It lists each kind of place, with search, how many there are, a way to step to them and a way to hide them.
+- Game Map: the sheet of a place steps to the next and previous place of its kind, and says how far away it is when you pass `scale`.
+- Game Map: arrow keys aim a reticle, Enter opens the place in it or sets a waypoint, and I opens the Index.
+- Game Map: a red line joins the player and the waypoint. Setting a waypoint again on the flag clears it: `onWaypointChange` gets `null`.
+- 3D Game Map has the same sheet, pins and red line. It keeps its own search and chips.
+
+#### Breaking
+
+- The CSS classes and variables of the old map controls are gone: `.gz-map__top`, `.gz-map__chip`, `.gz-map__zoom`, `.gz-map__fab`, `--gz-map-water` and `--gz-map-cloud`. No prop has changed. If you style the map, use `--gz-map-paper`, `--gz-map-halo`, `--gz-map-ink`, `--gz-map-route` and `--gz-map-fog`.
 
 ### 0.40.0
 
@@ -765,7 +788,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.40.0
+### Rendering on v0.41.0
 
 Ready
 
@@ -773,15 +796,15 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic32.2 ms
+plastic43.1 ms
 
-glass25.5 ms
+glass28.9 ms
 
-paper26.6 ms
+paper28.2 ms
 
-business26.4 ms
+business31.3 ms
 
-**60 FPS**: during button transform
+**60.01 FPS**: during button transform
 
 **0 / 60**: frames over 25 ms
 
@@ -789,66 +812,66 @@ business26.4 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 10.2 | 0.2 |
-| Button | plastic | 500 | 32.2 | 0.6 |
-| Button | plastic | 1000 | 61.6 | 1.6 |
-| Card | plastic | 100 | 4 | 0.2 |
-| Card | plastic | 500 | 15.7 | 0.4 |
-| Card | plastic | 1000 | 34.4 | 0.9 |
-| Input | plastic | 100 | 5.9 | 0.1 |
-| Input | plastic | 500 | 22.6 | 0.6 |
-| Input | plastic | 1000 | 42.5 | 1.3 |
-| Button | glass | 100 | 5.7 | 0.2 |
-| Button | glass | 500 | 25.5 | 0.7 |
-| Button | glass | 1000 | 69.5 | 1.4 |
-| Card | glass | 100 | 4.1 | 0.1 |
-| Card | glass | 500 | 15.6 | 0.5 |
-| Card | glass | 1000 | 32.8 | 0.8 |
-| Input | glass | 100 | 4.4 | 0.1 |
-| Input | glass | 500 | 20 | 0.6 |
-| Input | glass | 1000 | 46.8 | 0.9 |
-| Button | paper | 100 | 6.4 | 0.1 |
-| Button | paper | 500 | 26.6 | 0.5 |
-| Button | paper | 1000 | 54.1 | 1.1 |
-| Card | paper | 100 | 4 | 0.1 |
-| Card | paper | 500 | 15 | 0.4 |
-| Card | paper | 1000 | 44.4 | 1.1 |
-| Input | paper | 100 | 5.9 | 0.2 |
-| Input | paper | 500 | 27.3 | 0.5 |
-| Input | paper | 1000 | 52.1 | 1.1 |
-| Button | business | 100 | 5.5 | 0.1 |
-| Button | business | 500 | 26.4 | 0.5 |
-| Button | business | 1000 | 57.9 | 0.8 |
-| Card | business | 100 | 3.7 | 0.1 |
-| Card | business | 500 | 18.3 | 0.4 |
-| Card | business | 1000 | 37.3 | 0.9 |
-| Input | business | 100 | 4.7 | 0.1 |
-| Input | business | 500 | 22.8 | 0.6 |
-| Input | business | 1000 | 46.8 | 1 |
+| Button | plastic | 100 | 6.8 | 0.3 |
+| Button | plastic | 500 | 43.1 | 1.3 |
+| Button | plastic | 1000 | 75.2 | 1.5 |
+| Card | plastic | 100 | 3.5 | 0.2 |
+| Card | plastic | 500 | 20 | 0.7 |
+| Card | plastic | 1000 | 43.6 | 0.9 |
+| Input | plastic | 100 | 4.5 | 0.2 |
+| Input | plastic | 500 | 26.6 | 0.5 |
+| Input | plastic | 1000 | 50.6 | 1.3 |
+| Button | glass | 100 | 6.5 | 0.2 |
+| Button | glass | 500 | 28.9 | 0.7 |
+| Button | glass | 1000 | 65.7 | 1 |
+| Card | glass | 100 | 4.8 | 0.1 |
+| Card | glass | 500 | 20 | 0.5 |
+| Card | glass | 1000 | 34.5 | 0.9 |
+| Input | glass | 100 | 4.6 | 0.1 |
+| Input | glass | 500 | 20.4 | 0.5 |
+| Input | glass | 1000 | 62.9 | 1 |
+| Button | paper | 100 | 8.2 | 0.2 |
+| Button | paper | 500 | 28.2 | 0.7 |
+| Button | paper | 1000 | 64.8 | 1.3 |
+| Card | paper | 100 | 4.3 | 0.2 |
+| Card | paper | 500 | 18.8 | 0.6 |
+| Card | paper | 1000 | 47.4 | 1 |
+| Input | paper | 100 | 5.5 | 0.1 |
+| Input | paper | 500 | 26.2 | 0.5 |
+| Input | paper | 1000 | 52.3 | 1.2 |
+| Button | business | 100 | 5.8 | 0.2 |
+| Button | business | 500 | 31.3 | 0.5 |
+| Button | business | 1000 | 56.2 | 1 |
+| Card | business | 100 | 4.3 | 0.2 |
+| Card | business | 500 | 18 | 0.7 |
+| Card | business | 1000 | 41 | 1 |
+| Input | business | 100 | 6.4 | 0.2 |
+| Input | business | 500 | 24.8 | 0.6 |
+| Input | business | 1000 | 49.7 | 1.1 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**18.6 ms**: mount · 14.4 ms scroll · 21 DOM rows
+1,000 records**41 ms**: mount · 14.5 ms scroll · 21 DOM rows
 
-10,000 records**23.2 ms**: mount · 10.4 ms scroll · 21 DOM rows
+10,000 records**24.2 ms**: mount · 8.6 ms scroll · 21 DOM rows
 
-100,000 records**176.7 ms**: mount · 28.2 ms scroll · 21 DOM rows
+100,000 records**175.2 ms**: mount · 15.7 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.40.0
+### Sizes and checks on v0.41.0
 
-Measured on 2026-12-24, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
+Measured on 2026-12-25, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
 cloud · linux · x64 · Intel(R) Xeon(R) Processor @ 2.30GHz · Chromium 159.0.8154.112 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**5.38 ms**: Median of 7 warm runs
+Server render (100 buttons)**4.75 ms**: Median of 7 warm runs
 
-Heap delta after GC**324.5 kB**: Single run · not leak proof
+Heap delta after GC**323.7 kB**: Single run · not leak proof
 
-WebGL spatial**139.99 ms**: 57 draw calls · 44330 tris
+WebGL spatial**141.66 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -858,18 +881,18 @@ WebGL spatial**139.99 ms**: 57 draw calls · 44330 tris
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
-| `All` | 1024.1 kB | 263.9 kB | 208.3 kB |
-| `Styles` | 473.4 kB | 72.0 kB | 55.3 kB |
+| `All` | 1027.7 kB | 264.7 kB | 209.0 kB |
+| `Styles` | 470.4 kB | 71.8 kB | 55.2 kB |
 
 #### Interaction to next animation callback
 
-Hover**13.1 ms**
+Hover**13.4 ms**
 
-Click**12.5 ms**
+Click**12 ms**
 
-Input**6.5 ms**
+Input**3.1 ms**
 
-Drag**2.9 ms**
+Drag**6.4 ms**
 
 ### Method
 
@@ -2736,7 +2759,7 @@ A clock for a scene: the pieces below it draw at the time you give, one frame at
 
 **SpatialGameMap** 3D / XR
 
-The kit's map in depth: regions, routes, clouds, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.
+The kit's map in depth: regions, routes, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.
 
 `mapWidth`, `mapHeight`, `regions`, `paths`, `markers`, `kinds`, `player`, `waypoint`, `selectedId`
 
@@ -3124,7 +3147,7 @@ A login calendar of N days (7 by default in the examples). Each tile is claimed,
 
 Game Map
 
-A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
+A world map and a HUD minimap that share one set of data, drawn like the map of an open-world game: a survey sheet with inked pins, red routes and region names in wide capitals. An Index lists every kind of place to step through or hide, a place sheet opens at the side (from the bottom on phones), and a reticle aims with keys or a gamepad. Regions stay blank until discovered. The sheet keeps its colours in every palette; the panels follow your material. Everything is in your game's own units, so markers come straight from game state.
 
 #### Farm and time
 
@@ -3258,7 +3281,7 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 | [Quest Log](https://www.goozz.io/docs/components/quest-log/) | A quest journal. A list with Active and Completed tabs (with counts) next to a details panel: objectives with progress, rewards (currencies and items), time left and who gave the quest. Buttons to claim finished quests, track them for the HUD and abandon active ones (with a confirm). On a phone the details replace the list with a back button. `QuestTracker` is the compact HUD companion that lists the tracked quests and their objectives. The game owns every quest and its status. | `quests`, `rewards (in a quest)`, `currencies`, `selectedId / defaultSelectedId / onSelect`, `filter / defaultFilter / onFilterChange`, `onClaim` |
 | [Achievements](https://www.goozz.io/docs/components/achievements/) | A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge. | `achievements`, `onSelect`, `selectedId / defaultSelectedId`, `filter / defaultFilter / onFilterChange`, `rarities`, `showHeader` |
 | [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim. | `days`, `claimedDays`, `currentDay`, `streak`, `canClaim`, `nextClaimAt` |
-| [Game Map](https://www.goozz.io/docs/components/game-map/) | A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state. | `mapWidth / mapHeight`, `background`, `markers`, `regions`, `paths / player / waypoint / kinds`, `GameMap: height` |
+| [Game Map](https://www.goozz.io/docs/components/game-map/) | A world map and a HUD minimap that share one set of data, drawn like the map of an open-world game: a survey sheet with inked pins, red routes and region names in wide capitals. An Index lists every kind of place to step through or hide, a place sheet opens at the side (from the bottom on phones), and a reticle aims with keys or a gamepad. Regions stay blank until discovered. The sheet keeps its colours in every palette; the panels follow your material. Everything is in your game's own units, so markers come straight from game state. | `mapWidth / mapHeight`, `background`, `markers`, `regions`, `paths / player / waypoint / kinds`, `GameMap: height` |
 | [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots. | `tiles`, `columns`, `tileSize`, `tool`, `onTileAction`, `onTilesAction` |
 | [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar. | `startedAt`, `endsAt`, `variant`, `size`, `paused`, `label` |
 | [Day Clock](https://www.goozz.io/docs/components/day-clock/) | In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it. | `minutes`, `day`, `weekday`, `season`, `weather`, `year` |
@@ -3387,7 +3410,7 @@ const toCard = (c: MyCard): CardData<MyCard> => ({
 
 ### Map and minimap from one world
 
-Use your game's own coordinates. Both components take the same object, so the minimap and the full map never disagree. Mark a region `discovered: false` to keep it under clouds until the player gets there.
+Use your game's own coordinates. Both components take the same object, so the minimap and the full map never disagree. Mark a region `discovered: false` to leave it blank until the player gets there.
 
 WorldMap.tsx:
 
@@ -17283,7 +17306,7 @@ export type { ItemCardProps, CardHandProps, CardGridProps };
 
 ## Game Map
 
-A world map and a HUD minimap that share one set of data, laid out like a maps app: small pins whose labels make room for each other, numbered clusters when zoomed out, a place panel (side panel on wide maps, bottom sheet on phones), filter chips, search, "find me", zoom and a scale bar. Regions can sit under clouds until discovered. Everything is in your game's own units, so markers come straight from game state.
+A world map and a HUD minimap that share one set of data, drawn like the map of an open-world game: a survey sheet with inked pins, red routes and region names in wide capitals. An Index lists every kind of place to step through or hide, a place sheet opens at the side (from the bottom on phones), and a reticle aims with keys or a gamepad. Regions stay blank until discovered. The sheet keeps its colours in every palette; the panels follow your material. Everything is in your game's own units, so markers come straight from game state.
 
 Docs: https://www.goozz.io/docs/components/game-map/
 
@@ -17311,25 +17334,25 @@ const world = {
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | mapWidth / mapHeight | `number` | – | Map size in your units. x runs 0..mapWidth to the right, y 0..mapHeight down. |
-| background | `ReactNode \| string` | – | An image URL, or an SVG, canvas or tile grid drawn at mapWidth × mapHeight. |
-| markers | `MapMarker<T>[]` | – | { id, x, y, label, kind?, icon?, color?, subtitle?, description?, image?, priority?, tracked?, alert?, hidden?, data? }. Higher priority wins label space. Markers inside regions under clouds are hidden. |
-| regions | `MapRegion[]` | – | { id, name, points, color?, discovered?, labelAt?, radius? }. `discovered: false` covers the region with clouds. `radius` rounds the corners in map units (default 64, 0 for sharp; never more than half a side). |
-| paths / player / waypoint / kinds | `MapPath[] / MapPlayer / [x, y] / Record<string, MapKind>` | – | Routes { points, color?, dashed?, width? }, the player { x, y, heading?, icon?, label? }, a waypoint flag, and marker kinds { label, icon?, color? } for the filter chips. |
+| background | `ReactNode \| string` | – | An image URL, or an SVG, canvas or tile grid drawn at mapWidth × mapHeight. It covers the plain paper. |
+| markers | `MapMarker<T>[]` | – | { id, x, y, label, kind?, icon?, color?, subtitle?, description?, image?, priority?, tracked?, alert?, hidden?, data? }. Higher priority wins label space. Markers inside undiscovered regions are hidden. |
+| regions | `MapRegion[]` | – | { id, name, points, color?, discovered?, labelAt?, radius? }. `discovered: false` leaves the region blank. `radius` rounds the corners in map units (default 64, 0 for sharp; never more than half a side). |
+| paths / player / waypoint / kinds | `MapPath[] / MapPlayer / [x, y] / Record<string, MapKind>` | – | Routes { points, color?, dashed?, width? }, the player { x, y, heading?, icon?, label? }, a waypoint flag, and marker kinds { label, icon?, color? } for the Index. With a player and a waypoint, a red line joins them. |
 | GameMap: height | `number \| string` | `460` | Box height; width fills the container. |
 | GameMap: view / defaultView / onViewChange | `{ x, y, zoom }` | `player, fill` | Control the centre and zoom. Zoom 1 = one map unit per px. |
 | GameMap: minZoom / maxZoom / labelZoom / focusZoom | `number` | `fill / 4 / always / 1.8×fill` | Zoom limits (by default the map just fills the box), when labels appear, and the zoom used when flying to a place. |
 | GameMap: selectedId / defaultSelectedId / onSelect | `string \| null / string \| null / (marker \| null) => void` | – | The open place. Controlled when selectedId is given. The map moves so it is never under the panel; Escape, the close button, a click on the map or pulling the sheet down closes it. |
 | GameMap: renderMarker / renderDetails / markerActions | `fn` | – | Your own pin, place panel body, or buttons in the default panel. |
 | GameMap: cluster | `number` | `34` | Pins closer than this many px merge into a numbered bubble; clicking it zooms in. 0 turns it off. |
-| GameMap: onWaypointChange | `(point \| null) => void` | – | Right-click or long-press on the map gives you a point to store as `waypoint`. |
-| GameMap: scale | `{ perUnit, unit }` | – | Scale bar: one map unit is perUnit of unit, e.g. { perUnit: 0.5, unit: "m" }. |
-| GameMap: search / legend / controls / followPlayer | `boolean` | `false / true / true / false` | Place search, filter chips, zoom and find-me buttons, and keeping the player centred. |
-| GameMap: hiddenKinds / onHiddenKindsChange | `string[]` | `[]` | Control the legend filter. |
+| GameMap: onWaypointChange | `(point \| null) => void` | – | Right-click, long-press or Enter on the map gives you a point to store as `waypoint`. On the waypoint itself it gives null, to clear it. |
+| GameMap: scale | `{ perUnit, unit }` | – | One map unit is perUnit of unit, e.g. { perUnit: 0.5, unit: "m" }. Shows a scale bar and how far a chosen place is from the player. |
+| GameMap: search / legend / controls / followPlayer | `boolean` | `false / true / true / false` | Search in the Index, the kinds in the Index, zoom and find-me buttons, and keeping the player centred. |
+| GameMap: hiddenKinds / onHiddenKindsChange | `string[]` | `[]` | The kinds hidden in the Index. Controlled when given. |
 | MiniMap: size / shape | `number / "circle" \| "square"` | `168 / "circle"` | Box size in px and shape. |
 | MiniMap: zoom / defaultZoom / onZoomChange | `number` | `1` | Zoom level, with + and − buttons (zoomControls). |
 | MiniMap: rotate / compass / showRegion | `boolean` | `false / true / true` | Heading-up map, the north marker, and the name of the region you are in. |
 | MiniMap: center / onActivate / children | `[x, y] / () => void / ReactNode` | `player` | Centre (defaults to the player), click to open the full map, and overlays like a clock. |
-| labels | `Partial<GameMapLabels>` | `{ locked: "???" }` | `locked` is the name shown for regions under clouds. |
+| labels | `Partial<GameMapLabels>` | `{ locked: "???" }` | `locked` is the name shown for undiscovered regions. |
 | regionAt / useRegionChange | `function / hook` | – | The region that contains a point, and a hook that calls you when the player moves into another region (e.g. to show "Entering the Rice paddies"). |
 
 ### Example
@@ -17339,11 +17362,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { GameMap, type MapPlayer, type MapPoint } from "@/components/ui/game-map";
-import { VillageMapArt } from "@/docs/art/map";
-import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
 export default function GameMapDemo() {
-  const [player, setPlayer] = useState<MapPlayer>({ x: 520, y: 300, heading: 120, label: "Mai (you)", icon: PLAYER_ICON });
+  const [player, setPlayer] = useState<MapPlayer>({ x: 520, y: 300, heading: 120, label: "Mai (you)" });
   const [regions, setRegions] = useState(REGIONS);
   const [waypoint, setWaypoint] = useState<MapPoint | null>(null);
   const hidden = regions.filter((r) => r.discovered === false);
@@ -17353,14 +17375,14 @@ export default function GameMapDemo() {
       <GameMap
         mapWidth={MAP_W}
         mapHeight={MAP_H}
-        background={<VillageMapArt />}
+        background={MAP_ART}
         markers={MARKERS}
         regions={regions}
         paths={ROUTE}
         kinds={KINDS}
         player={player}
         waypoint={waypoint}
-        onWaypointChange={(p) => { setWaypoint(p); toast("Waypoint set"); }}
+        onWaypointChange={(p) => { setWaypoint(p); toast(p ? "Waypoint set" : "Waypoint cleared"); }}
         scale={{ perUnit: 0.5, unit: "m" }}
         search
         markerActions={(m) => (
@@ -17381,10 +17403,10 @@ export default function GameMapDemo() {
             toast.success(`Discovered ${next.name}`);
           }}
         >
-          {hidden.length ? `Explore (${hidden.length} left under clouds)` : "Everything explored"}
+          {hidden.length ? `Explore (${hidden.length} left to survey)` : "Everything explored"}
         </Button>
         {waypoint && <Button size="sm" variant="outline" onClick={() => setWaypoint(null)}>Clear waypoint</Button>}
-        <span className="text-sm text-text-muted">Drag, scroll or pinch. Double-click to zoom in, right-click (or long-press) to drop a waypoint.</span>
+        <span className="text-sm text-text-muted">Drag, scroll or pinch. Right-click or long-press to drop a waypoint. On keys: arrows aim, Enter picks, I opens the Index.</span>
       </div>
     </div>
   );
@@ -17397,15 +17419,14 @@ export default function GameMapDemo() {
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { GameIcon } from "./game-core";
-import { Flag as FlagIcon, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Flag as FlagIcon, List, LocateFixed, NavigationVertical, Search } from "@goozz-ui/icons";
 
-/* A world map and a HUD minimap that share one set of data, laid out like a
-   modern maps app: small pins with labels that make room for each other,
-   clusters when zoomed out, a place panel (side panel on wide screens, bottom
-   sheet on phones) that never covers the place you picked, filter chips,
-   zoom and "find me" buttons and a scale bar. Everything is in your game's
-   own units (x right, y down), so markers come straight from game state.
-   Regions can sit under clouds until discovered. Data in, events out. */
+/* A world map and a HUD minimap that share one set of data, laid out like the
+   map of an open-world game: a survey sheet with ink marks and red routes, an
+   Index of every kind of place, a sheet for the place you picked, a reticle for
+   keys and gamepads, and one bar with find me, zoom and the scale. Everything
+   is in your game's own units (x right, y down), so markers come straight from
+   game state. Regions can stay blank until discovered. Data in, events out. */
 
 export type MapPoint = [x: number, y: number];
 
@@ -17421,7 +17442,7 @@ export type MapMarker<T = unknown> = {
   x: number;
   y: number;
   label: string;
-  /** Key into `kinds` (filter chips, default icon and colour). */
+  /** Key into `kinds` (its row in the Index, default icon and colour). */
   kind?: string;
   /** Overrides the kind icon: a React node or an image URL. */
   icon?: React.ReactNode;
@@ -17447,7 +17468,7 @@ export type MapRegion = {
   /** Polygon in map units. */
   points: MapPoint[];
   color?: string;
-  /** false covers the region with clouds and hides markers inside it. Default true. */
+  /** false leaves the region blank on the sheet and hides markers inside it. Default true. */
   discovered?: boolean;
   /** Where to put the name. Default: the centre of the points. */
   labelAt?: MapPoint;
@@ -17484,7 +17505,7 @@ export type MapPath = {
   id: string;
   points: MapPoint[];
   color?: string;
-  /** Dashed line, e.g. a quest route. Default false. */
+  /** Dashed line, e.g. a trail. Default false. */
   dashed?: boolean;
   /** Stroke width in screen px. Default 4. */
   width?: number;
@@ -17562,7 +17583,7 @@ function textWidth(text: string, px: number, family: string) {
 
 /* ---------- label and cluster layout ---------- */
 
-const PIN_W = 30, PIN_H = 38, LABEL_PX = 13.5, REGION_PX = 17;
+const PIN = 30, LABEL_PX = 13.5, REGION_PX = 18, REGION_SPACING = 0.2;
 
 type Box = [x0: number, y0: number, x1: number, y1: number];
 const hits = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
@@ -17617,23 +17638,23 @@ function useLayout<T>(opts: {
     if (!enabled) return { singles, clusters, labels, regionNames };
     // Everything below is in screen px relative to the map origin.
     const taken: Box[] = [];
-    for (const m of singles) taken.push([m.x * zoom - PIN_W / 2, m.y * zoom - PIN_H, m.x * zoom + PIN_W / 2, m.y * zoom]);
+    for (const m of singles) taken.push([m.x * zoom - PIN / 2, m.y * zoom - PIN / 2, m.x * zoom + PIN / 2, m.y * zoom + PIN / 2]);
     for (const c of clusters) taken.push([c.x * zoom - 22, c.y * zoom - 22, c.x * zoom + 22, c.y * zoom + 22]);
     for (const m of singles) {
       if (m.id !== selectedId && zoom < labelZoom) continue;
       const w = textWidth(m.label, LABEL_PX, family) + 6, h = 20;
-      const sx = m.x * zoom, sy = m.y * zoom - PIN_H / 2 - h / 2 - 2;
-      const own: Box = [sx - PIN_W / 2, m.y * zoom - PIN_H, sx + PIN_W / 2, m.y * zoom];
-      const right: Box = [sx + PIN_W / 2 - 2, sy, sx + PIN_W / 2 - 2 + w, sy + h];
-      const left: Box = [sx - PIN_W / 2 + 2 - w, sy, sx - PIN_W / 2 + 2, sy + h];
+      const sx = m.x * zoom, sy = m.y * zoom - h / 2;
+      const own: Box = [sx - PIN / 2, m.y * zoom - PIN / 2, sx + PIN / 2, m.y * zoom + PIN / 2];
+      const right: Box = [sx + PIN / 2, sy, sx + PIN / 2 + w, sy + h];
+      const left: Box = [sx - PIN / 2 - w, sy, sx - PIN / 2, sy + h];
       const free = (b: Box) => !taken.some((t) => t !== own && hits(b, t) && !(t[0] === own[0] && t[1] === own[1]));
       if (m.id === selectedId || free(right)) { labels.set(m.id, "right"); taken.push(right); }
       else if (free(left)) { labels.set(m.id, "left"); taken.push(left); }
     }
     for (const r of regions) {
       const [x, y] = r.labelAt ?? centroid(r.points);
-      const text = r.discovered === false ? "???" : r.name;
-      const w = textWidth(text, REGION_PX, family) + 12, h = 26;
+      const text = (r.discovered === false ? "???" : r.name).toUpperCase();
+      const w = textWidth(text, REGION_PX, family) + text.length * REGION_PX * REGION_SPACING + 12, h = 26;
       const box: Box = [x * zoom - w / 2, y * zoom - h / 2, x * zoom + w / 2, y * zoom + h / 2];
       if (r.discovered === false || !taken.some((t) => hits(box, t))) { regionNames.add(r.id); taken.push(box); }
     }
@@ -17665,7 +17686,6 @@ type LayerProps<T> = MapData<T> & {
   onCluster?: (c: Cluster<T>) => void;
   renderMarker?: (m: MapMarker<T>, state: { selected: boolean }) => React.ReactNode;
   lockedName: React.ReactNode;
-  fogId: string;
   /** Extra screen-px scale for pins (the minimap draws smaller pins). */
   pinScale?: number;
   /** Counter-rotation for pins and labels when the layer is rotated. */
@@ -17674,7 +17694,7 @@ type LayerProps<T> = MapData<T> & {
 
 function MapLayer<T>({
   mapWidth: width, mapHeight: height, background, regions, paths, player, waypoint, kinds, layout, selectedId, interactive, onMarker, onCluster,
-  renderMarker, lockedName, fogId, pinScale = 1, counterRotate = 0,
+  renderMarker, lockedName, pinScale = 1, counterRotate = 0,
 }: LayerProps<T>) {
   const fogged = (regions ?? []).filter((r) => r.discovered === false);
   const bg = typeof background === "string" ? <img src={background} alt="" draggable={false} /> : background;
@@ -17684,15 +17704,6 @@ function MapLayer<T>({
     <>
       <div className="gz-map__bg" aria-hidden>{bg}</div>
       <svg className="gz-map__shapes" viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden>
-        <defs>
-          <pattern id={fogId} width="120" height="90" patternUnits="userSpaceOnUse">
-            <rect width="120" height="90" fill="var(--gz-map-fog)" />
-            <g fill="var(--gz-map-cloud)">
-              <circle cx="22" cy="30" r="20" /><circle cx="46" cy="22" r="24" /><circle cx="70" cy="34" r="18" />
-              <circle cx="90" cy="72" r="16" /><circle cx="110" cy="66" r="20" /><circle cx="2" cy="70" r="14" />
-            </g>
-          </pattern>
-        </defs>
         {(regions ?? []).filter((r) => r.discovered !== false).map((r) => (
           <path key={r.id} className="gz-map__region" d={roundedPolygonPath(r.points, r.radius)} style={{ "--rc": r.color ?? "var(--gz-primary)" } as React.CSSProperties} />
         ))}
@@ -17702,12 +17713,13 @@ function MapLayer<T>({
             className="gz-map__path"
             data-dashed={p.dashed || undefined}
             points={p.points.join(" ")}
-            style={{ "--pc": p.color ?? "var(--gz-reward)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
+            style={{ "--pc": p.color ?? "var(--gz-map-route)", "--pw": `${p.width ?? 4}px` } as React.CSSProperties}
           >
             {p.label && <title>{p.label}</title>}
           </polyline>
         ))}
-        {fogged.map((r) => <path key={r.id} className="gz-map__fog" d={roundedPolygonPath(r.points, r.radius)} fill={`url(#${fogId})`} />)}
+        {fogged.map((r) => <path key={r.id} className="gz-map__fog" d={roundedPolygonPath(r.points, r.radius)} />)}
+        {player && waypoint && <polyline className="gz-map__path" points={`${player.x},${player.y} ${waypoint.join(",")}`} style={{ "--pc": "var(--gz-map-route)", "--pw": "4px" } as React.CSSProperties} />}
       </svg>
       {(regions ?? []).filter((r) => layout.regionNames.has(r.id)).map((r) => {
         const [x, y] = r.labelAt ?? centroid(r.points);
@@ -17718,9 +17730,7 @@ function MapLayer<T>({
         );
       })}
       {layout.clusters.map((c) => {
-        const k = c.members[0].kind ? kinds?.[c.members[0].kind!] : undefined;
-        const same = c.members.every((m) => m.kind === c.members[0].kind);
-        const style = { left: c.x, top: c.y, "--kc": same ? k?.color ?? "var(--gz-primary)" : "var(--gz-surface-top)", "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
+        const style = { left: c.x, top: c.y, "--ps": pinScale, "--cr": `${counterRotate}deg` } as React.CSSProperties;
         const names = c.members.map((m) => m.label).join(", ");
         return interactive ? (
           <button key={c.id} type="button" className="gz-map__cluster" style={style} aria-label={`${c.members.length} places: ${names}. Zoom in`} onClick={() => onCluster?.(c)}>
@@ -17772,7 +17782,7 @@ function MapLayer<T>({
   );
 }
 
-/** Markers that are not hidden, filtered out, or under clouds. */
+/** Markers that are not hidden, filtered out, or in an undiscovered region. */
 function useVisible<T>(markers: MapMarker<T>[] | undefined, regions: MapRegion[] | undefined, hidden?: Set<string>) {
   return React.useMemo(() => {
     const fogged = (regions ?? []).filter((r) => r.discovered === false);
@@ -17809,7 +17819,7 @@ function ScaleBar({ zoom, perUnit, unit }: { zoom: number; perUnit: number; unit
 /* ---------- GameMap ---------- */
 
 export type GameMapLabels = {
-  /** Name for regions still under clouds. Default "???". */
+  /** Name for undiscovered regions. Default "???". */
   locked: string;
 };
 
@@ -17843,14 +17853,14 @@ type GameMapProps<T> = Omit<React.ComponentProps<"div">, "children" | "onSelect"
   renderDetails?: (marker: MapMarker<T>) => React.ReactNode;
   /** Buttons in the place panel, e.g. "Travel" or "Set waypoint". */
   markerActions?: (marker: MapMarker<T>) => React.ReactNode;
-  /** Right-click or long-press on the map sets a waypoint there. */
+  /** Right-click, long-press, or Enter under the reticle sets a waypoint there; null when it is placed on the one already set. */
   onWaypointChange?: (point: MapPoint | null) => void;
-  /** Filter chips, one per kind. Default true when kinds are given. */
+  /** The Index: one row per kind, to step through its places or hide them. Default true when kinds are given. */
   legend?: boolean;
   hiddenKinds?: string[];
   defaultHiddenKinds?: string[];
   onHiddenKindsChange?: (kinds: string[]) => void;
-  /** Search box for place names (true or a placeholder). */
+  /** Search for place names in the Index (true or a placeholder). */
   search?: boolean | string;
   /** Zoom and "find me" buttons. Default true. */
   controls?: boolean;
@@ -17876,25 +17886,15 @@ function GameMap<T = unknown>({
   const rootRef = React.useRef<HTMLDivElement>(null);
   const boxRef = React.useRef<HTMLDivElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const topRef = React.useRef<HTMLDivElement>(null);
-  const [topH, setTopH] = React.useState(0);
   const [box, setBox] = React.useState({ w: 0, h: 0 });
   const [panelSize, setPanelSize] = React.useState({ w: 0, h: 0 });
-  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
+  const uid = `gz-map-${React.useId().replace(/:/g, "")}`;
   const family = useFontFamily(rootRef);
 
   React.useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  React.useEffect(() => {
-    const el = topRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setTopH(el.offsetHeight));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -17910,6 +17910,9 @@ function GameMap<T = unknown>({
   const [selInner, setSelInner] = React.useState<string | null>(defaultSelectedId);
   const selectedId = selProp !== undefined ? selProp : selInner;
   const selected = (markers ?? []).find((m) => m.id === selectedId) ?? null;
+  // The Index and the place sheet share one spot: a chosen place takes it over.
+  const [indexOpen, setIndexOpen] = React.useState(false);
+  const showIndex = indexOpen && !selected;
 
   React.useEffect(() => {
     const el = panelRef.current;
@@ -17917,17 +17920,17 @@ function GameMap<T = unknown>({
     const ro = new ResizeObserver(() => setPanelSize({ w: el.offsetWidth, h: el.offsetHeight }));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [selected?.id, wide]);
+  }, [selected?.id, showIndex, wide]);
 
   // The part of the box not covered by the panel. Clamping allows the map to slide under the panel.
-  // While a place is open the map may slide past its edges by the size of the panel and the buttons,
+  // While a panel is open the map may slide past its edges by the size of the panel,
   // so a pin in a corner can still be brought into the free area.
-  const chrome = { l: 12, r: controls ? 64 : 12, t: (topH ? topH + 12 : 0) + 8, b: 12 };
-  const padFor = (panel: { w: number; h: number }) => ({
-    l: chrome.l + (wide ? panel.w + 12 : 0), r: chrome.r, t: chrome.t, b: chrome.b + (wide ? 0 : panel.h),
-  });
+  const padFor = (panel: { w: number; h: number }) => ({ l: 12 + (wide ? panel.w : 0), r: 12, t: 12, b: 12 + (wide ? 0 : panel.h) });
   const zeroPad = { l: 0, r: 0, t: 0, b: 0 };
-  const pad = selected ? padFor(panelSize) : zeroPad;
+  // Moving by keys aims the reticle in the middle, so then every edge of the map may reach the middle.
+  const [aiming, setAiming] = React.useState(false);
+  const aimPad = { l: box.w / 2, r: box.w / 2, t: box.h / 2, b: box.h / 2 };
+  const pad = aiming ? aimPad : selected || showIndex ? padFor(panelSize) : zeroPad;
 
   const [inner, setInner] = React.useState<MapView | null>(null);
   const raw: MapView = viewProp ?? inner ?? { x: defaultView?.x ?? player?.x ?? mapWidth / 2, y: defaultView?.y ?? player?.y ?? mapHeight / 2, zoom: defaultView?.zoom ?? fill };
@@ -17954,18 +17957,21 @@ function GameMap<T = unknown>({
     setView({ x: wx - (px - box.w / 2) / z2, y: wy - (py - box.h / 2) / z2, zoom: z2 });
   };
 
-  // Show a point inside the free area (not under the panel, search bar or buttons), centring it if it is outside.
+  // Show a point inside the free area (not under the panel), centring it if it is outside.
   const reveal = (x: number, y: number, z = viewRef.current.zoom, p = pad) => {
     const v = viewRef.current;
-    const fx0 = p.l + PIN_W, fx1 = box.w - p.r - PIN_W, fy0 = p.t + PIN_H * 1.6, fy1 = box.h - p.b - 8;
+    const fx0 = p.l + PIN, fx1 = box.w - p.r - PIN, fy0 = p.t + PIN, fy1 = box.h - p.b - PIN;
     const sx = box.w / 2 + (x - v.x) * z, sy = box.h / 2 + (y - v.y) * z;
     if (sx >= fx0 && sx <= fx1 && sy >= fy0 && sy <= fy1 && z === v.zoom) return;
     const cx = (fx0 + fx1) / 2, cy = (fy0 + fy1) / 2;
     setView({ x: x - (cx - box.w / 2) / z, y: y - (cy - box.h / 2) / z, zoom: z }, p);
   };
-  const panelPadFor = () => padFor(wide ? { w: Math.min(340, box.w * 0.45), h: 0 } : { w: 0, h: Math.min(box.h * 0.5, 230) });
+  const panelPadFor = () => padFor(wide ? { w: Math.min(320, box.w * 0.46), h: 0 } : { w: 0, h: Math.min(box.h * 0.58, 300) });
+  /** A place chosen from inside a panel keeps the focus in the panel that replaces it. */
+  const fromPanel = React.useRef(false);
   const select = (m: MapMarker<T> | null, opts: { fly?: boolean } = {}) => {
     if (selProp === undefined) setSelInner(m?.id ?? null);
+    if (m) { fromPanel.current = !!panelRef.current?.contains(document.activeElement); setIndexOpen(false); setAiming(false); }
     onSelect?.(m);
     if (m) reveal(m.x, m.y, opts.fly ? Math.max(viewRef.current.zoom, focZ) : viewRef.current.zoom, panelPadFor());
   };
@@ -18032,6 +18038,8 @@ function GameMap<T = unknown>({
     const v = viewRef.current;
     return [v.x + (p.x - box.w / 2) / v.zoom, v.y + (p.y - box.h / 2) / v.zoom];
   };
+  const placeWaypoint = (p: MapPoint) =>
+    onWaypointChange?.(waypoint && Math.hypot(waypoint[0] - p[0], waypoint[1] - p[1]) * viewRef.current.zoom < 24 ? null : p);
   const startGesture = () => {
     const pts = [...pointers.current.values()];
     const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
@@ -18059,7 +18067,7 @@ function GameMap<T = unknown>({
     startGesture();
     clearTimeout(press.current);
     if (onWaypointChange && e.pointerType !== "mouse" && pointers.current.size === 1) {
-      press.current = setTimeout(() => { if (!gesture.current?.dragged) { onWaypointChange(toMap(p)); suppressClick.current = true; } }, 550);
+      press.current = setTimeout(() => { if (!gesture.current?.dragged) { placeWaypoint(toMap(p)); suppressClick.current = true; } }, 550);
     }
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -18088,7 +18096,7 @@ function GameMap<T = unknown>({
     }
     const dx = pts[0].x - g.x, dy = pts[0].y - g.y;
     if (!g.dragged && Math.hypot(dx, dy) < 6) return;
-    if (!g.dragged) { g.dragged = true; clearTimeout(press.current); boxRef.current?.setPointerCapture(e.pointerId); setMoving(true); }
+    if (!g.dragged) { g.dragged = true; setAiming(false); clearTimeout(press.current); boxRef.current?.setPointerCapture(e.pointerId); setMoving(true); }
     samples.current = [...samples.current.filter((s) => performance.now() - s.t < 100), { t: performance.now(), ...p }];
     setView({ x: g.view.x - dx / g.view.zoom, y: g.view.y - dy / g.view.zoom, zoom: g.view.zoom });
   };
@@ -18129,7 +18137,7 @@ function GameMap<T = unknown>({
   };
   React.useEffect(() => () => { cancelAnimationFrame(glide.current); clearTimeout(press.current); clearTimeout(wheelTimer.current); clearTimeout(hintTimer.current); }, []);
 
-  // Filter chips.
+  // The Index: what it shows and hides.
   const [hiddenInner, setHiddenInner] = React.useState<string[]>(defaultHiddenKinds);
   const hidden = hiddenProp ?? hiddenInner;
   const hiddenSet = React.useMemo(() => new Set(hidden), [hidden]);
@@ -18140,29 +18148,57 @@ function GameMap<T = unknown>({
     if (selected?.kind === k && !hidden.includes(k)) select(null);
   };
   const kindIds = Object.keys(kinds ?? {});
-  const showChips = (legend ?? kindIds.length > 0) && kindIds.length > 0;
+  const showKinds = (legend ?? kindIds.length > 0) && kindIds.length > 0;
 
   const visible = useVisible(markers, regions, hiddenSet);
   const layout = useLayout({ markers: visible, regions: regions ?? [], zoom: view.zoom, selectedId, cluster, labelZoom: lblZ, family, enabled: true });
 
-  // Search over places that are not under clouds.
+  // Search over discovered places.
   const [query, setQuery] = React.useState("");
   const [active, setActive] = React.useState(0);
   const searchable = useVisible(markers, regions);
   const q = query.trim().toLowerCase();
   const results = q ? searchable.filter((m) => m.label.toLowerCase().includes(q)).slice(0, 6) : [];
-  const listId = `${fogId}-results`;
+  const listId = `${uid}-results`;
   const pick = (m: MapMarker<T>) => {
     if (m.kind && hiddenSet.has(m.kind)) toggleKind(m.kind);
     select(m, { fly: true });
     setQuery("");
   };
 
+  // Steps through the places of a kind: the one after (or before) the chosen place, else the first.
+  const stepKind = (k: string, by: 1 | -1) => {
+    const of = searchable.filter((m) => m.kind === k), i = of.findIndex((m) => m.id === selectedId);
+    if (!of.length) return;
+    if (hiddenSet.has(k)) toggleKind(k);
+    select(of[i < 0 ? 0 : (i + by + of.length) % of.length], { fly: true });
+  };
+  const siblings = selected?.kind ? searchable.filter((m) => m.kind === selected.kind) : [];
+  const nth = siblings.findIndex((m) => m.id === selectedId);
+  const hasIndex = !!search || showKinds;
+  const toggleIndex = () => {
+    if (!showIndex) { if (selected) select(null); setIndexOpen(true); }
+    else { setIndexOpen(false); boxRef.current?.focus(); }
+  };
+  React.useEffect(() => {
+    if ((showIndex || fromPanel.current) && !panelRef.current?.contains(document.activeElement)) (panelRef.current ?? boxRef.current)?.focus({ preventScroll: true });
+    fromPanel.current = false;
+    if (selected) setIndexOpen(false);
+  }, [showIndex, selected?.id]);
+
+  // The place under the reticle, if any.
+  const target = visible.map((m) => ({ m, d: Math.hypot(m.x - view.x, m.y - view.y) * view.zoom })).filter((o) => o.d < PIN).sort((a, b) => a.d - b.d)[0]?.m;
+
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.target !== boxRef.current) return;
+    if (e.target !== boxRef.current || e.altKey || e.ctrlKey || e.metaKey) return;
     const step = 80 / view.zoom;
+    // Enter acts on the reticle, so it first shows one that is not there yet (the map was focused by a click).
+    if (e.key === "Enter" && !aiming && !boxRef.current?.matches(":focus-visible")) { e.preventDefault(); setAiming(true); return; }
     const pan: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
-    if (e.key in pan) { e.preventDefault(); setView({ ...view, x: view.x + pan[e.key][0], y: view.y + pan[e.key][1] }); }
+    if (e.key in pan) { e.preventDefault(); setAiming(true); setView({ ...view, x: view.x + pan[e.key][0], y: view.y + pan[e.key][1] }, aimPad); }
+    else if (e.key === "Enter" && target) { e.preventDefault(); select(target); }
+    else if (e.key === "Enter" && onWaypointChange) { e.preventDefault(); placeWaypoint([view.x, view.y]); }
+    else if (e.key.toLowerCase() === "i" && hasIndex) { e.preventDefault(); toggleIndex(); }
     else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(view.zoom * 1.5); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(view.zoom / 1.5); }
     else if (e.key === "0" || e.key === "Home") { e.preventDefault(); findMe(); }
@@ -18180,29 +18216,33 @@ function GameMap<T = unknown>({
   const [sheetDy, setSheetDy] = React.useState(0);
 
   const kindOf = (m: MapMarker<T>) => (m.kind ? kinds?.[m.kind] : undefined);
+  const away = selected && player && scale ? Math.hypot(selected.x - player.x, selected.y - player.y) * scale.perUnit : null;
   const where = selected ? regionAt(regions, selected.x, selected.y) : undefined;
+  const here = selected ? where : regionAt(regions, view.x, view.y);
 
   return (
     <div ref={rootRef} data-slot="game-map" className={cn("gz-map", className)} data-layout={wide ? "wide" : "narrow"} style={{ height: typeof height === "number" ? `${height}px` : height, ...style }}
-      onKeyDown={(e) => { if (e.key === "Escape" && selected && !e.defaultPrevented) { e.preventDefault(); select(null); boxRef.current?.focus(); } }}
+      onKeyDown={(e) => { if (e.key === "Escape" && (selected || showIndex) && !e.defaultPrevented) { e.preventDefault(); select(null); setIndexOpen(false); boxRef.current?.focus(); } }}
       {...props}>
+      <div className="gz-map__stage">
       <div
         ref={boxRef}
         className="gz-map__viewport"
         role="application"
         aria-roledescription="map"
-        aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself.`}
+        aria-label={`${label}. Drag or use arrow keys to move, plus and minus to zoom, 0 to find yourself, Enter to ${onWaypointChange ? "open the place in the middle or set a waypoint there" : "open the place in the middle"}${hasIndex ? ", I for the index" : ""}.`}
         tabIndex={0}
         data-moving={moving || undefined}
+        data-aiming={aiming || undefined}
         data-gestures={gestures}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onDoubleClick={(e) => { if ((e.target as HTMLElement).closest("button")) return; const p = local(e); zoomAt(view.zoom * 2, p.x, p.y); }}
-        onContextMenu={onWaypointChange ? (e) => { e.preventDefault(); onWaypointChange(toMap(local(e))); } : undefined}
+        onContextMenu={onWaypointChange ? (e) => { e.preventDefault(); placeWaypoint(toMap(local(e))); } : undefined}
         onClickCapture={(e) => { if (suppressClick.current) { e.stopPropagation(); e.preventDefault(); suppressClick.current = false; } }}
-        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) select(null); }}
+        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { select(null); setIndexOpen(false); setAiming(false); } }}
         onKeyDown={onKeyDown}
       >
         <div
@@ -18212,14 +18252,19 @@ function GameMap<T = unknown>({
           <MapLayer
             mapWidth={mapWidth} mapHeight={mapHeight} background={background} regions={regions} paths={paths} player={player} waypoint={waypoint} kinds={kinds}
             layout={layout} selectedId={selectedId} interactive onMarker={(m) => select(selectedId === m.id ? null : m)} onCluster={onCluster}
-            renderMarker={renderMarker} lockedName={lockedName} fogId={fogId}
+            renderMarker={renderMarker} lockedName={lockedName}
           />
         </div>
+        <span className="gz-map__reticle" data-on={target ? "" : undefined}><span aria-live="polite">{target?.label}</span></span>
       </div>
 
-      {(search || showChips) && (
-        <div ref={topRef} className="gz-map__top">
-          {search ? (
+      {showIndex && (
+        <div ref={panelRef} id={`${uid}-index`} className="gz-map__panel" role="dialog" aria-label="Index" tabIndex={-1}>
+          <div className="gz-map__index-head">
+            <h3>Index</h3>
+            <button type="button" className="gz-map__panel-close" aria-label="Close" onClick={toggleIndex}>×</button>
+          </div>
+          {search && (
             <div className="gz-map__search">
               <Search className="gz-map__search-icon" size={20} strokeWidth={2.6} tint={false} />
               <input
@@ -18241,30 +18286,36 @@ function GameMap<T = unknown>({
                 }}
               />
               {query && <button type="button" className="gz-map__search-clear" aria-label="Clear search" onClick={() => setQuery("")}>×</button>}
-              {q && (
-                <ul id={listId} className="gz-map__results" role="listbox" aria-label="Places">
-                  {results.length ? results.map((m, i) => (
-                    <li key={m.id} id={`${listId}-${m.id}`} role="option" aria-selected={i === active} data-active={i === active || undefined} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(m)}>
-                      <span className="gz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--gz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
-                      <span className="gz-map__results-text">
-                        <span>{m.label}</span>
-                        <small>{[kindOf(m)?.label, regionAt(regions, m.x, m.y)?.name].filter(Boolean).join(" · ")}</small>
-                      </span>
-                    </li>
-                  )) : <li className="gz-map__results-empty" role="presentation">No places found</li>}
-                </ul>
-              )}
             </div>
-          ) : null}
-          {showChips && (
-            <div className="gz-map__chips" role="group" aria-label="Show on map">
-              {kindIds.map((k) => (
-                <button key={k} type="button" className="gz-map__chip" aria-pressed={!hiddenSet.has(k)} onClick={() => toggleKind(k)} style={{ "--kc": kinds![k].color ?? "var(--gz-primary)" } as React.CSSProperties}>
-                  <span className="gz-map__chip-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
-                  {kinds![k].label}
-                </button>
-              ))}
-            </div>
+          )}
+          {q ? (
+            <ul id={listId} className="gz-map__results" role="listbox" aria-label="Places">
+              {results.length ? results.map((m, i) => (
+                <li key={m.id} id={`${listId}-${m.id}`} role="option" aria-selected={i === active} data-active={i === active || undefined} onPointerDown={(e) => e.preventDefault()} onClick={() => pick(m)}>
+                  <span className="gz-map__results-icon" style={{ "--kc": m.color ?? kindOf(m)?.color ?? "var(--gz-primary)" } as React.CSSProperties}><GameIcon icon={m.icon ?? kindOf(m)?.icon} alt="" /></span>
+                  <span className="gz-map__results-text">
+                    <span>{m.label}</span>
+                    <small>{[kindOf(m)?.label, regionAt(regions, m.x, m.y)?.name].filter(Boolean).join(" · ")}</small>
+                  </span>
+                </li>
+              )) : <li className="gz-map__results-empty" role="presentation">No places found</li>}
+            </ul>
+          ) : showKinds && (
+            <ul className="gz-map__index" aria-label="Show on map">
+              {kindIds.map((k) => {
+                const count = searchable.filter((m) => m.kind === k).length, off = hiddenSet.has(k);
+                return (
+                  <li key={k} data-off={off || undefined} style={{ "--kc": kinds![k].color ?? "var(--gz-primary)" } as React.CSSProperties}>
+                    <button type="button" className="gz-map__index-go" aria-label={`${kinds![k].label}, ${count} ${count === 1 ? "place" : "places"}. Go to the first`} disabled={!count} onClick={() => stepKind(k, 1)}>
+                      <span className="gz-map__results-icon"><GameIcon icon={kinds![k].icon} alt="" /></span>
+                      <span>{kinds![k].label}</span>
+                      <small>{count}</small>
+                    </button>
+                    <button type="button" className="gz-map__index-eye" aria-label={`Show ${kinds![k].label}`} aria-pressed={!off} onClick={() => toggleKind(k)}>{off ? <EyeOff size={20} /> : <Eye size={20} />}</button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       )}
@@ -18275,6 +18326,7 @@ function GameMap<T = unknown>({
           className="gz-map__panel"
           role="dialog"
           aria-label={selected.label}
+          tabIndex={-1}
           style={sheetDy ? { translate: `0 ${sheetDy}px`, transition: "none" } : undefined}
         >
           {!wide && (
@@ -18298,8 +18350,8 @@ function GameMap<T = unknown>({
                   <GameIcon icon={selected.icon ?? kindOf(selected)?.icon} alt="" />
                 </span>
                 <div className="gz-map__panel-title">
-                  <h3>{selected.label}</h3>
-                  <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined].filter(Boolean).join(" · ")}</small>
+                  <h3 aria-live="polite">{selected.label}</h3>
+                  <small>{[kindOf(selected)?.label, where?.discovered !== false ? where?.name : undefined, away != null ? `${Math.round(away).toLocaleString("en")} ${scale!.unit} away` : undefined].filter(Boolean).join(" · ")}</small>
                 </div>
               </div>
               {selected.subtitle != null && <div className="gz-map__panel-sub">{selected.subtitle}</div>}
@@ -18307,23 +18359,36 @@ function GameMap<T = unknown>({
               {selected.description != null && <div className="gz-map__panel-desc">{selected.description}</div>}
             </>
           )}
+          {siblings.length > 1 && nth >= 0 && (
+            <div className="gz-map__steps" role="group" aria-label={kindOf(selected)?.label}>
+              <button type="button" aria-label="Previous place" onClick={() => stepKind(selected.kind!, -1)}><ChevronLeft size={20} /></button>
+              <span>{nth + 1} of {siblings.length}</span>
+              <button type="button" aria-label="Next place" onClick={() => stepKind(selected.kind!, 1)}><ChevronRight size={20} /></button>
+            </div>
+          )}
         </div>
       )}
 
-      {controls && (
-        <div className="gz-map__controls" style={!wide && selected ? { bottom: panelSize.h + 12 } : undefined}>
-          <button type="button" className="gz-map__fab" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}>
-            <LocateFixed strokeWidth={2.4} />
-          </button>
-          <div className="gz-map__zoom" role="group" aria-label="Zoom">
-            <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
-            <button type="button" aria-label="Zoom out" onClick={() => zoomAt(view.zoom / 1.5)} disabled={view.zoom <= minZ + 1e-6}>−</button>
-          </div>
-        </div>
-      )}
-      {scale && !(selected && !wide) && <div className="gz-map__scale-wrap" style={selected && wide ? { left: panelSize.w + 24 } : undefined}><ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} /></div>}
       {hint && <div className="gz-map__hint" role="status">{hint}</div>}
       {children}
+      </div>
+
+      {(hasIndex || controls || scale) && (
+        <div className="gz-map__bar">
+          {hasIndex && (
+            <button type="button" className="gz-map__bar-index" aria-expanded={showIndex} aria-controls={showIndex ? `${uid}-index` : undefined} onClick={toggleIndex}><List size={20} />Index</button>
+          )}
+          <span className="gz-map__where">{here ? (here.discovered === false ? lockedName : here.name) : ""}</span>
+          {scale && <ScaleBar zoom={view.zoom} perUnit={scale.perUnit} unit={scale.unit} />}
+          {controls && (
+            <>
+              <button type="button" aria-label={player ? "Find me" : "Show the whole map"} onClick={findMe}><LocateFixed size={22} strokeWidth={2.2} /></button>
+              <button type="button" aria-label="Zoom out" onClick={() => zoomAt(view.zoom / 1.5)} disabled={view.zoom <= minZ + 1e-6}>−</button>
+              <button type="button" aria-label="Zoom in" onClick={() => zoomAt(view.zoom * 1.5)} disabled={view.zoom >= maxZ - 1e-6}>+</button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -18373,7 +18438,6 @@ function MiniMap<T = unknown>({
     if (zoomProp === undefined) setZInner(c);
     onZoomChange?.(c);
   };
-  const fogId = `gz-fog-${React.useId().replace(/:/g, "")}`;
   const [cx, cy] = center ?? (player ? [player.x, player.y] : [mapWidth / 2, mapHeight / 2]);
   const turn = rotate ? player?.heading ?? 0 : 0;
   const half = size / 2;
@@ -18404,7 +18468,7 @@ function MiniMap<T = unknown>({
     >
       <MapLayer
         mapWidth={mapWidth} mapHeight={mapHeight} background={background} regions={regions} paths={paths} player={player} waypoint={waypoint} kinds={kinds}
-        layout={layout} interactive={false} lockedName={lockedName} fogId={fogId} pinScale={0.6} counterRotate={turn}
+        layout={layout} interactive={false} lockedName={lockedName} pinScale={0.6} counterRotate={turn}
       />
     </div>
   );
@@ -50567,7 +50631,7 @@ export { SpatialGoozzFrame };
 
 ## Spatial Game Map
 
-3D game map, the `.gz-map` of the kit as a block you orbit: water inside its 3px outline on its outline band, with the regions in their dashed colour, the clouds of what is not discovered yet and the names; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, and the flag of a waypoint. Press a pin with the pointer, a touch or a controller ray. Drag the water to pan the map and wheel over it to zoom, as the 2D map does; the search, the filter chips, the zoom controls and the place sheet are on the board.
+3D game map, the `.gz-map` of the kit as a block you orbit: a survey sheet inside its 3px ink outline, with the regions in dotted ink, what is not discovered left blank and the names in wide capitals; and on it the pins of the places, the bubbles close pins gather into, the player with its `gz-map-ping` ring, the flag of a waypoint and the red line to it. Press a pin with the pointer, a touch or a controller ray. Drag the sheet to pan the map and wheel over it to zoom, as the 2D map does; the search, a chip per kind, the zoom controls and the place sheet are on the board. The Index, the reticle and the stepping of the 2D map are not carried.
 
 Docs: https://www.goozz.io/docs/components/spatial-game-map/
 
@@ -50606,12 +50670,12 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@goozz-ui/ui
 |---|---|---|---|
 | mapWidth / mapHeight | `number` | `required` | Map size in the game's own units (x 0..mapWidth, y 0..mapHeight), as MapData carries them. The face holds the whole map at whatever design px its width shares out: one map unit is the zoom the 2D world's --z stands for. |
 | background | `string` | – | The art of .gz-map__bg, as an image URL, fitted to the board the way the 2D <img> is (object-fit: cover). The 2D component's React-node art is a DOM node, which no WebGL face can draw. |
-| regions | `MapRegion[]` | – | The regions of the map, the 2D component's own type: points in map units, a colour of their own (--rc) or the primary, and discovered: false for one still under clouds, named with lockedName in the pill of clouds. A pin standing in a fogged one shows nothing. |
-| paths | `MapPath[]` | – | The routes across the board (MapPath of the 2D component): points, a colour of their own (--pc) or the reward, 4px wide or their own width, and dashed for one the rule marches (gz-map-march). |
-| markers | `MapMarker[]` | – | The pins of the places (MapMarker of the 2D component). One hidden, or standing under clouds, shows nothing. Press one and it scales 1.35, lifts 6px and wears its 3px ring of --gz-reward; press it again and onSelect hears null, as the 2D component does. |
-| kinds | `Record<string, MapKind>` | – | The kinds of the pins: the colour (--kc) and the icon of each. A bubble of pins that are not all of one kind takes --gz-surface-top instead of --kc, as the 2D component does. |
+| regions | `MapRegion[]` | – | The regions of the map, the 2D component's own type: points in map units, a colour of their own (--rc) or the primary, and discovered: false for one left blank, named with lockedName. A pin standing in a blank one shows nothing. |
+| paths | `MapPath[]` | – | The routes across the board (MapPath of the 2D component): points, a colour of their own (--pc) or the red of the sheet, 4px wide or their own width, and dashed for one the rule marches (gz-map-march). |
+| markers | `MapMarker[]` | – | The pins of the places (MapMarker of the 2D component). One hidden, or standing in a blank region, shows nothing. Press one and it scales 1.35 in a 3px red ring; press it again and onSelect hears null, as the 2D component does. |
+| kinds | `Record<string, MapKind>` | – | The kinds of the pins: the colour (--kc) and the icon of each. |
 | player | `MapPlayer \| null` | – | The player, as MapData carries it: the arrow of the 2D component, or the icon it brings in its disc of --gz-reward, turned to its heading about the place it stands at, with the ring of gz-map-ping swelling out around it. |
-| waypoint | `MapPoint \| null` | – | The flag the player placed, anchored a quarter in from its left and almost all the way down, as the 2D component anchors it. |
+| waypoint | `MapPoint \| null` | – | The flag the player placed, with a red line to it from the player, anchored a quarter in from its left and almost all the way down, as the 2D component anchors it. |
 | selectedId / defaultSelectedId / onSelect | `string \| null / fn` | `uncontrolled` | The chosen pin. Pressing the chosen pin deselects it and calls onSelect(null), as the 2D component does. |
 | onClusterActivate | `(members) => void` | – | Called when a bubble is pressed, after the board has zoomed into the places it gathers (as the 2D component does). |
 | view / defaultView / onViewChange | `{ x, y, zoom } / Partial / fn` | `uncontrolled, the whole map` | The view: the centre in map units and the zoom (design px of the board per map unit). Controlled by `view`; `onViewChange` hears each change (zoom, find me, follow, a chosen place or a search result). |
@@ -50623,58 +50687,51 @@ import { SpatialProvider, SpatialA11yMirror, SpatialGameMap } from "@goozz-ui/ui
 | legend / hiddenKinds / defaultHiddenKinds / onHiddenKindsChange | `boolean / string[] / fn` | `legend on when kinds are given` | A chip per kind, as a group of pressed toggles: a pressed kind shows on the board, a kind pressed off leaves its pins off it, and hiding the chosen place's kind un-chooses it. |
 | markerActions | `(marker) => ReactNode` | – | Buttons in the place sheet, under its heading: each is given its own slot in a row (a SpatialButton takes a box), so pass the buttons as the children of the function's return. Travel is the 2D example. |
 | cluster | `number` | `34` | Pins nearer than this many screen px gather into one bubble (the chosen pin never joins). 0 turns gathering off. |
-| lockedName | `string` | `"???"` | What an undiscovered region is called while it is under clouds. |
+| lockedName | `string` | `"???"` | What an undiscovered region is called until it is discovered. |
 | label | `string` | `"Map"` | The board's name, as the 2D component's label prop is. |
-| material | `"plastic" \| "glass"` | `inherits data-material` | Tactile plastic, or Liquid Glass: the board is a glass slab, and the locked pill takes the 80% clouds and the sheen glass.css gives it. |
+| material | `"plastic" \| "glass"` | `inherits data-material` | The block the sheet stands on: tactile plastic, or a slab of Liquid Glass. The sheet keeps its colours in both. |
 | width | `number` | `1.44` | Physical width in metres; the height follows the map's own aspect. The default is the 384px the kit's own demos give a piece. |
 | position / rotation / scale | `[number, number, number] / number` | `[0, 0, 0] / 1` | 3D transform in scene units (meters). |
 | ref | `React.Ref<THREE.Group>` | – | The component's root group. A SpatialLayer anchors to it. |
 
-The board is the rule composed once: the water of `--gz-map-water` inside the 3px outline and the `--gz-radius-lg` corner of `.gz-map`, standing 5px off its outline band (the solid drop of the rule's box-shadow). The regions are the rule's own mixes of `--rc` (10% inside, 55% round), the outline dashed 8 and 8 at a screen-width 2px (`vector-effect: non-scaling-stroke`), the routes `--pc` at `--pw` with the 1.5px shadow their filter throws, the fog the tile of clouds the 2D component draws as its `<pattern>`, clipped tile by tile, under a 6px stroke of the clouds.
+The board is the rule composed once: the paper of `--gz-map-paper` inside the 3px ink outline and the `--gz-radius-lg` corner of `.gz-map`, standing 5px off its outline band (the solid drop of the rule's box-shadow). The regions are 7% of `--rc` inside a 2px ink outline dotted 2 and 7, at the screen width `vector-effect: non-scaling-stroke` keeps; the routes are `--pc` at `--pw`; an undiscovered region is filled with `--gz-map-fog`, its edge blurred 5 map units as `.gz-map__fog` blurs it. The worn edge the 2D sheet has is not carried.
 
-A pin is a SpatialPaint of its own: the teardrop of `--kc` turned -45° (three 14px corners and the 4px tip of the rule), the catchlight of its radial at 35% 30% read whole by `cssGradient`, the 2.5px outline and the -1.5px 2.5px shadow of the rule, the 12px disc of --gz-danger at right -5px top -5px, and the chosen and focus rings of the rule painted in. Hovered it lifts 3px, chosen it scales 1.35 and lifts 6px, on the rule's `--gz-motion-base` ease-bounce (a `useSpatialTween` each).
+A pin is a SpatialPaint of its own: a round stamp of `--kc` mixed into the light paper, in a 2.5px ink border and a 1.5px halo, with the 12px red disc of `alert` at its top right and the chosen and focus rings of the rule painted in. Hovered it scales 1.15, chosen 1.35, on the rule's `--gz-motion-base` ease-bounce (a `useSpatialTween`).
 
-The pins gather into bubbles and their labels take the side of the pin that touches nothing, the layout `useLayout` makes, read pure in `mapMarkerLayout`; the region names come after the pins' room, as they do in the 2D component. A bubble is the pill of `--kc` with its 4px halo and the count in it; a label is 13.5px with its 3.5px halo (15px at the top when chosen), and a hidden one rises on hover in the pill of `--gz-surface-top` the rule gives it.
+The pins gather into bubbles and their labels take the side of the pin that touches nothing, the layout `useLayout` makes, read pure in `mapMarkerLayout`; the region names come after the pins' room, as they do in the 2D component. A bubble is a pill of ink with the count in it; a label is 13.5px with its 3.5px halo (15px when chosen), and a hidden one rises on hover set on ink.
 
 The player and the waypoint are the Goozz Icons the 2D component draws (`navigation-vertical` and `flag`, an outline line over a strong tint), painted from the icons' own line and tint data (MAP_SHAPES in `map-path.ts`, generated into the glyph table), with their drop-shadows of no blur painted as the offset copies they are. The player turns about the place it stands at, as `rotate(var(--heading))` does about its 0 0 origin; its ring is a `SpatialLoop` of `gz-map-ping 2s ease-out infinite`.
 
 On the mirror a pin is the 2D component's own button with `aria-pressed` (kind "toggle"), named as the 2D aria-label is; a bubble is its button; and the player and the flag are `role="img"` pictures — a new kind of mirror item ("image"), added as the playbook says and held by the map's test.
 
-Every word is read from the rule through the theme, once, in `game-map-state.ts` (MAP_LOOK, MAP_BOARD, MAP_MARK, MARK_ANIMATION), and the shapes are painted by `game-map-paint.ts` on the face canvas and on each mark's own. `map-path.ts` keeps the path data of the board: the fog tile, the centroid a name hangs from, the box a polygon covers, the region that contains a point, and the arrow and the flag.
+Every word is read from the rule through the theme, once, in `game-map-state.ts` (MAP_LOOK, MAP_BOARD, MAP_MARK, MARK_ANIMATION), and the shapes are painted by `game-map-paint.ts` on the face canvas and on each mark's own. `map-path.ts` keeps the path data of the board: the centroid a name hangs from, the region that contains a point, and the arrow and the flag.
 
 The march of a dashed route (`gz-map-march 1.2s linear infinite`) is a stroke's dash offset, which no pose of the kit carries: the dashes draw where the rule starts them and are named `unsupported` by the kit's own reader, not dropped in silence.
 
-Under Liquid Glass the board is a glass slab and the locked pill takes the 80% clouds and the sheen of glass.css; the faint 30%-outline border the rule keeps on a glass board is not carried (the slab wears its own rim), and neither is the soft cast of the rule's box-shadow, which the block's own depth stands in for.
+Under Liquid Glass the board is a glass slab under the same sheet; the soft cast of the rule's box-shadow is the block's own depth.
 
-The view is a window onto the map: the zoom is the design px of the board per map unit, and the default is the whole map at the fill zoom, so a map not told a view looks as before. A drag on the water pans it and the wheel zooms about the pointer (`mapPanView`, `mapWheelFactor`, `mapZoomAt`); the marks, labels and names are clipped to the water, and a label that would stand under the search, the chips or the zoom buttons is not drawn. Pins, bubbles, the names and the player are placed by the view (the map's origin is carried by a group, and the marks off the board are not drawn); the zoom changes what the marks are placed at, while the marks keep the screen sizes their rule writes (a pin stays 30 × 38). The view arithmetic (fill zoom, clamp, zoom about a point, find me) is the 2D component's, copied into `game-map-state.ts` and held to it by `tests/spatial-game-map-view.test.mjs`.
+The view is a window onto the map: the zoom is the design px of the board per map unit, and the default is the whole map at the fill zoom, so a map not told a view looks as before. A drag on the sheet pans it and the wheel zooms about the pointer (`mapPanView`, `mapWheelFactor`, `mapZoomAt`); the marks, labels and names are clipped to the sheet, and a label that would stand under the search, the chips or the zoom buttons is not drawn. Pins, bubbles, the names and the player are placed by the view (the map's origin is carried by a group, and the marks off the board are not drawn); the zoom changes what the marks are placed at, while the marks keep the screen sizes their rule writes (a pin stays 30 × 30). The view arithmetic (fill zoom, clamp, zoom about a point, find me) is the 2D component's, copied into `game-map-state.ts` and held to it by `tests/spatial-game-map-view.test.mjs`.
 
-The sheet is a `SpatialLayer` of the kind the rule matches: the 2D map opens its place panel as a sheet (`gz-map-sheet-in` on the narrow layout), so it is the layer's — its face and its rim are the sheet kind's (`LAYER_LOOK.sheet`: a frame of `--gz-border-frame` and the shade of `.gz-sheet`, where the 2D panel wears a 2.5px outline on `--gz-surface-top` with a `0 4px 0` drop), its room is the sheet kind's padding (24px above, 20px at the sides, where the panel pads 16px), and its slide in from the foot of the board is the layer's own (`--gz-motion-slow` on ease-bounce, out on `--gz-motion-base` ease-in — the 280ms of `gz-map-sheet-in` and the 260ms of `gz-map-panel-in` are the 2D ones; the wide layout's side panel is the one of the two not carried, for a board has one shape). A press outside closes it, as a press on the 2D map clears the chosen pin, and it takes no veil, as the 2D panel does.
+The sheet is a `SpatialLayer` of the kind the rule matches: the 2D map opens its place panel as a sheet (`gz-map-sheet-in` on the narrow layout), so it is the layer's — its face and its rim are the sheet kind's (`LAYER_LOOK.sheet`: a frame of `--gz-border-frame` and the shade of `.gz-sheet`, where the 2D panel is `--gz-surface-top` in a 2.5px ink edge), its room is the sheet kind's padding (24px above, 20px at the sides, where the panel pads 16px), and its slide in from the foot of the board is the layer's own (`--gz-motion-slow` on ease-bounce, out on `--gz-motion-base` ease-in — the 280ms of `gz-map-sheet-in` and the 260ms of `gz-map-panel-in` are the 2D ones; the wide layout's side panel is the one of the two not carried, for a board has one shape). A press outside closes it, as a press on the 2D map clears the chosen pin, and it takes no veil, as the 2D panel does.
 
 The sheet's own lines are the rule's: the art of the place, given as an image URL, on its sunken strip over the 2.5px outline; the chip of `--kc` (46px, radius 14, `0 2.5px` shadow) with the place's icon turned upright in it; the title in the kit's 20px type (`SpatialText`, variant title); the small of its kind and region, its second line and its description painted at the rule's own 13.5px, 14px and 14.5px, wrapped to the sheet's room, the description under its 2px dashed edge. The close disc is the rule's — a 32px disc of `--gz-surface-top` on a 2px outline, over its `0 2px` shadow (`SpatialCast`), with the kit's own × glyph — a `role="button"` on the mirror named `Close` and the place, with the keyboard ring of the rule; the drag handle of the 2D sheet is not carried (nothing drags a sheet in the scene).
 
-Not carried yet: `renderDetails`, a gap by reason: the sheet's height is measured from the text it lays out, and a node the app gives is a DOM node that no WebGL face can draw (the reason `background` takes an image URL), so a custom body has no height to be given; the pinch; the scale bar; a struck-through chip for a hidden kind (the chip shows its pressed state only); and the wide layout's side panel (the sheet is always the narrow one, so it opens over the bottom half of the board: a pin pressed under it is brought above it, but a route that lies under the sheet stays hidden until it closes).
+Not carried yet: `renderDetails`, a gap by reason: the sheet's height is measured from the text it lays out, and a node the app gives is a DOM node that no WebGL face can draw (the reason `background` takes an image URL), so a custom body has no height to be given; the pinch; the scale bar; the Index, the reticle and the stepping between places of a kind; and the wide layout's side panel (the sheet is always the narrow one, so it opens over the bottom half of the board: a pin pressed under it is brought above it, but a route that lies under the sheet stays hidden until it closes).
 
 ### Example
 
 ```tsx
 import * as React from "react";
 import { useArt } from "@/docs/art/plate";
-import type { MapMarker, MapPoint } from "@/components/ui/game-map";
+import type { MapMarker } from "@/components/ui/game-map";
 import { Button } from "@/components/ui/button";
-import { SpatialButton, SpatialGameMap, iconMarkup } from "@/spatial";
-import { villageMapImage } from "@/docs/art/map";
-import { useMaterial } from "@/docs/site/palette";
+import { SpatialButton, SpatialGameMap } from "@/spatial";
 import type { MapView } from "@/spatial/game-map-state";
 import { GoozzConsole, DemoField, SpatialDemoFrame } from "@/docs/spatial/demo-stage";
-import { KINDS, MAP_H, MAP_W, MARKERS, PLAYER_ICON, REGIONS, ROUTE } from "./map-data";
+import { KINDS, MAP_ART, MAP_H, MAP_W, MARKERS, REGIONS, ROUTE } from "./map-data";
 
 /** Where the player stands, as the 2D demo holds it. */
 const PLAYER = { x: 520, y: 300, heading: 120, label: "Mai (you)" };
-
-/** The ferry across the river: the one solid route of the board, the kind its dashed ones are dashed against. */
-const FERRY = { id: "ferry", label: "River ferry", points: [[300, 560], [420, 600]] as MapPoint[] };
-
-
 
 /** The places of the 2D demo, each where the 2D demo has it: "Your house" with its picture as an image URL, the only form a
  *  WebGL face draws (the 2D demo gives the same painted picture as a React node, <Scene />). */
@@ -50696,19 +50753,10 @@ export default function SpatialGameMapDemo() {
   const hiddenNote = hiddenKinds.length ? ` · hidden ${hiddenKinds.join(", ")}` : "";
   const viewNote = view ? ` · zoom ${view.zoom.toFixed(2)} · centre ${Math.round(view.x)}, ${Math.round(view.y)}` : "";
   const art = useArt();
-  // The village map and home picture of the 2D demo, as the image URLs a WebGL face draws: the map's terrain and painted
-  // objects are put together on a canvas once, again when the material changes.
-  const material = useMaterial();
-  const [mapArt, setMapArt] = React.useState<string>();
-  React.useEffect(() => {
-    let live = true;
-    villageMapImage(material, iconMarkup).then((url) => live && setMapArt(url), (error: unknown) => console.error("The village map could not be drawn", error));
-    return () => { live = false; };
-  }, [material]);
   const homePicture = art("village-scene");
   const places = React.useMemo(() => placesWith(homePicture), [homePicture]);
-  const underClouds = regions.filter((region) => region.discovered === false).length;
-  const cloudsAtFirst = REGIONS.filter((region) => region.discovered === false).length;
+  const unsurveyed = regions.filter((region) => region.discovered === false).length;
+  const blankAtFirst = REGIONS.filter((region) => region.discovered === false).length;
   const chosen = places.find((marker: MapMarker) => marker.id === selected);
 
   return (
@@ -50719,14 +50767,14 @@ export default function SpatialGameMapDemo() {
           <Button
             size="sm"
             variant="secondary"
-            disabled={!underClouds}
+            disabled={!unsurveyed}
             onClick={() => setRegions((rs) => rs.map((region) => (region.discovered === false ? { ...region, discovered: true } : region)))}
           >
-            {underClouds ? `Explore (${underClouds} under clouds)` : "Everything explored"}
+            {unsurveyed ? `Explore (${unsurveyed} to survey)` : "Everything explored"}
           </Button>
-          {underClouds < cloudsAtFirst && (
+          {unsurveyed < blankAtFirst && (
             <Button size="sm" variant="outline" onClick={() => setRegions(REGIONS)}>
-              Clouds again
+              Blank again
             </Button>
           )}
           {selected && (
@@ -50739,7 +50787,7 @@ export default function SpatialGameMapDemo() {
       status={
         chosen
           ? `${chosen.label}${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
-          : `${regions.length - underClouds} of ${regions.length} regions named${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
+          : `${regions.length - unsurveyed} of ${regions.length} regions named${waypoint ? " · waypoint set" : ""}${clusterNote ? ` · ${clusterNote}` : ""}${hiddenNote}${travelNote}${viewNote}`
       }
       camera={{ position: [0.15, 0.85, 1.85], fov: 38 }}
       target={[0, 0.45, 0]}
@@ -50752,12 +50800,12 @@ export default function SpatialGameMapDemo() {
         label="Village map"
         mapWidth={MAP_W}
         mapHeight={MAP_H}
-        background={mapArt}
+        background={MAP_ART}
         regions={regions}
-        paths={[...ROUTE, FERRY]}
+        paths={ROUTE}
         markers={places}
         kinds={KINDS}
-        player={{ x: PLAYER.x, y: PLAYER.y, heading: PLAYER.heading, label: PLAYER.label, icon: PLAYER_ICON }}
+        player={{ x: PLAYER.x, y: PLAYER.y, heading: PLAYER.heading, label: PLAYER.label }}
         waypoint={waypoint ? [560, 360] : null}
         selectedId={selected}
         search
@@ -50782,23 +50830,23 @@ export default function SpatialGameMapDemo() {
 
 ```tsx
 // The kit's map board with real depth (.gz-map in components.css, drawn in 2D by src/components/ui/game-map.tsx):
-// the board itself and what stands on it — the water face, the background art, the regions and their dashed
-// outlines, the routes, the clouds of the undiscovered and the names over all of it, and the pins of the places
+// the board itself and what stands on it — the paper, the background art, the regions and their dotted
+// outlines, the routes, the blanks of the undiscovered and the names over all of it, and the pins of the places
 // with their labels, the bubbles the close pins gather into, the alert dots, the player with its gz-map-ping
-// ring and the flag of a waypoint. The block is the rule's: a 3px outline in --gz-radius-lg, the water inside
+// ring and the flag of a waypoint. The block is the rule's: a 3px outline in --gz-radius-lg, the paper inside
 // it, standing 5px off its outline band. Every number and colour is read once from the rule in
 // game-map-state.ts; the board's shapes are painted by game-map-paint.ts on the face, and each mark is a piece
 // of its own (SpatialPaint) with its icon the foundation rasterises (SpatialIcon), its keyboard and screen
 // reader told for by useSpatialToggle — a pin is the 2D component's own button with aria-pressed, a bubble its
 // button, the player and the flag role="img" pictures on the mirror. A chosen place opens the sheet a narrow map
-// opens (PlaceSheet); the search, the filter chips, the zoom controls and a view that pans (a drag on the water)
+// opens (PlaceSheet); the search, the filter chips, the zoom controls and a view that pans (a drag on the paper)
 // and zooms (the wheel) are on the board; the side panel of a wide map is not carried.
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { LocateFixed, Minus, Plus } from "@goozz-ui/icons";
 import type { MapKind, MapMarker, MapPath, MapPlayer, MapPoint, MapRegion } from "@/components/ui/game-map";
-import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK, mapClusterHalo, mapLabelColour, mapLook, mapMarkColour, mapMarkerColour, mapMarkerIcon, mapMarkerLayout, mapPanelDivider, mapPathLook, mapRegionLook, mapLabelLineHeight, mapRegionNames, mapSheetHeight, visibleMarkers, type MapLook, type MapMarkerCluster, type MapMarkerLike, MAP_ZOOM_STEP, mapClampView, mapFillZoom, mapFindMe, mapFocusZoom, mapOrigin, mapPanView, mapRevealView, mapWheelFactor, mapZoomAt, mapZoomRange } from "../game-map-state";
+import { MAP_BOARD, MAP_LAYERS, MAP_MARK, MAP_PANEL, MARK_ANIMATION, PANEL_LOOK, mapLook, mapMarkColour, mapMarkerColour, mapMarkerIcon, mapMarkerLayout, mapPanelDivider, mapPathLook, mapPinFill, mapRegionLook, mapLabelLineHeight, mapRegionNames, mapSheetHeight, visibleMarkers, type MapLook, type MapMarkerCluster, type MapMarkerLike, MAP_ZOOM_STEP, mapClampView, mapFillZoom, mapFindMe, mapFocusZoom, mapOrigin, mapPanView, mapRevealView, mapWheelFactor, mapZoomAt, mapZoomRange } from "../game-map-state";
 import type { MapView } from "../game-map-state";
 import { mapClamp } from "../game-map-state";
 import { paintCloseDisc, paintCluster, paintFlag, paintLabel, paintPanelIcon, paintPin, paintPlayerArrow, paintPlayerDisc, paintRing, pinLabelBox, paintMapBoard } from "../game-map-paint";
@@ -50865,11 +50913,11 @@ export type SpatialGameMapProps<T = unknown> = {
   mapHeight: number;
   /** The art of .gz-map__bg, as an image URL. The 2D component's React-node art is a DOM node, which no WebGL face can draw. */
   background?: string;
-  /** The regions of the map, discovered or still under clouds (MapRegion of the 2D component). */
+  /** The regions of the map, discovered or left blank (MapRegion of the 2D component). */
   regions?: MapRegion[];
   /** The routes across it (MapPath of the 2D component). */
   paths?: MapPath[];
-  /** The pins of the places (MapMarker of the 2D component). One under clouds, or hidden, shows nothing. */
+  /** The pins of the places (MapMarker of the 2D component). One in a blank region, or hidden, shows nothing. */
   markers?: MapMarker<T>[];
   /** The kinds of the pins: their colour, their icon and their name (MapKind of the 2D component). */
   kinds?: Record<string, MapKind>;
@@ -50886,7 +50934,7 @@ export type SpatialGameMapProps<T = unknown> = {
   onClusterActivate?: (members: MapMarker<T>[]) => void;
   /** Pins nearer than this many screen px gather into one bubble. 0 turns gathering off. Default 34. */
   cluster?: number;
-  /** Name for regions still under clouds. Default "???". */
+  /** Name for undiscovered regions. Default "???". */
   lockedName?: string;
   /** Override surface material ("plastic" | "glass"). Inherits data-material / SpatialProvider by default. */
   material?: GoozzSpatialMaterial;
@@ -50918,7 +50966,7 @@ function localFrame(frame: SpatialSurfaceFrame, centre: { x: number; y: number }
   };
 }
 
-/** One pin of a place, as .gz-map__marker draws it: a teardrop of --kc on its outline, its icon turned upright, its alert dot of --gz-danger; hovered it lifts 3px, chosen it scales 1.35, lifts 6px and wears its ring of --gz-reward, on --gz-motion-base ease-bounce. To the mirror it is the 2D component's own button with aria-pressed. */
+/** One pin of a place, as .gz-map__marker draws it: a round stamp of --kc in ink, its icon, its red alert dot; hovered it scales 1.15, chosen 1.35 in a red ring, on --gz-motion-base ease-bounce. To the mirror it is the 2D component's own button with aria-pressed. */
 function MapPin({
   boardId,
   marker,
@@ -50947,7 +50995,7 @@ function MapPin({
   /** Whether a box of the mark's own (its x, y from the marks' origin, in design px) stands under the map's controls: a label that does is not drawn. */
   covers: (x: number, y: number, w: number, h: number) => boolean;
 }) {
-  const { tokens, px, colors, read } = useGoozzSpatialTheme();
+  const { tokens, px, read } = useGoozzSpatialTheme();
   const frame = useSpatialFrame();
   const order = React.useContext(SpatialOrderContext);
   const controlId = `${boardId}-pin-${marker.id}`;
@@ -50962,49 +51010,44 @@ function MapPin({
   // z-index: 5 chosen, 4 hovered, 1 otherwise (MAP_LAYERS), each a step above the board's face: the pin, its icon
   // and its label draw where the rule puts the whole marker.
   const drawOrder = order + 1 + (selected ? MAP_LAYERS.selected : state.phase === "hovered" ? MAP_LAYERS.hovered : MAP_LAYERS.marker);
-  // transition: scale, translate var(--gz-motion-base) var(--gz-motion-ease-bounce).
-  const lift = useSpatialTween(selected ? mark.selectLift : state.phase === "hovered" ? mark.hoverLift : 0, tokens.motion.base, tokens.motion.easeBounce);
-  const grow = useSpatialTween(selected ? mark.selectScale : 1, tokens.motion.base, tokens.motion.easeBounce);
+  // transition: scale var(--gz-motion-base) var(--gz-motion-ease-bounce).
+  const grow = useSpatialTween(selected ? mark.selectScale : state.phase === "hovered" || state.focused ? mark.hoverScale : 1, tokens.motion.base, tokens.motion.easeBounce);
   const pin = React.useRef<THREE.Group>(null);
   useFrame(() => {
     if (!pin.current) return;
-    pin.current.position.z = lift.current * px(1);
     pin.current.scale.set(grow.current, grow.current, 1);
   });
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) =>
       paintPin(ctx, {
-        box: { x: mark.canvasMargin * k, y: mark.canvasMargin * k, w: mark.width * k, h: mark.height * k },
-        colour,
-        catchlight: look.pinCatchlight,
-        outline: colors.outline,
+        box: { x: mark.canvasMargin * k, y: mark.canvasMargin * k, w: mark.side * k, h: mark.side * k },
+        colour: mapPinFill(read, colour),
         selected,
         focus: state.focused,
         alert: !!marker.alert,
-        ring: colors.text,
-        danger: colors.danger,
-        reward: colors.reward,
+        ink: look.ink,
+        halo: look.halo,
+        route: look.route,
         scale: k,
       }),
-    [mark.canvasMargin, mark.width, mark.height, colour, look.pinCatchlight, colors.outline, colors.text, colors.danger, colors.reward, selected, state.focused, marker.alert],
+    [mark.canvasMargin, mark.side, read, colour, look, selected, state.focused, marker.alert],
   );
   if (!frame) return null;
-  const box: SpatialBox = { x: marker.x * unit - mark.width / 2, y: marker.y * unit - mark.height, width: mark.width, height: mark.height };
-  const centre = { x: marker.x * unit, y: marker.y * unit - mark.height + mark.inset + mark.pin / 2 };
+  const box: SpatialBox = { x: marker.x * unit - mark.side / 2, y: marker.y * unit - mark.side / 2, width: mark.side, height: mark.side };
   return (
     <group name={controlId}>
       {/* The volume the pointer and the controller ray take, where the 2D button is. */}
-      <SpatialSurface size={[mark.width * px(1), mark.height * px(1)]} position={frame.place(box)} finish="none" relief="flat" animate={false} handlers={pointerHandlers} hitPadding={0} />
-      <group ref={pin} position={frame.place({ x: centre.x, y: centre.y, width: 0, height: 0 })}>
-        <SpatialPaint size={{ width: mark.width + 2 * mark.canvasMargin, height: mark.height + 2 * mark.canvasMargin }} paint={paint} z={SPATIAL_PLANE_GAP} renderOrder={drawOrder} />
-        {icon != null && typeof icon !== "string" && <PinIcon frame={frame} icon={icon} size={mark.pin - 2 * mark.iconInset} drawOrder={drawOrder} />}
+      <SpatialSurface size={[mark.side * px(1), mark.side * px(1)]} position={frame.place(box)} finish="none" relief="flat" animate={false} handlers={pointerHandlers} hitPadding={0} />
+      <group ref={pin} position={frame.place({ x: marker.x * unit, y: marker.y * unit, width: 0, height: 0 })}>
+        <SpatialPaint size={{ width: mark.side + 2 * mark.canvasMargin, height: mark.side + 2 * mark.canvasMargin }} paint={paint} z={SPATIAL_PLANE_GAP} renderOrder={drawOrder} />
+        {icon != null && typeof icon !== "string" && <PinIcon frame={frame} icon={icon} size={mark.side - 2 * (mark.border + mark.iconInset)} drawOrder={drawOrder} />}
       </group>
-      <MapLabel marker={marker} side={side} hovered={state.phase === "hovered"} selected={selected} unit={unit} colour={mapMarkColour(read, colour)} look={look} read={read} drawOrder={drawOrder + LABEL_ORDER} covers={covers} />
+      <MapLabel marker={marker} side={side} hovered={state.phase === "hovered"} selected={selected} unit={unit} look={look} drawOrder={drawOrder + LABEL_ORDER} covers={covers} />
     </group>
   );
 }
 
-/** A pin's icon, turned upright inside the pin that turned it 45°, at the pin's centre. */
+/** A pin's icon, at the pin's centre. */
 function PinIcon({ frame, icon, size, drawOrder }: { frame: SpatialSurfaceFrame; icon: React.ReactNode; size: number; drawOrder: number }) {
   // The pin group already stands at the pin's centre, so the icon's frame is design px about that origin —
   // as the player's icon takes the turned player group's own frame. Offsetting about frame.place(centre) as
@@ -51012,23 +51055,19 @@ function PinIcon({ frame, icon, size, drawOrder }: { frame: SpatialSurfaceFrame;
   const about = localFrame(frame, { x: 0, y: 0 });
   return (
     <SpatialSurfaceFrameContext.Provider value={about}>
-      {/* Upright: the rule's 45deg on .gz-map__pin-icon only cancels its pin's own -45deg, and the pin's turn is
-          already inside the paint of the pin here. */}
       <SpatialIcon icon={icon} size={size} at={{ x: 0, y: 0 }} lift={2} renderOrder={drawOrder} />
     </SpatialSurfaceFrameContext.Provider>
   );
 }
 
-/** A label beside its pin, as .gz-map__label draws it: the halo under the letters, or the pill a hidden one rises in on hover; chosen, it is 15px at the top of the pin. */
+/** A label beside its pin, as .gz-map__label draws it: the halo under the letters, or the ink a hidden one is set on when it rises on hover; chosen, it is 15px, further out. */
 function MapLabel({
   marker,
   side,
   hovered,
   selected,
   unit,
-  colour,
   look,
-  read,
   drawOrder,
   covers,
 }: {
@@ -51037,9 +51076,7 @@ function MapLabel({
   hovered: boolean;
   selected: boolean;
   unit: number;
-  colour: string;
   look: MapLook;
-  read: (name: string) => string | undefined;
   /** Where the label draws: the step of its pin (MAP_LAYERS), so a chosen pin's label is over every other pin, as the marker is — and over its own. */
   drawOrder: number;
   /** Whether a box stands under the map's controls (search, chips, zoom buttons): such a label is not drawn. */
@@ -51058,33 +51095,31 @@ function MapLabel({
         pill,
         pill ? null : look.labelStroke,
         label.hoverPadX,
-        label.hoverBorder,
       ),
-    [marker.label, size, tokens.font, label.hoverPadX, label.hoverBorder, pill, look.labelStroke],
+    [marker.label, size, tokens.font, label.hoverPadX, pill, look.labelStroke],
   );
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) =>
       paintLabel(ctx, {
         box: info.block,
-        colour: mapLabelColour(read, colour),
+        colour: pill ? look.halo : look.ink,
         stroke: pill ? null : look.labelStroke,
         size,
         weight: tokens.font.weightRegular,
         lineHeight: mapLabelLineHeight(size),
         family: tokens.font.family,
         pill: pill
-          ? { background: look.hoverPillBackground, border: look.hoverPillBorder, shadow: look.hoverPillShadow, padX: label.hoverPadX, borderWidth: label.hoverBorder }
+          ? { background: look.ink, padX: label.hoverPadX }
           : null,
         scale: k,
       }),
-    [info.block, read, colour, pill, look, size, tokens.font, label.hoverPadX, label.hoverBorder],
+    [info.block, pill, look, size, tokens.font, label.hoverPadX],
   );
   if (!frame) return null;
   const mark = MAP_MARK.marker;
-  const box: SpatialBox = { x: marker.x * unit - mark.width / 2, y: marker.y * unit - mark.height, width: mark.width, height: mark.height };
-  const over = label.overlap;
-  const x = side === "left" ? box.x + over - info.width : box.x + mark.width - over;
-  const at = { x, y: box.y + (selected ? label.selectedTop : label.top) };
+  const gap = mark.side / 2 + (selected ? label.selectedGap : 0);
+  const x = marker.x * unit + (side === "left" ? -gap - info.width : gap);
+  const at = { x, y: marker.y * unit - info.height / 2 };
   if (!(side !== null || hovered) || covers(at.x, at.y, info.width, info.height)) return null;
   return (
     <group position={frame.place({ x: at.x, y: at.y, width: info.width, height: info.height })}>
@@ -51093,14 +51128,13 @@ function MapLabel({
   );
 }
 
-/** One bubble the close pins gathered into, as .gz-map__cluster draws it: a pill of --kc on its outline and its 4px halo, the count set in it. To the mirror it is the 2D component's own button. */
+/** One bubble the close pins gathered into, as .gz-map__cluster draws it: a pill of ink in a light border, the count set in it. To the mirror it is the 2D component's own button. */
 function MapCluster({
   boardId,
   cluster,
   label,
   unit,
-  colour,
-  read,
+  look,
   onActivate,
 }: {
   boardId: string;
@@ -51108,11 +51142,10 @@ function MapCluster({
   /** The bubble's name for the mirror: its places, and that a press zooms in. */
   label: string;
   unit: number;
-  colour: string;
-  read: (name: string) => string | undefined;
+  look: MapLook;
   onActivate: (members: MapMarkerLike[]) => void;
 }) {
-  const { tokens, px, colors } = useGoozzSpatialTheme();
+  const { tokens, px } = useGoozzSpatialTheme();
   const controlId = `${boardId}-${cluster.id}`;
 
   const { pointerHandlers } = useSpatialControl({
@@ -51127,24 +51160,22 @@ function MapCluster({
     [cluster.members.length, mark.text, tokens.font],
   );
   const width = Math.max(mark.side, count.width + 2 * mark.padX);
-  const margin = mark.halo + 4;
+  const margin = mark.ring + 4;
   const paint = React.useCallback(
     (ctx: CanvasRenderingContext2D, k: number) =>
       paintCluster(ctx, {
         box: { x: margin * k, y: margin * k, w: width * k, h: mark.side * k },
-        colour,
-        halo: mapClusterHalo(read, colour),
-        outline: colors.outline,
-        danger: colors.danger,
+        ink: look.ink,
+        halo: look.halo,
+        route: look.route,
         alert: cluster.members.some((member) => member.alert),
         scale: k,
         count: String(cluster.members.length),
-        countColour: colors.text,
         countSize: mark.text,
         countWeight: tokens.font.weightRegular,
         countFamily: tokens.font.family,
       }),
-    [margin, width, mark.side, mark.text, colour, read, colors.outline, colors.danger, colors.text, cluster.members, tokens.font],
+    [margin, width, mark.side, mark.text, look, cluster.members, tokens.font],
   );
   const frame = useSpatialFrame();
   if (!frame) return null;
@@ -51292,20 +51323,19 @@ function MapWaypointMark({ boardId, point, unit, look }: { boardId: string; poin
 }
 
 /**
- * 3D game map, the .gz-map of the kit as a block you orbit: the water in a 3px outline, the regions in
- * their dashed colour, the routes in theirs, the clouds over what is not discovered yet and the names over all
- * of it, each with its halo of --gz-map-halo, an undiscovered one in the locked pill of clouds; and on it the
- * pins of the places with their labels, the bubbles the close pins gather into, the player with its ping ring
- * and the flag of a waypoint. In Liquid Glass the board is a glass slab and the locked pill takes the 80%
- * clouds and the sheen glass.css gives it.
+ * 3D game map, the .gz-map of the kit as a block you orbit: a survey sheet in a 3px ink outline, the regions in
+ * their dotted ink, the routes in theirs, what is not discovered left blank and the names in capitals over all
+ * of it; and on it the pins of the places with their labels, the bubbles the close pins gather into, the player
+ * with its ping ring, the flag of a waypoint and the red line to it. The sheet keeps its colours in every
+ * palette and material.
  */
 /**
- * The HUD's measures, in design px. The 2D controls stand thin on the map (.gz-map__chip, .gz-map__zoom, .gz-map__fab: a
- * 2 to 2.5px outline over a 2.5 to 3px shadow), so these do: a block as deep as a button's hides the places under it.
+ * The HUD's measures, in design px. They stand thin on the map, a 2px outline
+ * over a 3px shadow: a block as deep as a button's hides the places under it. (2D has an Index and a bar instead.)
  */
 const HUD = { edge: 10, gap: 5, field: 28, chip: 26, chipPad: 7, key: 30, border: 2, depth: 3 } as const;
 
-/** What the text of a chip or a result is set in: 13px, .gz-map[data-layout="narrow"] .gz-map__chip. */
+/** What the text of a chip or a result is set in. */
 const HUD_TEXT = { size: 13, weight: 400, lineHeight: 1.2 } as const;
 
 type HudKeyProps = {
@@ -51469,12 +51499,11 @@ function SpatialGameMap<T = unknown>({
   // The layer the HUD (search, chips, zoom buttons) draws over the marks: above every mark's step (MAP_LAYERS) of this face.
   const faceOrder = React.useContext(SpatialOrderContext);
   const hudOrder = faceOrder + 12;
-  const { colors, tokens, px, read } = useGoozzSpatialTheme(material);
+  const { tokens, px, read } = useGoozzSpatialTheme(material);
   // A web font only loads once something asks for it; the first paint may be in the fallback face and is redone.
   const fontsReady = useSpatialFontsReady(tokens.font.family, [tokens.font.weightRegular]);
   const image = useSpatialImage(background ?? "");
 
-  const glass = colors.isGlass;
   const look = React.useMemo(() => mapLook(read), [read]);
 
   // The face is the map inside its border, at whatever design px its width shares out: one map unit is `unit`
@@ -51522,7 +51551,7 @@ function SpatialGameMap<T = unknown>({
   };
   // The marks in the window: a mark off the board is not drawn, as it would stand over the frame.
   const inWindow = (x: number, y: number) => {
-    const m = MAP_MARK.marker.height;
+    const m = MAP_MARK.marker.side;
     const px = origin.x + x * unit;
     const py = origin.y + y * unit;
     return px > -m && px < box.w + m && py > -m && py < box.h + m;
@@ -51556,7 +51585,7 @@ function SpatialGameMap<T = unknown>({
   const measure = React.useCallback((text: string) => measureCanvasText(`${MAP_BOARD.nameSize}px ${tokens.font.family}`, text), [tokens.font.family]);
   const measureLabel = React.useCallback((text: string) => measureCanvasText(`${MAP_MARK.label.size}px ${tokens.font.family}`, text), [tokens.font.family]);
 
-  // The pins that show: not hidden, and not under the clouds of an undiscovered region.
+  // The pins that show: not hidden, and not in an undiscovered region.
   // The chips: a kind hidden from the board leaves its pins off it (and, when it held the chosen place, un-chooses it).
   const [hiddenInner, setHiddenInner] = React.useState<string[]>(defaultHiddenKinds);
   const hidden = hiddenProp ?? hiddenInner;
@@ -51612,10 +51641,10 @@ function SpatialGameMap<T = unknown>({
     [regions, unit, measure, lockedName, layout.taken, fontsReady],
   );
 
-  // A drag on the water pans the map, and the wheel zooms about the pointer, as the 2D map does. The camera does not
+  // A drag on the paper pans the map, and the wheel zooms about the pointer, as the 2D map does. The camera does not
   // orbit under either: the pointer is held (holdNavigation) from the press on, as the skill tree's stage holds it.
   const drag = React.useRef<{ id: number; start: { x: number; y: number }; view0: MapView; active: boolean } | null>(null);
-  /** A point of the world as the water's design px from its own top-left corner. */
+  /** A point of the world as the sheet's design px from its own top-left corner. */
   const toWater = (point: { x: number; y: number; z: number } | undefined) => {
     const g = faceRef.current;
     if (!point || !g) return null;
@@ -51682,7 +51711,7 @@ function SpatialGameMap<T = unknown>({
   if (chips.length) hudY += HUD.chip + HUD.gap;
   const found = results.map((marker, i) => ({ marker, box: { x: hudLeft, y: hudY + i * (HUD.chip + HUD.gap), width: field.width, height: HUD.chip } }));
 
-  // What the HUD covers, in the water's design px: a label that stands under one of its pieces is not drawn.
+  // What the HUD covers, in the sheet's design px: a label that stands under one of its pieces is not drawn.
   const hudRects = [
     ...(controls ? [{ x: hudRight, y: border, width: border + box.w - hudRight, height: HUD.edge + 3 * HUD.key + HUD.gap }] : []),
     ...(search ? [field] : []),
@@ -51699,18 +51728,15 @@ function SpatialGameMap<T = unknown>({
       paintMapBoard(ctx, k, {
         box: { x: border * k, y: border * k, w: (faceWidth - 2 * border) * k, h: (faceHeight - 2 * border) * k },
         radius: Math.max(0, (tokens.radius.lg - border) * k),
-        water: look.water,
+        paper: look.paper,
         background: image || null,
         unit: unit * k,
         origin: { x: (border + origin.x) * k, y: (border + origin.y) * k },
         mapSize: { w: mapWidth * unit * k, h: mapHeight * unit * k },
         regions: (regions ?? []).filter((region) => region.discovered !== false).map((region) => ({ points: region.points, radius: region.radius, ...mapRegionLook(read, region.color) })),
-        paths: (paths ?? []).map((path) => ({ points: path.points, colour: mapPathLook(read, path.color), width: path.width ?? MAP_BOARD.pathWidth, dashed: !!path.dashed })),
+        paths: (paths ?? []).map((path) => ({ points: path.points, colour: mapPathLook(read, path.color), width: path.width ?? MAP_BOARD.pathWidth, dashed: !!path.dashed })).concat(player && waypoint ? [{ points: [[player.x, player.y], waypoint], colour: look.route, width: MAP_BOARD.pathWidth, dashed: false }] : []),
         fog: (regions ?? []).filter((region) => region.discovered === false).map((region) => ({ points: region.points, radius: region.radius })),
         fogColour: look.fog,
-        pathShadow: look.pathShadow,
-        fogStroke: look.fogStroke,
-        fogShadow: look.fogShadow,
         names,
         name: {
           size: MAP_BOARD.nameSize,
@@ -51719,22 +51745,11 @@ function SpatialGameMap<T = unknown>({
           family: tokens.font.family,
           colour: look.name,
           stroke: look.nameStroke,
-          shadows: look.nameShadow,
           spacing: MAP_BOARD.nameSpacing,
         },
-        fogName: {
-          colour: look.fogNameText,
-          borderColour: glass ? look.glassFogNameBorder : look.fogNameBorder,
-          background: look.fogNameBackground,
-          glassBackground: look.glassFogNameBackground,
-          borderWidth: MAP_BOARD.fogNameBorder,
-          padX: MAP_BOARD.fogNamePadX,
-          padY: MAP_BOARD.fogNamePadY,
-        },
-        sheen: glass ? { alpha: tokens.glass.sheenAlpha, fade: tokens.glass.sheenFade } : null,
       });
     },
-    [border, faceWidth, faceHeight, tokens, glass, look, image, unit, origin.x, origin.y, mapWidth, mapHeight, regions, paths, read, names],
+    [border, faceWidth, faceHeight, tokens, look, image, unit, origin.x, origin.y, mapWidth, mapHeight, regions, paths, player, waypoint, read, names],
   );
 
   return (
@@ -51753,7 +51768,7 @@ function SpatialGameMap<T = unknown>({
         paint={paint}
         handlers={{ onPointerDown: onFaceDown, onPointerMove: onFaceMove, onPointerUp: onFaceUp, onPointerCancel: onFaceUp, onWheel: onFaceWheel }}
       >
-        {/* The marks are clipped to the water: a label or a pin the view has carried past its edge is not drawn over the frame. */}
+        {/* The marks are clipped to the sheet: a label or a pin the view has carried past its edge is not drawn over the frame. */}
         <SpatialWindow size={{ width: box.w, height: box.h }} radius={Math.max(0, tokens.radius.lg - border)}>
         <group position={[(origin.x + border) * px(1), -(origin.y + border) * px(1), 0]}>
         {layout.singles.filter((marker) => inWindow(marker.x, marker.y)).map((marker) => (
@@ -51779,13 +51794,7 @@ function SpatialGameMap<T = unknown>({
             cluster={gathered}
             label={`${gathered.members.length} places: ${gathered.members.map((member) => member.label).join(", ")}. Zoom in`}
             unit={unit}
-            colour={mapMarkColour(
-              read,
-              gathered.members.every((member) => member.kind === gathered.members[0].kind)
-                ? mapMarkerColour(gathered.members[0], kinds)
-                : "var(--gz-surface-top)",
-            )}
-            read={read}
+            look={look}
             onActivate={(members) => {
               zoomToCluster(members);
               onClusterActivate?.(members as MapMarker<T>[]);

@@ -376,7 +376,7 @@ A clock for a scene: the pieces below it draw at the time you give, one frame at
 
 **SpatialGameMap** 3D / XR
 
-The kit's map in depth: regions, routes, clouds, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.
+The kit's map in depth: regions, routes, pins and bubbles, the player, a waypoint, and the sheet a chosen place opens.
 
 `mapWidth`, `mapHeight`, `regions`, `paths`, `markers`, `kinds`, `player`, `waypoint`, `selectedId`
 

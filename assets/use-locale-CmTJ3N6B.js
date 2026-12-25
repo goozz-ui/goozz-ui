@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{cr as t}from"./index-DcLsN2t2.js";var n=e(t(),1),r=()=>()=>{};function i(e){let t=n.useSyncExternalStore(r,()=>!0,()=>!1);return e??(t?void 0:`en`)}export{i as t};
