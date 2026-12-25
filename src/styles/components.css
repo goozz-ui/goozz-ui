@@ -1716,6 +1716,8 @@
     --gz-map-route: #b3261e;
     --gz-map-fog: #d3c198;
   }
+  /* a picture, legible on its own: forced colours apply to the panels only */
+  .gz-map__viewport, .gz-map__bar, .gz-minimap__view, .gz-minimap__region, .gz-minimap__north, .gz-minimap__arrow { forced-color-adjust: none; }
   .gz-map {
     position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; width: 100%; min-height: 260px;
     border: 3px solid var(--gz-map-ink); border-radius: var(--gz-radius-lg);
