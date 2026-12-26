@@ -4,7 +4,7 @@
 
 ### Added
 
-- Paper is a new material: `data-material="paper"`. The outer container is one quiet sheet of paper with round torn edges and soft folds, and everything on it is flat ink: hairlines, washes and patches in place of outlines and walls. Colour is kept for content and the one main action. It is CSS only (`@goozz-ui/ui/paper.css`, already inside `goozz.css`) and works in all seven palettes. Every core component is drawn for it; the game boards have a first, flat version. In 3D, Paper is drawn as Plastic for now. Firefox shows plain round sheets, because it cannot cut the torn edge.
+- Paper is a new material: `data-material="paper"`. The outer container is one quiet sheet of paper with round torn edges and soft folds, and everything on it is flat ink: hairlines, washes and patches in place of outlines and walls. Colour is kept for content and the one main action. It is CSS only (`@goozz-ui/ui/paper.css`, already inside `goozz.css`) and works in all seven palettes. Every core component and every Game Kit board is drawn for it. In 3D, Paper is drawn as Plastic for now. Firefox shows plain round sheets, because it cannot cut the torn edge.
 
 ### Changed
 
