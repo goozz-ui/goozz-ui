@@ -5,7 +5,7 @@ Goozz UI is an open-source (MIT) UI kit of 197 tactile React components across 2
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.42.1 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.52 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.42.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.53 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 197 components (66 core UI and simulation, 40 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 13 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -280,6 +280,28 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.42.2
+
+December 26, 2026
+
+#### Fixed
+
+- Understory: when the frame rate dropped once, the picture stayed less sharp until the page was reloaded. The sharpness now comes back when the frames come easily again.
+- Understory: a young tree between the camera and the hiker opens up, so he is never hidden behind a branch.
+- Understory: the forest floor no longer smears on slopes, or shows a repeating pattern far away.
+
+#### Changed
+
+- Understory is an open world. There are no levels to unlock and no end screens: walk anywhere in the valley from the first step, in any order. Where a story begins, the hiker may take it or walk past, and when it is done the walk goes on.
+- Understory: nothing stops the hiker but wood and stone. He climbs any slope or cliff with his hands, swims where the water is deep, steps over the fallen trunk by himself, and finds his way round trees he runs into.
+- Understory: the edge of the map is gone. The forest grows on in every direction, for more than two kilometres, with the same ground, plants and light.
+- Understory: a view that takes the camera can be left by walking on.
+- Understory: the map shows where every story begins and takes you there. The pond stays full once the dam is mended, and animals are out in the part of the valley you walk through.
+- Understory: in the first part the sun climbs above the hill while you walk, so it reaches the forest floor and throws long shadows.
+- Understory: light under the trees comes from the gaps between them, and the eye adapts slowly between shade and open ground.
+- Understory: low plants cover the floor between the ferns, and the needles of young trees are darker.
+- Understory: the mirror of the lake is drawn only where the lake can be seen, so the forest has less to draw.
 
 ### 0.42.1
 
@@ -831,7 +853,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.42.1
+### Rendering on v0.42.2
 
 Ready
 
@@ -839,13 +861,13 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic23.4 ms
+plastic22.8 ms
 
-glass15.8 ms
+glass17.2 ms
 
-paper16.5 ms
+paper18.9 ms
 
-business18 ms
+business18.2 ms
 
 **60 FPS**: during button transform
 
@@ -855,66 +877,66 @@ business18 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 4.5 | 0.2 |
-| Button | plastic | 500 | 23.4 | 0.4 |
-| Button | plastic | 1000 | 38.2 | 0.8 |
-| Card | plastic | 100 | 2 | 0.1 |
-| Card | plastic | 500 | 9.7 | 0.3 |
-| Card | plastic | 1000 | 26.5 | 0.7 |
-| Input | plastic | 100 | 3.1 | 0.2 |
-| Input | plastic | 500 | 12.5 | 0.2 |
-| Input | plastic | 1000 | 29.9 | 0.5 |
-| Button | glass | 100 | 3.5 | 0.1 |
-| Button | glass | 500 | 15.8 | 0.3 |
-| Button | glass | 1000 | 32.8 | 0.7 |
-| Card | glass | 100 | 2.1 | 0.1 |
-| Card | glass | 500 | 9.3 | 0.2 |
-| Card | glass | 1000 | 22.3 | 0.8 |
-| Input | glass | 100 | 2.8 | 0.1 |
-| Input | glass | 500 | 12.4 | 0.3 |
-| Input | glass | 1000 | 26.2 | 0.6 |
-| Button | paper | 100 | 4 | 0.1 |
-| Button | paper | 500 | 16.5 | 0.3 |
-| Button | paper | 1000 | 34 | 0.7 |
-| Card | paper | 100 | 2.2 | 0 |
-| Card | paper | 500 | 9.6 | 0.3 |
-| Card | paper | 1000 | 26.7 | 0.8 |
-| Input | paper | 100 | 2.9 | 0.1 |
-| Input | paper | 500 | 15.3 | 0.3 |
-| Input | paper | 1000 | 33.4 | 0.7 |
-| Button | business | 100 | 3.7 | 0.1 |
-| Button | business | 500 | 18 | 0.3 |
-| Button | business | 1000 | 36.6 | 0.7 |
-| Card | business | 100 | 2.4 | 0 |
-| Card | business | 500 | 11.1 | 0.3 |
-| Card | business | 1000 | 28.1 | 0.7 |
-| Input | business | 100 | 3.3 | 0.1 |
-| Input | business | 500 | 14 | 0.3 |
-| Input | business | 1000 | 29.4 | 0.6 |
+| Button | plastic | 100 | 4.8 | 0.1 |
+| Button | plastic | 500 | 22.8 | 0.4 |
+| Button | plastic | 1000 | 40.6 | 1.2 |
+| Card | plastic | 100 | 2.5 | 0.1 |
+| Card | plastic | 500 | 10.8 | 0.3 |
+| Card | plastic | 1000 | 20.2 | 0.5 |
+| Input | plastic | 100 | 2.7 | 0.1 |
+| Input | plastic | 500 | 13.2 | 0.3 |
+| Input | plastic | 1000 | 25.7 | 0.6 |
+| Button | glass | 100 | 3.3 | 0.1 |
+| Button | glass | 500 | 17.2 | 0.3 |
+| Button | glass | 1000 | 33.1 | 0.8 |
+| Card | glass | 100 | 2.2 | 0.1 |
+| Card | glass | 500 | 9.3 | 0.3 |
+| Card | glass | 1000 | 19.6 | 0.5 |
+| Input | glass | 100 | 3.1 | 0.1 |
+| Input | glass | 500 | 14.3 | 0.3 |
+| Input | glass | 1000 | 27.8 | 0.6 |
+| Button | paper | 100 | 3.9 | 0.1 |
+| Button | paper | 500 | 18.9 | 0.5 |
+| Button | paper | 1000 | 35.1 | 0.7 |
+| Card | paper | 100 | 2 | 0.1 |
+| Card | paper | 500 | 9.3 | 0.3 |
+| Card | paper | 1000 | 26.9 | 0.7 |
+| Input | paper | 100 | 3 | 0.1 |
+| Input | paper | 500 | 15.2 | 0.3 |
+| Input | paper | 1000 | 34.8 | 0.9 |
+| Button | business | 100 | 3.8 | 0.2 |
+| Button | business | 500 | 18.2 | 0.3 |
+| Button | business | 1000 | 36.8 | 0.7 |
+| Card | business | 100 | 2.4 | 0.1 |
+| Card | business | 500 | 11.3 | 0.3 |
+| Card | business | 1000 | 29 | 0.7 |
+| Input | business | 100 | 3.3 | 0 |
+| Input | business | 500 | 14.9 | 0.4 |
+| Input | business | 1000 | 29.9 | 0.6 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**39.7 ms**: mount · 8.1 ms scroll · 21 DOM rows
+1,000 records**52.3 ms**: mount · 13.7 ms scroll · 21 DOM rows
 
-10,000 records**16.5 ms**: mount · 17.8 ms scroll · 21 DOM rows
+10,000 records**19.6 ms**: mount · 11.6 ms scroll · 21 DOM rows
 
-100,000 records**104.9 ms**: mount · 4.1 ms scroll · 21 DOM rows
+100,000 records**113.9 ms**: mount · 10.6 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.42.1
+### Sizes and checks on v0.42.2
 
-Measured on 2026-12-25, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
+Measured on 2026-12-26, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
 linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**1.46 ms**: Median of 7 warm runs
+Server render (100 buttons)**1.66 ms**: Median of 7 warm runs
 
-Heap delta after GC**315.4 kB**: Single run · not leak proof
+Heap delta after GC**304.9 kB**: Single run · not leak proof
 
-WebGL spatial**56.67 ms**: 57 draw calls · 44330 tris
+WebGL spatial**45.55 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -929,13 +951,13 @@ WebGL spatial**56.67 ms**: 57 draw calls · 44330 tris
 
 #### Interaction to next animation callback
 
-Hover**14.4 ms**
+Hover**13.1 ms**
 
-Click**9.1 ms**
+Click**6.3 ms**
 
-Input**7.7 ms**
+Input**6.6 ms**
 
-Drag**8.5 ms**
+Drag**8.3 ms**
 
 ### Method
 
@@ -3110,7 +3132,7 @@ Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for de
 
 Try all 9 full games built with Game Kit on [goozz.io/play](https://www.goozz.io/play/) — 2D and 3D, desktop and mobile:
 
-[**Understory**: One day in a wild valley](https://www.goozz.io/play/understory/)[**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
+[**Understory**: A wild valley, open to walk](https://www.goozz.io/play/understory/)[**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
 
 ### Browse the kit
 
@@ -71787,7 +71809,7 @@ Small games you can play right now, built only from kit parts.
 
 #### Understory
 
-A walk through a photoreal forest valley, from one dawn to the next, in five levels: a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves and a summit above the clouds. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
+An open world to walk in: a photoreal forest valley with a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow, a slope where wolves pass at night and a summit above the clouds. Go anywhere from the first step. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
 
 - Store page: https://www.goozz.io/play/understory/
 - Play: https://www.goozz.io/play/understory/play/
@@ -71798,7 +71820,7 @@ A walk through a photoreal forest valley, from one dawn to the next, in five lev
 
 ##### What is inside
 
-- Five levels, from dawn mist to a night with wolves
+- An open valley with six stories, from dawn mist to a night with wolves
 - Red deer, wolves and ravens that react to you
 - Field notes, a valley map and touch controls
 

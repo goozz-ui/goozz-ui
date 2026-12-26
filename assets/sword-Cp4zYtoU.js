@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-BCpKjAjZ.js";var t=e(`sword`,[`M20 4h-4l-8 8`,`M20 4v4l-8 8`,`M6.5 13.5l4 4`,`M8.5 15.5L4.5 19.5`,`M4 19l1 1`],[[`soft`,`#BFE3EE`,`M20 4h-4l-8 8 4 4 8-8Z`]]);export{t};

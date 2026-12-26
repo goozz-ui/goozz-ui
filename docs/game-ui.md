@@ -8,7 +8,7 @@ Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for de
 
 Try all 9 full games built with Game Kit on [goozz.io/play](https://www.goozz.io/play/) — 2D and 3D, desktop and mobile:
 
-[**Understory**: One day in a wild valley](https://www.goozz.io/play/understory/)[**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
+[**Understory**: A wild valley, open to walk](https://www.goozz.io/play/understory/)[**Mochi Moon**: Six musical 3D fidget toys](https://www.goozz.io/play/mochi-moon/)[**Goozz Grand Prix**: Kart racing in Honeyhill](https://www.goozz.io/play/honeyhill/)[**Bloomguard**: Three-lane 5v5 MOBA](https://www.goozz.io/play/bloomguard/)[**The Last Vesper**: Gothic paper duels](https://www.goozz.io/play/last-vesper/)[**Duck Siege**: Endless tower defense](https://www.goozz.io/play/duck-siege/)[**Tiny Farm**: Idle farming game](https://www.goozz.io/play/tiny-farm/)[**Memory Match**: Flip and match](https://www.goozz.io/play/memory-match/)[**Bop the Mole**: Tap before they hide](https://www.goozz.io/play/bop-the-mole/)
 
 ## Browse the kit
 

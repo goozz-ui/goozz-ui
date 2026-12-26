@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-CM5R6_3O.js";var t=e(`arrow-down`,[`M12 4.5V19`,`M6.5 13.5L12 19l5.5-5.5`]);export{t};

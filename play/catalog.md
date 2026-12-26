@@ -12,7 +12,7 @@ Small games you can play right now, built only from kit parts.
 
 ### Understory
 
-A walk through a photoreal forest valley, from one dawn to the next, in five levels: a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow in the rain, a night with wolves and a summit above the clouds. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
+An open world to walk in: a photoreal forest valley with a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow, a slope where wolves pass at night and a summit above the clouds. Go anywhere from the first step. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
 
 - Store page: https://www.goozz.io/play/understory/
 - Play: https://www.goozz.io/play/understory/play/
@@ -23,7 +23,7 @@ A walk through a photoreal forest valley, from one dawn to the next, in five lev
 
 #### What is inside
 
-- Five levels, from dawn mist to a night with wolves
+- An open valley with six stories, from dawn mist to a night with wolves
 - Red deer, wolves and ravens that react to you
 - Field notes, a valley map and touch controls
 
