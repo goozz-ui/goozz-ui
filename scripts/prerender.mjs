@@ -53,7 +53,7 @@ const fontPreload = readdirSync(join(dist, "assets"))
 
 // ---- modulepreload: the JS chunks a route needs, from the build manifest, so they download in parallel
 const pageFile = {
-  "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx", "/docs/migration": "src/docs/pages/Migration.tsx", "/docs/changelog": "src/docs/pages/Changelog.tsx",
+  "/": "src/docs/pages/Home.tsx", "/docs": "src/docs/pages/Introduction.tsx", "/docs/installation": "src/docs/pages/Installation.tsx", "/docs/starters": "src/docs/pages/Starters.tsx", "/docs/migration": "src/docs/pages/Migration.tsx", "/docs/changelog": "src/docs/pages/Changelog.tsx",
   "/docs/fundamentals": "src/docs/pages/Fundamentals.tsx",
   "/business": "src/docs/pages/Products.tsx", "/core-ui": "src/docs/pages/Products.tsx", "/game-kit": "src/docs/pages/Products.tsx", "/3d-kit": "src/docs/pages/Products.tsx",
   "/showcase": "src/docs/pages/Showcase.tsx",
@@ -379,6 +379,10 @@ full.push(`## Installation
 3. 2D UI, Game Kit, simulation & sound: \`import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";\` (or per component: \`@goozz-ui/ui/button\`, \`@goozz-ui/ui/game-shell\`).
 4. 3D / VR / AR Spatial: \`import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@goozz-ui/ui/spatial";\` (zero Three.js footprint in 2D apps).
 
+### New project: starters
+
+\`npx shadcn@latest init ${REGISTRY_NAMESPACE}/<starter> -t next -n my-project\` creates a Next.js App Router project that already uses Goozz UI. Starters: \`cozy-site\` (small studio website), \`cozy-app\` (team tool), \`cozy-shop\` (shop with a basket), \`cozy-booking\` (booking site). Their content is sample text; payment, sign-in and booking submit are handlers to fill in. Docs: ${SITE.url}/docs/starters.md
+
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
 1. \`npx shadcn@latest init\` if there is no components.json.
@@ -538,6 +542,7 @@ Every page below links to its Markdown version (\`<page>.md\`). The HTML page is
 Quick install:
 
 - npm (React 19, no Tailwind needed): \`npm install @goozz-ui/ui\`, then in the root entry file \`import "@goozz-ui/ui/fonts.css"\` and \`import "@goozz-ui/ui/styles.css"\` (on Tailwind CSS v4 import \`@goozz-ui/ui/goozz.css\` instead of \`styles.css\`). Components: \`import { Button, GameShell, Knob, Gauge, GoozzSoundProvider } from "@goozz-ui/ui"\`; 3D / VR / AR Spatial: \`npm install three @react-three/fiber @react-three/xr\` and \`import { SpatialProvider, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel } from "@goozz-ui/ui/spatial"\`. Mount \`<Toaster />\` once for \`toast\`; wrap the app in \`<TooltipProvider>\` for tooltips.
+- New project (Next.js App Router starters): \`npx shadcn@latest init ${REGISTRY_NAMESPACE}/<starter> -t next -n my-project\` with \`cozy-site\`, \`cozy-app\`, \`cozy-shop\` or \`cozy-booking\`. Docs: ${SITE.url}/docs/starters.md
 - shadcn GitHub Registry (components.json and Tailwind CSS v4, zero registry config): run \`npx shadcn@latest add ${REGISTRY_NAMESPACE}/goozz-theme ${REGISTRY_NAMESPACE}/<component>\` (including \`game-shell\`, \`knob\`, \`gauge\`, \`sound\`, \`spatial-button\`, \`spatial-gauge\`, \`spatial-label\`, \`spatial-panel\`) and \`npm install @goozz-ui/ui\` (for the font files), then in the global CSS after the shadcn variables: \`@import "@goozz-ui/ui/fonts.css"; @import "./styles/goozz.css";\`.
 - CSS only (any stack): \`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/fonts.css" />\` and \`<link rel="stylesheet" href="https://unpkg.com/@goozz-ui/ui/dist/goozz.css" />\`, then classes such as \`gz-button gz-button--reward\`.
 - Palettes: \`data-palette="${AGENT_PALETTES.join("|")}"\` on \`<html>\` or on a section. ${facts.materials.length} materials, set with \`data-material\` on the page or a section: ${AGENT_MATERIALS.map((m) => (m === "plastic" ? `${MATERIAL_LABELS[m]} (the default, no attribute)` : `${MATERIAL_LABELS[m]} (\`${m}\`)`)).join(", ")}.

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-events",
+  "title": "Timeline events",
+  "description": "Sorts and formats dated events.",
+  "files": [
+    {
+      "path": "src/lib/timeline-events.ts",
+      "content": "/** A copy of `events` by date, stable. A date that cannot be read goes last in either order. */\nexport function sortEvents<T extends { date: string }>(events: readonly T[], order: \"asc\" | \"desc\" = \"asc\"): T[] {\n  const sign = order === \"desc\" ? -1 : 1;\n  return [...events].sort((a, b) => {\n    const x = Date.parse(a.date), y = Date.parse(b.date);\n    if (Number.isNaN(x) || Number.isNaN(y)) return Number(Number.isNaN(x)) - Number(Number.isNaN(y));\n    return sign * (x - y);\n  });\n}\n\n/** The date in words. An unreadable one is returned as written (Intl throws on it). */\nexport function formatEventDate(date: string, locale = \"en-US\", timeZone = \"UTC\", format: Intl.DateTimeFormatOptions = { dateStyle: \"medium\" }): string {\n  const time = Date.parse(date);\n  if (Number.isNaN(time)) return date;\n  // a date without a time is UTC midnight: read in another zone it would be the day before\n  return new Intl.DateTimeFormat(locale, { ...format, timeZone: /^\\d{4}-\\d{2}-\\d{2}$/.test(date) ? \"UTC\" : timeZone }).format(time);\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

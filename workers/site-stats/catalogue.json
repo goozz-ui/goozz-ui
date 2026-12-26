@@ -17,6 +17,11 @@
       "group": "Getting started"
     },
     {
+      "path": "/docs/starters",
+      "title": "Starters",
+      "group": "Getting started"
+    },
+    {
       "path": "/docs/migration",
       "title": "Migration guide",
       "group": "Getting started"
@@ -227,6 +232,21 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/site-header",
+      "title": "Site Header",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/site-footer",
+      "title": "Site Footer",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/prose",
+      "title": "Prose",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/app-shell",
       "title": "App Shell",
       "group": "Components"
@@ -239,6 +259,16 @@
     {
       "path": "/docs/components/command-palette",
       "title": "Command Palette",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/board",
+      "title": "Board",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/event-timeline",
+      "title": "Timeline",
       "group": "Components"
     },
     {
@@ -384,6 +414,16 @@
     {
       "path": "/docs/components/toggle-group",
       "title": "Toggle Group",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/cart",
+      "title": "Cart",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/time-slots",
+      "title": "Time Slots",
       "group": "Components"
     },
     {
