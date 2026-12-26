@@ -6137,102 +6137,313 @@
 }
 
 /* ==========================================================================
-   Goozz UI — Paper material: quiet paper. One sheet, one torn edge; what lies on it is flat ink.
+   Goozz UI — Paper material: one quiet torn sheet, and flat ink on it.
    <html data-material="paper">  (or any section)
-   shortcut: covers only the components of the two sample screens in src/shots/paper.tsx, draw the rest once the look is approved.
+   - The outer container is the sheet and the only part with an edge. A sheet inside a sheet becomes a patch.
+   - Inside it things are told apart by space, a hairline or a warmer patch; colour is for content and the one main action.
+   CSS only. The pictures (--gz-paper-*) are drawn by scripts/build-paper.mjs.
    ========================================================================== */
-[data-material="paper"]:not(#_) {
-  --gz-font-family: "Goozz Paper", "Goozz Sans Text", system-ui, sans-serif;
-  --gz-sheet: color-mix(in srgb, var(--gz-surface-top) 84%, var(--gz-secondary));
-  --gz-sheet-ink: color-mix(in srgb, var(--gz-text) 26%, transparent);         /* hairlines */
-  --gz-sheet-patch: color-mix(in srgb, var(--gz-secondary) 46%, var(--gz-surface-top)); /* the chosen scrap */
-  /* drawn by scripts/build-paper.mjs: the round torn outline, its burnt rim, and two seamless tiles */
-  --gz-paper-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z'/%3E%3C/svg%3E");
-  --gz-paper-rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cg fill='none' stroke='%238a4f1c'%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' stroke-width='11' opacity='.36' filter='url(%23b)'/%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' stroke-width='2' opacity='.16'/%3E%3C/g%3E%3C/svg%3E");
+[data-material="paper"] {
+  /* a sheet under 200px is drawn with its corners alone: an edge squeezed into a few pixels comes out sharp */
+  --gz-paper-corner: min(50%, max(56px, (200px - 100%) * 99));
+  --gz-paper-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='316' height='316'%3E%3Cfilter id='s' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='2.6'/%3E%3C/filter%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' transform='translate(8 12)' opacity='.34' filter='url(%23s)'/%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' transform='translate(8 8)'/%3E%3C/svg%3E");
+  --gz-paper-rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='316' height='316'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cpath fill='%234a2c14' fill-rule='evenodd' d='M-6-6H306V306H-6ZM48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' transform='translate(8 8)'/%3E%3Cg fill='none' stroke='%238a4f1c'%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' transform='translate(8 8)' stroke-width='11' opacity='.36' filter='url(%23b)'/%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' transform='translate(8 8)' stroke-width='2' opacity='.16'/%3E%3C/g%3E%3C/svg%3E");
   --gz-paper-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='-40' y='-40' width='480' height='480' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='1' seed='21' stitchTiles='stitch' x='0' y='0' width='400' height='400'/%3E%3CfeTile/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='h'/%3E%3CfeOffset dx='6' dy='7'/%3E%3CfeComposite in2='h' operator='arithmetic' k2='-1.5' k3='2.4' k4='.03'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)'/%3E%3C/svg%3E");
   --gz-paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .55' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .16 -.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* mixed from the palette, so written again where a section changes it */
+[data-material="paper"], [data-material="paper"] [data-palette] {
+  --gz-paper-veil: linear-gradient(transparent 0 0);
+  --gz-sheet: color-mix(in srgb, var(--gz-surface-top) 84%, var(--gz-secondary));
+  --gz-sheet-ink: color-mix(in srgb, var(--gz-text) 26%, transparent);                  /* hairlines */
+  --gz-sheet-edge: color-mix(in srgb, var(--gz-text) 62%, transparent);                 /* a control's rim, 3:1 */
+  --gz-sheet-wash: color-mix(in srgb, var(--gz-secondary) 24%, transparent);            /* fields, nested boards */
+  --gz-sheet-patch: color-mix(in srgb, var(--gz-secondary) 46%, var(--gz-surface-top)); /* the chosen scrap */
   --gz-sheet-shadow: 0 9px 8px -3px var(--gz-contact);
-  --gz-depth-lift: 0px;
-  --gz-depth-lift-hover: 0px;
-  --gz-shadow-plastic: none;
-  --gz-shadow-specular: none;
-  --gz-shadow-rim: 0 0 transparent;
-  --gz-shadow-bevel: 0 0 transparent;
-  --gz-shadow-well: 0 0 transparent;
+}
+/* soft light is far stronger on a dark sheet, so most of the folds are covered there; the deeper sheet keeps red words readable */
+[data-material="paper"]:is([data-palette="lantern"], [data-palette="black"]), [data-material="paper"] :is([data-palette="lantern"], [data-palette="black"]),
+:is([data-palette="lantern"], [data-palette="black"]) [data-material="paper"]:not([data-palette]) {
+  --gz-sheet: var(--gz-surface);
+  --gz-paper-veil: linear-gradient(color-mix(in srgb, var(--gz-sheet) 86%, transparent) 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme], [data-palette])[data-material="paper"], :root:not([data-theme], [data-palette]) [data-material="paper"]:not([data-palette]) { --gz-sheet: var(--gz-surface); --gz-paper-veil: linear-gradient(color-mix(in srgb, var(--gz-sheet) 86%, transparent) 0 0); }
 }
 
 @layer components {
   @scope ([data-material="paper"]) to ([data-material]:not([data-material="paper"])) {
-    /* ---- The sheet: the only part with an edge. Drawn behind, so the tear never bends the words. ---- */
-    :is(.gz-card, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) {
-      position: relative;
+    /* Kept on each part, so a nested material gets its own depth back. */
+    :where(:scope, *):where([class^="gz-"], [class*=" gz-"]) {
+      --gz-border-frame: 1px;
+      --gz-border-thick: 1px;
+      --gz-border-thin: 1px;
+      --gz-depth-lift: 0px;
+      --gz-depth-lift-sm: 0px;
+      --gz-depth-lift-hover: 0px;
+      --gz-depth-press: 0px;
+      --gz-feedback-hover-rise: 0px;
+      --gz-shadow-plastic: none;
+      --gz-shadow-specular: none;
+      --gz-shadow-rim: 0 0 transparent;
+      --gz-shadow-bevel: 0 0 transparent;
+      --gz-shadow-well: 0 0 transparent;
+      --gz-outline: color-mix(in srgb, var(--gz-text) 42%, var(--gz-surface-top));
+    }
+
+    /* ---- The sheet. Its picture hangs 8px outside the box, so the waves never reach the words. ---- */
+    :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
+        .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
+        .gz-gameshell__menu--card, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) {
       isolation: isolate;
       margin-bottom: 0;
       border: 0;
-      background: var(--gz-sheet);
+      border-radius: 32px;
+      background: var(--sheet, var(--gz-sheet));
       box-shadow: var(--gz-sheet-shadow);
     }
-    :is(.gz-card, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
-      content: "";
-      display: block;
-      position: absolute;
-      inset: calc(-1 * var(--sheet-out, 8px)); /* the waves run outside the box, never into the words */
-      z-index: -1;
-      width: auto;
-      height: auto;
-      border: 1px solid transparent;
-      border-image: var(--gz-paper-rim) 48 fill / 48px / 0 round;
-      background: var(--gz-paper-fibre), var(--gz-paper-fold), var(--gz-sheet) border-box;
-      background-blend-mode: normal, soft-light;
-      -webkit-mask-box-image: var(--gz-paper-sheet) 48 fill / 48px / 0 round;
-      pointer-events: none;
+    :where(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory, .gz-character, .gz-gallery, .gz-iteminfo,
+        .gz-qtrack, .gz-daily, .gz-cal, .gz-scoreboard, .gz-team, .gz-message__bubble, .gz-tool-dock, .gz-clock, .gz-button--sheet, .gz-popover, .gz-toast) { position: relative; }
+    /* A sheet that scrolls would cut its picture off, so it carries the picture itself, shadow included. */
+    :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-table-wrap, .gz-dt__board) {
+      margin-bottom: 0;
+      border: 16px solid transparent;
+      border-radius: 32px;
+      background: var(--gz-paper-fibre), var(--gz-paper-veil), var(--gz-paper-fold), var(--gz-sheet) border-box;
+      background-blend-mode: normal, normal, soft-light;
+      box-shadow: var(--gz-sheet-shadow);
     }
-    .gz-card { border-radius: 32px; }
+    /* A browser that cannot cut by a nine-part picture (Firefox) keeps the plain round sheet. */
+    @supports (-webkit-mask-box-image: none) {
+      :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
+          .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
+          .gz-gameshell__menu--card, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) { background: none; box-shadow: none; }
+      :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
+          .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
+          .gz-gameshell__menu--card, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
+        content: "";
+        display: block;
+        position: absolute;
+        inset: calc(-1 * var(--sheet-out, 15px));
+        z-index: -1;
+        width: auto;
+        height: auto;
+        margin: 0;
+        border: 1px solid transparent;
+        pointer-events: none;
+      }
+      :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
+          .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
+          .gz-gameshell__menu--card, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before,
+      :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-table-wrap, .gz-dt__board) {
+        border-radius: 0;
+        border-image: var(--gz-paper-rim) 56 / var(--gz-paper-corner) / 0 round;
+        background: var(--gz-paper-fibre), var(--gz-paper-veil), var(--gz-paper-fold), var(--sheet, var(--gz-sheet)) border-box;
+        background-blend-mode: normal, normal, soft-light;
+        --long: calc(100% - .61 * var(--gz-paper-corner));
+        --short: calc(100% - 1.9 * var(--gz-paper-corner));
+        /* the two bars cover the hairlines where the nine parts of the picture meet */
+        -webkit-mask: linear-gradient(#000 0 0) center / var(--long) var(--short) no-repeat, linear-gradient(#000 0 0) center / var(--short) var(--long) no-repeat;
+        -webkit-mask-box-image: var(--gz-paper-sheet) 56 fill / var(--gz-paper-corner) / 0 round;
+        clip-path: inset(2px); /* and the same line on the outside of the picture */
+        box-shadow: none;
+      }
+    }
+    .gz-dialog { padding: 18px 16px 14px; }
+    .gz-dialog.gz-photos__view, .gz-dialog:has(> .gz-media) { border-width: 16px; }
+    .gz-sheet { padding-inline: 14px; }
+    .gz-sheet--bottom::before { border: 0; height: 5px; background: var(--gz-sheet-ink); }
+    .gz-menu { padding: 6px; }
+    .gz-popover__arrow { fill: none; }
+    :is(.gz-table-wrap, .gz-dt__board) { border-width: 20px; }
+    .gz-dt__board .gz-table-wrap { border: 0; }
+    /* tones, and small scraps */
+    :where(:scope, *):is(.gz-toast, .gz-alert) { --sheet: var(--tone, var(--gz-sheet)); --sheet-out: 13px; border-radius: 28px; padding: 12px 18px; }
+    
+    .gz-message__bubble { --sheet-out: 12px; border-radius: 22px; }
+    .gz-message[data-from] > .gz-message__body > .gz-message__bubble { border-radius: 22px; background: none; }
+    .gz-message[data-from="me"] .gz-message__bubble { --sheet: var(--gz-sheet-patch); }
 
-    /* ---- Buttons: round tool on its own scrap, a flat action, or the one coloured action of the screen ---- */
-    .gz-button { border: 0; margin-bottom: 0; border-radius: var(--gz-radius-full); box-shadow: none; text-shadow: none; }
+    /* ---- A sheet inside a sheet is a patch on it ---- */
+    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card)
+      :is(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-iteminfo, .gz-table-wrap, .gz-dt__board, .gz-daily, .gz-cal, .gz-scoreboard),
+    .gz-dt__board .gz-table-wrap {
+      border: 0;
+      border-image: none;
+      border-radius: 16px;
+      background: var(--tone, var(--gz-sheet-wash));
+      box-shadow: none;
+      -webkit-mask: none;
+      -webkit-mask-box-image: none;
+      clip-path: none;
+    }
+    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card)
+      :is(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-iteminfo, .gz-daily, .gz-cal, .gz-scoreboard)::before { display: none; }
+    :is(.gz-popover .gz-calendar, .gz-dt__board .gz-table-wrap, .gz-card .gz-table-wrap) { background: none; }
+    .gz-popover .gz-calendar { padding: 0; }
+
+    .gz-card--interactive:is(:hover, :active) { translate: none; box-shadow: var(--gz-sheet-shadow); }
+    .gz-card--interactive:is([aria-checked="true"], [aria-pressed="true"], [aria-selected="true"]) { --sheet: var(--gz-sheet-patch); outline: 2px solid var(--gz-text); outline-offset: -8px; }
+
+    /* ---- Voice: names, places and times are written, not labelled ---- */
+    :is(.gz-card__title, .gz-dialog__title, .gz-calendar__title, .gz-chart__title, .gz-clock__time, .gz-clock__day) { font-style: italic; font-weight: 600; }
+    .gz-display { font-style: italic; font-weight: 600; color: var(--gz-text); -webkit-text-stroke-width: 0; text-shadow: none; }
+
+    /* ---- Buttons: flat ink. The main action is coloured, the rest are a patch, a ruled outline or bare words ---- */
+    .gz-button { border: 0; margin-bottom: 0; border-radius: var(--gz-radius-full); background: var(--face); box-shadow: none; text-shadow: none; }
     .gz-button:not(.gz-button--sheet)::before { display: none; }
-    .gz-button--secondary { background: var(--gz-sheet-patch); }
-    .gz-button--sheet { --fg: var(--gz-text); --sheet-out: 4px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; }
-    .gz-button--sheet svg { width: 24px; height: 24px; }
-    .gz-button.gz-button--sheet:disabled:not([data-pending="true"]) { background: var(--gz-sheet); box-shadow: var(--gz-sheet-shadow); filter: none; }
+    .gz-button--secondary { --face: var(--gz-sheet-patch); --fg: var(--gz-text); }
+    .gz-button--outline { background: transparent; box-shadow: inset 0 0 0 1.5px var(--gz-sheet-edge); }
+    .gz-button--ghost { background: transparent; }
+    .gz-button:is(:disabled, [aria-disabled="true"]):not([data-pending="true"]) { border: 0; background: color-mix(in srgb, var(--gz-text) 9%, transparent); color: var(--gz-text-muted); box-shadow: none; filter: none; }
+    .gz-button.gz-button--ghost:is(:disabled, [aria-disabled="true"]):not([data-pending="true"]) { background: transparent; }
+    .gz-button[data-error="true"] { box-shadow: inset 0 0 0 2px var(--gz-danger); }
+    @media (hover: hover) {
+      .gz-button:hover:not(:disabled, [aria-disabled="true"]) { translate: 0 -1px; box-shadow: none; filter: brightness(.97); }
+      .gz-button--outline:hover:not(:disabled, [aria-disabled="true"]) { background: var(--gz-sheet-wash); box-shadow: inset 0 0 0 1.5px var(--gz-text); }
+      .gz-button--ghost:hover:not(:disabled, [aria-disabled="true"]) { background: var(--gz-sheet-wash); }
+    }
+    .gz-button:active:not(:disabled, [aria-disabled="true"]) { translate: 0 1px; scale: .985; box-shadow: none; filter: brightness(.93); }
+    .gz-button--outline:active:not(:disabled, [aria-disabled="true"]) { background: var(--gz-sheet-patch); }
+    /* a round tool on its own scrap of paper */
+    .gz-button.gz-button--sheet { --fg: var(--gz-text); --sheet-out: 9px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: var(--gz-radius-full); background: var(--gz-sheet); box-shadow: var(--gz-sheet-shadow); }
     .gz-button.gz-button--sheet:disabled:not([data-pending="true"])::before { display: block; }
+    .gz-button--sheet svg { width: 24px; height: 24px; }
     .gz-button--sheet:disabled svg { opacity: .55; }
-    @media (hover: hover) { .gz-button:hover:not(:disabled) { translate: 0 -1px; box-shadow: none; } }
-    .gz-button:active:not(:disabled) { translate: 0 1px; scale: .98; box-shadow: none; }
 
-    /* ---- Things on the sheet: flat, told apart by a hairline ---- */
-    .gz-toggle-group { gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-    .gz-toggle { translate: none; min-height: 44px; border: 0; border-radius: 12px; background: none; box-shadow: none; }
-    .gz-toggle::after { inset: 0; }
-    .gz-toggle + .gz-toggle:not(.gz-swatch) { margin-left: 9px; }
-    .gz-toggle + .gz-toggle:not(.gz-swatch)::before { content: ""; position: absolute; left: -5px; top: 22%; bottom: 22%; width: 1px; background: var(--gz-sheet-ink); }
-    .gz-toggle[data-state="on"] { translate: none; background: var(--gz-sheet-patch); box-shadow: none; color: var(--gz-text); font-style: italic; }
-    @media (hover: hover) { .gz-toggle:hover { translate: 0 -1px; } }
-    .gz-separator { background: var(--gz-sheet-ink); box-shadow: none; }
-    .gz-separator[data-orientation="horizontal"] { height: 1px; }
-    .gz-separator[data-orientation="vertical"] { width: 1px; }
-    .gz-badge { border: 0; background-image: none; box-shadow: none; text-shadow: none; }
-    .gz-input { border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--gz-text) 62%, transparent); border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--gz-secondary) 18%, transparent); box-shadow: none; }
-    .gz-progress { height: 10px; border: 0; background: color-mix(in srgb, var(--gz-text) 13%, transparent); box-shadow: none; }
-    .gz-progress__fill { border: 0; background-image: none; box-shadow: none; }
-    .gz-switch { border: 0; background: color-mix(in srgb, var(--gz-text) 52%, var(--gz-sheet)); box-shadow: none; }
+    /* ---- Fields: a light wash over one ruled line ---- */
+    :is(.gz-input, .gz-textarea, .gz-select, .gz-dt__facet) {
+      margin-bottom: 0;
+      border: 0;
+      border-radius: 10px 10px 0 0;
+      background: var(--gz-sheet-wash);
+      box-shadow: inset 0 -1.5px 0 var(--gz-sheet-edge);
+      translate: none;
+    }
+    .gz-select[data-state="open"] { translate: none; box-shadow: inset 0 -2px 0 var(--gz-text); }
+    .gz-select::before, .gz-card--interactive::after { display: none; }
+    @media (hover: hover) { :is(.gz-input, .gz-textarea, .gz-select, .gz-dt__facet):hover:not(:disabled) { translate: none; box-shadow: inset 0 -2px 0 var(--gz-text); } }
+    :scope :is(.gz-input, .gz-textarea, .gz-select):is(:focus, [data-force="focus"]), .gz-input-group:has(.gz-input-group__control:focus) {
+      outline: 2px solid var(--gz-text);
+      outline-offset: 1px;
+      border-radius: 10px;
+      background: var(--gz-surface-top);
+      box-shadow: none;
+    }
+    :scope :is(.gz-input, .gz-textarea, .gz-select)[aria-invalid="true"], .gz-input-group:has(.gz-input-group__control[aria-invalid="true"]) { box-shadow: inset 0 -2.5px 0 var(--gz-danger); }
+    :is(.gz-input, .gz-textarea, .gz-select):disabled { background: transparent; box-shadow: inset 0 -1px 0 var(--gz-sheet-ink); color: var(--gz-text-muted); opacity: 1; }
+    .gz-input-group .gz-input-group__control { background: none; box-shadow: none; outline: 0; }
+    .gz-number > .gz-button { border-radius: 12px; }
+    .gz-input.gz-dropzone { border: 1.5px dashed var(--gz-sheet-edge); border-radius: 18px; box-shadow: none; }
+    .gz-input.gz-dropzone[data-over] { border: 2px solid var(--gz-text); background: var(--gz-sheet-patch); }
+    .gz-otp__slot, .gz-composer { border: 0; box-shadow: inset 0 -1.5px 0 var(--gz-sheet-edge); background: var(--gz-sheet-wash); }
+    .gz-files__item + .gz-files__item { border-top: 1px solid var(--gz-sheet-ink); }
+    .gz-photos__thumb { border: 0; border-radius: 12px; box-shadow: none; }
+
+    /* ---- Choices ---- */
+    .gz-checkbox, .gz-radio { border: 1.5px solid var(--gz-sheet-edge); background: transparent; box-shadow: none; }
+    .gz-checkbox { border-radius: 8px; }
+    .gz-checkbox[data-state="checked"] { border-color: transparent; background: var(--gz-success); color: var(--gz-success-text); box-shadow: none; }
+    .gz-radio[data-state="checked"] { border-color: var(--gz-success); }
+    .gz-radio__dot { border: 0; background: var(--gz-success); box-shadow: none; }
+    .gz-radio-card { margin-bottom: 0; border: 0; border-radius: 16px; background: var(--gz-sheet-wash); box-shadow: none; }
+    @media (hover: hover) { .gz-radio-card:hover { translate: none; box-shadow: inset 0 0 0 1px var(--gz-sheet-ink); } }
+    .gz-radio-card:active { translate: none; }
+    .gz-radio-card:has([data-state="checked"]) { background: var(--gz-sheet-patch); }
+    .gz-switch { border: 0; padding: 0 5px; background: color-mix(in srgb, var(--gz-text) 58%, var(--gz-surface-top)); box-shadow: none; }
     .gz-switch[data-state="checked"] { background: var(--gz-success); }
-    .gz-switch__thumb { border: 0; translate: 0 0; background: var(--gz-surface-top); box-shadow: 0 1px 2px var(--gz-contact); }
-    .gz-switch[data-state="checked"] .gz-switch__thumb { translate: 34px 0; }
+    .gz-switch:disabled:not([data-pending="true"]) { background-clip: border-box; }
+    .gz-switch__thumb { border: 0; background: var(--gz-surface-top); box-shadow: 0 1px 2px var(--gz-contact); translate: 0 0; }
+    .gz-switch[data-state="checked"] .gz-switch__thumb { translate: 30px 0; background: var(--gz-success-text); }
+    :is(.gz-checkbox, .gz-radio, .gz-switch, .gz-toggle)[data-error="true"] { box-shadow: 0 0 0 2px var(--gz-danger); }
 
-    /* ---- Voice: places and times are written, not labelled ---- */
-    :is(.gz-card__title, .gz-clock__time, .gz-clock__day) { font-style: italic; font-weight: 600; }
+    /* ---- Segments: words between hairlines, the chosen one on a patch ---- */
+    .gz-toggle-group, .gz-tabs__list { gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .gz-tabs__list { border-bottom: 1px solid var(--gz-sheet-ink); }
+    .gz-toggle { translate: none; min-height: 44px; margin-bottom: 0; border: 0; border-radius: 12px; background: none; box-shadow: none; }
+    .gz-toggle::after { inset: 0; }
+    .gz-toggle-group .gz-toggle + .gz-toggle:not(.gz-swatch) { margin-left: 9px; }
+    .gz-toggle-group .gz-toggle + .gz-toggle:not(.gz-swatch)::before { content: ""; position: absolute; left: -5px; top: 22%; bottom: 22%; width: 1px; background: var(--gz-sheet-ink); }
+    .gz-toggle[data-state="on"], .gz-toggle:active:not(:disabled) { translate: none; background: var(--gz-sheet-patch); box-shadow: none; color: var(--gz-text); }
+    .gz-toggle[data-state="on"] { font-style: italic; }
+    @media (hover: hover) { .gz-toggle:hover { translate: 0 -1px; } }
+    .gz-tabs__trigger { min-height: 44px; border: 0; }
+    .gz-tabs__trigger[data-state="active"] { translate: none; font-style: italic; }
+    .gz-tabs__indicator, .gz-tabs__list:not([data-measured]) .gz-tabs__trigger[data-state="active"] { border: 0; border-radius: 12px 12px 0 0; background: none; box-shadow: inset 0 -3px 0 var(--gz-text); }
+
+    /* ---- Lists, menus, disclosure ---- */
+    .gz-menu__item { border: 0; border-radius: 12px; box-shadow: none; }
+    .gz-menu__item:is([data-highlighted], [data-selected="true"], [aria-selected="true"]) { background: var(--gz-sheet-patch); color: var(--gz-text); box-shadow: none; }
+    .gz-menu__search { border: 0; border-radius: 10px 10px 0 0; background: var(--gz-sheet-wash); box-shadow: inset 0 -1.5px 0 var(--gz-sheet-edge); }
+    .gz-command-palette [role="option"][aria-selected="true"] { background: var(--gz-sheet-patch); color: var(--gz-text); }
+    .gz-menu__search-wrap { border-bottom: 1px solid var(--gz-sheet-ink); background: none; }
+    .gz-menu__separator, .gz-separator { height: 1px; background: var(--gz-sheet-ink); box-shadow: none; }
+    .gz-separator[data-orientation="vertical"] { width: 1px; height: auto; }
+    .gz-accordion { gap: 0; }
+    .gz-accordion__item { margin-bottom: 0; border: 0; border-bottom: 1px solid var(--gz-sheet-ink); border-radius: 0; background: none; box-shadow: none; }
+    .gz-accordion__trigger, .gz-accordion__trigger:is(:hover, [data-state="open"]) { background: none; box-shadow: none; }
+    .gz-accordion__trigger[data-state="open"] { font-style: italic; }
+    .gz-sidebar > .gz-button:not([aria-current="page"], :disabled) { background: transparent; box-shadow: none; }
+    .gz-sidebar > .gz-button[aria-current="page"] { --fg: var(--gz-text); background: var(--gz-sheet-patch); box-shadow: none; font-style: italic; }
+    .gz-inspector, .gz-empty-state, .gz-save { border: 0; border-radius: 18px; background: var(--gz-sheet-wash); box-shadow: none; }
+    .gz-app-shell__bar { border-color: var(--gz-sheet-ink); }
+    .gz-split-pane__handle::after { width: 2px; background: var(--gz-sheet-ink); }
+    :where(:scope, *).gz-tooltip { border: 0; border-radius: 12px; background: var(--gz-tooltip); box-shadow: none; }
+
+    /* ---- Notes: badges, meters, lamps ---- */
+    .gz-badge { border: 0; background: var(--face); box-shadow: none; text-shadow: none; }
+    .gz-badge--outline { background: transparent; box-shadow: inset 0 0 0 1.5px var(--gz-sheet-edge); }
+    .gz-avatar { border: 0; box-shadow: none; }
+    .gz-avatar__fallback { background: var(--gz-sheet-patch); color: var(--gz-text); }
+    .gz-game-key { border: 1px solid var(--gz-sheet-edge); border-radius: 8px; background: none; box-shadow: none; color: var(--gz-text); }
+    .gz-skeleton { border: 0; background-color: color-mix(in srgb, var(--gz-text) 12%, transparent); box-shadow: none; }
+    .gz-progress, .gz-slider__track, .gz-gauge__bar, .gz-statbar__track, .gz-timer__bar, .gz-bar-chart__track {
+      border: 0;
+      background: color-mix(in srgb, var(--gz-text) 15%, transparent);
+      box-shadow: none;
+    }
+    .gz-progress { height: 10px; }
+    .gz-slider__track { height: 8px; }
+    .gz-progress__fill, .gz-statbar__fill, .gz-timer__fill, .gz-gauge__bar-fill { border: 0; background-image: none; box-shadow: none; }
+    .gz-slider__range { background: var(--gz-text); }
+    .gz-slider__thumb { width: 24px; height: 24px; border: 2px solid var(--gz-text); background: var(--gz-surface-top); box-shadow: 0 2px 3px var(--gz-contact); }
+    .gz-progress[data-error="true"], .gz-slider[data-error="true"] .gz-slider__track { box-shadow: 0 0 0 2px var(--gz-danger); }
+    .gz-stepper__marker { border: 1.5px solid var(--gz-sheet-edge); box-shadow: none; }
+    .gz-stepper__step[data-state="done"] .gz-stepper__marker { border-color: transparent; }
+    .gz-stepper__title { font-style: italic; }
+    .gz-gauge__track, .gz-knob__track { stroke: color-mix(in srgb, var(--gz-text) 15%, transparent); }
+    .gz-knob__cap { border: 0; background: var(--gz-sheet-patch); box-shadow: 0 2px 3px var(--gz-contact); }
+    .gz-chart__plot { border: 0; background: none; box-shadow: none; }
+    .gz-chart__grid { stroke: var(--gz-sheet-ink); }
+    .gz-chart__tooltip, .gz-chart__pill { border: 0; background: var(--gz-sheet-patch); box-shadow: none; }
+    .gz-status--pill { margin-bottom: 0; border: 0; background: var(--gz-sheet-patch); box-shadow: none; }
+    .gz-status__lamp { box-shadow: none; }
+
+    /* ---- Calendar and tables: ruled paper ---- */
+    .gz-calendar__day, .gz-calendar__nav { border: 0; border-radius: 12px; background: none; box-shadow: none; translate: none; }
+    @media (hover: hover) { .gz-calendar__day:hover:not(:disabled), .gz-calendar__nav:hover { translate: none; background: var(--gz-sheet-wash); box-shadow: none; } }
+    .gz-calendar__cell:is([data-in-range], [data-range-start], [data-range-end]) { background: var(--gz-sheet-patch); }
+    .gz-calendar__day[data-selected][data-marked]::after { box-shadow: none; background: currentColor; }
+    .gz-calendar__day[data-today]:not([data-selected]) { box-shadow: inset 0 0 0 1.5px var(--gz-sheet-edge); }
+    :scope .gz-calendar__day[data-selected]:not(:disabled) { border: 0; background: var(--gz-primary); color: var(--gz-primary-text); box-shadow: none; translate: none; }
+    :is(.gz-table__header, .gz-table__head) { background: none; }
+    .gz-table__head { font-style: italic; }
+    .gz-table--data .gz-table__head { background: var(--gz-sheet); } /* sticky: rows pass under it */
+    .gz-table :is(.gz-table__head, .gz-table__row, .gz-table__cell) { border-bottom: 1px solid var(--gz-sheet-ink); }
+    .gz-table__footer { background: var(--gz-sheet-wash); box-shadow: inset 0 1px 0 var(--gz-sheet-edge); }
+    .gz-table--data .gz-table__body .gz-table__row[data-state="selected"] .gz-table__cell { background: var(--gz-sheet-patch); }
+    .gz-dt__select-bar { border-bottom: 1px solid var(--gz-sheet-ink); background: var(--gz-sheet-wash); }
 
     /* ---- Clock chip ---- */
-    .gz-clock[data-variant="chip"] { --sheet-out: 5px; min-height: 44px; padding: 4px 22px 4px 12px; border-radius: 24px; gap: 8px; }
+    .gz-clock[data-variant="chip"] { --sheet-out: 12px; min-height: 44px; padding: 4px 22px 4px 12px; border-radius: 24px; gap: 8px; }
     .gz-clock[data-variant="chip"] :is(.gz-clock__time, .gz-clock__day) { font-size: 1.1rem; }
     .gz-clock__chiptext { display: flex; align-items: baseline; gap: 10px; }
 
-    /* ---- Tool Dock (new) and its colour swatches ---- */
-    .gz-tool-dock { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 8px 24px; border-radius: 30px; }
+    /* ---- Tool dock and its swatches ---- */
+    .gz-tool-dock { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 8px 24px; }
     .gz-tool-dock .gz-toggle-group { flex-wrap: nowrap; }
-    .gz-tool-dock > .gz-separator { height: 48px; }
+    .gz-tool-dock > .gz-separator[data-orientation="vertical"] { height: 48px; }
     .gz-tool-dock .gz-toggle:not(.gz-swatch) { flex-direction: column; gap: 0; width: 76px; height: 68px; padding: 2px; }
     .gz-tool-dock .gz-toggle:not(.gz-swatch) svg { width: 46px; height: 42px; }
     .gz-tool-dock .gz-toggle > span { font-size: .84rem; line-height: 1.25; color: var(--gz-text); }
@@ -6240,9 +6451,21 @@
     .gz-swatch > i { width: 30px; height: 30px; border-radius: 9px; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(59 38 24 / .3), inset 0 0 8px rgb(59 38 24 / .22); }
     .gz-swatch[data-state="on"] { background: none; }
     .gz-swatch[data-state="on"] > i { outline: 2px solid var(--gz-text); outline-offset: 3px; }
-    @container (max-width: 700px) {
-      .gz-tool-dock { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+
+    /* ---- Game boards keep their shapes and their meaning colours, without walls ---- */
+    :is(.gz-timer__dial, .gz-clock__tag, .gz-price, .gz-rarity, .gz-currency, .gz-currency__add, .gz-scoreboard__row,
+        .gz-combo__badge, .gz-slot, .gz-gallery__card, .gz-tcard__face, .gz-portrait__frame, .gz-character__level, .gz-minimap,
+        .gz-inventory__tabs, .gz-inventory__sort, .gz-shop__tabs, .gz-shop__item, .gz-perks__card, .gz-buffs__buff,
+        .gz-skill__face, .gz-skill__side, .gz-craft__tabs, .gz-craft__recipe, .gz-orders__note, .gz-ranks__tabs, .gz-ranks__row,
+        .gz-quests__row, .gz-ach__badge, .gz-daily__tile, .gz-dialogue__choice, .gz-reward__item, .gz-plot__tile, .gz-cal__day,
+        .gz-gameshell__strip, .gz-ach__medal, .gz-character__portrait, .gz-craft__bench, .gz-clock__sky, .gz-dialogue__portrait,
+        .gz-dialogue__name, .gz-minimap__view, .gz-orders__pin, .gz-perks__check, .gz-quests__giver, .gz-ranks__step,
+        .gz-shop__ribbon, .gz-skill__points, .gz-skill__stage, .gz-skill__badge, .gz-skill__zoom, .gz-tcard__head, .gz-tcard__art) {
+      box-shadow: none;
+      text-shadow: none;
     }
+    :is(.gz-inventory__tab, .gz-shop__tab, .gz-ranks__tab, .gz-craft__tab, .gz-craft__recipe)[aria-selected="true"] { background: var(--gz-sheet-patch); color: var(--gz-text); translate: none; box-shadow: none; }
+    @media (prefers-reduced-motion: reduce) { .gz-button, .gz-toggle { transition: none; } }
   }
 }
 
@@ -6289,7 +6512,7 @@
 
 /* A section switched back to plastic or glass inside paper: the paper tokens above are custom properties and inherit, so the
    kit's own values are written again here. Zero specificity (:where): a palette or material rule on the element itself still
-   wins; only the inherited paper value loses. The values are tokens.css's :root and per-palette blocks (tests/paper-css.test.mjs). */
+   wins; only the inherited paper value loses. The values are tokens.css's :root and per-palette blocks (tests/pencil-css.test.mjs). */
 :where([data-material="pencil"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"], [data-material="paper"])) {
   --gz-depth-lift: 7px;
   --gz-depth-lift-hover: 9px;

@@ -554,7 +554,7 @@ ${agentPrompt}
 
 ## Agent install procedure
 
-The steps an agent follows after reading the prompt (new or existing project, any stack, baseline build and tests, no overwrites, four materials):
+The steps an agent follows after reading the prompt (new or existing project, any stack, baseline build and tests, no overwrites, five materials):
 
 ~~~~text
 ${agentProcedure}

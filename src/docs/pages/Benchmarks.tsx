@@ -49,7 +49,7 @@ export default function Benchmarks() {
       <header className="doc-hero-band">
         <h1 className="doc-h1">Benchmarks</h1>
         <p className="doc-lead">
-          Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement.{" "}
+          Compare the same controls across five materials. Local runs stay in this browser; keep this tab visible during measurement.{" "}
           <a href="/docs/motion/#studio">Measure motion by profile →</a>
         </p>
       </header>

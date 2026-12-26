@@ -202,7 +202,7 @@ npm install three @react-three/fiber @react-three/xr
 
 ```tsx
 // once, in your root entry file (src/main.tsx, app/layout.tsx, pages/_app.tsx or app/root.tsx)
-import "@goozz-ui/ui/fonts.css";  // fonts (optional): Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material
+import "@goozz-ui/ui/fonts.css";  // fonts (optional): Goozz Sans by default (Plastic, Glass); Goozz Paper in Paper and Pencil
 import "@goozz-ui/ui/styles.css"; // tokens, palettes, components, motion
 
 import { Button, Card, CardTitle, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";

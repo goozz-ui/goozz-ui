@@ -1,5 +1,5 @@
 // Draws the torn sheet of the Paper material into src/styles/paper.css: one nine-slice outline (corners, plus edges that repeat),
-// its burnt rim, and two seamless tiles (round folds, fibre). The browser paints each picture once, so a page full of sheets stays cheap.
+// its warm rim, the same pair with a baked shadow for sheets that scroll, and two seamless tiles (round folds, fibre). The browser paints each picture once, so a page full of sheets stays cheap.
 // Run after changing a number here: node scripts/build-paper.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const file = new URL("../src/styles/paper.css", import.meta.url);
@@ -33,10 +33,16 @@ if (dip > 8) throw new Error(`the tear dips ${dip.toFixed(1)}px in; past 8 it cu
 const uri = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg.replace(/\n\s*/g, "")).replace(/%20/g, " ").replace(/%3D/g, "=").replace(/%3A/g, ":").replace(/%2F/g, "/").replace(/%2C/g, ",").replace(/'/g, "'")}")`;
 const svg = (w, body) => uri(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}'>${body}</svg>`);
 const grey = "<feColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'";
+// PAD leaves room around the outline for the shadow: the mask lets a little of the brown there through.
+const PAD = 8, FULL = SIZE + 2 * PAD;
+// The brown stops 2px short: a tiled edge samples across to its far side, and drew a line where the parts meet.
+const LIP = 2 - PAD;
+const sheet = (y = PAD) => `<path d='${d}' transform='translate(${PAD} ${y})'`;
+const blur = (id, r) => `<filter id='${id}' x='-10%' y='-10%' width='120%' height='120%'><feGaussianBlur stdDeviation='${r}'/></filter>`;
 const art = {
-  sheet: svg(SIZE, `<path d='${d}'/>`),
-  rim: svg(SIZE, `<filter id='b' x='-10%' y='-10%' width='120%' height='120%'><feGaussianBlur stdDeviation='4.5'/></filter>
-    <g fill='none' stroke='#8a4f1c'><path d='${d}' stroke-width='11' opacity='.36' filter='url(#b)'/><path d='${d}' stroke-width='2' opacity='.16'/></g>`),
+  sheet: svg(FULL, `${blur("s", 2.6)}${sheet(PAD + 4)} opacity='.34' filter='url(#s)'/>${sheet()}/>`),
+  rim: svg(FULL, `${blur("b", 4.5)}<path fill='#4a2c14' fill-rule='evenodd' d='M${LIP}${LIP}H${SIZE - LIP}V${SIZE - LIP}H${LIP}Z${d}' transform='translate(${PAD} ${PAD})'/>
+    <g fill='none' stroke='#8a4f1c'>${sheet()} stroke-width='11' opacity='.36' filter='url(#b)'/>${sheet()} stroke-width='2' opacity='.16'/></g>`),
   fold: svg(400, `<filter id='f' filterUnits='userSpaceOnUse' x='-40' y='-40' width='480' height='480' color-interpolation-filters='sRGB'>
     <feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='1' seed='21' stitchTiles='stitch' x='0' y='0' width='400' height='400'/>
     <feTile/>${grey} result='h'/><feOffset dx='6' dy='7'/>

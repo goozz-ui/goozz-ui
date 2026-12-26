@@ -46,7 +46,7 @@ export function Introduction() {
       </section>
       <section className="doc-row">
         <div>
-          <h3 className="doc-h3">Seven palettes &amp; four materials</h3>
+          <h3 className="doc-h3">Seven palettes &amp; five materials</h3>
           <p>Every component works in each <Link to="/docs/palettes">palette</Link>, from pure White to pure Black, and in <Link to="/docs/materials">Plastic, Liquid Glass, Paper, Pencil and Business</Link>. All text pairs pass WCAG AA, and motion respects reduced motion.</p>
         </div>
         <div className="doc-row__demo">
