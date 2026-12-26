@@ -74,14 +74,24 @@ export class Land {
     return out.set(this.height(x - e, z) - this.height(x + e, z), 2 * e, this.height(x, z - e) - this.height(x, z + e)).normalize();
   }
 
+  /* past the edge of the map there is no mask: dry woodland without a trail, as the ground is painted there */
   private at(d: Uint8ClampedArray, x: number, z: number, c: number) {
-    return d[(Math.min(Math.max(z | 0, 0), SIZE - 1) * SIZE + Math.min(Math.max(x | 0, 0), SIZE - 1)) * 4 + c] / 255;
+    return x < 0 || z < 0 || x >= SIZE || z >= SIZE ? (c === 1 ? 0.75 : 1) : d[(Math.min(Math.max(z | 0, 0), SIZE - 1) * SIZE + Math.min(Math.max(x | 0, 0), SIZE - 1)) * 4 + c] / 255;
   }
   /** metres to open water, up to 12 */
   water(x: number, z: number) { return this.at(this.mask, x, z, 0) * 12; }
   trees(x: number, z: number) { return this.at(this.mask, x, z, 1); }
   /** metres to the trail, up to 8 */
   trail(x: number, z: number) { return this.at(this.mask, x, z, 2) * 8; }
+
+  /** How much sky the ground sees between the crowns, and from which side it comes: r = open, gb = the bright side. `t` = x, z, reach of each crown. */
+  canopy(t: number[][]) {
+    const S = SIZE, D = new Float32Array(S * S), d = new Uint8Array(S * S * 4);
+    for (const [x, z, r] of t) { const R = r * 1.7; for (let j = Math.max(0, Math.ceil(z - R)); j <= Math.min(S - 1, z + R); j++) for (let i = Math.max(0, Math.ceil(x - R)); i <= Math.min(S - 1, x + R); i++) { const q = 1 - ((i - x) ** 2 + (j - z) ** 2) / (R * R); if (q > 0) D[j * S + i] += q * q; } }
+    const at = (i: number, j: number) => D[Math.min(Math.max(j, 0), S - 1) * S + Math.min(Math.max(i, 0), S - 1)];
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const o = (j * S + i) * 4, gx = at(i - 2, j) - at(i + 2, j), gz = at(i, j - 2) - at(i, j + 2), l = Math.max(1, Math.hypot(gx, gz)); d[o] = 255 * Math.exp(-0.85 * D[o / 4]); d[o + 1] = 127.5 + (127.5 * gx) / l; d[o + 2] = 127.5 + (127.5 * gz) / l; d[o + 3] = 255; }
+    const x = new THREE.DataTexture(d, S, S); x.minFilter = x.magFilter = THREE.LinearFilter; x.needsUpdate = true; return x;
+  }
 
   /** One sweep over the map towards the sun: how high does the shadow reach over every square metre? */
   castShade(sun: THREE.Vector3) {

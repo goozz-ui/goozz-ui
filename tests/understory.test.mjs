@@ -28,22 +28,23 @@ test("jumping is told on both kinds of screen, and the frame rate shows", () => 
 });
 
 test("every goal has what the engine needs to finish it, and every note can be found", async () => {
-  const { CHAPTERS, NOTES, FOUND } = await import("../src/docs/understory/chapters.ts"); assert.equal(CHAPTERS.length, 6); assert.equal(FOUND.length, 6);
+  const { CHAPTERS, NOTES } = await import("../src/docs/understory/chapters.ts"); assert.equal(CHAPTERS.length, 6); const found = [["print", "water", "deer"], ...CHAPTERS.slice(1).map((c) => c.goals.flatMap((g) => g.note ?? []))];
   CHAPTERS.forEach((c, i) => {
     if (i) assert.ok(c.light, `${c.id} has its own light`);
     c.goals.forEach((g, k) => {
       const name = `${c.id} ${k}`; if (g.kind === "own") return assert.equal(i, 0, name);
+      if (g.kind === "vista") assert.ok(k < c.goals.length - 1, `${name}: a story ends with the hiker still walking`);
       if (g.kind === "use" || g.kind === "vista") assert.ok(g.prompt, `${name} prompt`);
       if (g.kind === "vista") assert.ok(g.view, `${name} view`);
       if (g.kind === "still") assert.ok(g.secs, `${name} secs`);
       if (g.kind === "watch") assert.ok(g.see, `${name} see`);
       if (g.kind === "dark") assert.ok(c.lamp, `${name} lamp`);
       assert.ok(Math.min(...c.path.map((p) => Math.hypot(p[0] - g.at[0], p[1] - g.at[1]))) < 20, `${name} lies near the path`);
-      if (g.note) assert.ok(NOTES[g.note] && FOUND[i].includes(g.note), `${name} note ${g.note}`);
+      if (g.note) assert.ok(NOTES[g.note] && found[i].includes(g.note), `${name} note ${g.note}`);
     });
-    assert.ok(c.end.title && c.end.text);
+    assert.ok(Math.max(...c.start.slice(0, 2).map((v) => Math.abs(v - 320))) < 312, `${c.id} starts inside the map`);
   });
-  assert.deepEqual(FOUND.flat().sort(), Object.keys(NOTES).sort());
+  assert.deepEqual(found.flat().sort(), Object.keys(NOTES).sort());
 });
 
 test("the sound rings close without a seam, so wind and water never tick or start over", async () => {
@@ -61,7 +62,15 @@ test("rock faces are solid, and thin grass keeps its fuller picture near the pla
   const w = read("src/docs/understory/world.ts"); assert.match(w, /\^\(rock_moss\|rock_face\|boulder/); assert.match(w, /keep: t === "sedge" \|\| t === "grass"/);
 });
 
-test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", async () => {
+test("sharpness lost in a slow moment comes back, and a machine at its limit is not teased for ever", async () => {
+  const { pace, sharp } = await import("../src/docs/understory/sharp.ts"), s = sharp(), run = (n, fps) => { for (let i = 0; i < n; i++) pace(s, fps, 4 / 3); };
+  run(2, 30); assert.equal(s.scale, 0.85); run(60, 60); assert.ok(Math.abs(s.scale - 4 / 3) < 1e-9); run(1, 48); assert.ok(s.scale >= 1 && s.scale < 1.2);
+  // frames come easily only while the picture is coarse: how often does it change its mind in an hour?
+  const m = sharp(); let turns = 0, was = 1; for (let i = 0; i < 2400; i++) { pace(m, m.scale > 0.9 ? 35 : 60, 1); if (m.scale !== was) turns++; was = m.scale; } assert.ok(turns < 40, `${turns} changes`); assert.ok(m.scale >= 0.55);
+});
+
+// the quick CI job installs no packages
+test("the hiker's steps cover the ground he covers, at every speed, and standing still is a number", { skip: !existsSync(new URL("node_modules/three", root)) }, async () => {
   const { gait, GAITS } = await import("../src/docs/understory/hiker.ts"), b = readFileSync(new URL("ranger.glb", dir)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
   for (const { clip, T } of GAITS) { const a = j.animations.find((x) => x.name === clip); assert.ok(a, `no clip ${clip}`); assert.ok(Math.abs(Math.max(...a.samplers.map((s) => j.accessors[s.input].max[0])) - T) < 0.02, `${clip} is not ${T} s`); }
   let was = 0; for (let v = 0; v <= 5.6; v += 0.1) { const { share, rate } = gait(v); assert.ok(Number.isFinite(rate) && share.every((x) => x >= 0 && x <= 1) && share[0] + share[1] + share[2] < 1.0001, `at ${v}`); assert.ok(rate >= was - 0.02, `slower steps at ${v}`); was = rate; }

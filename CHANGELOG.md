@@ -1,5 +1,25 @@
 # Goozz UI changelog
 
+## 0.42.2 · 2026-12-26
+
+### Fixed
+
+- Understory: when the frame rate dropped once, the picture stayed less sharp until the page was reloaded. The sharpness now comes back when the frames come easily again.
+- Understory: a young tree between the camera and the hiker opens up, so he is never hidden behind a branch.
+- Understory: the forest floor no longer smears on slopes, or shows a repeating pattern far away.
+
+### Changed
+
+- Understory is an open world. There are no levels to unlock and no end screens: walk anywhere in the valley from the first step, in any order. Where a story begins, the hiker may take it or walk past, and when it is done the walk goes on.
+- Understory: nothing stops the hiker but wood and stone. He climbs any slope or cliff with his hands, swims where the water is deep, steps over the fallen trunk by himself, and finds his way round trees he runs into.
+- Understory: the edge of the map is gone. The forest grows on in every direction, for more than two kilometres, with the same ground, plants and light.
+- Understory: a view that takes the camera can be left by walking on.
+- Understory: the map shows where every story begins and takes you there. The pond stays full once the dam is mended, and animals are out in the part of the valley you walk through.
+- Understory: in the first part the sun climbs above the hill while you walk, so it reaches the forest floor and throws long shadows.
+- Understory: light under the trees comes from the gaps between them, and the eye adapts slowly between shade and open ground.
+- Understory: low plants cover the floor between the ferns, and the needles of young trees are darker.
+- Understory: the mirror of the lake is drawn only where the lake can be seen, so the forest has less to draw.
+
 ## 0.42.1 · 2026-12-25
 
 ### Fixed
