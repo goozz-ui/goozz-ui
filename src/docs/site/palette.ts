@@ -100,7 +100,7 @@ export function useMaterial() {
   );
 }
 
-// Paper motion (only offered while the material is Paper): "off" (default, drawn at once), "draw" (components are drawn in,
+// Pencil motion (only offered while the material is Pencil): "off" (default, drawn at once), "draw" (components are drawn in,
 // no pencil) or "pencil" (drawn in by a pencil). Same tiny-store pattern; PaperRuntime re-inits the painter when it changes.
 export { isPaperMotionChoice, paperOptionsFor, type PaperMotionChoice } from "./paper-motion";
 const PKEY = "gz-paper-motion";

@@ -1,4 +1,4 @@
-// The Parchment sample's world: a tea house on a lotus pond, built from bevelled boxes with every tile and stone a little off.
+// The Paper sample's world: a tea house on a lotus pond, built from bevelled boxes with every tile and stone a little off.
 import * as React from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -181,7 +181,7 @@ function House({ wall }: { wall: string }) {
   );
 }
 
-export default function ParchmentIsland({ wall, still, phone }: { wall: string; still: boolean; phone: boolean }) {
+export default function PaperIsland({ wall, still, phone }: { wall: string; still: boolean; phone: boolean }) {
   return (
       <Canvas shadows="soft" dpr={[1, 2]} camera={{ fov: phone ? 37 : 21.5, position: [5.6, 7.6, 12.4], near: 1, far: 60 }} onCreated={({ camera }) => camera.lookAt(phone ? 0 : -0.45, phone ? 0.2 : 0.62, 0)} gl={{ preserveDrawingBuffer: true }} aria-label="A tea house on a small island in a lotus pond">
         <hemisphereLight args={["#dcecf5", "#a99d8a", 1.45]} />

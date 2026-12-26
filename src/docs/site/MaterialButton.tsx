@@ -26,6 +26,12 @@ export function MaterialGlyph({ attr, size = 22 }: { attr: HomeMaterial["attr"];
         </g>
       )}
       {attr === "paper" && (
+        <g strokeLinejoin="round" strokeLinecap="round">
+          <path d="M5 4.6c2-1.4 3.6.6 6 0s4.400-1.2 7 .2c1.9 1.300.5 3 1 5.200s1.1 3.600.2 6.200-2.2 3.700-4.7 3.100-3.400.8-5.800.4-4.300.4-4.900-2.200.8-3.500.1-6-.8-5.6 1.100-6.900Z" fill="var(--gz-surface)" stroke="var(--gz-outline)" strokeWidth="1.8" />
+          <path d="M8 10h8M8 14h5" fill="none" stroke="var(--gz-text-muted)" strokeWidth="1.6" />
+        </g>
+      )}
+      {attr === "pencil" && (
         <>
           <path d="M5 4.5h10l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6A1.5 1.5 0 0 1 5.5 4.5Z" fill="var(--gz-surface)" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />
           <path d="M15 4.5v4h4" fill="var(--gz-surface-sunken)" stroke="var(--gz-outline)" strokeWidth="2" strokeLinejoin="round" />

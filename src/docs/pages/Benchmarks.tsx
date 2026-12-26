@@ -205,7 +205,7 @@ export default function Benchmarks() {
 
       <h2 className="doc-h2" id="method">Method</h2>
       <div className="bench-method">
-        <p className="doc-p">After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper uses its CSS skin. Frame intervals above 25 ms proxy missed frames at 60 Hz.</p>
+        <p className="doc-p">After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper and Pencil use their CSS skins. Frame intervals above 25 ms proxy missed frames at 60 Hz.</p>
         <p className="doc-p m-0">Run <code className="doc-inline">pnpm benchmark</code> for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only.</p>
       </div>
 

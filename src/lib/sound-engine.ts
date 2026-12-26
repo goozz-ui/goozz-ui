@@ -366,7 +366,7 @@ export function soundMaterialFor(target?: Element | null): GoozzSoundMaterial {
   const doc = typeof document === "undefined" ? null : document;
   const from = target ?? (doc?.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null);
   const value = from?.closest?.("[data-material]")?.getAttribute("data-material") ?? doc?.documentElement.getAttribute("data-material");
-  return value === "glass" || value === "paper" ? value : "plastic";
+  return value === "pencil" ? "paper" : value === "glass" || value === "paper" ? value : "plastic";
 }
 
 const CUES: GoozzSoundCue[] = ["press", "release", "hover", "panelOpen", "panelClose", "drag", "drop", "tick", "success", "error"];

@@ -1,295 +1,109 @@
 /* ==========================================================================
-   Goozz UI — Paper material (prototype v3): every component is drawn in coloured pencil on paper
-   <html data-material="paper">  (or any section; nested data-material="plastic" or "glass" switches back)
-   Per component (not an overlay):
-   - outline: coloured pencil in the component's own hue, doubled, and hand-wobbled (SVG displacement, ~1px)
-   - fill: crayon strokes in the SAME hue (a neutral-grey layer multiplied onto the component colour), paper tooth on pale ones
-   - shading: pencil hatching along the bottom edge, like the illustrations
-   - wall: smooth clay under the sheet (no hatching)
-   Works alone (CSS-only look). The painter (@goozz-ui/ui/paper) upgrades it: each component gets its own canvas
-   drawing in [data-paper-art].
+   Goozz UI — Paper material: quiet paper. One sheet, one torn edge; what lies on it is flat ink.
+   <html data-material="paper">  (or any section)
+   shortcut: covers only the components of the two sample screens in src/shots/paper.tsx, draw the rest once the look is approved.
    ========================================================================== */
-
 [data-material="paper"]:not(#_) {
-  --paper-line: color-mix(in srgb, var(--gz-surface-wall) 50%, var(--gz-outline));   /* the pencil of plain parts */
-  --gz-paper-sheen: linear-gradient(180deg, rgb(255 255 255 / .34), rgb(255 255 255 / .06) 38%, rgb(255 255 255 / 0) 60%);
-  /* three hand-wobble variants: neighbours cycle through them so repeated tiles never share one outline */
-  --gz-paper-wobble-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
-  --gz-paper-wobble-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='2' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
-  --gz-paper-wobble-c: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w' x='-4%25' y='-12%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='2' seed='23' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.2' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/svg%3E#w");
-  /* pencil outline colour: same family as the palette, never black (hex per palette below, for Goozz Spatial) */
-  --gz-outline: color-mix(in srgb, var(--gz-outline-soft) 80%, var(--gz-surface-wall));
-  --gz-depth-lift: 6px;
-  --gz-depth-lift-hover: 8px;
-  /* paper has no gloss: no satin dome, no glint, no rim light, no bevel lip (2D and Goozz Spatial both read these) */
+  --gz-font-family: "Goozz Paper", "Goozz Sans Text", system-ui, sans-serif;
+  --gz-sheet: color-mix(in srgb, var(--gz-surface-top) 84%, var(--gz-secondary));
+  --gz-sheet-ink: color-mix(in srgb, var(--gz-text) 26%, transparent);         /* hairlines */
+  --gz-sheet-patch: color-mix(in srgb, var(--gz-secondary) 46%, var(--gz-surface-top)); /* the chosen scrap */
+  /* drawn by scripts/build-paper.mjs: the round torn outline, its burnt rim, and two seamless tiles */
+  --gz-paper-sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z'/%3E%3C/svg%3E");
+  --gz-paper-rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='4.5'/%3E%3C/filter%3E%3Cg fill='none' stroke='%238a4f1c'%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' stroke-width='11' opacity='.36' filter='url(%23b)'/%3E%3Cpath d='M48 5.4C52.3 5.4 56.5 4.8 60.8 4.7C65 4.6 69.3 5 73.5 5.5C77.8 6 82 6.4 86.3 5.7C90.5 5 94.8 3.4 99 2C103.3 0.5 107.5 -0.3 111.8 0C116 0.4 120.3 1.9 124.5 3.3C128.8 4.8 133 6 137.3 6.4C141.5 6.8 145.8 6.6 150 6.2C154.3 5.8 158.5 5.2 162.8 4.5C167 3.9 171.3 3.2 175.5 2.9C179.8 2.6 184 2.8 188.3 3.3C192.5 3.9 196.8 4.7 201 4.8C205.3 5 209.5 4.4 213.8 3.6C218 2.7 222.3 1.8 226.5 1.9C230.8 1.9 235 2.8 239.3 3.8C243.5 4.7 247.8 5.4 252 5.4C280.8 5.4 293.7 19.2 293.7 48C293.7 52.3 294.1 56.5 294.6 60.8C295 65 295.4 69.3 295.8 73.5C296.1 77.8 296.6 82 297 86.3C297.4 90.5 297.6 94.8 297.5 99C297.3 103.3 296.6 107.5 296.1 111.8C295.6 116 295.4 120.3 295.8 124.5C296.1 128.8 297 133 297.4 137.3C297.7 141.5 297.4 145.8 296.5 150C295.6 154.3 294.1 158.5 293.4 162.8C292.7 167 292.7 171.3 293.4 175.5C294.2 179.8 295.4 184 296.2 188.3C297.1 192.5 297.7 196.8 297.9 201C298.2 205.3 298.4 209.5 298.3 213.8C298.3 218 298.1 222.3 297.4 226.5C296.8 230.8 295.8 235 295 239.3C294.2 243.5 293.7 247.8 293.7 252C293.7 276 276 296 252 296C247.8 296 243.5 295.3 239.3 294.8C235 294.3 230.8 294.3 226.5 295.1C222.3 295.8 218 297.3 213.8 298.3C209.5 299.3 205.3 299.7 201 299.2C196.8 298.7 192.5 297.4 188.3 296.2C184 295 179.8 294 175.5 293.4C171.3 292.8 167 292.7 162.8 293.2C158.5 293.6 154.3 294.7 150 295.8C145.8 296.9 141.5 297.9 137.3 298.1C133 298.3 128.8 297.6 124.5 296.7C120.3 295.9 116 295.2 111.8 295.3C107.5 295.4 103.3 296.4 99 297C94.8 297.7 90.5 297.9 86.3 297.3C82 296.6 77.8 295.4 73.5 294.8C69.3 294.2 65 294.3 60.8 294.8C56.5 295.3 52.3 296 48 296C17.3 296 3.9 282.7 3.9 252C3.9 247.8 3.9 243.5 4.3 239.3C4.7 235 5.3 230.8 5.5 226.5C5.6 222.3 5.3 218 4.9 213.8C4.4 209.5 4 205.3 4 201C3.9 196.8 4.3 192.5 4.4 188.3C4.5 184 4.3 179.8 3.8 175.5C3.3 171.3 2.7 167 2.6 162.8C2.4 158.5 2.7 154.3 2.9 150C3.1 145.8 3.1 141.5 3.2 137.3C3.2 133 3.4 128.8 4.1 124.5C4.9 120.3 6.2 116 7 111.8C7.8 107.5 7.9 103.3 6.8 99C5.8 94.8 3.8 90.5 2.5 86.3C1.2 82 0.6 77.8 1 73.5C1.4 69.3 2.5 65 3.1 60.8C3.8 56.5 3.9 52.3 3.9 48C3.9 22.1 22.1 5.4 48 5.4Z' stroke-width='2' opacity='.16'/%3E%3C/g%3E%3C/svg%3E");
+  --gz-paper-fold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='-40' y='-40' width='480' height='480' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='1' seed='21' stitchTiles='stitch' x='0' y='0' width='400' height='400'/%3E%3CfeTile/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='h'/%3E%3CfeOffset dx='6' dy='7'/%3E%3CfeComposite in2='h' operator='arithmetic' k2='-1.5' k3='2.4' k4='.03'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)'/%3E%3C/svg%3E");
+  --gz-paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .55' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .16 -.07'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
+  --gz-sheet-shadow: 0 9px 8px -3px var(--gz-contact);
+  --gz-depth-lift: 0px;
+  --gz-depth-lift-hover: 0px;
   --gz-shadow-plastic: none;
   --gz-shadow-specular: none;
-  --gz-shadow-rim: inset 0 0 0 transparent;
-  --gz-shadow-bevel: inset 0 0 0 transparent;
+  --gz-shadow-rim: 0 0 transparent;
+  --gz-shadow-bevel: 0 0 transparent;
+  --gz-shadow-well: 0 0 transparent;
 }
-
-/* Static hex pencil colour per palette (= outline-soft 80% + surface-wall 20%). Needed because Goozz Spatial parses token values with THREE.Color, which cannot read color-mix(). */
-:is([data-palette="village"] [data-material="paper"], [data-material="paper"][data-palette="village"]):not(#_) { --gz-outline: #976B48; }
-:is([data-palette="meadow"] [data-material="paper"], [data-material="paper"][data-palette="meadow"]):not(#_) { --gz-outline: #778750; }
-:is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]):not(#_) { --gz-outline: #9D6975; }
-:is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]):not(#_) { --gz-outline: #678292; }
-:is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]):not(#_) { --gz-outline: #3F3858; }
-:is([data-palette="white"] [data-material="paper"], [data-material="paper"][data-palette="white"]):not(#_) { --gz-outline: #7F7F7F; }
-:is([data-palette="black"] [data-material="paper"], [data-material="paper"][data-palette="black"]):not(#_) { --gz-outline: #5F5F5F; }
-/* Dark palettes: nothing to lift here. The painter draws dark sheets on a dark paper (sheetFor in src/paper/contrast.ts), so
-   the grain never lights up under the text: --gz-text-muted keeps the palette's own value (checked by scripts/check-paper-pixels.mjs). */
-
-/* A section switched back to plastic or glass inside paper: the paper tokens above are custom properties and inherit, so the
-   kit's own values are written again here. Zero specificity (:where): a palette or material rule on the element itself still
-   wins; only the inherited paper value loses. The values are tokens.css's :root and per-palette blocks (tests/paper-css.test.mjs). */
-:where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) {
-  --gz-depth-lift: 7px;
-  --gz-depth-lift-hover: 9px;
-  --gz-shadow-plastic: linear-gradient(166deg, rgb(255 255 255 / 0.36) 0%, rgb(255 255 255 / 0.14) 32%, rgb(255 255 255 / 0.02) 56%, rgb(0 0 0 / 0.11) 100%);
-  --gz-shadow-rim: inset 0 2px 0 rgb(255 255 255 / 0.65), inset 0 6px 10px -4px rgb(255 255 255 / 0.24);
-  --gz-shadow-bevel: inset 0 -4px 0 rgb(0 0 0 / 0.18), inset 0 -10px 12px -8px rgb(0 0 0 / 0.14);
-  --gz-shadow-specular: linear-gradient(90deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.36) 72%, transparent 100%);
-  --gz-outline: #5A3A28;
-}
-@media (prefers-color-scheme: dark) { :where(:root:not([data-theme]):not([data-palette]) [data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #0C0A14; } }
-:where(:root[data-theme="dark"]:not([data-palette]) [data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #0C0A14; }
-:where(:is([data-palette="village"] [data-material="paper"], [data-material="paper"][data-palette="village"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #5A3A28; }
-:where(:is([data-palette="meadow"] [data-material="paper"], [data-material="paper"][data-palette="meadow"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #3B4724; }
-:where(:is([data-palette="lotus"] [data-material="paper"], [data-material="paper"][data-palette="lotus"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #5B2E3C; }
-:where(:is([data-palette="river"] [data-material="paper"], [data-material="paper"][data-palette="river"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #2B4150; }
-:where(:is([data-palette="lantern"] [data-material="paper"], [data-material="paper"][data-palette="lantern"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #0C0A14; }
-:where(:is([data-palette="white"] [data-material="paper"], [data-material="paper"][data-palette="white"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #1F1F1F; }
-:where(:is([data-palette="black"] [data-material="paper"], [data-material="paper"][data-palette="black"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) { --gz-outline: #474747; }
 
 @layer components {
-  @scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"], [data-material="business"]) {
+  @scope ([data-material="paper"]) to ([data-material]:not([data-material="paper"])) {
+    /* ---- The sheet: the only part with an edge. Drawn behind, so the tear never bends the words. ---- */
+    :is(.gz-card, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) {
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 0;
+      border: 0;
+      background: var(--gz-sheet);
+      box-shadow: var(--gz-sheet-shadow);
+    }
+    :is(.gz-card, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
+      content: "";
+      display: block;
+      position: absolute;
+      inset: calc(-1 * var(--sheet-out, 8px)); /* the waves run outside the box, never into the words */
+      z-index: -1;
+      width: auto;
+      height: auto;
+      border: 1px solid transparent;
+      border-image: var(--gz-paper-rim) 48 fill / 48px / 0 round;
+      background: var(--gz-paper-fibre), var(--gz-paper-fold), var(--gz-sheet) border-box;
+      background-blend-mode: normal, soft-light;
+      -webkit-mask-box-image: var(--gz-paper-sheet) 48 fill / 48px / 0 round;
+      pointer-events: none;
+    }
+    .gz-card { border-radius: 32px; }
 
-    /* Every component is drawn by the painter (src/paper/painter.ts: dense pencil fill, a hand-drawn outline, a clay wall) and
-       its drawing replaces the face, the border and the wall (see [data-paper-art] below). What is written here is what the
-       drawing does not cover: the shape the painter traces (radius), the wobble of an undrawn component, plain paper for the
-       small parts that are not components, and the states (hover, press) that move a drawn piece. No crayon tile is laid over a
-       component: a tiled PNG repeats and reads as rain. */
+    /* ---- Buttons: round tool on its own scrap, a flat action, or the one coloured action of the screen ---- */
+    .gz-button { border: 0; margin-bottom: 0; border-radius: var(--gz-radius-full); box-shadow: none; text-shadow: none; }
+    .gz-button:not(.gz-button--sheet)::before { display: none; }
+    .gz-button--secondary { background: var(--gz-sheet-patch); }
+    .gz-button--sheet { --fg: var(--gz-text); --sheet-out: 4px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; }
+    .gz-button--sheet svg { width: 24px; height: 24px; }
+    .gz-button.gz-button--sheet:disabled:not([data-pending="true"]) { background: var(--gz-sheet); box-shadow: var(--gz-sheet-shadow); filter: none; }
+    .gz-button.gz-button--sheet:disabled:not([data-pending="true"])::before { display: block; }
+    .gz-button--sheet:disabled svg { opacity: .55; }
+    @media (hover: hover) { .gz-button:hover:not(:disabled) { translate: 0 -1px; box-shadow: none; } }
+    .gz-button:active:not(:disabled) { translate: 0 1px; scale: .98; box-shadow: none; }
 
-    /* ---- wobble: components the painter has not drawn (yet, or without the script) ---- */
-    :is(.gz-button:not(.gz-button--ghost), .gz-card, .gz-dialog, .gz-popover, .gz-toast, .gz-menu, .gz-sheet, .gz-alert, .gz-badge,
-        .gz-input, .gz-textarea, .gz-select, .gz-iteminfo, .gz-orders__note, .gz-slot, .gz-reward__item, .gz-currency, .gz-daily, .gz-daily__tile,
-        .gz-craft__recipe, .gz-quests__row, .gz-ach__badge, .gz-dialogue__choice, .gz-plot__tile, .gz-cal, .gz-qtrack, .gz-gameshell__panel, .gz-gauge) { filter: var(--gz-paper-wobble-a); }
-    :is(.gz-button, .gz-card, .gz-slot, .gz-daily__tile, .gz-craft__recipe, .gz-quests__row, .gz-ach__badge, .gz-reward__item, .gz-badge, .gz-plot__tile):nth-child(3n+2) { filter: var(--gz-paper-wobble-b); }
-    :is(.gz-button, .gz-card, .gz-slot, .gz-daily__tile, .gz-craft__recipe, .gz-quests__row, .gz-ach__badge, .gz-reward__item, .gz-badge, .gz-plot__tile):nth-child(3n) { filter: var(--gz-paper-wobble-c); }
+    /* ---- Things on the sheet: flat, told apart by a hairline ---- */
+    .gz-toggle-group { gap: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .gz-toggle { translate: none; min-height: 44px; border: 0; border-radius: 12px; background: none; box-shadow: none; }
+    .gz-toggle::after { inset: 0; }
+    .gz-toggle + .gz-toggle:not(.gz-swatch) { margin-left: 9px; }
+    .gz-toggle + .gz-toggle:not(.gz-swatch)::before { content: ""; position: absolute; left: -5px; top: 22%; bottom: 22%; width: 1px; background: var(--gz-sheet-ink); }
+    .gz-toggle[data-state="on"] { translate: none; background: var(--gz-sheet-patch); box-shadow: none; color: var(--gz-text); font-style: italic; }
+    @media (hover: hover) { .gz-toggle:hover { translate: 0 -1px; } }
+    .gz-separator { background: var(--gz-sheet-ink); box-shadow: none; }
+    .gz-separator[data-orientation="horizontal"] { height: 1px; }
+    .gz-separator[data-orientation="vertical"] { width: 1px; }
+    .gz-badge { border: 0; background-image: none; box-shadow: none; text-shadow: none; }
+    .gz-input { border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--gz-text) 62%, transparent); border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--gz-secondary) 18%, transparent); box-shadow: none; }
+    .gz-progress { height: 10px; border: 0; background: color-mix(in srgb, var(--gz-text) 13%, transparent); box-shadow: none; }
+    .gz-progress__fill { border: 0; background-image: none; box-shadow: none; }
+    .gz-switch { border: 0; background: color-mix(in srgb, var(--gz-text) 52%, var(--gz-sheet)); box-shadow: none; }
+    .gz-switch[data-state="checked"] { background: var(--gz-success); }
+    .gz-switch__thumb { border: 0; translate: 0 0; background: var(--gz-surface-top); box-shadow: 0 1px 2px var(--gz-contact); }
+    .gz-switch[data-state="checked"] .gz-switch__thumb { translate: 34px 0; }
 
-    /* ---- Button: the painter draws it; undrawn, a pastel sheet with a pencil line and a clay wall ---- */
-    .gz-button:where(:not(.gz-button--ghost)) {
-      --paper-face: color-mix(in srgb, var(--face) 93%, rgb(255 255 255));
-      --paper-line: color-mix(in srgb, var(--face) 56%, var(--gz-outline));
-      --paper-wall: color-mix(in srgb, var(--wall) 62%, var(--face));
-      border: 2.5px solid var(--paper-line);
-      border-radius: 15px;
-      background-color: var(--paper-face);
-      text-shadow: none;
-      box-shadow:
-        0 0 0 1.5px color-mix(in srgb, var(--paper-line) 30%, transparent),   /* second pencil line */
-        0 var(--lift) 0 var(--paper-wall),
-        0 calc(var(--lift) + 10px) 18px -7px var(--gz-contact);
-    }
-    .gz-button::before { display: none; }
-    .gz-button[data-force="hover"] { translate: 0 -2px; rotate: -.5deg; }
-    @media (hover: hover) { .gz-button:hover:not(:disabled) { translate: 0 -2px; rotate: -.5deg; } }
-    .gz-button:active:not(:disabled), .gz-button[data-force="active"] {
-      rotate: 0deg;
-      box-shadow: inset 0 3px 6px -2px rgb(120 40 60 / .3), 0 1px 0 var(--paper-wall);
-    }
+    /* ---- Voice: places and times are written, not labelled ---- */
+    :is(.gz-card__title, .gz-clock__time, .gz-clock__day) { font-style: italic; font-weight: 600; }
 
-    /* ---- Ghost button: no sheet at rest; hover and press colour a pencil patch under the label, not plastic's flat
-       pill with a sunken well (components.css restyles both states, so both are drawn here) ---- */
-    .gz-button--ghost[data-force="hover"] {
-      border-radius: 15px;
-      background-color: color-mix(in srgb, var(--gz-secondary) 32%, transparent);
-      background-image: none;
-      box-shadow: none;
-      rotate: -.5deg;
-    }
-    @media (hover: hover) {
-      .gz-button--ghost:hover:not(:disabled) {
-        border-radius: 15px;
-        background-color: color-mix(in srgb, var(--gz-secondary) 32%, transparent);
-        background-image: none;
-        box-shadow: none;
-        rotate: -.5deg;
-      }
-    }
-    .gz-button--ghost:active:not(:disabled), .gz-button--ghost[data-force="active"] {
-      border-radius: 15px;
-      background-color: color-mix(in srgb, var(--gz-secondary) 58%, transparent);
-      background-image: none;
-      box-shadow: inset 0 2px 5px -2px rgb(120 40 60 / .28);
-      translate: 0 1px;
-      rotate: 0deg;
-    }
+    /* ---- Clock chip ---- */
+    .gz-clock[data-variant="chip"] { --sheet-out: 5px; min-height: 44px; padding: 4px 22px 4px 12px; border-radius: 24px; gap: 8px; }
+    .gz-clock[data-variant="chip"] :is(.gz-clock__time, .gz-clock__day) { font-size: 1.1rem; }
+    .gz-clock__chiptext { display: flex; align-items: baseline; gap: 10px; }
 
-    /* ---- Photo tiles: the frame is drawn around the picture, not over it ---- */
-    .gz-photos__thumb { overflow: visible; padding: 6px; }
-
-    /* ---- Carousel dots are too small to draw: a plain pencil ring ---- */
-    .gz-carousel__dot::before { border-width: 1.5px; }
-
-    /* ---- The shapes the painter traces: its outline follows the element's own radius ---- */
-    :is(.gz-card, .gz-dialog, .gz-popover, .gz-toast, .gz-menu, .gz-sheet, .gz-alert, .gz-select, .gz-iteminfo, .gz-daily, .gz-gauge, .gz-accordion__item) { border-width: 2.5px; border-radius: 19px; }
-    :is(.gz-input, .gz-textarea) { border-width: 2px 2px 3px 2px; border-radius: 13px; }
-    /* the drawing has no state: focus, invalid and disabled are told by the outline around it */
-    .gz-input:focus-visible, .gz-input[data-force="focus"], .gz-textarea:focus-visible { outline: 1px dashed var(--gz-text); outline-offset: -4px; }
-    .gz-input-group:has(.gz-input-group__control:focus-visible), .gz-dropzone:is([data-over], :has(:focus-visible)) { outline: 1px dashed var(--gz-text); outline-offset: -4px; }
-    /* invalid: one frame. The painter draws the field's pencil line in the danger colour (src/paper/painter.ts), so no
-       outline is added around it (that read as a double border); undrawn, components.css already turns the border red.
-       Focus on an invalid field keeps the one dashed ring, in the danger colour, so the states never stack. */
-    :is(.gz-input, .gz-textarea)[aria-invalid="true"]:is(:focus-visible, [data-force="focus"]) { outline-color: var(--gz-danger); }
-    /* disabled: the drawing is the same as an enabled field's, so the field fades and loses its caret cursor */
-    :is(.gz-input, .gz-textarea):disabled { opacity: 0.6; cursor: not-allowed; }
-    /* a number field: one number on its own, so Goozz Paper's figures take their natural width ("12", not "1 2") */
-    .gz-input[type="number"] { font-variant-numeric: proportional-nums; }
-    /* a switch that is on: the painter takes a gradient's stops' average, and plastic's track runs from a near-black green, so
-       on a dark palette the drawn track came out olive. Its one colour is the bright success green, as a ticked box's is. */
-    .gz-switch[data-state="checked"] { background: var(--gz-success-bright); }
-    .gz-orders__note { border-radius: 7px; }
-    :is(.gz-slot, .gz-reward__item, .gz-tcard__art) { border-radius: 14px; }
-    .gz-badge { border-width: 2px; border-radius: 10px; }
-    /* a collectible card's frame is its element's colour (plastic paints it as a gradient into the outline colour: the painter would average that to grey) */
-    /* on a dark sheet the full frame colour is too light behind the foot's text */
-    .gz-tcard__front { background: light-dark(var(--frame), color-mix(in srgb, var(--element) 30%, var(--gz-surface-top))); }
-    .gz-tcard__back { background: var(--gz-primary); }
-    .gz-tcard__foil, .gz-tcard__glare { display: none; }   /* foil and glare are plastic gloss and specular */
-    .gz-avatar__fallback { background-image: none; }
-
-    /* ---- Plain paper: the small parts of a drawn component are not components. They sit flat on its sheet: no wall, no gloss,
-       no well, no tile; only a state (hover, selected, open) is a flat pencil patch. ---- */
-    :is(.gz-table__header, .gz-table__head, .gz-table__footer, .gz-table__row, .gz-table--data .gz-table__cell) { background: transparent; box-shadow: none; }
-    .gz-table__head, .gz-table__header { border-bottom-color: var(--paper-line); }
-    .gz-table__footer { box-shadow: none; border-top: 2px solid var(--paper-line); }
-    .gz-table--data :is(.is-pinned-edge-start, .is-pinned-edge-end) { box-shadow: none; }
-    @media (hover: hover) { .gz-table__body .gz-table__row:hover, .gz-table--data .gz-table__body .gz-table__row:hover .gz-table__cell { background: color-mix(in srgb, var(--gz-secondary) 30%, transparent); } }
-    .gz-table__row[data-state="selected"], .gz-table--data .gz-table__row[data-state="selected"] .gz-table__cell { background: color-mix(in srgb, var(--gz-reward) 28%, transparent); }
-    @media (hover: hover) { .gz-calendar__day:hover:not(:disabled) { border-color: transparent; translate: 0 -1px; box-shadow: none; background-color: color-mix(in srgb, var(--gz-secondary) 34%, transparent); } }
-    .gz-calendar__day[data-today], .gz-calendar__day[data-selected] { border-color: transparent; box-shadow: none; translate: none; }
-    @media (hover: hover) { .gz-select:hover:not(:disabled) { translate: 0 -1px; } }
-    .gz-menu__item { background: none; box-shadow: none; }
-    .gz-menu__item[data-highlighted] {
-      border-color: transparent; border-radius: 10px; translate: none; box-shadow: none; color: var(--gz-text);
-      background-color: color-mix(in srgb, var(--gz-text) 10%, transparent);
+    /* ---- Tool Dock (new) and its colour swatches ---- */
+    .gz-tool-dock { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 8px 24px; border-radius: 30px; }
+    .gz-tool-dock .gz-toggle-group { flex-wrap: nowrap; }
+    .gz-tool-dock > .gz-separator { height: 48px; }
+    .gz-tool-dock .gz-toggle:not(.gz-swatch) { flex-direction: column; gap: 0; width: 76px; height: 68px; padding: 2px; }
+    .gz-tool-dock .gz-toggle:not(.gz-swatch) svg { width: 46px; height: 42px; }
+    .gz-tool-dock .gz-toggle > span { font-size: .84rem; line-height: 1.25; color: var(--gz-text); }
+    .gz-swatch { width: 44px; min-width: 44px; height: 44px; padding: 0; }
+    .gz-swatch > i { width: 30px; height: 30px; border-radius: 9px; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(59 38 24 / .3), inset 0 0 8px rgb(59 38 24 / .22); }
+    .gz-swatch[data-state="on"] { background: none; }
+    .gz-swatch[data-state="on"] > i { outline: 2px solid var(--gz-text); outline-offset: 3px; }
+    @container (max-width: 700px) {
+      .gz-tool-dock { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
     }
-    @media (hover: hover) {
-      .gz-menu__item:hover:not([data-disabled]) {
-        border-color: transparent; border-radius: 10px; translate: none; box-shadow: none; color: var(--gz-text);
-        background-color: color-mix(in srgb, var(--gz-text) 10%, transparent);
-      }
-    }
-    .gz-menu__item--danger { color: var(--gz-danger-ink); }
-    .gz-menu__item--danger[data-highlighted] {
-      color: var(--gz-danger-ink); background-color: color-mix(in srgb, var(--gz-danger) 22%, transparent);
-    }
-    @media (hover: hover) {
-      .gz-menu__item--danger:hover:not([data-disabled]) {
-        color: var(--gz-danger-ink); background-color: color-mix(in srgb, var(--gz-danger) 22%, transparent);
-      }
-    }
-    .gz-accordion__trigger { background: transparent; box-shadow: none; }
-    .gz-accordion__trigger[data-state="open"] { background-image: none; background-color: color-mix(in srgb, var(--gz-secondary) 30%, transparent); }
-    @media (hover: hover) { .gz-accordion__trigger:hover { background-image: none; background-color: color-mix(in srgb, var(--gz-secondary) 30%, transparent); } }
-    .gz-accordion__trigger[data-state="open"] { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--gz-outline) 35%, transparent); }
-    /* a skill's name is a label, not a surface: a halo keeps it readable over the lines */
-    .gz-skill__name { background: none; text-shadow: 0 0 2px var(--gz-surface-sunken), 0 0 3px var(--gz-surface-sunken), 0 0 4px var(--gz-surface-sunken), 0 0 6px var(--gz-surface-sunken); }
-    /* a unit plate's side (ally, enemy) is an inset ring the drawing replaces: the drawn disc carries its tint */
-    .gz-plate__face { background: color-mix(in srgb, var(--side) 45%, var(--gz-surface-top)); }
-    /* a pass tile's rarity is its border colour, which the drawing replaces: the drawn tile carries the tint */
-    .gz-pass > li[data-state] .gz-pass__tile { background: color-mix(in srgb, var(--rarity, var(--gz-surface-top)) 30%, var(--gz-surface-top)); }
-    /* an ability's key and pill write their text in ::before, which the drawing takes: ::after writes it instead */
-    .gz-ability [data-paper-art][data-text]::after { content: attr(data-text); }
-    .gz-orders__time[data-urgent] { filter: none !important; }   /* the glint is a gloss on plastic; urgent stays red ink (!important: it beats the animation) */
-    .gz-gauge[data-selected="true"] { outline: 3px solid var(--gz-ring); outline-offset: 3px; }
-    /* the stage a game draws in is a plain frame: a pencil line, no wall */
-    .gz-gameshell { border-color: var(--paper-line); box-shadow: none; }
-    .gz-map { box-shadow: none; }   /* the sheet lies flat: no wall */
-    .gz-plot__crop--withered { filter: grayscale(.85); }
-    .gz-gameshell__panel, .gz-gameshell__menu--card { background-image: linear-gradient(180deg, var(--gz-surface-top), var(--gz-surface)); }
   }
 }
-
-@media (prefers-reduced-motion: reduce) { [data-material="paper"] .gz-button { transition: none; } }
-
-/* ==========================================================================
-   JS-painted mode (the painter, @goozz-ui/ui/paper). Without the script everything above still works as a CSS-only look.
-   With it, each component's own canvas drawing (wash + crayon strokes + pencil outline + clay wall) becomes its ::before.
-   ========================================================================== */
-[data-paper-raw] { transition: none !important; }
-[data-material="paper"] [data-paper-art]:not([data-paper-raw]) {
-  background: none !important; box-shadow: none !important; border-color: transparent !important; filter: none !important; text-shadow: none !important; isolation: isolate;
-}
-/* An input or a textarea cannot hold a ::before: its drawing is its own background (no pad, no lift: the outline sits inside the box) */
-[data-material="paper"] [data-paper-art][data-pp-bg]:not([data-paper-raw]) { background: var(--pp-art, none) 0 0 / 100% 100% no-repeat !important; }
-[data-material="paper"] [data-paper-art][data-pp-bg]::before { display: none !important; }
-/* A drawn piece's pencil line and wall lie outside its box: nothing may clip them */
-[data-material="paper"] [data-paper-art]:is(.gz-tcard__face, .gz-gallery__card, .gz-accordion__item, .gz-calendar, .gz-inventory, .gz-character) { overflow: visible; }
-/* A track keeps its overflow (its fill slides inside it, out of sight): the drawing then stops at its padding box, so the track's border gives way to the drawn outline */
-[data-material="paper"] [data-paper-art]:is(.gz-progress, .gz-statbar__track, .gz-timer__bar) { border-width: 0; }
-[data-material="paper"] [data-paper-art]::before {
-  content: "" !important; display: block !important; position: absolute; z-index: -1; pointer-events: none; width: auto; height: auto; transform: none; border-radius: 0;
-  left: calc(var(--pp-pad) * -1); top: calc(var(--pp-pad) * -1); right: calc(var(--pp-pad) * -1); bottom: calc((var(--pp-pad) + var(--pp-lift)) * -1);
-  background: var(--pp-art, none) 0 0 / 100% 100% no-repeat !important;   /* the drawing itself: a rule the painter adds (data-pp-a), or --pp-art */
-}
-
-/* A bottom sheet draws its handle on ::before: the drawing that takes it over must not keep the handle's place */
-[data-material="paper"] .gz-sheet--bottom[data-paper-art]::before { align-self: stretch; margin: 0; border: 0; }
-
-/* ---- per-component randomness from repetition (no CSS random() needed) -------------------------
-   Each element gets its position in four co-prime cycles. Together they only repeat every 2*3*5*7 = 210
-   siblings, so neighbours never look alike (the "cicada principle"). The painter turns the combination into
-   its own pencil: slightly different hue/chroma, hand pressure and stroke angle.
-   Not inherited, so a child never copies its parent's pick.
-   Knobs: --pp-ink (0.1-1, how hard the pencil presses; lower = lighter, content stands out)
-          --pp-random (0 = identical components, 1 = default, 2 = wilder), --pp-seed (any integer, reshuffle) */
-@property --pp-r2 { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --pp-r3 { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --pp-r5 { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --pp-r7 { syntax: "<number>"; inherits: false; initial-value: 0; }
-[data-material="paper"] :nth-child(2n)   { --pp-r2: 1; }
-[data-material="paper"] :nth-child(3n+1) { --pp-r3: 1; }
-[data-material="paper"] :nth-child(3n+2) { --pp-r3: 2; }
-[data-material="paper"] :nth-child(5n+1) { --pp-r5: 1; }
-[data-material="paper"] :nth-child(5n+2) { --pp-r5: 2; }
-[data-material="paper"] :nth-child(5n+3) { --pp-r5: 3; }
-[data-material="paper"] :nth-child(5n+4) { --pp-r5: 4; }
-[data-material="paper"] :nth-child(7n+1) { --pp-r7: 1; }
-[data-material="paper"] :nth-child(7n+2) { --pp-r7: 2; }
-[data-material="paper"] :nth-child(7n+3) { --pp-r7: 3; }
-[data-material="paper"] :nth-child(7n+4) { --pp-r7: 4; }
-[data-material="paper"] :nth-child(7n+5) { --pp-r7: 5; }
-[data-material="paper"] :nth-child(7n+6) { --pp-r7: 6; }
-
-/* ---- motion: components are drawn in front of you (the painter plays the drawing back, see MOTION in src/paper/grain.ts) -----------
-   Off by default (initPaperPencil draws everything at once); opt in with initPaperPencil(root, { motion }) or per area (most specific wins):
-     data-pp-motion="cartoon | draw | none"   on the element or any ancestor
-     --pp-motion: cartoon | draw | none        in CSS (inherited)
-     initPaperPencil(root, { motion: 'cartoon' | 'draw' | 'none' })   the page default
-   cartoon = on twos (12 steps a second), a pencil draws, line boil, lands with squash & stretch
-   The pencil (cartoon) can be toggled on its own: data-pp-pencil="show | none", --pp-pencil: show | none,
-     initPaperPencil(root, { pencil: true | false }); without it the drawing plays the same.
-   draw    = same drawing order, smooth, no pencil, no landing
-   Works with the kit's own motion: never sets `animation`, `transition` or `scale` on the component (Web Animations,
-   composited); follows the kit's --gz-motion-base (slower kit = slower drawing, 0ms = off); off with prefers-reduced-motion.
-   --pp-speed: 4 slows it down for review.
-   States: data-pp-wait = painted, waiting for its turn (in view, its container mostly drawn); data-pp-drawing = drawing. */
-@property --pp-c { syntax: "<number>"; inherits: true; initial-value: 1; }
-[data-material="paper"] [data-pp-wait] { visibility: hidden; }
-[data-material="paper"] :is([data-pp-wait], [data-pp-snap]) { transition: none !important; }   /* one frame: the kit's plastic shadow must not fade out in front of the drawing */
-[data-material="paper"] [data-pp-drawing="enter"] { color: color-mix(in srgb, currentColor calc(var(--pp-c, 1) * 100%), transparent); }
-[data-material="paper"] [data-pp-drawing="enter"] > :not([data-paper-art]):not([data-pp-wait]) {
-  clip-path: inset(-30% calc((1 - var(--pp-c, 1)) * 130% - 30%) -30% -30%);
-}
-@media (prefers-reduced-motion: reduce) { [data-material="paper"] [data-pp-wait] { visibility: visible; } }
-
-/* No flash of the plain look before the painter runs: put this in <head> (the second half is the fail-safe: if the painter
-   never starts, everything shows up after 2.5 s anyway):
-     <script>document.documentElement.classList.add('pp-motion');setTimeout(function(){if(!window.__ppReady)document.documentElement.classList.remove('pp-motion')},2500)</script>
-   A section switched back to plastic or glass inside a paper page is never held.
-   Only visibility is touched here: the kit's own entrance animations stay as they are (the painter holds them while a piece
-   waits, and plays them together with its drawing). */
-:is(.pp-motion[data-material="paper"], .pp-motion [data-material="paper"]) :is(.gz-button:not(.gz-button--ghost), .gz-card, .gz-gauge, .gz-dialog, .gz-popover, .gz-toast, .gz-iteminfo, .gz-daily, .gz-menu, .gz-sheet, .gz-alert, .gz-craft__recipe, .gz-quests__row, .gz-ach__badge, .gz-daily__tile, .gz-dialogue__choice, .gz-orders__note, .gz-reward__item, .gz-slot, .gz-currency, .gz-badge, .gz-status--pill, .gz-character__level, .gz-dialogue__name, .gz-timer__fill, .gz-gauge__bar-fill):not([data-paper-art]):not([data-pp-wait]):not(:is([data-material="plastic"], [data-material="glass"], [data-material="business"]) *) { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { :is(.pp-motion[data-material="paper"], .pp-motion [data-material="paper"]) :is(.gz-button:not(.gz-button--ghost), .gz-card, .gz-gauge, .gz-dialog, .gz-popover, .gz-toast, .gz-iteminfo, .gz-daily, .gz-menu, .gz-sheet, .gz-alert, .gz-craft__recipe, .gz-quests__row, .gz-ach__badge, .gz-daily__tile, .gz-dialogue__choice, .gz-orders__note, .gz-reward__item, .gz-slot, .gz-currency, .gz-badge, .gz-status--pill, .gz-character__level, .gz-dialogue__name, .gz-timer__fill, .gz-gauge__bar-fill):not([data-paper-art]) { visibility: visible; } }

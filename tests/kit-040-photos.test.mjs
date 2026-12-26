@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { TARGETS } from "../src/paper/painter.ts";
+import { TARGETS } from "../src/pencil/painter.ts";
 import { sortFiles } from "../src/lib/file-accept.ts";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
 test("a photo tile is framed in Paper without covering the picture", () => {
   assert.ok(TARGETS.some(([list]) => list.split(", ").includes(".gz-photos__thumb")));
-  assert.match(read("../src/styles/paper.css"), /\.gz-photos__thumb \{ overflow: visible; padding: \d+px; \}/);
+  assert.match(read("../src/styles/pencil.css"), /\.gz-photos__thumb \{ overflow: visible; padding: \d+px; \}/);
 });
 
 test("the big view never scales in: the carousel measures its slides as it opens", () => {

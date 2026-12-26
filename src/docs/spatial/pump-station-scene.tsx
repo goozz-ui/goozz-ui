@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { SpatialPaper } from "@/paper/spatial-paper";
+import { SpatialPencil } from "@/pencil/spatial-pencil";
 import { paperOptionsFor, usePaperMotion } from "../site/palette";
 import type { GaugeZone } from "@/components/ui/gauge";
 import {
@@ -327,7 +327,7 @@ function PumpStationAssembly({
 
 export default function PumpStationScene(props: PumpStationSceneProps) {
   const colors = useGoozzSpatialColors();
-  // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
+  // the visitor's Pencil motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
 
   const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR();
@@ -359,8 +359,8 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
 
       <XR store={store}>
         <SpatialSessionOrigin session={xrState.sessionMode} />
-        {/* Paper re-skins the station when the material is paper; otherwise it renders its children as they are */}
-        <SpatialPaper motion={paperMotion}>
+        {/* Pencil re-skins the station when the material is pencil; otherwise it renders its children as they are */}
+        <SpatialPencil motion={paperMotion}>
         {/* Goozz workshop floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
           <circleGeometry args={[6, 48]} />
@@ -378,7 +378,7 @@ export default function PumpStationScene(props: PumpStationSceneProps) {
           spatialPanelOpen={props.spatialPanelOpen}
           onSpatialPanelClose={props.onSpatialPanelClose}
         />
-        </SpatialPaper>
+        </SpatialPencil>
 
         <FramedOrbitControls preset={CAMERA_POSITIONS[props.cameraPreset]} />
       </XR>

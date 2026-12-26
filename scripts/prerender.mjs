@@ -92,7 +92,7 @@ const today = new Date().toISOString().slice(0, 10);
 //      rendered from. Nothing below is typed twice; scripts/agent-files.mjs checks the written files against it at the end of this build.
 const readJson = (rel) => JSON.parse(readFileSync(join(root, rel), "utf8"));
 const PACKAGE_ROLES = {
-  "@goozz-ui/ui": "components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter",
+  "@goozz-ui/ui": "components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter",
   "@goozz-ui/icons": "Goozz Icons, drop-in for lucide-react",
   "@goozz-ui/mcp": "MCP server with these docs",
 };
@@ -101,7 +101,7 @@ const packages = [["packages/goozz-ui", "/docs/installation"], ["packages/goozz-
   if (!PACKAGE_ROLES[pkg.name]) throw new Error(`${dir}: ${pkg.name} has no role line for llms.txt (PACKAGE_ROLES in scripts/prerender.mjs)`);
   return { name: pkg.name, version: pkg.version, description: pkg.description, role: PACKAGE_ROLES[pkg.name], docs, npm: `https://www.npmjs.com/package/${pkg.name}` };
 });
-const MATERIAL_LABELS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" };
+const MATERIAL_LABELS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", pencil: "Pencil", business: "Business" };
 if (AGENT_MATERIALS.join() !== Object.keys(MATERIAL_LABELS).join()) throw new Error(`The materials are ${AGENT_MATERIALS.join(", ")}: give each a label in MATERIAL_LABELS (scripts/prerender.mjs)`);
 if ([...AGENT_PALETTES].sort().join() !== Object.keys(ssr.tokens.palettes).sort().join()) throw new Error("AGENT_PALETTES (src/docs/agent-prompt.ts) and the palettes of tokens.json differ");
 const coreCount = COMPONENT_SECTIONS.flatMap(([, slugs]) => slugs).length;
@@ -396,7 +396,7 @@ full.push(`## Installation
 
 ### Every path
 
-New project: let the kit own the page with \`body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: \`data-palette="${AGENT_PALETTES.join("|")}"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in the Paper material; \`data-font="sans|paper"\` picks one over the material.
+New project: let the kit own the page with \`body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }\`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: \`data-palette="${AGENT_PALETTES.join("|")}"\` on \`<html>\` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is \`data-material="glass"\`, Paper is \`data-material="paper"\`, Pencil is \`data-material="pencil"\`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in Paper and Pencil; \`data-font="sans|paper"\` picks one over the material.
 
 ### Agent install prompt
 

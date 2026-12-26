@@ -22,7 +22,7 @@ const browser = await chromium.launch();
 let bad = 0;
 for (const palette of palettes) for (const page of pages) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
-  await ctx.addInitScript((p) => document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; document.documentElement.dataset.palette = p; }), palette);
+  await ctx.addInitScript((p) => document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "pencil"; document.documentElement.dataset.palette = p; }), palette);
   const pg = await ctx.newPage();
   await pg.goto(`${base}/${page}`, { waitUntil: "networkidle" });
   await pg.waitForTimeout(2500);

@@ -28,8 +28,8 @@ const PAGE = "/docs/components/spatial-button/";
 const STAGE = '[data-slot="spatial-stage"]';
 const CHROMIUM_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 const MATERIAL = process.env.XR_MATERIAL ?? "plastic";
-if (!["plastic", "glass", "paper"].includes(MATERIAL)) {
-  console.error(`XR_MATERIAL must be plastic, glass or paper, not "${MATERIAL}".`);
+if (!["plastic", "glass", "paper", "pencil"].includes(MATERIAL)) {
+  console.error(`XR_MATERIAL must be plastic, glass, paper or pencil, not "${MATERIAL}".`);
   process.exit(2);
 }
 // Set only when asked: the pages keep their own material otherwise (plastic by default), and the file names stay as they were.
@@ -39,13 +39,13 @@ const applyMaterial = (m) => {
   document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = m; });
 };
 const MIN_COLORS = 150; // blank if fewer distinct colours (4 bits per channel)
-// Paper's pencil shader costs about 3x plastic per pixel under SwiftShader (2.4 fps against 7.4 on spatial-button), so
-// parallel paper pages starve each other into timeouts; run them one at a time unless XR_JOBS says otherwise.
-const JOBS = Number(process.env.XR_JOBS ?? (MATERIAL === "paper" ? 1 : 4));
-// ...and even alone a big paper page (spatial-data-table: 0.4 fps against plastic's 2) needs longer than plastic's waits for a click
-// to land, so part 2 waits SLOW times as long on paper.
+// Pencil's shader costs about 3x plastic per pixel under SwiftShader (2.4 fps against 7.4 on spatial-button), so
+// parallel pencil pages starve each other into timeouts; run them one at a time unless XR_JOBS says otherwise.
+const JOBS = Number(process.env.XR_JOBS ?? (MATERIAL === "pencil" ? 1 : 4));
+// ...and even alone a big pencil page (spatial-data-table: 0.4 fps against plastic's 2) needs longer than plastic's waits for a click
+// to land, so part 2 waits SLOW times as long on pencil.
 // A CI runner has no GPU: entering a session can freeze the page past a 30 s wait although the session is running.
-const SLOW = MATERIAL === "paper" || process.env.CI ? 4 : 1;
+const SLOW = MATERIAL === "pencil" || process.env.CI ? 4 : 1;
 const MIN_COLORS_PAGE = 60; // part 2: a one-line breadcrumb on a plain console draws few colours, a blank frame draws one or two
 const MAX_TOP_SHARE = 0.97; // blank if more of the pixels are one colour
 const ALLOWED_ERRORS = [/Offer superseded by a new offerSession call/];

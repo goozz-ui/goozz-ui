@@ -12,6 +12,7 @@ export async function controls(root) {
     import {Button, Input, Textarea, GoozzProvider, Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription} from "@goozz-ui/ui";
     import "@goozz-ui/ui/styles.css";
     import "@goozz-ui/ui/paper.css";
+    import "@goozz-ui/ui/pencil.css";
     function App(){
       const [value,set]=React.useState("");
       const field=React.useRef(null), note=React.useRef(null), button=React.useRef(null);
@@ -56,7 +57,7 @@ export async function controls(root) {
         const page=await browser.newPage({reducedMotion:"reduce"});
         const errors=[];
         page.on("pageerror",e=>errors.push(e.message));
-        for (const material of ["plastic","business","paper","glass"]) {
+        for (const material of ["plastic","business","paper","pencil","glass"]) {
           await page.setViewportSize({width:320,height:800});
           await page.goto(server.resolvedUrls.local[0]+"?"+material);
           await page.waitForFunction(()=>window.refs);

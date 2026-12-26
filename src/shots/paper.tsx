@@ -1,4 +1,4 @@
-// Two sample screens for the Parchment material (src/styles/parchment.css): a game HUD over a world, and core components on a sheet.
+// Two sample screens for the Paper material (src/styles/paper.css): a game HUD over a world, and core components on a sheet.
 import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-const ParchmentIsland = React.lazy(() => import("./parchment-island"));
+const PaperIsland = React.lazy(() => import("./paper-island"));
 
 const LINE = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const TOOLS: Record<string, React.ReactNode> = {
@@ -42,13 +42,13 @@ const PARTS: [string, React.ReactNode][] = [
 ];
 const WALLS = { Ochre: "#dcae5c", Terracotta: "#d08a6c", Rose: "#dba49b", Lime: "#ecdfc2", Jade: "#93b39a", Sky: "#9db7c4" };
 
-export function ParchmentGame({ params }: { params: URLSearchParams }) {
+export function PaperGame({ params }: { params: URLSearchParams }) {
   const [part, setPart] = React.useState("House");
   const [wall, setWall] = React.useState<keyof typeof WALLS>("Ochre");
   const phone = Number(params.get("w") ?? 1180) < 700;
   return (
     <GameShell className="h-full w-full" style={{ border: 0, borderRadius: 0 }}>
-      <GameShellStage><React.Suspense fallback={null}><div className="absolute inset-0"><ParchmentIsland wall={WALLS[wall]} still={params.has("still")} phone={phone} /></div></React.Suspense></GameShellStage>
+      <GameShellStage><React.Suspense fallback={null}><div className="absolute inset-0"><PaperIsland wall={WALLS[wall]} still={params.has("still")} phone={phone} /></div></React.Suspense></GameShellStage>
       <GameShellHud position="top-left" style={{ gap: 10 }}>
         <Tool name="Menu" />
         <div role="group" aria-label="Time: 9:29, morning, sunny" className="gz-clock" data-variant="chip"><WeatherIcon weather="sunny" className="gz-clock__icon" /><span className="gz-clock__chiptext" aria-hidden><span className="gz-clock__time">9:29</span><span className="gz-clock__day">Morning</span></span></div>
@@ -69,7 +69,7 @@ export function ParchmentGame({ params }: { params: URLSearchParams }) {
   );
 }
 
-export function ParchmentCore() {
+export function PaperCore() {
   const [stay, setStay] = React.useState("2");
   return (
     <div className="grid h-full w-full items-center justify-center gap-10 p-8" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 380px))", background: "#c9dcd6" }}>

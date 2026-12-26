@@ -16,7 +16,7 @@ export const PAPER_VIDEO = {
   seconds: 40, width: 1280, height: 720,
   /** The day the file was added to this site (its first commit). */
   uploaded: "2026-12-13",
-  summary: "A 40-second tour of the Paper material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/paper), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.",
+  summary: "A 40-second tour of the Pencil material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/pencil), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.",
 } as const;
 
 /**

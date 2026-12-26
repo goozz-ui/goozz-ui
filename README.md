@@ -6,7 +6,7 @@
 
 <p align="center"><b>Cozy 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
 Tactile React components you can press: a plastic face, a solid wall and a soft shadow,<br />
-procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), a built-in Game Kit &amp; simulation controls,<br />
+procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), a built-in Game Kit &amp; simulation controls,<br />
 and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
 Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind CSS.</p>
 
@@ -29,7 +29,7 @@ Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind C
 </p>
 
 <p align="center">
-  <a href="https://www.goozz.io/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Paper: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and perk cards placed in AR" width="820" /></a>
+  <a href="https://www.goozz.io/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Pencil: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and perk cards placed in AR" width="820" /></a>
 </p>
 
 ## Why Goozz UI
@@ -142,7 +142,7 @@ At dusk the abbey bell takes one memory from every house. Choose one of six witn
 
 Move with A/D, dash with I, strike with J, cast with K and hold L to guard. Guard just before impact to parry. At 100% ink, press U for your rite. P pauses. On a phone, rotate to landscape and drag the left pad while using the action buttons.
 
-The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. A six-layer paper theatre follows both fighters, keeping their feet on the same stage as the camera closes in. Reduced motion fixes the camera and skips page tears. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
+The [example](src/docs/examples/demo-last-vesper.tsx) combines Pencil, GameShell and ParallaxScene. A six-layer paper theatre follows both fighters, keeping their feet on the same stage as the camera closes in. Reduced motion fixes the camera and skips page tears. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
 
 ### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
 

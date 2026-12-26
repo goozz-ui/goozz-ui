@@ -7,8 +7,8 @@ const css = (name) => readFileSync(new URL(`../src/styles/${name}.css`, import.m
 const strip = (t) => t.replace(/\/\*[^]*?\*\//g, " ").replace(/\s+/g, " ");
 const components = strip(css("components"));
 const glass = strip(css("glass"));
-const paper = strip(css("paper"));
-const painter = readFileSync(new URL("../src/paper/painter.ts", import.meta.url), "utf8");
+const paper = strip(css("pencil"));
+const painter = readFileSync(new URL("../src/pencil/painter.ts", import.meta.url), "utf8");
 
 test("a search icon laid before its field sits above the face the field paints (glass blur, paper drawing)", () => {
   for (const sel of [".gz-dt__search svg", ".gz-map__search-icon"]) {

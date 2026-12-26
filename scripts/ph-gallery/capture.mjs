@@ -1,9 +1,9 @@
-// Part 1 of the gallery generator: screenshots the REAL components from the built docs site (dist/, data-material="paper").
+// Part 1 of the gallery generator: screenshots the REAL components from the built docs site (dist/, data-material="pencil").
 // Called by run.mjs; exports capture(browser, base, shotsDir).
 import { join } from "node:path";
 import { mkdirSync } from "node:fs";
 
-const PAPER = () => { document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; }); };
+const PAPER = () => { document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "pencil"; }); };
 
 /** Clone the given nodes into a transparent, fixed overlay (the page behind is hidden but keeps its CSS, SVG filters and
  *  fonts), each group inside its own data-material wrapper, then screenshot the overlay with a transparent background. */
@@ -96,7 +96,7 @@ export async function capture(browser, base, out, log = console.log) {
         const wanted = ${JSON.stringify(label)};
         const all = [...document.querySelectorAll('[data-slot="item-card"]')].filter(e => e.getAttribute("aria-label") === wanted);
         const el = all.sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
-        const wrap = document.createElement("div"); wrap.dataset.material = "paper";
+        const wrap = document.createElement("div"); wrap.dataset.material = "pencil";
         wrap.style.cssText = "position:absolute;left:20px;top:20px;width:240px";
         const c = el.cloneNode(true);
         Object.assign(c.style, { margin: "0", transform: "none", width: "240px", height: "336px", position: "relative", inset: "auto" });

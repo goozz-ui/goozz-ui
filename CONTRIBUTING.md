@@ -51,7 +51,7 @@ The hooks are wired by the `prepare` script, which runs when `pnpm install` chan
 | `scripts/agent-files.mjs` | robots.txt, sitemap.xml, the facts block of llms.txt and the audit of everything an AI agent reads (run by `pnpm build`; tests in `tests/agent-files.test.mjs`). |
 | `packages/goozz-ui-xr-emulator/` | An emulated Meta Quest (IWER) as `navigator.xr`, for tests and apps; the kit never imports it. |
 
-**Paper material.** `src/styles/paper.css` is the skin (CSS only, `data-material="paper"`). `src/paper/` is the painter that draws it (`@goozz-ui/ui/paper`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/paper-package.test.mjs` checks that.
+**Paper and Pencil materials.** `src/styles/paper.css` is Paper, CSS only (`data-material="paper"`); its sheet is drawn by `node scripts/build-paper.mjs`. `src/styles/pencil.css` is the Pencil skin (`data-material="pencil"`) and `src/pencil/` is the painter that draws it (`@goozz-ui/ui/pencil`; `painter.ts` and `motion.ts` touch the DOM only inside functions, `react.tsx` is the hook). The painter must not import three.js, and `tests/pencil-package.test.mjs` checks that.
 
 ## Develop
 
@@ -97,7 +97,7 @@ A Goozz Spatial component (`SpatialButton`, `SpatialProgress`, `SpatialTooltip`,
 [`src/spatial/PLAYBOOK.md`](src/spatial/PLAYBOOK.md). What it comes down to:
 
 1. The 2D rule is the source. Every number, colour, shadow and duration comes from `.gz-<name>` in `src/styles/components.css`
-   and `glass.css` and `paper.css`, through `src/tokens/tokens.json`: read it in a test with `tests/kit-css.mjs`, and at run time
+   and `glass.css`, `paper.css` and `pencil.css`, through `src/tokens/tokens.json`: read it in a test with `tests/kit-css.mjs`, and at run time
    through `cssColor`, `cssShadows`, `cssGradient` and `paintGradient` with the `read` of `useGoozzSpatialTheme`. Nothing
    is designed in 3D and nothing is retyped by hand.
 2. A component assembles `SpatialSurface`, `SpatialText`, the layout functions and the parts of the foundation, and

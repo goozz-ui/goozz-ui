@@ -32,9 +32,9 @@ try {
   run(process.execPath, [cli, "doctor", "--spatial"]);
   for (const args of [["init"], ["add", "button"], ["upgrade"]]) run(process.execPath, [cli, ...args, "--dry-run"]);
   writeFileSync(join(cwd,"Access.tsx"),readFileSync("examples/business/Access.tsx"));
-  const entries = ["", "/utils", "/paper", "/creative", ...modules.map(m => "/" + m)];
+  const entries = ["", "/utils", "/pencil", "/paper", "/creative", ...modules.map(m => "/" + m)];
   entries.push("/spatial", "/creative/spatial");
-  writeFileSync(join(cwd, "index.ts"), 'import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/paper.css";\nimport "@goozz-ui/ui/goozz.css";\n'+entries.map((m,i) => 'export * as M'+i+' from "@goozz-ui/ui'+m+'";').join("\n"));
+  writeFileSync(join(cwd, "index.ts"), 'import "@goozz-ui/ui/fonts.css";\nimport "@goozz-ui/ui/paper.css";\nimport "@goozz-ui/ui/pencil.css";\nimport "@goozz-ui/ui/goozz.css";\n'+entries.map((m,i) => 'export * as M'+i+' from "@goozz-ui/ui'+m+'";').join("\n"));
   run(resolve("node_modules/.bin/tsc"), ["--noEmit", "--strict", "--moduleResolution", "bundler", "--module", "esnext", "--target", "es2022", "--resolveJsonModule", "--jsx", "react-jsx", "index.ts", "Access.tsx"]);
   console.log("Checked", entries.length, "entry points on React", major);
   // Resolve from the archive without Vite aliases or workspace dependencies.

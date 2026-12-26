@@ -1161,7 +1161,7 @@ export const SITE = {
   /** The meta description of the home page: short enough for a search snippet. `description` below is the long form (JSON-LD, the package page). */
   summary: `${components.length} tactile React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
   description:
-    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
 /** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
@@ -1175,7 +1175,7 @@ const gs = (slug: string, title: string, description: string): Page => ({
 export const products = [
   { icon: "Grid3x3", slug: "core-ui", path: "/core-ui", title: "Core UI", focus: "React components & themes",
     description: "Build an app from a single button to a complete workspace. Give forms, tables and menus a shared palette, material and rhythm.",
-    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Paper material", demo: "Try a settings panel and a sortable table.",
+    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Pencil material", demo: "Try a settings panel and a sortable table.",
     docs: "/docs/installation", next: "/docs/palettes", action: "Explore palettes" },
   { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
     description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
@@ -1199,7 +1199,7 @@ export const pages: Page[] = [
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
   gs("palettes", "Palettes", "Seven colour palettes (Village, Meadow, Lotus, River, Lantern dark, pure White and pure Black) on one set of colour roles. Switch with one attribute."),
-  gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
+  gs("materials", "Materials", "Five materials for every block: soft Plastic (the default), Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and Business for 2D applications. Set data-material on the page or a section; all five work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
   gs("icons", "Icons", `Goozz Icons (@goozz-ui/icons): ${ICON_COUNT} original line icons on Lucide's grid with lucide-react names and props, a soft tint layer under the line in your palette's colours, and a searchable gallery.`),

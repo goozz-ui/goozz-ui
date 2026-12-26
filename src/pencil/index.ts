@@ -1,4 +1,4 @@
-// @goozz-ui/ui/paper: the coloured-pencil painter (opt-in; nothing paints until you call it).
+// @goozz-ui/ui/pencil: the coloured-pencil painter (opt-in; nothing paints until you call it).
 export { initPaperPencil, replayPaper } from "./painter";
 export { usePaperPencil } from "./react";
 export type { PaperOptions, PaperMotion, PaperFeatures } from "./types";

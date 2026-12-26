@@ -1,4 +1,4 @@
-// The Paper stylesheet (src/styles/paper.css) against the rules the kit lives by: every component rule sits in the
+// The Paper stylesheet (src/styles/pencil.css) against the rules the kit lives by: every component rule sits in the
 // paper scope, the look draws only in --gz-* colours and the kit's own motion properties, the per-palette pencil
 // outline is the token mix (Goozz Spatial reads it as hex), every glass component is drawn in Paper or listed as
 // plastic with paper tokens, and the painter's contract hooks exist. Dependency-free: plain readFileSync, and
@@ -6,17 +6,17 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { paper, glass } from "./kit-css.mjs";
-import { ALL as PAINTED, TARGETS } from "../src/paper/painter.ts";
+import { pencil, glass } from "./kit-css.mjs";
+import { ALL as PAINTED, TARGETS } from "../src/pencil/painter.ts";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const tokens = JSON.parse(read("../src/tokens/tokens.json"));
 
 /** Comments removed: a word in a comment is no rule and no colour. */
-const bare = paper.text.replace(/\/\*[^]*?\*\//g, " ");
+const bare = pencil.text.replace(/\/\*[^]*?\*\//g, " ");
 const glassBare = glass.text.replace(/\/\*[^]*?\*\//g, " ");
 
-const SCOPE = '@scope ([data-material="paper"]) to ([data-material="plastic"], [data-material="glass"], [data-material="business"])';
+const SCOPE = '@scope ([data-material="pencil"]) to ([data-material="plastic"], [data-material="glass"], [data-material="business"], [data-material="paper"])';
 
 /**
  * Glass component classes: every `.gz-…` name the glass sheet writes, modifiers included. A kit class that is
@@ -26,7 +26,7 @@ const glassClasses = [...new Set([...glassBare.matchAll(/\.gz-[a-z0-9_-]+/g)].ma
 
 /**
  * Glass classes that Paper does not draw, each with the reason it has no paper surface of its own. A name listed
- * here must be a glass class, and must not be drawn by paper.css (the test fails when a listed name gains a rule).
+ * here must be a glass class, and must not be drawn by pencil.css (the test fails when a listed name gains a rule).
  */
 const PLASTIC_WITH_PAPER_TOKENS = {
   ".gz-skill__node": "the button around the drawn face; no surface of its own",
@@ -52,13 +52,13 @@ const PLASTIC_WITH_PAPER_TOKENS = {
   ".gz-tcard": "wrapper of a collectible card; its two faces are drawn",
 };
 
-/** Glass classes paper.css mentions as a selector, or the painter draws (TARGETS), a whole class name (`.gz-badge` is not `.gz-badge--info`). */
+/** Glass classes pencil.css mentions as a selector, or the painter draws (TARGETS), a whole class name (`.gz-badge` is not `.gz-badge--info`). */
 const drawn = (cls) => new RegExp(`${cls.replace(/-/g, "\\-")}(?![\\w-])`).test(bare + "\n" + PAINTED);
 
 test("every component rule is inside the paper scope, and the scope is written once", () => {
   assert.equal(bare.split(SCOPE).length - 1, 1, "the paper scope must be written exactly once");
   const start = bare.indexOf(SCOPE);
-  const end = bare.indexOf("@media (prefers-reduced-motion: reduce) { [data-material=\"paper\"] .gz-button");
+  const end = bare.indexOf("@media (prefers-reduced-motion: reduce) { [data-material=\"pencil\"] .gz-button");
   assert.ok(start > 0 && end > start, "the scoped block comes before the painter's own rules");
   // A component rule starts with its .gz- class (or :is(.gz-…)) and no [data-material] prefix: outside the scope it would leak to plastic and glass.
   const outside = bare.slice(end);
@@ -68,7 +68,7 @@ test("every component rule is inside the paper scope, and the scope is written o
 });
 
 test("no animation, and every transition lists only the allowed properties", () => {
-  assert.doesNotMatch(bare, /(^|[;{\s])animation(-name)?\s*:/, "paper.css plays no animation: the kit's own motion stays");
+  assert.doesNotMatch(bare, /(^|[;{\s])animation(-name)?\s*:/, "pencil.css plays no animation: the kit's own motion stays");
   const allowed = new Set(["translate", "scale", "rotate", "opacity", "box-shadow", "filter", "background", "color", "border-color", "visibility", "none"]);
   for (const [, value] of bare.matchAll(/(?:^|[;{\s])transition(?:-property)?:\s*([^;}]+)/g)) {
     for (const part of value.split(",")) {
@@ -80,15 +80,15 @@ test("no animation, and every transition lists only the allowed properties", () 
 
 test("colour: only the --gz-* tokens, the kit's warm shadow tints and the pencil outline hex", () => {
   const colourText = bare
-    .replace(/:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
+    .replace(/:where\(\[data-material="pencil"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\], \[data-material="paper"\]\)\) \{[^}]*\}/, "")   // nested restore: tokens.css's own values (checked below)
     .replace(/\[data-palette="\w+"\]/g, "")                // a palette's name is not a colour (White, Black)
     .replace(/--gz-outline:\s*#[0-9A-Fa-f]{6};/g, "")      // the static pencil outlines (checked against tokens below)
     .replace(/rgb\(255 255 255(?: \/ [\d.]+)?\)/g, "")     // white at any alpha
     .replace(/rgb\(120 (?:40|60) 60 \/ [\d.]+\)/g, "")      // the warm shadow tint of the prototype
     .replace(/url\("[^"]*"\)/g, "");                        // the crayon tiles and the wobble filters
-  assert.doesNotMatch(colourText, /#[0-9A-Fa-f]{3,8}\b/, "a hex colour in paper.css outside the allowed literals");
-  assert.doesNotMatch(colourText, /\b(rgb|rgba|hsl|hsla)\(/, "an rgb()/hsl() colour in paper.css outside the allowed literals");
-  assert.doesNotMatch(colourText, /\b(white|black)\b/, "a named colour in paper.css");
+  assert.doesNotMatch(colourText, /#[0-9A-Fa-f]{3,8}\b/, "a hex colour in pencil.css outside the allowed literals");
+  assert.doesNotMatch(colourText, /\b(rgb|rgba|hsl|hsla)\(/, "an rgb()/hsl() colour in pencil.css outside the allowed literals");
+  assert.doesNotMatch(colourText, /\b(white|black)\b/, "a named colour in pencil.css");
 });
 
 test("the static pencil outline per palette is the token mix: outline-soft 80% + surface-wall 20%", () => {
@@ -97,7 +97,7 @@ test("the static pencil outline per palette is the token mix: outline-soft 80% +
   for (const [name, palette] of Object.entries(tokens.palettes)) {
     const expected = "#" + mix(hexOf(palette.colors["outline-soft"]), hexOf(palette.colors["surface-wall"]));
     const line = bare.split("\n").find((l) => l.includes(`[data-palette="${name}"]`) && l.includes("--gz-outline:"));
-    assert.ok(line, `paper.css has no static --gz-outline for palette "${name}"`);
+    assert.ok(line, `pencil.css has no static --gz-outline for palette "${name}"`);
     const actual = line.match(/--gz-outline:\s*(#[0-9A-Fa-f]{6});/)[1].toUpperCase();
     assert.equal(actual, expected, `${name}: static outline ${actual} drifted from the token mix ${expected}`);
   }
@@ -107,7 +107,7 @@ test("coverage: every glass component class is drawn in Paper or listed as plast
   for (const [cls, reason] of Object.entries(PLASTIC_WITH_PAPER_TOKENS)) {
     assert.ok(glassClasses.includes(cls), `${cls} is listed as plastic but glass.css has no such class`);
     assert.ok(reason.length > 0, `${cls} needs a reason`);
-    assert.ok(!drawn(cls), `${cls} is listed as plastic but paper.css now draws it: remove it from the list`);
+    assert.ok(!drawn(cls), `${cls} is listed as plastic but pencil.css now draws it: remove it from the list`);
   }
   const missing = glassClasses.filter((cls) => {
     if (drawn(cls) || cls in PLASTIC_WITH_PAPER_TOKENS) return false;
@@ -121,7 +121,7 @@ test("the painter's contract: the art hook, the wait state, the motion property 
   assert.match(bare, /\[data-paper-art\]/, "[data-paper-art] must exist");
   assert.match(bare, /\[data-pp-wait\]/, "[data-pp-wait] must exist");
   assert.match(bare, /@property --pp-c\b/, "@property --pp-c must exist");
-  assert.match(bare, /@media \(prefers-reduced-motion: reduce\) \{ \[data-material="paper"\] \[data-pp-wait\] \{ visibility: visible; \} \}/, "the reduced-motion rule for [data-pp-wait] must exist");
+  assert.match(bare, /@media \(prefers-reduced-motion: reduce\) \{ \[data-material="pencil"\] \[data-pp-wait\] \{ visibility: visible; \} \}/, "the reduced-motion rule for [data-pp-wait] must exist");
 });
 
 test("the crayon tiles are gone: no --gz-crayon-* token, no paper-tex folder", () => {
@@ -130,20 +130,20 @@ test("the crayon tiles are gone: no --gz-crayon-* token, no paper-tex folder", (
   assert.ok(!existsSync(new URL("../public/r/paper-tex", import.meta.url)), "public/r/paper-tex must be gone");
 });
 
-test("the stylesheet is wired: index.css imports it after glass, the package ships it as its own paper.css", () => {
+test("the stylesheet is wired: index.css imports it after glass, the package ships it as its own pencil.css", () => {
   for (const [file, glassLine, paperLine] of [
-    ["../src/styles/index.css", '@import "./glass.css";', '@import "./paper.css";'],
+    ["../src/styles/index.css", '@import "./glass.css";', '@import "./pencil.css";'],
   ]) {
     const text = read(file);
-    assert.ok(text.includes(paperLine), `${file} must import paper.css`);
-    assert.ok(text.indexOf(paperLine) > text.indexOf(glassLine), `${file} must import paper.css after glass.css`);
+    assert.ok(text.includes(paperLine), `${file} must import pencil.css`);
+    assert.ok(text.indexOf(paperLine) > text.indexOf(glassLine), `${file} must import pencil.css after glass.css`);
   }
   // lib.css feeds the npm styles.css: Paper ships apart, opt-in
-  assert.ok(!read("../src/lib.css").includes("paper.css"), "lib.css must not import paper.css (dist/paper.css is opt-in)");
-  assert.match(read("../scripts/pack-assets.mjs"), /paper\.css/, "pack-assets.mjs must ship dist/paper.css");
-  assert.equal(JSON.parse(read("../packages/goozz-ui/package.json")).exports["./paper.css"].default, "./dist/paper.css");
+  assert.ok(!read("../src/lib.css").includes("pencil.css"), "lib.css must not import pencil.css (dist/pencil.css is opt-in)");
+  assert.match(read("../scripts/pack-assets.mjs"), /pencil\.css/, "pack-assets.mjs must ship dist/pencil.css");
+  assert.equal(JSON.parse(read("../packages/goozz-ui/package.json")).exports["./pencil.css"].default, "./dist/pencil.css");
   const build = read("../scripts/build-tokens.mjs");
-  assert.match(build, /paper\.css/, "build-tokens.mjs must concatenate paper.css into goozz.css");
+  assert.match(build, /pencil\.css/, "build-tokens.mjs must concatenate pencil.css into goozz.css");
   assert.doesNotMatch(build, /paper-tex/, "build-tokens.mjs must not copy crayon tiles any more");
 });
 
@@ -155,17 +155,17 @@ test("nested plastic and glass get the kit's own tokens back (paper's inherit ot
   const tokensCss = read("../src/styles/tokens.css").replace(/\/\*[^]*?\*\//g, " ");
   const rootBlock = tokensCss.slice(tokensCss.indexOf(":root {"), tokensCss.indexOf("}", tokensCss.indexOf(":root {")));
   const decl = (text, name) => new RegExp(`${name}:\\s*([^;]+);`).exec(text)?.[1].trim();
-  const nested = /:where\(\[data-material="paper"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\]\)\) \{([^}]*)\}/.exec(bare);
-  assert.ok(nested, "paper.css needs the nested plastic/glass restore rule");
+  const nested = /:where\(\[data-material="pencil"\] :is\(\[data-material="plastic"\], \[data-material="glass"\], \[data-material="business"\], \[data-material="paper"\]\)\) \{([^}]*)\}/.exec(bare);
+  assert.ok(nested, "pencil.css needs the nested plastic/glass restore rule");
   // every token the paper block sets on the paper element is written again for nested material
-  const paperBlock = /\[data-material="paper"\]:not\(#_\) \{([^}]*)\}/.exec(bare)[1];
+  const paperBlock = /\[data-material="pencil"\]:not\(#_\) \{([^}]*)\}/.exec(bare)[1];
   const set = [...paperBlock.matchAll(/(--gz-(?:depth-lift(?:-hover)?|shadow-\w+|outline)):/g)].map((m) => m[1]);
   assert.ok(set.includes("--gz-shadow-specular") && set.includes("--gz-depth-lift") && set.includes("--gz-outline"), "the test must see the leaking tokens");
   for (const name of set) assert.ok(decl(nested[1], name), `${name} leaks from paper into nested plastic/glass and is not restored`);
   // ... with the values tokens.css gives them
   for (const name of set.filter((n) => n !== "--gz-outline")) assert.equal(decl(nested[1], name), decl(rootBlock, name), `${name} restore drifted from tokens.css`);
   // the rule must not outrank an element's own palette/material rule: zero specificity, so it only beats the inherited value
-  assert.ok(bare.includes(":where([data-material=\"paper\"] :is("), "the restore is wrapped in :where");
+  assert.ok(bare.includes(":where([data-material=\"pencil\"] :is("), "the restore is wrapped in :where");
   // per-palette outline = tokens.json's own outline
   for (const [name, palette] of Object.entries(tokens.palettes)) {
     const line = bare.split("\n").find((l) => l.startsWith(":where(") && l.includes(`[data-palette="${name}"]`));
@@ -183,10 +183,10 @@ test("the registry's and the package's goozz.css carry no crayon tile url", () =
 test("paper draws the ghost button's hover and press, not plastic's flat pill and well", () => {
   // components.css restyles .gz-button--ghost on :hover and :active (background, box-shadow); paper must restyle both
   // states itself, or a pressed ghost CTA on a paper page turns back into a flat plastic pill with a sunken well.
-  const css = readFileSync(new URL("../src/styles/paper.css", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/styles/pencil.css", import.meta.url), "utf8");
   for (const state of ["hover", "active"]) {
     const m = css.match(new RegExp(`\\.gz-button--ghost:${state}:not\\(:disabled\\)[^{}]*\\{([^}]*)\\}`));
-    assert.ok(m, `paper.css has no ghost ${state} rule`);
+    assert.ok(m, `pencil.css has no ghost ${state} rule`);
     assert.match(m[1], /background-color:\s*color-mix\(/, `ghost ${state}: a flat pencil patch`);
     assert.match(m[1], /background-image:\s*none/, `ghost ${state}: plastic's gradient is cleared, and no tile is laid`);
     assert.match(m[1], /box-shadow:/, `ghost ${state}: must set box-shadow, or plastic's leaks`);
@@ -204,8 +204,8 @@ const targetIndex = (selector) => TARGETS.findIndex(([list]) => list.split(/,\s*
 
 test("no crayon tile is laid over a component: the Pale sheets list and every tile background are gone", () => {
   // The tiles repeat (sparse grey streaks, rain-like hatch bands): the painter draws the grain once per component instead.
-  assert.doesNotMatch(bare, /background-image:[^;}]*--gz-crayon-/, "paper.css lays a crayon tile");
-  assert.doesNotMatch(bare, /background-blend-mode/, "paper.css blends a tile");
+  assert.doesNotMatch(bare, /background-image:[^;}]*--gz-crayon-/, "pencil.css lays a crayon tile");
+  assert.doesNotMatch(bare, /background-blend-mode/, "pencil.css blends a tile");
   assert.doesNotMatch(bare, /--gz-paper-sheen\)/, "the sheen overlay is a tile layer too");
   assert.doesNotMatch(bare, /\.gz-card,\s*\.gz-dialog,[^{}]*\.gz-gallery__card,[^{}]*\{[^}]*background/, "the Pale sheets list is back");
   assert.doesNotMatch(bare, /\.gz-crayon\b/, "the .gz-crayon tile utility is gone");
@@ -252,12 +252,12 @@ test("the painter covers every component on the component and game-kit pages", (
 });
 
 test("the gauge card is a painted paper sheet", () => {
-  const painter = read("../src/paper/painter.ts");
+  const painter = read("../src/pencil/painter.ts");
   assert.match(painter, /\.gz-gauge"/, "painter TARGETS lists .gz-gauge");
 });
 
 test("the painter always takes data-paper-raw off again (a stuck flag leaves the plastic look showing)", () => {
-  const painter = read("../src/paper/painter.ts");
+  const painter = read("../src/pencil/painter.ts");
   const lines = painter.split("\n"), at = lines.findIndex((l) => l.includes('setAttribute("data-paper-raw"'));
   assert.ok(at >= 0, "the painter reads the computed style of an undrawn element under data-paper-raw");
   // every read is done under the flag, and a finally takes it off whatever happens (a throw included)
@@ -267,7 +267,7 @@ test("the painter always takes data-paper-raw off again (a stuck flag leaves the
 });
 
 test("the painter hands canvas memory back and does not redraw a resizing piece every frame", () => {
-  const painter = read("../src/paper/painter.ts"), grain = read("../src/paper/grain.ts"), motion = read("../src/paper/motion.ts");
+  const painter = read("../src/pencil/painter.ts"), grain = read("../src/pencil/grain.ts"), motion = read("../src/pencil/motion.ts");
   // iOS Safari caps the memory all canvases may hold: a canvas per paint left pieces blank once it was reached
   assert.match(painter, /res\.canvas\.width = res\.canvas\.height = 0;/, "the output canvas is released after toDataURL");
   assert.match(motion, /c\.width = c\.height = 0;/, "motion's frames release their canvas");
@@ -281,7 +281,7 @@ test("the painter hands canvas memory back and does not redraw a resizing piece 
 });
 
 test("the pencil is cheaper: stamps every 2.5 device px, a bounds-free path inside the sheet, and a cache of finished drawings", () => {
-  const painter = read("../src/paper/painter.ts"), grain = read("../src/paper/grain.ts");
+  const painter = read("../src/pencil/painter.ts"), grain = read("../src/pencil/grain.ts");
   assert.match(grain, /ri = Math\.ceil\(r\), step = 2\.5;/, "the stamp step (the wax per stamp scales with it, so a pass lays the same colour)");
   assert.match(grain, /const rate = this\.wax \* step \/ \(2 \* r\)/);
   assert.match(grain, /wholly inside: the fast path, same arithmetic/);
@@ -291,14 +291,14 @@ test("the pencil is cheaper: stamps every 2.5 device px, a bounds-free path insi
 });
 
 test("a piece is never left see-through: a failed or empty drawing keeps the CSS look and is tried again", () => {
-  const painter = read("../src/paper/painter.ts");
+  const painter = read("../src/pencil/painter.ts");
   assert.match(painter, /if \(url\.length < 64\) return \(\) => \{ clearArt\(el, motionCtl\); setTimeout\(\(\) => el\.__ppSchedule\?\.\(el\), 1500\); \};/);
   assert.match(painter, /const res = paintPencil\(w, h, opts\);[^]*?\} catch \{ url = ""; \}/, "a throwing paint (no canvas memory) is caught");
   assert.match(painter, /const BIG_SHEET = 150000;/, "big sheets (the Pump Station inspector) are drawn at 1x");
 });
 
 test("a drawn piece resizing in an animation (an accordion item opening) is drawn once, at the end", () => {
-  const painter = read("../src/paper/painter.ts");
+  const painter = read("../src/pencil/painter.ts");
   assert.ok(painter.includes("pe.__ppSize !== `${pe.offsetWidth}x${pe.offsetHeight}` && animating(pe)) { settleThen(pe); return null; }"));
   assert.match(painter, /if \(el\.isConnected && animating\(el\)\) \{ settling\.set\(el, setTimeout\(settle, RESIZE_SETTLE_MS\)\); return; \}/);
 });

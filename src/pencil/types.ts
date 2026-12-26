@@ -1,4 +1,4 @@
-// Paper material: shared types. Dependency-free (tests import it).
+// Pencil material: shared types. Dependency-free (tests import it).
 export type RGB = [number, number, number];
 export type RGBA = [number, number, number, number];
 export type PaperMotion = "cartoon" | "draw" | "none";

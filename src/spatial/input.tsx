@@ -377,7 +377,7 @@ export type SpatialProviderProps = {
   defaultMode?: SpatialInputMode;
   onModeChange?: (mode: SpatialInputMode) => void;
   initialArPosition?: [number, number, number];
-  /** Override surface material ("plastic" | "glass" | "paper") for all spatial controls inside this provider. */
+  /** Override surface material ("plastic" | "glass" | "paper" | "pencil") for all spatial controls inside this provider. */
   material?: GoozzSpatialMaterial;
   /**
    * How many metres one design px spans inside this provider. 1 (the default) makes a 48 px control 0.18 m
@@ -415,7 +415,7 @@ function SpatialProvider({
       const ancestor = hostRef.current?.closest?.("[data-material]");
       if (ancestor && ancestor !== document.documentElement) {
         const attr = ancestor.getAttribute("data-material");
-        setScopedMaterial(attr === "glass" ? "glass" : attr === "paper" ? "paper" : attr === "plastic" ? "plastic" : undefined);
+        setScopedMaterial(attr === "glass" || attr === "paper" || attr === "pencil" || attr === "plastic" ? attr : undefined);
       } else {
         setScopedMaterial(undefined);
       }

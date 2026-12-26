@@ -1,12 +1,12 @@
-// The painter's and the motion controller's lifecycle (src/paper/painter.ts, motion.ts), on a minimal fake DOM:
+// The painter's and the motion controller's lifecycle (src/pencil/painter.ts, motion.ts), on a minimal fake DOM:
 // dispose leaves nothing hidden, a second init sees the same elements again, and two inits never share state.
 // Also the dark-sheet rule (sheetFor) the painter uses so grain never lights up under pale text.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { makeMotion } from "../src/paper/motion.ts";
-import { initPaperPencil } from "../src/paper/painter.ts";
-import { contrast, relL, sheetFor } from "../src/paper/contrast.ts";
-import { PAPER } from "../src/paper/color.ts";
+import { makeMotion } from "../src/pencil/motion.ts";
+import { initPaperPencil } from "../src/pencil/painter.ts";
+import { contrast, relL, sheetFor } from "../src/pencil/contrast.ts";
+import { PAPER } from "../src/pencil/color.ts";
 
 function fakeEl(extra = {}) {
   const attrs = new Map(), props = new Map();
@@ -22,7 +22,7 @@ function fakeEl(extra = {}) {
 function withGlobals(run) {
   const saved = {}, set = (k, v) => { saved[k] = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value: v, configurable: true, writable: true }); };
   const classes = new Set(), observed = [];
-  const paperEl = fakeEl({ getAttribute: (k) => (k === "data-material" ? "paper" : null) });
+  const paperEl = fakeEl({ getAttribute: (k) => (k === "data-material" ? "pencil" : null) });
   const watchedEls = [fakeEl(), fakeEl()];
   for (const e of watchedEls) e.closest = (sel) => (sel === "[data-material]" ? paperEl : null);
   const root = fakeEl({ querySelectorAll: () => watchedEls, classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) } });
@@ -172,8 +172,8 @@ test("the docs' Paper motion choice maps to painter options, off by default", as
   assert.deepEqual(paperOptionsFor("pencil"), { motion: "cartoon", pencil: true });
   assert.ok(!isPaperMotionChoice("cartoon") && isPaperMotionChoice("off"));
   const menu = (await import("node:fs")).readFileSync(new URL("../src/docs/site/MaterialMenu.tsx", import.meta.url), "utf8");
-  assert.match(menu, /hasMotionChoice &&/, "the choice is shown only while Paper is the material");
-  assert.match(menu, /Paper motion/);
+  assert.match(menu, /hasMotionChoice &&/, "the choice is shown only while Pencil is the material");
+  assert.match(menu, /Pencil motion/);
   const rt = (await import("node:fs")).readFileSync(new URL("../src/docs/site/PaperRuntime.tsx", import.meta.url), "utf8");
   assert.match(rt, /prefers-reduced-motion/);
   assert.match(rt, /\[choice\]/, "the painter is started again when the choice changes");

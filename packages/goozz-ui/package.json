@@ -28,6 +28,7 @@
     "webxr",
     "spatial-ui",
     "paper",
+    "pencil",
     "react-three-fiber",
     "goozz",
     "game-ui",
@@ -68,6 +69,7 @@
     "./styles.css": { "types": "./dist/styles.css.d.ts", "default": "./dist/styles.css" },
     "./goozz.css": { "types": "./dist/goozz.css.d.ts", "default": "./dist/goozz.css" },
     "./paper.css": { "types": "./dist/paper.css.d.ts", "default": "./dist/paper.css" },
+    "./pencil.css": { "types": "./dist/pencil.css.d.ts", "default": "./dist/pencil.css" },
     "./fonts.css": { "types": "./dist/fonts.css.d.ts", "default": "./dist/fonts.css" },
     "./atelier/index.html": "./dist/atelier/index.html",
     "./tokens.json": "./dist/tokens.json",
@@ -87,9 +89,13 @@
       "types": "./dist/types/spatial/index.d.ts",
       "import": "./dist/spatial/index.js"
     },
+    "./pencil": {
+      "types": "./dist/types/pencil/index.d.ts",
+      "import": "./dist/pencil/index.js"
+    },
     "./paper": {
-      "types": "./dist/types/paper/index.d.ts",
-      "import": "./dist/paper/index.js"
+      "types": "./dist/types/pencil/index.d.ts",
+      "import": "./dist/pencil/index.js"
     },
     "./*": {
       "types": "./dist/types/components/ui/*.d.ts",

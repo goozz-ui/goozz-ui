@@ -88,7 +88,7 @@ function optionsFor(el: Element): Readonly<TargetOptions> | null {
 }
 function inPaper(el: Element): boolean {
   const m = el.closest("[data-material]");
-  return !!m && m.getAttribute("data-material") === "paper";
+  return !!m && m.getAttribute("data-material") === "pencil";
 }
 const rgb3 = (c: RGBA): RGB => [c[0], c[1], c[2]];
 /** The colour an element is painted in: its background-color, or when that is clear (plastic paints a gradient) the mean of the solid
@@ -152,7 +152,7 @@ function showArt(el: PaperEl, art: string): void {
   if (cur && cur.users.has(el) && el.__ppArt === art) return;
   let r = s.rules.get(art);
   if (!r) {
-    const id = String(++artIds), sel = `[data-material="paper"] [data-paper-art][data-pp-a="${id}"]`;
+    const id = String(++artIds), sel = `[data-material="pencil"] [data-paper-art][data-pp-a="${id}"]`;
     // the ::before of a piece (not while a motion plays its own drawing), or the background of an input
     const i = s.sheet.insertRule(`${sel}:not([data-pp-drawing])::before, ${sel}[data-pp-bg]:not([data-paper-raw]) { background-image: ${art} !important; }`, s.sheet.cssRules.length);
     r = { id, rule: s.sheet.cssRules[i], users: new Set() }; s.rules.set(art, r);
@@ -361,7 +361,7 @@ function normalizeMotion(m: PaperOptions["motion"]): PaperMotion {
 }
 
 /**
- * Paints every component under `root` (default: the document) that sits in a data-material="paper" scope, and keeps
+ * Paints every component under `root` (default: the document) that sits in a data-material="pencil" scope, and keeps
  * painting as they change. Returns dispose(). No-op on the server.
  */
 /** CSS px² above which a piece is drawn at 1x (a panel, a table, a board). */

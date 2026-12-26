@@ -62,7 +62,7 @@ export const SITE_NAV: NavEntry[] = [
     id: "theming", label: "Theming", icon: "Palette", areas: ["theming"],
     items: [
       { to: "/docs/palettes", label: "Palettes", icon: "Palette", hint: "Seven palettes, two of them dark" },
-      { to: "/docs/materials", label: "Materials", icon: "Droplet", hint: "Plastic, Liquid Glass, Paper" },
+      { to: "/docs/materials", label: "Materials", icon: "Droplet", hint: "Plastic, Liquid Glass, Paper, Pencil" },
       { to: "/docs/motion", label: "Motion", icon: "Zap", hint: "Springy motion, reduced motion" },
       { to: "/docs/tokens", label: "Tokens", icon: "Coin", hint: "Radius, depth, spacing, type" },
       { to: "/docs/icons", label: "Icons", icon: "Sparkles", hint: "Goozz Icons, lucide names" },

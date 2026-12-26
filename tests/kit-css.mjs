@@ -164,7 +164,7 @@ export function sheet(name) {
 
 export const plastic = sheet("components.css");
 export const glass = sheet("glass.css");
-export const paper = sheet("paper.css");
+export const pencil = sheet("pencil.css");
 
 /**
  * The theme as the kit's default palette and tokens define it, for reading a rule's own words (cssColor,

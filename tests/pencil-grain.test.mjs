@@ -1,9 +1,9 @@
-// Unit tests for the Paper grain and motion constants (src/paper/grain.ts). Pure checks only: no canvas.
+// Unit tests for the Paper grain and motion constants (src/pencil/grain.ts). Pure checks only: no canvas.
 // Painting needs a canvas, so it is covered by the Opus screenshots (see the Paper brief), not here.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MOTION, Paper, Pencil, paintPencil, paintWaxTile, motionFrame, rankOrder } from "../src/paper/grain.ts";
+import { MOTION, Paper, Pencil, paintPencil, paintWaxTile, motionFrame, rankOrder } from "../src/pencil/grain.ts";
 
 test("MOTION: fps is 12 (drawn on twos)", () => {
   assert.equal(MOTION.fps, 12);
@@ -29,7 +29,7 @@ test("paintPencil, paintWaxTile and motionFrame are functions", () => {
 });
 
 test("paintCrayonTile is gone (dropped in the port)", async () => {
-  const mod = await import("../src/paper/grain.ts");
+  const mod = await import("../src/pencil/grain.ts");
   assert.equal("paintCrayonTile" in mod, false);
 });
 // canvas needed: covered by Opus screenshots (paintPencil, paintWaxTile, motionFrame output)

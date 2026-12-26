@@ -8,7 +8,7 @@ const base = "http://localhost:" + (process.argv[2] ?? 4322);
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
-  for (const material of ["plastic", "glass", "business", "paper"]) {
+  for (const material of ["plastic", "glass", "business", "paper", "pencil"]) {
     for (const width of [320, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(base + "/docs/components/layout/?material=" + material);

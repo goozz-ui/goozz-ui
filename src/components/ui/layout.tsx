@@ -39,7 +39,7 @@ export const Inline = layout("inline");
 
 export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
   palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
-  material?: "plastic" | "glass" | "paper" | "business";
+  material?: "plastic" | "glass" | "paper" | "pencil" | "business";
   density?: "compact" | "comfortable";
   motionProfile?: MotionProfile;
   motion?: "system" | "reduced";
