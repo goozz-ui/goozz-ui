@@ -1,0 +1,7 @@
+/** The starters of registry.json, as the docs list them. Dependency-free: tests/starters.test.mjs reads it. */
+export const STARTERS = [
+  { name: "cozy-site", title: "Cozy site", description: "A small studio's website: a home page with a list of dated classes, a journal post and a contact form, in the Paper material.", routes: ["/", "/journal", "/visit"], handlers: "handleSend in app/visit/page.tsx: send the message to your own endpoint." },
+  { name: "cozy-app", title: "Cozy app", description: "A small team tool: this week's jobs, a board you can drag or move by menu, settings and a sign-in form, in compact Plastic.", routes: ["/", "/jobs", "/settings", "/sign-in"], handlers: "onMove, handleSave and handleSignIn: keep the order and the settings, and call your auth provider." },
+  { name: "cozy-shop", title: "Cozy shop", description: "A small shop: a shelf of jars, a basket with a shipping rule and a delivery page, in the Paper material.", routes: ["/", "/basket", "/delivery"], handlers: "handleCheckout in app/basket/page.tsx starts your payment provider; the basket in components/basket.tsx is in memory only." },
+  { name: "cozy-booking", title: "Cozy booking", description: "A small workshop's booking site: services and prices, a calendar with time slots and a find-us page, in the Paper material.", routes: ["/", "/book", "/visit"], handlers: "submitBooking and slotsFor in app/book/page.tsx: send the request, and read taken times from your calendar." },
+];

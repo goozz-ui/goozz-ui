@@ -229,6 +229,15 @@
     @media (hover: hover) { .gz-breadcrumb__link:hover { background: var(--gz-glass-fill); border-radius: var(--gz-radius-full); } }
     .gz-dt__select-bar { background: color-mix(in srgb, var(--gz-reward) 24%, transparent); }
 
+    /* ---------- Site header: regular glass only when it floats over the page ---------- */
+    .gz-site-header[data-sticky] {
+      border-width: 0;
+      background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent);
+      -webkit-backdrop-filter: var(--gz-glass-board-filter);
+      backdrop-filter: var(--gz-glass-board-filter);
+      box-shadow: var(--gz-glass-rim), var(--gz-glass-float);
+    }
+
     /* ---------- Chat ---------- */
     .gz-message__bubble {
       border-color: color-mix(in srgb, var(--gz-outline) 30%, transparent);
@@ -239,6 +248,9 @@
     }
     [data-from="me"] > * > .gz-message__bubble { border-color: color-mix(in srgb, var(--gz-primary) 65%, transparent); background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-primary) 16%, color-mix(in srgb, var(--gz-surface-top) var(--gz-glass-board), transparent)); }
     [data-from="assistant"] > * > .gz-message__bubble { background: var(--gz-glass-sheen), color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent); }
+
+    .gz-board__column { border-color: color-mix(in srgb, var(--gz-outline) 40%, transparent); background: color-mix(in srgb, var(--gz-surface) var(--gz-glass-board), transparent); box-shadow: var(--gz-glass-rim); }
+    .gz-timeline__marker { border-color: color-mix(in srgb, var(--gz-outline) 55%, transparent); box-shadow: var(--gz-glass-rim); }
 
     /* ---------- Game components ---------- */
     .gz-inventory, .gz-character, .gz-gallery, .gz-iteminfo:not([data-variant="compact"]) {

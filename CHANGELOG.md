@@ -1,5 +1,19 @@
 # Goozz UI changelog
 
+## Unreleased
+
+Goozz UI is now a cozy starter kit for websites, apps, shops and bookings, as well as games.
+
+### New
+
+- Starters: four Next.js projects, each made with one command and dressed in Goozz from the first page. [Cozy Site, Cozy App, Cozy Shop and Cozy Booking](https://www.goozz.io/docs/starters/).
+- Site Header: links and actions that fold into a side sheet when the header is narrow, with dropdowns, a skip link and an optional sticky bar. Site Footer: link columns and a last row.
+- Prose: type for articles, Markdown and policies.
+- Board: cards in columns. Move them with the mouse, or with a menu for the keyboard and touch.
+- Timeline: dated events in order, with tones and icons.
+- Cart: quantities, extras, discounts and a total, in any currency.
+- Time Slots: pick a free time of the day, in the time zone you choose.
+
 ## 0.42.2 · 2026-12-26
 
 ### Fixed

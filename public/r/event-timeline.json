@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "event-timeline",
+  "title": "Timeline",
+  "description": "Dated events in order, with a tone and an icon each.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/timeline-events"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/event-timeline.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { formatEventDate, sortEvents } from \"@/lib/timeline-events\";\n\nexport type TimelineTone = \"default\" | \"primary\" | \"success\" | \"info\" | \"reward\" | \"danger\";\nexport type TimelineEvent = {\n  id: string;\n  /** ISO 8601: a date (\"2026-03-12\") or a date and time with Z or an offset. */\n  date: string;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  tone?: TimelineTone;\n  /** What the tone means, in words, beside the date. */\n  toneLabel?: string;\n  icon?: React.ReactNode;\n};\nexport type TimelineProps = Omit<React.ComponentProps<\"ol\">, \"children\"> & {\n  events: readonly TimelineEvent[];\n  order?: \"asc\" | \"desc\";\n  locale?: string;\n  timeZone?: string;\n  dateFormat?: Intl.DateTimeFormatOptions;\n};\n\n/** Dated events in order, joined by a line. */\nconst Timeline = React.forwardRef<HTMLOListElement, Omit<TimelineProps, \"ref\">>(function Timeline(\n  { events, order = \"asc\", locale = \"en-US\", timeZone = \"UTC\", dateFormat, className, ...props }, ref,\n) {\n  return (\n    <ol ref={ref} data-slot=\"timeline\" className={cn(\"gz-timeline\", className)} {...props}>\n      {sortEvents(events, order).map((event) => (\n        <li key={event.id} className=\"gz-timeline__item\" data-tone={event.tone ?? \"default\"}>\n          <span className=\"gz-timeline__marker\" data-icon={event.icon ? \"\" : undefined} aria-hidden>{event.icon}</span>\n          <div className=\"gz-timeline__body\">\n            <div className=\"gz-timeline__date\">\n              <time dateTime={event.date}>{formatEventDate(event.date, locale, timeZone, dateFormat)}</time>\n              {event.toneLabel && ` · ${event.toneLabel}`}\n            </div>\n            <p className=\"gz-timeline__title\">{event.title}</p>\n            {event.description && <div className=\"gz-timeline__description\">{event.description}</div>}\n          </div>\n        </li>\n      ))}\n    </ol>\n  );\n});\n\nexport { Timeline };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
