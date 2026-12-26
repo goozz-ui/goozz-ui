@@ -36,6 +36,8 @@ import SpatialGameMapDemo from "@/docs/examples/spatial-game-map-demo";
 import SpatialPanelDemo from "@/docs/examples/spatial-panel-demo";
 import SpatialPerkPickerDemo from "@/docs/examples/spatial-perk-picker-demo";
 
+import { ParchmentCore, ParchmentGame } from "./parchment";
+
 export type SceneProps = { params: URLSearchParams };
 export type SceneDef = {
   /** What the scene shows, for the skill's catalogue. */
@@ -122,6 +124,8 @@ const columns = (child: (m: (typeof MATERIALS)[number]) => ReactNode) => (
 );
 
 export const SCENES: Record<string, SceneDef> = {
+  parchment: { about: "Parchment sample: game HUD over a tea house island", kind: "stage", render: ({ params }) => <ParchmentGame params={params} /> },
+  "parchment-core": { about: "Parchment sample: core components on a sheet", kind: "stage", render: () => <ParchmentCore /> },
   hud: { about: "Village HUD block: map, harvest button, level-up perk cards", kind: "stage", render: () => <VillageHud /> },
   character: { about: "Character screen block: sheet, backpack, collection", kind: "stage", render: () => <CharacterScreen /> },
   shop: { about: "Village shop block: wallet, tabs, deal, shelves", kind: "stage", render: () => <VillageShop /> },
