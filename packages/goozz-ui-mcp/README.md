@@ -1,5 +1,7 @@
 # @goozz-ui/mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-goozz-ui-goozz-ui-5a1b7993/badge.svg)](https://www.tensorblock.co/mcp/servers/github-goozz-ui-goozz-ui-5a1b7993)
+
 [![goozz-ui/goozz-ui MCP server](https://glama.ai/mcp/servers/goozz-ui/goozz-ui/badges/score.svg)](https://glama.ai/mcp/servers/goozz-ui/goozz-ui)
 
 An [MCP](https://modelcontextprotocol.io) server for **[Goozz UI](https://www.goozz.io/)**. It gives AI assistants the
