@@ -34,7 +34,7 @@ export default defineConfig({
     minify: false,
     cssMinify: true,
     cssCodeSplit: false,
-    lib: { entry: { "creative/spatial": "src/creative/spatial.tsx", "creative/index": "src/creative/index.ts", index: "src/index.ts", "spatial/index": "src/spatial/index.ts", "paper/index": "src/paper/index.ts", "__styles": "src/lib-styles.ts" }, formats: ["es"], cssFileName: "styles" },
+    lib: { entry: { "creative/spatial": "src/creative/spatial.tsx", "creative/index": "src/creative/index.ts", index: "src/index.ts", "spatial/index": "src/spatial/index.ts", "pencil/index": "src/pencil/index.ts", "__styles": "src/lib-styles.ts" }, formats: ["es"], cssFileName: "styles" },
     rollupOptions: {
       external,
       output: {

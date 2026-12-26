@@ -9,7 +9,7 @@ import { useMaterial } from "@/docs/site/palette";
 
 export type ArtMaterial = "plastic" | "glass" | "paper";
 /** The art set for a material id: plastic for any material without a set of its own. */
-export const artMaterial = (material?: string): ArtMaterial => (material === "glass" || material === "paper" ? material : "plastic");
+export const artMaterial = (material?: string): ArtMaterial => (material === "pencil" ? "paper" : material === "glass" || material === "paper" ? material : "plastic");
 
 /** The URL of a painted piece in a material's set, e.g. art("mole", "paper") or art("parallax/sky"). */
 export const art = (name: string, material?: string) => `${import.meta.env.BASE_URL}art/${artMaterial(material)}/${name}.webp`;

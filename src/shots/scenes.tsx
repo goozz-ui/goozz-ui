@@ -36,6 +36,8 @@ import SpatialGameMapDemo from "@/docs/examples/spatial-game-map-demo";
 import SpatialPanelDemo from "@/docs/examples/spatial-panel-demo";
 import SpatialPerkPickerDemo from "@/docs/examples/spatial-perk-picker-demo";
 
+import { PaperCore, PaperGame } from "./paper";
+
 export type SceneProps = { params: URLSearchParams };
 export type SceneDef = {
   /** What the scene shows, for the skill's catalogue. */
@@ -69,7 +71,7 @@ const game = (about: string, Demo: ComponentType): SceneDef => ({
 const MATERIALS: { id: GoozzSoundMaterial; name: string; note: string }[] = [
   { id: "plastic", name: "Plastic", note: "Toys you can press" },
   { id: "glass", name: "Liquid Glass", note: "Light through glass" },
-  { id: "paper", name: "Paper", note: "Coloured pencil" },
+  { id: "paper", name: "Paper", note: "A torn sheet" },
 ];
 
 function FieldCard({ id }: { id: string }) {
@@ -122,6 +124,8 @@ const columns = (child: (m: (typeof MATERIALS)[number]) => ReactNode) => (
 );
 
 export const SCENES: Record<string, SceneDef> = {
+  paper: { about: "Paper sample: game HUD over a tea house island", kind: "stage", render: ({ params }) => <PaperGame params={params} /> },
+  "paper-core": { about: "Paper sample: core components on a sheet", kind: "stage", render: () => <PaperCore /> },
   hud: { about: "Village HUD block: map, harvest button, level-up perk cards", kind: "stage", render: () => <VillageHud /> },
   character: { about: "Character screen block: sheet, backpack, collection", kind: "stage", render: () => <CharacterScreen /> },
   shop: { about: "Village shop block: wallet, tabs, deal, shelves", kind: "stage", render: () => <VillageShop /> },

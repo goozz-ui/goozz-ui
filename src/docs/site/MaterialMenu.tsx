@@ -50,7 +50,7 @@ export default function MaterialMenu({ material, setMaterial }: { material: stri
         {hasMotionChoice && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel>Paper motion</DropdownMenuLabel>
+            <DropdownMenuLabel>Pencil motion</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={motion} onValueChange={setPaperMotion}>
               {MOTIONS.map((m) => (
                 <DropdownMenuRadioItem key={m.id} value={m.id} className="site-mat-item" data-paper-motion={m.id}>

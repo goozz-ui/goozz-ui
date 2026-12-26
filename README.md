@@ -6,7 +6,7 @@
 
 <p align="center"><b>Cozy 2D, 3D, VR &amp; AR components for React and shadcn/ui.</b><br />
 Tactile React components you can press: a plastic face, a solid wall and a soft shadow,<br />
-procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), a built-in Game Kit &amp; simulation controls,<br />
+procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), a built-in Game Kit &amp; simulation controls,<br />
 and <b>Goozz Spatial</b> (<code>@goozz-ui/ui/spatial</code>) for WebGL, VR and AR scenes.<br />
 Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind CSS.</p>
 
@@ -29,7 +29,7 @@ Built on Radix UI, React Three Fiber and WebXR. Works with or without Tailwind C
 </p>
 
 <p align="center">
-  <a href="https://www.goozz.io/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Paper: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and perk cards placed in AR" width="820" /></a>
+  <a href="https://www.goozz.io/"><img src=".github/readme/hero-2d-3d-vr-ar.jpg" alt="Goozz UI in Pencil: a character screen in 2D, a world map in 3D, a panel in VR with Quest controllers and perk cards placed in AR" width="820" /></a>
 </p>
 
 ## Why Goozz UI
@@ -38,7 +38,7 @@ Game and simulation teams spend months on UI that players touch every second. Go
 
 - **One kit for 2D, 3D, VR and AR.** The same components render in a React page, on 3D boards in React Three Fiber, and in WebXR headsets with controller rays and AR placement. Design once, ship on every surface.
 - **Works with three.js.** Drop Goozz controls into any three.js (r159+) scene built with React Three Fiber v9 and `@react-three/xr` v6. They are real meshes that share your camera, lights and depth.
-- **A look players remember.** Four materials switch with one attribute: **Paper** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press), **Liquid Glass** and **Business** (compact 2D forms and tables). Seven palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material.
+- **A look players remember.** Five materials switch with one attribute: **Paper** (quiet torn sheets with flat ink), **Pencil** (hand-drawn in coloured pencil), **Plastic** (chunky toys you can press), **Liquid Glass** and **Business** (compact 2D forms and tables). Seven palettes, every text pair WCAG AA. Set in Goozz Sans by default (Plastic, Glass); Goozz Paper in Paper and Pencil.
 - **The game screens are done.** Inventory, shop, skill tree, quests, maps, crafting, rewards, game moments (cut-ins, combo counters, victory banners) and more take plain data and emit events. You keep your game logic, store and checkout.
 - **Icons that match.** Goozz Icons (`@goozz-ui/icons`) are <!-- icons:count:start -->160<!-- icons:count:end --> cozy line icons with lucide-react names and props, so moving over is one import. Goozz Icons draw a soft tint under the line by default; pass `tint={false}` (or set `--gz-icon-tint: 0`) for a plain line icon like Lucide. The tint uses four colour roles that follow your palette or your own colours; small details drop out below 20 px, and the same paths draw the markers in Goozz Spatial. [Browse the icons](https://www.goozz.io/docs/icons/)
 - **Lotus Drops** is the default [UI sound pack](https://www.goozz.io/docs/sound/). Web Audio synthesises soft button pops, wooden drops and rising reward tones on demand. Use `preset="material"` for the previous material-aware sound.
@@ -142,7 +142,7 @@ At dusk the abbey bell takes one memory from every house. Choose one of six witn
 
 Move with A/D, dash with I, strike with J, cast with K and hold L to guard. Guard just before impact to parry. At 100% ink, press U for your rite. P pauses. On a phone, rotate to landscape and drag the left pad while using the action buttons.
 
-The [example](src/docs/examples/demo-last-vesper.tsx) combines Paper, GameShell and ParallaxScene. A six-layer paper theatre follows both fighters, keeping their feet on the same stage as the camera closes in. Reduced motion fixes the camera and skips page tears. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
+The [example](src/docs/examples/demo-last-vesper.tsx) combines Pencil, GameShell and ParallaxScene. A six-layer paper theatre follows both fighters, keeping their feet on the same stage as the camera closes in. Reduced motion fixes the camera and skips page tears. See the [simulation and stage](src/docs/vesper/) and [paper duel guide](.claude/skills/paper-duel/SKILL.md).
 
 ### [Duck Siege · Lotus Bend](https://www.goozz.io/play/duck-siege/)
 
@@ -165,7 +165,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 ### Films made with Goozz UI
 
 - [Goozz UI launch video](https://youtu.be/eufvzhyC2jE) (37 s, rendered frame by frame from the kit's real CSS; also on its [store page](https://www.goozz.io/play/launch-film/))
-- [Goozz Paper video](https://www.goozz.io/play/paper-film/) (40 s tour of the Paper material, served from the docs site)
+- [Goozz Paper video](https://www.goozz.io/play/paper-film/) (40 s tour of the coloured-pencil look, now the Pencil material, served from the docs site)
 - [Aegon conquest Westeros - created with Goozz UI](https://www.youtube.com/watch?v=aN1HLmfZhbU), a short animated story by [Solo Engineer](https://www.youtube.com/@solo_engineer_bruh) ([store page](https://www.goozz.io/play/aegon-film/))
 
 ## What is inside

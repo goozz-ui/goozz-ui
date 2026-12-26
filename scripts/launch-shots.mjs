@@ -7,7 +7,7 @@
 //   node scripts/launch-shots.mjs --readme        the README images into .github/readme/
 //   node scripts/launch-shots.mjs --og            public/og.png (1200x630 social card)
 // 1. Starts a Vite dev server and mounts each scene of src/shots/scenes.tsx alone on shots.html, at a fixed size,
-//    with the palette and material asked for (real components, real Paper painter), plays it with actions, and
+//    with the palette and material asked for (real components, real Pencil painter), plays it with actions, and
 //    screenshots it at 2x (3D scenes through swiftshader WebGL).
 // 2. Composes each image: a headline with one highlighted phrase, a browser frame holding the screenshot, a floating real
 //    kit piece and the village path, on the palette's page colour. Films use real frames of the films (ffmpeg on
@@ -32,7 +32,7 @@ const pick = (id) => !only || id.includes(only);
 
 // ---- what to shoot
 
-const PAPER = { palette: "village", material: "paper" };
+const PAPER = { palette: "village", material: "pencil" };
 const PLASTIC = { palette: "village", material: "plastic" };
 // With Emulated Quest 3 on (the default), choosing VR or AR enters the emulated session at once. Then the headset
 // steps closer and the controllers come in, so the panel and the Quest controllers fill the shot (metres, world space).
@@ -44,16 +44,16 @@ const SPATIAL = { w: 1000, h: 800 };
 // In a WebXR session IWER draws the headset view on its own canvas: capture that canvas.
 const XR_CROP = "xr";
 
-/** The gallery: Paper first, then 2D, 3D, VR and AR, then the other materials. */
+/** The gallery: Pencil first, then 2D, 3D, VR and AR, then the other materials. */
 export const SLIDES = [
-  { id: "01-everywhere", title: ["One kit for", "2D, 3D, VR and AR."], sub: "Playful React components, hand-drawn in Paper, on screens, in 3D scenes and in headsets",
+  { id: "01-everywhere", title: ["One kit for", "2D, 3D, VR and AR."], sub: "Playful React components, hand-drawn in Pencil, on screens, in 3D scenes and in headsets",
     ...PAPER, tiles: [
       { label: "2D", scene: "character", size: { w: 1000, h: 640 } },
       { label: "3D", scene: "spatial-map", size: SPATIAL },
       { label: "VR", scene: "spatial-panel", size: SPATIAL, actions: VR, crop: XR_CROP },
       { label: "AR", scene: "spatial-perks", size: SPATIAL, actions: AR, crop: XR_CROP },
     ] },
-  { id: "02-2d", title: ["2D, drawn in", "coloured pencil."], sub: "Every component sketched by hand by the Paper material, no two the same",
+  { id: "02-2d", title: ["2D, drawn in", "coloured pencil."], sub: "Every component sketched by hand by the Pencil material, no two the same",
     scene: "character", ...PAPER, float: { scene: "card", q: "card=0" } },
   { id: "03-3d", title: ["The same UI,", "now in 3D."], sub: "Goozz Spatial puts the kit on 3D boards and maps with React Three Fiber",
     scene: "spatial-map", size: SPATIAL, ...PAPER, float: { scene: "card", q: "card=2" } },

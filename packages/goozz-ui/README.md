@@ -1,6 +1,6 @@
 # @goozz-ui/ui
 
-**Cozy 2D, 3D, VR & AR components for React.** Tactile controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, seven palettes and four materials (Plastic, Liquid Glass, Paper, Business). <!-- spatial:count:start -->197<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialCopyButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup and 83 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
+**Cozy 2D, 3D, VR & AR components for React.** Tactile controls you can press: a plastic face, a solid wall and a soft shadow, springy motion, procedural Web Audio UI sound, seven palettes and five materials (Plastic, Liquid Glass, Paper, Pencil, Business). <!-- spatial:count:start -->197<!-- spatial:count:end --> React components — core UI on Radix UI, a full Data Table, simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart, SelectionProvider), a built-in Game Kit (GameShell, Inventory, Item Info, Character Info, Gallery, Item Card, Game Map, Shop, Currency Bar, Purchase Dialog, Perk Picker, Skill Tree, Buff Bar, Quest Log, Achievements, Daily Reward, Plot Grid, Growth Timer, Day Clock, Dialogue Box, Reward Reveal, Game Menu, Crafting, Order Board, Leaderboard), and **Goozz Spatial** (`@goozz-ui/ui/spatial`: <!-- spatial:names:start -->SpatialButton, SpatialCopyButton, SpatialLabel, SpatialPanel, SpatialGauge, SpatialCheckbox, SpatialSwitch, SpatialRadioGroup and 83 more<!-- spatial:names:end -->) for 3D, VR and AR scenes on React Three Fiber and WebXR. Works with or without Tailwind.
 
 <p align="center">
   <a href="https://www.producthunt.com/posts/goozz-ui?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-goozz-ui" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1345855&theme=light" alt="Goozz UI on Product Hunt" width="250" height="54" /></a>
@@ -45,15 +45,17 @@ Docs and live demos: **https://www.goozz.io/**
 
 **Liquid glass:** add `data-material="glass"` to the page or a section. [Materials](https://www.goozz.io/docs/materials/)
 
-**Paper, the coloured-pencil look:** add `data-material="paper"` for a pencil sketch in CSS alone; it is set in Goozz Paper (the other materials in Goozz Sans; `data-font="sans|paper"` picks one). For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
+**Paper, quiet torn sheets:** add `data-material="paper"` (CSS only; with `styles.css`, import `@goozz-ui/ui/paper.css`).
+
+**Pencil, the coloured-pencil look (called Paper until 0.42):** add `data-material="pencil"` for a pencil sketch in CSS alone; it is set in Goozz Paper (the other materials in Goozz Sans; `data-font="sans|paper"` picks one). For the drawn-on effect, paint it with `@goozz-ui/ui/paper` (motion is off by default; opt in with `{ motion: "draw" | "cartoon" }`, or per area with `data-pp-motion`).
 
 ```tsx
-import "@goozz-ui/ui/paper.css";   // with styles.css; goozz.css already includes Paper
-import { usePaperPencil } from "@goozz-ui/ui/paper";
+import "@goozz-ui/ui/pencil.css";  // with styles.css; goozz.css already includes Pencil
+import { usePaperPencil } from "@goozz-ui/ui/pencil";
 
 function App() {
-  usePaperPencil();   // paints every component under data-material="paper"
-  return <main data-material="paper">…</main>;
+  usePaperPencil();   // paints every component under data-material="pencil"
+  return <main data-material="pencil">…</main>;
 }
 ```
 
@@ -200,7 +202,7 @@ npm install three @react-three/fiber @react-three/xr
 
 ```tsx
 // once, in your root entry file (src/main.tsx, app/layout.tsx, pages/_app.tsx or app/root.tsx)
-import "@goozz-ui/ui/fonts.css";  // fonts (optional): Goozz Sans by default (Plastic, Glass); Goozz Paper in the Paper material
+import "@goozz-ui/ui/fonts.css";  // fonts (optional): Goozz Sans by default (Plastic, Glass); Goozz Paper in Paper and Pencil
 import "@goozz-ui/ui/styles.css"; // tokens, palettes, components, motion
 
 import { Button, Card, CardTitle, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";
@@ -259,7 +261,7 @@ See [Fundamentals](https://www.goozz.io/docs/fundamentals/) for colour roles, ty
 <html data-palette="village">  <!-- village · meadow · lotus · river · lantern (dark) · white · black (dark) -->
 ```
 
-With no attribute the page follows the system: Village in light mode, Lantern in dark mode. Put `data-palette` on any element to theme just that part. Four materials, set with `data-material` on the page or a section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper. Use `data-material="business"` for compact 2D forms and tables.
+With no attribute the page follows the system: Village in light mode, Lantern in dark mode. Put `data-palette` on any element to theme just that part. Five materials, set with `data-material` on the page or a section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass, `data-material="paper"` is Paper and `data-material="pencil"` is Pencil. Use `data-material="business"` for compact 2D forms and tables.
 
 ## What's inside
 

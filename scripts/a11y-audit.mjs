@@ -354,7 +354,7 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
 // hover), the film's click-to-load (no YouTube request before the press), collecting by keyboard, the reward chest (focus
 // moves in, Escape closes) and no endless animation under reduced motion.
 {
-  const looks = [["plastic", "village"], ["glass", "lantern"], ["paper", "village"]];
+  const looks = [["plastic", "village"], ["glass", "lantern"], ["paper", "village"], ["pencil", "village"]];
   const routes = ["/play/", "/play/tiny-farm/", "/play/collection/", "/play/how-to/", "/play/launch-film/", "/play/aegon-film/", "/play/memory-match/play/"];
   for (const [material, palette] of looks) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });

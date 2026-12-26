@@ -1,6 +1,6 @@
-# <Title>: a Paper story
+# <Title>: a Pencil story
 
-Style: Goozz UI **Paper** material, 2D. Two cuts from one timeline: 1080×1920 (9:16) and 1920×1080 (16:9), 30 fps.
+Style: Goozz UI **Pencil** material, 2D. Two cuts from one timeline: 1080×1920 (9:16) and 1920×1080 (16:9), 30 fps.
 Narration: <language>, <voice: a stock or designed TTS voice, never a clone of a real person>. Music and SFX: made in code.
 Source: <original story | fan summary in our own words of <work> by <author>; no footage, art, music or likeness from it>.
 

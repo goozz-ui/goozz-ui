@@ -12,7 +12,7 @@ import {
 import { easeProgress, SPATIAL_EASINGS } from "./motion";
 import type { Bezier } from "./units";
 
-export type GoozzSpatialMaterial = "plastic" | "glass" | "paper";
+export type GoozzSpatialMaterial = "plastic" | "glass" | "paper" | "pencil";
 /** Kept for the public API: the scheme of the active palette. */
 export type GoozzSpatialScheme = SpatialScheme;
 
@@ -26,8 +26,8 @@ export type GoozzSpatialColors = SpatialPalette & {
   reducedTransparency: boolean;
   /** True when translucent Liquid Glass rendering should be active (material === "glass" && !reducedTransparency). */
   isGlass: boolean;
-  /** True when the Paper material is requested: Spatial draws plastic and <SpatialPaper> re-skins it. */
-  isPaper?: boolean;
+  /** True when the Pencil material is requested: Spatial draws plastic and <SpatialPencil> re-skins it. */
+  isPencil?: boolean;
 };
 
 /** The default palette from tokens.json, used before the --gz-* variables are readable (SSR, no DOM). */
@@ -37,7 +37,7 @@ export const SPATIAL_FALLBACK_COLORS: GoozzSpatialColors = {
   scheme: SPATIAL_DEFAULT_SCHEME,
   reducedTransparency: false,
   isGlass: false,
-  isPaper: false,
+  isPencil: false,
 };
 
 export function prefersReducedMotion(): boolean {
@@ -62,18 +62,18 @@ export function resolveSpatialMaterial(opts: {
   requested: GoozzSpatialMaterial;
   effective: GoozzSpatialMaterial;
   isGlass: boolean;
-  isPaper: boolean;
+  isPencil: boolean;
 } {
   const fromDom: GoozzSpatialMaterial =
-    opts.domMaterial === "glass" ? "glass" : opts.domMaterial === "paper" ? "paper" : "plastic";
+    opts.domMaterial === "glass" || opts.domMaterial === "paper" || opts.domMaterial === "pencil" ? opts.domMaterial : "plastic";
   const requested: GoozzSpatialMaterial = opts.override ?? opts.contextMaterial ?? fromDom;
   const isGlass = requested === "glass" && !opts.reducedTransparency;
-  const isPaper = requested === "paper";
+  const isPencil = requested === "pencil";
   return {
     requested,
     effective: isGlass ? "glass" : "plastic",
     isGlass,
-    isPaper,
+    isPencil,
   };
 }
 

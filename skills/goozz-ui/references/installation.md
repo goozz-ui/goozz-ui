@@ -38,8 +38,8 @@ Pages Router `pages/_app.tsx`, Remix / React Router `app/root.tsx`):
 import "@goozz-ui/ui/fonts.css";
 import "@goozz-ui/ui/styles.css";   // on Tailwind CSS v4: "@goozz-ui/ui/goozz.css" instead
 ```
-`styles.css` has no Paper skin and sets a zero-specificity body baseline (the app's own body rules win); `goozz.css`
-includes Paper and sets nothing on body. For Paper with `styles.css`, also import `@goozz-ui/ui/paper.css`.
+`styles.css` has no Paper or Pencil skin and sets a zero-specificity body baseline (the app's own body rules win); `goozz.css`
+includes both and sets nothing on body. For Paper or Pencil with `styles.css`, also import `@goozz-ui/ui/paper.css` or `pencil.css`.
 Spatial needs the optional peers `three`, `@react-three/fiber` and `@react-three/xr`.
 
 ## Path C: CSS only

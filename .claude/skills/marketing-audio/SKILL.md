@@ -6,7 +6,7 @@ description: Make the sound for a Goozz UI marketing video — narration, sound 
 # Marketing audio
 
 Everything is made in code or from openly licensed sources: no sample packs, no MIDI files, no music licences
-(DEC-006). The house sound is **bright and playful** — a storybook, not a horror trailer — to match the Paper look.
+(DEC-006). The house sound is **bright and playful** — a storybook, not a horror trailer — to match the Pencil look.
 
 ## Rules
 

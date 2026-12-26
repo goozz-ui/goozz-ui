@@ -25,7 +25,7 @@ import { useGoozzSpatialColors, type GoozzSpatialMaterial } from "@/spatial/them
 import { EmulatedQuestSwitch, useXrEmulation } from "../xr-emulation";
 import { useLandscapePhone } from "../game-phone";
 
-const MATERIAL_NAME: Record<GoozzSpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper" };
+const MATERIAL_NAME: Record<GoozzSpatialMaterial, string> = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", pencil: "Pencil" };
 import type { PumpValve } from "../spatial/pump-station-scene";
 
 // Client-only dynamic import so Node SSR prerendering never touches WebGL or Three.js.
@@ -243,8 +243,8 @@ function PumpStationInner({
       );
   };
   const nextMaterial = () => {
-    // Plastic -> Liquid Glass -> Paper -> Plastic, on the 2D page and the 3D station together
-    const next: GoozzSpatialMaterial = theme.material === "glass" ? "paper" : theme.material === "paper" ? "plastic" : "glass";
+    // Plastic -> Liquid Glass -> Pencil -> Plastic, on the 2D page and the 3D station together
+    const next: GoozzSpatialMaterial = theme.material === "glass" ? "pencil" : theme.material === "pencil" ? "plastic" : "glass";
     onMaterialChange(next);
     pushLog(`Switched 2D + 3D material to ${MATERIAL_NAME[next]}`);
   };

@@ -7,10 +7,10 @@ import { FONT_ATTRS } from "../src/docs/site/font-choice.ts";
 
 const tokens = JSON.parse(readFileSync(new URL("../src/tokens/tokens.json", import.meta.url), "utf8"));
 const PALETTES = Object.keys(tokens.palettes);
-const valid = { palette: (v) => v === "auto" || PALETTES.includes(v), material: (v) => ["plastic", "glass", "paper", "business"].includes(v), motion: (v) => ["off", "draw", "pencil"].includes(v), font: (v) => ["auto", "sans", "paper"].includes(v) };
+const valid = { palette: (v) => v === "auto" || PALETTES.includes(v), material: (v) => ["plastic", "glass", "paper", "pencil", "business"].includes(v), motion: (v) => ["off", "draw", "pencil"].includes(v), font: (v) => ["auto", "sans", "paper"].includes(v) };
 
 test("a link's look is read, unknown values are dropped", () => {
-  assert.deepEqual(readThemeQuery("?palette=lantern&material=paper&motion=pencil", valid), { palette: "lantern", material: "paper", motion: "pencil" });
+  assert.deepEqual(readThemeQuery("?palette=lantern&material=pencil&motion=pencil", valid), { palette: "lantern", material: "pencil", motion: "pencil" });
   assert.deepEqual(readThemeQuery("?font=Paper&material=glass", valid), { material: "glass", font: "paper" });
   assert.deepEqual(readThemeQuery("?font=comic", valid), {});
   assert.deepEqual(readThemeQuery("?palette=Lantern", valid), { palette: "lantern" });
@@ -20,7 +20,7 @@ test("a link's look is read, unknown values are dropped", () => {
 
 test("the address carries the look, defaults left out, other parameters kept", () => {
   assert.equal(themeSearch("", THEME_DEFAULTS), "");
-  assert.equal(themeSearch("", { palette: "lantern", material: "paper", motion: "pencil", font: "auto" }), "?palette=lantern&material=paper&motion=pencil");
+  assert.equal(themeSearch("", { palette: "lantern", material: "pencil", motion: "pencil", font: "auto" }), "?palette=lantern&material=pencil&motion=pencil");
   assert.equal(themeSearch("?q=1&palette=river", { palette: "auto", material: "glass", motion: "pencil", font: "auto" }), "?q=1&material=glass", "motion only with paper; auto drops the palette");
   assert.equal(themeSearch("?material=paper&motion=draw", { palette: "auto", material: "paper", motion: "off", font: "auto" }), "?material=paper");
   assert.equal(themeSearch("?font=paper", { palette: "auto", material: "paper", motion: "off", font: "sans" }), "?material=paper&font=sans", "a font choice is in the link; auto is left out");
@@ -34,10 +34,10 @@ test("an in-site link carries only the look's parameters", () => {
 
 test("index.html applies the link's look (else the saved one) before the first paint, only for known values", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(html.includes(`<script>${themeBootScript(PALETTES, ["glass", "paper", "business"], FONT_ATTRS)}</script>`), "index.html's boot script drifted from themeBootScript");
+  assert.ok(html.includes(`<script>${themeBootScript(PALETTES, ["glass", "paper", "pencil", "business"], FONT_ATTRS)}</script>`), "index.html's boot script drifted from themeBootScript");
   const run = (search, saved = {}) => {
     const attrs = {};
-    const fn = new Function("location", "localStorage", "document", "URLSearchParams", themeBootScript(PALETTES, ["glass", "paper", "business"], FONT_ATTRS));
+    const fn = new Function("location", "localStorage", "document", "URLSearchParams", themeBootScript(PALETTES, ["glass", "paper", "pencil", "business"], FONT_ATTRS));
     fn({ search }, { getItem: (k) => saved[k] ?? null }, { documentElement: { setAttribute: (k, v) => { attrs[k] = v; } } }, URLSearchParams);
     return attrs;
   };

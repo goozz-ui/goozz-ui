@@ -37,11 +37,11 @@ if (!scene) {
       <Toaster />
     </TooltipProvider>,
   );
-  const paper = material === "paper" || name === "materials";
+  const paper = material === "pencil" || name === "materials";
   const settle = Number(params.get("settle") ?? (paper ? 3500 : 1200));
   void (async () => {
     if (paper) {
-      const { initPaperPencil } = await import("@/paper");
+      const { initPaperPencil } = await import("@/pencil");
       initPaperPencil(document, { motion: "none" });
     }
     await document.fonts.ready;

@@ -1,11 +1,11 @@
 ---
 name: marketing-video
-description: Make a Goozz UI marketing or story video with Remotion — storyboard, narration-timed scenes, Paper-style art, real kit components animated frame by frame, 2.5D camera moves and parallax, paper-tear transitions, paged subtitles and the Goozz end card, rendered in 9:16 and 16:9. Use when asked for a promo, launch, explainer or story video built with Goozz UI, or to fix one.
+description: Make a Goozz UI marketing or story video with Remotion — storyboard, narration-timed scenes, Pencil-style art, real kit components animated frame by frame, 2.5D camera moves and parallax, paper-tear transitions, paged subtitles and the Goozz end card, rendered in 9:16 and 16:9. Use when asked for a promo, launch, explainer or story video built with Goozz UI, or to fix one.
 ---
 
 # Marketing video
 
-A Goozz video shows the **real kit** (its CSS, components and Paper painter) driven by the video's clock, so every
+A Goozz video shows the **real kit** (its CSS, components and Pencil painter) driven by the video's clock, so every
 frame is reproducible. Sound comes from the **marketing-audio** skill. The repo's own launch videos live in
 `video/` (see `video/README.md`); this skill is the workflow for new ones, in or outside the repo.
 
@@ -23,12 +23,12 @@ frame is reproducible. Sound comes from the **marketing-audio** skill. The repo'
 ## Stack
 
 Remotion 4 (`bundle` + `renderMedia` from a small `render.mjs`), React 19, `@0xtrou/goozz-ui` with its `styles.css`,
-`fonts.css`, `paper.css`. On `<html>`: `data-material="paper"` and a palette (e.g. `village`). Call
+`fonts.css`, `pencil.css`. On `<html>`: `data-material="pencil"` and a palette (e.g. `village`). Call
 `initPaperPencil(document, { motion: "none" })` once, and wrap each frame in `<GoozzFrame time={t}>` so kit
 animations follow the video clock instead of real time. Load Goozz Paper with `FontFace` + `staticFile` inside a
 `delayRender`, and set `--gz-font-family` to it so every component uses it.
 
-**Paper needs a settle step**: the painter draws asynchronously, so add a per-frame `delayRender` that waits until
+**Pencil needs a settle step**: the painter draws asynchronously, so add a per-frame `delayRender` that waits until
 a `MutationObserver` has been quiet ~90 ms and every SVG `<image>` has `decode()`d (cap ~4 s). Without it frames
 come out half-drawn.
 
@@ -39,9 +39,9 @@ come out half-drawn.
 2. **Narration first, then timing**: make the voice lines (marketing-audio), measure them, and build
    `timeline.json` — scene start = previous end; scene length = lead-in + line + tail, with a minimum per scene.
    Animations are written in *nominal* seconds and stretched by `max(1, dur / nominal)` so they fill the line.
-3. **Art** in the Paper style: `gpt-image-2` through the Solo Engineer LLM gateway
+3. **Art** in the Pencil style: `gpt-image-2` through the Solo Engineer LLM gateway
    (`$SOLO_ENGINEER_API_URL/images/edits`, model `codex/gpt-image-2`, key in `$SOLO_ENGINEER_API_KEY` — never print
-   it). Always send a screenshot of the live Paper docs page as the style reference. Backdrops `background=opaque`
+   it). Always send a screenshot of the live Pencil docs page as the style reference. Backdrops `background=opaque`
    (jpg); cut-outs `background=transparent`, then clean the alpha (threshold ~140, opening, drop specks < 2 % of
    the largest blob, dilate, soften edge, crop, ≤ 1400 px). Add foreground strips (grass, rocks, pines, dunes,
    pillars) and clouds for parallax.

@@ -1,8 +1,8 @@
-// Unit tests for the Paper label-safety solve (src/paper/contrast.ts): WCAG ratio, CTA target, direction of the solve.
+// Unit tests for the Paper label-safety solve (src/pencil/contrast.ts): WCAG ratio, CTA target, direction of the solve.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CTA_CONTRAST, contrast, labelSafe, relL } from "../src/paper/contrast.ts";
+import { CTA_CONTRAST, contrast, labelSafe, relL } from "../src/pencil/contrast.ts";
 
 const WHITE = [255, 255, 255];
 const BLACK = [0, 0, 0];
