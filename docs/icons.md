@@ -252,6 +252,6 @@ Every tint path belongs to one of four roles. A role's colour comes from the `co
 
 ## Materials and accessibility
 
-An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw the line clean, and Paper's filter wobbles the icon with its component. An icon is `aria-hidden` by default; give it a `title` (or an `aria-label`) and it becomes `role="img"` with a `<title>`. It is never focusable.
+An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw the line clean, and Pencil's filter wobbles the icon with its component. An icon is `aria-hidden` by default; give it a `title` (or an `aria-label`) and it becomes `role="img"` with a `<title>`. It is never focusable.
 
 Docs: https://www.goozz.io/docs/icons/

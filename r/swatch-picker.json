@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch-picker",
+  "title": "Swatch Picker",
+  "description": "Pick one colour from a small set.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/toggle-group",
+    "goozz-ui/goozz-ui/controllable"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/swatch-picker.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useControllable } from \"@/lib/controllable\";\nimport { ToggleGroup, ToggleGroupItem } from \"./toggle-group\";\n\nexport type Swatch = {\n  /** Any CSS colour. It is also the value. */\n  color: string;\n  /** Name for screen readers and the tooltip. */\n  label: string;\n  disabled?: boolean;\n};\n\ntype SwatchPickerProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\" | \"children\" | \"dir\"> & {\n  colors: readonly Swatch[];\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (color: string) => void;\n  dir?: \"ltr\" | \"rtl\";\n};\n\n/** Pick one colour from a small set. Name it with aria-label or aria-labelledby. */\nfunction SwatchPicker({ colors, value: valueProp, defaultValue = null, onValueChange, className, ...props }: SwatchPickerProps) {\n  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);\n  return (\n    <ToggleGroup type=\"single\" value={value ?? \"\"} onValueChange={(next: string) => next && setValue(next)} className={cn(\"gz-swatches\", className)} {...props} data-slot=\"swatch-picker\">\n      {colors.map(({ color, label, disabled }) => (\n        <ToggleGroupItem key={color} value={color} aria-label={label} title={label} disabled={disabled} className=\"gz-swatch\">\n          <i style={{ background: color }} />\n        </ToggleGroupItem>\n      ))}\n    </ToggleGroup>\n  );\n}\n\nexport { SwatchPicker };\nexport type { SwatchPickerProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

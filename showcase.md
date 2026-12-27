@@ -10,7 +10,7 @@ Explore Goozz UI from a desktop workspace to a spatial control panel. Each colle
 
 ## Watch Goozz in motion
 
-[**Launch film**: 37 seconds](https://www.goozz.io/play/launch-film/)[**Paper in motion**: 40 seconds](https://www.goozz.io/play/paper-film/)[**Animated short**: Made with Goozz](https://www.goozz.io/play/aegon-film/)
+[**Launch film**: 37 seconds](https://www.goozz.io/play/launch-film/)[**Pencil in motion**: 40 seconds](https://www.goozz.io/play/paper-film/)[**Animated short**: Made with Goozz](https://www.goozz.io/play/aegon-film/)
 
 ## Kits and engines
 
@@ -18,7 +18,7 @@ The collections and engine guides behind the games and apps.
 
 - ### Game Kit
    
-   40 components made for games, from inventory and item cards to shops, quests and victory banners.
+   41 components made for games, from inventory and item cards to shops, quests and victory banners.
    
    [See the Game Kit](https://www.goozz.io/docs/game-ui/)[Source](https://github.com/goozz-ui/goozz-ui/tree/main/src/components/ui)
 - ### Goozz Spatial
@@ -38,7 +38,7 @@ Materials, palettes, fonts, icons and sound, all made for the kit.
 
 - ### Materials
    
-   4 materials for every component: soft Plastic, Liquid Glass, coloured-pencil Paper and flat Business.
+   5 materials for every component: soft Plastic, Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and flat Business.
    
    [Try materials](https://www.goozz.io/docs/materials/)[Source](https://github.com/goozz-ui/goozz-ui/blob/main/src/styles/paper.css)
 - ### Palettes

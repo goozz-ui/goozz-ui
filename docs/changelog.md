@@ -2,6 +2,29 @@
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
 
+## 0.43.0
+
+December 27, 2026
+
+Goozz UI is now a cozy starter kit for websites, apps, shops and bookings, as well as games.
+
+### Added
+
+- Starters: four Next.js projects, each made with one command and dressed in Goozz from the first page. [Cozy Site, Cozy App, Cozy Shop and Cozy Booking](https://www.goozz.io/docs/starters/).
+- Site Header: links and actions that fold into a side sheet when the header is narrow, with dropdowns, a skip link and an optional sticky bar. Site Footer: link columns and a last row.
+- Prose: type for articles, Markdown and policies.
+- Board: cards in columns. Move them with the mouse, or with a menu for the keyboard and touch.
+- Timeline: dated events in order, with tones and icons.
+- Cart: quantities, extras, discounts and a total, in any currency.
+- Time Slots: pick a free time of the day, in the time zone you choose.
+- Tool Dock: the build bar of a game, a row of picture tools with the options of the chosen one. Swatch Picker: pick one colour from a small set.
+- Paper is a new material: `data-material="paper"`. The outer container is one quiet sheet of paper with round torn edges and soft folds, and everything on it is flat ink: hairlines, washes and patches in place of outlines and walls. Colour is kept for content and the one main action. It is CSS only (`@goozz-ui/ui/paper.css`, already inside `goozz.css`) and works in all seven palettes. Every core component and every Game Kit board is drawn for it. In 3D, Paper is drawn as Plastic for now. Firefox shows plain round sheets, because it cannot cut the torn edge.
+
+### Changed
+
+- **Breaking:** the coloured-pencil look that was called Paper is now **Pencil**. To keep it, change `data-material="paper"` to `data-material="pencil"` and `paper.css` to `pencil.css`. In 3D, `material="paper"` becomes `material="pencil"`. The registry items are `pencil` and `pencil-spatial`, in place of `paper` and `paper-spatial`.
+- The import `@goozz-ui/ui/paper` still works and is the same as `@goozz-ui/ui/pencil`. `SpatialPaper` and `paperifyMaterial` still work and are the same as `SpatialPencil` and `pencilifyMaterial`.
+
 ## 0.42.2
 
 December 26, 2026

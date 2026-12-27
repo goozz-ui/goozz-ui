@@ -27,6 +27,8 @@ Icons: use Goozz Icons (@goozz-ui/icons, lucide-react names and props). Where th
 Goozz UI is the UI layer only: app state, game logic and art direction stay outside the kit. Do not invent props: use documented components, tokens and APIs.
 ```
 
+Starting from nothing? The [Starters](https://www.goozz.io/docs/starters/) create a Next.js site, app, shop or booking page with one command.
+
 | You are | Use | Why this path |
 |---|---|---|
 | Anyone with an AI coding agent | [Agent prompt](https://www.goozz.io/docs/installation/#agent-prompt) | Paste one prompt; the agent picks the right path and installs it. |
@@ -260,6 +262,6 @@ Keep one visual language between your web pages and your game. Tokens become USS
 
 ## Choose a palette, material & theme
 
-Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are four materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper and `data-material="business"` selects Business (see [Materials](https://www.goozz.io/docs/materials/)). `goozz.css` already includes Paper; with `styles.css` also import `@goozz-ui/ui/paper.css`. Use `data-theme="goozz"` for custom theme pack extensions.
+Every path: set `<html data-palette="meadow">` (or leave it out to follow the system — Village by day, Lantern at night). There are five materials, set with `data-material` on the page or on one section: Plastic is the default (no attribute), `data-material="glass"` is Liquid Glass and `data-material="paper"` is Paper, `data-material="pencil"` is Pencil and `data-material="business"` selects Business (see [Materials](https://www.goozz.io/docs/materials/)). `goozz.css` already includes Paper and Pencil; with `styles.css` also import `@goozz-ui/ui/paper.css` or `pencil.css`. Use `data-theme="goozz"` for custom theme pack extensions.
 
 Docs: https://www.goozz.io/docs/installation/

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-dock",
+  "title": "Tool Dock",
+  "description": "Build bar: a row of picture tools with the options of the chosen one.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/toggle-group",
+    "goozz-ui/goozz-ui/controllable"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tool-dock.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useControllable } from \"@/lib/controllable\";\nimport { ToggleGroup, ToggleGroupItem } from \"./toggle-group\";\n\nexport type DockTool = {\n  id: string;\n  /** Always the accessible name; drawn under the picture of the chosen tool. */\n  label: string;\n  icon: React.ReactNode;\n  disabled?: boolean;\n};\n\ntype ToolDockProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\"> & {\n  tools: readonly DockTool[];\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (id: string) => void;\n  /** Accessible name. Default \"Tools\". */\n  label?: string;\n};\n\n/** The build bar of a game: pick one tool. Children are the options of the chosen tool, such as a SwatchPicker. */\nfunction ToolDock({ tools, value: valueProp, defaultValue = null, onValueChange, label = \"Tools\", className, children, ...props }: ToolDockProps) {\n  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);\n  return (\n    <div data-slot=\"tool-dock\" role=\"group\" aria-label={label} className={cn(\"gz-tool-dock\", className)} {...props}>\n      <ToggleGroup type=\"single\" value={value ?? \"\"} onValueChange={(next: string) => next && setValue(next)} aria-label={label} className=\"gz-tool-dock__tools\">\n        {tools.map((tool) => (\n          <ToggleGroupItem key={tool.id} value={tool.id} aria-label={tool.label} title={tool.label} disabled={tool.disabled} className=\"gz-tool-dock__tool\">\n            <span className=\"gz-tool-dock__art\" aria-hidden>{tool.icon}</span>\n            {tool.id === value && <span className=\"gz-tool-dock__label\">{tool.label}</span>}\n          </ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n      {children && <div className=\"gz-tool-dock__more\">{children}</div>}\n    </div>\n  );\n}\n\nexport { ToolDock };\nexport type { ToolDockProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 197 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 206 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.42.2 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/paper` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.53 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 197 components (66 core UI and simulation, 40 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 4 materials (Plastic, Liquid Glass, Paper, Business), 19 guide pages, 13 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.43.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.54 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 206 components (74 core UI and simulation, 41 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 13 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -22,6 +22,10 @@ Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). Lice
 2. In the root entry file (Vite: src/main.tsx; Next.js App Router: app/layout.tsx; Pages Router: pages/_app.tsx; Remix / React Router: app/root.tsx): `import "@goozz-ui/ui/fonts.css";` and `import "@goozz-ui/ui/styles.css";`. On Tailwind CSS v4, import `@goozz-ui/ui/goozz.css` instead of `styles.css`.
 3. 2D UI, Game Kit, simulation & sound: `import { Button, GameShell, Knob, Gauge, TimeSeriesChart, SelectionProvider, GoozzSoundProvider, Toaster, TooltipProvider, toast } from "@goozz-ui/ui";` (or per component: `@goozz-ui/ui/button`, `@goozz-ui/ui/game-shell`).
 4. 3D / VR / AR Spatial: `import { SpatialProvider, SpatialA11yMirror, SpatialButton, SpatialGauge, SpatialLabel, SpatialPanel, SpatialOrbitControls, SpatialArPlacementRig } from "@goozz-ui/ui/spatial";` (zero Three.js footprint in 2D apps).
+
+### New project: starters
+
+`npx shadcn@latest init goozz-ui/goozz-ui/<starter> -t next -n my-project` creates a Next.js App Router project that already uses Goozz UI. Starters: `cozy-site` (small studio website), `cozy-app` (team tool), `cozy-shop` (shop with a basket), `cozy-booking` (booking site). Their content is sample text; payment, sign-in and booking submit are handlers to fill in. Docs: https://www.goozz.io/docs/starters.md
 
 ### shadcn GitHub Registry (shadcn/ui with Tailwind CSS v4; zero components.json setup, source copied into your repo)
 
@@ -40,7 +44,7 @@ Registry: https://www.goozz.io/r/{name}.json (namespace goozz-ui/goozz-ui). Lice
 
 ### Every path
 
-New project: let the kit own the page with `body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: `data-palette="village|meadow|lotus|river|lantern|white|black"` on `<html>` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is `data-material="glass"`, Paper is `data-material="paper"`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in the Paper material; `data-font="sans|paper"` picks one over the material.
+New project: let the kit own the page with `body { background: var(--gz-page); color: var(--gz-text); font-family: var(--gz-font-family); }`. Existing project: leave body, global styles and fonts alone, and put the look on the wrapper that uses Goozz UI. Palettes: `data-palette="village|meadow|lotus|river|lantern|white|black"` on `<html>` or on a wrapper. Materials: Plastic is the default (no attribute), Liquid Glass is `data-material="glass"`, Paper is `data-material="paper"`, Pencil is `data-material="pencil"`. Type: Goozz Sans by default (Plastic, Glass), Goozz Paper in Paper and Pencil; `data-font="sans|paper"` picks one over the material.
 
 ### Agent install prompt
 
@@ -100,10 +104,10 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
    Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Goozz UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
-   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, a coloured-pencil look. Use data-material="business" for compact 2D applications. A page can mix them by section.
+   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, quiet torn sheets with flat ink on them; data-material="pencil" is Pencil, a coloured-pencil drawing. Use data-material="business" for compact 2D applications. A page can mix them by section.
    - Palettes, with data-palette: village, meadow, lotus, river, lantern (dark), white (pure white) or black (pure black, dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
-   - Paper is a CSS skin, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css". The drawn-on painter (usePaperPencil from "@goozz-ui/ui/paper", npm package only) is optional: skip it unless the user asks.
+   - Paper and Pencil are CSS skins, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css" or "@goozz-ui/ui/pencil.css". Pencil's drawn-on painter (usePaperPencil from "@goozz-ui/ui/pencil", npm package only) is optional: skip it unless the user asks.
 
 6. Verify with one sample. Add one button to a page (in an existing project, inside the wrapper):
    - A. import { Button } from "@/components/ui/button" (use the "ui" alias from components.json), then <Button variant="reward">Harvest</Button>
@@ -125,7 +129,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 197 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 206 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -147,9 +151,9 @@ Mount physical 3D buttons, gauges, labels and panels on objects in WebGL, VR and
 
 ![The Pump Station app: the 3D pump with valves and gauges, the 2D schematic and the Inspector with a pressure chart.](https://www.goozz.io/play/art/pump-station.webp)
 
-#### Seven palettes & four materials
+#### Seven palettes & five materials
 
-Every component works in each [palette](https://www.goozz.io/docs/palettes/), from pure White to pure Black, and in [Plastic, Liquid Glass, Paper and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
+Every component works in each [palette](https://www.goozz.io/docs/palettes/), from pure White to pure Black, and in [Plastic, Liquid Glass, Paper, Pencil and Business](https://www.goozz.io/docs/materials/). All text pairs pass WCAG AA, and motion respects reduced motion.
 
 #### Goozz Icons
 
@@ -168,6 +172,70 @@ Every component works in each [palette](https://www.goozz.io/docs/palettes/), fr
 Goozz UI is MIT-licensed and can be used in commercial projects. The package includes Atelier, a standalone example of how to explain a physical interaction in context. It runs locally without an AI account.
 
 Docs: https://www.goozz.io/docs/
+
+## Starters
+
+Four Next.js App Router projects that open already looking like Goozz. One command creates the project and installs `@goozz-ui/ui`. Their names and text are sample content: replace them with yours.
+
+The pictures are the starters as they build, in the Village palette. Every page follows the system to Lantern at night. To add Goozz UI to a project you already have, see [Installation](https://www.goozz.io/docs/installation/).
+
+### Cozy site
+
+![The home page of Cozy site](https://www.goozz.io/starters/cozy-site.jpg)
+
+A small studio's website: a home page with a list of dated classes, a journal post and a contact form, in the Paper material.
+
+Routes: `/`, `/journal`, `/visit`
+
+```bash
+npx shadcn@latest init goozz-ui/goozz-ui/cozy-site -t next -n my-project
+```
+
+Yours to fill in: handleSend in app/visit/page.tsx: send the message to your own endpoint.
+
+### Cozy app
+
+![The home page of Cozy app](https://www.goozz.io/starters/cozy-app.jpg)
+
+A small team tool: this week's jobs, a board you can drag or move by menu, settings and a sign-in form, in compact Plastic.
+
+Routes: `/`, `/jobs`, `/settings`, `/sign-in`
+
+```bash
+npx shadcn@latest init goozz-ui/goozz-ui/cozy-app -t next -n my-project
+```
+
+Yours to fill in: onMove, handleSave and handleSignIn: keep the order and the settings, and call your auth provider.
+
+### Cozy shop
+
+![The home page of Cozy shop](https://www.goozz.io/starters/cozy-shop.jpg)
+
+A small shop: a shelf of jars, a basket with a shipping rule and a delivery page, in the Paper material.
+
+Routes: `/`, `/basket`, `/delivery`
+
+```bash
+npx shadcn@latest init goozz-ui/goozz-ui/cozy-shop -t next -n my-project
+```
+
+Yours to fill in: handleCheckout in app/basket/page.tsx starts your payment provider; the basket in components/basket.tsx is in memory only.
+
+### Cozy booking
+
+![The home page of Cozy booking](https://www.goozz.io/starters/cozy-booking.jpg)
+
+A small workshop's booking site: services and prices, a calendar with time slots and a find-us page, in the Paper material.
+
+Routes: `/`, `/book`, `/visit`
+
+```bash
+npx shadcn@latest init goozz-ui/goozz-ui/cozy-booking -t next -n my-project
+```
+
+Yours to fill in: submitBooking and slotsFor in app/book/page.tsx: send the request, and read taken times from your calendar.
+
+Docs: https://www.goozz.io/docs/starters/
 
 ## Migration guide
 
@@ -280,6 +348,29 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.43.0
+
+December 27, 2026
+
+Goozz UI is now a cozy starter kit for websites, apps, shops and bookings, as well as games.
+
+#### Added
+
+- Starters: four Next.js projects, each made with one command and dressed in Goozz from the first page. [Cozy Site, Cozy App, Cozy Shop and Cozy Booking](https://www.goozz.io/docs/starters/).
+- Site Header: links and actions that fold into a side sheet when the header is narrow, with dropdowns, a skip link and an optional sticky bar. Site Footer: link columns and a last row.
+- Prose: type for articles, Markdown and policies.
+- Board: cards in columns. Move them with the mouse, or with a menu for the keyboard and touch.
+- Timeline: dated events in order, with tones and icons.
+- Cart: quantities, extras, discounts and a total, in any currency.
+- Time Slots: pick a free time of the day, in the time zone you choose.
+- Tool Dock: the build bar of a game, a row of picture tools with the options of the chosen one. Swatch Picker: pick one colour from a small set.
+- Paper is a new material: `data-material="paper"`. The outer container is one quiet sheet of paper with round torn edges and soft folds, and everything on it is flat ink: hairlines, washes and patches in place of outlines and walls. Colour is kept for content and the one main action. It is CSS only (`@goozz-ui/ui/paper.css`, already inside `goozz.css`) and works in all seven palettes. Every core component and every Game Kit board is drawn for it. In 3D, Paper is drawn as Plastic for now. Firefox shows plain round sheets, because it cannot cut the torn edge.
+
+#### Changed
+
+- **Breaking:** the coloured-pencil look that was called Paper is now **Pencil**. To keep it, change `data-material="paper"` to `data-material="pencil"` and `paper.css` to `pencil.css`. In 3D, `material="paper"` becomes `material="pencil"`. The registry items are `pencil` and `pencil-spatial`, in place of `paper` and `paper-spatial`.
+- The import `@goozz-ui/ui/paper` still works and is the same as `@goozz-ui/ui/pencil`. `SpatialPaper` and `paperifyMaterial` still work and are the same as `SpatialPencil` and `pencilifyMaterial`.
 
 ### 0.42.2
 
@@ -851,9 +942,9 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 ## Benchmarks
 
-Compare the same controls across four materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
+Compare the same controls across five materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.42.2
+### Rendering on v0.43.0
 
 Ready
 
@@ -861,82 +952,93 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic22.8 ms
+plastic60 ms
 
-glass17.2 ms
+glass54.8 ms
 
-paper18.9 ms
+paper58 ms
 
-business18.2 ms
+pencil53.8 ms
+
+business54.3 ms
 
 **60 FPS**: during button transform
 
 **0 / 60**: frames over 25 ms
 
-**All component timings (36 rows)**
+**All component timings (45 rows)**
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 4.8 | 0.1 |
-| Button | plastic | 500 | 22.8 | 0.4 |
-| Button | plastic | 1000 | 40.6 | 1.2 |
-| Card | plastic | 100 | 2.5 | 0.1 |
-| Card | plastic | 500 | 10.8 | 0.3 |
-| Card | plastic | 1000 | 20.2 | 0.5 |
-| Input | plastic | 100 | 2.7 | 0.1 |
-| Input | plastic | 500 | 13.2 | 0.3 |
-| Input | plastic | 1000 | 25.7 | 0.6 |
-| Button | glass | 100 | 3.3 | 0.1 |
-| Button | glass | 500 | 17.2 | 0.3 |
-| Button | glass | 1000 | 33.1 | 0.8 |
-| Card | glass | 100 | 2.2 | 0.1 |
-| Card | glass | 500 | 9.3 | 0.3 |
-| Card | glass | 1000 | 19.6 | 0.5 |
-| Input | glass | 100 | 3.1 | 0.1 |
-| Input | glass | 500 | 14.3 | 0.3 |
-| Input | glass | 1000 | 27.8 | 0.6 |
-| Button | paper | 100 | 3.9 | 0.1 |
-| Button | paper | 500 | 18.9 | 0.5 |
-| Button | paper | 1000 | 35.1 | 0.7 |
-| Card | paper | 100 | 2 | 0.1 |
-| Card | paper | 500 | 9.3 | 0.3 |
-| Card | paper | 1000 | 26.9 | 0.7 |
-| Input | paper | 100 | 3 | 0.1 |
-| Input | paper | 500 | 15.2 | 0.3 |
-| Input | paper | 1000 | 34.8 | 0.9 |
-| Button | business | 100 | 3.8 | 0.2 |
-| Button | business | 500 | 18.2 | 0.3 |
-| Button | business | 1000 | 36.8 | 0.7 |
-| Card | business | 100 | 2.4 | 0.1 |
-| Card | business | 500 | 11.3 | 0.3 |
-| Card | business | 1000 | 29 | 0.7 |
-| Input | business | 100 | 3.3 | 0 |
-| Input | business | 500 | 14.9 | 0.4 |
-| Input | business | 1000 | 29.9 | 0.6 |
+| Button | plastic | 100 | 17 | 0.1 |
+| Button | plastic | 500 | 60 | 0.6 |
+| Button | plastic | 1000 | 129.9 | 4.5 |
+| Card | plastic | 100 | 9.7 | 0.2 |
+| Card | plastic | 500 | 37.3 | 0.5 |
+| Card | plastic | 1000 | 71.5 | 1.1 |
+| Input | plastic | 100 | 11.2 | 0.2 |
+| Input | plastic | 500 | 44.5 | 0.6 |
+| Input | plastic | 1000 | 90.5 | 1.2 |
+| Button | glass | 100 | 12.9 | 0.2 |
+| Button | glass | 500 | 54.8 | 0.7 |
+| Button | glass | 1000 | 109.8 | 1.2 |
+| Card | glass | 100 | 9.8 | 0.2 |
+| Card | glass | 500 | 36.4 | 0.5 |
+| Card | glass | 1000 | 71.5 | 1.1 |
+| Input | glass | 100 | 11.6 | 0.1 |
+| Input | glass | 500 | 46.7 | 0.5 |
+| Input | glass | 1000 | 96.4 | 4.6 |
+| Button | paper | 100 | 14 | 0.1 |
+| Button | paper | 500 | 58 | 0.5 |
+| Button | paper | 1000 | 114.5 | 1 |
+| Card | paper | 100 | 13.9 | 0.2 |
+| Card | paper | 500 | 56.2 | 0.6 |
+| Card | paper | 1000 | 111.4 | 1.1 |
+| Input | paper | 100 | 12.7 | 0.2 |
+| Input | paper | 500 | 49.5 | 0.6 |
+| Input | paper | 1000 | 95.5 | 1.1 |
+| Button | pencil | 100 | 14.6 | 0.2 |
+| Button | pencil | 500 | 53.8 | 0.7 |
+| Button | pencil | 1000 | 112.5 | 1.2 |
+| Card | pencil | 100 | 9.6 | 0.1 |
+| Card | pencil | 500 | 36.1 | 0.6 |
+| Card | pencil | 1000 | 70.3 | 1 |
+| Input | pencil | 100 | 11.7 | 0.1 |
+| Input | pencil | 500 | 48.7 | 0.6 |
+| Input | pencil | 1000 | 98.4 | 1.1 |
+| Button | business | 100 | 13.4 | 0.2 |
+| Button | business | 500 | 54.3 | 0.6 |
+| Button | business | 1000 | 108.2 | 1 |
+| Card | business | 100 | 10.2 | 0.1 |
+| Card | business | 500 | 38.8 | 0.5 |
+| Card | business | 1000 | 82.3 | 1.1 |
+| Input | business | 100 | 11.6 | 0.1 |
+| Input | business | 500 | 47.1 | 0.5 |
+| Input | business | 1000 | 93.6 | 1 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**52.3 ms**: mount · 13.7 ms scroll · 21 DOM rows
+1,000 records**28.3 ms**: mount · 6.7 ms scroll · 21 DOM rows
 
-10,000 records**19.6 ms**: mount · 11.6 ms scroll · 21 DOM rows
+10,000 records**33.1 ms**: mount · 22.3 ms scroll · 21 DOM rows
 
-100,000 records**113.9 ms**: mount · 10.6 ms scroll · 21 DOM rows
+100,000 records**187.8 ms**: mount · 19.5 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.42.2
+### Sizes and checks on v0.43.0
 
-Measured on 2026-12-26, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
+Measured on 2026-12-27, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
-linux-dev · linux · arm64 · unknown · Chromium 161.0.8219.4 · 1280×900 headless
+cloud · linux · x64 · Intel(R) Xeon(R) Processor @ 2.10GHz · Chromium 159.0.8154.112 · 1280×900 headless
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**1.66 ms**: Median of 7 warm runs
+Server render (100 buttons)**6.58 ms**: Median of 7 warm runs
 
-Heap delta after GC**304.9 kB**: Single run · not leak proof
+Heap delta after GC**332.6 kB**: Single run · not leak proof
 
-WebGL spatial**45.55 ms**: 57 draw calls · 44330 tris
+WebGL spatial**171.66 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -946,22 +1048,22 @@ WebGL spatial**45.55 ms**: 57 draw calls · 44330 tris
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
-| `All` | 1037.6 kB | 267.8 kB | 211.3 kB |
-| `Styles` | 473.1 kB | 72.4 kB | 55.7 kB |
+| `All` | 1059.6 kB | 273.1 kB | 215.2 kB |
+| `Styles` | 490.3 kB | 75.1 kB | 57.9 kB |
 
 #### Interaction to next animation callback
 
-Hover**13.1 ms**
+Hover**16 ms**
 
-Click**6.3 ms**
+Click**13.9 ms**
 
-Input**6.6 ms**
+Input**6.3 ms**
 
-Drag**8.3 ms**
+Drag**7.9 ms**
 
 ### Method
 
-After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper uses its CSS skin. Frame intervals above 25 ms proxy missed frames at 60 Hz.
+After one warm-up, each cell reports the median of three fresh React mounts through synchronous layout, then a CSS grid resize from 640 to 320 px (excluding paint). Paper and Pencil use their CSS skins. Frame intervals above 25 ms proxy missed frames at 60 Hz.
 
 Run `pnpm benchmark` for the full production suite. Bundle sizes exclude React and React DOM. Compare timings on matching hardware only.
 
@@ -1461,9 +1563,9 @@ Docs: https://www.goozz.io/docs/palettes/
 
 ## Materials
 
-Choose a finish for your web app: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
+Choose a finish for your web app: soft Plastic (the default), Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All five work with every palette, and a page can mix them by section.
 
-[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: One quiet torn sheet.](https://www.goozz.io/docs/materials/#paper)[**Pencil**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#pencil)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
 
 ### Turn it on
 
@@ -1595,18 +1697,75 @@ Lower values make the glass clearer but can drop text contrast; run your colours
 
 ### Paper
 
-Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.
+One quiet torn sheet. What lies on it is flat ink.
 
 data-material="paper"
+
+#### Design language
+
+1. **One sheet, one edge.** Only the outer container is a sheet: a card, a dialog, a menu, a tool dock. Its edge is torn in long round waves, and nothing inside it gets an outline of its own.
+2. **Round, never ragged.** Every tear and fold is round. The folds are soft hollows, and the rim is a little darker, as if warmed by a lamp (`--gz-sheet`, `--gz-sheet-shadow`).
+3. **Ink on paper.** Things on the sheet are told apart by space and a hairline (`--gz-sheet-ink`). The chosen one lies on a warmer patch (`--gz-sheet-patch`).
+4. **Colour is for content.** The one main action is coloured, and so are your pictures, swatches and states. Everything else stays paper and ink.
+5. **A written voice.** Titles, places and times are set in italic Goozz Paper, like notes in a journal.
+
+#### Anatomy
+
+| Face | Cream sheet with soft folds and fibre |
+|---|---|
+| Edge | A round torn outline with a darker rim, on the outer container only |
+| Depth | One soft shadow under the sheet; no walls |
+| Light | Matte, with a low light over the folds |
+| Press | Moves down one pixel |
+| Motion | The kit's motion, with small steps |
+
+##### Use it for
+
+- Cozy, slow games: the HUD steps back and the world keeps the colour
+- Booking, journals and shops with good pictures
+- Reading and settings screens
+
+##### Think twice
+
+- A sheet inside a sheet: put a hairline or a patch there instead
+
+#### Turn it on
+
+Paper is CSS only: there is no script to start. `goozz.css` already includes it; with `styles.css`, import its own file:
+
+```tsx
+import "@goozz-ui/ui/paper.css";
+
+<html data-material="paper" data-palette="village">
+```
+
+Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.
+
+#### Tune it
+
+CSS:
+
+```css
+[data-material="paper"] {
+  --gz-sheet: var(--gz-surface);          /* colour of the sheet */
+  --gz-sheet-shadow: none;                /* lay it flat on the page */
+}
+```
+
+### Pencil
+
+Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.
+
+data-material="pencil"
 
 #### Design language
 
 1. **Drawn, not rendered.** Each component is a sheet coloured in pencil: a sketched outline, crayon hatching in the component's own colour, a clay wall under it and the tooth of the paper showing through.
 2. **A hand is never twice the same.** Each piece picks its own pencil, a slightly different hue, pressure and stroke angle, from its place in four co-prime cycles, so neighbours never look alike (`--pp-random`; `--pp-seed` reshuffles).
 3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
-4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
+4. **No gloss.** Pencil turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
 5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
-6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#paper-motion)).
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#pencil-motion)).
 
 #### Anatomy
 
@@ -1631,12 +1790,12 @@ data-material="paper"
 
 #### Turn it on
 
-On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/paper`) and each component is drawn for real, at once by default.
+On its own Pencil is a CSS skin: `data-material="pencil"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/pencil`) and each component is drawn for real, at once by default.
 
 CSS only:
 
 ```html
-<html data-material="paper" data-palette="village">
+<html data-material="pencil" data-palette="village">
 ```
 
 With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:
@@ -1644,8 +1803,8 @@ With the painter, opt in once, in the browser. Nothing paints on the server, and
 React:
 
 ```tsx
-import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";
+import "@goozz-ui/ui/pencil.css"; // with styles.css (goozz.css already includes Pencil)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/pencil";
 
 // in a component under the app root: everything is drawn at once
 usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
@@ -1657,12 +1816,12 @@ usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil
 Without React:
 
 ```tsx
-import { initPaperPencil } from "@goozz-ui/ui/paper";
+import { initPaperPencil } from "@goozz-ui/ui/pencil";
 
 const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
 
-The painter only paints components whose nearest `data-material` is `paper`, so it can stay mounted while the page switches material.
+The painter only paints components whose nearest `data-material` is `pencil`, so it can stay mounted while the page switches material.
 
 #### Motion
 
@@ -1685,25 +1844,25 @@ initPaperPencil(document, { motion: "draw" });                   // drawn on, no
 initPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil
 
 <!-- or one area, whatever the page default is -->
-<section data-material="paper" data-pp-motion="cartoon">…</section>
+<section data-material="pencil" data-pp-motion="cartoon">…</section>
 ```
 
 The motion is always off under `prefers-reduced-motion: reduce`, and when the kit's own motion is switched off with `--gz-motion-base: 0ms`. The kit's motion speed also scales the drawing.
 
-#### 3D, VR & AR (Spatial Paper)
+#### 3D, VR & AR (Spatial Pencil)
 
-`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
+`SpatialPencil` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="pencil"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
 
 React Three Fiber:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { SpatialPaper } from "@goozz-ui/ui/spatial";
+import { SpatialPencil } from "@goozz-ui/ui/spatial";
 
 <Canvas>
-  <SpatialPaper motion="cartoon">
+  <SpatialPencil motion="cartoon">
     {/* your Spatial scene */}
-  </SpatialPaper>
+  </SpatialPencil>
 </Canvas>
 ```
 
@@ -1711,7 +1870,7 @@ import { SpatialPaper } from "@goozz-ui/ui/spatial";
 
 ### Typeface
 
-Goozz UI is set in [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default, in Plastic and Liquid Glass: Goozz Sans Text for text and Goozz Sans Display (`--gz-font-family-display`) for headings of 24px and up. Under the Paper material it is set in [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/). Both come with `@goozz-ui/ui/fonts.css`.
+Goozz UI is set in [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default, in Plastic, Liquid Glass and Business: Goozz Sans Text for text and Goozz Sans Display (`--gz-font-family-display`) for headings of 24px and up. Under Paper and Pencil it is set in [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/). Both come with `@goozz-ui/ui/fonts.css`.
 
 To pick the face yourself, whatever the material, set `data-font` on the page or on one section, like `data-material`. Without it, the face follows the material. The nearest `data-font` wins; Goozz Spatial follows `data-font` on `<html>`.
 
@@ -1725,7 +1884,7 @@ To pick the face yourself, whatever the material, set `data-font` on the page or
 
 | Attribute | Face | Tokens |
 |---|---|---|
-| none (the default) | The material's: Goozz Sans, or Goozz Paper under Paper | `--gz-font-family`, `--gz-font-family-display` |
+| none (the default) | The material's: Goozz Sans, or Goozz Paper under Paper and Pencil | `--gz-font-family`, `--gz-font-family-display` |
 | `data-font="sans"` | Goozz Sans Text and Display |
 | `data-font="paper"` | Goozz Paper |
 
@@ -1767,20 +1926,20 @@ Included in styles.css and goozz.css. Menus and dialogs follow the Business sect
 
 The same part, in each material:
 
-| Part | Plastic | Glass | Paper | Business |
-|---|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
-| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
-| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
-| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells | Flat fields with focus rings |
-| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper | Goozz Sans with tabular figures |
-| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
+| Part | Plastic | Glass | Paper | Pencil | Business |
+|---|---|---|---|---|---|
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Flat ink on the sheet; the main action is coloured | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
+| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | One flat coloured pill | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
+| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | A torn sheet with a soft shadow | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
+| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | A light wash over one ruled line | Sunken sketched wells | Flat fields with focus rings |
+| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper, titles in italic | Goozz Paper | Goozz Sans with tabular figures |
+| Press | Sinks into its wall | Swells and brightens, like a drop | Moves down one pixel | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Drawn as Plastic for now | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ### Readable by default
 
 - Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all seven palettes, over the page and over the backdrop's colour pools (checked by `pnpm contrast`).
-- Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
+- Pencil button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
 
 ### Customize it for your brand
@@ -2000,7 +2159,7 @@ Start with a [Container](https://www.goozz.io/docs/components/layout/) at the pa
 
 | Variable | Value | Note |
 |---|---|---|
-| `--gz-font-family` | `"Goozz Sans Text", ui-sans-serif, system-ui, sans-serif` | Goozz Sans Text (SIL OFL 1.1): the default face (Plastic, Liquid Glass); Latin, Latin Extended-A and full Vietnamese. Goozz Paper under data-material=paper or data-font=paper |
+| `--gz-font-family` | `"Goozz Sans Text", ui-sans-serif, system-ui, sans-serif` | Goozz Sans Text (SIL OFL 1.1): the default face (Plastic, Liquid Glass); Latin, Latin Extended-A and full Vietnamese. Goozz Paper under data-material=paper or pencil or data-font=paper |
 | `--gz-font-family-display` | `"Goozz Sans Display", "Goozz Sans Text", ui-sans-serif, system-ui, sans-serif` | large headings, 24px and up: Goozz Sans Display (Goozz Paper under the Paper material) |
 | `--gz-font-family-paper` | `"Goozz Paper", ui-rounded, system-ui, sans-serif` | Goozz Paper (SIL OFL 1.1): the hand-drawn rounded face of the Paper material |
 | `--gz-font-weight-regular` | `400` |  |
@@ -2342,7 +2501,7 @@ Every tint path belongs to one of four roles. A role's colour comes from the `co
 
 ### Materials and accessibility
 
-An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw the line clean, and Paper's filter wobbles the icon with its component. An icon is `aria-hidden` by default; give it a `title` (or an `aria-label`) and it becomes `role="img"` with a `<title>`. It is never focusable.
+An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw the line clean, and Pencil's filter wobbles the icon with its component. An icon is `aria-hidden` by default; give it a `title` (or an `aria-label`) and it becomes `role="img"` with a `<title>`. It is never focusable.
 
 Docs: https://www.goozz.io/docs/icons/
 
@@ -3124,7 +3283,7 @@ Docs: https://www.goozz.io/docs/spatial/
 
 ## Goozz Game Kit
 
-Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 40 components and 3 full screens, separate from the core UI primitives.
+Ready-made screens and HUD widgets for 2D web games, simulations, and 3D / VR / AR worlds: 41 components and 3 full screens, separate from the core UI primitives.
 
 Start with [Game Shell](https://www.goozz.io/docs/components/game-shell/) for desktop and mobile layers, drop in inventory, character sheet, cards, world map, shop, quests, farming, crafting, dialogue and more, or mount matching 3D controls directly in WebGL, VR and AR scenes with [Goozz Spatial](https://www.goozz.io/docs/spatial/). Plain data in, events out, so they fit React state, a store, a server or an ECS.
 
@@ -3217,6 +3376,10 @@ A login calendar of N days (7 by default in the examples). Each tile is claimed,
 Game Map
 
 A world map and a HUD minimap that share one set of data, drawn like the map of an open-world game: a survey sheet with inked pins, red routes and region names in wide capitals. An Index lists every kind of place to step through or hide, a place sheet opens at the side (from the bottom on phones), and a reticle aims with keys or a gamepad. Regions stay blank until discovered. The sheet keeps its colours in every palette; the panels follow your material. Everything is in your game's own units, so markers come straight from game state.
+
+Tool Dock New
+
+The build bar of a game. The player picks one tool from a row of pictures, and the options of that tool, such as wall colours, sit beside it. On a phone the options move under the tools.
 
 #### Farm and time
 
@@ -3352,6 +3515,7 @@ A game HUD over a little village scene built only from Goozz UI parts: resource 
 | [Achievements](https://www.goozz.io/docs/components/achievements/) | A grid of achievement badges. Unlocked badges are bright with a rarity ring; locked ones are dimmed with a progress bar; hidden ones show "???" until unlocked. The header counts unlocked badges and points and has an All / Unlocked / Locked filter. Selecting a badge shows its details. `achievementToast` celebrates an unlock with a toast and a popping badge. | `achievements`, `onSelect`, `selectedId / defaultSelectedId`, `filter / defaultFilter / onFilterChange`, `rarities`, `showHeader` |
 | [Daily Reward](https://www.goozz.io/docs/components/daily-reward/) | A login calendar of N days (7 by default in the examples). Each tile is claimed, today (claimable, gently bouncing), missed or upcoming, and the last day is a bigger tile. A streak chip and a live countdown to the next reward. Use it as an inline board or inside a Dialog. The game owns the clock and the rules; the component reports the claim. | `days`, `claimedDays`, `currentDay`, `streak`, `canClaim`, `nextClaimAt` |
 | [Game Map](https://www.goozz.io/docs/components/game-map/) | A world map and a HUD minimap that share one set of data, drawn like the map of an open-world game: a survey sheet with inked pins, red routes and region names in wide capitals. An Index lists every kind of place to step through or hide, a place sheet opens at the side (from the bottom on phones), and a reticle aims with keys or a gamepad. Regions stay blank until discovered. The sheet keeps its colours in every palette; the panels follow your material. Everything is in your game's own units, so markers come straight from game state. | `mapWidth / mapHeight`, `background`, `markers`, `regions`, `paths / player / waypoint / kinds`, `GameMap: height` |
+| [Tool Dock](https://www.goozz.io/docs/components/tool-dock/) | The build bar of a game. The player picks one tool from a row of pictures, and the options of that tool, such as wall colours, sit beside it. On a phone the options move under the tools. | `tools`, `value / defaultValue`, `onValueChange`, `label`, `children` |
 | [Plot Grid](https://www.goozz.io/docs/components/plot-grid/) | A field of tiles for farming and building games: locked, empty, tilled, planted, growing, ready and withered plots. Growing plots show the current stage icon and a small progress ring, watered soil turns dark and wet, ripe crops bounce and harvesting pops. The game passes the active tool; a click calls `onTileAction`, dragging across plots paints, and items dragged from an Inventory land on a plot with `onDropItem`. Arrow keys move between plots. | `tiles`, `columns`, `tileSize`, `tool`, `onTileAction`, `onTilesAction` |
 | [Growth Timer](https://www.goozz.io/docs/components/growth-timer/) | A countdown for anything that takes time: crops, crafting, cooking, building. It shows progress between `startedAt` and `endsAt` as a ring, a bar or a chip, updates live, says "Ready!" with a small pop when done and can offer a paid speed-up. Times are absolute epoch ms, like BuffBar. | `startedAt`, `endsAt`, `variant`, `size`, `paused`, `label` |
 | [Day Clock](https://www.goozz.io/docs/components/day-clock/) | In-game time HUD. The game passes the time of day in minutes, the day, season and weather; the dial draws a sky that shifts colour from dawn to night, with the sun and moon crossing an arc, stars, clouds, rain, snow and lightning, over hills tinted by season. A chip variant fits a busy HUD. SeasonCalendar is the matching month grid for festivals and birthdays. Nothing here advances time: your game owns it. | `minutes`, `day`, `weekday`, `season`, `weather`, `year` |
@@ -3398,7 +3562,7 @@ Or copy the source directly from the shadcn GitHub Registry and customise anythi
 Terminal:
 
 ```bash
-npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-hud goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
+npx shadcn@latest add goozz-ui/goozz-ui/goozz-theme goozz-ui/goozz-ui/game-input goozz-ui/goozz-ui/game-hud goozz-ui/goozz-ui/game-combat goozz-ui/goozz-ui/game-flow goozz-ui/goozz-ui/game-economy goozz-ui/goozz-ui/radial-menu goozz-ui/goozz-ui/inventory goozz-ui/goozz-ui/item-info goozz-ui/goozz-ui/item-card goozz-ui/goozz-ui/gallery goozz-ui/goozz-ui/character-info goozz-ui/goozz-ui/perk-picker goozz-ui/goozz-ui/skill-tree goozz-ui/goozz-ui/buff-bar goozz-ui/goozz-ui/quest-log goozz-ui/goozz-ui/achievements goozz-ui/goozz-ui/daily-reward goozz-ui/goozz-ui/game-map goozz-ui/goozz-ui/tool-dock goozz-ui/goozz-ui/plot-grid goozz-ui/goozz-ui/growth-timer goozz-ui/goozz-ui/day-clock goozz-ui/goozz-ui/game-shell goozz-ui/goozz-ui/dialogue-box goozz-ui/goozz-ui/reward-reveal goozz-ui/goozz-ui/game-menu goozz-ui/goozz-ui/moment-core goozz-ui/goozz-ui/cut-in goozz-ui/goozz-ui/skill-charge goozz-ui/goozz-ui/victory-banner goozz-ui/goozz-ui/combo-counter goozz-ui/goozz-ui/scoreboard goozz-ui/goozz-ui/character-portrait goozz-ui/goozz-ui/speed-lines goozz-ui/goozz-ui/screen-flash goozz-ui/goozz-ui/currency-bar goozz-ui/goozz-ui/shop goozz-ui/goozz-ui/purchase-dialog goozz-ui/goozz-ui/crafting goozz-ui/goozz-ui/order-board goozz-ui/goozz-ui/leaderboard
 ```
 
 ### Game tokens
@@ -3618,7 +3782,7 @@ fusermount3 -u -- /tmp/goozz
 | `goozz-ui://install.md` | npm and shadcn CLI install steps |
 | `goozz-ui://palettes.md` | The seven palettes and their colour roles |
 | `goozz-ui://tokens.json` | All design tokens |
-| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, migration, changelog, fundamentals, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
+| `goozz-ui://guides/<slug>.md` | One per guide: introduction, installation, starters, migration, changelog, fundamentals, benchmarks, palettes, materials, motion, tokens, icons, sound, spatial, game-ui, mcp, unity, fonts, goozz-sans, goozz-paper |
 | `goozz-ui://components/<slug>.md` | One per component: description, install, usage, props, example and source |
 
 ### Tools
@@ -6753,7 +6917,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 197 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, four materials (Plastic, Liquid Glass, Paper and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 206 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -6769,7 +6933,7 @@ Yes. Any React 19 project set up for shadcn/ui with Tailwind CSS v4 works. The s
 
 ### Which materials does it have?
 
-Plastic is the default. Set data-material to glass for translucent controls, paper for a coloured-pencil sketch or business for compact 2D forms and tables. Goozz Spatial supports Plastic, Liquid Glass and Paper.
+Plastic is the default. Set data-material to glass for translucent controls, paper for quiet torn sheets, pencil for a coloured-pencil drawing or business for compact 2D forms and tables. Goozz Spatial supports Plastic, Liquid Glass and Pencil.
 
 ### Which icons does it use?
 
@@ -10178,7 +10342,7 @@ export const Inline = layout("inline");
 
 export type GoozzProviderProps = React.ComponentPropsWithoutRef<"div"> & {
   palette?: "village" | "meadow" | "lotus" | "river" | "lantern" | "white" | "black";
-  material?: "plastic" | "glass" | "paper" | "business";
+  material?: "plastic" | "glass" | "paper" | "pencil" | "business";
   density?: "compact" | "comfortable";
   motionProfile?: MotionProfile;
   motion?: "system" | "reduced";
@@ -10200,6 +10364,396 @@ export function GoozzProvider({ palette, material, density, motion, motionProfil
     <ReducedMotionContext.Provider value={reduced}>{sound === undefined ? children : <GoozzSoundProvider muted={!sound}>{children}</GoozzSoundProvider>}</ReducedMotionContext.Provider>
   </div>;
 }
+```
+
+## Site Header
+
+The top of a site: brand, links with optional drop-downs and actions. When it gets narrow, the links move into a sheet.
+
+Docs: https://www.goozz.io/docs/components/site-header/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/site-header`
+
+### Usage
+
+```tsx
+import { SiteHeader } from "@/components/ui/site-header"
+
+<SiteHeader
+  sticky
+  skipTo="main"
+  brand="Sample Bakery"
+  links={[{ label: "Home", href: "/", current: true }, { label: "Visit", href: "/visit" }]}
+  actions={<Button size="sm">Order</Button>}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| brand / brandHref | `ReactNode / string` | – | The name or logo, and where it leads. brandHref is "/". |
+| links | `SiteLink[]` | – | label, href, current and, for a drop-down, links. The parent's own href is the first item. |
+| actions | `ReactNode` | – | Buttons that stay visible at every width. |
+| sticky | `boolean` | – | Keeps it at the top. Targets and controls inside main stop below it. |
+| skipTo | `string` | – | Id of the page's main element: adds a skip link, seen on focus. |
+| linkAs | `ElementType` | – | What renders a link. Default a; pass next/link. |
+| labels | `Partial<SiteHeaderLabels>` | – | nav, menu and skip. |
+
+It collapses by its own width (48rem), not the window's, with CSS alone.
+
+current adds aria-current and an underline; a parent of the current page is marked too.
+
+Set current from your router.
+
+The bar fills its parent. Set --gz-site-width on a parent (62rem, say) to line its content, and Site Footer's, up with your page column.
+
+This preview is narrow, so it shows the sheet. Open it in fullscreen on a wide screen to see the links.
+
+### Example
+
+```tsx
+import { ShoppingBasket } from "@goozz-ui/icons";
+import { Button } from "@/components/ui/button";
+import { SiteHeader, type SiteLink } from "@/components/ui/site-header";
+
+const LINKS: SiteLink[] = [
+  { label: "Home", href: "#home", current: true },
+  { label: "Menu", href: "#menu", links: [{ label: "Bread", href: "#bread" }, { label: "Cakes", href: "#cakes" }] },
+  { label: "Visit", href: "#visit" },
+];
+
+export default function SiteHeaderDemo() {
+  return (
+    <div className="grid w-full gap-6">
+      <SiteHeader
+        brand="Sample Bakery"
+        brandHref="#home"
+        links={LINKS}
+        skipTo="home"
+        actions={
+          <>
+            <Button variant="ghost" size="icon" aria-label="Basket"><ShoppingBasket aria-hidden /></Button>
+            <Button size="sm">Order</Button>
+          </>
+        }
+      />
+      <div id="home" className="max-w-[360px]">
+        <SiteHeader brand="A sample bakery with a very long name" brandHref="#home" links={LINKS} actions={<Button size="sm">Order</Button>} />
+      </div>
+      {/* a site with one page: no links, so no menu */}
+      <SiteHeader brand="Sample Studio" brandHref="#home" />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/site-header.tsx)
+
+```tsx
+import * as React from "react";
+import { ChevronDown, Menu } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { Button } from "./button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./dropdown-menu";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./sheet";
+
+export type SiteLink = {
+  label: React.ReactNode;
+  href: string;
+  current?: boolean;
+  links?: readonly { label: React.ReactNode; href: string; current?: boolean }[];
+};
+export type SiteHeaderLabels = { nav: string; menu: string; skip: string };
+export const DEFAULT_SITE_HEADER_LABELS: SiteHeaderLabels = { nav: "Main", menu: "Menu", skip: "Skip to content" };
+
+type SiteHeaderProps = Omit<React.ComponentProps<"header">, "children"> & {
+  brand: React.ReactNode;
+  brandHref?: string;
+  links?: readonly SiteLink[];
+  /** Buttons that stay visible at every width. */
+  actions?: React.ReactNode;
+  sticky?: boolean;
+  /** Id of the page's <main>: renders a skip link first. */
+  skipTo?: string;
+  /** What links are rendered with: pass next/link. */
+  linkAs?: React.ElementType;
+  /** Built-in strings (localisation). */
+  labels?: Partial<SiteHeaderLabels>;
+};
+
+/** `page` for the current page itself, `true` for the parent of the current page. */
+const currentOf = (link: SiteLink) => (link.current ? "page" : link.links?.some((sub) => sub.current) ? "true" : undefined);
+
+/** The top of a site. It collapses by its own width, in CSS, so the server renders it as the browser shows it. */
+function SiteHeader({ brand, brandHref = "/", links = [], actions, sticky, skipTo, linkAs: Link = "a", labels, className, ...props }: SiteHeaderProps) {
+  const L = { ...DEFAULT_SITE_HEADER_LABELS, ...labels };
+  const [open, setOpen] = React.useState(false);
+
+  const sheetLink = (link: SiteLink, current: "page" | "true" | undefined) => (
+    <Button asChild variant="ghost" className="gz-site-header__link">
+      <Link href={link.href} aria-current={current}>{link.label}</Link>
+    </Button>
+  );
+
+  return (
+    <header data-slot="site-header" data-sticky={sticky || undefined} className={cn("gz-site-header", className)} {...props}>
+      {skipTo && <a className="gz-site-header__skip" href={`#${skipTo}`}>{L.skip}</a>}
+      <div className="gz-site-header__bar">
+        <Link className="gz-site-header__brand" href={brandHref}>{brand}</Link>
+        {links.length > 0 && (
+          <nav className="gz-site-header__nav" aria-label={L.nav}>
+            <ul>
+              {links.map((link) => (
+                <li key={link.href}>
+                  {link.links?.length ? (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" className="gz-site-header__link" aria-current={currentOf(link)}>
+                          {link.label}
+                          <ChevronDown tint={false} aria-hidden />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                        {[{ label: link.label, href: link.href, current: link.current }, ...link.links].map((sub, i) => (
+                          <DropdownMenuItem key={i} asChild className="gz-site-header__item">
+                            <Link href={sub.href} aria-current={sub.current ? "page" : undefined}>{sub.label}</Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    sheetLink(link, currentOf(link))
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <div className="gz-site-header__end">
+          {actions}
+          {links.length > 0 && (
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon" className="gz-site-header__menu" aria-label={L.menu}>
+                  <Menu tint={false} aria-hidden />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" aria-describedby={undefined}>
+                <SheetTitle>{L.menu}</SheetTitle>
+                {/* a client-side router does not unmount the sheet, so any link closes it */}
+                <ul className="gz-site-header__list" onClick={(e) => { if ((e.target as Element).closest("a")) setOpen(false); }}>
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      {sheetLink(link, currentOf(link))}
+                      {link.links?.length ? (
+                        <ul>
+                          {link.links.map((sub) => <li key={sub.href}>{sheetLink(sub, sub.current ? "page" : undefined)}</li>)}
+                        </ul>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </SheetContent>
+            </Sheet>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export { SiteHeader };
+export type { SiteHeaderProps };
+```
+
+## Site Footer
+
+The bottom of a site: the brand, columns of links and a last row.
+
+Docs: https://www.goozz.io/docs/components/site-footer/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/site-footer`
+
+### Usage
+
+```tsx
+import { SiteFooter } from "@/components/ui/site-footer"
+
+<SiteFooter brand="Sample Bakery" columns={[{ title: "Visit", links: [{ label: "Find us", href: "/visit" }] }]}>
+  <span>Sample footer text</span>
+</SiteFooter>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| brand | `ReactNode` | – | Shown beside the columns. |
+| columns | `SiteFooterColumn[]` | – | A title and its links. Each column is a navigation named by its title. |
+| children | `ReactNode` | – | The last row. |
+| linkAs | `ElementType` | – | What renders a link. Default a; pass next/link. |
+
+It has no built-in text, so there are no labels to translate.
+
+### Example
+
+```tsx
+import { SiteFooter } from "@/components/ui/site-footer";
+
+export default function SiteFooterDemo() {
+  return (
+    <div className="grid w-full gap-6">
+      <SiteFooter
+        brand="Sample Bakery"
+        columns={[
+          { title: "Shop", links: [{ label: "Bread", href: "#bread" }, { label: "Cakes", href: "#cakes" }, { label: "Gift cards", href: "#gifts" }] },
+          { title: "Visit", links: [{ label: "Opening hours", href: "#hours" }, { label: "Find us", href: "#find" }] },
+          { title: "About", links: [{ label: "Our story", href: "#story" }, { label: "Write to us", href: "#write" }] },
+        ]}
+      >
+        <span>Sample footer text</span>
+        <span>Baked every morning, except Monday</span>
+      </SiteFooter>
+      {/* nothing but the last row */}
+      <SiteFooter>Sample footer text</SiteFooter>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/site-footer.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export type SiteFooterColumn = { title: string; links: readonly { label: React.ReactNode; href: string }[] };
+
+type SiteFooterProps = React.ComponentProps<"footer"> & {
+  brand?: React.ReactNode;
+  columns?: readonly SiteFooterColumn[];
+  /** What links are rendered with: pass next/link. */
+  linkAs?: React.ElementType;
+};
+
+/** The bottom of a site: the brand, columns of links, and `children` as the last row. */
+function SiteFooter({ brand, columns = [], linkAs: Link = "a", className, children, ...props }: SiteFooterProps) {
+  return (
+    <footer data-slot="site-footer" className={cn("gz-site-footer", className)} {...props}>
+      {(brand || columns.length > 0) && (
+        <div className="gz-site-footer__top">
+          {brand && <div className="gz-site-footer__brand">{brand}</div>}
+          {columns.length > 0 && (
+            <div className="gz-site-footer__columns">
+              {columns.map((column) => (
+                <nav key={column.title} aria-label={column.title}>
+                  <p className="gz-site-footer__title">{column.title}</p>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link.href}><Link className="gz-site-footer__link" href={link.href}>{link.label}</Link></li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {children && <div className="gz-site-footer__bottom">{children}</div>}
+    </footer>
+  );
+}
+
+export { SiteFooter };
+export type { SiteFooterProps };
+```
+
+## Prose
+
+Typography for article or Markdown HTML: headings, lists, links, quotes, code, tables and pictures.
+
+Docs: https://www.goozz.io/docs/components/prose/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/prose`
+
+### Usage
+
+```tsx
+import { Prose } from "@/components/ui/prose"
+
+<Prose dangerouslySetInnerHTML={{ __html: html }} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| ...props | `div props` | – | A wrapper only. Sanitise HTML you did not write before you pass it in. |
+
+It works with or without Tailwind's preflight.
+
+Links, lists, headings and tables that carry a class are left alone, so kit components inside keep their look.
+
+Add tabIndex={0} to a pre that scrolls, so the keyboard reaches it.
+
+### Example
+
+```tsx
+import { Prose } from "@/components/ui/prose";
+
+export default function ProseDemo() {
+  return (
+    <Prose className="w-full">
+      <h2>A slow loaf for a quiet Sunday</h2>
+      <p>This is a sample article. Mix in the evening, let the dough rest overnight, and bake while the kettle is on. The <a href="#starter">starter</a> does most of the work.</p>
+      <h3>What you need</h3>
+      <ul>
+        <li>Flour, water and salt</li>
+        <li>A spoon of starter
+          <ul>
+            <li>fed the same morning</li>
+          </ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Mix until no dry flour is left.</li>
+        <li>Fold twice, an hour apart.</li>
+        <li>Bake in a covered pot.</li>
+      </ol>
+      <blockquote><p>Sample quote: the crust is ready when it sings.</p></blockquote>
+      <h4>Scaling the recipe</h4>
+      <p>A small helper, with <code>grams</code> as the unit. It also reads a very long word without breaking the page: overnightcoldfermentedcountrysourdoughwithtoastedsesame.</p>
+      <pre tabIndex={0}><code>{`const water = (flour: number, hydration = 0.72) => Math.round(flour * hydration); // grams`}</code></pre>
+      <table>
+        <thead><tr><th>Ingredient</th><th>Small</th><th>Large</th></tr></thead>
+        <tbody>
+          <tr><td>Flour</td><td>250 g</td><td>500 g</td></tr>
+          <tr><td>Water</td><td>180 g</td><td>360 g</td></tr>
+          <tr><td>Salt</td><td>5 g</td><td>10 g</td></tr>
+        </tbody>
+      </table>
+      <img src={`${import.meta.env.BASE_URL}art/game/forest-path.webp`} alt="A path between trees" />
+      <hr />
+      <h3>Before you start</h3>
+      <p>No starter yet? Flour and water, a jar, and five days of patience make one.</p>
+    </Prose>
+  );
+}
+```
+
+### Source (components/ui/prose.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+/** Typography for article or Markdown HTML. A wrapper only: the styles live in components.css. */
+function Prose({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="prose" className={cn("gz-prose", className)} {...props} />;
+}
+
+export { Prose };
 ```
 
 ## App Shell
@@ -11161,6 +11715,336 @@ export function CommandPalette({
     </Dialog>
   );
 }
+```
+
+## Board
+
+Columns of cards. Drag a card with the mouse, or open its Move menu with the keyboard or a finger.
+
+Docs: https://www.goozz.io/docs/components/board/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/board`
+
+### Usage
+
+```tsx
+import { Board } from "@/components/ui/board"
+import { moveCard } from "@/lib/board"
+
+<Board columns={columns} cards={cards} onMove={(move) => setCards((now) => moveCard(now, move))} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| columns | `{ id, title }[]` | – | The columns, in order. |
+| cards | `{ id, column, title, description?, meta? }[]` | – | The cards. Their order in a column is their order in the array. |
+| onMove | `(move: { id, from, to, index }) => void` | – | A card was moved. index counts the target's cards without the moved one. Without it the board is read-only. |
+| moveCard(cards, move) | `cards` | – | A new array with the move applied; the same array when nothing changes. |
+| labels | `Partial<BoardLabels>` | – | board, move, up, down, moveTo, moved and empty. |
+
+The board is controlled: apply onMove to your cards, or the card stays where it was.
+
+A card whose column matches no column is not shown.
+
+Native drag does not work with a finger; the Move menu does.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Board, type BoardCard } from "@/components/ui/board";
+import { moveCard } from "@/lib/board";
+
+const columns = [{ id: "todo", title: "To do" }, { id: "doing", title: "Doing" }, { id: "done", title: "Done" }];
+const sample: BoardCard[] = [
+  { id: "seeds", column: "todo", title: "Order seeds", description: "Sample task: rice and two kinds of beans.", meta: <Badge variant="outline">Sample</Badge> },
+  { id: "fence", column: "todo", title: "Mend the fence" },
+  { id: "water", column: "doing", title: "Water the terrace", description: "The upper rows first." },
+];
+
+export default function BoardDemo() {
+  const [cards, setCards] = useState<readonly BoardCard[]>(sample);
+  return <Board className="w-full" columns={columns} cards={cards} onMove={(move) => setCards((now) => moveCard(now, move))} />;
+}
+```
+
+### Source (components/ui/board.tsx)
+
+```tsx
+import * as React from "react";
+import { Ellipsis } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { moveCard } from "@/lib/board";
+import { Button } from "./button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
+
+export type BoardColumn = { id: string; title: string };
+export type BoardCard = { id: string; column: string; title: string; description?: React.ReactNode; meta?: React.ReactNode };
+/** `index` is counted among the target column's cards without the moved one. */
+export type BoardMove = { id: string; from: string; to: string; index: number };
+export type BoardLabels = {
+  board: string;
+  move: (card: string) => string;
+  up: string;
+  down: string;
+  moveTo: (column: string) => string;
+  moved: (card: string, column: string, position: number, total: number) => string;
+  empty: string;
+};
+export const DEFAULT_BOARD_LABELS: BoardLabels = {
+  board: "Board",
+  move: (card) => `Move ${card}`,
+  up: "Move up",
+  down: "Move down",
+  moveTo: (column) => `Move to ${column}`,
+  moved: (card, column, position, total) => `${card} moved to ${column}, ${position} of ${total}`,
+  empty: "No cards",
+};
+export type BoardProps = Omit<React.ComponentProps<"div">, "children"> & {
+  columns: readonly BoardColumn[];
+  /** The order in a column is the order in this array. */
+  cards: readonly BoardCard[];
+  /** Apply it to `cards` (see `moveCard`). Without it the board is read-only. */
+  onMove?: (move: BoardMove) => void;
+  labels?: Partial<BoardLabels>;
+};
+
+/** Cards in columns. A card moves by dragging it, or from its Move menu (keyboard and touch). */
+const Board = React.forwardRef<HTMLDivElement, Omit<BoardProps, "ref">>(function Board(
+  { columns, cards, onMove, labels, className, ...props }, ref,
+) {
+  const L = { ...DEFAULT_BOARD_LABELS, ...labels };
+  const id = React.useId();
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => root.current!, []);
+  const dragged = React.useRef<string | null>(null);
+  const pending = React.useRef<BoardMove & { title: string } | null>(null);
+  const [dragging, setDragging] = React.useState<string | null>(null);
+  const [over, setOver] = React.useState<{ column: string; index: number } | null>(null);
+  const [said, setSaid] = React.useState("");
+
+  // a moved card is a new element in its new column: give it the focus back and say where it went
+  React.useEffect(() => {
+    const move = pending.current;
+    if (!move) return;
+    pending.current = null;
+    const column = cards.filter((c) => c.column === move.to);
+    if (column.findIndex((c) => c.id === move.id) !== move.index) return; // the caller did not apply it
+    Array.from(root.current?.querySelectorAll<HTMLElement>("[data-card]") ?? []).find((el) => el.dataset.card === move.id)?.querySelector<HTMLElement>(".gz-board__move")?.focus();
+    setSaid(L.moved(move.title, columns.find((c) => c.id === move.to)?.title ?? move.to, move.index + 1, column.length));
+  }, [cards]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const move = (card: BoardCard, to: string, index: number) => {
+    if (moveCard(cards, { id: card.id, to, index }) === cards) return;
+    const next = { id: card.id, from: card.column, to, index };
+    pending.current = { ...next, title: card.title };
+    onMove?.(next);
+  };
+  /** Where a drop at height `y` lands: after every other card whose middle is above it. */
+  const indexAt = (column: HTMLElement, y: number) =>
+    Array.from(column.querySelectorAll<HTMLElement>("[data-card]")).filter((el) => {
+      const box = el.getBoundingClientRect();
+      return el.dataset.card !== dragged.current && box.top + box.height / 2 < y;
+    }).length;
+  const end = () => { dragged.current = null; setDragging(null); setOver(null); };
+
+  return (
+    <div ref={root} role="region" aria-label={L.board} tabIndex={0} data-slot="board" className={cn("gz-board", className)} {...props}>
+      {columns.map((column, c) => {
+        const own = cards.filter((card) => card.column === column.id);
+        const others = own.filter((card) => card.id !== dragging);
+        const target = over?.column === column.id ? over.index : -1;
+        const drop = <li key="drop" className="gz-board__drop" aria-hidden />;
+        return (
+          <section
+            key={column.id}
+            className="gz-board__column"
+            data-over={target >= 0 || undefined}
+            aria-labelledby={`${id}-${c}`}
+            onDragOver={(e) => {
+              if (!dragged.current) return; // a file, or a card of another board
+              e.preventDefault();
+              const index = indexAt(e.currentTarget, e.clientY);
+              if (over?.column !== column.id || over.index !== index) setOver({ column: column.id, index });
+            }}
+            onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(null); }}
+            onDrop={(e) => {
+              const card = cards.find((item) => item.id === dragged.current);
+              if (!card || e.dataTransfer.getData("text/plain") !== card.id) return;
+              e.preventDefault();
+              move(card, column.id, indexAt(e.currentTarget, e.clientY));
+              end(); // the dragged element may be gone by now, and then it gets no dragend
+            }}
+          >
+            <h3 className="gz-board__heading" id={`${id}-${c}`}>
+              <span>{column.title}</span> <span className="gz-board__count">{own.length}</span>
+            </h3>
+            <ul className="gz-board__list">
+              {own.map((card, i) => (
+                <React.Fragment key={card.id}>
+                  {others[target] === card && drop}
+                  <li
+                    className="gz-card gz-board__card"
+                    data-card={card.id}
+                    data-dragging={dragging === card.id || undefined}
+                    draggable={onMove ? true : undefined}
+                    onDragStart={onMove && ((e) => {
+                      e.dataTransfer.setData("text/plain", card.id); // Firefox starts no drag without data
+                      e.dataTransfer.effectAllowed = "move";
+                      dragged.current = card.id;
+                      setDragging(card.id);
+                    })}
+                    onDragEnd={end}
+                  >
+                    <div className="gz-board__top">
+                      <p className="gz-board__title">{card.title}</p>
+                      {onMove && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="gz-board__move" aria-label={L.move(card.title)}><Ellipsis tint={false} strokeWidth={3.2} /></Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem disabled={i === 0} onSelect={() => move(card, column.id, i - 1)}>{L.up}</DropdownMenuItem>
+                            <DropdownMenuItem disabled={i === own.length - 1} onSelect={() => move(card, column.id, i + 1)}>{L.down}</DropdownMenuItem>
+                            {columns.length > 1 && <DropdownMenuSeparator />}
+                            {columns.filter((to) => to.id !== column.id).map((to) => (
+                              <DropdownMenuItem key={to.id} onSelect={() => move(card, to.id, cards.filter((item) => item.column === to.id).length)}>{L.moveTo(to.title)}</DropdownMenuItem>
+                            ))}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </div>
+                    {card.description && <div className="gz-board__description">{card.description}</div>}
+                    {card.meta && <div className="gz-board__meta">{card.meta}</div>}
+                  </li>
+                </React.Fragment>
+              ))}
+              {target >= 0 && target >= others.length && drop}
+              {!own.length && <li className="gz-board__empty">{L.empty}</li>}
+            </ul>
+          </section>
+        );
+      })}
+      <div aria-live="polite" className="gz-sr-only">{said}</div>
+    </div>
+  );
+});
+
+export { Board };
+```
+
+## Timeline
+
+Dated events in order on one line, each with a tone and an icon.
+
+Docs: https://www.goozz.io/docs/components/event-timeline/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/event-timeline`
+
+### Usage
+
+```tsx
+import { Timeline } from "@/components/ui/event-timeline"
+
+<Timeline events={[{ id: "1", date: "2026-03-12", title: "Seeds sown", tone: "success", toneLabel: "Done" }]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| events | `{ id, date, title, description?, tone?, toneLabel?, icon? }[]` | – | date is ISO 8601: a day, or a time with Z or an offset. tone: default, primary, success, info, reward or danger. |
+| order | `"asc" \| "desc"` | – | Oldest first by default ("asc"). |
+| locale / timeZone | `string` | – | Default "en-US" and "UTC", so server and browser agree. A day without a time is never shifted. |
+| dateFormat | `Intl.DateTimeFormatOptions` | – | Default { dateStyle: "medium" }. |
+
+Colour alone says nothing to a screen reader or to many eyes: when a tone means something, set toneLabel, shown beside the date, or an icon.
+
+A date that cannot be read is shown as written, last.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Check, Flag, Sprout } from "@goozz-ui/icons";
+import { Button } from "@/components/ui/button";
+import { Timeline, type TimelineEvent } from "@/components/ui/event-timeline";
+
+const sample: TimelineEvent[] = [
+  { id: "plan", date: "2026-03-02", title: "Plot planned", description: "Sample entry: rows drawn and seeds chosen.", icon: <Flag />, tone: "info", toneLabel: "Plan" },
+  { id: "sow", date: "2026-03-12", title: "Seeds sown", icon: <Sprout />, tone: "success", toneLabel: "Done" },
+  { id: "rain", date: "2026-04-01", title: "Heavy rain", description: "Two rows washed out and sown again.", tone: "danger", toneLabel: "Problem" },
+  { id: "harvest", date: "2026-07-20", title: "First harvest", icon: <Check />, tone: "reward", toneLabel: "Milestone" },
+  { id: "rest", date: "2026-09-15", title: "Field rests" },
+];
+
+export default function EventTimelineDemo() {
+  const [events, setEvents] = useState(sample);
+  return (
+    <div className="flex w-full max-w-md flex-col gap-4">
+      {events.length ? <Timeline events={events} aria-label="Season log" /> : <p>No events yet.</p>}
+      <Button variant="outline" size="sm" className="self-start" onClick={() => setEvents(events.length ? [] : sample)}>
+        {events.length ? "Clear events" : "Restore sample events"}
+      </Button>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/event-timeline.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { formatEventDate, sortEvents } from "@/lib/timeline-events";
+
+export type TimelineTone = "default" | "primary" | "success" | "info" | "reward" | "danger";
+export type TimelineEvent = {
+  id: string;
+  /** ISO 8601: a date ("2026-03-12") or a date and time with Z or an offset. */
+  date: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  tone?: TimelineTone;
+  /** What the tone means, in words, beside the date. */
+  toneLabel?: string;
+  icon?: React.ReactNode;
+};
+export type TimelineProps = Omit<React.ComponentProps<"ol">, "children"> & {
+  events: readonly TimelineEvent[];
+  order?: "asc" | "desc";
+  locale?: string;
+  timeZone?: string;
+  dateFormat?: Intl.DateTimeFormatOptions;
+};
+
+/** Dated events in order, joined by a line. */
+const Timeline = React.forwardRef<HTMLOListElement, Omit<TimelineProps, "ref">>(function Timeline(
+  { events, order = "asc", locale = "en-US", timeZone = "UTC", dateFormat, className, ...props }, ref,
+) {
+  return (
+    <ol ref={ref} data-slot="timeline" className={cn("gz-timeline", className)} {...props}>
+      {sortEvents(events, order).map((event) => (
+        <li key={event.id} className="gz-timeline__item" data-tone={event.tone ?? "default"}>
+          <span className="gz-timeline__marker" data-icon={event.icon ? "" : undefined} aria-hidden>{event.icon}</span>
+          <div className="gz-timeline__body">
+            <div className="gz-timeline__date">
+              <time dateTime={event.date}>{formatEventDate(event.date, locale, timeZone, dateFormat)}</time>
+              {event.toneLabel && ` · ${event.toneLabel}`}
+            </div>
+            <p className="gz-timeline__title">{event.title}</p>
+            {event.description && <div className="gz-timeline__description">{event.description}</div>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+});
+
+export { Timeline };
 ```
 
 ## Card
@@ -15624,6 +16508,483 @@ function ToggleGroupItem({ className, sound = true, onClick, ...props }: React.C
 }
 
 export { Toggle, ToggleGroup, ToggleGroupItem };
+```
+
+## Cart
+
+A basket: lines with a quantity and a remove button, subtotal, extras, total and a checkout button. It takes no payment.
+
+Docs: https://www.goozz.io/docs/components/cart/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/cart`
+
+### Usage
+
+```tsx
+import { Cart } from "@/components/ui/cart"
+
+<Cart
+  currency="EUR"
+  items={[{ id: "beans", name: "Coffee beans", price: 1250, quantity: 1 }]}
+  onQuantityChange={setQuantity}
+  onRemove={remove}
+  onCheckout={checkout}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| items | `CartItem[]` | – | id, name, price in minor units (cents), quantity, and optionally max, description and image. |
+| currency / locale | `string` | – | ISO currency code and the locale that writes it. Locale defaults to "en-US". |
+| extras | `CartExtra[]` | – | Delivery, tax or discount rows: id, label and an amount in minor units. Negative takes off. |
+| onQuantityChange | `(id: string, quantity: number) => void` | – | A quantity was changed. Without it the quantity is plain text. |
+| onRemove | `(id: string) => void` | – | A line was removed. Without it there is no remove button. |
+| onCheckout | `() => void` | – | The checkout button was pressed. Without it there is no button. |
+| labels | `Partial<CartLabels>` | – | title, empty, quantity, decrease, increase, remove, subtotal, total and checkout. |
+
+Keep prices as whole minor units, so sums stay exact. cartTotals and formatMoney do the same sums outside the component.
+
+The total never goes below zero.
+
+Charge from your server's own prices: what the browser shows can be changed.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { Leaf, Sprout, Teacup } from "@goozz-ui/icons";
+import { Button } from "@/components/ui/button";
+import { Cart, type CartItem } from "@/components/ui/cart";
+
+const SAMPLE: CartItem[] = [
+  { id: "beans", name: "Sample coffee beans", description: "250 g bag", price: 1250, quantity: 1, image: <Teacup /> },
+  { id: "seeds", name: "Sample herb seeds", description: "Basil and mint", price: 350, quantity: 2, max: 10, image: <Sprout /> },
+  { id: "posy", name: "Sample dried posy", price: 900, quantity: 1, max: 3, image: <Leaf /> },
+];
+
+export default function CartDemo() {
+  const [items, setItems] = useState(SAMPLE);
+  const [note, setNote] = useState("");
+  return (
+    <div className="grid w-full max-w-md gap-6">
+      <Cart
+        items={items}
+        currency="EUR"
+        extras={items.length ? [{ id: "delivery", label: "Delivery", amount: 490 }, { id: "welcome", label: "Sample discount", amount: -200 }] : []}
+        onQuantityChange={(id, quantity) => setItems((all) => all.map((item) => (item.id === id ? { ...item, quantity } : item)))}
+        onRemove={(id) => setItems((all) => all.filter((item) => item.id !== id))}
+        onCheckout={() => setNote("Checkout pressed. Your own payment step goes here.")}
+      />
+      <p role="status">{note}</p>
+      {items.length === 0 && <Button variant="outline" onClick={() => { setItems(SAMPLE); setNote(""); }}>Put the samples back</Button>}
+      <Cart items={[]} currency="EUR" labels={{ title: "A basket with nothing in it" }} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/cart.tsx)
+
+```tsx
+import * as React from "react";
+import { Trash2 } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { cartTotals, formatMoney } from "@/lib/cart";
+import { Button } from "./button";
+import { NumberField } from "./number-field";
+import { Separator } from "./separator";
+
+export type CartItem = {
+  id: string;
+  name: string;
+  /** Minor units, e.g. cents. */
+  price: number;
+  quantity: number;
+  max?: number;
+  description?: React.ReactNode;
+  image?: React.ReactNode;
+};
+export type CartExtra = {
+  id: string;
+  label: React.ReactNode;
+  /** Minor units; negative is a discount. */
+  amount: number;
+};
+export type CartLabels = {
+  title: string;
+  empty: string;
+  quantity: (name: string) => string;
+  decrease: (name: string) => string;
+  increase: (name: string) => string;
+  remove: (name: string) => string;
+  subtotal: string;
+  total: string;
+  checkout: string;
+};
+export const DEFAULT_CART_LABELS: CartLabels = {
+  title: "Basket",
+  empty: "Your basket is empty",
+  quantity: (name) => `Quantity of ${name}`,
+  decrease: (name) => `One less ${name}`,
+  increase: (name) => `One more ${name}`,
+  remove: (name) => `Remove ${name}`,
+  subtotal: "Subtotal",
+  total: "Total",
+  checkout: "Checkout",
+};
+
+type CartProps = Omit<React.ComponentProps<"section">, "children" | "title"> & {
+  items: readonly CartItem[];
+  /** ISO 4217 code, e.g. "EUR". */
+  currency: string;
+  locale?: string;
+  extras?: readonly CartExtra[];
+  /** Without it the quantity is shown as text. */
+  onQuantityChange?: (id: string, quantity: number) => void;
+  /** Without it there is no remove button. */
+  onRemove?: (id: string) => void;
+  /** Without it there is no checkout button. No payment happens here. */
+  onCheckout?: () => void;
+  /** Built-in strings (localisation). */
+  labels?: Partial<CartLabels>;
+};
+
+/** A basket: its lines, the sums and a checkout button. The caller keeps the items. */
+function Cart({ items, currency, locale = "en-US", extras = [], onQuantityChange, onRemove, onCheckout, labels, className, ...props }: CartProps) {
+  const L = { ...DEFAULT_CART_LABELS, ...labels };
+  const id = React.useId();
+  const money = (minor: number) => <bdi>{formatMoney(minor, currency, locale)}</bdi>; // bdi: right to left pages keep "-€2.00" in order
+  const { subtotal, total } = cartTotals(items, extras);
+  const root = React.useRef<HTMLElement>(null);
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const removing = React.useRef<{ id: string; index: number } | null>(null);
+
+  // The pressed remove button goes with its line: the next line takes the focus, else the one before, else the heading.
+  React.useLayoutEffect(() => {
+    const gone = removing.current;
+    if (!gone || items.some((item) => item.id === gone.id)) return;
+    removing.current = null;
+    if (document.activeElement && document.activeElement !== document.body) return; // it has gone elsewhere meanwhile
+    const buttons = root.current?.querySelectorAll<HTMLButtonElement>(".gz-cart__remove");
+    (buttons?.[Math.min(gone.index, buttons.length - 1)] ?? heading.current)?.focus();
+  }, [items]);
+
+  return (
+    <section ref={root} data-slot="cart" aria-labelledby={id} className={cn("gz-card gz-cart", className)} {...props}>
+      <h2 ref={heading} id={id} tabIndex={-1} className="gz-card__title gz-cart__title">{L.title}</h2>
+      {items.length === 0 ? (
+        <p className="gz-cart__empty">{L.empty}</p>
+      ) : (
+        <>
+          <ul className="gz-cart__lines">
+            {items.map((item, index) => (
+              <li key={item.id} className="gz-cart__line">
+                {index > 0 && <Separator />}
+                {item.image && <div className="gz-cart__image">{item.image}</div>}
+                <div className="gz-cart__info">
+                  <span className="gz-cart__name">{item.name}</span>
+                  {item.description && <span className="gz-cart__description">{item.description}</span>}
+                  <span className="gz-cart__price">{money(item.price)}</span>
+                </div>
+                {onRemove && (
+                  <Button type="button" variant="ghost" size="icon" className="gz-cart__remove" aria-label={L.remove(item.name)} onClick={() => { removing.current = { id: item.id, index }; onRemove(item.id); }}>
+                    <Trash2 tint={false} />
+                  </Button>
+                )}
+                <div className="gz-cart__actions">
+                  {onQuantityChange ? (
+                    <NumberField
+                      className="gz-cart__quantity"
+                      value={item.quantity}
+                      min={1}
+                      max={item.max}
+                      aria-label={L.quantity(item.name)}
+                      labels={{ decrease: L.decrease(item.name), increase: L.increase(item.name) }}
+                      // an emptied field snaps back to the quantity it had
+                      onValueChange={(n) => { if (n !== null) onQuantityChange(item.id, Math.max(1, Math.round(n))); }}
+                    />
+                  ) : (
+                    <span className="gz-cart__count">× {item.quantity}</span>
+                  )}
+                  <span className="gz-cart__amount">{money(item.price * item.quantity)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Separator />
+          <dl className="gz-cart__totals">
+            <div className="gz-cart__row"><dt>{L.subtotal}</dt><dd>{money(subtotal)}</dd></div>
+            {extras.map((extra) => (
+              <div key={extra.id} className="gz-cart__row"><dt>{extra.label}</dt><dd>{money(extra.amount)}</dd></div>
+            ))}
+            <div className="gz-cart__row gz-cart__total" aria-live="polite" aria-atomic="true"><dt>{L.total}</dt><dd>{money(total)}</dd></div>
+          </dl>
+          {onCheckout && <Button type="button" variant="reward" className="gz-cart__checkout" onClick={onCheckout}>{L.checkout}</Button>}
+        </>
+      )}
+    </section>
+  );
+}
+
+export { Cart };
+export type { CartProps };
+```
+
+## Time Slots
+
+Pick a time for a day: free and taken slots, in morning, afternoon and evening groups, as one radio group.
+
+Docs: https://www.goozz.io/docs/components/time-slots/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/time-slots`
+
+### Usage
+
+```tsx
+import { TimeSlots } from "@/components/ui/time-slots"
+
+<TimeSlots
+  slots={[{ start: "2027-03-12T09:00:00Z" }, { start: "2027-03-12T09:45:00Z", taken: true }]}
+  timeZone="Europe/Paris"
+  onValueChange={setTime}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| slots | `TimeSlot[]` | – | start (ISO with Z or an offset), and optionally taken and group. |
+| value / defaultValue | `string \| null` | – | The start of the chosen slot, or null. |
+| onValueChange | `(start: string) => void` | – | A free slot was chosen. |
+| locale / timeZone / hour12 | `string / string / boolean` | – | How the times are written and grouped. Default "en-US" and "UTC", so a server render matches the browser. |
+| labels | `Partial<TimeSlotsLabels>` | – | label, taken, empty, morning, afternoon and evening. |
+
+It shows the slots of one day. Pair it with Calendar to pick the day.
+
+Arrow keys move through the free times and choose as they go, as radio buttons do.
+
+Check again on your server that the time is still free.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { TimeSlots } from "@/components/ui/time-slots";
+import { formatSlotTime } from "@/lib/time-slots";
+
+const DAY = [
+  { start: "2027-03-12T09:00:00Z" },
+  { start: "2027-03-12T09:45:00Z", taken: true },
+  { start: "2027-03-12T10:30:00Z" },
+  { start: "2027-03-12T11:15:00Z" },
+  { start: "2027-03-12T13:00:00Z" },
+  { start: "2027-03-12T14:30:00Z", taken: true },
+  { start: "2027-03-12T15:15:00Z" },
+  { start: "2027-03-12T17:30:00Z" },
+  { start: "2027-03-12T18:15:00Z" },
+];
+
+export default function TimeSlotsDemo() {
+  const [time, setTime] = useState<string | null>("2027-03-12T10:30:00Z");
+  return (
+    <div className="grid w-full max-w-md gap-6">
+      <TimeSlots slots={DAY} value={time} onValueChange={setTime} />
+      <p role="status">{time ? `Sample booking: 12 March at ${formatSlotTime(time)} (UTC).` : "Choose a time."}</p>
+      <TimeSlots slots={[]} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/time-slots.tsx)
+
+```tsx
+import * as React from "react";
+import { RadioGroup } from "radix-ui";
+import { Check } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { formatSlotTime, groupSlots } from "@/lib/time-slots";
+import { Button } from "./button";
+
+export type TimeSlot = {
+  /** ISO date and time with Z or an offset. It is also the value. */
+  start: string;
+  taken?: boolean;
+  group?: string;
+};
+export type TimeSlotsLabels = { label: string; taken: string; empty: string; morning: string; afternoon: string; evening: string };
+export const DEFAULT_TIME_SLOTS_LABELS: TimeSlotsLabels = {
+  label: "Available times",
+  taken: "taken",
+  empty: "No times on this day",
+  morning: "Morning",
+  afternoon: "Afternoon",
+  evening: "Evening",
+};
+
+type TimeSlotsProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "children"> & {
+  /** The times of one day. */
+  slots: readonly TimeSlot[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (start: string) => void;
+  locale?: string;
+  timeZone?: string;
+  hour12?: boolean;
+  /** Built-in strings (localisation). */
+  labels?: Partial<TimeSlotsLabels>;
+};
+
+/** Pick one time of a day. One radio group, so the arrow keys go through every time that is free. */
+function TimeSlots({ slots, value: valueProp, defaultValue = null, onValueChange, locale = "en-US", timeZone = "UTC", hour12, labels, className, dir, ...props }: TimeSlotsProps) {
+  const L = { ...DEFAULT_TIME_SLOTS_LABELS, ...labels };
+  const id = React.useId();
+  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);
+  // Radix writes dir="ltr" on its root unless told: read the page's, so the grid and the arrows follow it.
+  const [pageDir, setPageDir] = React.useState<"ltr" | "rtl">();
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const page = root.current?.parentElement;
+    if (page) setPageDir(getComputedStyle(page).direction === "rtl" ? "rtl" : "ltr");
+  });
+
+  if (slots.length === 0) {
+    return <div data-slot="time-slots" dir={dir} className={cn("gz-times", className)} {...props}><p className="gz-times__empty">{L.empty}</p></div>;
+  }
+  const chosen = slots.some((slot) => slot.start === value && !slot.taken) ? value! : "";
+  return (
+    <RadioGroup.Root
+      ref={root}
+      data-slot="time-slots"
+      className={cn("gz-times", className)}
+      dir={(dir as "ltr" | "rtl" | undefined) ?? pageDir}
+      value={chosen}
+      onValueChange={setValue}
+      aria-label={props["aria-labelledby"] ? undefined : L.label}
+      {...props}
+    >
+      {groupSlots(slots, timeZone, L).map((group, index) => (
+        <div key={group.title} role="group" aria-labelledby={group.title ? `${id}-${index}` : undefined} className="gz-times__group">
+          {group.title && <div id={`${id}-${index}`} className="gz-times__title">{group.title}</div>}
+          <div className="gz-times__grid">
+            {group.slots.map((slot) => (
+              <RadioGroup.Item key={slot.start} value={slot.start} disabled={slot.taken} asChild>
+                <Button variant={slot.start === chosen ? "primary" : "outline"} size="sm" className="gz-times__slot">
+                  {slot.start === chosen && <Check tint={false} strokeWidth={3.2} />}
+                  <bdi className="gz-times__time">{formatSlotTime(slot.start, locale, timeZone, hour12)}</bdi>
+                  {slot.taken && <span className="gz-sr-only">, {L.taken}</span>}
+                </Button>
+              </RadioGroup.Item>
+            ))}
+          </div>
+        </div>
+      ))}
+    </RadioGroup.Root>
+  );
+}
+
+export { TimeSlots };
+export type { TimeSlotsProps };
+```
+
+## Swatch Picker
+
+Pick one colour from a small set, such as a wall colour in a game or a colour of a product.
+
+Docs: https://www.goozz.io/docs/components/swatch-picker/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/swatch-picker`
+
+### Usage
+
+```tsx
+import { SwatchPicker } from "@/components/ui/swatch-picker"
+
+<SwatchPicker aria-label="Wall colour" colors={[{ color: "#dcae5c", label: "Ochre" }]} onValueChange={setWall} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| colors | `Swatch[]` | – | color (any CSS colour, also the value), label, and optionally disabled. |
+| value / defaultValue | `string \| null` | – | The chosen colour, or null. |
+| onValueChange | `(color: string) => void` | – | Another colour was chosen. |
+
+Name it with aria-label or aria-labelledby. Each colour is read by its label.
+
+Arrow keys move between the colours. Pressing the chosen colour keeps it.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { SwatchPicker } from "@/components/ui/swatch-picker";
+
+const WALLS = [
+  { color: "#dcae5c", label: "Ochre" },
+  { color: "#d08a6c", label: "Terracotta" },
+  { color: "#dba49b", label: "Rose" },
+  { color: "#ecdfc2", label: "Lime" },
+  { color: "#93b39a", label: "Jade" },
+  { color: "#9db7c4", label: "Sky", disabled: true },
+];
+
+export default function SwatchPickerDemo() {
+  const [wall, setWall] = useState("#dcae5c");
+  return (
+    <div className="grid justify-items-center gap-4">
+      <SwatchPicker aria-label="Wall colour" colors={WALLS} value={wall} onValueChange={setWall} />
+      <p role="status">{WALLS.find((w) => w.color === wall)?.label} walls</p>
+    </div>
+  );
+}
+```
+
+### Source (components/ui/swatch-picker.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+
+export type Swatch = {
+  /** Any CSS colour. It is also the value. */
+  color: string;
+  /** Name for screen readers and the tooltip. */
+  label: string;
+  disabled?: boolean;
+};
+
+type SwatchPickerProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue" | "children" | "dir"> & {
+  colors: readonly Swatch[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (color: string) => void;
+  dir?: "ltr" | "rtl";
+};
+
+/** Pick one colour from a small set. Name it with aria-label or aria-labelledby. */
+function SwatchPicker({ colors, value: valueProp, defaultValue = null, onValueChange, className, ...props }: SwatchPickerProps) {
+  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);
+  return (
+    <ToggleGroup type="single" value={value ?? ""} onValueChange={(next: string) => next && setValue(next)} className={cn("gz-swatches", className)} {...props} data-slot="swatch-picker">
+      {colors.map(({ color, label, disabled }) => (
+        <ToggleGroupItem key={color} value={color} aria-label={label} title={label} disabled={disabled} className="gz-swatch">
+          <i style={{ background: color }} />
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
+}
+
+export { SwatchPicker };
+export type { SwatchPickerProps };
 ```
 
 ## Alert
@@ -20653,6 +22014,110 @@ function BuffBar<T = unknown>({
 
 export { BuffBar };
 export type { BuffBarProps };
+```
+
+## Tool Dock
+
+The build bar of a game. The player picks one tool from a row of pictures, and the options of that tool, such as wall colours, sit beside it. On a phone the options move under the tools.
+
+Docs: https://www.goozz.io/docs/components/tool-dock/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/tool-dock`
+
+### Usage
+
+```tsx
+import { ToolDock } from "@/components/ui/tool-dock"
+
+<ToolDock label="Build" tools={[{ id: "house", label: "House", icon: <HouseIcon /> }]} value={tool} onValueChange={setTool}>
+  <SwatchPicker aria-label="Wall colour" colors={walls} />
+</ToolDock>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| tools | `DockTool[]` | – | { id, label, icon, disabled? }. The label is drawn under the chosen tool and names every tool for screen readers. |
+| value / defaultValue | `string \| null` | `null` | The id of the chosen tool, or null. |
+| onValueChange | `(id: string) => void` | – | Another tool was chosen. |
+| label | `string` | `"Tools"` | Accessible name of the dock. |
+| children | `ReactNode` | – | Options of the chosen tool. |
+
+Arrow keys move between the tools. Pressing the chosen tool keeps it.
+
+Place it over a scene with GameShellHud, `position="bottom-center"`.
+
+### Example
+
+```tsx
+import { useState } from "react";
+import { SwatchPicker } from "@/components/ui/swatch-picker";
+import { ToolDock } from "@/components/ui/tool-dock";
+
+const TOOLS = [
+  { id: "house", label: "House", icon: <svg viewBox="0 0 48 42"><path d="M8 20h32v18H8Z" fill="#dfb260" /><path d="M4 21 14 9h20l10 12Z" fill="#b9573a" /><path d="M20 26h8v12h-8Z" fill="#7b4630" /></svg> },
+  { id: "tower", label: "Tower", icon: <svg viewBox="0 0 48 42"><path d="M15 17h18v22H15Z" fill="#eadbbd" /><path d="M10 18 24 5l14 13Z" fill="#b9573a" /><path d="M20 29h8v10h-8Z" fill="#3f7a68" /></svg> },
+  { id: "boat", label: "Boat", icon: <svg viewBox="0 0 48 42"><path d="M3 27c8 5 34 5 42 0-4 10-9 11-21 11S7 37 3 27Z" fill="#9a6844" /><path d="M14 28c0-14 20-14 20 0Z" fill="#dfb978" /></svg> },
+  { id: "lotus", label: "Lotus", icon: <svg viewBox="0 0 48 42"><ellipse cx="24" cy="35" rx="19" ry="5" fill="#5f8f5b" /><path d="M24 33C12 31 9 23 10 17c7 1 12 7 14 16Zm0 0c12-2 15-10 14-16-7 1-12 7-14 16Z" fill="#e29aa3" /></svg>, disabled: true },
+];
+const WALLS = [{ color: "#dcae5c", label: "Ochre" }, { color: "#d08a6c", label: "Terracotta" }, { color: "#93b39a", label: "Jade" }];
+
+export default function ToolDockDemo() {
+  const [tool, setTool] = useState("house");
+  return (
+    <ToolDock label="Build" tools={TOOLS} value={tool} onValueChange={setTool}>
+      {tool !== "boat" && <SwatchPicker aria-label="Wall colour" colors={WALLS} defaultValue="#dcae5c" />}
+    </ToolDock>
+  );
+}
+```
+
+### Source (components/ui/tool-dock.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { useControllable } from "@/lib/controllable";
+import { ToggleGroup, ToggleGroupItem } from "./toggle-group";
+
+export type DockTool = {
+  id: string;
+  /** Always the accessible name; drawn under the picture of the chosen tool. */
+  label: string;
+  icon: React.ReactNode;
+  disabled?: boolean;
+};
+
+type ToolDockProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValue"> & {
+  tools: readonly DockTool[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (id: string) => void;
+  /** Accessible name. Default "Tools". */
+  label?: string;
+};
+
+/** The build bar of a game: pick one tool. Children are the options of the chosen tool, such as a SwatchPicker. */
+function ToolDock({ tools, value: valueProp, defaultValue = null, onValueChange, label = "Tools", className, children, ...props }: ToolDockProps) {
+  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);
+  return (
+    <div data-slot="tool-dock" role="group" aria-label={label} className={cn("gz-tool-dock", className)} {...props}>
+      <ToggleGroup type="single" value={value ?? ""} onValueChange={(next: string) => next && setValue(next)} aria-label={label} className="gz-tool-dock__tools">
+        {tools.map((tool) => (
+          <ToggleGroupItem key={tool.id} value={tool.id} aria-label={tool.label} title={tool.label} disabled={tool.disabled} className="gz-tool-dock__tool">
+            <span className="gz-tool-dock__art" aria-hidden>{tool.icon}</span>
+            {tool.id === value && <span className="gz-tool-dock__label">{tool.label}</span>}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      {children && <div className="gz-tool-dock__more">{children}</div>}
+    </div>
+  );
+}
+
+export { ToolDock };
+export type { ToolDockProps };
 ```
 
 ## Skill Tree
@@ -72173,16 +73638,16 @@ A film, not a package: the composition that renders it is in video/ and uses the
 
 #### Goozz Paper video
 
-The Paper material in motion, drawn by the kit's own pencil painter. Served from this site, no third party.
+The Pencil material in motion, drawn by the kit's own pencil painter. Served from this site, no third party.
 
-A 40-second tour of the Paper material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/paper), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.
+A 40-second tour of the Pencil material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/pencil), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.
 
 - Store page: https://www.goozz.io/play/paper-film/
 - Watch: https://www.goozz.io/play/paper-film/
-- About Paper: https://www.goozz.io/docs/materials/
+- About Pencil: https://www.goozz.io/docs/materials/
 - Source: https://github.com/goozz-ui/goozz-ui/tree/main/video/src/paper
 - Shelf: Films
-- Tags: film, Paper, pencil
+- Tags: film, Pencil
 - License: MIT
 
 ##### What is inside
@@ -72196,11 +73661,11 @@ A 40-second tour of the Paper material: the three ways components appear (at onc
 index.html:
 
 ```html
-<!-- Plastic is the default: no attribute. Materials: glass, paper, business (2D). Palettes: village, meadow, lotus, river, lantern (dark), white, black (dark). -->
+<!-- Plastic is the default: no attribute. Materials: glass, paper, pencil, business (2D). Palettes: village, meadow, lotus, river, lantern (dark), white, black (dark). -->
 <html data-material="glass" data-palette="lantern">
 ```
 
-The painter in this film is the one the Paper material ships.
+The painter in this film is the one the Pencil material ships.
 
 #### Aegon conquest Westeros - created with Goozz UI
 

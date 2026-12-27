@@ -491,7 +491,7 @@ export default function LastVesper() {
   return (
     <GameShell
       className="vesper"
-      data-material="paper"
+      data-material="pencil"
       data-palette="village"
       layout="fill"
     >

@@ -12,7 +12,7 @@ Forms, tables, menus, dialogs and a full data table, all built on shadcn/ui and 
 
 [Browse components](https://www.goozz.io/docs/components/button/)
 
-## One kit, 4 feels.
+## One kit, 5 feels.
 
 The same components, switched live. Pick a material, then a palette (7 of them, plus Auto for light and dark).
 

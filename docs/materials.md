@@ -1,8 +1,8 @@
 # Materials
 
-Choose a finish for your web app: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.
+Choose a finish for your web app: soft Plastic (the default), Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All five work with every palette, and a page can mix them by section.
 
-[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#paper)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
+[**Plastic**: Toys you can press.](https://www.goozz.io/docs/materials/#plastic)[**Liquid Glass**: Clear glass that floats above your content, after Apple's Liquid Glass.](https://www.goozz.io/docs/materials/#glass)[**Paper**: One quiet torn sheet.](https://www.goozz.io/docs/materials/#paper)[**Pencil**: Coloured pencil on paper.](https://www.goozz.io/docs/materials/#pencil)[**Business**: Compact controls for data-heavy 2D apps.](https://www.goozz.io/docs/materials/#business)
 
 ## Turn it on
 
@@ -134,18 +134,75 @@ Lower values make the glass clearer but can drop text contrast; run your colours
 
 ## Paper
 
-Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.
+One quiet torn sheet. What lies on it is flat ink.
 
 data-material="paper"
+
+### Design language
+
+1. **One sheet, one edge.** Only the outer container is a sheet: a card, a dialog, a menu, a tool dock. Its edge is torn in long round waves, and nothing inside it gets an outline of its own.
+2. **Round, never ragged.** Every tear and fold is round. The folds are soft hollows, and the rim is a little darker, as if warmed by a lamp (`--gz-sheet`, `--gz-sheet-shadow`).
+3. **Ink on paper.** Things on the sheet are told apart by space and a hairline (`--gz-sheet-ink`). The chosen one lies on a warmer patch (`--gz-sheet-patch`).
+4. **Colour is for content.** The one main action is coloured, and so are your pictures, swatches and states. Everything else stays paper and ink.
+5. **A written voice.** Titles, places and times are set in italic Goozz Paper, like notes in a journal.
+
+### Anatomy
+
+| Face | Cream sheet with soft folds and fibre |
+|---|---|
+| Edge | A round torn outline with a darker rim, on the outer container only |
+| Depth | One soft shadow under the sheet; no walls |
+| Light | Matte, with a low light over the folds |
+| Press | Moves down one pixel |
+| Motion | The kit's motion, with small steps |
+
+#### Use it for
+
+- Cozy, slow games: the HUD steps back and the world keeps the colour
+- Booking, journals and shops with good pictures
+- Reading and settings screens
+
+#### Think twice
+
+- A sheet inside a sheet: put a hairline or a patch there instead
+
+### Turn it on
+
+Paper is CSS only: there is no script to start. `goozz.css` already includes it; with `styles.css`, import its own file:
+
+```tsx
+import "@goozz-ui/ui/paper.css";
+
+<html data-material="paper" data-palette="village">
+```
+
+Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.
+
+### Tune it
+
+CSS:
+
+```css
+[data-material="paper"] {
+  --gz-sheet: var(--gz-surface);          /* colour of the sheet */
+  --gz-sheet-shadow: none;                /* lay it flat on the page */
+}
+```
+
+## Pencil
+
+Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.
+
+data-material="pencil"
 
 ### Design language
 
 1. **Drawn, not rendered.** Each component is a sheet coloured in pencil: a sketched outline, crayon hatching in the component's own colour, a clay wall under it and the tooth of the paper showing through.
 2. **A hand is never twice the same.** Each piece picks its own pencil, a slightly different hue, pressure and stroke angle, from its place in four co-prime cycles, so neighbours never look alike (`--pp-random`; `--pp-seed` reshuffles).
 3. **One family of colour.** The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.
-4. **No gloss.** Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
+4. **No gloss.** Pencil turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.
 5. **Labels stay readable.** Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.
-6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#paper-motion)).
+6. **Drawing is optional motion.** By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see [Motion](https://www.goozz.io/docs/materials/#pencil-motion)).
 
 ### Anatomy
 
@@ -170,12 +227,12 @@ data-material="paper"
 
 ### Turn it on
 
-On its own Paper is a CSS skin: `data-material="paper"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/paper`) and each component is drawn for real, at once by default.
+On its own Pencil is a CSS skin: `data-material="pencil"` gives the look with gradient stand-ins. Add the painter (`@goozz-ui/ui/pencil`) and each component is drawn for real, at once by default.
 
 CSS only:
 
 ```html
-<html data-material="paper" data-palette="village">
+<html data-material="pencil" data-palette="village">
 ```
 
 With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:
@@ -183,8 +240,8 @@ With the painter, opt in once, in the browser. Nothing paints on the server, and
 React:
 
 ```tsx
-import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";
+import "@goozz-ui/ui/pencil.css"; // with styles.css (goozz.css already includes Pencil)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/pencil";
 
 // in a component under the app root: everything is drawn at once
 usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on
@@ -196,12 +253,12 @@ usePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil
 Without React:
 
 ```tsx
-import { initPaperPencil } from "@goozz-ui/ui/paper";
+import { initPaperPencil } from "@goozz-ui/ui/pencil";
 
 const dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it
 ```
 
-The painter only paints components whose nearest `data-material` is `paper`, so it can stay mounted while the page switches material.
+The painter only paints components whose nearest `data-material` is `pencil`, so it can stay mounted while the page switches material.
 
 ### Motion
 
@@ -224,25 +281,25 @@ initPaperPencil(document, { motion: "draw" });                   // drawn on, no
 initPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil
 
 <!-- or one area, whatever the page default is -->
-<section data-material="paper" data-pp-motion="cartoon">…</section>
+<section data-material="pencil" data-pp-motion="cartoon">…</section>
 ```
 
 The motion is always off under `prefers-reduced-motion: reduce`, and when the kit's own motion is switched off with `--gz-motion-base: 0ms`. The kit's motion speed also scales the drawing.
 
-### 3D, VR & AR (Spatial Paper)
+### 3D, VR & AR (Spatial Pencil)
 
-`SpatialPaper` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="paper"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
+`SpatialPencil` re-skins every Spatial surface inside it with the pencil shader, from `@goozz-ui/ui/spatial`. It reads `data-material="pencil"` on its own, so the same scene switches material without changes. Put it inside `<Canvas>`:
 
 React Three Fiber:
 
 ```tsx
 import { Canvas } from "@react-three/fiber";
-import { SpatialPaper } from "@goozz-ui/ui/spatial";
+import { SpatialPencil } from "@goozz-ui/ui/spatial";
 
 <Canvas>
-  <SpatialPaper motion="cartoon">
+  <SpatialPencil motion="cartoon">
     {/* your Spatial scene */}
-  </SpatialPaper>
+  </SpatialPencil>
 </Canvas>
 ```
 
@@ -250,7 +307,7 @@ import { SpatialPaper } from "@goozz-ui/ui/spatial";
 
 ## Typeface
 
-Goozz UI is set in [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default, in Plastic and Liquid Glass: Goozz Sans Text for text and Goozz Sans Display (`--gz-font-family-display`) for headings of 24px and up. Under the Paper material it is set in [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/). Both come with `@goozz-ui/ui/fonts.css`.
+Goozz UI is set in [Goozz Sans](https://www.goozz.io/docs/fonts/goozz-sans/) by default, in Plastic, Liquid Glass and Business: Goozz Sans Text for text and Goozz Sans Display (`--gz-font-family-display`) for headings of 24px and up. Under Paper and Pencil it is set in [Goozz Paper](https://www.goozz.io/docs/fonts/goozz-paper/). Both come with `@goozz-ui/ui/fonts.css`.
 
 To pick the face yourself, whatever the material, set `data-font` on the page or on one section, like `data-material`. Without it, the face follows the material. The nearest `data-font` wins; Goozz Spatial follows `data-font` on `<html>`.
 
@@ -264,7 +321,7 @@ To pick the face yourself, whatever the material, set `data-font` on the page or
 
 | Attribute | Face | Tokens |
 |---|---|---|
-| none (the default) | The material's: Goozz Sans, or Goozz Paper under Paper | `--gz-font-family`, `--gz-font-family-display` |
+| none (the default) | The material's: Goozz Sans, or Goozz Paper under Paper and Pencil | `--gz-font-family`, `--gz-font-family-display` |
 | `data-font="sans"` | Goozz Sans Text and Display |
 | `data-font="paper"` | Goozz Paper |
 
@@ -306,20 +363,20 @@ Included in styles.css and goozz.css. Menus and dialogs follow the Business sect
 
 The same part, in each material:
 
-| Part | Plastic | Glass | Paper | Business |
-|---|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
-| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
-| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
-| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | Sunken sketched wells | Flat fields with focus rings |
-| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper | Goozz Sans with tabular figures |
-| Press | Sinks into its wall | Swells and brightens, like a drop | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
+| Part | Plastic | Glass | Paper | Pencil | Business |
+|---|---|---|---|---|---|
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Flat ink on the sheet; the main action is coloured | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
+| Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | One flat coloured pill | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
+| Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | A torn sheet with a soft shadow | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
+| Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | A light wash over one ruled line | Sunken sketched wells | Flat fields with focus rings |
+| Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper, titles in italic | Goozz Paper | Goozz Sans with tabular figures |
+| Press | Sinks into its wall | Swells and brightens, like a drop | Moves down one pixel | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Drawn as Plastic for now | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ## Readable by default
 
 - Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all seven palettes, over the page and over the backdrop's colour pools (checked by `pnpm contrast`).
-- Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
+- Pencil button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and `pnpm contrast` renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.
 - With `prefers-reduced-transparency` or `prefers-contrast: more`, glass turns solid and the blur is off.
 
 ## Customize it for your brand
