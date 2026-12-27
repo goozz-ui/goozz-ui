@@ -124,7 +124,7 @@ export const loadUiSource = async (file: string) => {
 export const components: ComponentDoc[] = [
   {
     slug: "button", title: "Button", file: "button", dependencies: ["radix-ui", "class-variance-authority"],
-    description: "A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.",
+    description: "A chunky pressable block. It lifts on hover and sinks when pressed.",
     examples: [
       { id: "button-demo" },
       { id: "button-states", title: "States", description: "Rest, hover, pressed, keyboard focus and disabled. Disabled keeps its shape and sinks toward the surface (muted text, no glow, no contrasting wall), so it is quieter than any enabled button on light and dark palettes." },

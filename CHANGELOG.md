@@ -1,5 +1,18 @@
 # Goozz UI changelog
 
+## 0.45.0 · 2026-12-27
+
+### Changed
+
+- Paper: a control that stands on its own is now torn paper too, with folds and a stained edge, not flat colour on the page. Buttons are scraps, dyed when they carry colour: hover lifts them and a press lays them flat. Fields, tabs, toggles, codes, choice cards, message boxes, badges and keys are torn slips. On a sheet, fields and tabs stay flat, as before.
+- Paper: Accordion, Trace, Site Header and Site Footer are torn sheets, photos are prints with a paper border, and knobs, avatars, steppers, sliders and progress bars have the grain and the soft edge of paper.
+- The docs pages lose their drawn outlines on Paper.
+
+### Fixed
+
+- Paper: the chosen item of an App Shell sidebar had dark words on a dark button.
+- Paper: the fixed columns of a Data Table carry the folds of the sheet and no longer show as a flat panel.
+
 ## 0.44.0 · 2026-12-27
 
 The 3D kit gets the cozy look: hand-built scenes, illustrated water and Paper in 3D.

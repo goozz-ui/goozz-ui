@@ -51,6 +51,33 @@ const art = {
     <feTurbulence type='fractalNoise' baseFrequency='.09 .55' numOctaves='2' seed='4' stitchTiles='stitch'/>
     <feColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .18 0 0 0 .16 -.07'/></filter><rect width='300' height='300' filter='url(#f)'/>`),
 };
+// A scrap: the small torn piece a control is cut from. Its corners are full enough for a 44px button.
+{
+  const SIDE = 140, CUT = 30, RUN = 80, ROOM = 6, ALL = SIDE + 2 * ROOM;
+  // one long wave and one half as long: a third would come out as spikes on a short button
+  const waves = [[0.6, 0.9, -0.7], [0.5, -0.8, 0.5], [-0.7, 0.9, 0.6], [0.6, 0.8, -0.5]].map(([a, b, c]) => [[a, b], [c, -b / 2]]);
+  const at = (w, t) => w.reduce(([y, dy], [a, b], i) => { const k = (2 * Math.PI * (i + 1)) / RUN; return [y + a * Math.cos(k * t) + b * Math.sin(k * t), dy + k * (b * Math.cos(k * t) - a * Math.sin(k * t))]; }, [3, 0]);
+  const spin = [(x, y) => [x, y], (x, y) => [SIDE - y, x], (x, y) => [SIDE - x, SIDE - y], (x, y) => [y, SIDE - x]];
+  const full = [0.62, 0.5, 0.66, 0.54].map((v) => v * CUT);
+  let o = "";
+  waves.forEach((w, side) => {
+    const p = (x, y) => spin[side](x, y).map(n).join(" "), step = RUN / 10;
+    if (!side) o += `M${p(CUT, at(w, 0)[0])}`;
+    for (let i = 0; i < 10; i++) {
+      const [y0, d0] = at(w, i * step), [y1, d1] = at(w, (i + 1) * step), x = CUT + i * step;
+      o += `C${p(x + step / 3, y0 + (d0 * step) / 3)} ${p(x + (2 * step) / 3, y1 - (d1 * step) / 3)} ${p(x + step, y1)}`;
+    }
+    const y0 = at(w, 0)[0], y1 = at(waves[(side + 1) % 4], 0)[0];
+    o += `C${p(SIDE - CUT + full[side], y0)} ${p(SIDE - y1, CUT - full[side])} ${p(SIDE - y1, CUT)}`;
+  });
+  o += "Z";
+  const piece = (y = ROOM, x = ROOM) => `<path d='${o}' transform='translate(${x} ${y})'`;
+  const around = `<path fill='#4a2c14' fill-rule='evenodd' d='M${2 - ROOM}${2 - ROOM}H${SIDE + ROOM - 2}V${SIDE + ROOM - 2}H${2 - ROOM}Z${o}' transform='translate(${ROOM} ${ROOM})'/>`;
+  art.scrap = svg(ALL, `${blur("s", 1.7)}${piece(ROOM + 2.5)} opacity='.42' filter='url(#s)'/>${piece()}/>`);
+  art["scrap-rim"] = svg(ALL, `${blur("b", 2.6)}${around}<g fill='none' stroke='#8a4f1c'>${piece()} stroke-width='7' opacity='.42' filter='url(#b)'/>${piece()} stroke-width='1.6' opacity='.3'/></g>`);
+  // Dyed paper is pale where it is torn.
+  art["dyed-rim"] = svg(ALL, `${blur("b", 2.6)}${around}<g fill='none'>${piece()} stroke='#2a1408' stroke-width='8' opacity='.2' filter='url(#b)'/>${piece(ROOM - 0.9, ROOM + 0.7)} stroke='#fff3da' stroke-width='3.6' opacity='.5'/>${piece()} stroke='#fff3da' stroke-width='2.2' opacity='.5'/></g>`);
+}
 let css = readFileSync(file, "utf8");
 for (const [name, value] of Object.entries(art)) {
   const line = new RegExp(`(--gz-paper-${name}: )[^\\n]*;`);
