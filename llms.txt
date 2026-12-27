@@ -5,7 +5,7 @@
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.44.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.55 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.45.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.56 (MCP server with these docs). Current versions, read from each package.json at build time.
 - Size: 209 components (76 core UI and simulation, 41 Game Kit, 92 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 13 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
@@ -86,7 +86,7 @@ The steps an agent follows after reading the prompt (new or existing project, an
    Existing project: do NOT change body, html, global styles or fonts, and keep the app's own design system. Render Goozz UI inside one wrapper element (the section, panel or screen that uses it) and put the look of step 5 on that wrapper.
 
 5. Material and palette (only the ones the user chose). Set the attributes on <html> (new project) or on the wrapper (existing project; on <html> only if the user wants the whole page to change).
-   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, quiet torn sheets with flat ink on them; data-material="pencil" is Pencil, a coloured-pencil drawing. Use data-material="business" for compact 2D applications. A page can mix them by section.
+   - Materials, with data-material: Plastic is the default (no attribute); data-material="glass" is Liquid Glass; data-material="paper" is Paper, quiet torn sheets with buttons cut from dyed paper; data-material="pencil" is Pencil, a coloured-pencil drawing. Use data-material="business" for compact 2D applications. A page can mix them by section.
    - Palettes, with data-palette: village, meadow, lotus, river, lantern (dark), white (pure white) or black (pure black, dark). The rule is a plain attribute selector, so it works on any element, not only <html>. With no attribute the page follows the system: Village in light mode, Lantern in dark mode.
    - Glass is clear, so put it over a colourful background: add class gz-glass-backdrop to the section if there is none.
    - Paper and Pencil are CSS skins, included in goozz.css (paths A and C). On path B with styles.css, also import "@goozz-ui/ui/paper.css" or "@goozz-ui/ui/pencil.css". Pencil's drawn-on painter (usePaperPencil from "@goozz-ui/ui/pencil", npm package only) is optional: skip it unless the user asks.
@@ -351,7 +351,7 @@ https://www.goozz.io/play/ is a game-store style showcase of the finished games,
 
 ### Forms
 
-- [Button](https://www.goozz.io/docs/components/button.md): A chunky pressable block. It lifts on hover and sinks into its own wall when pressed. Exports: `Button`.
+- [Button](https://www.goozz.io/docs/components/button.md): A chunky pressable block. It lifts on hover and sinks when pressed. Exports: `Button`.
 - [Copy Button](https://www.goozz.io/docs/components/copy-button.md): Copies a text and says so: the icon turns into a check for two seconds, and a screen reader hears it. Exports: `CopyButton`, `DEFAULT_COPY_BUTTON_LABELS`.
 - [Field](https://www.goozz.io/docs/components/field.md): One form row: a label, a control, a hint and a message. Field gives them ids and wires them together, so a click on the label, a screen reader and the invalid look all find the same control. Exports: `Field`, `FieldControl`, `FieldDescription`, `FieldError`, `FieldLabel`.
 - [Input](https://www.goozz.io/docs/components/input.md): A text field carved into the surface: the opposite of a button, it sinks in. Exports: `Input`.

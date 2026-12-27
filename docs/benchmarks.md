@@ -2,7 +2,7 @@
 
 Compare the same controls across five materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-## Rendering on v0.44.0
+## Rendering on v0.45.0
 
 Ready
 
@@ -10,17 +10,17 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic63.4 ms
+plastic59.6 ms
 
-glass55.3 ms
+glass51.4 ms
 
-paper60.5 ms
+paper59.3 ms
 
-pencil55.5 ms
+pencil53.2 ms
 
-business59.7 ms
+business54.8 ms
 
-**60.01 FPS**: during button transform
+**59.99 FPS**: during button transform
 
 **0 / 60**: frames over 25 ms
 
@@ -28,63 +28,63 @@ business59.7 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 17.4 | 0.3 |
-| Button | plastic | 500 | 63.4 | 0.8 |
-| Button | plastic | 1000 | 143.9 | 1.5 |
-| Card | plastic | 100 | 9.9 | 0.2 |
-| Card | plastic | 500 | 38.2 | 0.9 |
-| Card | plastic | 1000 | 76.7 | 1.3 |
-| Input | plastic | 100 | 11.9 | 0.1 |
-| Input | plastic | 500 | 45.2 | 0.6 |
-| Input | plastic | 1000 | 90.6 | 1.1 |
-| Button | glass | 100 | 14.5 | 0.1 |
-| Button | glass | 500 | 55.3 | 0.9 |
-| Button | glass | 1000 | 132.2 | 5.3 |
-| Card | glass | 100 | 9.9 | 0.2 |
-| Card | glass | 500 | 38.8 | 0.6 |
-| Card | glass | 1000 | 76.1 | 1.1 |
-| Input | glass | 100 | 12 | 0.1 |
-| Input | glass | 500 | 47.6 | 0.9 |
-| Input | glass | 1000 | 94.2 | 1.1 |
-| Button | paper | 100 | 14.9 | 0.2 |
-| Button | paper | 500 | 60.5 | 0.6 |
-| Button | paper | 1000 | 130.4 | 1.3 |
-| Card | paper | 100 | 15.8 | 0.2 |
-| Card | paper | 500 | 59.6 | 0.8 |
-| Card | paper | 1000 | 121 | 1.1 |
-| Input | paper | 100 | 13.2 | 0.2 |
-| Input | paper | 500 | 51 | 0.6 |
-| Input | paper | 1000 | 104.6 | 1.1 |
-| Button | pencil | 100 | 14 | 0.1 |
-| Button | pencil | 500 | 55.5 | 0.6 |
-| Button | pencil | 1000 | 121 | 1.4 |
-| Card | pencil | 100 | 10.1 | 0.1 |
-| Card | pencil | 500 | 37.3 | 0.5 |
-| Card | pencil | 1000 | 74.6 | 1.1 |
-| Input | pencil | 100 | 12 | 0.2 |
-| Input | pencil | 500 | 52.1 | 0.7 |
-| Input | pencil | 1000 | 105.1 | 2.1 |
-| Button | business | 100 | 13.8 | 0.2 |
-| Button | business | 500 | 59.7 | 0.6 |
-| Button | business | 1000 | 113.9 | 1.1 |
-| Card | business | 100 | 10.6 | 0.2 |
-| Card | business | 500 | 42 | 0.8 |
-| Card | business | 1000 | 84.4 | 1.4 |
-| Input | business | 100 | 12.4 | 0.1 |
-| Input | business | 500 | 53.9 | 0.7 |
-| Input | business | 1000 | 98.8 | 1.2 |
+| Button | plastic | 100 | 16.5 | 0.2 |
+| Button | plastic | 500 | 59.6 | 0.6 |
+| Button | plastic | 1000 | 132.4 | 4.5 |
+| Card | plastic | 100 | 8.8 | 0.2 |
+| Card | plastic | 500 | 33.6 | 0.4 |
+| Card | plastic | 1000 | 64.7 | 0.9 |
+| Input | plastic | 100 | 10.8 | 0.1 |
+| Input | plastic | 500 | 43.9 | 0.5 |
+| Input | plastic | 1000 | 83.2 | 1.3 |
+| Button | glass | 100 | 12.2 | 0.2 |
+| Button | glass | 500 | 51.4 | 0.6 |
+| Button | glass | 1000 | 108.4 | 1.1 |
+| Card | glass | 100 | 8.9 | 0.1 |
+| Card | glass | 500 | 35.7 | 0.5 |
+| Card | glass | 1000 | 68.7 | 1 |
+| Input | glass | 100 | 10.7 | 0.2 |
+| Input | glass | 500 | 42.4 | 0.6 |
+| Input | glass | 1000 | 88.7 | 1.1 |
+| Button | paper | 100 | 14.5 | 0.1 |
+| Button | paper | 500 | 59.3 | 0.5 |
+| Button | paper | 1000 | 124 | 1.1 |
+| Card | paper | 100 | 12.9 | 0.1 |
+| Card | paper | 500 | 51.5 | 0.5 |
+| Card | paper | 1000 | 102.8 | 1.1 |
+| Input | paper | 100 | 11.7 | 0.2 |
+| Input | paper | 500 | 48 | 0.7 |
+| Input | paper | 1000 | 92.9 | 1 |
+| Button | pencil | 100 | 14.3 | 0.2 |
+| Button | pencil | 500 | 53.2 | 0.6 |
+| Button | pencil | 1000 | 108.1 | 1.1 |
+| Card | pencil | 100 | 10.8 | 0.2 |
+| Card | pencil | 500 | 37.3 | 0.6 |
+| Card | pencil | 1000 | 69.6 | 1 |
+| Input | pencil | 100 | 11.6 | 0.2 |
+| Input | pencil | 500 | 52.6 | 0.6 |
+| Input | pencil | 1000 | 93.3 | 1.2 |
+| Button | business | 100 | 14.1 | 0.2 |
+| Button | business | 500 | 54.8 | 0.5 |
+| Button | business | 1000 | 108.4 | 0.9 |
+| Card | business | 100 | 9.9 | 0.2 |
+| Card | business | 500 | 36.6 | 0.5 |
+| Card | business | 1000 | 73 | 1 |
+| Input | business | 100 | 10.9 | 0.1 |
+| Input | business | 500 | 45.2 | 0.5 |
+| Input | business | 1000 | 86.6 | 1 |
 
 ## Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**53.4 ms**: mount · 12.7 ms scroll · 21 DOM rows
+1,000 records**28 ms**: mount · 7.7 ms scroll · 21 DOM rows
 
-10,000 records**39.2 ms**: mount · 10.1 ms scroll · 21 DOM rows
+10,000 records**32.5 ms**: mount · 17 ms scroll · 21 DOM rows
 
-100,000 records**213.3 ms**: mount · 24.4 ms scroll · 21 DOM rows
+100,000 records**164.9 ms**: mount · 11.3 ms scroll · 21 DOM rows
 
-## Sizes and checks on v0.44.0
+## Sizes and checks on v0.45.0
 
 Measured on 2026-12-27, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
@@ -92,11 +92,11 @@ cloud · linux · x64 · Intel(R) Xeon(R) Processor @ 2.10GHz · Chromium 159.0.
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**6.38 ms**: Median of 7 warm runs
+Server render (100 buttons)**5.42 ms**: Median of 7 warm runs
 
-Heap delta after GC**326.4 kB**: Single run · not leak proof
+Heap delta after GC**325.7 kB**: Single run · not leak proof
 
-WebGL spatial**177.77 ms**: 57 draw calls · 44330 tris
+WebGL spatial**158.88 ms**: 57 draw calls · 44330 tris
 
 ### Bundle sizes
 
@@ -111,13 +111,13 @@ WebGL spatial**177.77 ms**: 57 draw calls · 44330 tris
 
 ### Interaction to next animation callback
 
-Hover**14.4 ms**
+Hover**15.5 ms**
 
-Click**12.4 ms**
+Click**13.7 ms**
 
-Input**1.7 ms**
+Input**6.6 ms**
 
-Drag**6 ms**
+Drag**7.8 ms**
 
 ## Method
 

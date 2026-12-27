@@ -1,6 +1,6 @@
 # Button
 
-A chunky pressable block. It lifts on hover and sinks into its own wall when pressed.
+A chunky pressable block. It lifts on hover and sinks when pressed.
 
 Docs: https://www.goozz.io/docs/components/button/
 

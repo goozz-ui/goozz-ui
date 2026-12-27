@@ -134,7 +134,7 @@ Lower values make the glass clearer but can drop text contrast; run your colours
 
 ## Paper
 
-One quiet torn sheet. What lies on it is flat ink.
+One quiet torn sheet. Fields lie flat on it, and buttons are scraps of dyed paper.
 
 data-material="paper"
 
@@ -365,7 +365,7 @@ The same part, in each material:
 
 | Part | Plastic | Glass | Paper | Pencil | Business |
 |---|---|---|---|---|---|
-| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Flat ink on the sheet; the main action is coloured | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
+| Controls | Raised blocks with a wall | Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days) | Scraps and slips of the same paper: torn buttons, dyed when they carry colour, and torn fields that lie flat on a sheet | Pastel sheet in crayon with a pencil outline and a clay wall | Compact, flat controls |
 | Prominent actions | Coloured plastic | Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges | One flat coloured pill | Crayon-filled blocks with a dark pencil outline | Solid palette colours |
 | Panels and boards | Plastic boards | Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts) | A torn sheet with a soft shadow | Pale paper sheet with pencil hatching | Thin borders and subtle shadows |
 | Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | A light wash over one ruled line | Sunken sketched wells | Flat fields with focus rings |
