@@ -60,8 +60,8 @@ test("the component is the SpatialText of the face, with the tone's ink carried 
   assert.match(source, /<SpatialInkContext\.Provider value=\{face\}>/);
   assert.match(source, /tone="auto"/, "the text takes the ink the context carries, not a palette tone");
   assert.match(source, /variant=\{\{ size: px, weight: DISPLAY_WEIGHT, lineHeight: DISPLAY_LINE_HEIGHT \}\}/);
-  assert.match(source, /stroke=\{displayStroke\(px, words\.edge\)\}/);
-  assert.match(source, /shadow=\{displayShadow\(px, words\.edge\)\}/);
+  assert.match(source, /stroke=\{paper \? undefined : displayStroke\(px, words\.edge\)\}/);
+  assert.match(source, /shadow=\{paper \? "none" : displayShadow\(px, words\.edge\)\}/);
   assert.match(source, /if \(!face\) throw new Error/, "a face that cannot be read throws, it is never guessed");
 });
 

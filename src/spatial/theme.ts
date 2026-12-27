@@ -9,6 +9,7 @@ import {
 } from "./material";
 import { SPATIAL_DEFAULT_PALETTE, SPATIAL_DEFAULT_SCHEME, SPATIAL_PALETTE_ROLES, SPATIAL_TOKEN_DEFAULTS, type SpatialPalette } from "./tokens";
 import { cssReadFrom, readCssVar, withScheme, type CssRead } from "./css";
+import { paperColors, paperTokens } from "./paper";
 import { pxToMeters, readSpatialTokens } from "./units";
 import { spatialFontChoice, spatialTypeface, type GoozzSpatialFont } from "./typeface";
 import type { SpatialTokens } from "./tokens";
@@ -235,8 +236,11 @@ function readFromDocument(name: string): string | undefined {
 
 /** One subscription for everything a surface paints with: the palette, the tokens and the scale. */
 export function useGoozzSpatialTheme(overrideMaterial?: GoozzSpatialMaterial): SpatialTheme {
-  const colors = useGoozzSpatialColors(overrideMaterial);
-  const liveTokens = useGoozzSpatialTokens();
+  const base = useGoozzSpatialColors(overrideMaterial);
+  const paper = base.material === "paper";
+  const colors = React.useMemo(() => (paper ? paperColors(base) : base), [base, paper]);
+  const live = useGoozzSpatialTokens();
+  const liveTokens = React.useMemo(() => (paper ? paperTokens(live) : live), [live, paper]);
   const palette = React.useSyncExternalStore(subscribeSpatialTheme, () => getTheme().palette, () => SERVER_PALETTE);
   // The typeface follows the control's own material (Goozz Paper under Paper), unless <html> has a data-font choice.
   const tokens = React.useMemo(

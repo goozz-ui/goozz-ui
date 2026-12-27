@@ -10,6 +10,7 @@ export const worldMaterials = {
   paper: [0.98, 0, 1],
   wood: [0.76, 0, 1],
   clay: [0.88, 0, 1],
+  stone: [0.94, 0, 1],
   plastic: [0.34, 0.04, 1],
   glass: [0.13, 0.05, 0.38],
   fabric: [1, 0, 1],

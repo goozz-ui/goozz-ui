@@ -4,6 +4,7 @@ import { resolveSpatialKeyframes, type GoozzSpatialMaterial } from "../material"
 import { useSpatialGroup, useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface, useSpatialFrame } from "../surface";
+import { paperRim } from "../paper";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
 import { useSpatialPose } from "../use-motion";
 
@@ -124,6 +125,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const side = size ?? px(RADIO.side);
   const dot = px(RADIO.dot);
   const glass = colors.isGlass && !off;
+  const rim = React.useMemo(() => (colors.material === "paper" ? paperRim(on ? colors.success : colors.text, side / px(1), side / px(2)) : undefined), [colors, on, side, px]);
   const dotAt: [number, number, number] = frame ? frame.place({ x: (RADIO.side - RADIO.dot) / 2, y: (RADIO.side - RADIO.dot) / 2 - RADIO.dotLift, width: RADIO.dot, height: RADIO.dot }) : [0, 0, 0];
   // gz-jelly carries the dot from the moment it is chosen.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
@@ -139,6 +141,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
         relief={glass ? "raised" : "sunken"}
         finish={glass ? "button" : "plain"}
         veil={glass ? "fill" : undefined}
+        paint={rim}
         focus={state.focused}
         opacity={off ? DISABLED.control : undefined}
         handlers={pointerHandlers}

@@ -38,7 +38,7 @@ const changes = [
   ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "A light wash over one ruled line", "Sunken sketched wells", "Flat fields with focus rings"],
   ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper, titles in italic", "Goozz Paper", "Goozz Sans with tabular figures"],
   ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Moves down one pixel", "Pencil-drawn block presses to its wall, no gloss", "Brightness changes in place"],
-  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Drawn as Plastic for now", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears", "2D only"],
+  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "A torn sheet cut from thin card, with folds and a stained rim, and flat ink pieces on it", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears", "2D only"],
 ];
 
 
@@ -259,7 +259,7 @@ export function Materials() {
         <h3 className="doc-h3" id="paper-use">Turn it on</h3>
         <p className="doc-p">Paper is CSS only: there is no script to start. <code className="doc-inline">goozz.css</code> already includes it; with <code className="doc-inline">styles.css</code>, import its own file:</p>
         <CodeBlock code={`import "@goozz-ui/ui/paper.css";\n\n<html data-material="paper" data-palette="village">`} />
-        <p className="doc-p mt-4">Until 0.42 the name Paper meant the coloured-pencil look. That look is now called <a href="#pencil">Pencil</a>: change <code className="doc-inline">data-material="paper"</code> to <code className="doc-inline">"pencil"</code> to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.</p>
+        <p className="doc-p mt-4">Until 0.42 the name Paper meant the coloured-pencil look. That look is now called <a href="#pencil">Pencil</a>: change <code className="doc-inline">data-material="paper"</code> to <code className="doc-inline">"pencil"</code> to keep it. In 3D, VR and AR, Paper is cut card: the outermost board is the torn sheet, and what lies on it is flat.</p>
         <h3 className="doc-h3" id="paper-tune">Tune it</h3>
         <CodeBlock title="CSS" code={`[data-material="paper"] {\n  --gz-sheet: var(--gz-surface);          /* colour of the sheet */\n  --gz-sheet-shadow: none;                /* lay it flat on the page */\n}`} />
       </MaterialPanel>
