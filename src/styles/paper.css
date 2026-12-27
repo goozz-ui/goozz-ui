@@ -57,7 +57,7 @@
     /* ---- The sheet. Its picture hangs 8px outside the box, so the waves never reach the words. ---- */
     :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
         .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-        .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) {
+        .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) {
       isolation: isolate;
       margin-bottom: 0;
       border: 0;
@@ -67,7 +67,7 @@
     }
     :where(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory, .gz-character, .gz-gallery, .gz-iteminfo,
         .gz-qtrack, .gz-daily, .gz-cal, .gz-scoreboard, .gz-team, .gz-message__bubble, .gz-tool-dock, .gz-clock, .gz-button--sheet, .gz-popover, .gz-toast,
-        .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill) { position: relative; }
+        .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-board__column) { position: relative; }
     /* A sheet that scrolls would cut its picture off, so it carries the picture itself, shadow included. */
     :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-table-wrap, .gz-dt__board) {
       margin-bottom: 0;
@@ -81,10 +81,10 @@
     @supports (-webkit-mask-box-image: none) {
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) { background: none; box-shadow: none; }
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet) { background: none; box-shadow: none; }
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
         content: "";
         display: block;
         position: absolute;
@@ -98,7 +98,7 @@
       }
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before,
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-clock[data-variant="chip"], .gz-button--sheet)::before,
       :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-table-wrap, .gz-dt__board) {
         border-radius: 0;
         border-image: var(--gz-paper-rim) 56 / var(--gz-paper-corner) / 0 var(--sheet-edge, round);
@@ -131,7 +131,7 @@
     .gz-message[data-from="me"] .gz-message__bubble { --sheet: var(--gz-sheet-patch); }
 
     /* ---- A sheet inside a sheet is a patch on it ---- */
-    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card)
+    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card, .gz-board__column)
       :is(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-iteminfo, .gz-table-wrap, .gz-dt__board, .gz-daily, .gz-cal, .gz-scoreboard),
     .gz-dt__board .gz-table-wrap {
       border: 0;
@@ -143,7 +143,7 @@
       -webkit-mask-box-image: none;
       clip-path: none;
     }
-    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card)
+    :is(.gz-card, .gz-dialog, .gz-sheet, .gz-popover, .gz-menu, .gz-toast, .gz-inventory, .gz-gameshell__menu--card, .gz-board__column)
       :is(.gz-card, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-iteminfo, .gz-daily, .gz-cal, .gz-scoreboard)::before { display: none; }
     :is(.gz-popover .gz-calendar, .gz-dt__board .gz-table-wrap, .gz-card .gz-table-wrap) { background: none; }
     .gz-popover .gz-calendar { padding: 0; }
@@ -306,16 +306,35 @@
     .gz-clock__chiptext { display: flex; align-items: baseline; gap: 10px; }
 
     /* ---- Tool dock and its swatches ---- */
-    .gz-tool-dock { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; padding: 8px 24px; }
-    .gz-tool-dock .gz-toggle-group { flex-wrap: nowrap; }
-    .gz-tool-dock > .gz-separator[data-orientation="vertical"] { height: 48px; }
-    .gz-tool-dock .gz-toggle:not(.gz-swatch) { flex-direction: column; gap: 0; width: 76px; height: 68px; padding: 2px; }
-    .gz-tool-dock .gz-toggle:not(.gz-swatch) svg { width: 46px; height: 42px; }
-    .gz-tool-dock .gz-toggle > span { font-size: .84rem; line-height: 1.25; color: var(--gz-text); }
-    .gz-swatch { width: 44px; min-width: 44px; height: 44px; padding: 0; }
-    .gz-swatch > i { width: 30px; height: 30px; border-radius: 9px; background: var(--swatch); box-shadow: inset 0 0 0 1px rgb(59 38 24 / .3), inset 0 0 8px rgb(59 38 24 / .22); }
+    .gz-tool-dock { padding: 8px 24px; }
+    .gz-tool-dock :is(.gz-swatches, .gz-tool-dock__tools) { flex-wrap: nowrap; }
+    .gz-tool-dock__more { padding-left: 14px; border-left: 1px solid var(--gz-sheet-ink); }
+    @media (max-width: 699px) {
+      .gz-tool-dock { padding: 10px 14px; }
+      .gz-tool-dock__more { padding: 6px 0 0; border: 0; border-top: 1px solid var(--gz-sheet-ink); }
+    }
+    .gz-swatch > i { width: 30px; height: 30px; border-radius: 9px; box-shadow: inset 0 0 0 1px rgb(59 38 24 / .3), inset 0 0 8px rgb(59 38 24 / .22); }
     .gz-swatch[data-state="on"] { background: none; }
-    .gz-swatch[data-state="on"] > i { outline: 2px solid var(--gz-text); outline-offset: 3px; }
+
+    /* ---- Websites, shops and bookings ---- */
+    .gz-site-header { border-bottom: 1px solid var(--gz-sheet-ink); }
+    .gz-site-header[data-sticky] { background: var(--gz-sheet); }
+    :is(.gz-site-footer, .gz-site-footer__bottom) { border-top: 1px solid var(--gz-sheet-ink); }
+    :is(.gz-site-header__link, .gz-site-header__item)[aria-current] { font-style: italic; }
+    .gz-prose :where(blockquote:not([class])) { padding: var(--gz-space-3) var(--gz-space-4); border: 0; border-radius: 16px; background: var(--gz-sheet-wash); color: var(--gz-text); font-style: italic; }
+    .gz-prose :where(pre) { border: 0; border-radius: 16px; background: var(--gz-sheet-wash); }
+    .gz-prose :where(:not(pre) > code) { background: var(--gz-sheet-patch); }
+    .gz-prose :where(table:not([class]) :is(th, td)) { border: 0; border-bottom: 1px solid var(--gz-sheet-ink); background: none; }
+    .gz-prose :where(hr:not([class])) { border-top: 1px solid var(--gz-sheet-ink); }
+    .gz-board { grid-auto-columns: minmax(min(16rem, 85%), 1fr); gap: 34px; padding: 22px 20px 26px; }
+    .gz-board__column { --sheet-edge: stretch; border: 0; }
+    .gz-board__heading { font-style: italic; }
+    .gz-board__list { gap: 10px; }
+    .gz-board__drop { margin-block: -7px; }
+    .gz-timeline__marker { border: 0; }
+    .gz-timeline__marker[data-icon] { background: var(--gz-sheet-patch); }
+    .gz-timeline__item:not(:last-child)::before { width: 1px; background: var(--gz-sheet-edge); }
+    .gz-timeline__date, .gz-times__title { font-style: italic; }
 
     /* ---- Game Kit. A board is one sheet; what lies on it is a patch, a hairline row or bare words ---- */
     :is(.gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill) { padding: 20px; }

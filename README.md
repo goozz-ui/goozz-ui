@@ -170,7 +170,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 
 ## What is inside
 
-<!-- spatial:count:start -->197<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
+<!-- spatial:count:start -->206<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
 
 <details>
 <summary><b>Every component, by group</b></summary>
@@ -214,6 +214,7 @@ They take plain data, emit events and keep no game rules, so they fit React stat
 | [Perk Picker](https://www.goozz.io/docs/components/perk-picker/) | Pick one perk on level-up, with rarity, reroll, skip and confirm |
 | [Skill Tree](https://www.goozz.io/docs/components/skill-tree/) | Talent tree with prerequisites, ranks, points, learn and refund, pan and zoom |
 | [Buff Bar](https://www.goozz.io/docs/components/buff-bar/) | Buffs and debuffs with countdown rings, stacks and tooltips |
+| [Tool Dock](https://www.goozz.io/docs/components/tool-dock/) | Build bar: picture tools with the options of the chosen one |
 | [Crafting](https://www.goozz.io/docs/components/crafting/) | Recipe book and workbench with tabs, search, have / need ingredients, a quantity stepper and a craft queue |
 | [Order Board](https://www.goozz.io/docs/components/order-board/) | Delivery orders pinned like notes, with have / need items, rewards, countdowns and a delivered stamp |
 | [Leaderboard](https://www.goozz.io/docs/components/leaderboard/) | Ranking with a podium, rank changes, period tabs and the current player pinned |

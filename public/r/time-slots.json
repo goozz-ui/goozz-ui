@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-slots",
+  "title": "Time Slots",
+  "description": "Pick a time for a day, with taken slots and groups.",
+  "dependencies": [
+    "radix-ui",
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/button",
+    "goozz-ui/goozz-ui/controllable",
+    "goozz-ui/goozz-ui/slot-times"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/time-slots.tsx",
+      "content": "import * as React from \"react\";\nimport { RadioGroup } from \"radix-ui\";\nimport { Check } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\nimport { useControllable } from \"@/lib/controllable\";\nimport { formatSlotTime, groupSlots } from \"@/lib/time-slots\";\nimport { Button } from \"./button\";\n\nexport type TimeSlot = {\n  /** ISO date and time with Z or an offset. It is also the value. */\n  start: string;\n  taken?: boolean;\n  group?: string;\n};\nexport type TimeSlotsLabels = { label: string; taken: string; empty: string; morning: string; afternoon: string; evening: string };\nexport const DEFAULT_TIME_SLOTS_LABELS: TimeSlotsLabels = {\n  label: \"Available times\",\n  taken: \"taken\",\n  empty: \"No times on this day\",\n  morning: \"Morning\",\n  afternoon: \"Afternoon\",\n  evening: \"Evening\",\n};\n\ntype TimeSlotsProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\" | \"children\"> & {\n  /** The times of one day. */\n  slots: readonly TimeSlot[];\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (start: string) => void;\n  locale?: string;\n  timeZone?: string;\n  hour12?: boolean;\n  /** Built-in strings (localisation). */\n  labels?: Partial<TimeSlotsLabels>;\n};\n\n/** Pick one time of a day. One radio group, so the arrow keys go through every time that is free. */\nfunction TimeSlots({ slots, value: valueProp, defaultValue = null, onValueChange, locale = \"en-US\", timeZone = \"UTC\", hour12, labels, className, dir, ...props }: TimeSlotsProps) {\n  const L = { ...DEFAULT_TIME_SLOTS_LABELS, ...labels };\n  const id = React.useId();\n  const [value, setValue] = useControllable<string | null>(valueProp, defaultValue, onValueChange as (v: string | null) => void);\n  // Radix writes dir=\"ltr\" on its root unless told: read the page's, so the grid and the arrows follow it.\n  const [pageDir, setPageDir] = React.useState<\"ltr\" | \"rtl\">();\n  const root = React.useRef<HTMLDivElement>(null);\n  React.useLayoutEffect(() => {\n    const page = root.current?.parentElement;\n    if (page) setPageDir(getComputedStyle(page).direction === \"rtl\" ? \"rtl\" : \"ltr\");\n  });\n\n  if (slots.length === 0) {\n    return <div data-slot=\"time-slots\" dir={dir} className={cn(\"gz-times\", className)} {...props}><p className=\"gz-times__empty\">{L.empty}</p></div>;\n  }\n  const chosen = slots.some((slot) => slot.start === value && !slot.taken) ? value! : \"\";\n  return (\n    <RadioGroup.Root\n      ref={root}\n      data-slot=\"time-slots\"\n      className={cn(\"gz-times\", className)}\n      dir={(dir as \"ltr\" | \"rtl\" | undefined) ?? pageDir}\n      value={chosen}\n      onValueChange={setValue}\n      aria-label={props[\"aria-labelledby\"] ? undefined : L.label}\n      {...props}\n    >\n      {groupSlots(slots, timeZone, L).map((group, index) => (\n        <div key={group.title} role=\"group\" aria-labelledby={group.title ? `${id}-${index}` : undefined} className=\"gz-times__group\">\n          {group.title && <div id={`${id}-${index}`} className=\"gz-times__title\">{group.title}</div>}\n          <div className=\"gz-times__grid\">\n            {group.slots.map((slot) => (\n              <RadioGroup.Item key={slot.start} value={slot.start} disabled={slot.taken} asChild>\n                <Button variant={slot.start === chosen ? \"primary\" : \"outline\"} size=\"sm\" className=\"gz-times__slot\">\n                  {slot.start === chosen && <Check tint={false} strokeWidth={3.2} />}\n                  <bdi className=\"gz-times__time\">{formatSlotTime(slot.start, locale, timeZone, hour12)}</bdi>\n                  {slot.taken && <span className=\"gz-sr-only\">, {L.taken}</span>}\n                </Button>\n              </RadioGroup.Item>\n            ))}\n          </div>\n        </div>\n      ))}\n    </RadioGroup.Root>\n  );\n}\n\nexport { TimeSlots };\nexport type { TimeSlotsProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

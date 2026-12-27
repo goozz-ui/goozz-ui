@@ -126,6 +126,12 @@
       rotate: 0deg;
     }
 
+    /* ---- Site header and footer: one pencil line, no sheet; prose blocks take the pencil colour ---- */
+    .gz-site-header, .gz-site-footer, .gz-site-footer__bottom { border-width: 0; border-color: color-mix(in srgb, var(--gz-text) 30%, var(--paper-line)); }
+    .gz-site-header { border-block-end-width: var(--gz-border-thin); }
+    .gz-site-footer, .gz-site-footer__bottom { border-block-start-width: var(--gz-border-thin); }
+    .gz-prose :where(pre, blockquote:not([class]), hr:not([class])) { border-color: color-mix(in srgb, var(--gz-text) 30%, var(--paper-line)); }
+
     /* ---- Photo tiles: the frame is drawn around the picture, not over it ---- */
     .gz-photos__thumb { overflow: visible; padding: 6px; }
 

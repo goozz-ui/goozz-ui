@@ -31,6 +31,7 @@ export function Installation() {
         One installation guide for every Goozz UI surface: React apps, 2D web games, simulation dashboards, tactile Web Audio sound, and 3D / VR / AR Spatial controls.
       </p>
       <AgentPrompt />
+      <p className="doc-p">Starting from nothing? The <Link to="/docs/starters">Starters</Link> create a Next.js site, app, shop or booking page with one command.</p>
 
       <div className="doc-table-wrap">
         <table className="doc-table doc-table--fit">

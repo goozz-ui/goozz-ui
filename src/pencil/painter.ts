@@ -53,6 +53,8 @@ export const TARGETS: ReadonlyArray<readonly [string, Readonly<TargetOptions>]> 
   [sel(".gz-radio", ".gz-checkbox"), { ...TILE, frame: true }],
   [".gz-slot, .gz-currency", { lift: 0, pale: true, tint: 0.28, ink: 0.6 }],
   [".gz-message__bubble", TILE],
+  [".gz-board__column", FIELD],
+  [".gz-timeline__marker", MARK],
   // ---- fields, trays and tracks: sunken, no wall
   [sel(".gz-input", ".gz-textarea"), { ...FIELD, bg: true, frame: true }],
   [sel(".gz-select", ".gz-switch", ".gz-slider__track"), { ...FIELD, frame: true }],

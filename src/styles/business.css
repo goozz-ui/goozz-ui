@@ -278,6 +278,7 @@
       color: var(--gz-text-muted);
     }
     .gz-tabs__trigger :is(img, svg), .gz-toggle :is(img, svg) { width: 16px; height: 16px; }
+    .gz-tool-dock__art > :is(img, svg) { width: 46px; height: 100%; }
     .gz-tabs__trigger[data-state="active"] { translate: none; }
     .gz-tabs__indicator { margin-top: 3px; }
     .gz-tabs__indicator, .gz-tabs__list:not([data-measured]) .gz-tabs__trigger[data-state="active"],

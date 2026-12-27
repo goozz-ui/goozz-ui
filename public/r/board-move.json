@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "board-move",
+  "title": "Board move",
+  "description": "Moves a card between or within board columns.",
+  "files": [
+    {
+      "path": "src/lib/board.ts",
+      "content": "/** `cards` with one card in column `to` at `index`, counted among that column's cards without the moved one. The same array when nothing changes. */\nexport function moveCard<T extends { id: string; column: string }>(cards: readonly T[], { id, to, index }: { id: string; to: string; index: number }): readonly T[] {\n  const card = cards.find((c) => c.id === id);\n  if (!card) return cards;\n  const rest = cards.filter((c) => c !== card);\n  const target = rest.filter((c) => c.column === to);\n  const at = Math.max(0, Math.min(index, target.length));\n  if (card.column === to && cards.filter((c) => c.column === to).indexOf(card) === at) return cards;\n  const before = at < target.length ? rest.indexOf(target[at]) : target.length ? rest.indexOf(target[at - 1]) + 1 : rest.length;\n  return [...rest.slice(0, before), card.column === to ? card : { ...card, column: to }, ...rest.slice(before)];\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}
