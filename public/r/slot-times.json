@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slot-times",
+  "title": "Slot times",
+  "description": "Formats and groups times of a day in a named time zone.",
+  "files": [
+    {
+      "path": "src/lib/time-slots.ts",
+      "content": "// Slot times, always read in a named time zone, so a server and a browser write the same text.\n\n/** The time of day of an instant. A string that is no date is returned as written. */\nexport function formatSlotTime(start: string, locale = \"en-US\", timeZone = \"UTC\", hour12?: boolean) {\n  const date = new Date(start);\n  if (Number.isNaN(date.getTime())) return start;\n  return new Intl.DateTimeFormat(locale, { hour: \"numeric\", minute: \"2-digit\", hour12, timeZone }).format(date);\n}\n\n/** Slots in time order under their `group`, or under morning, afternoon or evening by the hour in `timeZone`. */\nexport function groupSlots<T extends { start: string; group?: string }>(\n  slots: readonly T[], timeZone = \"UTC\", names = { morning: \"Morning\", afternoon: \"Afternoon\", evening: \"Evening\" },\n) {\n  const clock = new Intl.DateTimeFormat(\"en-US\", { hour: \"2-digit\", hourCycle: \"h23\", timeZone });\n  const at = (slot: T) => { const t = Date.parse(slot.start); return Number.isNaN(t) ? Number.MAX_SAFE_INTEGER : t; }; // unreadable ones go last\n  const groups = new Map<string, T[]>();\n  for (const slot of [...slots].sort((a, b) => at(a) - at(b))) {\n    const t = Date.parse(slot.start);\n    const hour = Number.isNaN(t) ? null : Number(clock.format(t));\n    const title = slot.group ?? (hour === null ? \"\" : hour < 12 ? names.morning : hour < 17 ? names.afternoon : names.evening);\n    const group = groups.get(title);\n    if (group) group.push(slot);\n    else groups.set(title, [slot]);\n  }\n  return [...groups].map(([title, list]) => ({ title, slots: list }));\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

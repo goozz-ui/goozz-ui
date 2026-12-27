@@ -440,6 +440,45 @@ import { Input } from "@/components/ui/input"
     ],
   },
   {
+    slug: "site-header", title: "Site Header", file: "site-header", extraFiles: ["button", "dropdown-menu", "sheet"], dependencies: ["@goozz-ui/icons"],
+    description: "The top of a site: brand, links with optional drop-downs and actions. When it gets narrow, the links move into a sheet.",
+    examples: [{ id: "site-header-demo" }],
+    usage: `import { SiteHeader } from "@/components/ui/site-header"\n\n<SiteHeader\n  sticky\n  skipTo="main"\n  brand="Sample Bakery"\n  links={[{ label: "Home", href: "/", current: true }, { label: "Visit", href: "/visit" }]}\n  actions={<Button size="sm">Order</Button>}\n/>`,
+    props: [
+      { name: "brand / brandHref", type: "ReactNode / string", description: "The name or logo, and where it leads. brandHref is \"/\"." },
+      { name: "links", type: "SiteLink[]", description: "label, href, current and, for a drop-down, links. The parent's own href is the first item." },
+      { name: "actions", type: "ReactNode", description: "Buttons that stay visible at every width." },
+      { name: "sticky", type: "boolean", description: "Keeps it at the top. Targets and controls inside main stop below it." },
+      { name: "skipTo", type: "string", description: "Id of the page's main element: adds a skip link, seen on focus." },
+      { name: "linkAs", type: "ElementType", description: "What renders a link. Default a; pass next/link." },
+      { name: "labels", type: "Partial<SiteHeaderLabels>", description: "nav, menu and skip." },
+    ],
+    notes: ["It collapses by its own width (48rem), not the window's, with CSS alone.", "current adds aria-current and an underline; a parent of the current page is marked too.", "Set current from your router.", "The bar fills its parent. Set --gz-site-width on a parent (62rem, say) to line its content, and Site Footer's, up with your page column.", "This preview is narrow, so it shows the sheet. Open it in fullscreen on a wide screen to see the links."],
+  },
+  {
+    slug: "site-footer", title: "Site Footer", file: "site-footer", extraFiles: [], dependencies: [],
+    description: "The bottom of a site: the brand, columns of links and a last row.",
+    examples: [{ id: "site-footer-demo" }],
+    usage: `import { SiteFooter } from "@/components/ui/site-footer"\n\n<SiteFooter brand="Sample Bakery" columns={[{ title: "Visit", links: [{ label: "Find us", href: "/visit" }] }]}>\n  <span>Sample footer text</span>\n</SiteFooter>`,
+    props: [
+      { name: "brand", type: "ReactNode", description: "Shown beside the columns." },
+      { name: "columns", type: "SiteFooterColumn[]", description: "A title and its links. Each column is a navigation named by its title." },
+      { name: "children", type: "ReactNode", description: "The last row." },
+      { name: "linkAs", type: "ElementType", description: "What renders a link. Default a; pass next/link." },
+    ],
+    notes: ["It has no built-in text, so there are no labels to translate."],
+  },
+  {
+    slug: "prose", title: "Prose", file: "prose", extraFiles: [], dependencies: [],
+    description: "Typography for article or Markdown HTML: headings, lists, links, quotes, code, tables and pictures.",
+    examples: [{ id: "prose-demo" }],
+    usage: `import { Prose } from "@/components/ui/prose"\n\n<Prose dangerouslySetInnerHTML={{ __html: html }} />`,
+    props: [
+      { name: "...props", type: "div props", description: "A wrapper only. Sanitise HTML you did not write before you pass it in." },
+    ],
+    notes: ["It works with or without Tailwind's preflight.", "Links, lists, headings and tables that carry a class are left alone, so kit components inside keep their look.", "Add tabIndex={0} to a pre that scrolls, so the keyboard reaches it."],
+  },
+  {
     slug: "app-shell", title: "App Shell", file: "app-shell", extraFiles: ["lib/controllable"], dependencies: [],
     description: "A responsive app frame with Sidebar, Workspace, SplitPane, Inspector and PropertyGrid. Change plots or resize the editor without losing edits.",
     examples: [{ id: "app-shell-demo" }],
@@ -498,6 +537,33 @@ import { Input } from "@/components/ui/input"
       { name: "title / placeholder / emptyText", type: "string / string / ReactNode", description: "Customize the dialog heading, input label and empty result." },
     ],
     notes: ["Use Up and Down to navigate, Enter to run and Escape to return. The host owns any global keyboard shortcut."],
+  },
+  {
+    slug: "board", title: "Board", file: "board", extraFiles: ["button", "dropdown-menu", "glyphs", "lib/fold", "lib/board"], dependencies: ["@goozz-ui/icons", "radix-ui", "class-variance-authority"],
+    description: "Columns of cards. Drag a card with the mouse, or open its Move menu with the keyboard or a finger.",
+    examples: [{ id: "board-demo" }],
+    usage: `import { Board } from "@/components/ui/board"\nimport { moveCard } from "@/lib/board"\n\n<Board columns={columns} cards={cards} onMove={(move) => setCards((now) => moveCard(now, move))} />`,
+    props: [
+      { name: "columns", type: "{ id, title }[]", description: "The columns, in order." },
+      { name: "cards", type: "{ id, column, title, description?, meta? }[]", description: "The cards. Their order in a column is their order in the array." },
+      { name: "onMove", type: "(move: { id, from, to, index }) => void", description: "A card was moved. index counts the target's cards without the moved one. Without it the board is read-only." },
+      { name: "moveCard(cards, move)", type: "cards", description: "A new array with the move applied; the same array when nothing changes." },
+      { name: "labels", type: "Partial<BoardLabels>", description: "board, move, up, down, moveTo, moved and empty." },
+    ],
+    notes: ["The board is controlled: apply onMove to your cards, or the card stays where it was.", "A card whose column matches no column is not shown.", "Native drag does not work with a finger; the Move menu does."],
+  },
+  {
+    slug: "event-timeline", title: "Timeline", file: "event-timeline", extraFiles: ["lib/timeline-events"], dependencies: [],
+    description: "Dated events in order on one line, each with a tone and an icon.",
+    examples: [{ id: "event-timeline-demo" }],
+    usage: `import { Timeline } from "@/components/ui/event-timeline"\n\n<Timeline events={[{ id: "1", date: "2026-03-12", title: "Seeds sown", tone: "success", toneLabel: "Done" }]} />`,
+    props: [
+      { name: "events", type: "{ id, date, title, description?, tone?, toneLabel?, icon? }[]", description: "date is ISO 8601: a day, or a time with Z or an offset. tone: default, primary, success, info, reward or danger." },
+      { name: "order", type: '"asc" | "desc"', description: 'Oldest first by default ("asc").' },
+      { name: "locale / timeZone", type: "string", description: 'Default "en-US" and "UTC", so server and browser agree. A day without a time is never shifted.' },
+      { name: "dateFormat", type: "Intl.DateTimeFormatOptions", description: 'Default { dateStyle: "medium" }.' },
+    ],
+    notes: ["Colour alone says nothing to a screen reader or to many eyes: when a tone means something, set toneLabel, shown beside the date, or an icon.", "A date that cannot be read is shown as written, last."],
   },
   {
     slug: "card", title: "Card", file: "card", dependencies: [],
@@ -922,6 +988,36 @@ const columns: DataTableColumnDef<Plot>[] = [
     usage: `import { Toggle, ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"`,
   },
   {
+    slug: "cart", title: "Cart", file: "cart", extraFiles: ["button", "number-field", "input", "separator", "lib/controllable", "lib/number-step", "lib/cart"], dependencies: ["@goozz-ui/icons"],
+    description: "A basket: lines with a quantity and a remove button, subtotal, extras, total and a checkout button. It takes no payment.",
+    examples: [{ id: "cart-demo" }],
+    usage: `import { Cart } from "@/components/ui/cart"\n\n<Cart\n  currency="EUR"\n  items={[{ id: "beans", name: "Coffee beans", price: 1250, quantity: 1 }]}\n  onQuantityChange={setQuantity}\n  onRemove={remove}\n  onCheckout={checkout}\n/>`,
+    props: [
+      { name: "items", type: "CartItem[]", description: "id, name, price in minor units (cents), quantity, and optionally max, description and image." },
+      { name: "currency / locale", type: "string", description: 'ISO currency code and the locale that writes it. Locale defaults to "en-US".' },
+      { name: "extras", type: "CartExtra[]", description: "Delivery, tax or discount rows: id, label and an amount in minor units. Negative takes off." },
+      { name: "onQuantityChange", type: "(id: string, quantity: number) => void", description: "A quantity was changed. Without it the quantity is plain text." },
+      { name: "onRemove", type: "(id: string) => void", description: "A line was removed. Without it there is no remove button." },
+      { name: "onCheckout", type: "() => void", description: "The checkout button was pressed. Without it there is no button." },
+      { name: "labels", type: "Partial<CartLabels>", description: "title, empty, quantity, decrease, increase, remove, subtotal, total and checkout." },
+    ],
+    notes: ["Keep prices as whole minor units, so sums stay exact. cartTotals and formatMoney do the same sums outside the component.", "The total never goes below zero.", "Charge from your server's own prices: what the browser shows can be changed."],
+  },
+  {
+    slug: "time-slots", title: "Time Slots", file: "time-slots", extraFiles: ["button", "lib/controllable", "lib/time-slots"], dependencies: ["radix-ui", "@goozz-ui/icons"],
+    description: "Pick a time for a day: free and taken slots, in morning, afternoon and evening groups, as one radio group.",
+    examples: [{ id: "time-slots-demo" }],
+    usage: `import { TimeSlots } from "@/components/ui/time-slots"\n\n<TimeSlots\n  slots={[{ start: "2027-03-12T09:00:00Z" }, { start: "2027-03-12T09:45:00Z", taken: true }]}\n  timeZone="Europe/Paris"\n  onValueChange={setTime}\n/>`,
+    props: [
+      { name: "slots", type: "TimeSlot[]", description: "start (ISO with Z or an offset), and optionally taken and group." },
+      { name: "value / defaultValue", type: "string | null", description: "The start of the chosen slot, or null." },
+      { name: "onValueChange", type: "(start: string) => void", description: "A free slot was chosen." },
+      { name: "locale / timeZone / hour12", type: "string / string / boolean", description: 'How the times are written and grouped. Default "en-US" and "UTC", so a server render matches the browser.' },
+      { name: "labels", type: "Partial<TimeSlotsLabels>", description: "label, taken, empty, morning, afternoon and evening." },
+    ],
+    notes: ["It shows the slots of one day. Pair it with Calendar to pick the day.", "Arrow keys move through the free times and choose as they go, as radio buttons do.", "Check again on your server that the time is still free."],
+  },
+  {
     slug: "alert", title: "Alert", file: "alert", dependencies: ["class-variance-authority"],
     description: "An inline notice board with a glyph, a title and a line of detail.",
     examples: [{ id: "alert-demo", description: "The icons come from `@goozz-ui/icons`; the alert colours them by variant. See the [icons gallery](/docs/icons)." }],
@@ -1194,6 +1290,7 @@ export const products = [
 export const pages: Page[] = [
   gs("introduction", "Introduction", "What Goozz UI is and how it is built: tactile 2D components, Game Kit, simulation controls, procedural Web Audio sound, and 3D / VR / AR Goozz Spatial."),
   gs("installation", "Installation", "One installation guide for every Goozz UI surface: npm package, shadcn GitHub Registry, Goozz Spatial (3D / VR / AR), GameShell & simulation controls, UI sound, plain CSS, MCP server, Unity and design tokens."),
+  gs("starters", "Starters", "Four Goozz UI starters for Next.js App Router: cozy site, cozy app, cozy shop and cozy booking. One shadcn command creates a project that already looks like Goozz."),
   gs("migration", "Migration guide", "What to change when you upgrade Goozz UI: every renamed or removed prop, type and peer per release, with the new name, from 0.31 to 0.32 and from 0.32 to 0.33."),
   gs("changelog", "Changelog", "What is new, changed and fixed in each release of Goozz UI, with dates and links to the migration guide."),
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
@@ -1219,13 +1316,13 @@ export const pages: Page[] = [
 
 /** Sidebar and index sections for components, in reading order. */
 export const COMPONENT_SECTIONS: [string, string[]][] = [
-  ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker"]],
+  ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker", "cart", "time-slots"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
-  ["Layout", ["layout", "card", "tabs", "accordion", "separator"]],
+  ["Layout", ["layout", "card", "tabs", "accordion", "separator", "site-header", "site-footer", "prose"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
-  ["Data display", ["table", "data-table", "badge", "avatar", "key-hint", "carousel", "photo-gallery", "media-library"]],
+  ["Data display", ["table", "data-table", "badge", "avatar", "key-hint", "carousel", "photo-gallery", "media-library", "board", "event-timeline"]],
   ["Navigation", ["breadcrumb", "pagination"]],
   ["Motion & video", ["display-text", "goozz-frame", "scene", "scene-effects", "parallax-scene", "parallax-layer", "paper-tear"]],
   ["Chat", ["message", "composer", "trace"]],
@@ -1253,7 +1350,7 @@ export { SPATIAL_COMPONENTS, SPATIAL_SECTIONS };
 export type NavGroup = { title: string; sections: { title?: string; paths: string[] }[] };
 const cpath = (slug: string) => `/docs/components/${slug}`;
 export const NAV: NavGroup[] = [
-  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/migration", "/docs/changelog", "/docs/fundamentals", "/docs/benchmarks", "/docs/mcp"] }] },
+  { title: "Getting started", sections: [{ paths: ["/docs", "/docs/installation", "/docs/starters", "/docs/migration", "/docs/changelog", "/docs/fundamentals", "/docs/benchmarks", "/docs/mcp"] }] },
   { title: "Fonts", sections: [{ paths: ["/docs/fonts", ...FONT_FAMILIES.map((f) => `/docs/fonts/${f.slug}`)] }] },
   { title: "Core components", sections: COMPONENT_SECTIONS.map(([title, slugs]) => ({ title, paths: slugs.map(cpath) })) },
   {
@@ -1286,7 +1383,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "site-header", "site-footer", "prose", "board", "event-timeline", "cart", "time-slots", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

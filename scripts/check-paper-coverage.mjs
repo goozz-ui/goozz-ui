@@ -17,7 +17,7 @@ import { chromium } from "playwright";
 /** Plain paper: parts that are not components. A group is a surface the painter draws around them (its cells, rows and
  *  tracks sit flat on it); the rest has no surface of its own. */
 export const PLAIN = {
-  "gz-separator": "hairline rule", "gz-app-shell__bar": "hairline rule under the title bar", "gz-menu__separator": "hairline rule",
+  "gz-separator": "hairline rule", "gz-app-shell__bar": "hairline rule under the title bar", "gz-site-header": "hairline rule under the header", "gz-site-footer": "hairline rule above the footer", "gz-site-footer__bottom": "hairline rule above the last row", "gz-menu__separator": "hairline rule",
   "gz-table__cell": "cell on the drawn table sheet", "gz-table__row": "row on the drawn table sheet",
   "gz-table__head": "header cell on the drawn table sheet", "gz-table__header": "header group on the drawn table sheet",
   "gz-table__body": "body group on the drawn table sheet", "gz-table__footer": "footer cell on the drawn table sheet",

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "cozy-booking",
+  "title": "Cozy booking",
+  "description": "Starter: a small booking site in Next.js (App Router) with services, a calendar with time slots and a find-us page, in the Paper material.",
+  "dependencies": [
+    "@goozz-ui/ui",
+    "@goozz-ui/icons"
+  ],
+  "files": [
+    {
+      "path": "starters/cozy-booking/app/book/page.tsx",
+      "content": "\"use client\";\nimport { useEffect, useState } from \"react\";\nimport {\n  Button, Calendar, Field, FieldControl, FieldLabel, Input,\n  Select, SelectContent, SelectItem, SelectTrigger, SelectValue, TimeSlots,\n} from \"@goozz-ui/ui\";\nimport { services } from \"../../components/services\";\n\nconst pad = (n: number) => String(n).padStart(2, \"0\");\n// Slot times are written and shown in UTC: change this and timeZone on TimeSlots together.\nfunction slotsFor(day: Date) {\n  const date = `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`;\n  const last = day.getDay() === 6 ? 12 * 60 : 16 * 60; // the longest job ends by closing time; Saturday closes early\n  const slots = [];\n  for (let at = 9 * 60, i = 0; at <= last; at += 45, i++) {\n    // Sample availability: ask your own calendar which times are taken.\n    slots.push({ start: `${date}T${pad(Math.floor(at / 60))}:${pad(at % 60)}:00Z`, taken: (day.getDate() + i * 3) % 5 === 0 });\n  }\n  return slots;\n}\nconst midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());\n\nexport default function Book() {\n  const [service, setService] = useState(services[0].id);\n  // Set after mount, so a statically built page does not keep the build date.\n  const [today, setToday] = useState<Date>();\n  const [day, setDay] = useState<Date>();\n  const [time, setTime] = useState<string | null>(null);\n  const [requested, setRequested] = useState(false);\n\n  useEffect(() => {\n    const now = midnight(new Date());\n    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);\n    if (next.getDay() === 0) next.setDate(next.getDate() + 1);\n    setToday(now);\n    setDay(next);\n  }, []);\n\n  const submitBooking = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    // Send service, time, name and email to your booking system here.\n    setRequested(true);\n  };\n\n  return (\n    <main id=\"main\" className=\"mx-auto w-full max-w-5xl px-4 pb-20 pt-10 sm:pt-16\">\n      <h1 className=\"mb-8 text-4xl [font-family:var(--gz-font-family-display)]\">Book a time</h1>\n      <form onSubmit={submitBooking} onChange={() => setRequested(false)} className=\"grid items-start gap-8 md:grid-cols-[auto_1fr]\">\n        <div className=\"grid gap-5\">\n          <Field>\n            <FieldLabel>Service</FieldLabel>\n            <Select value={service} onValueChange={(v) => { setService(v); setRequested(false); }}>\n              <FieldControl><SelectTrigger><SelectValue /></SelectTrigger></FieldControl>\n              <SelectContent>\n                {services.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}, {s.minutes} min, {s.price}</SelectItem>)}\n              </SelectContent>\n            </Select>\n          </Field>\n          <div className=\"min-h-[21rem]\">\n            {today ? (\n              <Calendar\n                aria-label=\"Day\"\n                locale=\"en-US\"\n                selected={day}\n                onSelect={(picked) => { if (picked) { setDay(picked); setTime(null); setRequested(false); } }}\n                disabled={(d) => d <= today || d.getDay() === 0}\n              />\n            ) : (\n              <p>Loading the calendar…</p>\n            )}\n          </div>\n        </div>\n        <div className=\"grid gap-5\">\n          <div>\n            <h2 className=\"mb-3 text-xl [font-family:var(--gz-font-family-display)]\">\n              {day ? day.toLocaleDateString(\"en-US\", { weekday: \"long\", day: \"numeric\", month: \"long\" }) : \"Times\"}\n            </h2>\n            <TimeSlots\n              slots={day ? slotsFor(day) : []}\n              value={time}\n              onValueChange={(v) => { setTime(v); setRequested(false); }}\n              timeZone=\"UTC\"\n              hour12={false}\n            />\n          </div>\n          <Field required>\n            <FieldLabel>Your name</FieldLabel>\n            <FieldControl><Input name=\"name\" autoComplete=\"name\" required /></FieldControl>\n          </Field>\n          <Field required>\n            <FieldLabel>Email</FieldLabel>\n            <FieldControl><Input name=\"email\" type=\"email\" autoComplete=\"email\" required /></FieldControl>\n          </Field>\n          <Button type=\"submit\" disabled={!time} className=\"justify-self-start\">Request booking</Button>\n          {!time && <p className=\"text-sm text-[var(--gz-text-muted)]\">Choose a time first.</p>}\n          <p role=\"status\">{requested && time && \"Sample booking: nothing was sent.\"}</p>\n        </div>\n      </form>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/book/page.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/app/layout.tsx",
+      "content": "import \"./globals.css\";\nimport type { Metadata } from \"next\";\nimport { Chrome } from \"../components/chrome\";\nimport { Paper } from \"../components/paper\";\n\nexport const metadata: Metadata = { title: \"Willow Cycle Repair\", description: \"Book a repair time. Sample content.\" };\n\n// No data-palette: Village by day and Lantern at night follow the system.\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" data-material=\"paper\" suppressHydrationWarning>\n      <body>\n        <Paper />\n        <Chrome>{children}</Chrome>\n      </body>\n    </html>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/layout.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/app/page.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport Link from \"next/link\";\nimport { Button } from \"@goozz-ui/ui\";\nimport { Bicycle } from \"../components/bicycle\";\nimport { services } from \"../components/services\";\n\nexport const metadata: Metadata = { title: \"Willow Cycle Repair\" };\n\nexport default function Home() {\n  return (\n    <main id=\"main\" className=\"mx-auto w-full max-w-5xl px-4 pb-20\">\n      <div className=\"grid items-center gap-8 py-10 sm:py-16 md:grid-cols-[7fr_5fr]\">\n        <div>\n        <h1 className=\"max-w-[14ch] text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-6xl\">Your bike, back on the road</h1>\n        <p className=\"mt-5 max-w-[46ch] text-lg\">A one-stand workshop under the willow. Pick a time, drop the bike off, and hear what it needs before we touch it.</p>\n        <Button asChild size=\"lg\" className=\"mt-7\"><Link href=\"/book\">Book a time</Link></Button>\n        </div>\n        <div className=\"justify-self-center md:justify-self-end\"><Bicycle /></div>\n      </div>\n      <div className=\"grid gap-12 border-t border-[var(--gz-outline-soft)] pt-10 md:grid-cols-[7fr_4fr]\">\n        <section aria-labelledby=\"services\">\n          <h2 id=\"services\" className=\"mb-2 text-2xl [font-family:var(--gz-font-family-display)]\">What we do</h2>\n          <ul>\n            {services.map((s) => (\n              <li key={s.id} className=\"flex items-baseline justify-between gap-6 border-b border-[var(--gz-outline-soft)] py-4\">\n                <div>\n                  <h3 className=\"text-lg\">{s.name}</h3>\n                  <p className=\"text-sm text-[var(--gz-text-muted)]\">{s.note}</p>\n                </div>\n                <p className=\"shrink-0 text-end\">{s.price}<span className=\"block text-sm text-[var(--gz-text-muted)]\">{s.minutes} min</span></p>\n              </li>\n            ))}\n          </ul>\n        </section>\n        <section aria-labelledby=\"hours\">\n          <h2 id=\"hours\" className=\"mb-4 text-2xl [font-family:var(--gz-font-family-display)]\">Opening hours</h2>\n          <p>Monday to Friday, 9:00 to 17:00<br />Saturday, 9:00 to 13:00<br />Sunday, closed</p>\n        </section>\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/app/visit/page.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport { Prose } from \"@goozz-ui/ui\";\n\nexport const metadata: Metadata = { title: \"Find us · Willow Cycle Repair\" };\n\nexport default function Visit() {\n  return (\n    <main id=\"main\" className=\"mx-auto w-full max-w-5xl px-4 pb-20 pt-10 sm:pt-16\">\n      <Prose>\n        <h1>Find us</h1>\n        <p>4 Sample Yard, Exampleton. Through the green gate, the workshop is the shed with the willow over it.</p>\n        <h2>What to bring</h2>\n        <ul>\n          <li>The bike, with its lock key if the lock travels with it.</li>\n          <li>The battery and charger for an electric bike.</li>\n          <li>A note about the noise: when it happens helps more than what it sounds like.</li>\n        </ul>\n        <h2>Changing your time</h2>\n        <p>Plans move. Tell us the day before and we will find another slot.</p>\n      </Prose>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/visit/page.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/components/bicycle.tsx",
+      "content": "/** A bicycle on the workshop floor, drawn with the palette's own colours. */\nexport function Bicycle() {\n  return (\n    <svg viewBox=\"0 0 320 220\" className=\"w-full max-w-sm\" role=\"img\" aria-label=\"A bicycle on the workshop floor\">\n      <g fill=\"none\" stroke=\"var(--gz-outline)\" strokeWidth=\"3\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        <circle cx=\"78\" cy=\"146\" r=\"50\" fill=\"var(--gz-surface)\" />\n        <circle cx=\"242\" cy=\"146\" r=\"50\" fill=\"var(--gz-surface)\" />\n        <path d=\"M78 96v100M28 146h100M43 111l70 70M113 111l-70 70M242 96v100M192 146h100M207 111l70 70M277 111l-70 70\" strokeWidth=\"1.5\" opacity=\"0.4\" />\n        <path d=\"M78 146l48-72h84l-60 72zM126 74l24 72M242 146L206 58\" stroke=\"var(--gz-primary)\" strokeWidth=\"8\" />\n        <path d=\"M126 74l-6-18M102 54c12-5 26-5 38 0M206 58l-5-18c14-6 28-4 32 8\" strokeWidth=\"6\" />\n        <circle cx=\"150\" cy=\"146\" r=\"12\" fill=\"var(--gz-surface-sunken)\" />\n        <path d=\"M150 146l12 22m-9 0h18\" strokeWidth=\"5\" />\n        <circle cx=\"78\" cy=\"146\" r=\"5\" fill=\"var(--gz-surface-sunken)\" />\n        <circle cx=\"242\" cy=\"146\" r=\"5\" fill=\"var(--gz-surface-sunken)\" />\n        <path d=\"M12 197c80 3 200-2 296 1\" />\n      </g>\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/bicycle.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/components/chrome.tsx",
+      "content": "\"use client\";\nimport Link from \"next/link\";\nimport { usePathname } from \"next/navigation\";\nimport { Button, SiteFooter, SiteHeader } from \"@goozz-ui/ui\";\nimport { Wrench } from \"@goozz-ui/icons\";\n\nexport function Chrome({ children }: { children: React.ReactNode }) {\n  const path = usePathname();\n  return (\n    <div className=\"flex min-h-dvh flex-col [--gz-site-width:62rem]\">\n      <SiteHeader\n        brand={<span className=\"inline-flex items-center gap-2\"><Wrench aria-hidden />Willow Cycle Repair</span>}\n        links={[\n          { label: \"Services\", href: \"/\", current: path === \"/\" },\n          { label: \"Find us\", href: \"/visit\", current: path === \"/visit\" },\n        ]}\n        actions={<Button asChild size=\"sm\"><Link href=\"/book\" aria-current={path === \"/book\" ? \"page\" : undefined}>Book</Link></Button>}\n        linkAs={Link}\n        skipTo=\"main\"\n        sticky\n      />\n      <div className=\"flex-1\">{children}</div>\n      <SiteFooter\n        brand=\"Willow Cycle Repair\"\n        columns={[{ title: \"Workshop\", links: [{ label: \"Book a time\", href: \"/book\" }, { label: \"Where and what to bring\", href: \"/visit\" }] }]}\n        linkAs={Link}\n      >\n        Sample content. Replace it with yours.\n      </SiteFooter>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/chrome.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/components/paper.tsx",
+      "content": "\"use client\";\nimport { usePaperPencil } from \"@goozz-ui/ui/paper\";\n\n/** Draws the pencil lines of the Paper material. */\nexport function Paper() {\n  usePaperPencil();\n  return null;\n}\n",
+      "type": "registry:component",
+      "target": "components/paper.tsx"
+    },
+    {
+      "path": "starters/cozy-booking/components/services.ts",
+      "content": "export const services = [\n  { id: \"check\", name: \"Safety check\", minutes: 30, price: \"€20\", note: \"Brakes, tyres, bolts and a short ride round the yard.\" },\n  { id: \"tune\", name: \"Full tune-up\", minutes: 60, price: \"€55\", note: \"Gears and brakes set, chain cleaned, wheels trued.\" },\n  { id: \"flat\", name: \"Puncture and tyre\", minutes: 20, price: \"€12\", note: \"Patched or replaced while you wait.\" },\n];\n",
+      "type": "registry:component",
+      "target": "components/services.ts"
+    }
+  ],
+  "css": {
+    "@import \"@goozz-ui/ui/fonts.css\"": {},
+    "@import \"@goozz-ui/ui/goozz.css\"": {},
+    "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+    "@layer base": {
+      "body": {
+        "background": "var(--gz-page)",
+        "color": "var(--gz-text)",
+        "font-family": "var(--gz-font-family)"
+      }
+    }
+  },
+  "type": "registry:base",
+  "config": {
+    "iconLibrary": "lucide"
+  }
+}

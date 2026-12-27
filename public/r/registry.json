@@ -773,6 +773,69 @@
       ]
     },
     {
+      "name": "board",
+      "type": "registry:ui",
+      "title": "Board",
+      "description": "Kanban columns with cards that move by drag or menu.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/dropdown-menu",
+        "goozz-ui/goozz-ui/board-move"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/board.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "board-move",
+      "type": "registry:lib",
+      "title": "Board move",
+      "description": "Moves a card between or within board columns.",
+      "files": [
+        {
+          "path": "src/lib/board.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Dated events in order, with a tone and an icon each.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/timeline-events"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/event-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline-events",
+      "type": "registry:lib",
+      "title": "Timeline events",
+      "description": "Sorts and formats dated events.",
+      "files": [
+        {
+          "path": "src/lib/timeline-events.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tags",
       "type": "registry:lib",
       "title": "Tags",
@@ -1308,6 +1371,76 @@
       ]
     },
     {
+      "name": "cart",
+      "type": "registry:ui",
+      "title": "Cart",
+      "description": "A basket with quantities, removal, totals and a checkout event.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/number-field",
+        "goozz-ui/goozz-ui/separator",
+        "goozz-ui/goozz-ui/cart-totals"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/cart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cart-totals",
+      "type": "registry:lib",
+      "title": "Cart totals",
+      "description": "Basket sums in minor units and money formatting.",
+      "files": [
+        {
+          "path": "src/lib/cart.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "time-slots",
+      "type": "registry:ui",
+      "title": "Time Slots",
+      "description": "Pick a time for a day, with taken slots and groups.",
+      "dependencies": [
+        "radix-ui",
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/controllable",
+        "goozz-ui/goozz-ui/slot-times"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/time-slots.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slot-times",
+      "type": "registry:lib",
+      "title": "Slot times",
+      "description": "Formats and groups times of a day in a named time zone.",
+      "files": [
+        {
+          "path": "src/lib/time-slots.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
@@ -1552,6 +1685,60 @@
       "files": [
         {
           "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site Header",
+      "description": "The top of a site: brand, links, actions and a menu when narrow.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/button",
+        "goozz-ui/goozz-ui/dropdown-menu",
+        "goozz-ui/goozz-ui/sheet"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Site Footer",
+      "description": "The bottom of a site: brand, link columns and a last row.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/site-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Typography for article and Markdown HTML.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/prose.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5499,6 +5686,263 @@
         {
           "path": "src/components/ui/game-flow.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cozy-site",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "Cozy site",
+      "description": "Starter: a small studio website in Next.js (App Router) with a home page, a journal post and a contact form, in the Paper material.",
+      "config": {
+        "iconLibrary": "lucide"
+      },
+      "dependencies": [
+        "@goozz-ui/ui",
+        "@goozz-ui/icons"
+      ],
+      "css": {
+        "@import \"@goozz-ui/ui/fonts.css\"": {},
+        "@import \"@goozz-ui/ui/goozz.css\"": {},
+        "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+        "@layer base": {
+          "body": {
+            "background": "var(--gz-page)",
+            "color": "var(--gz-text)",
+            "font-family": "var(--gz-font-family)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "starters/cozy-site/app/journal/page.tsx",
+          "type": "registry:page",
+          "target": "app/journal/page.tsx"
+        },
+        {
+          "path": "starters/cozy-site/app/layout.tsx",
+          "type": "registry:file",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "starters/cozy-site/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "starters/cozy-site/app/visit/page.tsx",
+          "type": "registry:page",
+          "target": "app/visit/page.tsx"
+        },
+        {
+          "path": "starters/cozy-site/components/bowl.tsx",
+          "type": "registry:component",
+          "target": "components/bowl.tsx"
+        },
+        {
+          "path": "starters/cozy-site/components/chrome.tsx",
+          "type": "registry:component",
+          "target": "components/chrome.tsx"
+        },
+        {
+          "path": "starters/cozy-site/components/paper.tsx",
+          "type": "registry:component",
+          "target": "components/paper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cozy-app",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "Cozy app",
+      "description": "Starter: a small team tool in Next.js (App Router) with a weekly view, a job board, settings and a sign-in form, in compact Plastic.",
+      "config": {
+        "iconLibrary": "lucide"
+      },
+      "dependencies": [
+        "@goozz-ui/ui",
+        "@goozz-ui/icons"
+      ],
+      "css": {
+        "@import \"@goozz-ui/ui/fonts.css\"": {},
+        "@import \"@goozz-ui/ui/goozz.css\"": {},
+        "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+        "@layer base": {
+          "body": {
+            "background": "var(--gz-page)",
+            "color": "var(--gz-text)",
+            "font-family": "var(--gz-font-family)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "starters/cozy-app/app/jobs/page.tsx",
+          "type": "registry:page",
+          "target": "app/jobs/page.tsx"
+        },
+        {
+          "path": "starters/cozy-app/app/layout.tsx",
+          "type": "registry:file",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "starters/cozy-app/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "starters/cozy-app/app/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "starters/cozy-app/app/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/sign-in/page.tsx"
+        },
+        {
+          "path": "starters/cozy-app/components/shell.tsx",
+          "type": "registry:component",
+          "target": "components/shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cozy-shop",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "Cozy shop",
+      "description": "Starter: a small shop in Next.js (App Router) with a product shelf, a basket and a delivery page, in the Paper material.",
+      "config": {
+        "iconLibrary": "lucide"
+      },
+      "dependencies": [
+        "@goozz-ui/ui",
+        "@goozz-ui/icons"
+      ],
+      "css": {
+        "@import \"@goozz-ui/ui/fonts.css\"": {},
+        "@import \"@goozz-ui/ui/goozz.css\"": {},
+        "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+        "@layer base": {
+          "body": {
+            "background": "var(--gz-page)",
+            "color": "var(--gz-text)",
+            "font-family": "var(--gz-font-family)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "starters/cozy-shop/app/basket/page.tsx",
+          "type": "registry:page",
+          "target": "app/basket/page.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/app/delivery/page.tsx",
+          "type": "registry:page",
+          "target": "app/delivery/page.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/app/layout.tsx",
+          "type": "registry:file",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/components/basket.tsx",
+          "type": "registry:component",
+          "target": "components/basket.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/components/chrome.tsx",
+          "type": "registry:component",
+          "target": "components/chrome.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/components/jar.tsx",
+          "type": "registry:component",
+          "target": "components/jar.tsx"
+        },
+        {
+          "path": "starters/cozy-shop/components/paper.tsx",
+          "type": "registry:component",
+          "target": "components/paper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cozy-booking",
+      "type": "registry:base",
+      "extends": "none",
+      "title": "Cozy booking",
+      "description": "Starter: a small booking site in Next.js (App Router) with services, a calendar with time slots and a find-us page, in the Paper material.",
+      "config": {
+        "iconLibrary": "lucide"
+      },
+      "dependencies": [
+        "@goozz-ui/ui",
+        "@goozz-ui/icons"
+      ],
+      "css": {
+        "@import \"@goozz-ui/ui/fonts.css\"": {},
+        "@import \"@goozz-ui/ui/goozz.css\"": {},
+        "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+        "@layer base": {
+          "body": {
+            "background": "var(--gz-page)",
+            "color": "var(--gz-text)",
+            "font-family": "var(--gz-font-family)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "starters/cozy-booking/app/book/page.tsx",
+          "type": "registry:page",
+          "target": "app/book/page.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/app/layout.tsx",
+          "type": "registry:file",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/app/visit/page.tsx",
+          "type": "registry:page",
+          "target": "app/visit/page.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/components/bicycle.tsx",
+          "type": "registry:component",
+          "target": "components/bicycle.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/components/chrome.tsx",
+          "type": "registry:component",
+          "target": "components/chrome.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/components/paper.tsx",
+          "type": "registry:component",
+          "target": "components/paper.tsx"
+        },
+        {
+          "path": "starters/cozy-booking/components/services.ts",
+          "type": "registry:component",
+          "target": "components/services.ts"
         }
       ]
     }

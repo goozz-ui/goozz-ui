@@ -44,6 +44,7 @@ export const SITE_NAV: NavEntry[] = [
     items: [
       { to: "/docs", label: "Introduction", icon: "Sprout", hint: "What Goozz UI is" },
       { to: "/docs/installation", label: "Installation", icon: "Download", hint: "npm, shadcn registry, CSS" },
+      { to: "/docs/starters", label: "Starters", icon: "Sprout", hint: "Four Next.js projects, one command" },
       { to: "/docs/mcp", label: "MCP server", icon: "Terminal", hint: "The docs for AI assistants" },
     ],
   },

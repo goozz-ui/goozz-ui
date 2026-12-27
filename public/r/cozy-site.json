@@ -1,0 +1,71 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "cozy-site",
+  "title": "Cozy site",
+  "description": "Starter: a small studio website in Next.js (App Router) with a home page, a journal post and a contact form, in the Paper material.",
+  "dependencies": [
+    "@goozz-ui/ui",
+    "@goozz-ui/icons"
+  ],
+  "files": [
+    {
+      "path": "starters/cozy-site/app/journal/page.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport { Prose } from \"@goozz-ui/ui\";\n\nexport const metadata: Metadata = { title: \"Journal · Fern Hollow Pottery\" };\n\nexport default function Journal() {\n  return (\n    <main id=\"main\" className=\"mx-auto w-full max-w-5xl px-4 pb-20 pt-10 sm:pt-16\">\n      <Prose>\n        <h1>The first firing of spring</h1>\n        <p>The kiln sat cold all winter. We loaded it on a wet morning, shelf by shelf, with the small cups at the front where we could not forget them.</p>\n        <h2>What went in</h2>\n        <ul>\n          <li>Cups from the beginners' class, some a little lopsided and all the better for it.</li>\n          <li>Three wide bowls for the neighbour's soup nights.</li>\n          <li>One jar with a lid that fits, at last.</li>\n        </ul>\n        <h2>What came out</h2>\n        <p>Most of it survived. The ash glaze ran further than we meant it to, and left a green pool in the bottom of every bowl.</p>\n        <blockquote>\n          <p>I keep the wonky one on my desk. It holds the pencils and nothing else would.</p>\n          <footer>Sample quote</footer>\n        </blockquote>\n        <table>\n          <thead><tr><th scope=\"col\">Glaze</th><th scope=\"col\">Colour</th><th scope=\"col\">Food safe</th></tr></thead>\n          <tbody>\n            <tr><td>Ash</td><td>Moss green</td><td>Yes</td></tr>\n            <tr><td>Oat</td><td>Warm white</td><td>Yes</td></tr>\n            <tr><td>Iron</td><td>Rust brown</td><td>Outside only</td></tr>\n          </tbody>\n        </table>\n      </Prose>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/journal/page.tsx"
+    },
+    {
+      "path": "starters/cozy-site/app/layout.tsx",
+      "content": "import \"./globals.css\";\nimport type { Metadata } from \"next\";\nimport { Chrome } from \"../components/chrome\";\nimport { Paper } from \"../components/paper\";\n\nexport const metadata: Metadata = { title: \"Fern Hollow Pottery\", description: \"A small pottery studio. Sample content.\" };\n\n// No data-palette: Village by day and Lantern at night follow the system.\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" data-material=\"paper\" suppressHydrationWarning>\n      <body>\n        <Paper />\n        <Chrome>{children}</Chrome>\n      </body>\n    </html>\n  );\n}\n",
+      "type": "registry:file",
+      "target": "app/layout.tsx"
+    },
+    {
+      "path": "starters/cozy-site/app/page.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport Link from \"next/link\";\nimport { Button, Timeline, type TimelineEvent } from \"@goozz-ui/ui\";\nimport { Bowl } from \"../components/bowl\";\n\nexport const metadata: Metadata = { title: \"Fern Hollow Pottery\" };\n\nconst classes: TimelineEvent[] = [\n  { id: \"1\", date: \"2027-01-09\", title: \"Throwing for beginners\", description: \"Two hours at the wheel. Leave with two small cups.\", tone: \"danger\", toneLabel: \"Full\" },\n  { id: \"2\", date: \"2027-01-16\", title: \"Trimming and handles\", description: \"Bring the pots you threw, or borrow ours.\", tone: \"success\", toneLabel: \"Open\" },\n  { id: \"3\", date: \"2027-01-23\", title: \"Glaze afternoon\", description: \"Dip, pour and brush with the studio glazes.\", tone: \"success\", toneLabel: \"Open\" },\n  { id: \"4\", date: \"2027-02-06\", title: \"Hand building: a lidded jar\", description: \"Coils and slabs, no wheel needed.\", tone: \"success\", toneLabel: \"Open\" },\n];\n\nconst hours = [\n  [\"Wednesday to Friday\", \"14:00 to 20:00\"],\n  [\"Saturday\", \"10:00 to 17:00\"],\n  [\"Sunday to Tuesday\", \"Closed, kiln days\"],\n];\n\nexport default function Home() {\n  return (\n    <main id=\"main\" className=\"mx-auto w-full max-w-5xl px-4 pb-20\">\n      <section className=\"grid items-center gap-8 py-10 md:grid-cols-[7fr_5fr] md:py-20\">\n        <div>\n          <h1 className=\"max-w-[12ch] text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-6xl\">Slow pots, made by hand</h1>\n          <p className=\"mt-5 max-w-[46ch] text-lg leading-relaxed\">\n            We are a two-wheel studio behind the old bakery. Come to learn, or just to make one bowl you will use every morning.\n          </p>\n          <Button asChild size=\"lg\" className=\"mt-7\"><Link href=\"/visit\">Book a wheel</Link></Button>\n        </div>\n        <div className=\"justify-self-center md:justify-self-end\"><Bowl /></div>\n      </section>\n\n      <div className=\"grid gap-12 border-t border-[var(--gz-outline-soft)] pt-10 md:grid-cols-[7fr_4fr]\">\n        <section id=\"classes\" aria-labelledby=\"coming-up\">\n          <h2 id=\"coming-up\" className=\"mb-6 text-2xl [font-family:var(--gz-font-family-display)]\">Coming up</h2>\n          <Timeline events={classes} dateFormat={{ weekday: \"short\", day: \"numeric\", month: \"short\" }} />\n        </section>\n        <section aria-labelledby=\"hours\">\n          <h2 id=\"hours\" className=\"mb-4 text-2xl [font-family:var(--gz-font-family-display)]\">Studio hours</h2>\n          <dl>\n            {hours.map(([day, time]) => (\n              <div key={day} className=\"border-b border-[var(--gz-outline-soft)] py-3\">\n                <dt>{day}</dt>\n                <dd className=\"text-[var(--gz-text-muted)]\">{time}</dd>\n              </div>\n            ))}\n          </dl>\n        </section>\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/page.tsx"
+    },
+    {
+      "path": "starters/cozy-site/app/visit/page.tsx",
+      "content": "\"use client\";\nimport { useState } from \"react\";\nimport { Button, Field, FieldControl, FieldLabel, Input, Textarea } from \"@goozz-ui/ui\";\n\nexport default function Visit() {\n  const [sent, setSent] = useState(false);\n  const handleSend = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    // Send this to your own endpoint.\n    setSent(true);\n  };\n  return (\n    <main id=\"main\" className=\"mx-auto grid w-full max-w-5xl content-start gap-10 px-4 pb-20 pt-10 sm:pt-16 md:grid-cols-[5fr_6fr]\">\n      <div>\n        <h1 className=\"text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-5xl\">Come by the studio</h1>\n        <address className=\"mt-6 not-italic leading-relaxed\">\n          12 Sample Lane<br />\n          Behind the old bakery<br />\n          Exampleton\n        </address>\n        <p className=\"mt-4 max-w-[34ch] text-[var(--gz-text-muted)]\">Ring the small bell. If the kiln is on, we may take a minute to hear it.</p>\n      </div>\n      <form onSubmit={handleSend} className=\"grid content-start gap-5\">\n        <Field required>\n          <FieldLabel>Your name</FieldLabel>\n          <FieldControl><Input name=\"name\" autoComplete=\"name\" required /></FieldControl>\n        </Field>\n        <Field required>\n          <FieldLabel>Email</FieldLabel>\n          <FieldControl><Input name=\"email\" type=\"email\" autoComplete=\"email\" required /></FieldControl>\n        </Field>\n        <Field required>\n          <FieldLabel>What would you like to make?</FieldLabel>\n          <FieldControl><Textarea name=\"message\" rows={4} required /></FieldControl>\n        </Field>\n        <Button type=\"submit\" className=\"justify-self-start\">Send message</Button>\n        <p role=\"status\">{sent && \"Nothing was sent: connect handleSend in app/visit/page.tsx.\"}</p>\n      </form>\n    </main>\n  );\n}\n",
+      "type": "registry:page",
+      "target": "app/visit/page.tsx"
+    },
+    {
+      "path": "starters/cozy-site/components/bowl.tsx",
+      "content": "/** A bowl on a shelf, drawn with the palette's own colours. */\nexport function Bowl() {\n  return (\n    <svg viewBox=\"0 0 320 280\" className=\"w-full max-w-sm\" role=\"img\" aria-label=\"A glazed bowl on a wooden shelf, with a fern beside it\">\n      <g fill=\"none\" stroke=\"var(--gz-outline)\" strokeWidth=\"3\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n        <path d=\"M58 132c2 56 34 96 92 98 58 1 93-40 94-99\" fill=\"var(--gz-surface)\" />\n        <path d=\"M62 160c16 14 30-6 48 4s16 26 34 22 14-24 34-26 24 14 40 8 16-14 24-16c-10 46-42 76-90 75-48-1-80-27-90-67z\" fill=\"var(--gz-primary)\" opacity=\"0.6\" />\n        <ellipse cx=\"151\" cy=\"131\" rx=\"93\" ry=\"19\" fill=\"var(--gz-surface-sunken)\" />\n        <path d=\"M118 229l-4 12h74l-4-13\" />\n        <path d=\"M22 243c70-4 190 3 278-2\" />\n        <path d=\"M270 240c-2-46 4-86 24-118M274 208c-12-2-20-9-23-20 13 0 21 8 23 20zm1-28c11-4 19-12 20-24-13 2-20 12-20 24zm4-27c-11-3-17-10-18-21 12 1 18 10 18 21z\" stroke=\"var(--gz-success)\" />\n        <path d=\"M130 88c-10-14 10-22 0-38M164 92c-8-12 8-20 0-34\" opacity=\"0.5\" />\n      </g>\n    </svg>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/bowl.tsx"
+    },
+    {
+      "path": "starters/cozy-site/components/chrome.tsx",
+      "content": "\"use client\";\nimport Link from \"next/link\";\nimport { usePathname } from \"next/navigation\";\nimport { Button, SiteFooter, SiteHeader } from \"@goozz-ui/ui\";\nimport { Sprout } from \"@goozz-ui/icons\";\n\nconst links = [\n  { label: \"Classes\", href: \"/#classes\" },\n  { label: \"Journal\", href: \"/journal\" },\n  { label: \"Visit\", href: \"/visit\" },\n];\n\nexport function Chrome({ children }: { children: React.ReactNode }) {\n  const path = usePathname();\n  return (\n    <div className=\"flex min-h-dvh flex-col [--gz-site-width:62rem]\">\n      <SiteHeader\n        brand={<span className=\"inline-flex items-center gap-2\"><Sprout aria-hidden />Fern Hollow Pottery</span>}\n        links={links.map((l) => ({ ...l, current: l.href === path }))}\n        actions={<Button asChild size=\"sm\"><Link href=\"/visit\"><span>Book<span className=\"hidden sm:inline\"> a wheel</span></span></Link></Button>}\n        linkAs={Link}\n        skipTo=\"main\"\n        sticky\n      />\n      <div className=\"flex-1\">{children}</div>\n      <SiteFooter\n        brand=\"Fern Hollow Pottery\"\n        columns={[\n          { title: \"Studio\", links: [{ label: \"Classes\", href: \"/#classes\" }, { label: \"Journal\", href: \"/journal\" }] },\n          { title: \"Visit\", links: [{ label: \"Address and message\", href: \"/visit\" }] },\n        ]}\n        linkAs={Link}\n      >\n        Sample content. Replace it with yours.\n      </SiteFooter>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/chrome.tsx"
+    },
+    {
+      "path": "starters/cozy-site/components/paper.tsx",
+      "content": "\"use client\";\nimport { usePaperPencil } from \"@goozz-ui/ui/paper\";\n\n/** Draws the pencil lines of the Paper material. */\nexport function Paper() {\n  usePaperPencil();\n  return null;\n}\n",
+      "type": "registry:component",
+      "target": "components/paper.tsx"
+    }
+  ],
+  "css": {
+    "@import \"@goozz-ui/ui/fonts.css\"": {},
+    "@import \"@goozz-ui/ui/goozz.css\"": {},
+    "@source \"../node_modules/@goozz-ui/ui/dist\"": {},
+    "@layer base": {
+      "body": {
+        "background": "var(--gz-page)",
+        "color": "var(--gz-text)",
+        "font-family": "var(--gz-font-family)"
+      }
+    }
+  },
+  "type": "registry:base",
+  "config": {
+    "iconLibrary": "lucide"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-footer",
+  "title": "Site Footer",
+  "description": "The bottom of a site: brand, link columns and a last row.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/site-footer.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SiteFooterColumn = { title: string; links: readonly { label: React.ReactNode; href: string }[] };\n\ntype SiteFooterProps = React.ComponentProps<\"footer\"> & {\n  brand?: React.ReactNode;\n  columns?: readonly SiteFooterColumn[];\n  /** What links are rendered with: pass next/link. */\n  linkAs?: React.ElementType;\n};\n\n/** The bottom of a site: the brand, columns of links, and `children` as the last row. */\nfunction SiteFooter({ brand, columns = [], linkAs: Link = \"a\", className, children, ...props }: SiteFooterProps) {\n  return (\n    <footer data-slot=\"site-footer\" className={cn(\"gz-site-footer\", className)} {...props}>\n      {(brand || columns.length > 0) && (\n        <div className=\"gz-site-footer__top\">\n          {brand && <div className=\"gz-site-footer__brand\">{brand}</div>}\n          {columns.length > 0 && (\n            <div className=\"gz-site-footer__columns\">\n              {columns.map((column) => (\n                <nav key={column.title} aria-label={column.title}>\n                  <p className=\"gz-site-footer__title\">{column.title}</p>\n                  <ul>\n                    {column.links.map((link) => (\n                      <li key={link.href}><Link className=\"gz-site-footer__link\" href={link.href}>{link.label}</Link></li>\n                    ))}\n                  </ul>\n                </nav>\n              ))}\n            </div>\n          )}\n        </div>\n      )}\n      {children && <div className=\"gz-site-footer__bottom\">{children}</div>}\n    </footer>\n  );\n}\n\nexport { SiteFooter };\nexport type { SiteFooterProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

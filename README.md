@@ -170,7 +170,7 @@ Use **Inspect** in any Docs or Playground example to adjust the stage size, pale
 
 ## What is inside
 
-<!-- spatial:count:start -->197<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
+<!-- spatial:count:start -->204<!-- spatial:count:end --> React components, each with live previews, code, props and accessibility notes on [the docs](https://www.goozz.io/).
 
 <details>
 <summary><b>Every component, by group</b></summary>
