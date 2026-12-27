@@ -1,6 +1,6 @@
 # Goozz UI changelog
 
-## Unreleased
+## 0.45.0 · 2026-12-27
 
 ### Changed
 
