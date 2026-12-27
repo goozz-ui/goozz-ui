@@ -384,6 +384,7 @@ export * from "./components/spatial-dashboard";
 export * from "./components/spatial-tree";
 export * from "./components/spatial-camera-path";
 export * from "./components/spatial-world";
+export * from "./components/spatial-water";
 export * from "./components/spatial-parallax";
 export * from "./components/spatial-paper-tear";
 // spatial:components:end

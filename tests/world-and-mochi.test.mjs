@@ -24,7 +24,7 @@ test("each flavour clears exactly once per sweet and rejects out-of-order taps",
 test("spatial budgets and tracking respect the stage", () => {
   assert.deepEqual(worldBudget("high", false, true), worldBudget("low"));
   assert.deepEqual(worldBudget("high", true), worldBudget("low"));
-  assert.equal(Object.keys(worldMaterials).length, 7);
+  assert.equal(Object.keys(worldMaterials).length, 8);
   assert.equal(snapWorld(0.74, 0.25), 0.75);
   const a = worldView("follow", 3, 1, [0, 0, 0]),
     b = worldView("follow", 3, 1, [2, 0, 1]);

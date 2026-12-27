@@ -4,6 +4,7 @@ import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface } from "../surface";
+import { paperRim } from "../paper";
 import { resolveSpatialKeyframes, scaledSpatialFeedback } from "../material";
 import { SpatialGlyph } from "../glyph";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
@@ -65,6 +66,7 @@ function SpatialCheckbox({
 
   const side = size ?? px(CHECKBOX.side);
   const glass = colors.isGlass && !disabled;
+  const rim = React.useMemo(() => (colors.material === "paper" && !on ? paperRim(colors.text, side / px(1), tokens.radius.sm) : undefined), [colors, on, side, px, tokens]);
   const visual = spatialChoiceState(state, { disabled, hover: false });
   // gz-jelly carries the block each time it is chosen, gz-stamp the check mark as it appears.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
@@ -90,6 +92,7 @@ function SpatialCheckbox({
       lip={on ? CHECKBOX.lip : 0}
       lipAlpha={CHECKBOX.lipAlpha}
       pose={jelly}
+      paint={rim}
       veil={!on && glass ? "fill" : undefined}
       focus={state.focused}
       opacity={disabled ? DISABLED.control : undefined}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spatial-water",
+  "title": "Spatial Water",
+  "description": "Illustrated water for a miniature scene: pale shallows, deep blue further out, light on the bed and foam on the shore.",
+  "dependencies": [
+    "three",
+    "@react-three/fiber"
+  ],
+  "registryDependencies": [
+    "goozz-ui/goozz-ui/spatial-core"
+  ],
+  "files": [
+    {
+      "path": "src/spatial/components/spatial-water.tsx",
+      "content": "// Illustrated water for a miniature scene: pale and warm where it is shallow, deep blue further out, with a web of light\n// on the bed and foam where it meets the shore. The shores are circles the caller names, so there is no depth pass and\n// the same mesh runs in WebXR.\nimport * as React from \"react\";\nimport { useSpatialTime } from \"../clock\";\nimport { adjustColor, mixHexColors } from \"../material\";\nimport { waterShores, type WaterShore } from \"../water-state\";\nimport { useWorldColors, WorldContext } from \"../world-render\";\nimport { createWaterMaterial } from \"../world-water\";\nimport type { WorldPoint } from \"../world-state\";\n\nexport type SpatialWaterProps = {\n  /** Metres from the middle to where the water has faded into the scene behind it. */\n  radius?: number;\n  position?: WorldPoint;\n  /** What stands in the water, as [x, z, radius] in metres from its middle: the foam and the shallows follow these. At most 16. */\n  shores?: readonly WaterShore[];\n  /** Metres from a shore to the deep. */\n  reach?: number;\n  /** Colour at the shore. Default: the palette's sky with a little green. */\n  shallow?: string;\n  /** Colour of the deep. Default: the palette's info blue with a little sky. */\n  deep?: string;\n  /** Seconds. The nearest SpatialClock, then the live clock, when omitted. */\n  t?: number;\n};\n\nfunction SpatialWater({ radius = 6, position = [0, 0, 0], shores, reach = 1.5, shallow, deep, t }: SpatialWaterProps) {\n  const c = useWorldColors();\n  const { comfort } = React.useContext(WorldContext);\n  const time = useSpatialTime(t, { active: !comfort });\n  const made = React.useMemo(createWaterMaterial, []);\n  React.useEffect(() => () => made.material.dispose(), [made]);\n\n  const u = made.uniforms;\n  const stands = waterShores(shores);\n  u.wTime.value = time;\n  u.wRadius.value = radius;\n  u.wReach.value = Math.max(0.01, reach);\n  u.wCount.value = stands.length;\n  stands.forEach((s, i) => u.wShores.value[i].set(...s));\n  // A dark palette's sky is night: its water takes what light it has from the info blue.\n  const sky = c.scheme === \"dark\" ? mixHexColors(c.info, c.pageSky, 0.6) : c.pageSky;\n  u.wShallow.value.set(shallow ?? mixHexColors(sky, c.successBright, 0.78));\n  u.wDeep.value.set(deep ?? adjustColor(mixHexColors(c.info, c.pageSky, 0.6), 1, 1.5));\n  u.wFoam.value.set(c.surfaceTop);\n  return (\n    <mesh position={position} rotation-x={-Math.PI / 2} material={made.material}>\n      <circleGeometry args={[radius, 64]} />\n    </mesh>\n  );\n}\n\nexport { SpatialWater };\n",
+      "type": "registry:file",
+      "target": "spatial/components/spatial-water.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

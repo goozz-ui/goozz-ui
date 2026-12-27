@@ -53,6 +53,7 @@ import {
   SpatialOverlayContext,
   SpatialUnlitMaterial,
 } from "./materials";
+import { foldTile, tearReach, tornOutline } from "./paper";
 import { useGoozzSpatialTheme } from "./theme";
 import { kitAnimation } from "./kit-keyframes";
 import { useSpatialLoop, useSpatialTween } from "./use-motion";
@@ -120,6 +121,9 @@ export const SpatialSurfaceFrameContext = React.createContext<SpatialSurfaceFram
  * the row) draws two steps later than the face it sits on, so stacking never depends on the camera.
  */
 export const SpatialOrderContext = React.createContext(0);
+
+/** Whether a torn sheet of Paper is under this: a board laid on it is then a patch of that sheet, not a second sheet. */
+const PaperSheetContext = React.createContext(false);
 
 /** The face a component is mounted on, if any: design px sizes and where to place them. */
 export function useSpatialFrame(): SpatialSurfaceFrame | null {
@@ -436,6 +440,92 @@ function paintPlasticFace(
   ctx.setLineDash([]);
 }
 
+/** The finishes that are a sheet of their own under Paper, when no other board holds them. */
+const SHEETS: ReadonlySet<SpatialSurfaceFinish> = new Set(["card", "popover", "dialog", "sheet", "toast"]);
+/** A game board paints itself on a plain face: it is a sheet too, from this many design px on its shorter side. */
+const BOARD_SIDE = 120;
+/** Under Paper a coloured piece is flat ink with no line round it; these tones are the paper itself, and keep a hairline. */
+const PAPER_RULED: ReadonlySet<SpatialTone> = new Set(["surface", "sunken"]);
+/** The ruled line under a field, and the line round one with the focus, in design px (paper.css, .gz-input). */
+const PAPER_RULE = 1.5;
+
+/** The brown a torn rim is stained with (scripts/build-paper.mjs). */
+const PAPER_BURN = "#8a4f1c";
+const FOLD_SIZE = 160;
+let folds: HTMLCanvasElement | null = null;
+function foldCanvas(): HTMLCanvasElement | null {
+  if (folds) return folds;
+  const made = createCanvas(FOLD_SIZE, FOLD_SIZE);
+  if (!made) return null;
+  const image = made.ctx.createImageData(FOLD_SIZE, FOLD_SIZE);
+  foldTile(FOLD_SIZE).forEach((grey, i) => image.data.set([grey, grey, grey, 255], i * 4));
+  made.ctx.putImageData(image, 0, 0);
+  return (folds = made.canvas);
+}
+
+/** The outline of a torn sheet as a path on its face, in the place tornShape gives it in 3D. */
+function traceTear(ctx: CanvasRenderingContext2D, tear: [number, number][], k: number) {
+  ctx.beginPath();
+  tear.forEach(([x, y], i) => (i ? ctx.lineTo(x * k, y * k) : ctx.moveTo(x * k, y * k)));
+  ctx.closePath();
+}
+
+/**
+ * Paper: one flat colour. A field is a wash over one ruled line, a coloured piece is ink alone; paintTear finishes a sheet.
+ */
+function paintPaperFace(face: Face, look: SpatialSurfaceLook, finish: SpatialSurfaceFinish, relief: SpatialSurfaceRelief, colors: GoozzSpatialColors, anatomy: Anatomy, tear: [number, number][] | null) {
+  const { ctx, k, width, height } = face;
+  if (finish === "none") return;
+  const ink = (color: string) => adjustColor(color, 1, look.feedback.saturate);
+  const field = finish === "field";
+  const path = () => (tear ? traceTear(ctx, tear, k) : traceFacePath(face));
+  path();
+  ctx.fillStyle = ink(field && anatomy.focus ? colors.surfaceTop : look.face);
+  ctx.fill();
+  if (tear) return;
+  if (field && !anatomy.focus && !anatomy.invalid) {
+    ctx.save();
+    traceFacePath(face);
+    ctx.clip();
+    ctx.fillStyle = anatomy.hover ? colors.text : colors.outline;
+    ctx.fillRect(0, height - PAPER_RULE * k, width, PAPER_RULE * k);
+    ctx.restore();
+    return;
+  }
+  const border = (field || anatomy.invalid ? PAPER_RULE : relief === "sunken" ? 0 : anatomy.border) * k;
+  if (border <= 0) return;
+  traceFacePath(face, border / 2);
+  ctx.lineWidth = border;
+  ctx.strokeStyle = anatomy.invalid ? colors.danger : field ? colors.text : ink(look.border ?? colors.outline);
+  ctx.stroke();
+}
+
+/** What makes a flat sheet paper, over everything painted on it: soft folds, and the warm rim of paper.css's picture, wide and faint to narrow. */
+function paintTear(face: Face, colors: GoozzSpatialColors, tear: [number, number][]) {
+  const { ctx, k, width, height } = face;
+  ctx.save();
+  traceTear(ctx, tear, k);
+  ctx.clip();
+  // Soft light is far stronger on a dark sheet, so there the sheet stays flat.
+  const tile = colors.scheme === "dark" ? null : ctx.createPattern(foldCanvas()!, "repeat");
+  if (tile) {
+    tile.setTransform(new DOMMatrix().scale((420 / FOLD_SIZE) * k));
+    ctx.globalCompositeOperation = "soft-light";
+    ctx.globalAlpha = 0.7;
+    ctx.fillStyle = tile;
+    ctx.fillRect(-width, -height, 3 * width, 3 * height);
+    ctx.globalCompositeOperation = "source-over";
+  }
+  ctx.strokeStyle = PAPER_BURN;
+  for (const [line, alpha] of [[30, 0.05], [22, 0.05], [15, 0.06], [9, 0.07], [4, 0.12]]) {
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = line * k;
+    traceTear(ctx, tear, k);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /** The shade glass.css puts inside a piece sunk into glass (inset 0 2px 6px rgb(0 0 0 / …)), from its padding edge. */
 function paintGlassInset(ctx: CanvasRenderingContext2D, face: Face, border: number, alpha: number) {
   const padding = paddingBox(face, border);
@@ -723,14 +813,19 @@ function SpatialSurface({
     () => (finish === "jewel" ? resolveSpatialJewel(colors, tone === "success" ? "success" : look.material === "glass" ? "highlight" : "surface") : null),
     [finish, colors, tone, look.material],
   );
-  const borderPx = border ?? tokens.border[FINISH_BORDER[finish]];
+  const paper = colors.material === "paper";
+  // A sheet laid on a sheet is a patch on it, and only the outer one is torn.
+  const onSheet = React.useContext(PaperSheetContext);
+  const torn = paper && !onSheet && shape === "rect" && relief === "raised" && (SHEETS.has(finish) || (finish === "plain" && tone === "surface" && Math.min(...size) >= px(BOARD_SIDE)));
+  const inked = paper && (torn || !PAPER_RULED.has(tone));
+  const borderPx = inked ? 0 : border ?? tokens.border[FINISH_BORDER[finish]];
 
   // Anatomy, all in design px from the tokens, turned into metres from here on.
-  const radiusPx = radius ?? (finish === "card" ? tokens.radius.lg + (glass ? tokens.glass.boardRadiusExtra : 0) : tokens.radius[FINISH_RADIUS[finish][glass ? "glass" : "plastic"]]);
+  const radiusPx = radius ?? (finish === "card" ? tokens.radius.lg + (glass ? tokens.glass.boardRadiusExtra : 0) : tokens.radius[FINISH_RADIUS[finish][glass || paper ? "glass" : "plastic"]]);
   const raised = relief === "raised";
   const depthPx = raised ? (depth ?? look.feedback.lift ?? 0) : 0;
   const thickM = px(tokens.border.thick);
-  const bandM = px(band ?? tokens.border.thick);
+  const bandM = inked ? 0 : px(band ?? tokens.border.thick);
   const footM = px(glass ? tokens.border.thick : tokens.depth.press);
   const bevelM = px(glass ? tokens.border.thick : tokens.border.thin);
   const capM = glass ? 0 : 2 * bevelM;
@@ -742,12 +837,18 @@ function SpatialSurface({
   const bevelSize = bevelM * SPATIAL_MATERIAL.bevelSize;
   const glassBevelSize = glassBevelM * SPATIAL_MATERIAL.bevelSize;
 
+  // The tear in design px of the box, and how far past the box its picture has to reach, in metres.
+  const tear = React.useMemo(() => (torn ? tornOutline(width / px(1), height / px(1), radiusPx) : null), [torn, width, height, px, radiusPx]);
+  const outM = torn ? px(Math.ceil(tearReach(width / px(1), height / px(1))) + 1) : 0;
+
   const geometry = React.useMemo(() => {
-    const faceShape = createFaceShape(shape, width, height, px(radiusPx));
-    const footShape = createFaceShape(shape, width + 2 * bandM, height + 2 * bandM, px(radiusPx) + bandM);
+    const faceShape = tear
+      ? new THREE.Shape(tear.map(([x, y]) => new THREE.Vector2(x * px(1) - width / 2, height / 2 - y * px(1))))
+      : createFaceShape(shape, width, height, px(radiusPx));
+    const footShape = tear ? faceShape : createFaceShape(shape, width + 2 * bandM, height + 2 * bandM, px(radiusPx) + bandM);
     // A field wears no ring when it has the focus: its rim changes instead (.gz-input:focus has outline: none).
     const ring = focus && finish !== "field" ? FOCUS_RING : selected || invalid ? SELECTED_RING : null;
-    const ringShape = ring && createRingShape(shape, width, height, px(radiusPx), ring.from * thickM, ring.to * thickM);
+    const ringShape = ring && createRingShape(shape, width + 2 * outM, height + 2 * outM, px(radiusPx) + outM, ring.from * thickM, ring.to * thickM);
     const curveSegments = FACE_CURVE_SEGMENTS[shape];
     const cap = new THREE.ExtrudeGeometry(faceShape, { depth: 0, bevelEnabled: true, bevelThickness: bevelM, bevelSize, bevelSegments: 4, curveSegments });
     cap.translate(0, 0, bevelM);
@@ -766,18 +867,22 @@ function SpatialSurface({
       body,
       foot: new THREE.ExtrudeGeometry(footShape, { depth: footM, bevelEnabled: false, curveSegments }),
       ring: ringShape && new THREE.ExtrudeGeometry(ringShape, { depth: 4 * SPATIAL_PLANE_GAP, bevelEnabled: false, curveSegments }),
-      plane: new THREE.PlaneGeometry(width, height),
+      plane: new THREE.PlaneGeometry(width + 2 * outM, height + 2 * outM),
     };
-  }, [shape, width, height, px, radiusPx, bandM, bevelM, bevelSize, glassBevelM, glassBevelSize, bodyM, footM, thickM, focus, selected, invalid, finish]);
+  }, [shape, tear, outM, width, height, px, radiusPx, bandM, bevelM, bevelSize, glassBevelM, glassBevelSize, bodyM, footM, thickM, focus, selected, invalid, finish]);
   React.useEffect(() => () => disposeGpu(...Object.values(geometry)), [geometry]);
 
   const faceWall = wall ?? look.wall ?? colors.surfaceWall;
   const edgePx = raised && faceWall === colors.outline ? SPATIAL_MATERIAL.bevelSize * (glass ? tokens.border.thick : tokens.border.thin) : 0;
 
   const texture = React.useMemo(() => {
-    const [canvasWidth, canvasHeight] = canvasSizeFor(width, height, theme.scale);
-    const made = createCanvas(canvasWidth, canvasHeight);
+    const [sheetWidth, sheetHeight] = canvasSizeFor(width + 2 * outM, height + 2 * outM, theme.scale);
+    const made = createCanvas(sheetWidth, sheetHeight);
     if (!made) return null;
+    // The box the face is laid out on, inside whatever room the tear takes round it.
+    const canvasWidth = (sheetWidth * width) / (width + 2 * outM);
+    const canvasHeight = (sheetHeight * height) / (height + 2 * outM);
+    made.ctx.translate((sheetWidth - canvasWidth) / 2, (sheetHeight - canvasHeight) / 2);
     const face: Face = {
       ctx: made.ctx,
       k: (canvasWidth * SPATIAL_METERS_PER_PX * theme.scale) / width,
@@ -788,10 +893,12 @@ function SpatialSurface({
     };
     const anatomy = { border: borderPx, edge: edgePx, shade: shade ?? null, jewel, invalid, lip: glass ? 0 : lip, lipAlpha, focus, hover: state === "hover", disabled: state === "disabled", pressed: state === "pressed", glint: glintAt };
     if (glass) paintGlassFace(face, painted, colors, tokens, glassFill, finish, anatomy, sheen, glassShade);
+    else if (paper) paintPaperFace(face, painted, finish, relief, colors, anatomy, tear);
     else paintPlasticFace(face, painted, finish, relief, colors, tokens, anatomy);
     paint?.(made.ctx, face.k);
+    if (tear) paintTear(face, colors, tear);
     return makeCanvasTexture(made.canvas);
-  }, [width, height, theme.scale, px, shape, glass, painted, finish, relief, colors, tokens, radiusPx, paint, glassFill, sheen, glassShade, borderPx, edgePx, shade, jewel, invalid, lip, lipAlpha, focus, state, glintAt]);
+  }, [width, height, tear, outM, paper, theme.scale, px, shape, glass, painted, finish, relief, colors, tokens, radiusPx, paint, glassFill, sheen, glassShade, borderPx, edgePx, shade, jewel, invalid, lip, lipAlpha, focus, state, glintAt]);
   React.useEffect(() => () => texture?.dispose(), [texture]);
 
   // The lit bodies keep their colour; the feedback brightness multiplies it on the frame loop, as the 2D filter
@@ -954,7 +1061,9 @@ function SpatialSurface({
             <SpatialInkContext.Provider value={veil ? glassFill.fg : look.fg}>
               <SpatialSurfaceFrameContext.Provider value={frame}>
                 <SpatialOrderContext.Provider value={order + 2}>
-                  <group position={[0, 0, SPATIAL_PLANE_GAP]}>{children}</group>
+                  <PaperSheetContext.Provider value={torn || onSheet}>
+                    <group position={[0, 0, SPATIAL_PLANE_GAP]}>{children}</group>
+                  </PaperSheetContext.Provider>
                 </SpatialOrderContext.Provider>
               </SpatialSurfaceFrameContext.Provider>
             </SpatialInkContext.Provider>

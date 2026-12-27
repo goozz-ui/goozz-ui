@@ -1,5 +1,21 @@
 # Goozz UI changelog
 
+## 0.44.0 · 2026-12-27
+
+The 3D kit gets the cozy look: hand-built scenes, illustrated water and Paper in 3D.
+
+### Added
+
+- Spatial Water: illustrated water for a miniature scene, with pale shallows, a deep blue further out, light on the bed and foam round the shores you name.
+- Paper in 3D, VR and AR: the outermost board is a torn sheet of thin card with soft folds and a stained rim. Buttons, fields, washes and patches on it are flat ink, as in 2D.
+- `stone`, a new surface for `SpatialWorld`, `SpatialSurface` and `SpatialModel`.
+
+### Changed
+
+- The scenes of Spatial World are built by hand, not from raw solids: every edge is rounded, the roof is laid in tiles, and no two tiles, stones or trees have quite the same colour. The cottage and the castle stand in water with lotus leaves and a boat.
+- `SpatialSurface` in a world draws plaster, stone, wood, paper and fabric in the space of the piece, so the grain no longer stretches or turns into stripes. It needs no UVs.
+- `SpatialLighting` has a lower, warmer sun and shade the colour of the sky. Under Lantern and Black a world is a night scene that stays readable. `SpatialEnvironment` sets neutral tone mapping on the canvas while it is mounted.
+
 ## 0.43.0 · 2026-12-27
 
 Goozz UI is now a cozy starter kit for websites, apps, shops and bookings, as well as games.
