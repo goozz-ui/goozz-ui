@@ -1,12 +1,12 @@
 # Goozz UI — full reference
 
-Goozz UI is an open-source (MIT) UI kit of 206 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
+Goozz UI is an open-source (MIT) UI kit of 209 tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.
 
 Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
-- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.43.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.54 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 206 components (74 core UI and simulation, 41 Game Kit, 91 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 13 store items on 3 shelves.
+- Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.44.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.55 (MCP server with these docs). Current versions, read from each package.json at build time.
+- Size: 209 components (76 core UI and simulation, 41 Game Kit, 92 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 13 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -129,7 +129,7 @@ Goozz UI is the UI layer only: app state, game logic and art direction stay outs
 
 ## Introduction
 
-Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 206 React components built on Radix UI and Tailwind CSS v4.
+Goozz UI brings tactile controls to web apps, games, simulations and immersive scenes: 209 React components built on Radix UI and Tailwind CSS v4.
 
 [Install it](https://www.goozz.io/docs/installation/) from npm or the zero-config shadcn GitHub Registry.
 
@@ -348,6 +348,27 @@ Docs: https://www.goozz.io/docs/migration/
 ## Changelog
 
 What is new, changed and fixed in each release of `@goozz-ui/ui`.
+
+### 0.44.0
+
+December 27, 2026
+
+The 3D kit gets the cozy look: hand-built scenes, illustrated water and Paper in 3D.
+
+#### Added
+
+- Spatial Water: illustrated water for a miniature scene, with pale shallows, a deep blue further out, light on the bed and foam round the shores you name.
+- Paper in 3D, VR and AR: the outermost board is a torn sheet of thin card with soft folds and a stained rim. Buttons, fields, washes and patches on it are flat ink, as in 2D.
+- `stone`, a new surface for `SpatialWorld`, `SpatialSurface` and `SpatialModel`.
+- Hero: the opening of a page, with a title, a short line, actions and a picture. It folds by its own width.
+- Pricing: plans side by side on one sheet, with a suggested plan marked by a badge. They stack when the sheet is narrow.
+- Starters: the home pages of Cozy Site, Cozy Shop and Cozy Booking now open with Hero, and Cozy Site shows its prices with Pricing.
+
+#### Changed
+
+- The scenes of Spatial World are built by hand, not from raw solids: every edge is rounded, the roof is laid in tiles, and no two tiles, stones or trees have quite the same colour. The cottage and the castle stand in water with lotus leaves and a boat.
+- `SpatialSurface` in a world draws plaster, stone, wood, paper and fabric in the space of the piece, so the grain no longer stretches or turns into stripes. It needs no UVs.
+- `SpatialLighting` has a lower, warmer sun and shade the colour of the sky. Under Lantern and Black a world is a night scene that stays readable. `SpatialEnvironment` sets neutral tone mapping on the canvas while it is mounted.
 
 ### 0.43.0
 
@@ -944,7 +965,7 @@ Docs: https://www.goozz.io/docs/fundamentals/
 
 Compare the same controls across five materials. Local runs stay in this browser; keep this tab visible during measurement. [Measure motion by profile →](https://www.goozz.io/docs/motion/#studio)
 
-### Rendering on v0.43.0
+### Rendering on v0.44.0
 
 Ready
 
@@ -952,17 +973,17 @@ Ready
 
 Lower is faster · synchronous React mount
 
-plastic60 ms
+plastic63.4 ms
 
-glass54.8 ms
+glass55.3 ms
 
-paper58 ms
+paper60.5 ms
 
-pencil53.8 ms
+pencil55.5 ms
 
-business54.3 ms
+business59.7 ms
 
-**60 FPS**: during button transform
+**60.01 FPS**: during button transform
 
 **0 / 60**: frames over 25 ms
 
@@ -970,63 +991,63 @@ business54.3 ms
 
 | Control | Material | Count | Mount ms | Resize ms |
 |---|---|---|---|---|
-| Button | plastic | 100 | 17 | 0.1 |
-| Button | plastic | 500 | 60 | 0.6 |
-| Button | plastic | 1000 | 129.9 | 4.5 |
-| Card | plastic | 100 | 9.7 | 0.2 |
-| Card | plastic | 500 | 37.3 | 0.5 |
-| Card | plastic | 1000 | 71.5 | 1.1 |
-| Input | plastic | 100 | 11.2 | 0.2 |
-| Input | plastic | 500 | 44.5 | 0.6 |
-| Input | plastic | 1000 | 90.5 | 1.2 |
-| Button | glass | 100 | 12.9 | 0.2 |
-| Button | glass | 500 | 54.8 | 0.7 |
-| Button | glass | 1000 | 109.8 | 1.2 |
-| Card | glass | 100 | 9.8 | 0.2 |
-| Card | glass | 500 | 36.4 | 0.5 |
-| Card | glass | 1000 | 71.5 | 1.1 |
-| Input | glass | 100 | 11.6 | 0.1 |
-| Input | glass | 500 | 46.7 | 0.5 |
-| Input | glass | 1000 | 96.4 | 4.6 |
-| Button | paper | 100 | 14 | 0.1 |
-| Button | paper | 500 | 58 | 0.5 |
-| Button | paper | 1000 | 114.5 | 1 |
-| Card | paper | 100 | 13.9 | 0.2 |
-| Card | paper | 500 | 56.2 | 0.6 |
-| Card | paper | 1000 | 111.4 | 1.1 |
-| Input | paper | 100 | 12.7 | 0.2 |
-| Input | paper | 500 | 49.5 | 0.6 |
-| Input | paper | 1000 | 95.5 | 1.1 |
-| Button | pencil | 100 | 14.6 | 0.2 |
-| Button | pencil | 500 | 53.8 | 0.7 |
-| Button | pencil | 1000 | 112.5 | 1.2 |
-| Card | pencil | 100 | 9.6 | 0.1 |
-| Card | pencil | 500 | 36.1 | 0.6 |
-| Card | pencil | 1000 | 70.3 | 1 |
-| Input | pencil | 100 | 11.7 | 0.1 |
-| Input | pencil | 500 | 48.7 | 0.6 |
-| Input | pencil | 1000 | 98.4 | 1.1 |
-| Button | business | 100 | 13.4 | 0.2 |
-| Button | business | 500 | 54.3 | 0.6 |
-| Button | business | 1000 | 108.2 | 1 |
-| Card | business | 100 | 10.2 | 0.1 |
-| Card | business | 500 | 38.8 | 0.5 |
-| Card | business | 1000 | 82.3 | 1.1 |
-| Input | business | 100 | 11.6 | 0.1 |
-| Input | business | 500 | 47.1 | 0.5 |
-| Input | business | 1000 | 93.6 | 1 |
+| Button | plastic | 100 | 17.4 | 0.3 |
+| Button | plastic | 500 | 63.4 | 0.8 |
+| Button | plastic | 1000 | 143.9 | 1.5 |
+| Card | plastic | 100 | 9.9 | 0.2 |
+| Card | plastic | 500 | 38.2 | 0.9 |
+| Card | plastic | 1000 | 76.7 | 1.3 |
+| Input | plastic | 100 | 11.9 | 0.1 |
+| Input | plastic | 500 | 45.2 | 0.6 |
+| Input | plastic | 1000 | 90.6 | 1.1 |
+| Button | glass | 100 | 14.5 | 0.1 |
+| Button | glass | 500 | 55.3 | 0.9 |
+| Button | glass | 1000 | 132.2 | 5.3 |
+| Card | glass | 100 | 9.9 | 0.2 |
+| Card | glass | 500 | 38.8 | 0.6 |
+| Card | glass | 1000 | 76.1 | 1.1 |
+| Input | glass | 100 | 12 | 0.1 |
+| Input | glass | 500 | 47.6 | 0.9 |
+| Input | glass | 1000 | 94.2 | 1.1 |
+| Button | paper | 100 | 14.9 | 0.2 |
+| Button | paper | 500 | 60.5 | 0.6 |
+| Button | paper | 1000 | 130.4 | 1.3 |
+| Card | paper | 100 | 15.8 | 0.2 |
+| Card | paper | 500 | 59.6 | 0.8 |
+| Card | paper | 1000 | 121 | 1.1 |
+| Input | paper | 100 | 13.2 | 0.2 |
+| Input | paper | 500 | 51 | 0.6 |
+| Input | paper | 1000 | 104.6 | 1.1 |
+| Button | pencil | 100 | 14 | 0.1 |
+| Button | pencil | 500 | 55.5 | 0.6 |
+| Button | pencil | 1000 | 121 | 1.4 |
+| Card | pencil | 100 | 10.1 | 0.1 |
+| Card | pencil | 500 | 37.3 | 0.5 |
+| Card | pencil | 1000 | 74.6 | 1.1 |
+| Input | pencil | 100 | 12 | 0.2 |
+| Input | pencil | 500 | 52.1 | 0.7 |
+| Input | pencil | 1000 | 105.1 | 2.1 |
+| Button | business | 100 | 13.8 | 0.2 |
+| Button | business | 500 | 59.7 | 0.6 |
+| Button | business | 1000 | 113.9 | 1.1 |
+| Card | business | 100 | 10.6 | 0.2 |
+| Card | business | 500 | 42 | 0.8 |
+| Card | business | 1000 | 84.4 | 1.4 |
+| Input | business | 100 | 12.4 | 0.1 |
+| Input | business | 500 | 53.9 | 0.7 |
+| Input | business | 1000 | 98.8 | 1.2 |
 
 ### Business grids
 
 On a desktop, [enable large grids](?grids=1) and run the test. Each table holds up to 100,000 records in memory; scroll timing ends when the final row enters the DOM.
 
-1,000 records**28.3 ms**: mount · 6.7 ms scroll · 21 DOM rows
+1,000 records**53.4 ms**: mount · 12.7 ms scroll · 21 DOM rows
 
-10,000 records**33.1 ms**: mount · 22.3 ms scroll · 21 DOM rows
+10,000 records**39.2 ms**: mount · 10.1 ms scroll · 21 DOM rows
 
-100,000 records**187.8 ms**: mount · 19.5 ms scroll · 21 DOM rows
+100,000 records**213.3 ms**: mount · 24.4 ms scroll · 21 DOM rows
 
-### Sizes and checks on v0.43.0
+### Sizes and checks on v0.44.0
 
 Measured on 2026-12-27, [download the JSON](https://www.goozz.io/benchmarks/current.json). Only the newest release is shown here; past releases are in the [changelog](https://www.goozz.io/docs/changelog/).
 
@@ -1034,11 +1055,11 @@ cloud · linux · x64 · Intel(R) Xeon(R) Processor @ 2.10GHz · Chromium 159.0.
 
 Accessibility & keyboard**0 violations**: Keyboard activation: passed
 
-Server render (100 buttons)**6.58 ms**: Median of 7 warm runs
+Server render (100 buttons)**6.38 ms**: Median of 7 warm runs
 
-Heap delta after GC**332.6 kB**: Single run · not leak proof
+Heap delta after GC**326.4 kB**: Single run · not leak proof
 
-WebGL spatial**171.66 ms**: 57 draw calls · 44330 tris
+WebGL spatial**177.77 ms**: 57 draw calls · 44330 tris
 
 #### Bundle sizes
 
@@ -1048,18 +1069,18 @@ WebGL spatial**171.66 ms**: 57 draw calls · 44330 tris
 | `Card` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Input` | 40.5 kB | 10.3 kB | 8.8 kB |
 | `Knob` | 45.5 kB | 12.2 kB | 10.5 kB |
-| `All` | 1059.6 kB | 273.1 kB | 215.2 kB |
-| `Styles` | 490.3 kB | 75.1 kB | 57.9 kB |
+| `All` | 1062.0 kB | 273.5 kB | 215.4 kB |
+| `Styles` | 493.9 kB | 75.7 kB | 58.3 kB |
 
 #### Interaction to next animation callback
 
-Hover**16 ms**
+Hover**14.4 ms**
 
-Click**13.9 ms**
+Click**12.4 ms**
 
-Input**6.3 ms**
+Input**1.7 ms**
 
-Drag**7.9 ms**
+Drag**6 ms**
 
 ### Method
 
@@ -1739,7 +1760,7 @@ import "@goozz-ui/ui/paper.css";
 <html data-material="paper" data-palette="village">
 ```
 
-Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.
+Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is cut card: the outermost board is the torn sheet, and what lies on it is flat.
 
 #### Tune it
 
@@ -1934,7 +1955,7 @@ The same part, in each material:
 | Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | A light wash over one ruled line | Sunken sketched wells | Flat fields with focus rings |
 | Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper, titles in italic | Goozz Paper | Goozz Sans with tabular figures |
 | Press | Sinks into its wall | Swells and brightens, like a drop | Moves down one pixel | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Drawn as Plastic for now | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | A torn sheet cut from thin card, with folds and a stained rim, and flat ink pieces on it | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ### Readable by default
 
@@ -3222,6 +3243,12 @@ A keyframed camera: shots eased between, a portrait pull-back and shake impulses
 A miniature world with a desktop orbit and optional VR or AR entry.
 
 `preset`, `material`, `camera`, `mood`, `weather`, `quality`, `time`
+
+**SpatialWater** 3D / XR
+
+Illustrated water with shallows and foam round the shores you name.
+
+`shores`, `radius`, `reach`, `shallow`, `deep`, `t`
 
 **SpatialParallax** 3D / XR
 
@@ -6917,7 +6944,7 @@ Docs: https://www.goozz.io/docs/fonts/goozz-paper/
 
 ### What is Goozz UI?
 
-Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 206 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil and Business) and a motion system.
+Goozz UI is a free, MIT-licensed React UI kit for 2D web apps, games, simulations, and 3D / VR / AR scenes. Choose flat Business controls for dense workspaces or give a panel depth with satin Plastic and Liquid Glass. It ships 209 components (core UI, Game Kit, simulation controls and Goozz Spatial controls on React Three Fiber + WebXR), procedural Web Audio sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil and Business) and a motion system.
 
 ### Does Goozz UI support 3D, VR, and AR?
 
@@ -10667,6 +10694,201 @@ function SiteFooter({ brand, columns = [], linkAs: Link = "a", className, childr
 
 export { SiteFooter };
 export type { SiteFooterProps };
+```
+
+## Hero
+
+The opening of a page: a title, a line about it, actions and a picture.
+
+Docs: https://www.goozz.io/docs/components/hero/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/hero`
+
+### Usage
+
+```tsx
+import { Hero } from "@/components/ui/hero"
+
+<Hero title="Warm bread from our street" description="Sample text." actions={<Button>See the loaves</Button>} media={<img src="/loaf.jpg" alt="A round loaf" />} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| title | `ReactNode` | – | The heading. |
+| description | `ReactNode` | – | A short line under the title. |
+| actions | `ReactNode` | – | Buttons or links. |
+| media | `ReactNode` | – | A picture. It sits beside the text when there is room, else below it. |
+| align | `"start" \| "center"` | `"start"` | center keeps everything in one centred column. |
+| heading | `"h1" \| "h2"` | `"h1"` | Use h2 when the page already has its h1. |
+
+It makes two columns when it is 48rem wide or more, by its own width and not the window's.
+
+It has no built-in text, no background and no space around it.
+
+### Example
+
+```tsx
+import { Hero } from "@/components/ui/hero";
+import { Button } from "@/components/ui/button";
+import { Sprout } from "@goozz-ui/icons";
+
+export default function HeroDemo() {
+  return (
+    <div className="grid w-full gap-12">
+      <Hero
+        heading="h2"
+        title="Warm bread from our street"
+        description="A sample bakery that opens early and closes when the shelves are empty."
+        actions={<><Button>See the loaves</Button><Button variant="outline">Find us</Button></>}
+        media={<Sprout aria-hidden style={{ width: "12rem", height: "12rem" }} />}
+      />
+      <Hero heading="h2" align="center" title="Come and sit with us" description="Sample text for a centred opening without a picture." actions={<Button>Write to us</Button>} />
+    </div>
+  );
+}
+```
+
+### Source (components/ui/hero.tsx)
+
+```tsx
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+type HeroProps = Omit<React.ComponentProps<"div">, "title" | "children"> & {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+  media?: React.ReactNode;
+  align?: "start" | "center";
+  heading?: "h1" | "h2";
+};
+
+/** The opening of a page: a title, a line about it, actions and a picture. It folds by its own width. */
+function Hero({ title, description, actions, media, align = "start", heading: Heading = "h1", className, ...props }: HeroProps) {
+  return (
+    <div data-slot="hero" data-align={align} className={cn("gz-hero", className)} {...props}>
+      <div className="gz-hero__body">
+        <div className="gz-hero__text">
+          <Heading className="gz-hero__title">{title}</Heading>
+          {description && <p className="gz-hero__description">{description}</p>}
+          {actions && <div className="gz-hero__actions">{actions}</div>}
+        </div>
+        {media && <div className="gz-hero__media">{media}</div>}
+      </div>
+    </div>
+  );
+}
+
+export { Hero };
+export type { HeroProps };
+```
+
+## Pricing
+
+Plans side by side on one sheet, with a suggested one.
+
+Docs: https://www.goozz.io/docs/components/pricing/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/pricing`
+
+### Usage
+
+```tsx
+import { Pricing } from "@/components/ui/pricing"
+
+<Pricing plans={[{ id: "one", name: "One visit", price: "€10", action: <Button>Choose</Button> }]} />
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| plans | `PricingPlan[]` | – | { id, name, price, period?, description?, features?, action?, badge? }. price is ready text: format money with formatMoney. A plan with a badge is the suggested one. |
+| heading | `"h2" \| "h3" \| "h4"` | `"h3"` | The level of each plan name. |
+
+Plans sit side by side when it is 44rem wide or more, and stack below that.
+
+It has no built-in text and no monthly and yearly switch: pass other plans to change them.
+
+### Example
+
+```tsx
+import { Pricing, type PricingPlan } from "@/components/ui/pricing";
+import { Button } from "@/components/ui/button";
+
+const plans: PricingPlan[] = [
+  { id: "loaf", name: "One loaf", price: "€6", description: "Pick it up on any open day.", features: ["Plain or seeded", "No need to order"], action: <Button variant="outline">Order one</Button> },
+  { id: "week", name: "Weekly loaf", price: "€20", period: "per month", badge: "Saves €4", description: "A loaf kept for you each week.", features: ["Four loaves", "Choose your day", "Skip a week at no cost"], action: <Button>Join</Button> },
+  { id: "table", name: "Table bread", price: "€55", period: "per month", description: "For a cafe or a big home.", features: ["Twelve loaves", "Brought to your door"], action: <Button variant="outline">Ask us</Button> },
+];
+
+export default function PricingDemo() {
+  return <Pricing plans={plans} heading="h2" />;
+}
+```
+
+### Source (components/ui/pricing.tsx)
+
+```tsx
+import * as React from "react";
+import { Check } from "@goozz-ui/icons";
+import { cn } from "@/lib/utils";
+import { Badge } from "./badge";
+import { Card } from "./card";
+
+export type PricingPlan = {
+  id: string;
+  name: React.ReactNode;
+  /** Ready text: format money yourself (formatMoney). */
+  price: React.ReactNode;
+  period?: React.ReactNode;
+  description?: React.ReactNode;
+  features?: readonly React.ReactNode[];
+  action?: React.ReactNode;
+  /** Marks the suggested plan. */
+  badge?: React.ReactNode;
+};
+
+type PricingProps = Omit<React.ComponentProps<"div">, "children"> & {
+  plans: readonly PricingPlan[];
+  heading?: "h2" | "h3" | "h4";
+};
+
+/** Plans side by side on one sheet, stacked when the sheet is narrow. */
+function Pricing({ plans, heading: Heading = "h3", className, ...props }: PricingProps) {
+  return (
+    <Card data-slot="pricing" className={cn("gz-pricing", className)} {...props}>
+      <ul role="list" className="gz-pricing__plans">
+        {plans.map((plan) => (
+          <li key={plan.id} className="gz-pricing__plan" data-suggested={plan.badge ? true : undefined}>
+            <div className="gz-pricing__head">
+              <Heading className="gz-card__title gz-pricing__name">{plan.name}</Heading>
+              {plan.badge && <Badge>{plan.badge}</Badge>}
+            </div>
+            <p className="gz-pricing__price">
+              <span className="gz-pricing__amount">{plan.price}</span>
+              {plan.period && <> <span className="gz-pricing__period">{plan.period}</span></>}
+            </p>
+            {plan.description && <p className="gz-pricing__description">{plan.description}</p>}
+            {plan.features && plan.features.length > 0 && (
+              <ul role="list" className="gz-pricing__features">
+                {plan.features.map((feature, i) => (
+                  <li key={i}><Check aria-hidden />{feature}</li>
+                ))}
+              </ul>
+            )}
+            {plan.action && <div className="gz-pricing__action">{plan.action}</div>}
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+export { Pricing };
+export type { PricingProps };
 ```
 
 ## Prose
@@ -36639,6 +36861,7 @@ import type { GoozzSpatialMaterial } from "../material";
 import { useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface } from "../surface";
+import { paperRim } from "../paper";
 import { resolveSpatialKeyframes, scaledSpatialFeedback } from "../material";
 import { SpatialGlyph } from "../glyph";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
@@ -36700,6 +36923,7 @@ function SpatialCheckbox({
 
   const side = size ?? px(CHECKBOX.side);
   const glass = colors.isGlass && !disabled;
+  const rim = React.useMemo(() => (colors.material === "paper" && !on ? paperRim(colors.text, side / px(1), tokens.radius.sm) : undefined), [colors, on, side, px, tokens]);
   const visual = spatialChoiceState(state, { disabled, hover: false });
   // gz-jelly carries the block each time it is chosen, gz-stamp the check mark as it appears.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
@@ -36725,6 +36949,7 @@ function SpatialCheckbox({
       lip={on ? CHECKBOX.lip : 0}
       lipAlpha={CHECKBOX.lipAlpha}
       pose={jelly}
+      paint={rim}
       veil={!on && glass ? "fill" : undefined}
       focus={state.focused}
       opacity={disabled ? DISABLED.control : undefined}
@@ -36935,6 +37160,19 @@ function SpatialSwitch({
   const thumb = px(SWITCH.thumb);
   const glass = colors.isGlass && !disabled;
 
+  // paper.css, .gz-switch: a track that is off is ink at 58%, so it shows on the sheet.
+  const track = React.useMemo(() => {
+    if (colors.material !== "paper" || on || error) return undefined;
+    return (ctx: CanvasRenderingContext2D, k: number) => {
+      ctx.globalAlpha = 0.58;
+      ctx.fillStyle = colors.text;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, (width / px(1)) * k, (height / px(1)) * k, (height / px(2)) * k);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    };
+  }, [colors, on, error, width, height, px]);
+
   // The thumb travels from the padding to the far side (translate 28px, timed by --gz-motion-base on ease-bounce).
   const thumbLeft = px(tokens.border.thick + SWITCH.pad + (on ? SWITCH.travel : 0));
   const thumbTop = height / 2 - px((SWITCH.height - SWITCH.thumb) / 2 - SWITCH.thumbLift + SWITCH.thumb / 2);
@@ -36968,6 +37206,7 @@ function SpatialSwitch({
       focus={state.focused}
       invalid={Boolean(error)}
       pose={shake}
+      paint={track}
       opacity={disabled ? DISABLED.control : undefined}
       handlers={pointerHandlers}
       position={position}
@@ -37134,6 +37373,7 @@ import { resolveSpatialKeyframes, type GoozzSpatialMaterial } from "../material"
 import { useSpatialGroup, useSpatialToggle } from "../input";
 import { useGoozzSpatialTheme } from "../theme";
 import { SpatialSurface, useSpatialFrame } from "../surface";
+import { paperRim } from "../paper";
 import { DISABLED, spatialChoiceState, useSpatialValue } from "../state";
 import { useSpatialPose } from "../use-motion";
 
@@ -37254,6 +37494,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
   const side = size ?? px(RADIO.side);
   const dot = px(RADIO.dot);
   const glass = colors.isGlass && !off;
+  const rim = React.useMemo(() => (colors.material === "paper" ? paperRim(on ? colors.success : colors.text, side / px(1), side / px(2)) : undefined), [colors, on, side, px]);
   const dotAt: [number, number, number] = frame ? frame.place({ x: (RADIO.side - RADIO.dot) / 2, y: (RADIO.side - RADIO.dot) / 2 - RADIO.dotLift, width: RADIO.dot, height: RADIO.dot }) : [0, 0, 0];
   // gz-jelly carries the dot from the moment it is chosen.
   const jelly = useSpatialPose(resolveSpatialKeyframes("jelly", tokens), on, on && acted);
@@ -37269,6 +37510,7 @@ function SpatialRadioGroupItem({ value, label, disabled = false, material, posit
         relief={glass ? "raised" : "sunken"}
         finish={glass ? "button" : "plain"}
         veil={glass ? "fill" : undefined}
+        paint={rim}
         focus={state.focused}
         opacity={off ? DISABLED.control : undefined}
         handlers={pointerHandlers}
@@ -42983,11 +43225,11 @@ function SpatialTimeSeriesChart({
     (ctx: CanvasRenderingContext2D, k: number) => {
       if (glass) return;
       // .gz-chart's own background, over the padding box of the card face.
-      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: ctx.canvas.width - 2 * border * k, h: ctx.canvas.height - 2 * border * k }, k, (tokens.radius.lg - border) * k);
+      paintBackground(ctx, CHART_PAINT.background, read, { x: border * k, y: border * k, w: boardW * k - 2 * border * k, h: boardH * k - 2 * border * k }, k, (tokens.radius.lg - border) * k);
       // .gz-chart[data-error="true"]: the border is the danger.
-      if (hasError) paintChartBoardBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, true);
+      if (hasError) paintChartBoardBorder(ctx, k, boardW * k, boardH * k, read, true);
     },
-    [glass, read, border, tokens.radius.lg, hasError],
+    [glass, read, border, tokens.radius.lg, hasError, boardW, boardH],
   );
 
   const paintState = React.useCallback(
@@ -52437,19 +52679,21 @@ export type SpatialDisplayTextProps = {
 };
 
 function SpatialDisplayText({ children, size = "lg", tone = "surface", align = "left", maxWidth, scale, box, position, rotation, lift, material, id, fontSize }: SpatialDisplayTextProps) {
-  const { read } = useGoozzSpatialTheme(material);
+  const { read, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const px = fontSize ?? displaySize(size, size === "hero" ? (frame?.width ?? null) : null);
   const words = DISPLAY_TONE[tone];
-  const face = cssColorText(words.face, read);
+  // paper.css, .gz-display: flat ink, with no line round the letters and no wall under them.
+  const paper = colors.material === "paper";
+  const face = paper ? colors.text : cssColorText(words.face, read);
   if (!face) throw new Error(`Goozz Spatial: "${words.face}" cannot be read as the face of display text`);
   return (
     <SpatialInkContext.Provider value={face}>
       <SpatialText
         variant={{ size: px, weight: DISPLAY_WEIGHT, lineHeight: DISPLAY_LINE_HEIGHT }}
         tone="auto"
-        stroke={displayStroke(px, words.edge)}
-        shadow={displayShadow(px, words.edge)}
+        stroke={paper ? undefined : displayStroke(px, words.edge)}
+        shadow={paper ? "none" : displayShadow(px, words.edge)}
         align={align}
         maxWidth={maxWidth}
         scale={scale}
@@ -72399,12 +72643,14 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | target | `[x, y, z] \| RefObject<Object3D>` | – | What the camera and the shadows stay round. A ref follows a moving object. SpatialCamera also takes distance, height and damping for the follow view. |
 | reach | `number` | `2.4` | Metres round the target that cast and take shadows. The fog moves out with it. A wider reach spreads the same shadow map thinner. SpatialEnvironment takes fog={[near, far]} to set the fog alone. |
 | teleport | `boolean \| number` | `false` | SpatialStage, in VR: point a controller at the floor and select to stand there. A number is how far from the middle one may go, in metres. True is 6. |
-| material | `paper \| clay \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
+| material | `paper \| clay \| stone \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
 | weather | `leaves \| snow \| rain \| fireflies \| burst \| none` | `none` | Instanced field. Set time in seconds to seek, or use SpatialWeather with seed and at. |
-| mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows. Enable shadows on a custom canvas. |
+| mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows: a low warm sun, and shade the colour of the sky. A dark palette is always a night scene. Enable shadows on a custom canvas. |
 | quality | `low \| balanced \| high` | `balanced` | Caps geometry, particles, shadows and adaptive pixel ratio. Small screens and immersive sessions use low. |
 | mode | `desktop \| vr \| ar \| auto` | `auto` | SpatialStage offers supported entry buttons. In AR aim at a tracked surface and select to place. Select again to reposition. |
 | comfort | `boolean` | – | Freeze automatic motion. Defaults on in immersive sessions. Pass time for deterministic desktop frames. |
+
+The cottage and the castle stand in Spatial Water. SpatialEnvironment sets the canvas to neutral tone mapping, which keeps the palette's soft colours as they are, and puts yours back when it unmounts.
 
 SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Test on your target headset.
 
@@ -72817,6 +73063,152 @@ export type {
   WorldWeather,
   WorldTarget,
 };
+```
+
+## Spatial Water
+
+Lay a round sheet of water under an island, a pier or a few rocks. Name what stands in it as circles, and the shallows, the foam and the light on the bed follow them.
+
+Docs: https://www.goozz.io/docs/components/spatial-water/
+
+Install: `npx shadcn@latest add goozz-ui/goozz-ui/spatial-water`
+
+### Usage
+
+```tsx
+import { SpatialWater, SpatialWorld } from "@goozz-ui/ui/spatial"
+
+<SpatialWorld>
+  {/* an island of 1.2 m in the middle, and a rock */}
+  <SpatialWater shores={[[0, 0, 1.2], [2.1, 0.4, 0.2]]} />
+</SpatialWorld>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| shores | `[x, z, radius][]` | `[]` | Circles that stand in the water, in metres from its middle. The widest 16 are drawn. |
+| radius | `number` | `6` | Metres from the middle to where the water has faded into the background. |
+| reach | `number` | `1.5` | Metres from a shore to the deep. |
+| position | `[x, y, z]` | `[0, 0, 0]` | Where the middle of the surface lies. |
+| shallow, deep | `string` | `from the palette` | Hex colours of the shore and of the deep. |
+| t | `number` | – | Seconds, for a fixed frame. Follows the nearest SpatialClock, then the live clock, when omitted. |
+
+It is one mesh with no depth pass, so it also runs in VR and AR. It does not reflect or refract the scene, and it takes no shadows.
+
+The water holds still under reduced motion and when the world's comfort setting is on.
+
+### Example
+
+```tsx
+import * as React from "react";
+import { SpatialDemoFrame } from "@/docs/spatial/demo-stage";
+import { SpatialSurface, SpatialWater, SpatialWorld, useGoozzSpatialColors } from "@/spatial";
+import { Button } from "@/components/ui/button";
+
+const SPOTS = [[1.9, 0.5], [0.4, 2], [-1.9, 0.6]] as const;
+
+function Island({ at: [x, z], radius }: { at: readonly [number, number]; radius: number }) {
+  const c = useGoozzSpatialColors();
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position-y={0.02} scale={[radius, 0.2, radius]} castShadow receiveShadow>
+        <sphereGeometry args={[1, 40, 20]} />
+        <SpatialSurface color="#dfba70" />
+      </mesh>
+      <mesh position-y={0.1} scale={[radius * 0.78, 0.2, radius * 0.78]} castShadow receiveShadow>
+        <sphereGeometry args={[1, 40, 20]} />
+        <SpatialSurface color={c.successBright} />
+      </mesh>
+    </group>
+  );
+}
+
+export default function SpatialWaterDemo() {
+  const [spot, setSpot] = React.useState(0);
+  const small = SPOTS[spot];
+  return (
+    <SpatialDemoFrame
+      title="Water"
+      phoneLayout
+      camera={{ position: [1.6, 3.2, 4.6], fov: 42, fixedLens: true }}
+      target={[0, 0.1, 0.3]}
+      orbit={{ minDistance: 2, maxDistance: 10 }}
+      status="Two islands and a rock"
+      primary={<Button onClick={() => setSpot((spot + 1) % SPOTS.length)}>Move the small island</Button>}
+    >
+      <SpatialWorld camera={false}>
+        <SpatialWater shores={[[0, 0, 0.98], [...small, 0.44], [0.9, -1.8, 0.2]]} />
+        <Island at={[0, 0]} radius={1} />
+        <Island at={small} radius={0.46} />
+        <mesh position={[0.9, 0.03, -1.8]} scale={[0.22, 0.17, 0.19]} castShadow>
+          <sphereGeometry args={[1, 16, 12]} />
+          <SpatialSurface kind="stone" color="#c9bda6" />
+        </mesh>
+      </SpatialWorld>
+    </SpatialDemoFrame>
+  );
+}
+```
+
+### Source (spatial/components/spatial-water.tsx)
+
+```tsx
+// Illustrated water for a miniature scene: pale and warm where it is shallow, deep blue further out, with a web of light
+// on the bed and foam where it meets the shore. The shores are circles the caller names, so there is no depth pass and
+// the same mesh runs in WebXR.
+import * as React from "react";
+import { useSpatialTime } from "../clock";
+import { adjustColor, mixHexColors } from "../material";
+import { waterShores, type WaterShore } from "../water-state";
+import { useWorldColors, WorldContext } from "../world-render";
+import { createWaterMaterial } from "../world-water";
+import type { WorldPoint } from "../world-state";
+
+export type SpatialWaterProps = {
+  /** Metres from the middle to where the water has faded into the scene behind it. */
+  radius?: number;
+  position?: WorldPoint;
+  /** What stands in the water, as [x, z, radius] in metres from its middle: the foam and the shallows follow these. At most 16. */
+  shores?: readonly WaterShore[];
+  /** Metres from a shore to the deep. */
+  reach?: number;
+  /** Colour at the shore. Default: the palette's sky with a little green. */
+  shallow?: string;
+  /** Colour of the deep. Default: the palette's info blue with a little sky. */
+  deep?: string;
+  /** Seconds. The nearest SpatialClock, then the live clock, when omitted. */
+  t?: number;
+};
+
+function SpatialWater({ radius = 6, position = [0, 0, 0], shores, reach = 1.5, shallow, deep, t }: SpatialWaterProps) {
+  const c = useWorldColors();
+  const { comfort } = React.useContext(WorldContext);
+  const time = useSpatialTime(t, { active: !comfort });
+  const made = React.useMemo(createWaterMaterial, []);
+  React.useEffect(() => () => made.material.dispose(), [made]);
+
+  const u = made.uniforms;
+  const stands = waterShores(shores);
+  u.wTime.value = time;
+  u.wRadius.value = radius;
+  u.wReach.value = Math.max(0.01, reach);
+  u.wCount.value = stands.length;
+  stands.forEach((s, i) => u.wShores.value[i].set(...s));
+  // A dark palette's sky is night: its water takes what light it has from the info blue.
+  const sky = c.scheme === "dark" ? mixHexColors(c.info, c.pageSky, 0.6) : c.pageSky;
+  u.wShallow.value.set(shallow ?? mixHexColors(sky, c.successBright, 0.78));
+  u.wDeep.value.set(deep ?? adjustColor(mixHexColors(c.info, c.pageSky, 0.6), 1, 1.5));
+  u.wFoam.value.set(c.surfaceTop);
+  return (
+    <mesh position={position} rotation-x={-Math.PI / 2} material={made.material}>
+      <circleGeometry args={[radius, 64]} />
+    </mesh>
+  );
+}
+
+export { SpatialWater };
 ```
 
 ## Spatial Parallax

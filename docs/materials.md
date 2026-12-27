@@ -176,7 +176,7 @@ import "@goozz-ui/ui/paper.css";
 <html data-material="paper" data-palette="village">
 ```
 
-Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.
+Until 0.42 the name Paper meant the coloured-pencil look. That look is now called [Pencil](https://www.goozz.io/docs/materials/#pencil): change `data-material="paper"` to `"pencil"` to keep it. In 3D, VR and AR, Paper is cut card: the outermost board is the torn sheet, and what lies on it is flat.
 
 ### Tune it
 
@@ -371,7 +371,7 @@ The same part, in each material:
 | Fields | Sunken wells | Clear wells with a soft inner shadow (inputs, search, facets) | A light wash over one ruled line | Sunken sketched wells | Flat fields with focus rings |
 | Typeface | Goozz Sans (Text, and Display for headings of 24px and up) | Goozz Sans, as Plastic | Goozz Paper, titles in italic | Goozz Paper | Goozz Sans with tabular figures |
 | Press | Sinks into its wall | Swells and brightens, like a drop | Moves down one pixel | Pencil-drawn block presses to its wall, no gloss | Brightness changes in place |
-| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | Drawn as Plastic for now | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
+| 3D / VR / AR Spatial | Extruded plastic meshes & solid bezels | Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission) | A torn sheet cut from thin card, with folds and a stained rim, and flat ink pieces on it | Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears | 2D only |
 
 ## Readable by default
 

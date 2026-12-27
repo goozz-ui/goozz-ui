@@ -136,19 +136,21 @@ export type SpatialDisplayTextProps = {
 };
 
 function SpatialDisplayText({ children, size = "lg", tone = "surface", align = "left", maxWidth, scale, box, position, rotation, lift, material, id, fontSize }: SpatialDisplayTextProps) {
-  const { read } = useGoozzSpatialTheme(material);
+  const { read, colors } = useGoozzSpatialTheme(material);
   const frame = useSpatialFrame();
   const px = fontSize ?? displaySize(size, size === "hero" ? (frame?.width ?? null) : null);
   const words = DISPLAY_TONE[tone];
-  const face = cssColorText(words.face, read);
+  // paper.css, .gz-display: flat ink, with no line round the letters and no wall under them.
+  const paper = colors.material === "paper";
+  const face = paper ? colors.text : cssColorText(words.face, read);
   if (!face) throw new Error(`Goozz Spatial: "${words.face}" cannot be read as the face of display text`);
   return (
     <SpatialInkContext.Provider value={face}>
       <SpatialText
         variant={{ size: px, weight: DISPLAY_WEIGHT, lineHeight: DISPLAY_LINE_HEIGHT }}
         tone="auto"
-        stroke={displayStroke(px, words.edge)}
-        shadow={displayShadow(px, words.edge)}
+        stroke={paper ? undefined : displayStroke(px, words.edge)}
+        shadow={paper ? "none" : displayShadow(px, words.edge)}
         align={align}
         maxWidth={maxWidth}
         scale={scale}

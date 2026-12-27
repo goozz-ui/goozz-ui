@@ -616,6 +616,12 @@ A miniature world with a desktop orbit and optional VR or AR entry.
 
 `preset`, `material`, `camera`, `mood`, `weather`, `quality`, `time`
 
+**SpatialWater** 3D / XR
+
+Illustrated water with shallows and foam round the shores you name.
+
+`shores`, `radius`, `reach`, `shallow`, `deep`, `t`
+
 **SpatialParallax** 3D / XR
 
 Layers standing at real distances, moved by the same camera path, cuts, drift and kicks as the 2D ParallaxScene.

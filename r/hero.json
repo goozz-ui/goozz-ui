@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "title": "Hero",
+  "description": "The opening of a page: title, description, actions and a picture.",
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/hero.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ntype HeroProps = Omit<React.ComponentProps<\"div\">, \"title\" | \"children\"> & {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  actions?: React.ReactNode;\n  media?: React.ReactNode;\n  align?: \"start\" | \"center\";\n  heading?: \"h1\" | \"h2\";\n};\n\n/** The opening of a page: a title, a line about it, actions and a picture. It folds by its own width. */\nfunction Hero({ title, description, actions, media, align = \"start\", heading: Heading = \"h1\", className, ...props }: HeroProps) {\n  return (\n    <div data-slot=\"hero\" data-align={align} className={cn(\"gz-hero\", className)} {...props}>\n      <div className=\"gz-hero__body\">\n        <div className=\"gz-hero__text\">\n          <Heading className=\"gz-hero__title\">{title}</Heading>\n          {description && <p className=\"gz-hero__description\">{description}</p>}\n          {actions && <div className=\"gz-hero__actions\">{actions}</div>}\n        </div>\n        {media && <div className=\"gz-hero__media\">{media}</div>}\n      </div>\n    </div>\n  );\n}\n\nexport { Hero };\nexport type { HeroProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

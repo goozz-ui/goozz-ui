@@ -25,12 +25,14 @@ import { SpatialStage, SpatialDiorama } from "@goozz-ui/ui/spatial"
 | target | `[x, y, z] \| RefObject<Object3D>` | – | What the camera and the shadows stay round. A ref follows a moving object. SpatialCamera also takes distance, height and damping for the follow view. |
 | reach | `number` | `2.4` | Metres round the target that cast and take shadows. The fog moves out with it. A wider reach spreads the same shadow map thinner. SpatialEnvironment takes fog={[near, far]} to set the fog alone. |
 | teleport | `boolean \| number` | `false` | SpatialStage, in VR: point a controller at the floor and select to stand there. A number is how far from the middle one may go, in metres. True is 6. |
-| material | `paper \| clay \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
+| material | `paper \| clay \| stone \| plastic \| metal \| fabric \| glass \| wood` | `clay` | Default SpatialSurface finish. Explicit part finishes override it. |
 | weather | `leaves \| snow \| rain \| fireflies \| burst \| none` | `none` | Instanced field. Set time in seconds to seek, or use SpatialWeather with seed and at. |
-| mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows. Enable shadows on a custom canvas. |
+| mood | `morning \| golden-hour \| moonlight` | `morning` | Palette lighting, fog and shadows: a low warm sun, and shade the colour of the sky. A dark palette is always a night scene. Enable shadows on a custom canvas. |
 | quality | `low \| balanced \| high` | `balanced` | Caps geometry, particles, shadows and adaptive pixel ratio. Small screens and immersive sessions use low. |
 | mode | `desktop \| vr \| ar \| auto` | `auto` | SpatialStage offers supported entry buttons. In AR aim at a tracked surface and select to place. Select again to reposition. |
 | comfort | `boolean` | – | Freeze automatic motion. Defaults on in immersive sessions. Pass time for deterministic desktop frames. |
+
+The cottage and the castle stand in Spatial Water. SpatialEnvironment sets the canvas to neutral tone mapping, which keeps the palette's soft colours as they are, and puts yours back when it unmounts.
 
 SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Test on your target headset.
 
