@@ -4,6 +4,7 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { useSpatialTime } from "./clock";
+import { adjustColor, mixHexColors, type GoozzSpatialColors } from "./material";
 import { useGoozzSpatialColors } from "./theme";
 import { SpatialOrbitControls } from "./xr";
 import {
@@ -60,6 +61,27 @@ export function SpatialPerformance() {
     m.sum = 0;
   });
   return null;
+}
+/**
+ * The palette as a scene is painted and lit with it. A dark palette's surfaces are dark sheets for light ink: walls and
+ * lamps in those colours would leave the scene black, so there they are taken from its light ink instead.
+ */
+export function useWorldColors(): GoozzSpatialColors {
+  const c = useGoozzSpatialColors();
+  return React.useMemo(() => {
+    if (c.scheme !== "dark") return c;
+    const lit = (color: string, share: number) => mixHexColors(c.text, color, share);
+    return {
+      ...c,
+      surfaceTop: lit(c.surfaceTop, 0.9),
+      surface: lit(c.surface, 0.74),
+      surfaceBottom: lit(c.surfaceBottom, 0.66),
+      surfaceSunken: lit(c.surfaceSunken, 0.56),
+      surfaceWall: lit(c.surfaceWall, 0.4),
+      tintInfo: lit(c.info, 0.6),
+      iconAccent: lit(c.iconAccent, 0.6),
+    };
+  }, [c]);
 }
 const aim: WorldPoint = [0, 0.52, 0];
 /** A fixed point, or a ref to an object that moves: the camera and the light go with it. */
@@ -157,13 +179,13 @@ export function SpatialLighting({
   /** What the shadows stay round: the middle of the scene when omitted. */
   target?: WorldTarget;
 }) {
-  const c = useGoozzSpatialColors();
+  const c = useWorldColors();
   const { shadow } = useBudget();
-  const night = preset === "moonlight",
+  const night = preset === "moonlight" || c.scheme === "dark",
     warm = preset === "golden-hour";
   const sun = React.useRef<THREE.DirectionalLight>(null);
   const far = reach / REACH;
-  const [x, y, z] = [(warm ? -4 : 3) * far, (warm ? 3 : 6) * far, 3 * far];
+  const [x, y, z] = [(warm ? -4 : 3.4) * far, (warm ? 3.1 : 4.8) * far, 3 * far];
   const turn = React.useMemo(
     () => new THREE.Quaternion().setFromRotationMatrix(
       new THREE.Matrix4().lookAt(new THREE.Vector3(x, y, z), new THREE.Vector3(), THREE.Object3D.DEFAULT_UP),
@@ -185,14 +207,14 @@ export function SpatialLighting({
   return (
     <>
       <hemisphereLight
-        args={[night ? c.info : c.surfaceTop, c.surfaceWall, night ? 1 : 1.6]}
+        args={[night ? c.info : c.pageSky, night ? c.info : c.surfaceBottom, night ? 1.5 : 1.7]}
       />
       <directionalLight
         ref={sun}
         key={`${shadow}-${reach}`}
-        color={night ? c.tintInfo : warm ? c.reward : c.surfaceTop}
+        color={night ? c.tintInfo : mixHexColors(c.surfaceTop, c.reward, warm ? 0.5 : 0.82)}
         position={[x, y, z]}
-        intensity={night ? 1.4 : 2.5}
+        intensity={night ? 1.8 : 2.5}
         castShadow
         shadow-mapSize-width={shadow}
         shadow-mapSize-height={shadow}
@@ -223,12 +245,14 @@ export function SpatialEnvironment({
   reach?: number;
   target?: WorldTarget;
 }) {
-  const c = useGoozzSpatialColors();
+  const c = useWorldColors();
   const sky =
-    mood === "moonlight"
-      ? c.outline
+    c.scheme === "dark"
+      ? c.pageSky
+      : mood === "moonlight"
+      ? adjustColor(c.info, 0.5, 1.7)
       : mood === "golden-hour"
-        ? c.surfaceBottom
+        ? mixHexColors(c.surfaceBottom, c.pageSky, 0.45)
         : c.pageSky;
   const { scene, gl } = useThree();
   const ar = gl.xr.getSession()?.environmentBlendMode === "alpha-blend";
@@ -236,13 +260,17 @@ export function SpatialEnvironment({
   React.useLayoutEffect(() => {
     const before = scene.background,
       haze = scene.fog;
+    const tone = gl.toneMapping;
+    // The filmic curve burns the palette's soft colours; this one keeps them as they are.
+    if (tone !== THREE.NoToneMapping) gl.toneMapping = THREE.NeutralToneMapping;
     scene.background = ar ? null : new THREE.Color(sky);
     scene.fog = ar || !fog ? null : new THREE.Fog(sky, near, end);
     return () => {
+      gl.toneMapping = tone;
       scene.background = before;
       scene.fog = haze;
     };
-  }, [scene, sky, ar, !fog, near, end]);
+  }, [scene, gl, sky, ar, !fog, near, end]);
   return <SpatialLighting preset={mood} reach={reach} target={target} />;
 }
 export function SpatialWeather({
@@ -256,7 +284,7 @@ export function SpatialWeather({
   t?: number;
   at?: number;
 }) {
-  const c = useGoozzSpatialColors();
+  const c = useWorldColors();
   const { comfort } = React.useContext(WorldContext);
   const { count } = useBudget();
   const time = useSpatialTime(t, { active: !comfort && type !== "none" });
@@ -302,27 +330,30 @@ export function SpatialWeather({
     </instancedMesh>
   );
 }
-function grain(kind: WorldMaterial) {
-  const bytes = new Uint8Array(64 * 64 * 4);
-  for (let i = 0; i < 4096; i++) {
-    const x = i % 64,
-      y = i >> 6;
-    const value =
-      kind === "wood"
-        ? Math.sin(x * 0.5 + Math.sin(y * 0.2) * 2)
-        : kind === "fabric"
-          ? (x + y) % 2
-            ? 1
-            : -1
-          : Math.sin(i * 478.13);
-    bytes.fill(215 + value * 38, i * 4, i * 4 + 3);
-    bytes[i * 4 + 3] = 255;
-  }
-  const map = new THREE.DataTexture(bytes, 64, 64);
-  map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  map.needsUpdate = true;
-  return map;
-}
+/** Smooth 3D value noise, 0..1. */
+export const worldNoiseGLSL = `
+  float gzHash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float gzNoise(vec3 x) {
+    vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(gzHash(i), gzHash(i + vec3(1, 0, 0)), f.x), mix(gzHash(i + vec3(0, 1, 0)), gzHash(i + vec3(1, 1, 0)), f.x), f.y),
+               mix(mix(gzHash(i + vec3(0, 0, 1)), gzHash(i + vec3(1, 0, 1)), f.x), mix(gzHash(i + vec3(0, 1, 1)), gzHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }`;
+/**
+ * What each hand-made surface does to its colour, as a share of it, at p metres on the piece. It is read in the space of
+ * the piece, so it needs no UVs, never stretches and stays put when the piece moves.
+ */
+const TEXTURE: Partial<Record<WorldMaterial, string>> = {
+  // plaster and fired clay: broad uneven patches and a fine tooth
+  clay: "(gzNoise(p * 5.0) - 0.5) * 0.13 + (gzNoise(p * 38.0) - 0.5) * 0.06",
+  // stone: patches, and a few darker pits
+  stone: "(gzNoise(p * 7.0) - 0.5) * 0.2 + (gzNoise(p * 46.0) - 0.5) * 0.1 - smoothstep(0.74, 0.86, gzNoise(p * 24.0)) * 0.12",
+  // wood: grain along the longer side
+  wood: "(gzNoise(g * vec3(3.0, 34.0, 34.0)) - 0.5) * 0.24 + (gzNoise(g * vec3(1.6, 9.0, 9.0) + 4.0) - 0.5) * 0.16",
+  // paper: short fibres
+  paper: "(gzNoise(p * 4.0) - 0.5) * 0.07 + (gzNoise(p * vec3(26.0, 90.0, 26.0)) - 0.5) * 0.07",
+  // fabric: threads over and under
+  fabric: "sin(p.x * 260.0) * sin((p.y + p.z) * 260.0) * 0.07 + (gzNoise(p * 6.0) - 0.5) * 0.08",
+};
 export function SpatialSurface({
   kind,
   color,
@@ -334,24 +365,39 @@ export function SpatialSurface({
   const ctx = React.useContext(WorldContext);
   const material = kind ?? ctx.material;
   const [roughness, metalness, opacity] = worldMaterials[material];
-  const map = React.useMemo(
+  const texture = TEXTURE[material];
+  const compile = React.useMemo(
     () =>
-      ["wood", "paper", "fabric"].includes(material) ? grain(material) : null,
-    [material],
+      texture &&
+      ((shader: THREE.WebGLProgramParametersWithUniforms) => {
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 vGrain; varying float vTall;")
+          .replace(
+            "#include <begin_vertex>",
+            `#include <begin_vertex>
+            vec3 gzSize = vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz));
+            vGrain = position * gzSize; vTall = step(gzSize.x, gzSize.y * 0.999);
+            #ifdef USE_INSTANCING
+              vGrain += instanceMatrix[3].xyz * 7.0;
+            #endif`,
+          );
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", `#include <common>\nvarying vec3 vGrain; varying float vTall;\n${worldNoiseGLSL}`)
+          .replace("#include <map_fragment>", `{ vec3 p = vGrain, g = mix(p, p.yxz, vTall); diffuseColor.rgb *= 1.0 + ${texture}; }`);
+      }),
+    [texture],
   );
-  React.useEffect(() => () => map?.dispose(), [map]);
   const alpha = c.reducedTransparency ? 1 : opacity;
   return (
     <meshStandardMaterial
+      key={material}
       color={color ?? c.primary}
       roughness={roughness}
       metalness={metalness}
       transparent={alpha < 1}
       opacity={alpha}
       depthWrite={alpha === 1}
-      map={map}
-      bumpMap={map}
-      bumpScale={0.015}
+      {...(compile && { onBeforeCompile: compile, customProgramCacheKey: () => `goozzWorld-${material}` })}
     />
   );
 }

@@ -70,7 +70,7 @@ export const doc: ComponentDoc = {
     },
     {
       name: "material",
-      type: "paper | clay | plastic | metal | fabric | glass | wood",
+      type: "paper | clay | stone | plastic | metal | fabric | glass | wood",
       default: "clay",
       description:
         "Default SpatialSurface finish. Explicit part finishes override it.",
@@ -87,7 +87,7 @@ export const doc: ComponentDoc = {
       type: "morning | golden-hour | moonlight",
       default: "morning",
       description:
-        "Palette lighting, fog and shadows. Enable shadows on a custom canvas.",
+        "Palette lighting, fog and shadows: a low warm sun, and shade the colour of the sky. A dark palette is always a night scene. Enable shadows on a custom canvas.",
     },
     {
       name: "quality",
@@ -112,6 +112,7 @@ export const doc: ComponentDoc = {
     },
   ],
   notes: [
+    "The cottage and the castle stand in Spatial Water. SpatialEnvironment sets the canvas to neutral tone mapping, which keeps the palette's soft colours as they are, and puts yours back when it unmounts.",
     "SpatialStage requires a secure WebXR context and a user gesture to enter XR. The desktop canvas remains available when XR is unavailable. Test on your target headset.",
     "Use SpatialGrab with a controlled position and onMove to drag on a horizontal plane. Supply a keyboard alternative. SpatialBillboard faces the camera.",
     "Wrap SpatialModel in Suspense while loading a GLB. Its optional material replaces PBR response and retains base colour and texture.",

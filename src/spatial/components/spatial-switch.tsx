@@ -73,6 +73,19 @@ function SpatialSwitch({
   const thumb = px(SWITCH.thumb);
   const glass = colors.isGlass && !disabled;
 
+  // paper.css, .gz-switch: a track that is off is ink at 58%, so it shows on the sheet.
+  const track = React.useMemo(() => {
+    if (colors.material !== "paper" || on || error) return undefined;
+    return (ctx: CanvasRenderingContext2D, k: number) => {
+      ctx.globalAlpha = 0.58;
+      ctx.fillStyle = colors.text;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, (width / px(1)) * k, (height / px(1)) * k, (height / px(2)) * k);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    };
+  }, [colors, on, error, width, height, px]);
+
   // The thumb travels from the padding to the far side (translate 28px, timed by --gz-motion-base on ease-bounce).
   const thumbLeft = px(tokens.border.thick + SWITCH.pad + (on ? SWITCH.travel : 0));
   const thumbTop = height / 2 - px((SWITCH.height - SWITCH.thumb) / 2 - SWITCH.thumbLift + SWITCH.thumb / 2);
@@ -106,6 +119,7 @@ function SpatialSwitch({
       focus={state.focused}
       invalid={Boolean(error)}
       pose={shake}
+      paint={track}
       opacity={disabled ? DISABLED.control : undefined}
       handlers={pointerHandlers}
       position={position}

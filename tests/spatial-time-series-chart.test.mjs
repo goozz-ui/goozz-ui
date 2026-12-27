@@ -118,7 +118,7 @@ test("the plot is the 2D chart's own viewBox, and the board is the rule's", () =
   // The component paints the rule's own background (plastic alone) and overpaints a danger border in error.
   assert.ok(spatial.includes("paintBackground(ctx, CHART_PAINT.background, read,"), "the board paints the rule's own background");
   assert.ok(spatial.includes("if (glass) return;"), "under Liquid Glass the board keeps the glass card face");
-  assert.ok(spatial.includes("paintChartBoardBorder(ctx, k, ctx.canvas.width, ctx.canvas.height, read, true)"), "the board's border is overpainted with the danger in error");
+  assert.ok(spatial.includes("paintChartBoardBorder(ctx, k, boardW * k, boardH * k, read, true)"), "the board's border is overpainted with the danger in error");
 });
 
 test("the tones, the strokes and the labels are the ones the rules write", () => {

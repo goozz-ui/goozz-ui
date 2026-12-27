@@ -1152,6 +1152,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/spatial-water",
+      "title": "Spatial Water",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/spatial-parallax",
       "title": "Spatial Parallax",
       "group": "Components"

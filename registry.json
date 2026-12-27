@@ -3649,6 +3649,26 @@
           "path": "src/spatial/tag-input-state.ts",
           "type": "registry:file",
           "target": "spatial/tag-input-state.ts"
+        },
+        {
+          "path": "src/spatial/paper.ts",
+          "type": "registry:file",
+          "target": "spatial/paper.ts"
+        },
+        {
+          "path": "src/spatial/water-state.ts",
+          "type": "registry:file",
+          "target": "spatial/water-state.ts"
+        },
+        {
+          "path": "src/spatial/world-shapes.ts",
+          "type": "registry:file",
+          "target": "spatial/world-shapes.ts"
+        },
+        {
+          "path": "src/spatial/world-water.ts",
+          "type": "registry:file",
+          "target": "spatial/world-water.ts"
         }
       ]
     },
@@ -5547,6 +5567,26 @@
           "path": "src/spatial/components/spatial-world.tsx",
           "type": "registry:file",
           "target": "spatial/components/spatial-world.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spatial-water",
+      "type": "registry:ui",
+      "title": "Spatial Water",
+      "description": "Illustrated water for a miniature scene: pale shallows, deep blue further out, light on the bed and foam on the shore.",
+      "dependencies": [
+        "three",
+        "@react-three/fiber"
+      ],
+      "registryDependencies": [
+        "goozz-ui/goozz-ui/spatial-core"
+      ],
+      "files": [
+        {
+          "path": "src/spatial/components/spatial-water.tsx",
+          "type": "registry:file",
+          "target": "spatial/components/spatial-water.tsx"
         }
       ]
     },

@@ -457,6 +457,7 @@ export function GoozzConsole() {
 const MATERIALS: { id: GoozzSpatialMaterial; label: string }[] = [
   { id: "plastic", label: "Plastic" },
   { id: "glass", label: "Liquid Glass" },
+  { id: "paper", label: "Paper" },
   { id: "pencil", label: "Pencil" },
 ];
 
