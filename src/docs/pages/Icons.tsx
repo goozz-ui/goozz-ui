@@ -48,7 +48,7 @@ const PRESETS = {
   mono: { label: "One colour", style: undefined, colors: { primary: mix(BLUE, 0.35), secondary: mix(BLUE, 0.6), accent: mix(BLUE, 0.15), soft: mix(BLUE, 0.8) } },
 } as const;
 type Preset = keyof typeof PRESETS;
-const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", business: "Business" } as const;
+const MATERIALS = { plastic: "Plastic", glass: "Liquid Glass", paper: "Paper", pencil: "Pencil", business: "Business" } as const;
 type Material = keyof typeof MATERIALS;
 
 /** Text with `code` spans, as the sentence is written once for Markdown and JSDoc alike. */
@@ -286,7 +286,7 @@ export function IconsPage() {
       <h2 className="doc-h2">Materials and accessibility</h2>
       <p className="doc-p">
         An icon has one shape and no variant prop: the material of the section around it styles it. Plastic and Liquid Glass draw
-        the line clean, and Paper's filter wobbles the icon with its component. An icon is <code className="doc-inline">aria-hidden</code>{" "}
+        the line clean, and Pencil's filter wobbles the icon with its component. An icon is <code className="doc-inline">aria-hidden</code>{" "}
         by default; give it a <code className="doc-inline">title</code> (or an <code className="doc-inline">aria-label</code>) and it
         becomes <code className="doc-inline">role="img"</code> with a <code className="doc-inline">{"<title>"}</code>. It is never focusable.
       </p>

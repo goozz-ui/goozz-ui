@@ -8,10 +8,10 @@ import { Link, withBase } from "../../site/router";
 import { ICON_COUNT } from "./icon-count";
 import { MATERIALS } from "./materials-data";
 
-/** Seconds of the film where one card turns from plastic to glass to paper. The rest has blank sheets between its scenes. */
+/** Seconds of the film where one card turns from plastic to glass to pencil. The rest has blank sheets between its scenes. */
 const TOUR = [15.9, 20.4] as const;
 
-/** The Paper video (video/, GoozzPaper): its material tour as a muted loop, the whole film with sound; a still poster under reduced motion. */
+/** The Pencil video (video/, GoozzPaper): its material tour as a muted loop, the whole film with sound; a still poster under reduced motion. */
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -42,7 +42,7 @@ function HeroVideo() {
         preload="metadata"
         onClick={toggle}
         onTimeUpdate={(e) => { const v = e.currentTarget; if (v.muted && !v.paused && (v.currentTime >= TOUR[1] || v.currentTime < TOUR[0])) v.currentTime = TOUR[0]; }}
-        aria-label="One card changes from plastic to Liquid Glass to Paper. With the sound on, the whole 40-second Paper film plays: three ways components appear, materials, palettes, buttons and toasts"
+        aria-label="One card changes from plastic to Liquid Glass to Pencil. With the sound on, the whole 40-second Pencil film plays: three ways components appear, materials, palettes, buttons and toasts"
       />
       <div className="home-video__bar">
         <Button size="sm" variant="secondary" onClick={toggle}>{playing ? "Pause" : "Play"}</Button>
@@ -85,7 +85,7 @@ export function Hero() {
       <div className="home-preview">
         <div className="home-preview__top">
           <div className="home-preview__switch" role="group" aria-label="Preview">
-            <Button size="sm" variant={spatial ? "outline" : "default"} aria-pressed={!spatial} onClick={() => setSpatial(false)}><NavIcon name="Play" size={14} />Paper film</Button>
+            <Button size="sm" variant={spatial ? "outline" : "default"} aria-pressed={!spatial} onClick={() => setSpatial(false)}><NavIcon name="Play" size={14} />Pencil film</Button>
             <Button size="sm" variant={spatial ? "default" : "outline"} aria-pressed={spatial} onClick={() => setSpatial(true)}><NavIcon name="Globe" size={14} />Try 3D</Button>
           </div>
         </div>

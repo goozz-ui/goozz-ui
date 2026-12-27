@@ -3,33 +3,33 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { resolveSpatialMaterial } from "../src/spatial/material.ts";
-import { land, lineColor, resolveStyle } from "../src/paper/spatial-paper-math.ts";
+import { land, lineColor, resolveStyle } from "../src/pencil/spatial-pencil-math.ts";
 
-test("paper resolves to plastic drawing with isPaper set", () => {
-  assert.deepEqual(resolveSpatialMaterial({ domMaterial: "paper" }), {
-    requested: "paper",
+test("paper resolves to plastic drawing with isPencil set", () => {
+  assert.deepEqual(resolveSpatialMaterial({ domMaterial: "pencil" }), {
+    requested: "pencil",
     effective: "plastic",
     isGlass: false,
-    isPaper: true,
+    isPencil: true,
   });
 });
 
 test("an override of glass beats a paper attribute", () => {
-  const r = resolveSpatialMaterial({ override: "glass", domMaterial: "paper" });
+  const r = resolveSpatialMaterial({ override: "glass", domMaterial: "pencil" });
   assert.equal(r.requested, "glass");
-  assert.equal(r.isPaper, false);
+  assert.equal(r.isPencil, false);
 });
 
 test("reduced transparency keeps paper and drops glass", () => {
-  const r = resolveSpatialMaterial({ domMaterial: "paper", reducedTransparency: true });
-  assert.equal(r.isPaper, true);
+  const r = resolveSpatialMaterial({ domMaterial: "pencil", reducedTransparency: true });
+  assert.equal(r.isPencil, true);
   assert.equal(r.isGlass, false);
 });
 
 test("an unknown attribute resolves to plastic", () => {
   const r = resolveSpatialMaterial({ domMaterial: "wood" });
   assert.equal(r.requested, "plastic");
-  assert.equal(r.isPaper, false);
+  assert.equal(r.isPencil, false);
 });
 
 test("land holds still at rest and squashes as the last stroke lands", () => {
@@ -61,34 +61,34 @@ test("resolveStyle: reduced motion, per-object override and the prop", () => {
 test("the registry lists the paper items and their files exist", () => {
   const registry = JSON.parse(readFileSync(new URL("../registry.json", import.meta.url), "utf8"));
   const names = registry.items.map((item) => item.name);
-  for (const name of ["paper", "paper-spatial"]) assert.ok(names.includes(name), `item ${name}`);
-  for (const name of ["paper", "paper-spatial"]) {
+  for (const name of ["pencil", "pencil-spatial"]) assert.ok(names.includes(name), `item ${name}`);
+  for (const name of ["pencil", "pencil-spatial"]) {
     const item = registry.items.find((i) => i.name === name);
     for (const file of item.files) assert.ok(existsSync(new URL(`../${file.path}`, import.meta.url)), file.path);
   }
 });
 
-test("spatial-paper.tsx does not use the 2D painter", () => {
-  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+test("spatial-pencil.tsx does not use the 2D painter", () => {
+  const src = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   assert.ok(!/from\s+["']\.\/painter["']/.test(src), "no ./painter import in the 3D wrapper");
 });
 
-test("SpatialPaper keeps a piece's drawing state off its userData", () => {
+test("SpatialPencil keeps a piece's drawing state off its userData", () => {
   // <mesh userData={{ ... }} /> gets a new userData object on every render (the Pump Station's occluders do): state kept there
   // was dropped mid-drawing, the reveal went NaN and those pieces rendered as blank paper.
-  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(src, /userData\.pp(Start|Style|Root|Lander|Landing|Scale0)\b/);
   assert.match(src, /new WeakMap<THREE\.Object3D, Piece>/);
 });
 
-test("SpatialPaper reads the pencil colours again when the palette changes", () => {
-  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+test("SpatialPencil reads the pencil colours again when the palette changes", () => {
+  const src = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   assert.match(src, /cssColor\("--gz-outline"\), \[colors\]\)/);
   assert.match(src, /cssColor\("--gz-secondary"\)\), \[tint, colors\]\)/);
 });
 
 // the baked text mask (replaces two rings of 12 texture taps per fragment)
-import { bakeTextMask, maskStep, MASK_FAR_MAX } from "../src/paper/spatial-paper-mask.ts";
+import { bakeTextMask, maskStep, MASK_FAR_MAX } from "../src/pencil/spatial-pencil-mask.ts";
 
 function canvasOf(w, h, fill, draw) {
   const d = new Uint8ClampedArray(w * h * 4);
@@ -136,23 +136,23 @@ test("mask: rows follow flipY", () => {
 });
 
 test("spatial-paper: the mask is sampled once and the module is SSR-safe", () => {
-  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   assert.ok(!/for \(int k = 0; k < 12/.test(src), "no ring loops in the shader");
   assert.match(src, /quality\?: PaperQuality/);
   assert.match(src, /onBeforeRender/);
 });
 
 test("a piece that appears after its component is drawn (a check mark on tick) shows at once, not drawn in again", async () => {
-  const { pieceStart } = await import("../src/paper/spatial-paper-math.ts");
+  const { pieceStart } = await import("../src/pencil/spatial-pencil-math.ts");
   assert.equal(pieceStart(undefined, 5, 5.3), 5.3, "the first pieces keep their stagger");
   assert.equal(pieceStart(7, 5, 5.3), 5.3, "pieces found while the component is still drawing join it");
   assert.equal(pieceStart(4, 5, 5.3), -1e9, "a piece added after the drawing ended shows at once");
 });
 
-test("SpatialPaper re-skins new pieces every frame and draws nothing in by default", () => {
-  const src = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+test("SpatialPencil re-skins new pieces every frame and draws nothing in by default", () => {
+  const src = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(src, /% 15\)/, "the re-scan must not skip frames: a new piece would show in plastic first");
   assert.match(src, /motion = "none"/, "motion is off by default, like the 2D painter");
   for (const f of ["../src/docs/spatial/demo-stage.tsx", "../src/docs/spatial/pump-station-scene.tsx"])
-    assert.match(readFileSync(new URL(f, import.meta.url), "utf8"), /<SpatialPaper motion=\{paperMotion\}>/, `${f} follows the Paper motion choice`);
+    assert.match(readFileSync(new URL(f, import.meta.url), "utf8"), /<SpatialPencil motion=\{paperMotion\}>/, `${f} follows the Paper motion choice`);
 });

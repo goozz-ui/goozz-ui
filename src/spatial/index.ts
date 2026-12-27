@@ -391,9 +391,9 @@ export * from "./components/spatial-paper-tear";
 export { SpatialText, useSpatialMeasure } from "./text";
 export type { SpatialTextProps, SpatialTextAnchor } from "./text";
 
-// Paper for Goozz Spatial: re-skins every surface as coloured pencil on paper when data-material="paper" (src/paper).
-export { SpatialPaper, paperifyMaterial } from "../paper/spatial-paper";
-export type { SpatialPaperProps } from "../paper/spatial-paper";
+// Pencil for Goozz Spatial: re-skins every surface as coloured pencil on paper when data-material="pencil" (src/pencil).
+export { SpatialPencil, pencilifyMaterial, /** @deprecated use SpatialPencil */ SpatialPencil as SpatialPaper, /** @deprecated use pencilifyMaterial */ pencilifyMaterial as paperifyMaterial } from "../pencil/spatial-pencil";
+export type { SpatialPencilProps, /** @deprecated use SpatialPencilProps */ SpatialPencilProps as SpatialPaperProps } from "../pencil/spatial-pencil";
 export { SpatialEffects } from "./world-effects";
 export * from "./stage-layout";
 export * from "./stage-layout-react";

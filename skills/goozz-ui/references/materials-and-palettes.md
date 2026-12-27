@@ -11,7 +11,8 @@ Three, one set of components, all working with every palette. A page can mix the
 | Plastic | none (default), or `data-material="plastic"` to go back inside a glass or paper area | soft, tactile, lit from above |
 | Liquid Glass | `data-material="glass"` | clear capsules and frosted boards; give it a colourful backdrop (class `gz-glass-backdrop` on the section) |
 | Business | `data-material="business"` | compact 2D tables, dashboards and forms |
-| Paper | `data-material="paper"` | coloured pencil on paper; CSS skin by itself |
+| Paper | `data-material="paper"` | quiet torn sheets with flat ink; CSS only |
+| Pencil | `data-material="pencil"` | coloured pencil on paper; CSS skin by itself (called Paper until 0.42) |
 
 ```
 <html data-material="glass" data-palette="lotus">
@@ -19,10 +20,10 @@ Three, one set of components, all working with every palette. A page can mix the
 <section data-material="paper">...</section>
 ```
 
-Paper's optional painter (`usePaperPencil` or `initPaperPencil` from `@goozz-ui/ui/paper`, npm package only)
-draws each component; it paints only what sits inside `data-material="paper"`. Motion is off unless you opt in
-(`{ motion: "draw" | "cartoon" }`, or `data-pp-motion` on an area). Paper's CSS is in `goozz.css`; with `styles.css`
-import `@goozz-ui/ui/paper.css`.
+Pencil's optional painter (`usePaperPencil` or `initPaperPencil` from `@goozz-ui/ui/pencil`, npm package only)
+draws each component; it paints only what sits inside `data-material="pencil"`. Motion is off unless you opt in
+(`{ motion: "draw" | "cartoon" }`, or `data-pp-motion` on an area). Paper's and Pencil's CSS is in `goozz.css`; with `styles.css`
+import `@goozz-ui/ui/paper.css` or `pencil.css`.
 
 Glass honours `prefers-reduced-transparency`; motion respects `prefers-reduced-motion`.
 Goozz Spatial reads `data-material` automatically, or takes a `material` prop on `SpatialProvider` or a single piece.

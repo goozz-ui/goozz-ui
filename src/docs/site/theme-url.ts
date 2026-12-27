@@ -1,4 +1,4 @@
-// The look of the site in its URL, so a link carries it: ?palette=lantern&material=paper&motion=pencil&font=sans.
+// The look of the site in its URL, so a link carries it: ?palette=lantern&material=pencil&motion=draw&font=sans.
 // Dependency-free (the tests load it without node_modules). The store that applies it is palette.ts; the <head> boot
 // script in index.html reads the same names before the first paint.
 // Defaults are left out (palette auto, material plastic, motion off, font auto), so a plain link stays plain.
@@ -17,13 +17,13 @@ export function readThemeQuery(search: string, valid: { [K in keyof ThemeState]:
   return out;
 }
 
-/** The query string for this look, keeping every other parameter of `search`. Motion is written only with Paper. */
+/** The query string for this look, keeping every other parameter of `search`. Motion is written only with Pencil. */
 export function themeSearch(search: string, s: ThemeState): string {
   const q = new URLSearchParams(search);
   for (const k of Object.keys(THEME_PARAMS) as (keyof ThemeState)[]) q.delete(THEME_PARAMS[k]);
   if (s.palette !== THEME_DEFAULTS.palette) q.set(THEME_PARAMS.palette, s.palette);
   if (s.material !== THEME_DEFAULTS.material) q.set(THEME_PARAMS.material, s.material);
-  if (s.material === "paper" && s.motion !== THEME_DEFAULTS.motion) q.set(THEME_PARAMS.motion, s.motion);
+  if (s.material === "pencil" && s.motion !== THEME_DEFAULTS.motion) q.set(THEME_PARAMS.motion, s.motion);
   if (s.font !== THEME_DEFAULTS.font) q.set(THEME_PARAMS.font, s.font);
   const out = q.toString();
   return out ? `?${out}` : "";

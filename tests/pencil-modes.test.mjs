@@ -1,8 +1,8 @@
-// Unit tests for the Paper decision logic (src/paper/modes.ts): feature gates, motion modes, pencil, durations.
+// Unit tests for the Paper decision logic (src/pencil/modes.ts): feature gates, motion modes, pencil, durations.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { detectFeatures, durationFor, kitMotionScale, normalizeMotion, resolveMotionMode, resolvePencilShown } from "../src/paper/modes.ts";
+import { detectFeatures, durationFor, kitMotionScale, normalizeMotion, resolveMotionMode, resolvePencilShown } from "../src/pencil/modes.ts";
 
 const allSupported = () => true;
 const full = { supports: allSupported, smil: true, objectUrl: true, registerProperty: true, additiveAnimation: true };

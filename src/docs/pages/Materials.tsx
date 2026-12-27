@@ -32,13 +32,13 @@ function Scene({ id }: { id: string }) {
 }
 
 const changes = [
-  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Pastel sheet in crayon with a pencil outline and a clay wall", "Compact, flat controls"],
-  ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "Crayon-filled blocks with a dark pencil outline", "Solid palette colours"],
-  ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "Pale paper sheet with pencil hatching", "Thin borders and subtle shadows"],
-  ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "Sunken sketched wells", "Flat fields with focus rings"],
-  ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper", "Goozz Sans with tabular figures"],
-  ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Pencil-drawn block presses to its wall, no gloss", "Brightness changes in place"],
-  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears", "2D only"],
+  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Flat ink on the sheet; the main action is coloured", "Pastel sheet in crayon with a pencil outline and a clay wall", "Compact, flat controls"],
+  ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "One flat coloured pill", "Crayon-filled blocks with a dark pencil outline", "Solid palette colours"],
+  ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "A torn sheet with a soft shadow", "Pale paper sheet with pencil hatching", "Thin borders and subtle shadows"],
+  ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "A light wash over one ruled line", "Sunken sketched wells", "Flat fields with focus rings"],
+  ["Typeface", "Goozz Sans (Text, and Display for headings of 24px and up)", "Goozz Sans, as Plastic", "Goozz Paper, titles in italic", "Goozz Paper", "Goozz Sans with tabular figures"],
+  ["Press", "Sinks into its wall", "Swells and brightens, like a drop", "Moves down one pixel", "Pencil-drawn block presses to its wall, no gloss", "Brightness changes in place"],
+  ["3D / VR / AR Spatial", "Extruded plastic meshes & solid bezels", "Glossy MeshPhysicalMaterial capsules, frosted panels with depth occlusion, glass pill labels and watch-crystal gauge lenses (WebXR-safe, no double-pass transmission)", "Drawn as Plastic for now", "Matte pencil-on-paper shader over every Spatial surface, drawn on when it appears", "2D only"],
 ];
 
 
@@ -93,14 +93,34 @@ const PANELS: Panel[] = [
     avoid: ["Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add gz-glass-backdrop or an image"],
   },
   {
-    id: "paper", name: "Paper", badge: "data-material=\"paper\"", attr: "paper", essence: "Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.",
+    id: "paper", name: "Paper", badge: "data-material=\"paper\"", attr: "paper", essence: "One quiet torn sheet. What lies on it is flat ink.",
+    principles: [
+      ["One sheet, one edge", <>Only the outer container is a sheet: a card, a dialog, a menu, a tool dock. Its edge is torn in long round waves, and nothing inside it gets an outline of its own.</>],
+      ["Round, never ragged", <>Every tear and fold is round. The folds are soft hollows, and the rim is a little darker, as if warmed by a lamp (<code className="doc-inline">--gz-sheet</code>, <code className="doc-inline">--gz-sheet-shadow</code>).</>],
+      ["Ink on paper", <>Things on the sheet are told apart by space and a hairline (<code className="doc-inline">--gz-sheet-ink</code>). The chosen one lies on a warmer patch (<code className="doc-inline">--gz-sheet-patch</code>).</>],
+      ["Colour is for content", <>The one main action is coloured, and so are your pictures, swatches and states. Everything else stays paper and ink.</>],
+      ["A written voice", <>Titles, places and times are set in italic Goozz Paper, like notes in a journal.</>],
+    ],
+    anatomy: [
+      ["Face", "Cream sheet with soft folds and fibre"],
+      ["Edge", "A round torn outline with a darker rim, on the outer container only"],
+      ["Depth", "One soft shadow under the sheet; no walls"],
+      ["Light", "Matte, with a low light over the folds"],
+      ["Press", "Moves down one pixel"],
+      ["Motion", "The kit's motion, with small steps"],
+    ],
+    useFor: ["Cozy, slow games: the HUD steps back and the world keeps the colour", "Booking, journals and shops with good pictures", "Reading and settings screens"],
+    avoid: ["A sheet inside a sheet: put a hairline or a patch there instead"],
+  },
+  {
+    id: "pencil", name: "Pencil", badge: "data-material=\"pencil\"", attr: "pencil", essence: "Coloured pencil on paper. Every component is drawn by hand, and no two are drawn the same.",
     principles: [
       ["Drawn, not rendered", <>Each component is a sheet coloured in pencil: a sketched outline, crayon hatching in the component's own colour, a clay wall under it and the tooth of the paper showing through.</>],
       ["A hand is never twice the same", <>Each piece picks its own pencil, a slightly different hue, pressure and stroke angle, from its place in four co-prime cycles, so neighbours never look alike (<code className="doc-inline">--pp-random</code>; <code className="doc-inline">--pp-seed</code> reshuffles).</>],
       ["One family of colour", <>The outline is the palette's ink mixed with the wall, never black. A strong colour (a button, a badge) gets a darker line in its own hue.</>],
-      ["No gloss", <>Paper turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.</>],
+      ["No gloss", <>Pencil turns off the plastic's dome, glint, rim light and bevel. Depth is a clay wall and a pencil line, nothing shines.</>],
       ["Labels stay readable", <>Where the label sits, the pencil presses harder and the colour is solved to a 6:1 contrast target, so a drawn button reads like a solid one.</>],
-      ["Drawing is optional motion", <>By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see <a href="#paper-motion">Motion</a>).</>],
+      ["Drawing is optional motion", <>By default everything is drawn at once. A page, a section or one piece can have it drawn in front of you, with or without the pencil (see <a href="#pencil-motion">Motion</a>).</>],
     ],
     anatomy: [
       ["Face", "Crayon hatching in the component's colour, paper grain showing"],
@@ -159,7 +179,7 @@ function MaterialPanel({ panel, children }: { panel: Panel; children?: ReactNode
   );
 }
 
-/** The three ways a Paper piece can appear, each on its own stage, with a button that draws it again. */
+/** The three ways a Pencil piece can appear, each on its own stage, with a button that draws it again. */
 const PAPER_WAYS = [
   { id: "none", title: "Default", text: "Drawn at once.", motion: "none", pencil: "none" },
   { id: "draw", title: "Animated", text: "Sketched, then coloured in.", motion: "draw", pencil: "none" },
@@ -167,12 +187,12 @@ const PAPER_WAYS = [
 ] as const;
 function PaperWays() {
   const refs = useRef<(HTMLDivElement | null)[]>([]);
-  const again = (i: number) => { const el = refs.current[i]; if (el) import("@/paper").then(({ replayPaper }) => replayPaper(el)); };
+  const again = (i: number) => { const el = refs.current[i]; if (el) import("@/pencil").then(({ replayPaper }) => replayPaper(el)); };
   return (
     <div className="doc-material__ways">
       {PAPER_WAYS.map((w, i) => (
         <figure key={w.id} className="m-0 grid gap-2">
-          <div ref={(el) => { refs.current[i] = el; }} className="doc-stage doc-material__way" data-material="paper" data-pp-motion={w.motion} data-pp-pencil={w.pencil}>
+          <div ref={(el) => { refs.current[i] = el; }} className="doc-stage doc-material__way" data-material="pencil" data-pp-motion={w.motion} data-pp-pencil={w.pencil}>
             <div className="grid justify-items-start gap-3">
               <div className="flex flex-wrap gap-2"><Badge variant="primary">Lv 4</Badge><Badge>+14</Badge></div>
               <Button variant="reward" size="sm">Harvest</Button>
@@ -189,11 +209,11 @@ function PaperWays() {
 }
 
 export function Materials() {
-  const [plastic, glass, paper, business] = PANELS;
+  const [plastic, glass, paper, pencil, business] = PANELS;
   return (
     <article>
       <h1 className="doc-h1">Materials</h1>
-      <p className="doc-lead">Choose a finish for your web app: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All four work with every palette, and a page can mix them by section.</p>
+      <p className="doc-lead">Choose a finish for your web app: soft Plastic (the default), Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and Business for 2D applications. Each one has its own design language: how a piece is lit, where its edge is, how deep it sits and what a press feels like. All five work with every palette, and a page can mix them by section.</p>
 
       <nav className="doc-material__jump" aria-label="Materials">
         {PANELS.map((p) => (
@@ -237,18 +257,27 @@ export function Materials() {
 
       <MaterialPanel panel={paper}>
         <h3 className="doc-h3" id="paper-use">Turn it on</h3>
-        <p className="doc-p">
-          On its own Paper is a CSS skin: <code className="doc-inline">data-material="paper"</code> gives the look with gradient stand-ins.
-          Add the painter (<code className="doc-inline">@goozz-ui/ui/paper</code>) and each component is drawn for real, at once by default.
-        </p>
-      <CodeBlock title="CSS only" code={`<html data-material="paper" data-palette="village">`} />
-      <p className="doc-p mt-4">With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:</p>
-      <CodeBlock title="React" code={`import "@goozz-ui/ui/paper.css"; // with styles.css (goozz.css already includes Paper)
-import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
-      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@goozz-ui/ui/paper";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
-      <p className="doc-p mt-4">The painter only paints components whose nearest <code className="doc-inline">data-material</code> is <code className="doc-inline">paper</code>, so it can stay mounted while the page switches material.</p>
+        <p className="doc-p">Paper is CSS only: there is no script to start. <code className="doc-inline">goozz.css</code> already includes it; with <code className="doc-inline">styles.css</code>, import its own file:</p>
+        <CodeBlock code={`import "@goozz-ui/ui/paper.css";\n\n<html data-material="paper" data-palette="village">`} />
+        <p className="doc-p mt-4">Until 0.42 the name Paper meant the coloured-pencil look. That look is now called <a href="#pencil">Pencil</a>: change <code className="doc-inline">data-material="paper"</code> to <code className="doc-inline">"pencil"</code> to keep it. In 3D, VR and AR, Paper is drawn as Plastic for now.</p>
+        <h3 className="doc-h3" id="paper-tune">Tune it</h3>
+        <CodeBlock title="CSS" code={`[data-material="paper"] {\n  --gz-sheet: var(--gz-surface);          /* colour of the sheet */\n  --gz-sheet-shadow: none;                /* lay it flat on the page */\n}`} />
+      </MaterialPanel>
 
-      <h3 className="doc-h3" id="paper-motion">Motion</h3>
+      <MaterialPanel panel={pencil}>
+        <h3 className="doc-h3" id="pencil-use">Turn it on</h3>
+        <p className="doc-p">
+          On its own Pencil is a CSS skin: <code className="doc-inline">data-material="pencil"</code> gives the look with gradient stand-ins.
+          Add the painter (<code className="doc-inline">@goozz-ui/ui/pencil</code>) and each component is drawn for real, at once by default.
+        </p>
+      <CodeBlock title="CSS only" code={`<html data-material="pencil" data-palette="village">`} />
+      <p className="doc-p mt-4">With the painter, opt in once, in the browser. Nothing paints on the server, and the import is safe to prerender:</p>
+      <CodeBlock title="React" code={`import "@goozz-ui/ui/pencil.css"; // with styles.css (goozz.css already includes Pencil)
+import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/pencil";\n\n// in a component under the app root: everything is drawn at once\nusePaperPencil();                  // or usePaperPencil({ motion: "draw", pencil: false }) to draw it on\n\n// only with motion on: an inline script in <head>, so a piece can wait for its drawing before first paint\n<script dangerouslySetInnerHTML={{ __html: PAPER_BOOT }} />`} />
+      <CodeBlock title="Without React" code={`import { initPaperPencil } from "@goozz-ui/ui/pencil";\n\nconst dispose = initPaperPencil(document, { motion: "cartoon", pencil: true });   // motion is off unless you ask for it`} />
+      <p className="doc-p mt-4">The painter only paints components whose nearest <code className="doc-inline">data-material</code> is <code className="doc-inline">pencil</code>, so it can stay mounted while the page switches material.</p>
+
+      <h3 className="doc-h3" id="pencil-motion">Motion</h3>
       <p className="doc-p">
         Motion is off by default: every component is drawn at once. Opt in and the drawing plays: on twos, a pencil traces the outline and colours the fill, then the piece lands with a small squash. It takes about 1.3 seconds at most, and never blocks the page.
         Turn it on or change it where you need it. The most specific setting wins:
@@ -268,18 +297,18 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
           </tbody>
         </table>
       </div>
-      <CodeBlock title="Opt in" code={`initPaperPencil(document, { motion: "draw" });                   // drawn on, no pencil sprite\ninitPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil\n\n<!-- or one area, whatever the page default is -->\n<section data-material="paper" data-pp-motion="cartoon">…</section>`} />
+      <CodeBlock title="Opt in" code={`initPaperPencil(document, { motion: "draw" });                   // drawn on, no pencil sprite\ninitPaperPencil(document, { motion: "cartoon", pencil: true });   // drawn on by a pencil\n\n<!-- or one area, whatever the page default is -->\n<section data-material="pencil" data-pp-motion="cartoon">…</section>`} />
       <p className="doc-p mt-4">
         The motion is always off under <code className="doc-inline">prefers-reduced-motion: reduce</code>, and when the kit's own motion is switched off with <code className="doc-inline">--gz-motion-base: 0ms</code>.
         The kit's motion speed also scales the drawing.
       </p>
 
-      <h3 className="doc-h3" id="spatial-paper">3D, VR &amp; AR (Spatial Paper)</h3>
+      <h3 className="doc-h3" id="spatial-pencil">3D, VR &amp; AR (Spatial Pencil)</h3>
       <p className="doc-p">
-        <code className="doc-inline">SpatialPaper</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. It reads{" "}
-        <code className="doc-inline">data-material="paper"</code> on its own, so the same scene switches material without changes. Put it inside <code className="doc-inline">&lt;Canvas&gt;</code>:
+        <code className="doc-inline">SpatialPencil</code> re-skins every Spatial surface inside it with the pencil shader, from <code className="doc-inline">@goozz-ui/ui/spatial</code>. It reads{" "}
+        <code className="doc-inline">data-material="pencil"</code> on its own, so the same scene switches material without changes. Put it inside <code className="doc-inline">&lt;Canvas&gt;</code>:
       </p>
-      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPaper } from "@goozz-ui/ui/spatial";\n\n<Canvas>\n  <SpatialPaper motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPaper>\n</Canvas>`} />
+      <CodeBlock title="React Three Fiber" code={`import { Canvas } from "@react-three/fiber";\nimport { SpatialPencil } from "@goozz-ui/ui/spatial";\n\n<Canvas>\n  <SpatialPencil motion="cartoon">\n    {/* your Spatial scene */}\n  </SpatialPencil>\n</Canvas>`} />
       <p className="doc-p mt-4">
         <code className="doc-inline">motion</code> takes the same values as above, and a single object can opt out with <code className="doc-inline">userData.ppMotion = "none"</code>.
         Reduced motion turns it off. <code className="doc-inline">active</code> follows the material by default, so toggling back to plastic or glass restores the solid look.
@@ -289,8 +318,8 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
 
       <h2 className="doc-h2" id="typeface">Typeface</h2>
       <p className="doc-p">
-        Goozz UI is set in <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default, in Plastic and Liquid Glass: Goozz Sans Text for text and
-        Goozz Sans Display (<code className="doc-inline">--gz-font-family-display</code>) for headings of 24px and up. Under the Paper material it is set in{" "}
+        Goozz UI is set in <Link to="/docs/fonts/goozz-sans">Goozz Sans</Link> by default, in Plastic, Liquid Glass and Business: Goozz Sans Text for text and
+        Goozz Sans Display (<code className="doc-inline">--gz-font-family-display</code>) for headings of 24px and up. Under Paper and Pencil it is set in{" "}
         <Link to="/docs/fonts/goozz-paper">Goozz Paper</Link>. Both come with <code className="doc-inline">@goozz-ui/ui/fonts.css</code>.
       </p>
       <p className="doc-p">
@@ -303,7 +332,7 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
         <table className="doc-table">
           <thead><tr><th>Attribute</th><th>Face</th><th>Tokens</th></tr></thead>
           <tbody>
-            <tr><td>none (the default)</td><td>The material's: Goozz Sans, or Goozz Paper under Paper</td><td rowSpan={3}><code className="doc-inline">--gz-font-family</code>, <code className="doc-inline">--gz-font-family-display</code></td></tr>
+            <tr><td>none (the default)</td><td>The material's: Goozz Sans, or Goozz Paper under Paper and Pencil</td><td rowSpan={3}><code className="doc-inline">--gz-font-family</code>, <code className="doc-inline">--gz-font-family-display</code></td></tr>
             <tr><td><code className="doc-inline">data-font="sans"</code></td><td>Goozz Sans Text and Display</td></tr>
             <tr><td><code className="doc-inline">data-font="paper"</code></td><td>Goozz Paper</td></tr>
           </tbody>
@@ -318,15 +347,15 @@ import { PAPER_BOOT, usePaperPencil } from "@goozz-ui/ui/paper";\n\n// in a comp
       <p className="doc-p">The same part, in each material:</p>
       <div className="doc-table-wrap">
         <table className="doc-table">
-          <thead><tr><th>Part</th><th>Plastic</th><th>Glass</th><th>Paper</th><th>Business</th></tr></thead>
-          <tbody>{changes.map(([a, b, c, d, e]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
+          <thead><tr><th>Part</th><th>Plastic</th><th>Glass</th><th>Paper</th><th>Pencil</th><th>Business</th></tr></thead>
+          <tbody>{changes.map(([a, b, c, p, d, e]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{c}</td><td>{p}</td><td>{d}</td><td>{e}</td></tr>)}</tbody>
         </table>
       </div>
 
       <h2 className="doc-h2" id="accessible">Readable by default</h2>
       <ul className="doc-p list-disc pl-5">
         <li>Tinted glass with light text is deepened first, dark palettes dim the glass instead of lightening it, and boards keep 72% of their colour, so every text pair passes WCAG AA in all seven palettes, over the page and over the backdrop's colour pools (checked by <code className="doc-inline">pnpm contrast</code>).</li>
-        <li>Paper button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and <code className="doc-inline">pnpm contrast</code> renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.</li>
+        <li>Pencil button and badge labels are solved to a 6:1 contrast target on the average face (WCAG AA is 4.5:1); body text on cards and sheets is not solved but measured: dark palettes are drawn on a dark sheet so the grain never lights up under pale text, and <code className="doc-inline">pnpm contrast</code> renders the real pixels and fails if the 5th percentile under any text drops below 4.5:1. In 3D, labels are clamped so that no texel under a label falls below 5:1.</li>
         <li>With <code className="doc-inline">prefers-reduced-transparency</code> or <code className="doc-inline">prefers-contrast: more</code>, glass turns solid and the blur is off.</li>
       </ul>
 

@@ -66,7 +66,7 @@ out.push('[data-material="plastic"]:not([data-theme]), [data-material="plastic"]
 for (const k of ["plastic", "rim", "bevel", "specular"]) out.push(decl(`shadow-${k}`, tokens.base.shadow[k].value));
 out.push("}", "");
 
-// The typeface: Goozz Sans on Plastic and Liquid Glass (the :root tokens), Goozz Paper under the Paper material.
+// The typeface: Goozz Sans on Plastic and Liquid Glass (the :root tokens), Goozz Paper under Paper and Pencil.
 // data-font="sans" | "paper" (on <html> or any section) picks one over the material; the nearest data-font wins.
 // font-family is inherited as a computed value, so an element that changes the tokens sets font-family again.
 const font = tokens.base.font;
@@ -75,8 +75,8 @@ const paperFace = ["  --gz-font-family: var(--gz-font-family-paper);", "  --gz-f
 const inside = (outer, inner) => `[data-font="${outer}"] [data-font="${inner}"], [data-font="${outer}"] [data-font="${inner}"] [data-material]:not([data-font])`;
 out.push(
   "/* typeface per material (after :root, so it wins there; a data-font choice comes later and wins over it) */",
-  '[data-material="paper"] {', ...paperFace, "}",
-  ':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) {', ...sans, "}",
+  '[data-material="paper"], [data-material="pencil"] {', ...paperFace, "}",
+  ':where(:is([data-material="paper"], [data-material="pencil"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"])) {', ...sans, "}",
   "/* data-font: a typeface chosen over the material's */",
   '[data-font="sans"], [data-font="sans"] [data-material]:not([data-font]) {', ...sans, "}",
   '[data-font="paper"], [data-font="paper"] [data-material]:not([data-font]) {', ...paperFace, "}",
@@ -94,7 +94,7 @@ out.push("}", "");
 
 const css = out.join("\n");
 writeFileSync(join(root, "src/styles/tokens.css"), css);
-const components = ["components.css", "forced-colors.css", "glass.css", "paper.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
+const components = ["components.css", "forced-colors.css", "glass.css", "paper.css", "pencil.css", "business.css"].map((f) => readFileSync(join(root, "src/styles", f), "utf8")).join("\n");
 mkdirSync(join(root, "public/r"), { recursive: true });
 writeFileSync(join(root, "public/r/goozz.css"), `${css}\n${components}`);
 writeFileSync(join(root, "src/spatial/tokens.ts"), renderSpatialTokens(tokens));

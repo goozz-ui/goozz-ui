@@ -1,5 +1,5 @@
 // The typeface a Goozz Spatial control paints with, by material: Goozz Sans on Plastic and Liquid Glass, Goozz Paper
-// under Paper, as the 2D kit does (tokens.css: [data-material="paper"] and data-font). Dependency-free: the tests load it.
+// under Paper and Pencil, as the 2D kit does (tokens.css: [data-material="paper"], [data-material="pencil"] and data-font). Dependency-free: the tests load it.
 import type { SpatialTokens } from "./tokens";
 import { SPATIAL_TOKEN_DEFAULTS } from "./tokens";
 
@@ -20,7 +20,7 @@ export function spatialTypeface(
 ): SpatialTokens {
   // <html>'s own tokens already hold its data-font choice and its material.
   if (opts.domFont || opts.material === opts.domMaterial) return tokens;
-  const face: GoozzSpatialFont = opts.material === "paper" ? "paper" : "sans";
+  const face: GoozzSpatialFont = opts.material === "paper" || opts.material === "pencil" ? "paper" : "sans";
   const sans = SPATIAL_TOKEN_DEFAULTS.font;
   const family = face === "paper" ? tokens.font.familyPaper : sans.family;
   const familyDisplay = face === "paper" ? tokens.font.familyPaper : sans.familyDisplay;

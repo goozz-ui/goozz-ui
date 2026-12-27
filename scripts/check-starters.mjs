@@ -51,7 +51,7 @@ try {
           page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
           for (const route of routes) {
             await page.goto(url + route, { waitUntil: "networkidle" });
-            await page.waitForTimeout(800); // the Paper pencil draws after load
+            await page.waitForTimeout(800); // let the entrance motion settle
             const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
             assert.ok(over <= 0, `${name} ${route} at ${width}: scrolls sideways by ${over}px`);
             assert.deepEqual(errors, [], `${name} ${route} at ${width}`);

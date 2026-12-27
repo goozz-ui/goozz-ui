@@ -40,30 +40,30 @@ test("resolveSpatialMaterial honors override > context > DOM and reducedTranspar
     requested: "plastic",
     effective: "plastic",
     isGlass: false,
-    isPaper: false,
+    isPencil: false,
   });
 
   assert.deepEqual(resolveSpatialMaterial({ domMaterial: "glass" }), {
     requested: "glass",
     effective: "glass",
     isGlass: true,
-    isPaper: false,
+    isPencil: false,
   });
 
   assert.deepEqual(
     resolveSpatialMaterial({ domMaterial: "glass", contextMaterial: "plastic" }),
-    { requested: "plastic", effective: "plastic", isGlass: false, isPaper: false },
+    { requested: "plastic", effective: "plastic", isGlass: false, isPencil: false },
   );
 
   assert.deepEqual(
     resolveSpatialMaterial({ domMaterial: "plastic", contextMaterial: "plastic", override: "glass" }),
-    { requested: "glass", effective: "glass", isGlass: true, isPaper: false },
+    { requested: "glass", effective: "glass", isGlass: true, isPencil: false },
   );
 
   // Accessibility: prefers-reduced-transparency or prefers-contrast: more forces solid opaque fallback.
   assert.deepEqual(
     resolveSpatialMaterial({ override: "glass", reducedTransparency: true }),
-    { requested: "glass", effective: "plastic", isGlass: false, isPaper: false },
+    { requested: "glass", effective: "plastic", isGlass: false, isPencil: false },
   );
 });
 
@@ -435,10 +435,10 @@ test("paint and ink discard what cannot be seen, so that it writes no depth", ()
 
 test("paper resolves like plastic for drawing", () => {
   // Spatial draws plastic under paper: the same skin and no glass layers, so every component is re-skinned by one wrapper.
-  const paper = resolveSpatialMaterial({ domMaterial: "paper" });
+  const paper = resolveSpatialMaterial({ domMaterial: "pencil" });
   const plastic = resolveSpatialMaterial({ domMaterial: "plastic" });
   assert.equal(paper.effective, plastic.effective);
   assert.equal(paper.isGlass, plastic.isGlass);
-  assert.equal(paper.isPaper, true);
-  assert.equal(plastic.isPaper, false);
+  assert.equal(paper.isPencil, true);
+  assert.equal(plastic.isPencil, false);
 });

@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const items = JSON.parse(readFileSync(join(root, "registry.json"), "utf8")).items;
 const names = readdirSync(join(root, "starters")).filter((n) => statSync(join(root, "starters", n)).isDirectory()).sort();
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
-const ALLOWED = new Set(["@goozz-ui/ui", "@goozz-ui/ui/paper", "@goozz-ui/icons", "react", "next", "next/link", "next/navigation"]);
+const ALLOWED = new Set(["@goozz-ui/ui", "@goozz-ui/icons", "react", "next", "next/link", "next/navigation"]);
 
 test("the docs list the starters there are, each with its item and picture", () => {
   assert.deepEqual(STARTERS.map((s) => s.name).sort(), names);

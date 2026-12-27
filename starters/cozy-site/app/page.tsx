@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, Timeline, type TimelineEvent } from "@goozz-ui/ui";
+import { Button, Card, Timeline, type TimelineEvent } from "@goozz-ui/ui";
 import { Bowl } from "../components/bowl";
 
 export const metadata: Metadata = { title: "Fern Hollow Pottery" };
@@ -37,17 +37,17 @@ export default function Home() {
           <h2 id="coming-up" className="mb-6 text-2xl [font-family:var(--gz-font-family-display)]">Coming up</h2>
           <Timeline events={classes} dateFormat={{ weekday: "short", day: "numeric", month: "short" }} />
         </section>
-        <section aria-labelledby="hours">
+        <section aria-labelledby="hours"><Card className="gap-0 p-6">
           <h2 id="hours" className="mb-4 text-2xl [font-family:var(--gz-font-family-display)]">Studio hours</h2>
           <dl>
             {hours.map(([day, time]) => (
-              <div key={day} className="border-b border-[var(--gz-outline-soft)] py-3">
+              <div key={day} className="border-t border-[var(--gz-outline-soft)] py-3">
                 <dt>{day}</dt>
                 <dd className="text-[var(--gz-text-muted)]">{time}</dd>
               </div>
             ))}
           </dl>
-        </section>
+        </Card></section>
       </div>
     </main>
   );

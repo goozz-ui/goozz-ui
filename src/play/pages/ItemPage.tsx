@@ -21,7 +21,7 @@ function Media({ item, onFilm }: { item: PlayItem; onFilm: () => void }) {
   if (item.id === "paper-film") {
     return (
       <video className="pl-video__file" src={PAPER_VIDEO.mp4} poster={PAPER_VIDEO.poster} width={1280} height={720} controls preload="none" playsInline onPlay={onFilm}
-        aria-label={`${PAPER_VIDEO.title}: a 40-second tour of the Paper material`} />
+        aria-label={`${PAPER_VIDEO.title}: a 40-second tour of the Pencil material`} />
     );
   }
   return <div className="pl-itemhero"><Cover item={item} size="page" eager /></div>;

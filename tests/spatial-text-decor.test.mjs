@@ -206,7 +206,7 @@ test("canvas text is measured large, where a browser does not round its letters 
 });
 
 test("Paper writes a label whole: its last letters are as dark as its first once the drawing ends", () => {
-  const paper = readFileSync(new URL("../src/paper/spatial-paper.tsx", import.meta.url), "utf8");
+  const paper = readFileSync(new URL("../src/pencil/spatial-pencil.tsx", import.meta.url), "utf8");
   const [, start, across, fade] = paper.match(/written = clamp\(\(ppReveal - ([\d.]+) - ([\d.]+) \* rel\.x\) \/ ([\d.]+)/).map(Number);
   assert.ok((1 - start - across) / fade >= 1 - 1e-9, "at the right edge too");
 });

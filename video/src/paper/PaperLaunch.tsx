@@ -5,7 +5,7 @@ import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate
 import { cursorAt, sinceClick, type Way } from "../kit";
 import { DrawScope, type Phase } from "./draw";
 
-/* Goozz UI · Paper: 960x540 (rendered at 2x: 1920x1080), 30 fps, 38 s. Every piece is the real kit CSS in data-material="paper",
+/* Goozz UI · Paper: 960x540 (rendered at 2x: 1920x1080), 30 fps, 38 s. Every piece is the real kit CSS in data-material="pencil",
    drawn by the kit's own painter and played back frame by frame (draw.tsx), so the render is the same every time. */
 
 export const P = { intro: 0, draw: 150, material: 450, palettes: 630, press: 840, end: 1020 };
@@ -233,7 +233,7 @@ function ThreeWays() {
 const MATS = ["plastic", "glass", "paper"] as const;
 function Materials() {
   const f = useCurrentFrame();
-  const phases: Phase[] = [{ at: 0, material: "plastic" }, { at: 46, material: "glass" }, { at: 96, material: "paper" }];
+  const phases: Phase[] = [{ at: 0, material: "plastic" }, { at: 46, material: "glass" }, { at: 96, material: "pencil" }];
   const k = f >= 96 ? 2 : f >= 46 ? 1 : 0;
   return (
     <SceneFade len={180}>

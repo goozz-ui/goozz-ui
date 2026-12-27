@@ -20,7 +20,7 @@ test("the look boot script of index.html knows every palette", () => {
 });
 
 test("a palette with no tint gets a grey outline pencil in 3D Paper too", async () => {
-  const { lineColor } = await import("../src/paper/spatial-paper-math.ts");
+  const { lineColor } = await import("../src/pencil/spatial-pencil-math.ts");
   const [r, g, b] = lineColor([127, 127, 127]);
   assert.ok(r === g && g === b && r < 127);
 });

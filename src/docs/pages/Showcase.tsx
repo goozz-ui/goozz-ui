@@ -19,7 +19,7 @@ const FEATURED: [string, string, string, string][] = [
 
 const FILMS: [string, string, string][] = [
   ["launch-film", "Launch film", "37 seconds"],
-  ["paper-film", "Paper in motion", "40 seconds"],
+  ["paper-film", "Pencil in motion", "40 seconds"],
   ["aegon-film", "Animated short", "Made with Goozz"],
 ];
 

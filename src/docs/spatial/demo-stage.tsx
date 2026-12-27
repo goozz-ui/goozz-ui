@@ -22,7 +22,7 @@ import {
   XR,
   type GoozzSpatialMaterial,
 } from "@/spatial";
-import { SpatialPaper } from "@/paper/spatial-paper";
+import { SpatialPencil } from "@/pencil/spatial-pencil";
 import { paperOptionsFor, usePaperMotion } from "../site/palette";
 import { StageLens } from "./stage-lens";
 import { EmulatedQuestSwitch, useXrEmulation, type XrEmulation } from "../xr-emulation";
@@ -350,7 +350,7 @@ const AR_SCALE = 0.6;
  */
 export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: SpatialDemoCanvasProps) {
   const { store, xrState, enterVR, enterAR, exitXR } = useGoozzXR(new URL("/xr/profiles/", window.location.origin).href);
-  // the visitor's Paper motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
+  // the visitor's Pencil motion choice (header Material menu): off by default, so 3D pieces show at once like 2D
   const paperMotion = paperOptionsFor(usePaperMotion()).motion;
   const { mode } = useSpatialContext();
   const table = mode === "ar";
@@ -411,12 +411,12 @@ export function SpatialDemoCanvas({ camera, target, orbit, onXrApi, children }: 
         {/* In a real session a floating board is put down in the world when it opens; on a screen it follows the camera. */}
         <SpatialSessionContext.Provider value={xrState.sessionMode !== "none"}>
           <SpatialArPlacementRig>
-          <SpatialPaper motion={paperMotion}>
+          <SpatialPencil motion={paperMotion}>
           <group ref={cluster} scale={table ? AR_SCALE : 1} position={[0, table ? foot : 0, 0]}>
             {children}
           </group>
             <VrRayHint target={aim} inSession={xrState.sessionMode !== "none"} />
-          </SpatialPaper>
+          </SpatialPencil>
           </SpatialArPlacementRig>
         </SpatialSessionContext.Provider>
         <FramedOrbit target={table ? look : target} position={table ? tabletop : camera.position} minDistance={orbit?.minDistance} maxDistance={maxDistance} enabled={orbit?.enabled ?? true} />
@@ -457,7 +457,7 @@ export function GoozzConsole() {
 const MATERIALS: { id: GoozzSpatialMaterial; label: string }[] = [
   { id: "plastic", label: "Plastic" },
   { id: "glass", label: "Liquid Glass" },
-  { id: "paper", label: "Paper" },
+  { id: "pencil", label: "Pencil" },
 ];
 
 /** An on/off option of a demo, drawn as one key of the options bar. */

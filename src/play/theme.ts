@@ -3,7 +3,7 @@
 // the saved look before the first paint; this module changes it afterwards.
 import { useSyncExternalStore } from "react";
 
-export const MATERIALS = [{ id: "plastic", label: "Plastic" }, { id: "glass", label: "Glass" }, { id: "paper", label: "Paper" }] as const;
+export const MATERIALS = [{ id: "plastic", label: "Plastic" }, { id: "glass", label: "Glass" }, { id: "paper", label: "Paper" }, { id: "pencil", label: "Pencil" }] as const;
 export const PALETTES = [
   { id: "auto", label: "Automatic" }, { id: "village", label: "Village" }, { id: "meadow", label: "Meadow" },
   { id: "lotus", label: "Lotus" }, { id: "river", label: "River" }, { id: "lantern", label: "Lantern (dark)" },

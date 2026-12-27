@@ -106,7 +106,7 @@ const browser = await chromium.launch();
 const total = new Map(), perPage = [];
 for (const page of pagesToCheck()) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "no-preference" });
-  await ctx.addInitScript(() => { try { localStorage.setItem("gz-paper-motion", "off"); } catch { /* */ } document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "paper"; document.documentElement.dataset.theme = "light"; }); });
+  await ctx.addInitScript(() => { try { localStorage.setItem("gz-paper-motion", "off"); } catch { /* */ } document.addEventListener("DOMContentLoaded", () => { document.documentElement.dataset.material = "pencil"; document.documentElement.dataset.theme = "light"; }); });
   const pg = await ctx.newPage();
   try {
     const response = await pg.goto(`${base}/${page}`, { waitUntil: "networkidle", timeout: 45000 });

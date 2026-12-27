@@ -1,6 +1,6 @@
 ---
 name: goozz-ui
-description: Install and use Goozz UI (@goozz-ui/ui), the MIT React UI kit with shadcn/ui APIs for 2D apps, web games, simulations and 3D / VR / AR scenes (Goozz Spatial). Use when adding Goozz UI to a project, choosing a material (Plastic, Liquid Glass, Paper) or palette, building HUDs, menus or simulation controls with it, or wiring it to game or app state.
+description: Install and use Goozz UI (@goozz-ui/ui), the MIT React UI kit with shadcn/ui APIs for 2D apps, web games, simulations and 3D / VR / AR scenes (Goozz Spatial). Use when adding Goozz UI to a project, choosing a material (Plastic, Liquid Glass, Paper, Pencil) or palette, building HUDs, menus or simulation controls with it, or wiring it to game or app state.
 ---
 
 # Goozz UI
@@ -52,7 +52,7 @@ Details, the monorepo and Next.js App Router (`"use client"`) checks: [reference
 ## Materials and palettes
 
 - Material, with `data-material` on `<html>` or on one section: Plastic is the default (no attribute),
-  `data-material="glass"` is Liquid Glass, `data-material="paper"` is Paper.
+  `data-material="glass"` is Liquid Glass, `data-material="paper"` is Paper (torn sheets), `data-material="pencil"` is Pencil (coloured pencil; called Paper until 0.42).
 - Palette, with `data-palette`: `village`, `meadow`, `lotus`, `river`, `lantern` (dark), `white`, `black` (dark). No attribute: Village in light
   mode and Lantern in dark mode, following the system.
 

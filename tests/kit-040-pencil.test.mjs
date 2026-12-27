@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TARGETS } from "../src/paper/painter.ts";
+import { TARGETS } from "../src/pencil/painter.ts";
 
 const listed = TARGETS.flatMap(([list]) => list.split(/,\s*(?![^(]*\))/));
 
@@ -12,6 +12,6 @@ test("the painter draws surfaces, not wrappers or labels", () => {
 });
 
 test("a skill face keeps its own shape", () => {
-  const css = readFileSync(new URL("../src/styles/paper.css", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../src/styles/pencil.css", import.meta.url), "utf8");
   assert.doesNotMatch(css, /\.gz-skill__face[^{}]*\{[^}]*border-radius/);
 });

@@ -65,7 +65,7 @@ try {
   // The middle pass by total mount time: a busy machine can triple the numbers of a single pass.
   const total = t => t.rows.flatMap(r=>r.mounts).reduce((a,b)=>a+b,0);
   const timing = passes.sort((a,b)=>total(a)-total(b))[1];
-  assert.equal(timing.rows.length,36);
+  assert.equal(timing.rows.length,45);
   const controls = page.locator("#bench-controls");
   await controls.scrollIntoViewIfNeeded();
   const button = controls.locator("button").first(), input = controls.locator("input"), knob = controls.locator("[role=slider]");

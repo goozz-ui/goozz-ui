@@ -1,15 +1,15 @@
-// Paper, played back frame by frame. The kit's painter (src/paper) measures each piece and draws it with paintPencil, as the
+// Paper, played back frame by frame. The kit's painter (src/pencil) measures each piece and draws it with paintPencil, as the
 // site does; here the drawing is stepped through motionFrame at the video's frame, so every render is the same.
 import React from "react";
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { ALL, paperDrawOptions } from "../../../src/paper/painter";
-import { MOTION, motionFrame, paintPencil, type PaperMotionData } from "../../../src/paper/grain";
-import { durationFor } from "../../../src/paper/modes";
+import { ALL, paperDrawOptions } from "../../../src/pencil/painter";
+import { MOTION, motionFrame, paintPencil, type PaperMotionData } from "../../../src/pencil/grain";
+import { durationFor } from "../../../src/pencil/modes";
 
 /** One look of the scope from frame `at` (local): a palette and a material. A paper phase draws its pieces in, over the
  *  last paper phase's drawing when there is one ("redraw"); `instant` shows it drawn already. */
-export type Phase = { at: number; palette?: string; material?: "paper" | "plastic" | "glass"; instant?: boolean };
+export type Phase = { at: number; palette?: string; material?: "pencil" | "plastic" | "glass"; instant?: boolean };
 
 type Drawn = { url: string; canvas: HTMLCanvasElement; motion: PaperMotionData; pad: number; lift: number; area: number };
 const ease = (t: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
@@ -69,7 +69,7 @@ export function DrawScope({ phases, speed = 1, motion = "cartoon", children, sty
       const id = `${j}|${el.className}|${el.getAttribute("data-state")}|${el.offsetWidth}x${el.offsetHeight}`;
       const hit = per.get(id); if (hit) return hit;
       const pal = root.getAttribute("data-palette"), mat = root.getAttribute("data-material");
-      root.setAttribute("data-palette", phases[j].palette ?? "village"); root.setAttribute("data-material", "paper");
+      root.setAttribute("data-palette", phases[j].palette ?? "village"); root.setAttribute("data-material", "pencil");
       const saved = { art: el.getAttribute("data-paper-art"), wait: el.hasAttribute("data-pp-wait") };
       el.removeAttribute("data-paper-art"); el.removeAttribute("data-pp-wait");
       const m = paperDrawOptions(el);
@@ -87,7 +87,7 @@ export function DrawScope({ phases, speed = 1, motion = "cartoon", children, sty
     };
     penLayer.replaceChildren();
     const els = pieces();
-    if (material !== "paper") { els.forEach(clear); return; }
+    if (material !== "pencil") { els.forEach(clear); return; }
     const prev = lastPaper(k);
     const mode: "enter" | "redraw" = prev >= 0 ? "redraw" : "enter";
     const timing = new Map<Element, { start: number; dur: number }>();

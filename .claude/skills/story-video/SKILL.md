@@ -7,7 +7,7 @@ description: Make a narrated story video (a short animated tale, a history or a 
 
 The worked example is the Aegon film ("Aegon conquest Westeros - created with Goozz UI", on the Solo Engineer
 YouTube channel). This skill is its pipeline written down so the next story is faster. Shared pieces live in the
-sibling skills: **marketing-video** (stack, Paper setup, `GoozzFrame`, fonts, end card, render settings) and
+sibling skills: **marketing-video** (stack, Pencil setup, `GoozzFrame`, fonts, end card, render settings) and
 **marketing-audio** (music, SFX and the mix). Read both first; this file only adds what a *story* needs.
 
 ## Rules

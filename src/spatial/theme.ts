@@ -53,7 +53,7 @@ function readDomMaterial(el?: Element | null): GoozzSpatialMaterial {
   if (typeof document === "undefined") return "plastic";
   const scoped = el?.closest?.("[data-material]");
   const attr = (scoped ?? document.documentElement).getAttribute("data-material");
-  return attr === "glass" ? "glass" : attr === "paper" ? "paper" : "plastic";
+  return attr === "glass" || attr === "paper" || attr === "pencil" ? attr : "plastic";
 }
 
 function readScheme(style: CSSStyleDeclaration): GoozzSpatialScheme {
@@ -116,7 +116,7 @@ function withMaterial(
     reducedTransparency: palette.reducedTransparency,
   });
   const { domMaterial, domFont, ...colors } = palette;
-  return { ...colors, material: resolved.requested, isGlass: resolved.isGlass, isPaper: resolved.isPaper };
+  return { ...colors, material: resolved.requested, isGlass: resolved.isGlass, isPencil: resolved.isPencil };
 }
 
 /** The palette roles, scheme and material as <html> (or `el`) defines them right now. */

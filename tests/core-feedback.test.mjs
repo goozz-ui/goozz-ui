@@ -8,7 +8,7 @@ import { plastic } from "./kit-css.mjs";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("a hover look waits for a pointer that hovers: a tap would leave it on", () => {
-  for (const name of ["components", "glass", "business", "paper"]) {
+  for (const name of ["components", "glass", "business", "pencil"]) {
     const css = read(`src/styles/${name}.css`).replace(/\/\*[^]*?\*\//g, "").replace(/@media \(hover: hover\) \{(?:[^{}]|\{[^{}]*\})*\}/g, "");
     // :is(:hover, …) shares its rule with a press or an open state, and the scrollbars only show themselves
     const loose = [...css.matchAll(/([^{};]*:hover[^{}]*)\{([^{}]*)\}/g)].filter(([, pre, body]) => !/:is\(:hover|scrollbar/.test(pre + body)).map(([, pre]) => pre.trim());

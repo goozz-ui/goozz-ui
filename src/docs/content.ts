@@ -9,6 +9,7 @@ import { doc as purchase_dialogDoc } from "./entries/purchase-dialog";
 import { doc as shopDoc } from "./entries/shop";
 import { doc as perk_pickerDoc } from "./entries/perk-picker";
 import { doc as buff_barDoc } from "./entries/buff-bar";
+import { doc as tool_dockDoc } from "./entries/tool-dock";
 import { doc as skill_treeDoc } from "./entries/skill-tree";
 import { doc as craftingDoc } from "./entries/crafting";
 import { doc as order_boardDoc } from "./entries/order-board";
@@ -1018,6 +1019,18 @@ const columns: DataTableColumnDef<Plot>[] = [
     notes: ["It shows the slots of one day. Pair it with Calendar to pick the day.", "Arrow keys move through the free times and choose as they go, as radio buttons do.", "Check again on your server that the time is still free."],
   },
   {
+    slug: "swatch-picker", title: "Swatch Picker", file: "swatch-picker", extraFiles: ["toggle-group", "lib/controllable"], dependencies: ["radix-ui"],
+    description: "Pick one colour from a small set, such as a wall colour in a game or a colour of a product.",
+    examples: [{ id: "swatch-picker-demo" }],
+    usage: `import { SwatchPicker } from "@/components/ui/swatch-picker"\n\n<SwatchPicker aria-label="Wall colour" colors={[{ color: "#dcae5c", label: "Ochre" }]} onValueChange={setWall} />`,
+    props: [
+      { name: "colors", type: "Swatch[]", description: "color (any CSS colour, also the value), label, and optionally disabled." },
+      { name: "value / defaultValue", type: "string | null", description: "The chosen colour, or null." },
+      { name: "onValueChange", type: "(color: string) => void", description: "Another colour was chosen." },
+    ],
+    notes: ["Name it with aria-label or aria-labelledby. Each colour is read by its label.", "Arrow keys move between the colours. Pressing the chosen colour keeps it."],
+  },
+  {
     slug: "alert", title: "Alert", file: "alert", dependencies: ["class-variance-authority"],
     description: "An inline notice board with a glyph, a title and a line of detail.",
     examples: [{ id: "alert-demo", description: "The icons come from `@goozz-ui/icons`; the alert colours them by variant. See the [icons gallery](/docs/icons)." }],
@@ -1214,7 +1227,7 @@ const columns: DataTableColumnDef<Plot>[] = [
       { name: "regionAt / useRegionChange", type: "function / hook", default: "", description: "The region that contains a point, and a hook that calls you when the player moves into another region (e.g. to show \"Entering the Rice paddies\")." },
     ],
   },
-  currency_barDoc, purchase_dialogDoc, shopDoc, perk_pickerDoc, buff_barDoc, skill_treeDoc,
+  currency_barDoc, purchase_dialogDoc, shopDoc, perk_pickerDoc, buff_barDoc, tool_dockDoc, skill_treeDoc,
   craftingDoc, order_boardDoc, leaderboardDoc,
   dialogue_boxDoc, reward_revealDoc, game_menuDoc, game_shellDoc, game_economyDoc, game_flowDoc, game_combatDoc, game_inputDoc, game_hudDoc, key_hintDoc,
   plot_gridDoc, growth_timerDoc, day_clockDoc,
@@ -1257,7 +1270,7 @@ export const SITE = {
   /** The meta description of the home page: short enough for a search snippet. `description` below is the long form (JSON-LD, the package page). */
   summary: `${components.length} tactile React components with the shadcn/ui API for 2D apps, games, simulations and 3D / VR / AR. Open source (MIT): install with npm, the shadcn GitHub Registry or plain CSS.`,
   description:
-    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, four materials (Plastic, Liquid Glass, Paper, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
+    `Goozz UI is an open-source (MIT) UI kit of ${components.length} tactile React components across 2D apps, games, simulations, and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR): buttons you can press, a built-in Game Kit (GameShell, inventory, character sheet, collectible cards, world map, shop, perks, skill tree, quests, farming, crafting, dialogue), simulation controls (Knob, Gauge, StatusIndicator, TimeSeriesChart), spatial controls (SpatialButton, SpatialLabel, SpatialPanel, SpatialGauge), procedural Web Audio UI sound, seven palettes, five materials (Plastic, Liquid Glass, Paper, Pencil, Business), springy motion and a full data table. Built on Radix UI and Tailwind CSS v4, installed with npm or the shadcn GitHub Registry.`,
 };
 
 /** "Made with Goozz" is the store (src/play), not a docs page: no entry of `pages` has it; the search offers it as one result. */
@@ -1271,7 +1284,7 @@ const gs = (slug: string, title: string, description: string): Page => ({
 export const products = [
   { icon: "Grid3x3", slug: "core-ui", path: "/core-ui", title: "Core UI", focus: "React components & themes",
     description: "Build an app from a single button to a complete workspace. Give forms, tables and menus a shared palette, material and rhythm.",
-    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Paper material", demo: "Try a settings panel and a sortable table.",
+    cover: "/media/goozz-ui-paper.jpg", alt: "Goozz controls in the Pencil material", demo: "Try a settings panel and a sortable table.",
     docs: "/docs/installation", next: "/docs/palettes", action: "Explore palettes" },
   { icon: "Gamepad2", slug: "game-kit", path: "/game-kit", title: "Game Kit", focus: "HUDs, quests & inventory",
     description: "Give players a backpack, a map and a reason to come back. Connect quests, rewards and shops to your own game state.",
@@ -1296,7 +1309,7 @@ export const pages: Page[] = [
   gs("fundamentals", "Fundamentals", "Colour, typography, spacing, radius, elevation, motion and responsive 2D layout."),
   gs("benchmarks", "Benchmarks", "Measure rendering, layout and motion on your device and compare published Goozz UI results."),
   gs("palettes", "Palettes", "Seven colour palettes (Village, Meadow, Lotus, River, Lantern dark, pure White and pure Black) on one set of colour roles. Switch with one attribute."),
-  gs("materials", "Materials", "Four materials for every block: soft Plastic (the default), Liquid Glass, coloured-pencil Paper and Business for 2D applications. Set data-material on the page or a section; all four work in every palette."),
+  gs("materials", "Materials", "Five materials for every block: soft Plastic (the default), Liquid Glass, torn-sheet Paper, coloured-pencil Pencil and Business for 2D applications. Set data-material on the page or a section; all five work in every palette."),
   gs("motion", "Motion", "Springy, physical motion for every component and gz-motion utilities, with reduced-motion support."),
   gs("tokens", "Tokens", "Design tokens for radius, borders, depth, shadows, spacing, type and motion, generated from one JSON file."),
   gs("icons", "Icons", `Goozz Icons (@goozz-ui/icons): ${ICON_COUNT} original line icons on Lucide's grid with lucide-react names and props, a soft tint layer under the line in your palette's colours, and a searchable gallery.`),
@@ -1316,7 +1329,7 @@ export const pages: Page[] = [
 
 /** Sidebar and index sections for components, in reading order. */
 export const COMPONENT_SECTIONS: [string, string[]][] = [
-  ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker", "cart", "time-slots"]],
+  ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker", "cart", "time-slots", "swatch-picker"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
   ["Layout", ["layout", "card", "tabs", "accordion", "separator", "site-header", "site-footer", "prose"]],
@@ -1334,7 +1347,7 @@ export const GAME_SECTIONS: [string, string[]][] = [
   ["Items", ["inventory", "item-info", "item-card", "gallery"]],
   ["Characters and progression", ["character-info", "perk-picker", "skill-tree", "buff-bar"]],
   ["Quests and goals", ["quest-log", "achievements", "daily-reward"]],
-  ["World", ["game-map"]],
+  ["World", ["game-map", "tool-dock"]],
   ["Farm and time", ["plot-grid", "growth-timer", "day-clock"]],
   ["Story and screens", ["game-shell", "dialogue-box", "reward-reveal", "game-menu"]],
   ["Moments", ["game-moments", "cut-in", "skill-charge", "victory-banner", "combo-counter", "scoreboard", "character-portrait", "speed-lines", "screen-flash"]],
@@ -1383,7 +1396,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "site-header", "site-footer", "prose", "board", "event-timeline", "cart", "time-slots", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "site-header", "site-footer", "prose", "board", "event-timeline", "cart", "time-slots", "swatch-picker", "tool-dock", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

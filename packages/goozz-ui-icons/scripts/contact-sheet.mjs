@@ -14,7 +14,7 @@ const dist = join(root, "packages/goozz-ui/dist");
 if (!existsSync(join(dist, "styles.css"))) throw new Error("packages/goozz-ui/dist/styles.css is missing: run pnpm build:package first");
 
 // The kit's CSS, its fonts resolved from dist.
-const css = ["fonts.css", "styles.css", "paper.css"]
+const css = ["fonts.css", "styles.css", "pencil.css"]
   .map((f) => readFileSync(join(dist, f), "utf8").replace(/url\((["']?)\.\//g, `url($1${pathToFileURL(dist).href}/`))
   .join("\n");
 const cssFile = join(out, ".kit.css");

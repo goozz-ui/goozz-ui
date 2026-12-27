@@ -25,10 +25,10 @@ test("the family tokens: Goozz Sans Text by default, Goozz Sans Display for head
 });
 
 test("the Paper material sets the Paper face; plastic or glass inside it set Goozz Sans again", () => {
-  const paper = block('[data-material="paper"]');
+  const paper = block('[data-material="paper"], [data-material="pencil"]');
   assert.match(paper, /--gz-font-family: var\(--gz-font-family-paper\);/);
   assert.match(paper, /--gz-font-family-display: var\(--gz-font-family-paper\);/);
-  const back = block(':where([data-material="paper"] :is([data-material="plastic"], [data-material="glass"], [data-material="business"]))');
+  const back = block(':where(:is([data-material="paper"], [data-material="pencil"]) :is([data-material="plastic"], [data-material="glass"], [data-material="business"]))');
   assert.ok(back.includes(`--gz-font-family: ${tokens.base.font.family.value};`));
   assert.ok(back.includes(`--gz-font-family-display: ${tokens.base.font["family-display"].value};`));
 });
@@ -42,7 +42,7 @@ test("data-font wins over the material, on <html> or a section, the nearest one 
   assert.ok(block('[data-font="paper"] [data-font="sans"], [data-font="paper"] [data-font="sans"] [data-material]:not([data-font])').includes(tokens.base.font.family.value));
   // one attribute each: the material rule comes after :root (so it wins on <html>) and before data-font (which wins over it)
   const at = (s) => css.indexOf(`\n${s} {`);
-  assert.ok(at(":root") < at('[data-material="paper"]') && at('[data-material="paper"]') < at('[data-font="sans"], [data-font="sans"] [data-material]:not([data-font])'));
+  assert.ok(at(":root") < at('[data-material="paper"], [data-material="pencil"]') && at('[data-material="paper"], [data-material="pencil"]') < at('[data-font="sans"], [data-font="sans"] [data-material]:not([data-font])'));
   assert.match(css, /@layer base \{\n  :where\(\[data-material\], \[data-font\]\) \{ font-family: var\(--gz-font-family\); \}/, "an element that changes the face sets font-family again");
   assert.ok(read("public/r/goozz.css").startsWith(css), "goozz.css carries the same rules");
 });

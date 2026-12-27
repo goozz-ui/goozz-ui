@@ -1,8 +1,8 @@
-// Unit tests for the Paper colour helpers (src/paper/color.ts): seeded noise, mixing, parsing, HSL jitter.
+// Unit tests for the Paper colour helpers (src/pencil/color.ts): seeded noise, mixing, parsing, HSL jitter.
 // Run: pnpm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clamp, css, jitterColor, mix, PAPER, rng, shade } from "../src/paper/color.ts";
+import { clamp, css, jitterColor, mix, PAPER, rng, shade } from "../src/pencil/color.ts";
 
 test("rng is deterministic per seed and stays in [0, 1)", () => {
   const a = rng(5), b = rng(5), c = rng(6);

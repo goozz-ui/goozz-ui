@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, formatMoney } from "@goozz-ui/ui";
+import { Button, Card, formatMoney } from "@goozz-ui/ui";
 import { CURRENCY, useBasket } from "../components/basket";
 import { Jar } from "../components/jar";
 
@@ -41,14 +41,14 @@ export default function Home() {
         <p className="mt-4 max-w-[48ch] text-lg">Small batches, made in one kitchen, gone when they are gone.</p>
       </div>
       <div className="grid gap-12 md:grid-cols-[5fr_6fr]">
-        <section aria-labelledby="month">
+        <section aria-labelledby="month"><Card className="gap-0 p-6">
           <p className="text-sm text-[var(--gz-text-muted)]">This month</p>
           <Jar fill={month.fill} className="my-4 w-56 max-w-full" />
           <h2 id="month" className="text-2xl [font-family:var(--gz-font-family-display)]">{month.name}</h2>
           <p className="mt-2 max-w-[38ch]">{month.note}</p>
           <p className="my-3 text-lg">{formatMoney(month.price, CURRENCY)}</p>
           <AddButton product={month} />
-        </section>
+        </Card></section>
         <section aria-labelledby="shelf">
           <h2 id="shelf" className="sr-only">On the shelf</h2>
           <ul>

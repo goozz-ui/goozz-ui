@@ -18,7 +18,7 @@ export async function measure(host: HTMLElement) {
   const rows = [];
   try {
     await document.fonts.ready;
-    for (const material of ["plastic", "glass", "paper", "business"]) {
+    for (const material of ["plastic", "glass", "paper", "pencil", "business"]) {
       host.dataset.material = material;
       for (const [component, Item] of Object.entries(samples)) {
         for (const count of [100, 500, 1000]) {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button } from "@goozz-ui/ui";
+import { Button, Card } from "@goozz-ui/ui";
 import { Bicycle } from "../components/bicycle";
 import { services } from "../components/services";
 
@@ -32,10 +32,10 @@ export default function Home() {
             ))}
           </ul>
         </section>
-        <section aria-labelledby="hours">
+        <section aria-labelledby="hours"><Card className="gap-0 p-6">
           <h2 id="hours" className="mb-4 text-2xl [font-family:var(--gz-font-family-display)]">Opening hours</h2>
           <p>Monday to Friday, 9:00 to 17:00<br />Saturday, 9:00 to 13:00<br />Sunday, closed</p>
-        </section>
+        </Card></section>
       </div>
     </main>
   );

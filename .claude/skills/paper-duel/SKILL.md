@@ -1,6 +1,6 @@
 ---
 name: paper-duel
-description: Build or extend a side-view Paper fighting game in Goozz. Use for The Last Vesper, frame timing, rival behavior, sprite atlases, narrative progression and stage QA.
+description: Build or extend a side-view Pencil fighting game in Goozz. Use for The Last Vesper, frame timing, rival behavior, sprite atlases, narrative progression and stage QA.
 ---
 
 # Build a paper duel
@@ -26,4 +26,4 @@ Run node --import ./tests/resolve-ts.mjs --test tests/last-vesper.test.mjs. Veri
 
 ## Camera and material checks
 
-Pin the floor and cutouts to depth 1. At zoom z, look at y = 500 + 260 × (1 − 1/z) so the baseline stays at 76%. Test both corners, sudden changes of range and a full rite. Keep the HUD outside the camera. Check the Paper shell with another material selected on the host, then repeat with reduced motion. Keep page turns decorative and transparent to input.
+Pin the floor and cutouts to depth 1. At zoom z, look at y = 500 + 260 × (1 − 1/z) so the baseline stays at 76%. Test both corners, sudden changes of range and a full rite. Keep the HUD outside the camera. Check the Pencil shell with another material selected on the host, then repeat with reduced motion. Keep page turns decorative and transparent to input.

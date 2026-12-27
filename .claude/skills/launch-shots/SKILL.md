@@ -15,9 +15,9 @@ way), and do not draw art with an image model: every picture is a real screensho
   on `<html>` from the query and turns IWER's DevUI off, then loads `src/shots/main.tsx`. `vite build` takes only
   `index.html`, so the harness is never prerendered, in the sitemap, in `llms.txt` or in the agent-file audit.
 - `src/shots/main.tsx`: mounts `#shot` at `?w` × `?h` (default 1180×760) on the page-sky gradient
-  (`gz-glass-backdrop` under glass). Cutout scenes are transparent and shrink-wrapped. Under Paper it starts the
+  (`gz-glass-backdrop` under glass). Cutout scenes are transparent and shrink-wrapped. Under Pencil it starts the
   pencil painter with `motion: "none"`. It sets `body[data-ready]` once fonts are in and the scene has settled
-  (`?settle=` ms; 3500 for Paper, else 1200), and `body[data-target]` when the scene names a target.
+  (`?settle=` ms; 3500 for Pencil, else 1200), and `body[data-target]` when the scene names a target.
 - `src/shots/scenes.tsx`: the `SCENES` registry. Each scene is `{ about, kind: "stage" | "cutout", render, target? }`.
   - `stage`: a whole screen (HUD, character screen, shop, the materials and sound comparisons, install).
   - Store games (`tiny-farm`, `memory-match`, `bop-the-mole`): the same docs examples the store's player
@@ -43,7 +43,7 @@ node scripts/launch-shots.mjs --readme               # README images into .githu
 node scripts/launch-shots.mjs --og                   # public/og.png (1200x630, drawn at 2x and scaled down)
 ```
 
-- **Gallery** (`SLIDES`): Paper first, then 2D, 3D, VR and AR, then the other materials. A slide is
+- **Gallery** (`SLIDES`): Pencil first, then 2D, 3D, VR and AR, then the other materials. A slide is
   `{ id, title: [plain, highlighted], sub, scene, palette, material, size?, actions?, crop?, float }`, or
   `{ ..., tiles: [{ label, scene, size?, actions?, crop? }] }` for the 2×2 hero.
 - **Store** (`STORE`): per item a capsule (616×353 CSS, written at 1x, 2x and 3x: 616, 1232 and 1848 px wide) in the slide
@@ -79,7 +79,7 @@ content: show them as the games do, do not replace them here.
 ## Adding a scene
 
 1. Add an entry to `SCENES` in `src/shots/scenes.tsx`; import the component, game or docs example it shows.
-2. Check it alone: `http://localhost:5198/shots.html?scene=<id>&palette=village&material=paper` (the script's server, or
+2. Check it alone: `http://localhost:5198/shots.html?scene=<id>&palette=village&material=pencil` (the script's server, or
    `pnpm dev` on its port).
 3. Add or change an entry in `SLIDES`, `STORE` or `README` and render it with `--only`.
 

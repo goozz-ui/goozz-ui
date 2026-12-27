@@ -27,7 +27,7 @@ export function Inspector({ size, resize, muted, mute }: {
     <label>Material<select value={material} onChange={(e) => setMaterial(e.target.value)}>
       {MATERIALS.filter((m) => m.status === "ready").map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
     </select></label>
-    {material === "paper" && <label>Paper motion<select value={motion} onChange={(e) => setPaperMotion(e.target.value)}>
+    {material === "pencil" && <label>Pencil motion<select value={motion} onChange={(e) => setPaperMotion(e.target.value)}>
       <option value="off">Off</option><option value="draw">Draw</option><option value="pencil">Pencil</option>
     </select></label>}
     <button type="button" aria-pressed={!muted} onClick={() => mute(!muted)}>UI sound <span>{muted ? "Off" : "On"}</span></button>

@@ -1,7 +1,7 @@
 "use client";
-/* Paper for Goozz Spatial (3D): a re-skin of every Spatial surface as coloured pencil on paper, in 3D, VR and AR.
-   Spatial only knows "plastic" | "glass" | "paper": it draws plastic under paper, and this wrapper re-skins the lit meshes
-   (and Spatial's painted faces) with the same Paper and Pencil as the 2D painter (src/paper/grain.ts):
+/* Pencil for Goozz Spatial (3D): a re-skin of every Spatial surface as coloured pencil on paper, in 3D, VR and AR.
+   Spatial only knows "plastic" | "glass" | "paper" | "pencil": it draws plastic under pencil, and this wrapper re-skins the lit meshes
+   (and Spatial's painted faces) with the same Paper and Pencil as the 2D painter (src/pencil/grain.ts):
    - one seamless wax tile (how much pencil sits on each spot of the sheet), drawn once;
    - every surface keeps the colour Spatial gives it (hover/press animations still work): the shader turns that colour into
      ONE pencil on white paper, solved so the surface still averages to the kit colour (pencil = paper + (colour - paper) / coverage);
@@ -9,16 +9,16 @@
      put on the surface when a panel moves; each material gets its own offset,
      so neighbouring parts are coloured by "a different stroke";
    - matte: roughness 1, no metal.
-   Usage: <SpatialProvider><Canvas><SpatialPaper> ...SpatialPanel / SpatialButton / SpatialGauge... </SpatialPaper></Canvas></SpatialProvider>
-   Inactive (any material but paper, unless `active` says otherwise) it renders its children as they are. */
+   Usage: <SpatialProvider><Canvas><SpatialPencil> ...SpatialPanel / SpatialButton / SpatialGauge... </SpatialPencil></Canvas></SpatialProvider>
+   Inactive (any material but pencil, unless `active` says otherwise) it renders its children as they are. */
 import * as React from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
 import { isGrey, PAPER } from "./color";
 import { paintWaxTile } from "./grain";
 import type { PaperMotion, RGB } from "./types";
-import { land, lineColor, pieceStart, resolveStyle } from "./spatial-paper-math";
-import { bakeTextMask, MASK_FAR_MAX } from "./spatial-paper-mask";
+import { land, lineColor, pieceStart, resolveStyle } from "./spatial-pencil-math";
+import { bakeTextMask, MASK_FAR_MAX } from "./spatial-pencil-mask";
 import { prefersReducedMotion } from "../spatial/material";
 import { useGoozzSpatialColors } from "../spatial/theme";
 import { SPATIAL_TOKEN_DEFAULTS } from "../spatial/tokens";
@@ -40,7 +40,7 @@ export type PaperifyOptions = {
 };
 export type PaperQuality = "full" | "fast";
 
-export type SpatialPaperProps = {
+export type SpatialPencilProps = {
   /** metres per pencil tile on a surface */
   scale?: number;
   /** pencil strength, 1 = full */
@@ -59,7 +59,7 @@ export type SpatialPaperProps = {
   progress?: number;
   /** "full" (default) or "fast": no text detection on painted faces and one planar tile sample, for weak GPUs */
   quality?: PaperQuality;
-  /** re-skin on or off; default: on when the material is paper (useGoozzSpatialColors().isPaper) */
+  /** re-skin on or off; default: on when the material is pencil (useGoozzSpatialColors().isPencil) */
   active?: boolean;
   children?: React.ReactNode;
 };
@@ -93,7 +93,7 @@ function seeThrough(img: (CanvasImageSource & { width?: number; height?: number 
     let clear = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 128) clear++; return clear > d.length / 4 * 0.5;   // mostly clear: a label plane (a round face in a square canvas is ~21% clear)
   } catch { return false; }
 }
-/** The baked text mask of a painted canvas: two textures sampled once per fragment (see spatial-paper-mask.ts). One per source texture,
+/** The baked text mask of a painted canvas: two textures sampled once per fragment (see spatial-pencil-mask.ts). One per source texture,
  *  re-baked when the canvas is repainted (texture.version changes), disposed with the source. */
 type MaskEntry = { version: number; w: number; h: number; mask: THREE.DataTexture; near: THREE.DataTexture };
 const masks = new WeakMap<THREE.Texture, MaskEntry>();
@@ -141,7 +141,7 @@ const whiteLinear = new THREE.Color(1, 1, 1);   // the sheet of a palette with n
  *  Lit meshes (panel walls, rims, gauge, outline hull): the whole surface becomes one pencil on paper.
  *  Spatial"s painted faces (unlit planes with a canvas texture: panel face, button face, labels): the flat colour areas become
  *  pencil on paper, while text and icons are kept crisp: a texel that stands out from its blurred surroundings is left as is. */
-export function paperifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.6, ink = 1, box = null, tint = null, tintAmount = 0.35, outline = null, quality = "full" }: PaperifyOptions = {}): boolean {
+export function pencilifyMaterial(m: PaperMaterial, wax: WaxTexture, { scale = 3.6, ink = 1, box = null, tint = null, tintAmount = 0.35, outline = null, quality = "full" }: PaperifyOptions = {}): boolean {
   if (!m || m.userData.goozzPaper || m.isMeshPhysicalMaterial) return false;
   const lit = m.isMeshStandardMaterial && !m.map && !m.transparent, painted = m.isMeshBasicMaterial && m.map && m.opacity > 0.5;
   if (!lit && !painted) return false;
@@ -262,10 +262,10 @@ function lineLinear(outline: RGB | null): THREE.Vector3 {
 }
 
 /** motion: each piece is drawn in front of you when it first appears (not when Spatial swaps its material on hover/press).
- *  Containers first, what sits on them after (by depth under <SpatialPaper>), left to right; duration in seconds. */
-export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "none", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPaperProps) {
+ *  Containers first, what sits on them after (by depth under <SpatialPencil>), left to right; duration in seconds. */
+export function SpatialPencil({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.35, motion = "none", duration = 1.2, speed = 1, progress, quality = "full", active: activeProp, children }: SpatialPencilProps) {
   const colors = useGoozzSpatialColors();
-  const active = activeProp ?? Boolean(colors.isPaper);
+  const active = activeProp ?? Boolean(colors.isPencil);
   const live = React.useRef<LiveDraw[]>([]);
   const tone = React.useMemo(() => (tint ? parseCss(tint) : cssColor("--gz-secondary")), [tint, colors]);
   // read again when the palette changes (the colours Spatial resolves change with it)
@@ -306,7 +306,7 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
       materialsOf(o).forEach((m) => {
         if (!m || m.userData.goozzPaper) return;
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
-        if (!paperifyMaterial(m, wax, { scale, ink, box: mesh.geometry.boundingBox, tint: tone, tintAmount, outline, quality })) return;
+        if (!pencilifyMaterial(m, wax, { scale, ink, box: mesh.geometry.boundingBox, tint: tone, tintAmount, outline, quality })) return;
         const u = m.userData.ppU as Uniforms;
         let piece = pieces.current.get(o);
         if (!piece) {   // first time this piece shows: schedule its drawing
@@ -321,7 +321,7 @@ export function SpatialPaper({ scale = 3.6, ink = 1, tile, tint, tintAmount = 0.
           o.getWorldPosition(wp);
           const start = pieceStart(doneAt.current.get(root), now, now + Math.min(depth, 8) * 0.12 * speed + Math.max(0, wp.x + 3) * 0.08 * speed);
           if (start < 0) { pieces.current.set(o, { start }); return; }   // the component is drawn: a new piece shows at once
-          piece.root = root;   // the component this piece belongs to (direct child of <SpatialPaper>): it lands as a whole,
+          piece.root = root;   // the component this piece belongs to (direct child of <SpatialPencil>): it lands as a whole,
           if (!landing.current.has(root)) { landing.current.add(root); piece.lander = true; }   // timed by its first piece
           piece.start = start;
           doneAt.current.set(root, Math.max(doneAt.current.get(root) ?? 0, start + dur * 1.1));

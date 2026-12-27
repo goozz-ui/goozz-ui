@@ -427,6 +427,11 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/swatch-picker",
+      "title": "Swatch Picker",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/alert",
       "title": "Alert",
       "group": "Components"
@@ -504,6 +509,11 @@
     {
       "path": "/docs/components/buff-bar",
       "title": "Buff Bar",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/tool-dock",
+      "title": "Tool Dock",
       "group": "Components"
     },
     {
