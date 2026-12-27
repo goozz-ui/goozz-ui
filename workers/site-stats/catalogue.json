@@ -242,6 +242,16 @@
       "group": "Components"
     },
     {
+      "path": "/docs/components/hero",
+      "title": "Hero",
+      "group": "Components"
+    },
+    {
+      "path": "/docs/components/pricing",
+      "title": "Pricing",
+      "group": "Components"
+    },
+    {
       "path": "/docs/components/prose",
       "title": "Prose",
       "group": "Components"

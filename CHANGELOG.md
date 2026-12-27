@@ -1,5 +1,13 @@
 # Goozz UI changelog
 
+## Unreleased
+
+### Added
+
+- Hero: the opening of a page, with a title, a short line, actions and a picture. It folds by its own width.
+- Pricing: plans side by side on one sheet, with a suggested plan marked by a badge. They stack when the sheet is narrow.
+- Starters: the home pages of Cozy Site, Cozy Shop and Cozy Booking now open with Hero, and Cozy Site shows its prices with Pricing.
+
 ## 0.43.0 · 2026-12-27
 
 Goozz UI is now a cozy starter kit for websites, apps, shops and bookings, as well as games.

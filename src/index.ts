@@ -4,6 +4,8 @@ export * from "./components/ui/accordion";
 export * from "./components/ui/alert";
 export * from "./components/ui/alert-dialog";
 export * from "./components/ui/prose";
+export * from "./components/ui/hero";
+export * from "./components/ui/pricing";
 export * from "./components/ui/site-footer";
 export * from "./components/ui/site-header";
 export * from "./components/ui/message";

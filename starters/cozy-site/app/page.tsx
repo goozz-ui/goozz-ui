@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, Card, Timeline, type TimelineEvent } from "@goozz-ui/ui";
+import { Button, Card, Hero, Pricing, Timeline, type PricingPlan, type TimelineEvent } from "@goozz-ui/ui";
 import { Bowl } from "../components/bowl";
 
 export const metadata: Metadata = { title: "Fern Hollow Pottery" };
@@ -12,6 +12,14 @@ const classes: TimelineEvent[] = [
   { id: "4", date: "2027-02-06", title: "Hand building: a lidded jar", description: "Coils and slabs, no wheel needed.", tone: "success", toneLabel: "Open" },
 ];
 
+const visit = (label: string, variant?: "outline") => <Button asChild variant={variant}><Link href="/visit">{label}</Link></Button>;
+
+const plans: PricingPlan[] = [
+  { id: "one", name: "Single class", price: "€35", description: "Two hours with a teacher.", features: ["Clay and firing included", "No experience needed"], action: visit("Book one class", "outline") },
+  { id: "four", name: "Four classes", price: "€120", badge: "Saves €20", description: "Four sessions to learn at your own pace.", features: ["Clay and firing included", "Pick your dates", "Use them within three months"], action: visit("Book four classes") },
+  { id: "bench", name: "Monthly bench", price: "€95", period: "per month", description: "Open studio time for your own work.", features: ["A shelf for your pots", "Wheels when free"], action: visit("Ask about a bench", "outline") },
+];
+
 const hours = [
   ["Wednesday to Friday", "14:00 to 20:00"],
   ["Saturday", "10:00 to 17:00"],
@@ -21,16 +29,13 @@ const hours = [
 export default function Home() {
   return (
     <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-20">
-      <section className="grid items-center gap-8 py-10 md:grid-cols-[7fr_5fr] md:py-20">
-        <div>
-          <h1 className="max-w-[12ch] text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-6xl">Slow pots, made by hand</h1>
-          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed">
-            We are a two-wheel studio behind the old bakery. Come to learn, or just to make one bowl you will use every morning.
-          </p>
-          <Button asChild size="lg" className="mt-7"><Link href="/visit">Book a wheel</Link></Button>
-        </div>
-        <div className="justify-self-center md:justify-self-end"><Bowl /></div>
-      </section>
+      <Hero
+        className="py-10 md:py-20"
+        title="Slow pots, made by hand"
+        description="We are a two-wheel studio behind the old bakery. Come to learn, or just to make one bowl you will use every morning."
+        actions={<Button asChild size="lg"><Link href="/visit">Book a wheel</Link></Button>}
+        media={<Bowl />}
+      />
 
       <div className="grid gap-12 border-t border-[var(--gz-outline-soft)] pt-10 md:grid-cols-[7fr_4fr]">
         <section id="classes" aria-labelledby="coming-up">
@@ -49,6 +54,11 @@ export default function Home() {
           </dl>
         </Card></section>
       </div>
+
+      <section id="prices" aria-labelledby="ways" className="mt-16">
+        <h2 id="ways" className="mb-6 text-2xl [font-family:var(--gz-font-family-display)]">Ways to come</h2>
+        <Pricing plans={plans} />
+      </section>
     </main>
   );
 }

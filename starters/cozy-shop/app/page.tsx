@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Card, formatMoney } from "@goozz-ui/ui";
+import { Button, Card, formatMoney, Hero } from "@goozz-ui/ui";
 import { CURRENCY, useBasket } from "../components/basket";
 import { Jar } from "../components/jar";
 
@@ -36,10 +36,7 @@ function AddButton({ product }: { product: Product }) {
 export default function Home() {
   return (
     <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-20">
-      <div className="py-10 sm:py-16">
-        <h1 className="max-w-[16ch] text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-5xl">Fruit from the lane, put by in jars</h1>
-        <p className="mt-4 max-w-[48ch] text-lg">Small batches, made in one kitchen, gone when they are gone.</p>
-      </div>
+      <Hero className="py-10 sm:py-16" title="Fruit from the lane, put by in jars" description="Small batches, made in one kitchen, gone when they are gone." />
       <div className="grid gap-12 md:grid-cols-[5fr_6fr]">
         <section aria-labelledby="month"><Card className="gap-0 p-6">
           <p className="text-sm text-[var(--gz-text-muted)]">This month</p>
