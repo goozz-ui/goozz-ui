@@ -2,7 +2,7 @@
    Goozz UI — Paper material: one quiet torn sheet, and flat ink on it.
    <html data-material="paper">  (or any section)
    - The outer container is the sheet and the only part with an edge. A sheet inside a sheet becomes a patch.
-   - A control with no sheet under it is its own paper: a torn scrap (button) or a cut slip (field, tabs, toggles).
+   - A control with no sheet under it is its own paper: a torn scrap (button) or a torn slip (field, tabs, toggles).
    - On a sheet things are told apart by space, a hairline or a warmer patch; colour is for content and the one main action.
    CSS only. The pictures (--gz-paper-*) are drawn by scripts/build-paper.mjs.
    ========================================================================== */
@@ -27,8 +27,9 @@
   --gz-sheet-patch: color-mix(in srgb, var(--gz-secondary) 46%, var(--gz-surface-top)); /* the chosen scrap */
   --gz-sheet-shadow: 0 9px 8px -3px var(--gz-contact);
   --gz-scrap-veil: 70%;
-  /* a slip: a strip cut with scissors, for a control that stands on its own */
-  --gz-slip: var(--gz-paper-fibre), linear-gradient(color-mix(in srgb, var(--gz-sheet) var(--gz-scrap-veil), transparent) 0 0), var(--gz-paper-fold) 0 0 / 260px, var(--gz-sheet);
+  --gz-slip-veil: 20%;
+  /* a slip: a torn strip, for a control that stands on its own */
+  --gz-slip: var(--gz-paper-fibre), linear-gradient(color-mix(in srgb, var(--gz-sheet) var(--gz-slip-veil), transparent) 0 0), var(--gz-paper-fold) 0 0 / 260px, var(--gz-sheet);
   --gz-slip-shadow: inset 0 0 0 1px rgb(138 79 28 / .26), inset 0 0 8px rgb(138 79 28 / .28), 0 2px 3px var(--gz-contact);
   --gz-dyed-shadow: inset 0 0 0 1.5px rgb(255 243 218 / .42), inset 0 0 6px rgb(42 20 8 / .22), 0 1px 2px var(--gz-contact);
   --gz-slip-round: 15px 12px 16px 13px / 13px 16px 12px 15px;
@@ -38,12 +39,16 @@
 :is([data-palette="lantern"], [data-palette="black"]) [data-material="paper"]:not([data-palette]) {
   --gz-sheet: var(--gz-surface);
   --gz-scrap-veil: 86%;
+  --gz-slip-veil: 80%;
   --gz-paper-veil: linear-gradient(color-mix(in srgb, var(--gz-sheet) 86%, transparent) 0 0);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme], [data-palette])[data-material="paper"], :root:not([data-theme], [data-palette]) [data-material="paper"]:not([data-palette]) { --gz-sheet: var(--gz-surface); --gz-scrap-veil: 86%; --gz-paper-veil: linear-gradient(color-mix(in srgb, var(--gz-sheet) 86%, transparent) 0 0); }
+  :root:not([data-theme], [data-palette])[data-material="paper"], :root:not([data-theme], [data-palette]) [data-material="paper"]:not([data-palette]) { --gz-sheet: var(--gz-surface); --gz-scrap-veil: 86%; --gz-slip-veil: 80%; --gz-paper-veil: linear-gradient(color-mix(in srgb, var(--gz-sheet) 86%, transparent) 0 0); }
 }
+
+/* a long button repeats its waves; at 1.25x and 1.5x the joints would show, so there one length is stretched */
+@media (resolution: 1dppx), (resolution: 2dppx), (resolution: 3dppx) { [data-material="paper"] { --gz-scrap-run: round stretch; } }
 
 @layer components {
   @scope ([data-material="paper"]) to ([data-material]:not([data-material="paper"])) {
@@ -68,7 +73,7 @@
     /* ---- The sheet. Its picture hangs 8px outside the box, so the waves never reach the words. ---- */
     :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
         .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-        .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-clock[data-variant="chip"], .gz-button--sheet) {
+        .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-site-header, .gz-site-footer, .gz-clock[data-variant="chip"], .gz-button--sheet) {
       isolation: isolate;
       margin-bottom: 0;
       border: 0;
@@ -92,10 +97,10 @@
     @supports (-webkit-mask-box-image: none) {
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-clock[data-variant="chip"], .gz-button--sheet) { background: none; box-shadow: none; }
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-site-header, .gz-site-footer, .gz-clock[data-variant="chip"], .gz-button--sheet) { background: none; box-shadow: none; }
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-site-header, .gz-site-footer, .gz-clock[data-variant="chip"], .gz-button--sheet)::before {
         content: "";
         display: block;
         position: absolute;
@@ -109,7 +114,7 @@
       }
       :where(:scope, *):is(.gz-card, .gz-popover, .gz-toast, .gz-alert, .gz-calendar, .gz-gauge, .gz-chart, .gz-inventory,
           .gz-character, .gz-gallery, .gz-iteminfo, .gz-qtrack, .gz-daily, .gz-dialogue, .gz-cal, .gz-scoreboard, .gz-team,
-          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-clock[data-variant="chip"], .gz-button--sheet)::before,
+          .gz-gameshell__menu--card, .gz-ranks, .gz-craft, .gz-quests, .gz-ach, .gz-shop, .gz-skill, .gz-perks__card, .gz-orders__note, .gz-board__column, .gz-message__bubble, .gz-tool-dock, .gz-accordion, .gz-site-header, .gz-site-footer, .gz-clock[data-variant="chip"], .gz-button--sheet)::before,
       :where(:scope, *):is(.gz-dialog, .gz-menu, .gz-sheet, .gz-table-wrap, .gz-dt__board) {
         border-radius: 0;
         border-image: var(--gz-paper-rim) 56 / var(--gz-paper-corner) / 0 var(--sheet-edge, round);
@@ -171,6 +176,10 @@
       --gz-slip: var(--gz-sheet-wash);
       --gz-slip-shadow: 0 0 transparent;
       --gz-slip-round: 12px;
+      --gz-slip-out: 0px;
+      --gz-slip-tear: none;
+      --gz-slip-rim: none;
+      --gz-slip-bars: none;
     }
 
     /* ---- Buttons: scraps of paper, dyed for the actions that carry colour. Hover lifts a scrap, a press lays it flat ---- */
@@ -189,13 +198,13 @@
         height: auto;
         border: 1px solid transparent;
         border-radius: 0;
-        border-image: var(--rim, var(--gz-paper-dyed-rim)) 36 / var(--corner) / 0 stretch; /* one length: repeated, it shows seams at 1.25x and 1.5x screens */
+        border-image: var(--rim, var(--gz-paper-dyed-rim)) 36 / var(--corner) / 0 var(--gz-scrap-run, stretch);
         background: var(--gz-paper-fibre) 0 0 / 190px, linear-gradient(color-mix(in srgb, var(--face) var(--gz-scrap-veil), transparent) 0 0), var(--gz-paper-fold) 0 0 / 260px, var(--face) border-box;
         background-blend-mode: normal, normal, soft-light;
         filter: none;
         opacity: 1;
         -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - .7 * var(--corner)) calc(100% - 1.9 * var(--corner)) no-repeat, linear-gradient(#000 0 0) center / calc(100% - 1.9 * var(--corner)) calc(100% - .7 * var(--corner)) no-repeat;
-        -webkit-mask-box-image: var(--gz-paper-scrap) 36 fill / var(--corner) / 0 stretch;
+        -webkit-mask-box-image: var(--gz-paper-scrap) 36 fill / var(--corner) / 0 var(--gz-scrap-run, stretch);
         clip-path: inset(2px);
       }
     }
@@ -239,12 +248,13 @@
       box-shadow: var(--gz-slip-shadow);
     }
     :scope :is(.gz-input, .gz-textarea, .gz-select)[aria-invalid="true"], .gz-input-group:has(.gz-input-group__control[aria-invalid="true"]) { --line: var(--gz-danger); box-shadow: inset 0 0 0 2px var(--gz-danger), var(--gz-slip-shadow); }
-    :is(.gz-input, .gz-textarea, .gz-select):disabled { background: var(--gz-sheet-wash); box-shadow: inset 0 0 0 1px var(--gz-sheet-ink); color: var(--gz-text-muted); opacity: 1; }
+    :is(.gz-input, .gz-textarea, .gz-select):disabled { background: var(--gz-slip); background-blend-mode: normal, normal, soft-light; box-shadow: var(--gz-slip-shadow); color: var(--gz-text-muted); opacity: .75; }
     .gz-input-group .gz-input-group__control { background: none; box-shadow: none; outline: 0; }
     .gz-number > .gz-button { border-radius: 12px; }
-    .gz-input.gz-dropzone { --line: transparent; border: 1.5px dashed var(--gz-sheet-edge); border-radius: 18px; }
-    .gz-input.gz-dropzone[data-over] { border: 2px solid var(--gz-text); background: var(--gz-sheet-patch); }
-    .gz-composer .gz-composer__field.gz-composer__field.gz-composer__field { --line: transparent; } /* the send button sits where the line would run */
+    .gz-input.gz-dropzone { --line: transparent; border: 0; outline: 1.5px dashed var(--gz-sheet-edge); outline-offset: -9px; border-radius: 22px; }
+    :scope .gz-input.gz-dropzone:is([data-over], :has(:focus-visible)) { --slip-face: var(--gz-sheet-patch); outline: 2px solid var(--gz-text); outline-offset: -9px; background: var(--gz-sheet-patch); }
+    .gz-input.gz-dropzone:has([aria-invalid="true"]) { outline-color: var(--gz-danger); }
+    .gz-composer .gz-composer__field.gz-composer__field.gz-composer__field { --line: transparent; padding: 12px 14px; border-radius: 22px; } /* the send button sits where the line would run */
     .gz-files__item + .gz-files__item { border-top: 1px solid var(--gz-sheet-ink); }
     /* a print: the picture with its pale paper border */
     .gz-photos__thumb { border: 5px solid var(--gz-sheet); border-radius: 9px 7px 10px 8px; background: var(--gz-paper-fibre), var(--gz-sheet-patch); box-shadow: 0 0 0 1px rgb(138 79 28 / .22), 0 2px 4px var(--gz-contact); }
@@ -269,7 +279,7 @@
     :is(.gz-checkbox, .gz-radio, .gz-switch, .gz-toggle)[data-error="true"] { box-shadow: 0 0 0 2px var(--gz-danger); }
 
     /* ---- Segments: words between hairlines, the chosen one on a patch ---- */
-    .gz-toggle-group, .gz-tabs__list { gap: 0; padding: 4px 6px; border: 0; border-radius: var(--gz-slip-round); background: var(--gz-slip); background-blend-mode: normal, normal, soft-light; box-shadow: var(--gz-slip-shadow); }
+    .gz-toggle-group, .gz-tabs__list { gap: 0; padding: 4px 10px; border: 0; border-radius: var(--gz-slip-round); background: var(--gz-slip); background-blend-mode: normal, normal, soft-light; box-shadow: var(--gz-slip-shadow); }
     .gz-toggle { translate: none; min-height: 44px; margin-bottom: 0; border: 0; border-radius: 12px 10px 13px 11px / 11px 13px 10px 12px; background: var(--gz-slip); background-blend-mode: normal, normal, soft-light; box-shadow: var(--gz-slip-shadow); }
     :is(.gz-toggle-group, .gz-tool-dock, .gz-swatches) .gz-toggle { background: none; box-shadow: none; }
     .gz-toggle::after { inset: 0; }
@@ -346,8 +356,8 @@
     :scope .gz-calendar__day[data-selected]:not(:disabled) { border: 0; background: var(--gz-primary); color: var(--gz-primary-text); box-shadow: none; translate: none; }
     :is(.gz-table__header, .gz-table__head) { background: none; }
     .gz-table__head { font-style: italic; }
-    .gz-dt__board { --gz-paper-veil: linear-gradient(var(--gz-sheet) 0 0); } /* sticky cells are plain, so the whole board is */
-    .gz-table--data .gz-table__head { background: var(--gz-sheet); } /* sticky: rows pass under it */
+    .gz-table--data .gz-table__cell { background: none; }
+    .gz-table--data :is(.gz-table__head, .is-pinned) { background: var(--gz-paper-fibre), var(--gz-paper-veil), var(--gz-paper-fold), var(--gz-sheet); background-blend-mode: normal, normal, soft-light; } /* rows pass under these */
     .gz-table :is(.gz-table__head, .gz-table__row, .gz-table__cell) { border-bottom: 1px solid var(--gz-sheet-ink); }
     .gz-table__footer { background: var(--gz-sheet-wash); box-shadow: inset 0 1px 0 var(--gz-sheet-edge); }
     .gz-table--data .gz-table__body .gz-table__row[data-state="selected"] .gz-table__cell { background: var(--gz-sheet-patch); }
@@ -370,9 +380,10 @@
     .gz-swatch[data-state="on"] { background: none; }
 
     /* ---- Websites, shops and bookings ---- */
-    /* a strip across the page: only its free edge is stained and casts a shadow */
-    .gz-site-header { border: 0; background: var(--gz-paper-fibre), var(--gz-sheet); box-shadow: inset 0 -1px 0 rgb(138 79 28 / .3), inset 0 -9px 8px -8px rgb(138 79 28 / .34), 0 3px 4px var(--gz-contact); }
-    .gz-site-footer { border: 0; background: var(--gz-paper-fibre), var(--gz-sheet); box-shadow: inset 0 1px 0 rgb(138 79 28 / .3), inset 0 9px 8px -8px rgb(138 79 28 / .34), 0 -2px 4px var(--gz-contact); }
+    /* a torn strip laid across the page; its picture stays inside the box, so a full-width one adds no scrollbar */
+    :is(.gz-site-header, .gz-site-footer) { --sheet-out: 0px; }
+    .gz-site-header { z-index: 40; padding: 12px 16px 14px; }
+    .gz-site-footer { position: relative; padding-top: calc(var(--gz-space-8) + 8px); padding-bottom: calc(var(--gz-space-6) + 8px); padding-inline: max(var(--gz-space-8), (100% - var(--gz-site-width, 100%)) / 2); }
     .gz-site-footer__bottom { border-top: 1px solid var(--gz-sheet-ink); }
     :is(.gz-site-header__link, .gz-site-header__item)[aria-current] { font-style: italic; }
     .gz-prose :where(blockquote:not([class])) { padding: var(--gz-space-3) var(--gz-space-4); border: 0; border-radius: var(--gz-slip-round); background: var(--gz-slip); background-blend-mode: normal, normal, soft-light; box-shadow: var(--gz-slip-shadow); color: var(--gz-text); font-style: italic; }
@@ -466,6 +477,49 @@
     :scope .gz-currency[data-alert] { background: var(--gz-danger); }
     .gz-gameshell__menu--card .gz-currency, .gz-shop .gz-currency { background: var(--gz-sheet-wash); box-shadow: none; }
     .gz-dialogue__name { border: 0; background: var(--gz-sheet-patch); color: var(--gz-text); box-shadow: none; font-style: italic; }
+    /* The tear of a slip is drawn on the element itself, since an <input> has no ::before: the picture hangs 12px outside the box,
+       and a plain spread of the same paper gives it something to cut. Focus and error are ruled inside, where the tear cannot cut them. */
+    @supports (-webkit-mask-box-image: none) {
+      :is(.gz-input, .gz-textarea, .gz-select, .gz-dt__facet, .gz-toggle-group, .gz-tabs__list, .gz-toggle, .gz-radio-card, .gz-inspector, .gz-empty-state, .gz-save), .gz-input.gz-dropzone, .gz-prose :where(blockquote:not([class]), pre) {
+        --gz-slip-shadow: 0 0 0 var(--gz-slip-out, 12px) var(--slip-face, var(--gz-sheet));
+        border: 1px solid transparent;
+        border-radius: 22px;
+        border-image: var(--gz-slip-rim, var(--gz-paper-rim) 56 / var(--gz-paper-corner) / 12px stretch);
+        -webkit-mask: var(--gz-slip-bars, linear-gradient(#000 0 0) center / calc(100% + 10px - .61 * var(--gz-paper-corner)) calc(100% - 1.9 * var(--gz-paper-corner)) no-repeat border-box, linear-gradient(#000 0 0) center / calc(100% - 1.9 * var(--gz-paper-corner)) calc(100% + 10px - .61 * var(--gz-paper-corner)) no-repeat border-box);
+        -webkit-mask-box-image: var(--gz-slip-tear, var(--gz-paper-sheet) 56 fill / var(--gz-paper-corner) / 12px stretch);
+      }
+      :scope :is(.gz-input, .gz-textarea, .gz-select):is(:focus, [data-force="focus"]), .gz-input-group:has(.gz-input-group__control:focus) { --slip-face: var(--gz-surface-top); outline-offset: -6px; }
+      :scope :is(.gz-input, .gz-textarea, .gz-select)[aria-invalid="true"], .gz-input-group:has(.gz-input-group__control[aria-invalid="true"]) { outline: 2px solid var(--gz-danger); outline-offset: -6px; box-shadow: var(--gz-slip-shadow); }
+      .gz-radio-card:has([data-state="checked"]), .gz-toggle[data-state="on"] { --slip-face: var(--gz-sheet-patch); }
+      .gz-input-group__control:focus { outline: 0; }
+      :is(.gz-dt__facet, .gz-toggle) { /* short ones use a button's scrap: a sheet's four waves need 200px */
+        --cut: min(50%, max(36px, (97px - 100%) * 99));
+        --gz-slip-out: 9px;
+        border-image: var(--gz-paper-scrap-rim) 36 / var(--cut) / 9px stretch;
+        -webkit-mask: linear-gradient(#000 0 0) center / calc(100% + 10px - .7 * var(--cut)) calc(100% - 1.9 * var(--cut)) no-repeat border-box;
+        -webkit-mask-box-image: var(--gz-paper-scrap) 36 fill / var(--cut) / 9px stretch;
+      }
+      :is(.gz-toggle-group, .gz-tool-dock, .gz-swatches) .gz-toggle, .gz-input-group__control { border-image: none; -webkit-mask: none; -webkit-mask-box-image: none; }
+      :is(.gz-toggle-group, .gz-tool-dock, .gz-swatches) .gz-toggle:not(.gz-swatch) { border-radius: 14px 12px 15px 13px / 13px 15px 12px 14px; }
+      :is(.gz-toggle, .gz-dt__facet, .gz-select):focus-visible, .gz-radio-card:has(:focus-visible) { outline-offset: -5px; }
+      .gz-toggle[data-error="true"] { outline: 2px solid var(--gz-danger); outline-offset: -5px; }
+      :is(.gz-textarea, textarea.gz-input:not(.gz-input-group__control)) { padding: 14px 18px; }
+      .gz-inspector { padding: 20px; }
+      /* the smallest pieces take the corners of a button's scrap, at half its size */
+      :is(.gz-status--pill, .gz-badge, .gz-game-key, .gz-otp__slot) {
+        --cut: min(50%, 18px);
+        --out: 5px;
+        border: 1px solid transparent;
+        border-image: var(--rim, var(--gz-paper-scrap-rim)) 36 / var(--cut) / var(--out) stretch;
+        -webkit-mask: linear-gradient(#000 0 0) center / calc(100% + 6px - .7 * var(--cut)) calc(100% - 1.9 * var(--cut)) no-repeat border-box;
+        -webkit-mask-box-image: var(--gz-paper-scrap) 36 fill / var(--cut) / var(--out) stretch;
+      }
+      .gz-otp__slot { --cut: min(50%, 32px); --out: 8px; }
+      .gz-status--pill[data-selected="true"] { outline: 2px solid var(--gz-ring); outline-offset: -3px; }
+      :is(.gz-status--pill, .gz-game-key, .gz-badge--outline) { box-shadow: 0 0 0 5px var(--gz-sheet); }
+      .gz-badge:not(.gz-badge--outline) { --rim: var(--gz-paper-dyed-rim); box-shadow: 0 0 0 5px var(--face); }
+    }
+
     @media (prefers-reduced-motion: reduce) { .gz-button, .gz-toggle { transition: none; } }
   }
 }
