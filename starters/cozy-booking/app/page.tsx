@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, Card } from "@goozz-ui/ui";
+import { Button, Card, Hero } from "@goozz-ui/ui";
 import { Bicycle } from "../components/bicycle";
 import { services } from "../components/services";
 
@@ -9,14 +9,13 @@ export const metadata: Metadata = { title: "Willow Cycle Repair" };
 export default function Home() {
   return (
     <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-20">
-      <div className="grid items-center gap-8 py-10 sm:py-16 md:grid-cols-[7fr_5fr]">
-        <div>
-        <h1 className="max-w-[14ch] text-4xl leading-tight [font-family:var(--gz-font-family-display)] sm:text-6xl">Your bike, back on the road</h1>
-        <p className="mt-5 max-w-[46ch] text-lg">A one-stand workshop under the willow. Pick a time, drop the bike off, and hear what it needs before we touch it.</p>
-        <Button asChild size="lg" className="mt-7"><Link href="/book">Book a time</Link></Button>
-        </div>
-        <div className="justify-self-center md:justify-self-end"><Bicycle /></div>
-      </div>
+      <Hero
+        className="py-10 sm:py-16"
+        title="Your bike, back on the road"
+        description="A one-stand workshop under the willow. Pick a time, drop the bike off, and hear what it needs before we touch it."
+        actions={<Button asChild size="lg"><Link href="/book">Book a time</Link></Button>}
+        media={<Bicycle />}
+      />
       <div className="grid gap-12 border-t border-[var(--gz-outline-soft)] pt-10 md:grid-cols-[7fr_4fr]">
         <section aria-labelledby="services">
           <h2 id="services" className="mb-2 text-2xl [font-family:var(--gz-font-family-display)]">What we do</h2>

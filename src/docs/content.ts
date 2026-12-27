@@ -470,6 +470,32 @@ import { Input } from "@/components/ui/input"
     notes: ["It has no built-in text, so there are no labels to translate."],
   },
   {
+    slug: "hero", title: "Hero", file: "hero", extraFiles: [], dependencies: [],
+    description: "The opening of a page: a title, a line about it, actions and a picture.",
+    examples: [{ id: "hero-demo" }],
+    usage: `import { Hero } from "@/components/ui/hero"\n\n<Hero title="Warm bread from our street" description="Sample text." actions={<Button>See the loaves</Button>} media={<img src="/loaf.jpg" alt="A round loaf" />} />`,
+    props: [
+      { name: "title", type: "ReactNode", description: "The heading." },
+      { name: "description", type: "ReactNode", description: "A short line under the title." },
+      { name: "actions", type: "ReactNode", description: "Buttons or links." },
+      { name: "media", type: "ReactNode", description: "A picture. It sits beside the text when there is room, else below it." },
+      { name: "align", type: '"start" | "center"', default: '"start"', description: "center keeps everything in one centred column." },
+      { name: "heading", type: '"h1" | "h2"', default: '"h1"', description: "Use h2 when the page already has its h1." },
+    ],
+    notes: ["It makes two columns when it is 48rem wide or more, by its own width and not the window's.", "It has no built-in text, no background and no space around it."],
+  },
+  {
+    slug: "pricing", title: "Pricing", file: "pricing", extraFiles: ["card", "badge"], dependencies: ["@goozz-ui/icons", "radix-ui", "class-variance-authority"],
+    description: "Plans side by side on one sheet, with a suggested one.",
+    examples: [{ id: "pricing-demo" }],
+    usage: `import { Pricing } from "@/components/ui/pricing"\n\n<Pricing plans={[{ id: "one", name: "One visit", price: "€10", action: <Button>Choose</Button> }]} />`,
+    props: [
+      { name: "plans", type: "PricingPlan[]", description: "{ id, name, price, period?, description?, features?, action?, badge? }. price is ready text: format money with formatMoney. A plan with a badge is the suggested one." },
+      { name: "heading", type: '"h2" | "h3" | "h4"', default: '"h3"', description: "The level of each plan name." },
+    ],
+    notes: ["Plans sit side by side when it is 44rem wide or more, and stack below that.", "It has no built-in text and no monthly and yearly switch: pass other plans to change them."],
+  },
+  {
     slug: "prose", title: "Prose", file: "prose", extraFiles: [], dependencies: [],
     description: "Typography for article or Markdown HTML: headings, lists, links, quotes, code, tables and pictures.",
     examples: [{ id: "prose-demo" }],
@@ -1332,7 +1358,7 @@ export const COMPONENT_SECTIONS: [string, string[]][] = [
   ["Forms", ["button", "copy-button", "field", "input", "input-group", "input-otp", "number-field", "tag-input", "textarea", "file-upload", "label", "checkbox", "radio-group", "switch", "slider", "rating", "select", "combobox", "toggle-group", "calendar", "date-picker", "cart", "time-slots", "swatch-picker"]],
   ["Simulation & controls", ["knob", "gauge", "status-indicator", "time-series-chart"]],
   ["App kit", ["app-shell", "dashboard", "command-palette"]],
-  ["Layout", ["layout", "card", "tabs", "accordion", "separator", "site-header", "site-footer", "prose"]],
+  ["Layout", ["layout", "card", "tabs", "accordion", "separator", "site-header", "site-footer", "prose", "hero", "pricing"]],
   ["Overlays", ["dialog", "alert-dialog", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "tooltip"]],
   ["Feedback", ["alert", "toast", "progress", "stepper", "skeleton"]],
   ["Data display", ["table", "data-table", "badge", "avatar", "key-hint", "carousel", "photo-gallery", "media-library", "board", "event-timeline"]],
@@ -1396,7 +1422,7 @@ export const NAV: NavGroup[] = [
   },
 ];
 /** Marked New in the sidebar: what came in the last two releases (0.35, 0.36) and the Spatial kit. */
-export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "site-header", "site-footer", "prose", "board", "event-timeline", "cart", "time-slots", "swatch-picker", "tool-dock", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud"];
+export const NEW_COMPONENTS = [...SPATIAL_COMPONENTS, "field", "number-field", "combobox", "alert-dialog", "copy-button", "input-group", "tag-input", "file-upload", "rating", "date-picker", "stepper", "hover-card", "context-menu", "site-header", "site-footer", "prose", "board", "event-timeline", "cart", "time-slots", "swatch-picker", "tool-dock", "message", "composer", "trace", "carousel", "input-otp", "radial-menu", "photo-gallery", "media-library", "key-hint", "game-hud", "hero", "pricing"];
 
 export const pageByPath = (path: string) => pages.find((p) => p.path === path);
 

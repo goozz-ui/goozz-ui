@@ -6,6 +6,7 @@ import { Sprout } from "@goozz-ui/icons";
 
 const links = [
   { label: "Classes", href: "/#classes" },
+  { label: "Prices", href: "/#prices" },
   { label: "Journal", href: "/journal" },
   { label: "Visit", href: "/visit" },
 ];
@@ -26,7 +27,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       <SiteFooter
         brand="Fern Hollow Pottery"
         columns={[
-          { title: "Studio", links: [{ label: "Classes", href: "/#classes" }, { label: "Journal", href: "/journal" }] },
+          { title: "Studio", links: [{ label: "Classes", href: "/#classes" }, { label: "Prices", href: "/#prices" }, { label: "Journal", href: "/journal" }] },
           { title: "Visit", links: [{ label: "Address and message", href: "/visit" }] },
         ]}
         linkAs={Link}

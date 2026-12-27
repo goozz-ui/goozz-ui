@@ -1749,6 +1749,43 @@
       ]
     },
     {
+      "name": "hero",
+      "type": "registry:ui",
+      "title": "Hero",
+      "description": "The opening of a page: title, description, actions and a picture.",
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/hero.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "type": "registry:ui",
+      "title": "Pricing",
+      "description": "Plans side by side on one sheet, with a suggested one.",
+      "dependencies": [
+        "@goozz-ui/icons"
+      ],
+      "registryDependencies": [
+        "utils",
+        "goozz-ui/goozz-ui/goozz-theme",
+        "goozz-ui/goozz-ui/badge",
+        "goozz-ui/goozz-ui/card"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pricing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prose",
       "type": "registry:ui",
       "title": "Prose",

@@ -9,6 +9,9 @@ The 3D kit gets the cozy look: hand-built scenes, illustrated water and Paper in
 - Spatial Water: illustrated water for a miniature scene, with pale shallows, a deep blue further out, light on the bed and foam round the shores you name.
 - Paper in 3D, VR and AR: the outermost board is a torn sheet of thin card with soft folds and a stained rim. Buttons, fields, washes and patches on it are flat ink, as in 2D.
 - `stone`, a new surface for `SpatialWorld`, `SpatialSurface` and `SpatialModel`.
+- Hero: the opening of a page, with a title, a short line, actions and a picture. It folds by its own width.
+- Pricing: plans side by side on one sheet, with a suggested plan marked by a badge. They stack when the sheet is narrow.
+- Starters: the home pages of Cozy Site, Cozy Shop and Cozy Booking now open with Hero, and Cozy Site shows its prices with Pricing.
 
 ### Changed
 

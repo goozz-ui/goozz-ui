@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing",
+  "title": "Pricing",
+  "description": "Plans side by side on one sheet, with a suggested one.",
+  "dependencies": [
+    "@goozz-ui/icons"
+  ],
+  "registryDependencies": [
+    "utils",
+    "goozz-ui/goozz-ui/goozz-theme",
+    "goozz-ui/goozz-ui/badge",
+    "goozz-ui/goozz-ui/card"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/pricing.tsx",
+      "content": "import * as React from \"react\";\nimport { Check } from \"@goozz-ui/icons\";\nimport { cn } from \"@/lib/utils\";\nimport { Badge } from \"./badge\";\nimport { Card } from \"./card\";\n\nexport type PricingPlan = {\n  id: string;\n  name: React.ReactNode;\n  /** Ready text: format money yourself (formatMoney). */\n  price: React.ReactNode;\n  period?: React.ReactNode;\n  description?: React.ReactNode;\n  features?: readonly React.ReactNode[];\n  action?: React.ReactNode;\n  /** Marks the suggested plan. */\n  badge?: React.ReactNode;\n};\n\ntype PricingProps = Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  plans: readonly PricingPlan[];\n  heading?: \"h2\" | \"h3\" | \"h4\";\n};\n\n/** Plans side by side on one sheet, stacked when the sheet is narrow. */\nfunction Pricing({ plans, heading: Heading = \"h3\", className, ...props }: PricingProps) {\n  return (\n    <Card data-slot=\"pricing\" className={cn(\"gz-pricing\", className)} {...props}>\n      <ul role=\"list\" className=\"gz-pricing__plans\">\n        {plans.map((plan) => (\n          <li key={plan.id} className=\"gz-pricing__plan\" data-suggested={plan.badge ? true : undefined}>\n            <div className=\"gz-pricing__head\">\n              <Heading className=\"gz-card__title gz-pricing__name\">{plan.name}</Heading>\n              {plan.badge && <Badge>{plan.badge}</Badge>}\n            </div>\n            <p className=\"gz-pricing__price\">\n              <span className=\"gz-pricing__amount\">{plan.price}</span>\n              {plan.period && <> <span className=\"gz-pricing__period\">{plan.period}</span></>}\n            </p>\n            {plan.description && <p className=\"gz-pricing__description\">{plan.description}</p>}\n            {plan.features && plan.features.length > 0 && (\n              <ul role=\"list\" className=\"gz-pricing__features\">\n                {plan.features.map((feature, i) => (\n                  <li key={i}><Check aria-hidden />{feature}</li>\n                ))}\n              </ul>\n            )}\n            {plan.action && <div className=\"gz-pricing__action\">{plan.action}</div>}\n          </li>\n        ))}\n      </ul>\n    </Card>\n  );\n}\n\nexport { Pricing };\nexport type { PricingProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
