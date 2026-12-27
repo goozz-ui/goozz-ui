@@ -1,6 +1,8 @@
 # Goozz UI changelog
 
-## Unreleased
+## 0.44.0 · 2026-12-27
+
+The 3D kit gets the cozy look: hand-built scenes, illustrated water and Paper in 3D.
 
 ### Added
 
