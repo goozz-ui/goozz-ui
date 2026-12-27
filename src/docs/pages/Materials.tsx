@@ -32,7 +32,7 @@ function Scene({ id }: { id: string }) {
 }
 
 const changes = [
-  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Flat ink on the sheet; the main action is coloured", "Pastel sheet in crayon with a pencil outline and a clay wall", "Compact, flat controls"],
+  ["Controls", "Raised blocks with a wall", "Clear glass capsules: a light blur, a thin bright rim and a soft floating shadow (buttons, select, tabs, toggles, checkbox, radio, calendar days)", "Scraps and slips of the same paper: torn buttons, dyed when they carry colour, and fields with a smooth cut that lie flat on a sheet", "Pastel sheet in crayon with a pencil outline and a clay wall", "Compact, flat controls"],
   ["Prominent actions", "Coloured plastic", "Tinted glass (primary, success, destructive, reward, secondary), and tinted glass badges", "One flat coloured pill", "Crayon-filled blocks with a dark pencil outline", "Solid palette colours"],
   ["Panels and boards", "Plastic boards", "Regular glass: stronger blur and luminosity so text reads (cards, alerts, accordions, tables, calendar, dialogs, sheets, menus, popovers, toasts)", "A torn sheet with a soft shadow", "Pale paper sheet with pencil hatching", "Thin borders and subtle shadows"],
   ["Fields", "Sunken wells", "Clear wells with a soft inner shadow (inputs, search, facets)", "A light wash over one ruled line", "Sunken sketched wells", "Flat fields with focus rings"],
@@ -93,7 +93,7 @@ const PANELS: Panel[] = [
     avoid: ["Flat, plain backgrounds: there is nothing for the glass to show, so it reads as grey. Add gz-glass-backdrop or an image"],
   },
   {
-    id: "paper", name: "Paper", badge: "data-material=\"paper\"", attr: "paper", essence: "One quiet torn sheet. What lies on it is flat ink.",
+    id: "paper", name: "Paper", badge: "data-material=\"paper\"", attr: "paper", essence: "One quiet torn sheet. Fields lie flat on it, and buttons are scraps of dyed paper.",
     principles: [
       ["One sheet, one edge", <>Only the outer container is a sheet: a card, a dialog, a menu, a tool dock. Its edge is torn in long round waves, and nothing inside it gets an outline of its own.</>],
       ["Round, never ragged", <>Every tear and fold is round. The folds are soft hollows, and the rim is a little darker, as if warmed by a lamp (<code className="doc-inline">--gz-sheet</code>, <code className="doc-inline">--gz-sheet-shadow</code>).</>],
