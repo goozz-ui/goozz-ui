@@ -219,3 +219,13 @@ for (const [slug, name] of [["ben-gio", "Ben-Gio"], ["guong-nuoc", "Guong-Nuoc"]
   assert.match(read("public" + downloads[0].file), /<html lang="en"/);
   assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : /Drag the wheel/);
 });
+
+test("Play gallery stills exist and the mill opens the grid", () => {
+  const gallery = read("src/play/components/Shelf.tsx");
+  const entries = [...gallery.matchAll(/^  "([a-z-]+)": (true|false),$/gm)];
+  assert.equal(entries[0][1], "guong-nuoc");
+  assert.deepEqual(entries.map(([, slug]) => slug).sort(), store.map(({ id }) => id).sort());
+  for (const [, slug, still] of entries) if (still === "true") {
+    assert.ok(existsSync(new URL(`public/play/art/gallery/${slug}.webp`, root)), slug);
+  }
+});

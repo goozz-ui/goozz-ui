@@ -1,26 +1,48 @@
-import { SHELVES, type PlayItem } from "../data/inventory";
+import type { PlayItem } from "../data/inventory";
+import { ART_BASE, capsuleArt } from "../art";
 import { useProgress } from "../progress";
-import { Tile } from "./Tile";
-import { iconFor } from "./icons";
+import { PlayLink } from "../router";
+import { PlayButton } from "./PlayButton";
 
-/** A grid of capsules: every item in view, no sideways scrolling. */
-export function Shelf({ shelfId, items }: { shelfId: (typeof SHELVES)[number]["id"]; items: PlayItem[] }) {
-  const shelf = SHELVES.find((s) => s.id === shelfId)!;
-  const Icon = iconFor(shelf.icon);
+// Full-bleed stills avoid cropping the headlines on the wider store covers.
+const gallery: Record<string, boolean> = {
+  "guong-nuoc": false,
+  "last-vesper": true,
+  "mochi-moon": false,
+  "ben-gio": false,
+  "duck-siege": true,
+  "memory-match": true,
+  "understory": true,
+  "pump-station": true,
+  "bop-the-mole": true,
+  "honeyhill": true,
+  "paper-film": true,
+  "tiny-farm": true,
+  "aegon-film": true,
+  "bloomguard": true,
+  "launch-film": true,
+};
+
+export function Shelf({ items }: { items: PlayItem[] }) {
   const progress = useProgress();
-  const opened = items.filter((i) => progress.state.collected.includes(i.id)).length;
-  const id = `shelf-${shelf.id}`;
+  const order = Object.keys(gallery);
+  const rank = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
   return (
-    <section className="pl-shelf" aria-labelledby={`${id}-h`} id={id}>
-      <header className="pl-shelf__head">
-        <div>
-          <h2 id={`${id}-h`} className="pl-h2"><Icon size={26} aria-hidden /> {shelf.title}</h2>
-          <p className="pl-muted">{shelf.blurb} <span className="pl-count" aria-label={`${opened} of ${items.length} opened`}>{opened}/{items.length}</span></p>
-        </div>
-      </header>
-      <ul className="pl-row" aria-label={`${shelf.title}, ${items.length} items`}>
-        {items.map((item) => <li key={item.id} className="pl-row__item"><Tile item={item} /></li>)}
-      </ul>
-    </section>
+    <ul className="pl-grid pl-board" aria-label="Browse works">
+      {[...items].sort((a, b) => rank(a.id) - rank(b.id)).map((item, i) => {
+        const art = capsuleArt(item.id);
+        const still = gallery[item.id];
+        const collected = progress.state.collected.includes(item.id);
+        return (
+          <li className="pl-tile" key={item.id} data-work={item.id}>
+            <PlayLink to={`/${item.id}`} className="pl-tile__link">
+              <img src={still ? `${ART_BASE}/gallery/${item.id}.webp` : art?.src} srcSet={still ? undefined : art?.srcSet} sizes="(max-width: 659px) 48vw, 320px" alt="" loading={i < 5 ? "eager" : "lazy"} />
+              <span>{item.title}{collected && <small>Collected</small>}</span>
+            </PlayLink>
+            <PlayButton item={item} />
+          </li>
+        );
+      })}
+    </ul>
   );
 }

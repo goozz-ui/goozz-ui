@@ -1,9 +1,7 @@
-import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { QuestScroll, Trophy, Sparkles } from "@goozz-ui/icons";
-import { SHELVES } from "../data/inventory";
 import { QUEST_STEPS } from "../data/howto";
 import { REPO } from "../config";
 import { PlayLink } from "../router";
@@ -11,9 +9,9 @@ import { useProgress } from "../progress";
 import { useStore } from "../store";
 import { Hero } from "../components/Hero";
 import { Shelf } from "../components/Shelf";
-import { Tile } from "../components/Tile";
 
-const FEATURED = ["guong-nuoc", "launch-film", "tiny-farm", "aegon-film", "pump-station"];
+/** The featured slots, in order: the launch film first, then a game, a film and a 3D scene. */
+const FEATURED = ["launch-film", "tiny-farm", "aegon-film", "pump-station"];
 
 export function StorePage() {
   const { items, results, shelf, q } = useStore();
@@ -48,30 +46,16 @@ export function StorePage() {
       </section>
   );
 
-  if (results) {
-    return (
-      <div className="pl-page pl-edition" id="catalogue">
+  const all = shelf === "all" && !results;
+  const visible = results ?? items.filter((item) => shelf === "all" || item.category === shelf);
+  return (
+    <div className="pl-page pl-edition" id="catalogue">
+      {results ? <>
         <h1 className="pl-h1">Search results</h1>
         <p className="pl-muted" role="status" aria-live="polite">{results.length === 0 ? `Nothing matches "${q}". Try a word like game, farm, 3D or film.` : `${results.length} ${results.length === 1 ? "item matches" : "items match"} "${q}".`}</p>
-        <ul className="pl-grid">{results.map((item) => <li key={item.id}><Tile item={item} /></li>)}</ul>
-      </div>
-    );
-  }
-  return (
-    <div className="pl-page pl-edition">
-      <h1 className="gz-sr-only">Goozz Play: games, apps and films made with Goozz</h1>
-      {shelf === "all" && <Hero slides={slides} />}
-
-      <div id="catalogue">
-        {shelf === "all"
-          ? SHELVES.map((s) => (
-            <Fragment key={s.id}>
-              <Shelf shelfId={s.id} items={items.filter((it) => it.category === s.id)} />
-            </Fragment>
-          ))
-          : <Shelf shelfId={shelf} items={items.filter((i) => i.category === shelf)} />}
-      </div>
-      {shelf === "all" && SPOTLIGHT}
+      </> : <h1 className="gz-sr-only">Goozz Play: games, apps and films made with Goozz</h1>}
+      <Shelf items={visible} />
+      {all && <div className="pl-extras"><Hero slides={slides} />{SPOTLIGHT}</div>}
     </div>
   );
 }
