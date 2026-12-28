@@ -153,6 +153,10 @@ test("the art pipeline: every store item has a capsule (1x, 2x, 3x) with alt tex
     return null;
   };
   for (const e of store) {
+    if (releases[e.id].still) {
+      const [w, h] = size(`gallery/${e.id}.webp`);
+      assert.ok(w >= 560 && h >= 660, `${e.id} has a high-density gallery still`);
+    }
     const c = manifest.capsules[e.id];
     assert.ok(c?.alt && c.alt.length <= 140, `${e.id} has a capsule with short alt text`);
     for (const [k, w] of [["file", 616], ["file2x", 1232], ["file3x", 1848]]) {
