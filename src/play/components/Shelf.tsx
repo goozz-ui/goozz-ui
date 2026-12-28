@@ -1,10 +1,8 @@
-import { releases, type PlayItem } from "../data/inventory";
+import { releases, releaseDate, type PlayItem } from "../data/inventory";
 import { ART_BASE, capsuleArt } from "../art";
 import { useProgress } from "../progress";
 import { PlayLink } from "../router";
 import { PlayButton } from "./PlayButton";
-
-const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export function Shelf({ items }: { items: PlayItem[] }) {
   const progress = useProgress();
@@ -21,7 +19,7 @@ export function Shelf({ items }: { items: PlayItem[] }) {
               <div className="pl-caption">
                 <span className="pl-genre">{genre}{collected && <span aria-label="Collected"> ✓</span>}</span>
                 <strong>{item.title}</strong>
-                <time dateTime={at}>{date.format(new Date(at))}</time>
+                <time dateTime={at}>{releaseDate.format(new Date(at))}</time>
               </div>
             </PlayLink>
             <PlayButton item={item} />

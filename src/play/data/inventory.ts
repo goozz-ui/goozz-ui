@@ -141,8 +141,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       ...(file ? {
         terms: "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
         downloads: [
-          { file: `/play/assets/${d.slug}/${file}.html`, label: "Download free · Offline HTML" },
-          { file: `/play/assets/${d.slug}/${file}.glb`, label: "Download free · 3D model" },
+          { file: `/play/assets/${d.slug}/${file}.html`, label: "Download offline HTML" },
+          { file: `/play/assets/${d.slug}/${file}.glb`, label: "Download 3D model (GLB)" },
         ],
       } : {}),
       get: {
@@ -285,6 +285,7 @@ export const groupsOf = (items: readonly PlayItem[]): Record<string, string[]> =
 /** The store sells only finished games and apps; the rest of the inventory is the library the docs showcase. */
 const SHELF_IDS: readonly string[] = SHELVES.map((s) => s.id);
 export const isStoreItem = (i: PlayItem) => SHELF_IDS.includes(i.category);
+export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 // UTC start of the first successful Pages release containing each work.
 // Works shipped together keep their original catalogue order.
 export const releases: Record<string, { at: string; genre: string; still?: boolean }> = {

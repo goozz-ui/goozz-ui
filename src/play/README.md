@@ -25,6 +25,8 @@ same data), a sitemap entry per page and a store section in `llms.txt` / `llms-f
 
 ## Art
 
+Item pages use full gameplay frames from `public/play/art/screens` and separate 348 × 210 thumbnails. Match the one-based file numbers to `data/screenshots.ts`. Keep loading screens out of the strip and check each capture before shipping. The inventory test checks captions, dimensions and preview pairs. Films keep their own player.
+
 Every capsule and featured backdrop in `public/play/art/` is **made from the real products**, never by an image model, and listed in
 `art/manifest.json`. `scripts/launch-shots.mjs --store` (the `launch-shots` skill, `.claude/skills/launch-shots/`) mounts each game or app
 alone on the dev-only harness `shots.html` (the same docs example the player at `/play/<id>/play` runs), plays it for a few seconds so the

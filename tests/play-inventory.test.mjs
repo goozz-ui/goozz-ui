@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { AEGON_VIDEO, releases, STORE_DEMOS, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
 import { playMeta, playRoutes } from "../src/play/meta.ts";
+import { screenshots } from "../src/play/data/screenshots.ts";
 import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
 
 test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typed here): the store keeps only the complete products, the Playground keeps everything", () => {
@@ -153,6 +154,16 @@ test("the art pipeline: every store item has a capsule (1x, 2x, 3x) with alt tex
     return null;
   };
   for (const e of store) {
+    if (e.game) {
+      const shots = screenshots[e.id];
+      assert.ok(shots?.length >= 3 && new Set(shots).size === shots.length, e.id);
+      shots.forEach((caption, i) => {
+        const path = `screens/${e.id}-${i + 1}`;
+        const [w, h] = size(`${path}.webp`);
+        assert.ok(caption.trim() && w >= 1200 && h >= 720, path);
+        assert.deepEqual(size(`${path}-sm.webp`), [348, 210]);
+      });
+    }
     if (releases[e.id].still) {
       const [w, h] = size(`gallery/${e.id}.webp`);
       assert.ok(w >= 560 && h >= 660, `${e.id} has a high-density gallery still`);
