@@ -371,6 +371,14 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
       if (headings.filter((h) => h === 1).length !== 1) fail(key, "not exactly one h1");
       const landmarks = await page.evaluate(() => ({ main: document.querySelectorAll("main").length, header: document.querySelectorAll("header.pl-top").length, nav: document.querySelectorAll("nav[aria-label]").length }));
       if (landmarks.main !== 1 || landmarks.header !== (route === "/play/memory-match/play/" ? 0 : 1)) fail(key, `landmarks ${JSON.stringify(landmarks)}`);
+      if (await page.locator(".pl-item").count()) {
+        const matchesHeader = await page.locator(".pl-item").evaluate((item) => {
+          const nav = getComputedStyle(document.querySelector(".pl-top"));
+          const detail = getComputedStyle(item);
+          return nav.backgroundColor === detail.backgroundColor && nav.color === detail.color;
+        });
+        if (!matchesHeader) fail(key, "Item page and navigation use different palette colours");
+      }
       const violations = await axe(page, "body");
       report.pages[key] = { axeStage: violations, headings: headings.length };
       for (const v of violations) fail(key, `axe ${v.id} (${v.impact}, ${v.count}): ${v.nodes.join(" | ")}`);

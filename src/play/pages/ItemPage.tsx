@@ -39,7 +39,6 @@ export function ItemPage({ id }: { id: string }) {
   const kind = item.category === "apps" ? "app" : item.category === "games" ? "game" : "film";
   return (
     <div className="pl-item">
-      <div className="pl-item__backdrop" aria-hidden><Cover item={item} size="page" /></div>
       <div className="pl-page">
         <nav aria-label="Breadcrumb" className="pl-crumbs">
           <ol>
@@ -69,7 +68,7 @@ export function ItemPage({ id }: { id: string }) {
           {item.game && (
             <div className="pl-launch">
               <strong>{item.play.label} {item.title}</strong>
-              <div><span>Free</span><PlayButton item={item} variant="success" size="lg">{item.category === "apps" ? "Launch app" : "Play game"}</PlayButton></div>
+              <div><span>Free</span><PlayButton item={item} size="lg">{item.category === "apps" ? "Launch app" : "Play game"}</PlayButton></div>
             </div>
           )}
           <aside className="pl-item__side" aria-label="Downloads and links">
@@ -77,7 +76,7 @@ export function ItemPage({ id }: { id: string }) {
               <section>
                 <h2>Free downloads</h2>
                 {item.downloads.map(({ file, label }) => (
-                  <Button asChild key={file} variant="secondary">
+                  <Button asChild key={file} variant="outline">
                     <a href={file} download><Download size={18} tint={false} aria-hidden />{label}</a>
                   </Button>
                 ))}
