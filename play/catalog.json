@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 15 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -28,6 +28,7 @@
       "title": "Apps",
       "description": "Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.",
       "items": [
+        "savanna",
         "guong-nuoc",
         "ben-gio",
         "pump-station"
@@ -45,6 +46,48 @@
     }
   ],
   "items": [
+    {
+      "id": "savanna",
+      "title": "Savanna · Before the Rain",
+      "shelf": "Apps",
+      "tagline": "Two lions at the waterhole",
+      "pitch": "Follow a lion and lioness from the waterhole to the shade of an acacia.",
+      "description": "Follow a lion and lioness from the waterhole to the shade of an acacia. Guide them up a branch or onto a rocky ledge, watch fish weave between submerged stones, then bring in the rain and see where the pair take shelter.",
+      "tags": [
+        "3D",
+        "diorama",
+        "wildlife",
+        "lions",
+        "weather",
+        "offline"
+      ],
+      "inside": [
+        "Two lions to guide, feed and follow",
+        "A climbable acacia and rock ledge",
+        "Nine fish in a shallow pond",
+        "Sun, wind and rain that change how the lions behave"
+      ],
+      "url": "https://www.goozz.io/play/savanna/",
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/savanna/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-savanna.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-savanna.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Use Pond to watch the fish or Rain to send both lions to shelter. The GLB is a static scene."
+      }
+    },
     {
       "id": "guong-nuoc",
       "title": "Guồng Nước · The Bamboo Mill",
