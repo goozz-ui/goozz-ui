@@ -1,6 +1,6 @@
 # Bến Gió
 
-Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. The controls are in Vietnamese.
+Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. Choose Workshop, then Objects to explore all 81 pieces.
 
 Open Code to copy the example or Inspect to adjust the stage and appearance.
 
