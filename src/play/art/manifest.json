@@ -1,6 +1,12 @@
 {
   "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
+    "ben-gio": {
+      "file": "ben-gio.webp",
+      "file2x": "ben-gio@2x.webp",
+      "file3x": "ben-gio@3x.webp",
+      "alt": "A scarlet carp lantern above a basket boat by the open doors of a riverside workshop in Hội An."
+    },
     "pump-station": {
       "file": "pump-station.webp",
       "file2x": "pump-station@2x.webp",

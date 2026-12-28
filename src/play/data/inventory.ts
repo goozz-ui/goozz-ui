@@ -21,7 +21,7 @@ export type LibraryCategory = "kits" | "style" | "agents";
 
 export const SHELVES: { id: PlayCategory; title: string; short: string; blurb: string; icon: string }[] = [
   { id: "games", title: "Games", short: "Games", blurb: "Small games you can play right now, built only from kit parts.", icon: "Gamepad2" },
-  { id: "apps", title: "Apps", short: "Apps", blurb: "A 3D control room you can run in the browser: desktop, VR and AR.", icon: "InventoryBag" },
+  { id: "apps", title: "Apps", short: "Apps", blurb: "Explore a lantern workshop or run a 3D control room in your browser.", icon: "InventoryBag" },
   { id: "films", title: "Films", short: "Films", blurb: "Films made with the kit itself, frame by frame.", icon: "Play" },
 ];
 
@@ -61,6 +61,7 @@ export type PlayItem = {
   external?: { href: string; label: string };
   /** Replaces "Free and open source (MIT)." on the item page, for an item whose own licence is not stated here (a video published elsewhere). */
   terms?: string;
+  downloads?: { file: string; label: string }[];
   /** The Get panel. */
   get: { install?: string; samples: CodeSample[]; note?: string };
   /** A game or app the store runs itself (/play/<id>/play): the docs example it is, loaded lazily. `flush` for a full-bleed 3D scene. */
@@ -92,6 +93,8 @@ export const firstSentence = (text: string) => {
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).trimEnd()}…`);
 
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
+  "ben-gio": { tagline: "A lantern workshop in Hội An", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "Vietnamese", "offline"], parts: ["GameShell"],
+    inside: ["81 individually selectable workshop objects", "A silk lantern that swings with the wind", "A floating basket boat and a detachable mooring line", "Goozz Liquid Glass controls"] },
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
   "understory": { tagline: "A wild valley, open to walk", art: { icon: "Globe", tone: "success", kit: "tree" }, tags: ["game", "exploration", "3D"], parts: ["GameShell", "GameShellStage", "QuestTracker", "GameMap", "DayClock", "Progress", "Button", "Card"], inside: ["An open valley with six stories, from dawn mist to a night with wolves", "Red deer, wolves and ravens that react to you", "Field notes, a valley map and touch controls"] },
@@ -116,8 +119,8 @@ const partsSample = (names: readonly string[]): CodeSample => {
 };
 
 /** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
-export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "pump-station"] as const;
-const appCategory = (slug: string): PlayCategory => (slug === "pump-station" ? "apps" : "games");
+export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "ben-gio", "pump-station"] as const;
+const appCategory = (slug: string): PlayCategory => (slug === "pump-station" || slug === "ben-gio" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
   const { demos, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
@@ -130,12 +133,19 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
       tags: m?.tags ?? ["demo"], inside: m?.inside ?? [],
       art: m?.art ?? { icon: "Gamepad2", tone: "primary" },
-      play: { to: `/${d.slug}/play`, label: spatial ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "understory" || d.slug === "mochi-moon" || d.slug === "honeyhill" || d.slug === "last-vesper" || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
+      play: { to: `/${d.slug}/play`, label: appCategory(d.slug) === "apps" ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "ben-gio" || d.slug === "understory" || d.slug === "mochi-moon" || d.slug === "honeyhill" || d.slug === "last-vesper" || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
       parts: m?.parts,
+      ...(d.slug === "ben-gio" ? {
+        terms: "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+        downloads: [
+          { file: "/play/assets/ben-gio/Ben-Gio.html", label: "Download free · Offline HTML" },
+          { file: "/play/assets/ben-gio/Ben-Gio.glb", label: "Download free · 3D model" },
+        ],
+      } : {}),
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: "The full source of this game is the file below: read it, copy it, change it.",
+        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and use Vào xưởng to explore the workshop." : "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };

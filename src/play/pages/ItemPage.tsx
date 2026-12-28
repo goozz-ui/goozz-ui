@@ -76,6 +76,9 @@ export function ItemPage({ id }: { id: string }) {
             <div className="pl-buybox__thumb" aria-hidden><Cover item={item} size="thumb" /></div>
             <p className="pl-buybox__status">{collected ? <Badge variant="success"><Check size={14} tint={false} aria-hidden /> Collected</Badge> : <Badge variant="outline">Not collected yet</Badge>}</p>
             <PlayButton item={item} size="lg" className="pl-buybox__play" />
+            {item.downloads?.map(({ file, label }) => (
+              <Button asChild key={file} variant="secondary"><a href={file} download>{label}</a></Button>
+            ))}
             <ul className="pl-links">
               {item.docs && <li><a href={docsUrl(item.docs.to)}>{item.docs.label}</a></li>}
                             {item.external && <li><a href={item.external.href} rel="noopener">{item.external.label} <ExternalLink size={14} aria-hidden /></a></li>}

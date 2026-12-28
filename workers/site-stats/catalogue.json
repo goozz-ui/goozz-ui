@@ -1192,6 +1192,11 @@
       "group": "Demos"
     },
     {
+      "path": "/demos/ben-gio",
+      "title": "Bến Gió",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/pump-station",
       "title": "Pump Station (3D / VR / AR)",
       "group": "Demos"
