@@ -13,7 +13,7 @@ move to **play.goozz.io** with little work.
 | `PlayApp.tsx`, `router.tsx` | The store's shell (top bar, footer, toasts) and its own tiny router. It knows nothing about the docs router. |
 | `components/TopBar.tsx` | Keep the header independent of the gallery's `.pl-edition` so it stays consistent across store routes. Item pages select their category. The phone check in `scripts/a11y-audit.mjs` verifies the tabs remain usable with search open. |
 | `pages/`, `components/` | Store home, item page, collection, How to use Goozz; featured works, staggered image columns and filters. |
-| `data/inventory.ts` | The inventory: the store's items (nine games, three apps and three films) and the library pieces the docs' `/showcase` lists, built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
+| `data/inventory.ts` | The inventory: the store's items (nine games, four apps and three films) and the library pieces the docs' `/showcase` lists, built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
 | `data/source.ts` | **The only file that imports the docs site's data** (`@/docs/content`, fonts, the agent prompt, the icon count). |
 | `data/progress.ts`, `progress.tsx` | Collecting, achievements, rank, the chest (localStorage key `gz-play`, this device only). |
 | `data/howto.ts` | Install paths, quest steps and code samples of How to use Goozz. |
@@ -24,6 +24,8 @@ Prerendering (`scripts/prerender.mjs`) writes one HTML page per route (player ro
 same data), a sitemap entry per page and a store section in `llms.txt` / `llms-full.txt`.
 
 ## Art
+
+Savanna uses the offline WebGL document in `public/play/assets/savanna/` for both the player and the HTML download. The GLB in the same directory is a still scene. When releasing a new version, reload that file separately to check the pond edge and both animals. Check the Pond and Climb tree controls from the player.
 
 Item pages use full gameplay frames from `public/play/art/screens` and separate 348 × 210 thumbnails. Match the one-based file numbers to `data/screenshots.ts`. Keep loading screens out of the strip and check each capture before shipping. The inventory test checks captions, dimensions and preview pairs. Films keep their own player.
 

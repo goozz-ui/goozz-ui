@@ -12,14 +12,14 @@ import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, ro
 
 test("the demos, blocks and fonts are read from content.ts and fonts.ts (not typed here): the store keeps only the complete products, the Playground keeps everything", () => {
   assert.ok(demos.length >= 6 && blocks.length >= 3, `${demos.length} demos, ${blocks.length} blocks`);
-  // the store: the eight games and the 3D control room, each played in the store's own player
-  assert.deepEqual([...STORE_DEMOS], ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "guong-nuoc", "ben-gio", "pump-station"]);
+  // the store: games and apps, each played in the store's own player
+  assert.deepEqual([...STORE_DEMOS], ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "savanna", "guong-nuoc", "ben-gio", "pump-station"]);
   for (const slug of STORE_DEMOS) {
     const d = demos.find((x) => x.slug === slug);
     const e = items.find((x) => x.id === slug);
     assert.ok(d && e, slug);
-    assert.deepEqual(e.play, { to: `/${slug}/play`, label: slug === "pump-station" || slug === "ben-gio" || slug === "guong-nuoc" ? "Launch" : "Play", store: true }, `${slug} plays in the store`);
-    assert.deepEqual(e.game, { example: d.example, flush: spatialDemos.has(slug) || slug === "ben-gio" || slug === "guong-nuoc" || slug === "understory" || slug === "mochi-moon" || slug === "honeyhill" || slug === "last-vesper" || slug === "duck-siege" || slug === "bloomguard" }, `${slug} is the docs example itself (one source)`);
+    assert.deepEqual(e.play, { to: `/${slug}/play`, label: slug === "pump-station" || slug === "ben-gio" || slug === "guong-nuoc" || slug === "savanna" ? "Launch" : "Play", store: true }, `${slug} plays in the store`);
+    assert.deepEqual(e.game, { example: d.example, flush: spatialDemos.has(slug) || slug === "ben-gio" || slug === "guong-nuoc" || slug === "savanna" || slug === "understory" || slug === "mochi-moon" || slug === "honeyhill" || slug === "last-vesper" || slug === "duck-siege" || slug === "bloomguard" }, `${slug} is the docs example itself (one source)`);
     assert.ok(existsSync(new URL(`src/docs/examples/${d.example}.tsx`, root)), `${slug}: the example file`);
   }
   // not in the store: demo scenes and game screens
@@ -57,12 +57,12 @@ test("every item is complete, unique, in a known shelf, and the shelves are the 
   }
   for (const shelf of SHELVES) assert.ok(groupsOf(store)[shelf.id].length > 0, `shelf ${shelf.id} is not empty`);
   assert.deepEqual(groupsOf(store).games.sort(), ["bloomguard", "bop-the-mole", "duck-siege", "honeyhill", "last-vesper", "memory-match", "mochi-moon", "tiny-farm", "understory"]);
-  assert.deepEqual(groupsOf(store).apps.sort(), ["ben-gio", "guong-nuoc", "pump-station"]);
+  assert.deepEqual(groupsOf(store).apps.sort(), ["ben-gio", "guong-nuoc", "pump-station", "savanna"]);
   assert.deepEqual(groupsOf(store).films.sort(), ["aegon-film", "launch-film", "paper-film"]);
 });
 
 test("the store sells only complete products (games, apps, films); the library pieces go to the docs showcase", () => {
-  assert.equal(store.length, 15);
+  assert.equal(store.length, 16);
   assert.deepEqual(library.map((e) => e.id).sort(), ["agent-prompt", "game-kit", "goozz-paper", "goozz-sans", "icons", "materials", "mcp", "palettes", "skills", "sound", "spatial", "unity"]);
   for (const g of LIBRARY_GROUPS) assert.ok(library.some((e) => e.category === g.id), g.id);
   assert.equal(store.length + library.length, items.length);
@@ -226,19 +226,19 @@ test("the store's routes and meta", () => {
   assert.match(playMeta("/nope", store).title, /Not found/);
 });
 
-for (const [slug, name] of [["ben-gio", "Ben-Gio"], ["guong-nuoc", "Guong-Nuoc"]]) test(slug + " offers the playable document and the separate model on this origin", () => {
+for (const [slug, name] of [["ben-gio", "Ben-Gio"], ["guong-nuoc", "Guong-Nuoc"], ["savanna", "Savanna"]]) test(slug + " offers the playable document and the separate model on this origin", () => {
   const downloads = store.find((e) => e.id === slug).downloads;
   assert.deepEqual(downloads.map((d) => d.file), [`/play/assets/${slug}/${name}.html`, `/play/assets/${slug}/${name}.glb`]);
   for (const { file } of downloads) assert.ok(existsSync(new URL("public" + file, root)), file);
   assert.ok(read(`src/docs/examples/demo-${slug}.tsx`).includes(downloads[0].file));
   assert.match(read("public" + downloads[0].file), /<html lang="en"/);
-  assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : /Drag the wheel/);
+  assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : slug === "savanna" ? /Climb tree/ : /Drag the wheel/);
 });
 
 test("Play releases are newest first across categories and within the same day", () => {
   assert.deepEqual(Object.keys(releases).sort(), store.map(({ id }) => id).sort());
   const sorted = storeItems([...items].reverse());
-  assert.deepEqual(sorted.slice(0, 3).map(e => e.id), ["guong-nuoc", "ben-gio", "understory"]);
+  assert.deepEqual(sorted.slice(0, 4).map(e => e.id), ["savanna", "guong-nuoc", "ben-gio", "understory"]);
   let previous = Infinity;
   for (const { id } of sorted) {
     const { at, genre, still } = releases[id];

@@ -70,3 +70,10 @@ The forest game's files in `public/play/understory/` are built from these source
   Quaternius, CC0 1.0. Jump and landing motion: the data used in this project was obtained from mocap.cs.cmu.edu. The database was
   created with funding from NSF EIA-0196217. It is free for use in research and commercial projects worldwide; BVH conversion by
   B. Hahne. Climb and pull-up are made for this game.
+
+## Savanna · Before the Rain
+
+The standalone Goozz Play diorama includes two lion models made with Tripo Studio.
+[Poly Haven](https://polyhaven.com/license) provides the Forest Slope environment
+and the Sandy Gravel, Bark Willow 02, Wood Table 001 and Rock Face 03 maps under CC0.
+The offline HTML embeds its library and font notices. The artwork is separate from the UI package.

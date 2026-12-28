@@ -1,6 +1,12 @@
 {
   "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
+    "savanna": {
+      "file": "savanna.webp",
+      "file2x": "savanna@2x.webp",
+      "file3x": "savanna@3x.webp",
+      "alt": "A lion and lioness at a waterhole between an acacia tree and a rock shelter."
+    },
     "guong-nuoc": {
       "file": "guong-nuoc.webp",
       "file2x": "guong-nuoc@2x.webp",
