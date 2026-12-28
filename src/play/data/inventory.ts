@@ -145,7 +145,7 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Lift an object to clear an obstacle." : "The full source of this game is the file below: read it, copy it, change it.",
+        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum." : "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };
