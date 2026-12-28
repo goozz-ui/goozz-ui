@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 14 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 15 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -26,8 +26,9 @@
     {
       "id": "apps",
       "title": "Apps",
-      "description": "Explore a lantern workshop or run a 3D control room in your browser.",
+      "description": "Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.",
       "items": [
+        "guong-nuoc",
         "ben-gio",
         "pump-station"
       ]
@@ -384,6 +385,47 @@
           }
         ],
         "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
+    {
+      "id": "guong-nuoc",
+      "title": "Guồng Nước · The Bamboo Mill",
+      "shelf": "Apps",
+      "tagline": "A bamboo water wheel at dusk",
+      "pitch": "Turn the bamboo wheel by hand or open the sluice and let the water take over.",
+      "description": "Turn the bamboo wheel by hand or open the sluice and let the water take over. Watch koi weave through the pond, tap the water for ripples and light the tea house at dusk.",
+      "tags": [
+        "3D",
+        "diorama",
+        "water",
+        "koi",
+        "offline"
+      ],
+      "inside": [
+        "A wheel driven by the stream",
+        "Four flow settings",
+        "A koi pond with interactive ripples",
+        "Dawn and dusk lighting"
+      ],
+      "url": "https://www.goozz.io/play/guong-nuoc/",
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/guong-nuoc/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-guong-nuoc.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-guong-nuoc.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model."
       }
     },
     {
