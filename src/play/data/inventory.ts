@@ -285,7 +285,27 @@ export const groupsOf = (items: readonly PlayItem[]): Record<string, string[]> =
 /** The store sells only finished games and apps; the rest of the inventory is the library the docs showcase. */
 const SHELF_IDS: readonly string[] = SHELVES.map((s) => s.id);
 export const isStoreItem = (i: PlayItem) => SHELF_IDS.includes(i.category);
-export const storeItems = (all: readonly PlayItem[]) => all.filter(isStoreItem);
+// UTC start of the first successful Pages release containing each work.
+// Works shipped together keep their original catalogue order.
+export const releases: Record<string, { at: string; genre: string; still?: boolean }> = {
+  "guong-nuoc": { at: "2026-12-28T13:28:40Z", genre: "Water mill" },
+  "ben-gio": { at: "2026-12-28T10:30:00Z", genre: "Workshop" },
+  "understory": { at: "2026-12-25T10:05:11Z", genre: "Exploration", still: true },
+  "mochi-moon": { at: "2026-12-16T07:23:03Z", genre: "Sandbox" },
+  "honeyhill": { at: "2026-12-15T10:43:46Z", genre: "Racing", still: true },
+  "bloomguard": { at: "2026-12-15T08:43:43Z", genre: "MOBA", still: true },
+  "last-vesper": { at: "2026-12-15T08:43:43Z", genre: "Fighting", still: true },
+  "duck-siege": { at: "2026-12-14T11:52:30Z", genre: "Tower defense", still: true },
+  "aegon-film": { at: "2026-12-14T07:29:04Z", genre: "Short film", still: true },
+  "tiny-farm": { at: "2026-12-14T06:51:08Z", genre: "Farming", still: true },
+  "memory-match": { at: "2026-12-14T06:51:08Z", genre: "Puzzle", still: true },
+  "bop-the-mole": { at: "2026-12-14T06:51:08Z", genre: "Arcade", still: true },
+  "pump-station": { at: "2026-12-14T06:51:08Z", genre: "Simulation", still: true },
+  "launch-film": { at: "2026-12-14T06:51:08Z", genre: "Short film", still: true },
+  "paper-film": { at: "2026-12-14T06:51:08Z", genre: "Short film", still: true },
+};
+export const storeItems = (all: readonly PlayItem[]) => all.filter(isStoreItem)
+  .sort((a, b) => releases[b.id].at.localeCompare(releases[a.id].at));
 export const libraryItems = (all: readonly PlayItem[]) => all.filter((i) => !isStoreItem(i));
 
 export { REPO } from "../config";

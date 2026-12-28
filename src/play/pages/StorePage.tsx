@@ -54,6 +54,7 @@ export function StorePage() {
         <h1 className="pl-h1">Search results</h1>
         <p className="pl-muted" role="status" aria-live="polite">{results.length === 0 ? `Nothing matches "${q}". Try a word like game, farm, 3D or film.` : `${results.length} ${results.length === 1 ? "item matches" : "items match"} "${q}".`}</p>
       </> : <h1 className="gz-sr-only">Goozz Play: games, apps and films made with Goozz</h1>}
+      {!results && <p className="pl-order">Newest releases</p>}
       <Shelf items={visible} />
       {all && <div className="pl-extras"><Hero slides={slides} />{SPOTLIGHT}</div>}
     </div>

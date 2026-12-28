@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { AEGON_VIDEO, STORE_DEMOS, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
+import { AEGON_VIDEO, releases, STORE_DEMOS, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
 import { playMeta, playRoutes } from "../src/play/meta.ts";
 import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
@@ -220,12 +220,15 @@ for (const [slug, name] of [["ben-gio", "Ben-Gio"], ["guong-nuoc", "Guong-Nuoc"]
   assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : /Drag the wheel/);
 });
 
-test("Play gallery stills exist and the mill opens the grid", () => {
-  const gallery = read("src/play/components/Shelf.tsx");
-  const entries = [...gallery.matchAll(/^  "([a-z-]+)": (true|false),$/gm)];
-  assert.equal(entries[0][1], "guong-nuoc");
-  assert.deepEqual(entries.map(([, slug]) => slug).sort(), store.map(({ id }) => id).sort());
-  for (const [, slug, still] of entries) if (still === "true") {
-    assert.ok(existsSync(new URL(`public/play/art/gallery/${slug}.webp`, root)), slug);
+test("Play releases are newest first across categories and within the same day", () => {
+  assert.deepEqual(Object.keys(releases).sort(), store.map(({ id }) => id).sort());
+  const sorted = storeItems([...items].reverse());
+  assert.deepEqual(sorted.slice(0, 3).map(e => e.id), ["guong-nuoc", "ben-gio", "understory"]);
+  let previous = Infinity;
+  for (const { id } of sorted) {
+    const { at, genre, still } = releases[id];
+    assert.ok(genre && Date.parse(at) <= previous, id);
+    previous = Date.parse(at);
+    if (still) assert.ok(existsSync(new URL(`public/play/art/gallery/${id}.webp`, root)), id);
   }
 });
