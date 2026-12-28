@@ -33,7 +33,7 @@ export function TopBar() {
   const pick = (s: typeof shelf) => {
     setShelf(s); setQ("");
     if (path !== "/") navigate("/");
-    else if (s !== "all") requestAnimationFrame(() => document.getElementById("catalogue")?.scrollIntoView({ block: "start" }));
+    else window.scrollTo(0, 0);
   };
   return (
     <header className="pl-top">

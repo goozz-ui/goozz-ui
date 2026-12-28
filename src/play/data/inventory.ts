@@ -21,7 +21,7 @@ export type LibraryCategory = "kits" | "style" | "agents";
 
 export const SHELVES: { id: PlayCategory; title: string; short: string; blurb: string; icon: string }[] = [
   { id: "games", title: "Games", short: "Games", blurb: "Small games you can play right now, built only from kit parts.", icon: "Gamepad2" },
-  { id: "apps", title: "Apps", short: "Apps", blurb: "Explore a lantern workshop or run a 3D control room in your browser.", icon: "InventoryBag" },
+  { id: "apps", title: "Apps", short: "Apps", blurb: "Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.", icon: "InventoryBag" },
   { id: "films", title: "Films", short: "Films", blurb: "Films made with the kit itself, frame by frame.", icon: "Play" },
 ];
 
@@ -93,6 +93,8 @@ export const firstSentence = (text: string) => {
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).trimEnd()}…`);
 
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
+  "guong-nuoc": { tagline: "A bamboo water wheel at dusk", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "water", "koi", "offline"], parts: ["GameShell", "GameShellStage"],
+    inside: ["A wheel driven by the stream", "Four flow settings", "A koi pond with interactive ripples", "Dawn and dusk lighting"] },
   "ben-gio": { tagline: "A lantern workshop in Hội An", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "Hội An", "offline"], parts: ["GameShell"],
     inside: ["81 individually selectable workshop objects", "A silk lantern that swings with the wind", "A floating basket boat and a detachable mooring line", "Goozz Liquid Glass controls"] },
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
@@ -119,8 +121,8 @@ const partsSample = (names: readonly string[]): CodeSample => {
 };
 
 /** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
-export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "ben-gio", "pump-station"] as const;
-const appCategory = (slug: string): PlayCategory => (slug === "pump-station" || slug === "ben-gio" ? "apps" : "games");
+export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "guong-nuoc", "ben-gio", "pump-station"] as const;
+const appCategory = (slug: string): PlayCategory => (slug === "pump-station" || slug === "ben-gio" || slug === "guong-nuoc" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
   const { demos, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
@@ -128,24 +130,25 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
   const demoItem = (d: InputExample, spatialSet: ReadonlySet<string>): PlayItem => {
     const m = DEMO_META[d.slug];
     const spatial = spatialSet.has(d.slug);
+    const file = d.slug === "ben-gio" ? "Ben-Gio" : d.slug === "guong-nuoc" ? "Guong-Nuoc" : "";
     return {
       id: d.slug, category: appCategory(d.slug), title: d.title.replace(/\s*\(.*\)$/, ""),
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
       tags: m?.tags ?? ["demo"], inside: m?.inside ?? [],
       art: m?.art ?? { icon: "Gamepad2", tone: "primary" },
-      play: { to: `/${d.slug}/play`, label: appCategory(d.slug) === "apps" ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || d.slug === "ben-gio" || d.slug === "understory" || d.slug === "mochi-moon" || d.slug === "honeyhill" || d.slug === "last-vesper" || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
+      play: { to: `/${d.slug}/play`, label: appCategory(d.slug) === "apps" ? "Launch" : "Play", store: true }, game: { example: d.example, flush: spatial || !!file || d.slug === "understory" || d.slug === "mochi-moon" || d.slug === "honeyhill" || d.slug === "last-vesper" || d.slug === "duck-siege" || d.slug === "bloomguard" }, source: d.slug === "bloomguard" ? "src/docs/bloomguard/main.jsx" : `src/docs/examples/${d.example}.tsx`,
       parts: m?.parts,
-      ...(d.slug === "ben-gio" ? {
+      ...(file ? {
         terms: "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
         downloads: [
-          { file: "/play/assets/ben-gio/Ben-Gio.html", label: "Download free · Offline HTML" },
-          { file: "/play/assets/ben-gio/Ben-Gio.glb", label: "Download free · 3D model" },
+          { file: `/play/assets/${d.slug}/${file}.html`, label: "Download free · Offline HTML" },
+          { file: `/play/assets/${d.slug}/${file}.glb`, label: "Download free · 3D model" },
         ],
       } : {}),
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum." : "The full source of this game is the file below: read it, copy it, change it.",
+        note: d.slug === "guong-nuoc" ? "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model." : d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum." : "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };

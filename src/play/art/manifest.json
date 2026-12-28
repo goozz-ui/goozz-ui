@@ -1,6 +1,12 @@
 {
   "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
+    "guong-nuoc": {
+      "file": "guong-nuoc.webp",
+      "file2x": "guong-nuoc@2x.webp",
+      "file3x": "guong-nuoc@3x.webp",
+      "alt": "A bamboo water wheel beside a lantern-lit tea house and a koi pond."
+    },
     "ben-gio": {
       "file": "ben-gio.webp",
       "file2x": "ben-gio@2x.webp",

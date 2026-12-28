@@ -13,8 +13,7 @@ import { Hero } from "../components/Hero";
 import { Shelf } from "../components/Shelf";
 import { Tile } from "../components/Tile";
 
-/** The featured slots, in order: the launch film first, then a game, a film and a 3D scene. */
-const FEATURED = ["launch-film", "tiny-farm", "aegon-film", "pump-station"];
+const FEATURED = ["guong-nuoc", "launch-film", "tiny-farm", "aegon-film", "pump-station"];
 
 export function StorePage() {
   const { items, results, shelf, q } = useStore();
@@ -51,7 +50,7 @@ export function StorePage() {
 
   if (results) {
     return (
-      <div className="pl-page" id="catalogue">
+      <div className="pl-page pl-edition" id="catalogue">
         <h1 className="pl-h1">Search results</h1>
         <p className="pl-muted" role="status" aria-live="polite">{results.length === 0 ? `Nothing matches "${q}". Try a word like game, farm, 3D or film.` : `${results.length} ${results.length === 1 ? "item matches" : "items match"} "${q}".`}</p>
         <ul className="pl-grid">{results.map((item) => <li key={item.id}><Tile item={item} /></li>)}</ul>
@@ -59,20 +58,20 @@ export function StorePage() {
     );
   }
   return (
-    <div className="pl-page">
+    <div className="pl-page pl-edition">
       <h1 className="gz-sr-only">Goozz Play: games, apps and films made with Goozz</h1>
-      <Hero slides={slides} />
+      {shelf === "all" && <Hero slides={slides} />}
 
       <div id="catalogue">
         {shelf === "all"
-          ? SHELVES.map((s, i) => (
+          ? SHELVES.map((s) => (
             <Fragment key={s.id}>
               <Shelf shelfId={s.id} items={items.filter((it) => it.category === s.id)} />
-              {i === 1 && SPOTLIGHT}
             </Fragment>
           ))
           : <Shelf shelfId={shelf} items={items.filter((i) => i.category === shelf)} />}
       </div>
+      {shelf === "all" && SPOTLIGHT}
     </div>
   );
 }

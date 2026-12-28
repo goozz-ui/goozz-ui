@@ -33,7 +33,7 @@ export function Tile({ item, eager = false }: { item: PlayItem; eager?: boolean 
   const tilt = useTilt<HTMLDivElement>();
   const shelf = SHELVES.find((s) => s.id === item.category)!;
   return (
-    <Card className="pl-tile" data-collected={collected || undefined} data-category={item.category}>
+    <Card className="pl-tile" data-collected={collected || undefined} data-category={item.category} data-work={item.id}>
       <div className="pl-tile__media" {...tilt}>
         <Cover item={item} eager={eager} />
         <div className="pl-tile__reveal" aria-hidden="true">

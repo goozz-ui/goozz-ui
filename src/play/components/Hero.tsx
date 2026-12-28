@@ -1,7 +1,5 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tags } from "./Tags";
 import { SHELVES, type PlayItem } from "../data/inventory";
 import { heroArt, SIZES } from "../art";
 import { PlayLink } from "../router";
@@ -13,8 +11,8 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "./icons";
 const ROTATE_MS = 7000;
 
 /**
- * The featured carousel. The launch film is the first slide; a film that lives on YouTube (the launch film, the Aegon film) shows a click-to-load
- * poster, and YouTube is not contacted before the press. The other slides are games and apps. It rotates by itself only when the visitor has not asked for reduced motion, and stops while the pointer
+ * The featured carousel. A film that lives on YouTube (the launch film, the Aegon film) shows a click-to-load
+ * poster, and YouTube is not contacted before the press. The other slides are games and apps. It rotates on request only when the visitor has not asked for reduced motion, and stops while the pointer
  * or focus is inside, while a film plays, or after the visitor presses Pause. Previous and Next name the slide they go to.
  * Every slide is in the HTML (hidden ones are `hidden`), so a reader without JavaScript or an agent sees all of them.
  */
@@ -22,7 +20,7 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState<"next" | "prev">("next");
   const [reduced, setReduced] = useState(true);   // assume reduced until measured: nothing moves before we know
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const [inside, setInside] = useState(false);
   const [playing, setPlaying] = useState(false);
   const id = useId();
@@ -62,18 +60,17 @@ export function Hero({ slides }: { slides: PlayItem[] }) {
               <div className="pl-slide__bg" aria-hidden>
                 {art ? <img src={art.src} srcSet={art.srcSet} sizes={SIZES.hero} alt="" width={1920} height={620} loading={i === 0 ? "eager" : "lazy"} decoding="async" /> : <span className="pl-slide__scene" />}
               </div>
-              <Card className="pl-slide__copy">
-                <p className="pl-eyebrow">{video ? "Featured film" : `Featured · ${shelf.short}`}</p>
-                <h2 className="pl-slide__title">{item.title}</h2>
+              <div className="pl-slide__copy">
+                <p className="pl-eyebrow">Selected works &nbsp; / &nbsp; {String(i + 1).padStart(2, "0")} &nbsp;—&nbsp; {shelf.short}</p>
+                <h2 className="pl-slide__title">{item.title.split(" · ").map((part, j) => j ? <em key={j}>{part}</em> : part)}</h2>
                 <p className="pl-slide__pitch">{item.pitch}</p>
-                <Tags tags={item.tags} max={4} label={`Tags of ${item.title}`} />
                 <div className="pl-slide__actions">
                   {video ? <Button asChild variant="reward" size="lg"><PlayLink to={`/${item.id}`}><Play size={20} tint={false} aria-hidden />Details<span className="gz-sr-only">: {item.title}</span></PlayLink></Button> : <PlayButton item={item} size="lg" />}
                   {!video && <Button asChild variant="outline" size="lg"><PlayLink to={`/${item.id}`}>Details<span className="gz-sr-only">: {item.title}</span></PlayLink></Button>}
                 </div>
-              </Card>
+              </div>
               <div className="pl-slide__media">
-                {video ? <LaunchVideoSlot id={item.id as "launch-film"} onPlay={() => setPlaying(true)} /> : <Cover item={item} size="slide" eager={i === 0} />}
+                {video ? <LaunchVideoSlot id={item.id as "launch-film"} onPlay={() => setPlaying(true)} /> : <PlayLink to={`/${item.id}`} aria-label={`Explore ${item.title}`}><Cover item={item} size="slide" eager={i === 0} /></PlayLink>}
               </div>
             </div>
           );
