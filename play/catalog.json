@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 13 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 14 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
@@ -26,8 +26,9 @@
     {
       "id": "apps",
       "title": "Apps",
-      "description": "A 3D control room you can run in the browser: desktop, VR and AR.",
+      "description": "Explore a lantern workshop or run a 3D control room in your browser.",
       "items": [
+        "ben-gio",
         "pump-station"
       ]
     },
@@ -383,6 +384,46 @@
           }
         ],
         "note": "The full source of this game is the file below: read it, copy it, change it."
+      }
+    },
+    {
+      "id": "ben-gio",
+      "title": "Bến Gió",
+      "shelf": "Apps",
+      "tagline": "A lantern workshop in Hội An",
+      "pitch": "Step inside a lantern workshop on the Hội An waterfront.",
+      "description": "Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. The controls are in Vietnamese.",
+      "tags": [
+        "3D",
+        "diorama",
+        "Vietnamese",
+        "offline"
+      ],
+      "inside": [
+        "81 individually selectable workshop objects",
+        "A silk lantern that swings with the wind",
+        "A floating basket boat and a detachable mooring line",
+        "Goozz Liquid Glass controls"
+      ],
+      "url": "https://www.goozz.io/play/ben-gio/",
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/ben-gio/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-ben-gio.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and use Vào xưởng to explore the workshop."
       }
     },
     {

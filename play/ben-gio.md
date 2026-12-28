@@ -1,0 +1,33 @@
+# Bến Gió
+
+Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. The controls are in Vietnamese.
+
+- Store page: https://www.goozz.io/play/ben-gio/
+- Launch: https://www.goozz.io/play/ben-gio/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx
+- Shelf: Apps
+- Tags: 3D, diorama, Vietnamese, offline
+- Terms: Free to download. The 3D artwork is separate from the Goozz UI code licence.
+
+## What is inside
+
+- 81 individually selectable workshop objects
+- A silk lantern that swings with the wind
+- A floating basket boat and a detachable mooring line
+- Goozz Liquid Glass controls
+
+## Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell } from "@goozz-ui/ui";
+```
+
+Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and use Vào xưởng to explore the workshop.

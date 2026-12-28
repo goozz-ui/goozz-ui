@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 13 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 14 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -309,7 +309,41 @@ The full source of this game is the file below: read it, copy it, change it.
 
 ## Apps
 
-A 3D control room you can run in the browser: desktop, VR and AR.
+Explore a lantern workshop or run a 3D control room in your browser.
+
+### Bến Gió
+
+Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. The controls are in Vietnamese.
+
+- Store page: https://www.goozz.io/play/ben-gio/
+- Launch: https://www.goozz.io/play/ben-gio/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx
+- Shelf: Apps
+- Tags: 3D, diorama, Vietnamese, offline
+- Terms: Free to download. The 3D artwork is separate from the Goozz UI code licence.
+
+#### What is inside
+
+- 81 individually selectable workshop objects
+- A silk lantern that swings with the wind
+- A floating basket boat and a detachable mooring line
+- Goozz Liquid Glass controls
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell } from "@goozz-ui/ui";
+```
+
+Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and use Vào xưởng to explore the workshop.
 
 ### Pump Station
 
