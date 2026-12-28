@@ -17,7 +17,7 @@ export function Shelf({ items }: { items: PlayItem[] }) {
         return (
           <li className="pl-tile" data-category={item.category} key={item.id} data-work={item.id}>
             <PlayLink to={`/${item.id}`} className="pl-tile__link">
-              <div className="pl-poster"><img src={still ? `${ART_BASE}/gallery/${item.id}.webp` : art?.src} srcSet={still ? undefined : art?.srcSet} sizes="(max-width: 659px) 48vw, 320px" alt="" loading={i < 5 ? "eager" : "lazy"} /></div>
+              <div className="pl-poster"><img src={still ? `${ART_BASE}/gallery/${item.id}.webp?v=2` : art?.src} srcSet={still ? undefined : art?.srcSet} sizes="(max-width: 659px) 48vw, 320px" alt="" loading={i < 5 ? "eager" : "lazy"} /></div>
               <div className="pl-caption">
                 <span className="pl-genre">{genre}{collected && <span aria-label="Collected"> ✓</span>}</span>
                 <strong>{item.title}</strong>
