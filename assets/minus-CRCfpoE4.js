@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-x69Ov9-w.js";var t=e(`minus`,[`M5 12h14`]);export{t};
