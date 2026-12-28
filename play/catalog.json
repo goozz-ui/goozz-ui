@@ -38,13 +38,94 @@
       "title": "Films",
       "description": "Films made with the kit itself, frame by frame.",
       "items": [
+        "aegon-film",
         "launch-film",
-        "paper-film",
-        "aegon-film"
+        "paper-film"
       ]
     }
   ],
   "items": [
+    {
+      "id": "guong-nuoc",
+      "title": "Guồng Nước · The Bamboo Mill",
+      "shelf": "Apps",
+      "tagline": "A bamboo water wheel at dusk",
+      "pitch": "Turn the bamboo wheel by hand or open the sluice and let the water take over.",
+      "description": "Turn the bamboo wheel by hand or open the sluice and let the water take over. Watch koi weave through the pond, tap the water for ripples and light the tea house at dusk.",
+      "tags": [
+        "3D",
+        "diorama",
+        "water",
+        "koi",
+        "offline"
+      ],
+      "inside": [
+        "A wheel driven by the stream",
+        "Four flow settings",
+        "A koi pond with interactive ripples",
+        "Dawn and dusk lighting"
+      ],
+      "url": "https://www.goozz.io/play/guong-nuoc/",
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/guong-nuoc/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-guong-nuoc.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-guong-nuoc.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model."
+      }
+    },
+    {
+      "id": "ben-gio",
+      "title": "Bến Gió",
+      "shelf": "Apps",
+      "tagline": "A lantern workshop in Hội An",
+      "pitch": "Step inside a lantern workshop on the Hội An waterfront.",
+      "description": "Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. Choose Workshop, then Objects to explore all 81 pieces.",
+      "tags": [
+        "3D",
+        "diorama",
+        "Hội An",
+        "offline"
+      ],
+      "inside": [
+        "81 individually selectable workshop objects",
+        "A silk lantern that swings with the wind",
+        "A floating basket boat and a detachable mooring line",
+        "Goozz Liquid Glass controls"
+      ],
+      "url": "https://www.goozz.io/play/ben-gio/",
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/ben-gio/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-ben-gio.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum."
+      }
+    },
     {
       "id": "understory",
       "title": "Understory",
@@ -274,6 +355,42 @@
       }
     },
     {
+      "id": "aegon-film",
+      "title": "Aegon conquest Westeros - created with Goozz UI",
+      "shelf": "Films",
+      "tagline": "A short animated story",
+      "pitch": "A short animated story made with Goozz UI, published by Solo Engineer. Loads from YouTube only when you press play.",
+      "description": "A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled \"The Targaryen Conquest\".",
+      "tags": [
+        "film",
+        "animation",
+        "Solo Engineer"
+      ],
+      "inside": [
+        "Made with Goozz UI components",
+        "Published on YouTube by Solo Engineer",
+        "Poster is the video's own thumbnail"
+      ],
+      "url": "https://www.goozz.io/play/aegon-film/",
+      "play": {
+        "label": "Watch",
+        "url": "https://www.goozz.io/play/aegon-film/"
+      },
+      "source": {
+        "path": "src/play/data/videos.ts",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/play/data/videos.ts"
+      },
+      "external": {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/watch?v=aN1HLmfZhbU"
+      },
+      "terms": "The video is published by Solo Engineer on YouTube; its licence is not stated here.",
+      "get": {
+        "samples": [],
+        "note": "A film, not a package. It is a video published by Solo Engineer; nothing is requested from YouTube until you press play."
+      }
+    },
+    {
       "id": "tiny-farm",
       "title": "Tiny Farm",
       "shelf": "Games",
@@ -385,87 +502,6 @@
           }
         ],
         "note": "The full source of this game is the file below: read it, copy it, change it."
-      }
-    },
-    {
-      "id": "guong-nuoc",
-      "title": "Guồng Nước · The Bamboo Mill",
-      "shelf": "Apps",
-      "tagline": "A bamboo water wheel at dusk",
-      "pitch": "Turn the bamboo wheel by hand or open the sluice and let the water take over.",
-      "description": "Turn the bamboo wheel by hand or open the sluice and let the water take over. Watch koi weave through the pond, tap the water for ripples and light the tea house at dusk.",
-      "tags": [
-        "3D",
-        "diorama",
-        "water",
-        "koi",
-        "offline"
-      ],
-      "inside": [
-        "A wheel driven by the stream",
-        "Four flow settings",
-        "A koi pond with interactive ripples",
-        "Dawn and dusk lighting"
-      ],
-      "url": "https://www.goozz.io/play/guong-nuoc/",
-      "play": {
-        "label": "Launch",
-        "url": "https://www.goozz.io/play/guong-nuoc/play/"
-      },
-      "source": {
-        "path": "src/docs/examples/demo-guong-nuoc.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-guong-nuoc.tsx"
-      },
-      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
-      "get": {
-        "install": "npm install @goozz-ui/ui",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
-          }
-        ],
-        "note": "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model."
-      }
-    },
-    {
-      "id": "ben-gio",
-      "title": "Bến Gió",
-      "shelf": "Apps",
-      "tagline": "A lantern workshop in Hội An",
-      "pitch": "Step inside a lantern workshop on the Hội An waterfront.",
-      "description": "Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. Choose Workshop, then Objects to explore all 81 pieces.",
-      "tags": [
-        "3D",
-        "diorama",
-        "Hội An",
-        "offline"
-      ],
-      "inside": [
-        "81 individually selectable workshop objects",
-        "A silk lantern that swings with the wind",
-        "A floating basket boat and a detachable mooring line",
-        "Goozz Liquid Glass controls"
-      ],
-      "url": "https://www.goozz.io/play/ben-gio/",
-      "play": {
-        "label": "Launch",
-        "url": "https://www.goozz.io/play/ben-gio/play/"
-      },
-      "source": {
-        "path": "src/docs/examples/demo-ben-gio.tsx",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx"
-      },
-      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
-      "get": {
-        "install": "npm install @goozz-ui/ui",
-        "samples": [
-          {
-            "title": "Parts this one is built from",
-            "code": "import { GameShell } from \"@goozz-ui/ui\";"
-          }
-        ],
-        "note": "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum."
       }
     },
     {
@@ -582,42 +618,6 @@
           }
         ],
         "note": "The painter in this film is the one the Pencil material ships."
-      }
-    },
-    {
-      "id": "aegon-film",
-      "title": "Aegon conquest Westeros - created with Goozz UI",
-      "shelf": "Films",
-      "tagline": "A short animated story",
-      "pitch": "A short animated story made with Goozz UI, published by Solo Engineer. Loads from YouTube only when you press play.",
-      "description": "A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled \"The Targaryen Conquest\".",
-      "tags": [
-        "film",
-        "animation",
-        "Solo Engineer"
-      ],
-      "inside": [
-        "Made with Goozz UI components",
-        "Published on YouTube by Solo Engineer",
-        "Poster is the video's own thumbnail"
-      ],
-      "url": "https://www.goozz.io/play/aegon-film/",
-      "play": {
-        "label": "Watch",
-        "url": "https://www.goozz.io/play/aegon-film/"
-      },
-      "source": {
-        "path": "src/play/data/videos.ts",
-        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/play/data/videos.ts"
-      },
-      "external": {
-        "label": "Watch on YouTube",
-        "url": "https://www.youtube.com/watch?v=aN1HLmfZhbU"
-      },
-      "terms": "The video is published by Solo Engineer on YouTube; its licence is not stated here.",
-      "get": {
-        "samples": [],
-        "note": "A film, not a package. It is a video published by Solo Engineer; nothing is requested from YouTube until you press play."
       }
     }
   ]
