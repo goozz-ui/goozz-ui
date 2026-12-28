@@ -216,4 +216,6 @@ test("Bến Gió offers the playable document and the separate model on this ori
   assert.deepEqual(downloads.map((d) => d.file), ["/play/assets/ben-gio/Ben-Gio.html", "/play/assets/ben-gio/Ben-Gio.glb"]);
   for (const { file } of downloads) assert.ok(existsSync(new URL("public" + file, root)), file);
   assert.ok(read("src/docs/examples/demo-ben-gio.tsx").includes(downloads[0].file));
+  assert.match(read("public" + downloads[0].file), /<html lang="en"/);
+  assert.match(store.find((e) => e.id === "ben-gio").get.note, /Workshop → Objects/);
 });

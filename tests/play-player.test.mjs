@@ -93,6 +93,12 @@ test("the Play button of a game or app opens the player and asks for fullscreen 
   assert.doesNotMatch(button, /docsUrl/, "no more sending players to the docs");
 });
 
+test("desktop player controls appear immediately and wait before hiding", () => {
+  const css = read("src/play/play.css").split(".pl-player__bar[data-running]:not([data-compact]) {")[1].split(".pl-player__handle {")[0];
+  assert.match(css, /transition: transform [^;]* 1\.5s;/);
+  assert.match(css, /:is\(:hover, :focus-within\) \{ transform: none; transition: none;/);
+});
+
 test("the player page: a GameShell with Back, the title, sound, fullscreen and the collection chip; the game is the docs example, loaded on start", () => {
   const page = read("src/play/pages/PlayerPage.tsx");
   assert.match(page, /<GameShell layout="container"/);

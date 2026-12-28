@@ -93,7 +93,7 @@ export const firstSentence = (text: string) => {
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).trimEnd()}…`);
 
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
-  "ben-gio": { tagline: "A lantern workshop in Hội An", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "Vietnamese", "offline"], parts: ["GameShell"],
+  "ben-gio": { tagline: "A lantern workshop in Hội An", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "Hội An", "offline"], parts: ["GameShell"],
     inside: ["81 individually selectable workshop objects", "A silk lantern that swings with the wind", "A floating basket boat and a detachable mooring line", "Goozz Liquid Glass controls"] },
   "pump-station": { tagline: "3D control room", art: { icon: "Activity", tone: "info", kit: "barn" }, tags: ["3D", "VR", "AR", "simulation"], parts: ["SpatialProvider", "SpatialA11yMirror", "Knob", "Gauge", "StatusIndicator", "GoozzSoundProvider"],
     inside: ["Synced 2D and 3D valve selection", "3D buttons and gauges mounted on the pump body", "A live time-series chart", "Desktop 3D, VR and AR modes"] },
@@ -145,7 +145,7 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and use Vào xưởng to explore the workshop." : "The full source of this game is the file below: read it, copy it, change it.",
+        note: d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Lift an object to clear an obstacle." : "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };

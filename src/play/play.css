@@ -448,8 +448,10 @@
 }
 .pl-player__bar[data-running]:not([data-compact]) {
   transform: translateY(-100%);
-  transition: transform var(--gz-motion-base) var(--gz-motion-ease-out);
-  &:is(:hover, :focus-within) { transform: none; }
+  /* Give the pointer time to travel from the handle to Back, even across the stage. */
+  transition: transform var(--gz-motion-base) var(--gz-motion-ease-out) 1.5s;
+  &:is(:hover, :focus-within) { transform: none; transition: none; }
+  &::before { content: ""; position: absolute; inset: 100% 0 auto; height: 9px; }
 }
 .pl-player__handle {
   position: absolute; top: 100%; right: 16%; cursor: pointer;
@@ -475,9 +477,7 @@
   inset: auto auto max(12px, env(safe-area-inset-bottom)) 50%;
   transform: translateX(-50%); width: max-content; font-size: 12px; padding: 4px 10px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .pl-player__bar[data-running] { transition: none; }
-}
+
 @media (max-height: 540px) and (orientation: landscape) {
   .pl-top { position: relative; }
   .pl-top__row { padding-block: 6px; }
