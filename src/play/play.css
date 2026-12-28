@@ -38,25 +38,27 @@
 
 
 /* ---------- top bar ---------- */
-.pl-top { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); border-bottom: 2px solid color-mix(in srgb, var(--gz-outline) 70%, transparent); background: color-mix(in srgb, var(--gz-page) 92%, transparent); backdrop-filter: blur(10px); }
-.pl-top__row { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; max-width: 1440px; margin: 0 auto; padding: 10px var(--pl-pad) 6px; }
+.pl-top { --pl-pad: max(16px, env(safe-area-inset-left, 0px)); position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top, 0px); background: var(--gz-page); }
+.pl-top__row { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; max-width: 1920px; margin: 0 auto; padding: 10px var(--pl-pad) 6px; }
 .pl-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--gz-text); text-decoration: none; }
 .pl-brand__name { font-family: var(--gz-font-family-display); font-size: 22px; font-weight: var(--gz-font-weight-heavy); }
-.pl-brand__play { padding: 1px 12px 3px; border-radius: 999px; background: var(--gz-reward); color: var(--gz-reward-text); font-family: var(--gz-font-family-display); font-size: 18px; font-weight: var(--gz-font-weight-heavy); box-shadow: 0 3px 0 var(--gz-reward-wall); }
-/* The kit Input owns the chrome in every material (Plastic, Glass, Paper); the wrapper only places the icon in its padding, like the data table's search. */
-.pl-search { position: relative; flex: 1 1 220px; max-width: 440px; min-width: 0; }
+.pl-brand__play { font: italic 800 26px/1 var(--gz-font-family-display); letter-spacing: -.04em; }
+.pl-search { position: relative; flex: 1 1 180px; min-width: 0; }
 .pl-search > svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; color: var(--gz-text-muted); pointer-events: none; z-index: 1; }
-.pl-search .pl-search__input { width: 100%; min-height: 44px; padding-left: 42px; }
+.pl-search .pl-search__input { width: 100%; min-height: 44px; padding-left: 42px; border: none; background: color-mix(in srgb, var(--gz-text) 6%, var(--gz-page)); border-radius: 32px; }
+.pl-top :is(.gz-button, .pl-chip, .pl-search__input) { box-shadow: none; border-width: 1px; }
 .pl-top__tools { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 /* The chip is a kit Card (gz-card): the kit owns border, surface and shadow in every material; only the layout is ours. */
 .pl-chip.gz-card { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 3px; padding: 6px 14px 7px 10px; font-size: 13px; text-decoration: none; }
 .pl-chip__text { white-space: nowrap; }
+.pl-top .pl-chip__text strong { display: inline-block; min-width: 4.5ch; text-align: center; }
 .pl-chip__bar { grid-column: 1 / -1; }
 .pl-toplink { padding: 8px 10px; border-radius: 10px; color: var(--gz-text); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .pl-toplink:hover { background: var(--gz-surface-sunken); }
-/* Room around the group: the scroll box would otherwise clip the glass edge, the depth and the Paper frame. */
-.pl-tabs { max-width: 1440px; margin: 0 auto; padding: 8px calc(var(--pl-pad) + 8px) 22px; margin-bottom: -10px; overflow-x: auto; scrollbar-width: none; }
-.pl-tabs__group { display: flex; width: max-content; gap: 6px; margin-left: -8px; }
+.pl-tabs { max-width: 1920px; margin: 0 auto; padding: 4px calc(var(--pl-pad) + 8px) 10px; overflow-x: auto; scrollbar-width: none; }
+.pl-tabs__group { display: flex; width: max-content; gap: 14px; margin-left: -8px; border: 0; padding: 0; background: none; box-shadow: none; }
+.pl-tabs__group > button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; color: var(--gz-text); translate: none; }
+.pl-tabs__group > button:is(:hover, [data-state="on"]) { border-color: currentColor; }
 /* Mobile-only controls (search toggle, menu) and the menu sheet. */
 .pl-top__mobile { display: none; }
 /* The sheet stays still (its Paper frame is painted to its box); only the body scrolls. */
@@ -287,28 +289,32 @@
   .pl-slide { grid-template-columns: minmax(0, 1fr); padding-bottom: 80px; }
   .pl-slide__media { order: -1; }
   .pl-spotlight__grid { grid-template-columns: minmax(0, 1fr); }
-  .pl-top__tools { margin-left: 0; width: 100%; justify-content: space-between; }
-  .pl-search { max-width: none; order: 3; flex-basis: 100%; }
+  .pl-search { order: 3; flex-basis: 100%; }
 }
-/* Phone: one compact sticky row (brand, chip, search toggle, menu); search opens under it; categories, look and links live in the menu sheet. */
+/* Keep the category row below the expanded phone search. */
 @media (max-width: 720px) {
-  .pl-top__row { flex-wrap: nowrap; gap: 8px; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); }
+  .pl-top__row { gap: 8px; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); }
   .pl-brand { gap: 6px; min-width: 0; }
   .pl-brand img { width: 28px; height: 28px; }
   .pl-brand__name { font-size: 19px; }
-  .pl-brand__play { padding: 0 9px 2px; font-size: 15px; }
-  .pl-top__tools { width: auto; margin-left: auto; gap: 6px; justify-content: flex-end; }
+  .pl-brand__play { font-size: clamp(19px, 6.5vw, 26px); }
+  .pl-top__tools { gap: 6px; }
   .pl-top__tools > .gz-button, .pl-top__tools > .pl-chip { margin-block: 0 calc(var(--gz-depth-lift-sm) + 3px); }
   .pl-top__desktop { display: none !important; }
   .pl-top__mobile { display: inline-flex; }
   .pl-top__tools .pl-chip.gz-card { box-sizing: border-box; height: var(--gz-size-touch); grid-template-columns: auto auto; align-content: center; padding: 0 10px; }
   .pl-top__tools .pl-chip__word, .pl-top__tools .pl-chip__bar { display: none; }
   .pl-search { display: none; }
-  .pl-search[data-open] { display: block; position: absolute; left: 0; right: 0; top: 100%; padding: 4px max(12px, env(safe-area-inset-right, 0px)) 12px max(12px, env(safe-area-inset-left, 0px)); max-width: none; background: color-mix(in srgb, var(--gz-page) 96%, transparent); border-bottom: 2px solid color-mix(in srgb, var(--gz-outline) 70%, transparent); }
-  .pl-search[data-open] > svg { left: calc(max(12px, env(safe-area-inset-left, 0px)) + 14px); top: calc(50% - 4px); }
-  .pl-top { position: sticky; }
-  .pl-top__row { position: relative; }
-  .pl-tabs { display: none; }
+  .pl-search[data-open] { display: block; }
+  .pl-tabs__group { gap: 4px; }
+}
+@media (max-width: 379px) {
+  .pl-brand { gap: 4px; }
+  .pl-brand img { width: 24px; height: 24px; }
+  .pl-brand__name { font-size: 17px; }
+  .pl-brand__play { font-size: 19px; }
+  .pl-top__tools .pl-chip.gz-card { grid-template-columns: auto; padding-inline: 6px; }
+  .pl-top__tools .pl-chip svg { display: none; }
 }
 @media (max-width: 560px) {
   .pl-chip__text { font-size: 12px; }
@@ -481,7 +487,6 @@
 @media (max-height: 540px) and (orientation: landscape) {
   .pl-top { position: relative; }
   .pl-top__row { padding-block: 6px; }
-  .pl-tabs { padding-block: 4px 16px; }
 }
 
 /* Keep the launcher clear of the board, action rail and zoom controls. */
@@ -516,20 +521,10 @@ body:has(.pl-player__bar[data-running]) [data-sonner-toaster] .gz-toast--achieve
 }
 
 
-/* The gallery inherits explicit theme choices. Use white paper for the default. */
+/* The shared header and gallery use white by default and respect the visitor's palette. */
 .play:has(.pl-edition) { --pl-pad: max(16px, env(safe-area-inset-left, 0px)); }
-html:not([data-palette]) .play:has(.pl-edition) { --gz-page: #fff; --gz-text: #191919; --gz-text-muted: #555; }
-.play:has(.pl-edition) .pl-top { border: 0; }
-.play:has(.pl-edition) :is(.pl-top__row, .pl-tabs, .pl-edition) { max-width: 1920px; }
-.play:has(.pl-edition) .pl-brand__play { padding: 0; background: none; color: inherit; box-shadow: none; font: italic 800 26px/1 var(--gz-font-family-display); letter-spacing: -.04em; }
-.play:has(.pl-edition) .pl-search { max-width: none; }
-.play:has(.pl-edition) .pl-search__input { border: none; background: color-mix(in srgb, var(--gz-text) 6%, var(--gz-page)); border-radius: 32px; }
-.play:has(.pl-edition) .pl-tabs { display: block; padding-block: 3px 10px; margin-bottom: 0; }
-.play:has(.pl-edition) .pl-tabs__group { border: 0; padding: 0; gap: 14px; background: none; box-shadow: none; }
-.play:has(.pl-edition) .pl-tabs__group > button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; color: var(--gz-text); }
-.play:has(.pl-edition) .pl-tabs__group > button:is(:hover, [aria-pressed="true"], [data-state="on"]) { border-color: currentColor; }
-.play:has(.pl-edition) .pl-top :is(.gz-button, .pl-chip, .pl-search__input) { box-shadow: none; border-width: 1px; }
-.pl-edition { padding-top: 12px; }
+html:not([data-palette]) :is(.play:has(.pl-edition), .pl-top) { --gz-page: #fff; --gz-text: #191919; --gz-text-muted: #555; }
+.pl-edition { max-width: 1920px; padding-top: 12px; }
 .pl-extras { max-width: 1360px; margin: 48px auto 0; }
 .pl-edition { container-type: inline-size; }
 .pl-order { margin: 0 0 16px; font: 800 clamp(24px, 2.1vw, 34px)/1.2 var(--gz-font-family-display); letter-spacing: -.025em; }
@@ -579,6 +574,5 @@ html:not([data-palette]) .play:has(.pl-edition) { --gz-page: #fff; --gz-text: #1
   .pl-caption time { font-size: 11px; }
   .pl-genre { font-size: 9px; gap: 5px; }
   .pl-genre::before { width: 10px; }
-  .play:has(.pl-edition) .pl-tabs__group { gap: 4px; }
 }
 @media (hover: none) { .pl-board .gz-button { display: none; } }

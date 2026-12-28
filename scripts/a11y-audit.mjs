@@ -389,6 +389,10 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       report.keyboard[`overflow ${route}`] = over;
       if (over > 1) fail(`play ${route} (390px)`, `scrolls sideways by ${over}px`);
+      if (route === "/play/memory-match/play/") continue;
+      await page.getByRole("button", { name: "Search the store" }).click();
+      const games = page.locator(".pl-tabs").getByText("Games", { exact: true });
+      await games.click({ trial: true, timeout: 3000 }).catch(() => fail(`play ${route} (390px)`, "Games tab hidden or blocked by search"));
     }
     await context.close();
   }

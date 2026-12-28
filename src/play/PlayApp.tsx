@@ -21,10 +21,10 @@ const HowToPage = lazy(() => import("./pages/HowToPage").then((m) => ({ default:
 const Toaster = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 
 /** Toasts mount after hydration, so the page never re-renders for them. */
-function LazyToaster() {
+function LazyToaster({ player }: { player: boolean }) {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
-  return ready ? <Suspense fallback={null}><Toaster /></Suspense> : null;
+  return ready ? <Suspense fallback={null}><Toaster position={player ? "top-center" : "bottom-center"} /></Suspense> : null;
 }
 
 function Page({ path }: { path: string }) {
@@ -50,7 +50,7 @@ function Shell() {
   return (
     <TooltipProvider>
     <div className="play" data-player={player || undefined}>
-      <LazyToaster />
+      <LazyToaster player={player} />
       <PaperRuntime />
       <a href="#play-main" className="skip-link">Skip to content</a>
       {!player && <TopBar />}

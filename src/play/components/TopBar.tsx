@@ -17,7 +17,7 @@ import { MATERIALS, PALETTES, setLook, useMaterialId, usePaletteId } from "../th
 
 /** The store's own top bar: logo and Play wordmark, category tabs, search, the player chip, the look switch and the link back to the docs. */
 export function TopBar() {
-  const { q, setQ, shelf, setShelf } = useStore();
+  const { items, q, setQ, shelf, setShelf } = useStore();
   const { path, navigate } = usePlayRouter();
   const progress = useProgress();
   const material = useMaterialId(), palette = usePaletteId();
@@ -28,7 +28,8 @@ export function TopBar() {
   const toggleSearch = () => { setSearchOpen((o) => { if (!o) requestAnimationFrame(() => searchInput.current?.focus()); return !o; }); };
   const lookMaterial = (v: string) => { if (v) { setLook("material", v); progress.look("material", v); } };
   const lookPalette = (v: string) => { if (v) { setLook("palette", v); progress.look("palette", v); } };
-  const current = path === "/" && !q ? shelf : "";
+  const category = items.find((item) => path === `/${item.id}`)?.category;
+  const current = path === "/" && !q.trim() ? shelf : category ?? "";
   const toHome = () => { if (path !== "/") navigate("/"); };
   const pick = (s: typeof shelf) => {
     setShelf(s); setQ("");
@@ -126,7 +127,10 @@ export function TopBar() {
         </div>
       </div>
       <nav className="pl-tabs" aria-label="Store categories">
-        <ToggleGroup type="single" value={current} onValueChange={(v) => { if (v) pick(v as typeof shelf); }} aria-label="Category" className="pl-tabs__group">
+        <ToggleGroup type="single" value={current} onValueChange={(v) => {
+          // Radix emits an empty value when the selected category is pressed again.
+          if (v || category) pick((v || category) as typeof shelf);
+        }} aria-label="Category" className="pl-tabs__group">
           <ToggleGroupItem value="all">All</ToggleGroupItem>
           {SHELVES.map((s) => <ToggleGroupItem key={s.id} value={s.id}>{s.short}</ToggleGroupItem>)}
         </ToggleGroup>
