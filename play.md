@@ -322,7 +322,7 @@ Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room i
 
 ### Orbital Dock · Final Descent
 
-Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff. Switch to Starship V3, SLS or Long March-12B to explore different service towers and control the supply valves. The SLS Short Stack is for tanking practice only.
+Press Play to watch Starship V3 dock, refuel and launch. See the stages separate above Earth, then follow the booster back to the pad. Open Menu to control the arms and valves or try a manual landing with Kestrel.
 
 - Store page: https://www.goozz.io/play/orbital-dock/
 - Preview: https://www.goozz.io/play/og/orbital-dock.jpg
@@ -337,7 +337,7 @@ Land Kestrel on a wet launch pad, connect the service arms and refuel for liftof
 #### What is inside
 
 - Guided or manual landing with Kestrel
-- Five vehicle configurations
+- Stage separation and a cinematic return
 - Independent service arms and supply valves
 - A moving tractor, lift and night lighting
 
@@ -355,7 +355,7 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser. Choose Land for guided descent or Flight for manual thrust. Use Dock, Refuel and Undock in order. Change vehicle in the top left. The models use simplified physics and a shared pad scale.
+Open the HTML in a WebGL 2 browser. Choose Starship V3 and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. SLS Short Stack runs a fueling test only. Flight physics are simplified.
 
 ### Savanna · The Fallen Acacia
 

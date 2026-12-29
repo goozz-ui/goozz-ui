@@ -1,0 +1,1 @@
+import{Qn as e}from"./index-DAT5rWS2.js";var t=e(`minus`,[`M5 12h14`]);export{t};

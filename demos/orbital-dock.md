@@ -1,6 +1,6 @@
 # Orbital Dock · Final Descent
 
-Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff. Switch to Starship V3, SLS or Long March-12B to explore different service towers and control the supply valves. The SLS Short Stack is for tanking practice only.
+Press Play to watch Starship V3 dock, refuel and launch. See the stages separate above Earth, then follow the booster back to the pad. Open Menu to control the arms and valves or try a manual landing with Kestrel.
 
 Open Code to copy the example or Inspect to adjust the stage and appearance.
 
