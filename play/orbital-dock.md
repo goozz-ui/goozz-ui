@@ -1,6 +1,6 @@
 # Orbital Dock · Final Descent
 
-Press Play to watch Starship V3 dock, refuel and launch. See the stages separate above Earth, then follow the booster back to the pad. Open Menu to control the arms and valves or try a manual landing with Kestrel.
+Press Play to watch Nightjar dock, refuel and launch. See the stages separate above Earth, then follow the booster back to the pad. Open Menu to control the arms and valves or try a manual landing with Kestrel.
 
 - Store page: https://www.goozz.io/play/orbital-dock/
 - Preview: https://www.goozz.io/play/og/orbital-dock.jpg
@@ -33,4 +33,4 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser. Choose Starship V3 and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. SLS Short Stack runs a fueling test only. Flight physics are simplified.
+Open the HTML in a WebGL 2 browser. Choose Nightjar and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. Suncrest Test runs a fueling test only. Flight physics are simplified.
