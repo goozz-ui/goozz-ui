@@ -1,1 +1,0 @@
-import{Qn as e}from"./index-Bz_J7nYc.js";var t=e(`chevron-left`,[`M15 6l-6 6 6 6`]);export{t};
