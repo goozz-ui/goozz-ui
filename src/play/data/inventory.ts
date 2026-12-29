@@ -93,6 +93,8 @@ export const firstSentence = (text: string) => {
 const clip = (text: string, n: number) => (text.length <= n ? text : `${text.slice(0, n - 1).trimEnd()}…`);
 
 const DEMO_META: Record<string, { tagline: string; art: PlayItem["art"]; tags: string[]; parts: string[]; inside: string[] }> = {
+  "santa-claus-is-coming-to-town": { tagline: "Six presents under the aurora", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "Christmas", "Santa", "snow", "offline"], parts: ["GameShell", "GameShellStage"],
+    inside: ["A sleigh ride over the village", "Six children with different routes each night", "A bell tower and a swing soundtrack", "Free camera and a guided view"] },
   "orbital-dock": { tagline: "From the pad to space and back", art: { icon: "Globe", tone: "info" }, tags: ["3D", "diorama", "rockets", "simulation", "offline"], parts: ["GameShell", "GameShellStage"],
     inside: ["Guided or manual landing with Kestrel", "Stage separation and a cinematic return", "Independent service arms and supply valves", "A moving tractor, lift and night lighting"] },
   "savanna": { tagline: "Two lions at the waterhole", art: { icon: "Globe", tone: "reward" }, tags: ["3D", "diorama", "wildlife", "lions", "weather", "offline"], parts: ["GameShell", "GameShellStage"],
@@ -125,8 +127,8 @@ const partsSample = (names: readonly string[]): CodeSample => {
 };
 
 /** The demos that are complete products, in shelf order: the games and the 3D control room. The other demos and the game screens stay in the Playground (/playground). */
-export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "orbital-dock", "savanna", "guong-nuoc", "ben-gio", "pump-station"] as const;
-const appCategory = (slug: string): PlayCategory => (slug === "pump-station" || slug === "ben-gio" || slug === "guong-nuoc" || slug === "savanna" || slug === "orbital-dock" ? "apps" : "games");
+export const STORE_DEMOS = ["understory", "mochi-moon", "honeyhill", "bloomguard", "last-vesper", "duck-siege", "tiny-farm", "memory-match", "bop-the-mole", "santa-claus-is-coming-to-town", "orbital-dock", "savanna", "guong-nuoc", "ben-gio", "pump-station"] as const;
+const appCategory = (slug: string): PlayCategory => (slug === "pump-station" || slug === "ben-gio" || slug === "guong-nuoc" || slug === "savanna" || slug === "orbital-dock" || slug === "santa-claus-is-coming-to-town" ? "apps" : "games");
 
 export function buildInventory(input: InventoryInput): PlayItem[] {
   const { demos, spatialDemos, fonts, counts, gameSections, spatialSections, palettes, materials } = input;
@@ -134,7 +136,8 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
   const demoItem = (d: InputExample, spatialSet: ReadonlySet<string>): PlayItem => {
     const m = DEMO_META[d.slug];
     const spatial = spatialSet.has(d.slug);
-    const file = d.slug === "orbital-dock" ? "Orbital-Dock" : d.slug === "savanna" ? "Savanna" : d.slug === "ben-gio" ? "Ben-Gio" : d.slug === "guong-nuoc" ? "Guong-Nuoc" : "";
+    const santa = d.slug === "santa-claus-is-coming-to-town";
+    const file = santa ? "Santa-Claus-Is-Coming-to-Town" : d.slug === "orbital-dock" ? "Orbital-Dock" : d.slug === "savanna" ? "Savanna" : d.slug === "ben-gio" ? "Ben-Gio" : d.slug === "guong-nuoc" ? "Guong-Nuoc" : "";
     return {
       id: d.slug, category: appCategory(d.slug), title: d.title.replace(/\s*\(.*\)$/, ""),
       tagline: m?.tagline ?? clip(firstSentence(d.description), 28), pitch: clip(firstSentence(d.description), 140), description: d.description,
@@ -146,13 +149,13 @@ export function buildInventory(input: InventoryInput): PlayItem[] {
         terms: "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
         downloads: [
           { file: `/play/assets/${d.slug}/${file}.html`, label: "Download offline HTML" },
-          { file: `/play/assets/${d.slug}/${file}.glb`, label: d.slug === "orbital-dock" ? "Download Kestrel hull (GLB)" : "Download 3D model (GLB)" },
+          ...santa ? [] : [{ file: `/play/assets/${d.slug}/${file}.glb`, label: d.slug === "orbital-dock" ? "Download Kestrel hull (GLB)" : "Download 3D model (GLB)" }],
         ],
       } : {}),
       get: {
         install: spatial ? "npm install @goozz-ui/ui three @react-three/fiber @react-three/xr" : npm,
         samples: m?.parts ? [partsSample(m.parts)] : [],
-        note: d.slug === "orbital-dock" ? "Open the HTML in a WebGL 2 browser. Choose Nightjar and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. Select Suncrest and choose Flight or Fuel test. Flight physics are simplified." : d.slug === "savanna" ? "Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene." : d.slug === "guong-nuoc" ? "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model." : d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum." : "The full source of this game is the file below: read it, copy it, change it.",
+        note: santa ? "Open the HTML in a WebGL 2 browser. Drag to orbit and pinch or scroll to zoom. Choose Follow to ride with Santa, Sound for the music and Replay for a new delivery order." : d.slug === "orbital-dock" ? "Open the HTML in a WebGL 2 browser. Choose Nightjar and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. Select Suncrest and choose Flight or Fuel test. Flight physics are simplified." : d.slug === "savanna" ? "Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene." : d.slug === "guong-nuoc" ? "Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model." : d.slug === "ben-gio" ? "Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D scene. Drag to orbit, scroll to zoom and choose Workshop → Objects to move individual pieces. Hold Lift to raise a piece, then release it to let it fall. Drag and release to give it momentum." : "The full source of this game is the file below: read it, copy it, change it.",
       },
     };
   };
@@ -293,6 +296,7 @@ export const releaseDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", mo
 // UTC start of the first successful Pages release containing each work.
 // Works shipped together keep their original catalogue order.
 export const releases: Record<string, { at: string; genre: string; still?: boolean }> = {
+  "santa-claus-is-coming-to-town": { at: "2026-12-29T13:15:00Z", genre: "Christmas" },
   "orbital-dock": { at: "2026-12-29T08:45:00Z", genre: "Spaceflight" },
   "savanna": { at: "2026-12-28T15:50:00Z", genre: "Wildlife" },
   "guong-nuoc": { at: "2026-12-28T13:28:40Z", genre: "Water mill" },

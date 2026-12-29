@@ -13,7 +13,7 @@ move to **play.goozz.io** with little work.
 | `PlayApp.tsx`, `router.tsx` | The store's shell (top bar, footer, toasts) and its own tiny router. It knows nothing about the docs router. |
 | `components/TopBar.tsx` | Keep the header independent of the gallery's `.pl-edition` so it stays consistent across store routes. Item pages select their category. The phone check in `scripts/a11y-audit.mjs` verifies the tabs remain usable with search open. |
 | `pages/`, `components/` | Store home, item page, collection, How to use Goozz; featured works, staggered image columns and filters. |
-| `data/inventory.ts` | The inventory: the store's items (nine games, five apps and three films) and the library pieces the docs' `/showcase` lists, built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
+| `data/inventory.ts` | The inventory: the store's items (nine games, six apps and three films) and the library pieces the docs' `/showcase` lists, built from the repo's real routes and data. Every item maps to a route, a source path and verified code samples (`tests/play-inventory.test.mjs`). |
 | `data/source.ts` | **The only file that imports the docs site's data** (`@/docs/content`, fonts, the agent prompt, the icon count). |
 | `data/progress.ts`, `progress.tsx` | Collecting, achievements, rank, the chest (localStorage key `gz-play`, this device only). |
 | `data/howto.ts` | Install paths, quest steps and code samples of How to use Goozz. |

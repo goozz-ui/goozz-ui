@@ -1,5 +1,6 @@
 // Captions are in the same order as art/screens/<id>-<number>.webp.
 export const screenshots: Record<string, string[]> = {
+  "santa-claus-is-coming-to-town": ["Santa’s sleigh under the northern lights", "The village square from above", "The bronze bell in the tower", "Six children gather around the sleigh", "Santa lifts a parcel from his sack", "The first gift changes hands", "A girl in orange earmuffs holds her present"],
   "orbital-dock": ["Kestrel descending above the pad", "Nightjar and the service tower", "Suncrest with both access arms engaged", "Reedwing and its retractable platforms", "The inspection tractor", "Oxygen, fuel and water tanks"],
   "savanna": ["The lioness at the waterhole", "A view across the entire habitat", "The male lion crossing the clearing", "The lioness lowering her head to drink", "A fish beside the submerged rocks", "Rain falling on driftwood by the pond"],
   "guong-nuoc": ["The bamboo wheel and tea house", "Lanterns beneath the tiled eaves", "A water lily above the koi pond", "The sluice feeding the wheel", "The whole mill at dusk"],

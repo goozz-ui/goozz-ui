@@ -1,6 +1,12 @@
 {
   "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
+    "santa-claus-is-coming-to-town": {
+      "file": "santa-claus-is-coming-to-town.webp",
+      "file2x": "santa-claus-is-coming-to-town@2x.webp",
+      "file3x": "santa-claus-is-coming-to-town@3x.webp",
+      "alt": "Santa hands a gift to a child in a blue coat beside the sleigh and two reindeer in the snowy square."
+    },
     "orbital-dock": {
       "file": "orbital-dock.webp",
       "file2x": "orbital-dock@2x.webp",

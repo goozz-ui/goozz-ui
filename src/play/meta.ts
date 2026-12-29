@@ -82,7 +82,8 @@ export function playMeta(path: string, items: readonly PlayItem[]): PlayMeta {
       : item.id === "pump-station" ? "Operate a 3D pump station, adjust the valves and follow the pressure chart in your browser or in VR."
       : item.id === "tiny-farm" ? "Plant crops, harvest rice and unlock upgrades in a small idle farming game."
       : item.pitch;
-    const detail = item.downloads ? "Download the offline HTML and 3D model for free." : item.category === "games" ? "Play free in your browser." : "";
+    const detail = item.downloads?.some(d => d.file.endsWith(".glb")) ? "Download the offline HTML and 3D model for free."
+      : item.downloads ? "Download the offline HTML for free." : item.category === "games" ? "Play free in your browser." : "";
     return { title: `${item.title} · Goozz Play`, description: [summary, detail].filter(Boolean).join(" ") };
   }
   return { title: "Not found · Goozz Play", description: "That page is not in the Goozz Play store." };
