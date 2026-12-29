@@ -71,9 +71,13 @@ The forest game's files in `public/play/understory/` are built from these source
   created with funding from NSF EIA-0196217. It is free for use in research and commercial projects worldwide; BVH conversion by
   B. Hahne. Climb and pull-up are made for this game.
 
-## Savanna · Before the Rain
+## Savanna · The Fallen Acacia
 
-The standalone Goozz Play diorama includes two lion models made with Tripo Studio.
+The standalone Goozz Play diorama includes two lion models and driftwood made with Tripo H3.5.
 [Poly Haven](https://polyhaven.com/license) provides the Forest Slope environment
 and the Sandy Gravel, Bark Willow 02, Wood Table 001 and Rock Face 03 maps under CC0.
 The offline HTML embeds its library and font notices. The artwork is separate from the UI package.
+
+## Orbital Dock · Final Descent
+
+The Kestrel hull, three additional vehicle models and the inspection tractor body were created with Tripo H3.5. The Kestrel GLB is the hull alone. The moving ground equipment and demonstration physics run in the HTML edition. [Poly Haven](https://polyhaven.com/license) supplies Industrial Sunset 02, Hangar Concrete Floor and Metal Plate 02 under CC0. The artwork is separate from the UI package.

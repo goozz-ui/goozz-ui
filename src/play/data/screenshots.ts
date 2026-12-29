@@ -1,6 +1,7 @@
 // Captions are in the same order as art/screens/<id>-<number>.webp.
 export const screenshots: Record<string, string[]> = {
-  "savanna": ["The waterhole beneath the acacia", "The lioness drinking at the water’s edge", "A lion looking out from a low branch", "The lioness on the rock ledge", "Fish among the sedges and submerged stones", "The pair sheltering from the rain"],
+  "orbital-dock": ["Kestrel descending above the pad", "Starship V3 and the service tower", "SLS with both access arms engaged", "Long March-12B and its retractable platforms", "The inspection tractor", "Oxygen, fuel and water tanks"],
+  "savanna": ["The lioness at the waterhole", "A view across the entire habitat", "The male lion crossing the clearing", "The lioness lowering her head to drink", "A fish beside the submerged rocks", "Rain falling on driftwood by the pond"],
   "guong-nuoc": ["The bamboo wheel and tea house", "Lanterns beneath the tiled eaves", "A water lily above the koi pond", "The sluice feeding the wheel", "The whole mill at dusk"],
   "ben-gio": ["Inside the lantern workshop", "The carp lantern above a basket boat", "The workshop on the Hội An waterfront", "A side view of the workshop", "Lanterns behind the workshop"],
   "pump-station": ["Front pressure gauge", "Valve controls and inspector", "Behind the pump", "The pump with the inspector closed"],

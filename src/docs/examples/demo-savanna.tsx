@@ -6,7 +6,7 @@ export default function SavannaDemo() {
     <GameShell layout="fill" data-material="glass" data-palette="lantern">
       <GameShellStage>
         <iframe
-          title="Savanna · Before the Rain"
+          title="Savanna · The Fallen Acacia"
           src="/play/assets/savanna/Savanna.html"
           allowFullScreen
           style={{ width: "100%", height: "100%", display: "block", border: 0 }}

@@ -1192,8 +1192,13 @@
       "group": "Demos"
     },
     {
+      "path": "/demos/orbital-dock",
+      "title": "Orbital Dock · Final Descent",
+      "group": "Demos"
+    },
+    {
       "path": "/demos/savanna",
-      "title": "Savanna · Before the Rain",
+      "title": "Savanna · The Fallen Acacia",
       "group": "Demos"
     },
     {

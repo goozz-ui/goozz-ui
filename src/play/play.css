@@ -610,6 +610,7 @@ body:has(.pl-player__bar[data-running]) [data-sonner-toaster] .gz-toast--achieve
 .pl-board .pl-tile:nth-child(5n+3) { --height: 163; }
 .pl-board .pl-tile:nth-child(5n+4) { --height: 146; }
 .pl-board .pl-tile:nth-child(5n) { --height: 152; }
+.pl-board [data-work="orbital-dock"] { --ink: #15223a; --foil: #f6be78; }
 .pl-board [data-work="savanna"] { --ink: #2a1e14; --foil: #f6ce92; }
 .pl-board [data-work="guong-nuoc"] { --ink: #10241f; --foil: #f4d59b; }
 .pl-board [data-work="ben-gio"] { --ink: #091624; --foil: #ffba86; }

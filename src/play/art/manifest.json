@@ -1,6 +1,12 @@
 {
   "$comment": "slug -> files that exist in public/play/art/, written by scripts/launch-shots.mjs --store from real screenshots of the games and real frames of the films (no image model). Capsules: 616, 1232 and 1848 px wide; heroes: 1920 and 3840. An item without an entry shows the styled fallback.",
   "capsules": {
+    "orbital-dock": {
+      "file": "orbital-dock.webp",
+      "file2x": "orbital-dock@2x.webp",
+      "file3x": "orbital-dock@3x.webp",
+      "alt": "A silver spacecraft descending beside a lit service tower on a wet launch pad at dusk."
+    },
     "savanna": {
       "file": "savanna.webp",
       "file2x": "savanna@2x.webp",
