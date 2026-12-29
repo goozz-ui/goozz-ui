@@ -6,7 +6,7 @@ Facts:
 
 - What it is: Goozz UI is an open-source UI kit of tactile React components for 2D apps, web games, simulations and 3D / VR / AR (Goozz Spatial on React Three Fiber and WebXR), with the shadcn/ui API, built on Radix UI. Install it from npm or from the shadcn GitHub Registry, or use the CSS alone.
 - Packages: [`@goozz-ui/ui`](https://www.npmjs.com/package/@goozz-ui/ui) 0.45.0 (components, Game Kit, simulation controls, UI sound, the `/spatial` entry for 3D / VR / AR and the `/pencil` painter); [`@goozz-ui/icons`](https://www.npmjs.com/package/@goozz-ui/icons) 0.3.0 (Goozz Icons, drop-in for lucide-react); [`@goozz-ui/mcp`](https://www.npmjs.com/package/@goozz-ui/mcp) 0.2.56 (MCP server with these docs). Current versions, read from each package.json at build time.
-- Size: 209 components (76 core UI and simulation, 41 Game Kit, 92 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 16 store items on 3 shelves.
+- Size: 209 components (76 core UI and simulation, 41 Game Kit, 92 Goozz Spatial for 3D / VR / AR), 160 icons, 7 palettes (village, meadow, lotus, river, lantern, white, black), 5 materials (Plastic, Liquid Glass, Paper, Pencil, Business), 20 guide pages, 17 store items on 3 shelves.
 - Requires: React 19. Tailwind CSS is not required (v4 for the shadcn registry path). Goozz Spatial needs the optional peers `three` (r159+), `@react-three/fiber` v9 and `@react-three/xr` v6.
 - Install: `npm install @goozz-ui/ui`, then import `@goozz-ui/ui/fonts.css` and `@goozz-ui/ui/styles.css` once; the shadcn registry and CSS-only paths are in the [installation guide](https://www.goozz.io/docs/installation.md).
 - License: MIT. The fonts (Goozz Sans, Goozz Paper) are under the SIL Open Font License 1.1.
@@ -73669,7 +73669,7 @@ export { SpatialPaperTear };
 
 ## Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 17 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -73989,7 +73989,44 @@ The full source of this game is the file below: read it, copy it, change it.
 
 Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.
 
-#### Savanna · Before the Rain
+#### Orbital Dock · Final Descent
+
+Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff. Switch to Starship V3, SLS or Long March-12B to explore different service towers and control the supply valves. The SLS Short Stack is for tanking practice only.
+
+- Store page: https://www.goozz.io/play/orbital-dock/
+- Preview: https://www.goozz.io/play/og/orbital-dock.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.html
+- Download Kestrel hull (GLB): https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.glb
+- Launch: https://www.goozz.io/play/orbital-dock/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-orbital-dock.tsx
+- Shelf: Apps
+- Tags: 3D, diorama, rockets, simulation, offline
+- Terms: Free to download. The 3D artwork is separate from the Goozz UI code licence.
+
+##### What is inside
+
+- Guided or manual landing with Kestrel
+- Five vehicle configurations
+- Independent service arms and supply valves
+- A moving tractor, lift and night lighting
+
+##### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, GameShellStage } from "@goozz-ui/ui";
+```
+
+Open the HTML in a WebGL 2 browser. Choose Land for guided descent or Flight for manual thrust. Use Dock, Refuel and Undock in order. Change vehicle in the top left. The models use simplified physics and a shared pad scale.
+
+#### Savanna · The Fallen Acacia
 
 Follow a lion and lioness from the waterhole to the shade of an acacia. Guide them up a branch or onto a rocky ledge, watch fish weave between submerged stones, then bring in the rain and see where the pair take shelter.
 

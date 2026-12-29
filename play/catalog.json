@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 17 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "repository": "https://github.com/goozz-ui/goozz-ui",
   "howTo": "https://www.goozz.io/play/how-to/",
@@ -27,6 +27,7 @@
       "title": "Apps",
       "description": "Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.",
       "items": [
+        "orbital-dock",
         "savanna",
         "guong-nuoc",
         "ben-gio",
@@ -46,8 +47,60 @@
   ],
   "items": [
     {
+      "id": "orbital-dock",
+      "title": "Orbital Dock · Final Descent",
+      "shelf": "Apps",
+      "tagline": "Land, dock and refuel",
+      "pitch": "Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff.",
+      "description": "Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff. Switch to Starship V3, SLS or Long March-12B to explore different service towers and control the supply valves. The SLS Short Stack is for tanking practice only.",
+      "tags": [
+        "3D",
+        "diorama",
+        "rockets",
+        "simulation",
+        "offline"
+      ],
+      "inside": [
+        "Guided or manual landing with Kestrel",
+        "Five vehicle configurations",
+        "Independent service arms and supply valves",
+        "A moving tractor, lift and night lighting"
+      ],
+      "url": "https://www.goozz.io/play/orbital-dock/",
+      "image": "https://www.goozz.io/play/og/orbital-dock.jpg",
+      "downloads": [
+        {
+          "label": "Download offline HTML",
+          "url": "https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.html"
+        },
+        {
+          "label": "Download Kestrel hull (GLB)",
+          "url": "https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.glb"
+        }
+      ],
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/orbital-dock/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-orbital-dock.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-orbital-dock.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML in a WebGL 2 browser. Choose Land for guided descent or Flight for manual thrust. Use Dock, Refuel and Undock in order. Change vehicle in the top left. The models use simplified physics and a shared pad scale."
+      }
+    },
+    {
       "id": "savanna",
-      "title": "Savanna · Before the Rain",
+      "title": "Savanna · The Fallen Acacia",
       "shelf": "Apps",
       "tagline": "Two lions at the waterhole",
       "pitch": "Follow a lion and lioness from the waterhole to the shade of an acacia.",

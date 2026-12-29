@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 17 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -320,7 +320,44 @@ The full source of this game is the file below: read it, copy it, change it.
 
 Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.
 
-### Savanna · Before the Rain
+### Orbital Dock · Final Descent
+
+Land Kestrel on a wet launch pad, connect the service arms and refuel for liftoff. Switch to Starship V3, SLS or Long March-12B to explore different service towers and control the supply valves. The SLS Short Stack is for tanking practice only.
+
+- Store page: https://www.goozz.io/play/orbital-dock/
+- Preview: https://www.goozz.io/play/og/orbital-dock.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.html
+- Download Kestrel hull (GLB): https://www.goozz.io/play/assets/orbital-dock/Orbital-Dock.glb
+- Launch: https://www.goozz.io/play/orbital-dock/play/
+- Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-orbital-dock.tsx
+- Shelf: Apps
+- Tags: 3D, diorama, rockets, simulation, offline
+- Terms: Free to download. The 3D artwork is separate from the Goozz UI code licence.
+
+#### What is inside
+
+- Guided or manual landing with Kestrel
+- Five vehicle configurations
+- Independent service arms and supply valves
+- A moving tractor, lift and night lighting
+
+#### Get it
+
+Install:
+
+```bash
+npm install @goozz-ui/ui
+```
+
+Parts this one is built from:
+
+```tsx
+import { GameShell, GameShellStage } from "@goozz-ui/ui";
+```
+
+Open the HTML in a WebGL 2 browser. Choose Land for guided descent or Flight for manual thrust. Use Dock, Refuel and Undock in order. Change vehicle in the top left. The models use simplified physics and a shared pad scale.
+
+### Savanna · The Fallen Acacia
 
 Follow a lion and lioness from the waterhole to the shade of an acacia. Guide them up a branch or onto a rocky ledge, watch fish weave between submerged stones, then bring in the rain and see where the pair take shelter.
 
