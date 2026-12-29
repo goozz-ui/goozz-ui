@@ -25,6 +25,8 @@ same data), a sitemap entry per page and a store section in `llms.txt` / `llms-f
 
 ## Art
 
+Every `pnpm build` renders a fresh 1200 × 630 JPEG per item at `dist/play/og/<id>.jpg`. Run `pnpm exec playwright install chromium` once or set `CHROME` to your Chromium executable. `scripts/play-cards.mjs` uses the local gallery image or the 2× capsule and Goozz Sans. Check the generated card when changing art or copy. `pnpm test` after a build checks distinct files and both social tags.
+
 Savanna uses the offline WebGL document in `public/play/assets/savanna/` for both the player and the HTML download. The GLB in the same directory is a still scene. When releasing a new version, reload that file separately to check the pond edge and both animals. Check the Pond and Climb tree controls from the player.
 
 Item pages use full gameplay frames from `public/play/art/screens` and separate 348 × 210 thumbnails. Match the one-based file numbers to `data/screenshots.ts`. Keep loading screens out of the strip and check each capture before shipping. The inventory test checks captions, dimensions and preview pairs. Films keep their own player.

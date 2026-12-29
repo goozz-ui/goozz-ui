@@ -14,7 +14,7 @@ Use the templates when you [open an issue](https://github.com/goozz-ui/goozz-ui/
 1. Fork, then branch from `main`.
 2. `pnpm install`, then `pnpm dev` for the docs at http://localhost:5173/.
 3. Follow the [component rules](#adding-a-component) below.
-4. Before pushing: `pnpm build && pnpm contrast && pnpm test`.
+4. Before the first site build, run `pnpm exec playwright install chromium` once or set `CHROME` to a local Chromium executable. Before pushing: `pnpm build && pnpm contrast && pnpm test`.
 5. Open the PR and fill in the template. A check reads it:
    - **Title** in [Conventional Commits](https://www.conventionalcommits.org/) form: `fix(slider): thumb jumps on touch`, `feat(data-table): column resizing`, `docs: …`. Add `!` for a breaking change.
    - **Summary** of what changes and why.
@@ -66,7 +66,7 @@ pnpm build:package  # the npm package in packages/goozz-ui/dist
 pnpm xr         # after pnpm build: an emulated Quest enters VR and AR on a docs page (see PLAYBOOK section 16)
 ```
 
-For browser checks, run `pnpm exec playwright install chromium` once. After the docs build, start `pnpm exec vite preview --port 4322 --strictPort`. In a second terminal run `node tests/integration/layout.browser.mjs` and `pnpm a11y`. The layout checks cover narrow containers, spacing and the Fundamentals guide across all palettes.
+After the docs build, start `pnpm exec vite preview --port 4322 --strictPort`. In a second terminal run `node tests/integration/layout.browser.mjs` and `pnpm a11y`. The layout checks cover narrow containers, spacing and the Fundamentals guide across all palettes.
 
 Releases are cut from a maintainer machine or container, not CI: bump `packages/goozz-ui/package.json` (and `packages/goozz-ui-icons` or `packages/goozz-ui-mcp`, with its `server.json`, if it changed), run `pnpm benchmark --publish` and `pnpm build`, commit, then run `NPMJS_API_KEY=... pnpm release`. It checks, builds, publishes any version not yet on npm (`@goozz-ui/icons` first, as `@goozz-ui/ui` depends on it) and pushes the `vX.Y.Z` tag. npm may hold a new version as a staged package until a maintainer approves it with 2FA.
 

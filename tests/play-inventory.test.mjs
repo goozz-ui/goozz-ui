@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { AEGON_VIDEO, releases, STORE_DEMOS, buildInventory, groupsOf, LIBRARY_GROUPS, libraryItems, storeItems, LAUNCH_VIDEO, PAPER_VIDEO, SHELVES, sourceUrl } from "../src/play/data/inventory.ts";
 import { docsUrl, isPlayPath, PLAY_BASE, playHref, playUrl, stripPlayBase } from "../src/play/config.ts";
-import { playMeta, playRoutes } from "../src/play/meta.ts";
+import { playCard, playEntity, playMeta, playRoutes } from "../src/play/meta.ts";
 import { screenshots } from "../src/play/data/screenshots.ts";
 import { FONT_FAMILIES, blocks, content, counts, demos, items, library, read, root, sections, spatialDemos, store } from "./store-fixture.mjs";
 
@@ -213,6 +213,28 @@ test("the store moves with one constant: every helper builds from PLAY_BASE and 
     assert.doesNotMatch(src, /["'`]\/play[\/"'`]/, `${f} hard-codes /play`);
     assert.doesNotMatch(src, /https:\/\/www\.goozz\.io/, `${f} hard-codes the docs host`);
   }
+});
+
+test("each listing and its structured data point to one distinct local share card", () => {
+  const images = new Set();
+  for (const item of store) {
+    const card = playCard(item);
+    const entity = playEntity(item);
+    const { description } = playMeta(`/${item.id}`, store);
+    assert.equal(entity.url, playUrl(`/${item.id}`));
+    assert.equal(entity.image, card.image);
+    assert.equal(entity["@type"], item.category === "games" ? "VideoGame" : item.category === "apps" ? "WebApplication" : "WebPage");
+    assert.ok(card.alt.includes(item.title));
+    const path = new URL(card.image).pathname;
+    assert.equal(path, `${PLAY_BASE}/og/${item.id}.jpg`);
+    images.add(card.image);
+    if (item.game) assert.equal(entity.potentialAction.target, playUrl(item.play.to));
+    if (item.terms) {
+      assert.doesNotMatch(description, /MIT/);
+      assert.equal(entity.license, undefined);
+    }
+  }
+  assert.equal(images.size, store.length);
 });
 
 test("the store's routes and meta", () => {

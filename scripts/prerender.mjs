@@ -6,6 +6,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { renderCards } from "./play-cards.mjs";
 import { articleToMarkdown, lang as mdLang, parseHtml, toMarkdown } from "./html-to-md.mjs";
 import { TINT_DEFAULT_SENTENCE } from "../packages/goozz-ui-icons/src/roles.ts";
 import { auditAgentFiles, auditSourceDocs, factsMarkdown, lastModified, robotsTxt, sitemapExclusions, sitemapXml, twinOf } from "./agent-files.mjs";
@@ -16,7 +17,7 @@ mkdirSync(join(dist, "benchmarks"), { recursive: true });
 writeFileSync(join(dist, "benchmarks/current.json"), readFileSync(join(root, "benchmarks/current.json")));
 const base = "/"; // Vite base: the site is served at the root of www.goozz.io (GitHub Pages custom domain)
 const ssr = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playMeta, playRoutes, playerRoutes, playerIdOf, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, LAUNCH_VIDEO, PAPER_VIDEO, AEGON_VIDEO, installPaths, QUEST_STEPS, DEEPER } = ssr;
+const { AGENT_PROMPT, AGENT_PROCEDURE, render, pages, SITE, COMPONENT_SECTIONS, GAME_SECTIONS, GAME_COMPONENTS, SPATIAL_SECTIONS, SPATIAL_COMPONENTS, components, demos, blocks, FONT_FAMILIES, faq, REGISTRY_NAMESPACE, REGISTRY_URL, example, exampleFile, loadUiSource, sourceFilePath, PLAY_ITEMS, PLAY_SHELVES, playCard, playLd, playMeta, playRoutes, playerRoutes, playerIdOf, playSourceUrl, PLAY_BASE, AGENT_PALETTES, AGENT_MATERIALS, ICON_COUNT, installPaths, QUEST_STEPS, DEEPER } = ssr;
 const manifest = JSON.parse(readFileSync(join(dist, ".vite/manifest.json"), "utf8"));
 // The AI agent install prompt (default configuration): one template, src/docs/agent-prompt.ts, shared with the docs pages,
 // the landing configurator and the READMEs (scripts/sync-agent-prompt.mjs).
@@ -130,27 +131,30 @@ const json = (o) => `<script type="application/ld+json">${JSON.stringify(o).repl
 
 const mdUrl = (path) => `${SITE.url}${twinOf(path)}`;
 
-function head({ path, title, description, noindex, type = "website", crumbs = [], extra = [], md = false }) {
-  const image = `${SITE.url}/og.png`;
+function head({ path, title, description, noindex, type = "website", crumbs = [], extra = [], md = false, card }) {
+  const image = card?.image ?? `${SITE.url}/og.png`;
+  const alt = esc(card?.alt ?? `${SITE.name}: ${SITE.tagline}`);
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url(path)}" />`,
     noindex ? `<meta name="robots" content="noindex" />` : `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     `<meta property="og:type" content="${type}" />`,
-    `<meta property="og:site_name" content="${SITE.name}" />`,
+    `<meta property="og:site_name" content="${card ? "Goozz Play" : SITE.name}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url(path)}" />`,
     `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:type" content="${card ? "image/jpeg" : "image/png"}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="${SITE.name}: ${SITE.tagline}" />`,
+    `<meta property="og:image:alt" content="${alt}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:site" content="@_solo_engineer" />`,
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${alt}" />`,
     `<link rel="alternate" type="text/plain" title="llms.txt" href="${SITE.url}/llms.txt" />`,
     md ? `<link rel="alternate" type="text/markdown" title="Markdown" href="${mdUrl(path)}" />` : "",
     crumbs.length
@@ -268,7 +272,8 @@ const catalogItem = (i) => {
   const shelf = PLAY_SHELVES.find((x) => x.id === i.category);
   return {
     id: i.id, title: i.title, shelf: shelf.title, tagline: i.tagline, pitch: i.pitch, description: i.description, tags: i.tags, inside: i.inside,
-    url: playAbs(`${PLAY_BASE}/${i.id}`),
+    url: playAbs(`${PLAY_BASE}/${i.id}`), image: playCard(i).image,
+    ...(i.downloads ? { downloads: i.downloads.map(d => ({ label: d.label, url: `${SITE.url}${d.file}` })) } : {}),
     play: { label: i.play.label, url: i.play.store ? playAbs(`${PLAY_BASE}${i.play.to}`) : siteAbs(i.play.to) },
     ...(i.docs ? { docs: { label: i.docs.label, url: siteAbs(i.docs.to) } } : {}),
     source: { path: i.source, url: playSourceUrl(i.source) },
@@ -278,7 +283,7 @@ const catalogItem = (i) => {
   };
 };
 const catalog = {
-  name: "Goozz Play", description: playMeta("/", PLAY_ITEMS).description, url: playAbs(PLAY_BASE), license: "MIT", repository: SITE.repo,
+  name: "Goozz Play", description: playMeta("/", PLAY_ITEMS).description, url: playAbs(PLAY_BASE), repository: SITE.repo,
   howTo: playAbs(`${PLAY_BASE}/how-to`), note: "Every item is in the goozz-ui repository and on this site. No ratings, download counts or third-party projects are listed.",
   shelves: PLAY_SHELVES.map((s) => ({ id: s.id, title: s.title, description: s.blurb, items: PLAY_ITEMS.filter((i) => i.category === s.id).map((i) => i.id) })),
   items: PLAY_ITEMS.map(catalogItem),
@@ -295,7 +300,7 @@ const itemMd = (i, h) => {
     ...(i.pitch.endsWith("…") || i.description.startsWith(i.pitch) ? [] : [i.pitch]), // the pitch is a clipped line of the description when it ends in an ellipsis
     i.description,
     ...(i.fact ? [i.fact] : []),
-    [`- Store page: ${c.url}`, `- ${c.play.label}: ${c.play.url}`, ...(c.docs ? [`- ${c.docs.label}: ${c.docs.url}`] : []), `- Source: ${c.source.url}`, ...(c.external ? [`- ${c.external.label}: ${c.external.url}`] : []), `- Shelf: ${c.shelf}`, `- Tags: ${i.tags.join(", ")}`, i.terms ? `- Terms: ${i.terms}` : `- License: MIT`].join("\n"),
+    [`- Store page: ${c.url}`, `- Preview: ${c.image}`, ...(c.downloads || []).map(d => `- ${d.label}: ${d.url}`), `- ${c.play.label}: ${c.play.url}`, ...(c.docs ? [`- ${c.docs.label}: ${c.docs.url}`] : []), `- Source: ${c.source.url}`, ...(c.external ? [`- ${c.external.label}: ${c.external.url}`] : []), `- Shelf: ${c.shelf}`, `- Tags: ${i.tags.join(", ")}`, i.terms ? `- Terms: ${i.terms}` : `- License: MIT`].join("\n"),
     `${h}# What is inside\n\n${i.inside.map((x) => `- ${x}`).join("\n")}`,
     `${h}# Get it\n\n${[i.get.install ? fenced({ title: "Install", code: i.get.install }) : "", ...i.get.samples.map(fenced), i.get.note ?? ""].filter(Boolean).join("\n\n")}`,
   ].join("\n\n");
@@ -306,30 +311,18 @@ const playMain = (html) => {
   const main = find(parseHtml(html));
   return main ? toMarkdown(main, (h) => (h.startsWith("/") ? `${SITE.url}${h}` : h), { lazy: () => "" }) : "";
 };
-const filmLd = (i) => {
-  // VideoObject only with data we hold: the title and the summary, the length, the poster or the YouTube thumbnail, and the file or the embed.
-  // The launch film has no upload date here (it lives on YouTube), so none is claimed.
-  if (i.id === "launch-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: LAUNCH_VIDEO.title, description: LAUNCH_VIDEO.summary, thumbnailUrl: `https://i.ytimg.com/vi/${LAUNCH_VIDEO.id}/hqdefault.jpg`, embedUrl: LAUNCH_VIDEO.embed, url: LAUNCH_VIDEO.url, duration: `PT${LAUNCH_VIDEO.seconds}S`, width: LAUNCH_VIDEO.width, height: LAUNCH_VIDEO.height, license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true })];
-  // The Aegon film: its length and upload date are not known, so duration and uploadDate are left out (nothing is invented), and no licence is claimed for the video.
-  if (i.id === "aegon-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: AEGON_VIDEO.title, description: AEGON_VIDEO.summary, thumbnailUrl: `${SITE.url}${AEGON_VIDEO.poster}`, embedUrl: AEGON_VIDEO.embed, url: AEGON_VIDEO.url, author: { "@type": "Organization", name: AEGON_VIDEO.channel, url: AEGON_VIDEO.channelUrl }, isAccessibleForFree: true })];
-  if (i.id === "paper-film") return [json({ "@context": "https://schema.org", "@type": "VideoObject", name: PAPER_VIDEO.title, description: PAPER_VIDEO.summary, thumbnailUrl: `${SITE.url}${PAPER_VIDEO.poster}`, contentUrl: `${SITE.url}${PAPER_VIDEO.mp4}`, uploadDate: PAPER_VIDEO.uploaded, duration: `PT${PAPER_VIDEO.seconds}S`, width: PAPER_VIDEO.width, height: PAPER_VIDEO.height, encodingFormat: "video/mp4", license: "https://opensource.org/licenses/MIT", isAccessibleForFree: true })];
-  return [];
-};
+await renderCards(catalog.items, join(dist, PLAY_BASE.slice(1), "og"), root);
 for (const path of playPaths) {
   const rel = path === PLAY_BASE ? "/" : path.slice(PLAY_BASE.length);
   const m = playMeta(rel, PLAY_ITEMS);
   const item = PLAY_ITEMS.find((i) => `/${i.id}` === rel);
-  const crumbs = [{ name: "Goozz Play", path: PLAY_BASE }, ...(rel === "/" ? [] : [{ name: item ? item.title : playerIdOf(rel) ? `Play ${PLAY_ITEMS.find((i) => i.id === playerIdOf(rel)).title}` : rel === "/how-to" ? "How to use Goozz" : "Your collection", path }])];
-  const ld = rel === "/"
-    ? [json({ "@context": "https://schema.org", "@type": "CollectionPage", name: m.title, description: m.description, url: url(path), hasPart: PLAY_ITEMS.map((i) => ({ "@type": "CreativeWork", name: i.title, description: i.pitch, url: playAbs(`${PLAY_BASE}/${i.id}`) })) })]
-    : item ? [json({ "@context": "https://schema.org", "@type": "CreativeWork", name: item.title, description: item.pitch, url: url(path), isPartOf: { "@type": "CollectionPage", name: "Goozz Play", url: url(PLAY_BASE) }, ...(item.terms ? {} : { license: "https://opensource.org/licenses/MIT", codeRepository: SITE.repo }) }), ...filmLd(item)]
-    : [];
+  const shared = item ?? PLAY_ITEMS.find(i => i.id === playerIdOf(rel));
   // /play/collection is the visitor's own progress, saved on their device: noindex, and no sitemap entry or Markdown twin (SITEMAP_EXCLUDED).
   const noindex = SITEMAP_EXCLUDED[path] !== undefined;
   const body = await render(path);
-  write(path, await page(path, head({ path, title: m.title, description: m.description, crumbs, extra: ld, noindex, md: !noindex }), body));
+  write(path, await page(path, head({ path, title: m.title, description: m.description, card: shared && playCard(shared), extra: playLd(rel, PLAY_ITEMS).map(json), noindex, md: !noindex }), body));
   if (noindex) continue;
-  modified.set(path, lastModified(root, rel === "/" || rel === "/how-to" ? ["src/play/data/inventory.ts", "src/play/data/howto.ts", "src/play/pages"] : ["src/play/data/inventory.ts", item?.source], today));
+  modified.set(path, lastModified(root, rel === "/" || rel === "/how-to" ? ["src/play/data/inventory.ts", "src/play/data/howto.ts", "src/play/pages"] : ["src/play/data/inventory.ts", "src/play/meta.ts", "scripts/play-cards.mjs", `public/play/art/gallery/${item.id}.webp`, `public/play/art/${item.id}@2x.webp`, item.source], today));
   const md = rel === "/" ? catalogMd : item ? `${itemMd(item, "#")}\n` : `${playMain(body)}\nDocs: ${url(path)}\n`;
   writeFileSync(join(dist, `${path.slice(1)}.md`), md);
   twins++;
@@ -572,9 +565,9 @@ ${[...gs, ...fontPages].map(item).join("\n")}
 
 ## Goozz Play (the store)
 
-${SITE.url}${PLAY_BASE}/ is a game-store style showcase of the finished games, apps and films made with Goozz UI (the library pieces they are made from are on ${SITE.url}/showcase): ${PLAY_ITEMS.length} items on ${PLAY_SHELVES.length} shelves (${PLAY_SHELVES.map((s) => s.title).join(", ")}), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free and open source (MIT); no ratings, download counts or third-party projects. "Your collection" (${SITE.url}${PLAY_BASE}/collection/) is the visitor's own progress on their device: it is not indexed and not listed here.
+${SITE.url}${PLAY_BASE}/ is a game-store style showcase of the finished games, apps and films made with Goozz UI (the library pieces they are made from are on ${SITE.url}/showcase): ${PLAY_ITEMS.length} items on ${PLAY_SHELVES.length} shelves (${PLAY_SHELVES.map((s) => s.title).join(", ")}), each with its own page, a "Get" panel with install commands and verified code, and links to the live demo, the docs and the source. Free to explore. Each listing identifies its license or asset terms. "Your collection" (${SITE.url}${PLAY_BASE}/collection/) is the visitor's own progress on their device: it is not indexed and not listed here.
 
-- [Goozz Play (Markdown)](${SITE.url}${PLAY_BASE}.md): the whole catalog as Markdown, the same text as [catalog.md](${SITE.url}${PLAY_BASE}/catalog.md); [catalog.json](${SITE.url}${PLAY_BASE}/catalog.json) is the machine-readable version. Each item has its pitch, tags, what is inside, install command, code samples and source.
+- [Goozz Play (Markdown)](${SITE.url}${PLAY_BASE}.md): the whole catalog as Markdown, the same text as [catalog.md](${SITE.url}${PLAY_BASE}/catalog.md); [catalog.json](${SITE.url}${PLAY_BASE}/catalog.json) is the machine-readable version. Each entry links to its preview image, source and available downloads alongside its pitch, tags and usage notes.
 - [How to use Goozz](${mdUrl(`${PLAY_BASE}/how-to`)}): install paths (npm, shadcn registry, CSS, icons, MCP, the one-prompt setup), a ${QUEST_STEPS.length}-step quest, theming and the agent prompt.
 ${PLAY_SHELVES.map((shelf) => PLAY_ITEMS.filter((i) => i.category === shelf.id).map((i) => `- [${i.title}](${mdUrl(`${PLAY_BASE}/${i.id}`)}): ${gist(i)} (${shelf.title})`).join("\n")).join("\n")}
 

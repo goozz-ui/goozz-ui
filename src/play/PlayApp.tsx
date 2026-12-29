@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { PaperRuntime } from "@/docs/site/PaperRuntime";
 import { ITEMS } from "./data/source";
 import { DOCS_ORIGIN, playFileUrl, playUrl, REPO, stripPlayBase } from "./config";
-import { playerIdOf, playMeta } from "./meta";
+import { playCard, playLd, playerIdOf, playMeta } from "./meta";
 import { PlayLink, PlayRouter, usePlayRouter } from "./router";
 import { ProgressProvider } from "./progress";
 import { StoreProvider } from "./store";
@@ -45,7 +45,33 @@ function Shell() {
     const m = playMeta(path, ITEMS);
     document.title = m.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", playUrl(player ? `/${playerIdOf(path)}` : path));
+    const item = ITEMS.find(i => i.id === (playerIdOf(path) ?? path.slice(1)));
+    const url = playUrl(path);
+    const card = playCard(item);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical?.href === url) return;
+    canonical?.setAttribute("href", url);
+    for (const [key, value] of Object.entries({ title: m.title, description: m.description, image: card.image, "image:alt": card.alt })) {
+      document.querySelector(`meta[property="og:${key}"]`)?.setAttribute("content", value);
+      document.querySelector(`meta[name="twitter:${key}"]`)?.setAttribute("content", value);
+    }
+    document.querySelector('meta[property="og:site_name"]')?.setAttribute("content", item ? "Goozz Play" : "Goozz UI");
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    document.querySelector('meta[property="og:image:type"]')?.setAttribute("content", item ? "image/jpeg" : "image/png");
+    const noindex = player || path === "/collection" || (!item && path !== "/" && path !== "/how-to");
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", noindex ? "noindex" : "index, follow, max-image-preview:large");
+    document.head.querySelectorAll('script[type="application/ld+json"], link[type="text/markdown"]').forEach(node => node.remove());
+    if (!noindex) {
+      const link = document.createElement("link");
+      Object.assign(link, { rel: "alternate", type: "text/markdown", title: "Markdown", href: url.slice(0, -1) + ".md" });
+      document.head.appendChild(link);
+    }
+    for (const block of playLd(path, ITEMS)) {
+      const node = document.createElement("script");
+      node.type = "application/ld+json";
+      node.textContent = JSON.stringify(block);
+      document.head.appendChild(node);
+    }
   }, [path]);
   return (
     <TooltipProvider>

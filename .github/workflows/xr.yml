@@ -46,8 +46,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
       - run: pnpm xr
       - uses: actions/upload-artifact@v4
         if: always()

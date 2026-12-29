@@ -300,13 +300,22 @@ test("the store: every item is in catalog.json, catalog.md, its own page and twi
   const catalog = json("dist/play/catalog.json");
   assert.deepEqual(catalog.items.map((i) => i.id), store.map((i) => i.id));
   const md = read("dist/play/catalog.md"), llms = read("dist/llms.txt"), sitemap = read("dist/sitemap.xml");
+  const cards = new Set();
   for (const i of catalog.items) {
+    const html = read(`dist/play/${i.id}/index.html`);
+    assert.equal(i.image, `https://www.goozz.io/play/og/${i.id}.jpg`);
+    assert.ok(html.includes(`property="og:image" content="${i.image}"`), i.id);
+    assert.ok(html.includes(`name="twitter:image" content="${i.image}"`), i.id);
+    const bytes = readFileSync(join(dist, "play/og", i.id + ".jpg"));
+    assert.equal(bytes.readUInt16BE(0), 0xffd8, i.id);
+    cards.add(bytes.toString("base64"));
     assert.ok(md.includes(`### ${i.title}`), i.id);
     assert.ok(existsSync(join(dist, `play/${i.id}.md`)) && existsSync(join(dist, `play/${i.id}/index.html`)), i.id);
     assert.ok(llms.includes(`(https://www.goozz.io/play/${i.id}.md)`), `${i.id} in llms.txt`);
     assert.ok(sitemap.includes(`https://www.goozz.io/play/${i.id}/`), `${i.id} in sitemap.xml`);
     for (const s of i.get.samples) assert.ok(read(`dist/play/${i.id}.md`).includes(s.code.trim().split("\n")[0]), `${i.id}: ${s.title} is in its twin`);
   }
+  assert.equal(cards.size, catalog.items.length, "each listing has distinct artwork");
   for (const id of ["launch-film", "paper-film", "aegon-film"]) {
     const html = read(`dist/play/${id}/index.html`);
     const video = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((d) => d["@type"] === "VideoObject");
