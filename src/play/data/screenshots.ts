@@ -1,6 +1,6 @@
 // Captions are in the same order as art/screens/<id>-<number>.webp.
 export const screenshots: Record<string, string[]> = {
-  "savanna": ["The waterhole beneath the acacia", "A lion looking out from a low branch", "The lioness climbing the rock", "Fish between the submerged stones", "The pair sheltering from the rain"],
+  "savanna": ["The waterhole beneath the acacia", "The lioness drinking at the water’s edge", "A lion looking out from a low branch", "The lioness on the rock ledge", "Fish among the sedges and submerged stones", "The pair sheltering from the rain"],
   "guong-nuoc": ["The bamboo wheel and tea house", "Lanterns beneath the tiled eaves", "A water lily above the koi pond", "The sluice feeding the wheel", "The whole mill at dusk"],
   "ben-gio": ["Inside the lantern workshop", "The carp lantern above a basket boat", "The workshop on the Hội An waterfront", "A side view of the workshop", "Lanterns behind the workshop"],
   "pump-station": ["Front pressure gauge", "Valve controls and inspector", "Behind the pump", "The pump with the inspector closed"],
