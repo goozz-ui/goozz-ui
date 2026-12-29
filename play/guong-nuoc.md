@@ -33,4 +33,4 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. The GLB is a static model.
+Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red gate to adjust the flow or tap the tea house to switch the lights. Choose Sound to hear the brook and the wheel. The GLB is a static model.

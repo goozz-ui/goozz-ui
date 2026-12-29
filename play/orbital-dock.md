@@ -33,4 +33,4 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser. Choose Nightjar and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. Select Suncrest and choose Flight or Fuel test. Flight physics are simplified.
+Open the HTML in a WebGL 2 browser. Choose Nightjar and press Play for the full flight. For manual controls, open Menu and use Dock, Refuel, Undock and Launch. Select Suncrest and choose Flight or Fuel test. Choose Sound to hear the pad and the engines. Flight physics are simplified.

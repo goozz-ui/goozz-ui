@@ -33,4 +33,4 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene.
+Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. Choose Sound for the wind, rain and lions. The GLB is a static scene.
