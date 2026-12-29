@@ -388,6 +388,20 @@ for (const reducedMotion of ["reduce", "no-preference"]) {
     await context.close();
   }
 
+  // Explicit palettes bypass the automatic system theme. Check the actual outline labels on dark surfaces.
+  {
+    const page = await browser.newPage({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.goto(`${base}/play/savanna/`, { waitUntil: "networkidle" });
+    for (const selector of [".pl-top a.gz-button--outline", ".pl-item__side a[download]"]) {
+      const readable = await page.locator(selector).evaluateAll((buttons) => {
+        const ink = getComputedStyle(document.body).color;
+        return buttons.length > 0 && buttons.every((button) => getComputedStyle(button).color === ink);
+      });
+      if (!readable) fail("play automatic dark", `${selector} should use the dark palette's text colour`);
+    }
+    await page.close();
+  }
+
   // Phone: nothing scrolls sideways on the pages (a shelf scrolls inside itself).
   {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });

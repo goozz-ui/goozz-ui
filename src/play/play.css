@@ -583,9 +583,11 @@ body:has(.pl-player__bar[data-running]) [data-sonner-toaster] .gz-toast--achieve
 }
 
 
-/* The shared header, gallery and item pages use white by default and respect the visitor's palette. */
 .play:has(.pl-edition) { --pl-pad: max(16px, env(safe-area-inset-left, 0px)); }
-html:not([data-palette]) :is(.play:has(.pl-edition, .pl-item), .pl-top, .pl-lightbox) { --gz-page: #fff; --gz-text: #191919; --gz-text-muted: #555; }
+/* The white gallery belongs to automatic light mode. Dark controls need the kit's matching text. */
+@media (prefers-color-scheme: light) {
+  html:not([data-palette], [data-theme="dark"]) :is(.play:has(.pl-edition, .pl-item), .pl-top, .pl-lightbox) { --gz-page: #fff; --gz-text: #191919; --gz-text-muted: #555; }
+}
 .pl-edition { max-width: 1920px; padding-top: 12px; }
 .pl-extras { max-width: 1360px; margin: 48px auto 0; }
 .pl-edition { container-type: inline-size; }
