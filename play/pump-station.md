@@ -3,6 +3,7 @@
 Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.
 
 - Store page: https://www.goozz.io/play/pump-station/
+- Preview: https://www.goozz.io/play/og/pump-station.jpg
 - Launch: https://www.goozz.io/play/pump-station/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-pump-station.tsx
 - Shelf: Apps

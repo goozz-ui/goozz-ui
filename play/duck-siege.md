@@ -3,6 +3,7 @@
 Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
 
 - Store page: https://www.goozz.io/play/duck-siege/
+- Preview: https://www.goozz.io/play/og/duck-siege.jpg
 - Play: https://www.goozz.io/play/duck-siege/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-duck-siege.tsx
 - Shelf: Games

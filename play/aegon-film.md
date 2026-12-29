@@ -5,6 +5,7 @@ A short animated story made with Goozz UI, published by Solo Engineer. Loads fro
 A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled "The Targaryen Conquest".
 
 - Store page: https://www.goozz.io/play/aegon-film/
+- Preview: https://www.goozz.io/play/og/aegon-film.jpg
 - Watch: https://www.goozz.io/play/aegon-film/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/play/data/videos.ts
 - Watch on YouTube: https://www.youtube.com/watch?v=aN1HLmfZhbU

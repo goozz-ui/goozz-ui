@@ -3,6 +3,7 @@
 Race through Honeyhill Village in a toy kart. Chain drifts, jump ramps and collect power-ups against seven rivals or chase your best solo time.
 
 - Store page: https://www.goozz.io/play/honeyhill/
+- Preview: https://www.goozz.io/play/og/honeyhill.jpg
 - Play: https://www.goozz.io/play/honeyhill/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-honeyhill.tsx
 - Shelf: Games

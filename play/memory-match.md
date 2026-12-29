@@ -3,6 +3,7 @@
 Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars.
 
 - Store page: https://www.goozz.io/play/memory-match/
+- Preview: https://www.goozz.io/play/og/memory-match.jpg
 - Play: https://www.goozz.io/play/memory-match/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-memory.tsx
 - Shelf: Games

@@ -3,6 +3,7 @@
 Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name.
 
 - Store page: https://www.goozz.io/play/last-vesper/
+- Preview: https://www.goozz.io/play/og/last-vesper.jpg
 - Play: https://www.goozz.io/play/last-vesper/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-last-vesper.tsx
 - Shelf: Games

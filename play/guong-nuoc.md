@@ -3,6 +3,9 @@
 Turn the bamboo wheel by hand or open the sluice and let the water take over. Watch koi weave through the pond, tap the water for ripples and light the tea house at dusk.
 
 - Store page: https://www.goozz.io/play/guong-nuoc/
+- Preview: https://www.goozz.io/play/og/guong-nuoc.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.glb
 - Launch: https://www.goozz.io/play/guong-nuoc/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-guong-nuoc.tsx
 - Shelf: Apps

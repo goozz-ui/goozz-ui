@@ -1,6 +1,6 @@
 # Goozz Play: catalog
 
-A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.
+A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.
 
 Store: https://www.goozz.io/play/
 How to use Goozz: https://www.goozz.io/play/how-to/
@@ -15,6 +15,7 @@ Small games you can play right now, built only from kit parts.
 An open world to walk in: a photoreal forest valley with a misty lakeshore, an old spruce forest, a white water gorge, a beaver meadow, a slope where wolves pass at night and a summit above the clouds. Go anywhere from the first step. The forest is WebGL 2; the quest card, map, field notes and every button are Goozz Plastic.
 
 - Store page: https://www.goozz.io/play/understory/
+- Preview: https://www.goozz.io/play/og/understory.jpg
 - Play: https://www.goozz.io/play/understory/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-understory.tsx
 - Shelf: Games
@@ -48,6 +49,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.
 
 - Store page: https://www.goozz.io/play/mochi-moon/
+- Preview: https://www.goozz.io/play/og/mochi-moon.jpg
 - Play: https://www.goozz.io/play/mochi-moon/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx
 - Shelf: Games
@@ -81,6 +83,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Race through Honeyhill Village in a toy kart. Chain drifts, jump ramps and collect power-ups against seven rivals or chase your best solo time.
 
 - Store page: https://www.goozz.io/play/honeyhill/
+- Preview: https://www.goozz.io/play/og/honeyhill.jpg
 - Play: https://www.goozz.io/play/honeyhill/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-honeyhill.tsx
 - Shelf: Games
@@ -114,6 +117,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots.
 
 - Store page: https://www.goozz.io/play/bloomguard/
+- Preview: https://www.goozz.io/play/og/bloomguard.jpg
 - Play: https://www.goozz.io/play/bloomguard/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/bloomguard/main.jsx
 - Shelf: Games
@@ -147,6 +151,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Six witnesses, five duels and a bell that steals memories. Choose a fighter in this Gothic paper theatre and reclaim a lost name.
 
 - Store page: https://www.goozz.io/play/last-vesper/
+- Preview: https://www.goozz.io/play/og/last-vesper.jpg
 - Play: https://www.goozz.io/play/last-vesper/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-last-vesper.tsx
 - Shelf: Games
@@ -180,6 +185,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Defend Lotus Gate along a winding road. Place seven machines on twelve bends, collect rewards and choose a blessing after each wave.
 
 - Store page: https://www.goozz.io/play/duck-siege/
+- Preview: https://www.goozz.io/play/og/duck-siege.jpg
 - Play: https://www.goozz.io/play/duck-siege/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-duck-siege.tsx
 - Shelf: Games
@@ -213,6 +219,7 @@ The full source of this game is the file below: read it, copy it, change it.
 A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up.
 
 - Store page: https://www.goozz.io/play/tiny-farm/
+- Preview: https://www.goozz.io/play/og/tiny-farm.jpg
 - Play: https://www.goozz.io/play/tiny-farm/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-farm.tsx
 - Shelf: Games
@@ -246,6 +253,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Flip cards to find the pairs. Cards flip in 3D, matches wobble, and a dialog scores you with stars.
 
 - Store page: https://www.goozz.io/play/memory-match/
+- Preview: https://www.goozz.io/play/og/memory-match.jpg
 - Play: https://www.goozz.io/play/memory-match/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-memory.tsx
 - Shelf: Games
@@ -279,6 +287,7 @@ The full source of this game is the file below: read it, copy it, change it.
 Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog.
 
 - Store page: https://www.goozz.io/play/bop-the-mole/
+- Preview: https://www.goozz.io/play/og/bop-the-mole.jpg
 - Play: https://www.goozz.io/play/bop-the-mole/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mole.tsx
 - Shelf: Games
@@ -316,6 +325,9 @@ Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room i
 Follow a lion and lioness from the waterhole to the shade of an acacia. Guide them up a branch or onto a rocky ledge, watch fish weave between submerged stones, then bring in the rain and see where the pair take shelter.
 
 - Store page: https://www.goozz.io/play/savanna/
+- Preview: https://www.goozz.io/play/og/savanna.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/savanna/Savanna.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/savanna/Savanna.glb
 - Launch: https://www.goozz.io/play/savanna/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-savanna.tsx
 - Shelf: Apps
@@ -343,13 +355,16 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Use Pond to watch the fish or Rain to send both lions to shelter. The GLB is a static scene.
+Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene.
 
 ### Guồng Nước · The Bamboo Mill
 
 Turn the bamboo wheel by hand or open the sluice and let the water take over. Watch koi weave through the pond, tap the water for ripples and light the tea house at dusk.
 
 - Store page: https://www.goozz.io/play/guong-nuoc/
+- Preview: https://www.goozz.io/play/og/guong-nuoc.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.glb
 - Launch: https://www.goozz.io/play/guong-nuoc/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-guong-nuoc.tsx
 - Shelf: Apps
@@ -384,6 +399,9 @@ Open the HTML in a WebGL 2 browser to play offline. Drag the wheel, tap the red 
 Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. Choose Workshop, then Objects to explore all 81 pieces.
 
 - Store page: https://www.goozz.io/play/ben-gio/
+- Preview: https://www.goozz.io/play/og/ben-gio.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/ben-gio/Ben-Gio.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/ben-gio/Ben-Gio.glb
 - Launch: https://www.goozz.io/play/ben-gio/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx
 - Shelf: Apps
@@ -418,6 +436,7 @@ Open the HTML file in a WebGL 2 browser to play offline. The GLB is a static 3D 
 Interactive 3D pump station combining GameShell, synced 2D/3D valve selection, 3D SpatialButton & SpatialGauge mounted on the pump body, live TimeSeriesChart, GoozzSound feedback, geometric occlusion and Desktop 3D / VR / AR modes.
 
 - Store page: https://www.goozz.io/play/pump-station/
+- Preview: https://www.goozz.io/play/og/pump-station.jpg
 - Launch: https://www.goozz.io/play/pump-station/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-pump-station.tsx
 - Shelf: Apps
@@ -459,6 +478,7 @@ A short animated story made with Goozz UI, published by Solo Engineer. Loads fro
 A short animated story made with Goozz UI components, published on YouTube by Solo Engineer. It is the owner's own video: the poster is its thumbnail, a coloured-pencil card titled "The Targaryen Conquest".
 
 - Store page: https://www.goozz.io/play/aegon-film/
+- Preview: https://www.goozz.io/play/og/aegon-film.jpg
 - Watch: https://www.goozz.io/play/aegon-film/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/play/data/videos.ts
 - Watch on YouTube: https://www.youtube.com/watch?v=aN1HLmfZhbU
@@ -483,6 +503,7 @@ The launch film, rendered frame by frame from the kit's real CSS. Loads from You
 A 37-second, 1920 by 1080 launch film. Every component on screen is the real kit CSS (public/r/goozz.css), driven frame by frame with Remotion, and every sound is synthesized in code, so there are no samples or music licences. Source: video/ (the GoozzLaunch composition).
 
 - Store page: https://www.goozz.io/play/launch-film/
+- Preview: https://www.goozz.io/play/og/launch-film.jpg
 - Watch: https://www.goozz.io/play/launch-film/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/video/src/GoozzLaunch.tsx
 - On YouTube: https://youtu.be/eufvzhyC2jE
@@ -507,6 +528,7 @@ The Pencil material in motion, drawn by the kit's own pencil painter. Served fro
 A 40-second tour of the Pencil material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/pencil), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.
 
 - Store page: https://www.goozz.io/play/paper-film/
+- Preview: https://www.goozz.io/play/og/paper-film.jpg
 - Watch: https://www.goozz.io/play/paper-film/
 - About Pencil: https://www.goozz.io/docs/materials/
 - Source: https://github.com/goozz-ui/goozz-ui/tree/main/video/src/paper

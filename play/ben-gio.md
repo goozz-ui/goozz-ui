@@ -3,6 +3,9 @@
 Step inside a lantern workshop on the Hội An waterfront. Fold the doors, choose a silk colour, move the tools and set the basket boat adrift. Choose Workshop, then Objects to explore all 81 pieces.
 
 - Store page: https://www.goozz.io/play/ben-gio/
+- Preview: https://www.goozz.io/play/og/ben-gio.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/ben-gio/Ben-Gio.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/ben-gio/Ben-Gio.glb
 - Launch: https://www.goozz.io/play/ben-gio/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-ben-gio.tsx
 - Shelf: Apps

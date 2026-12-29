@@ -3,6 +3,7 @@
 Tap the moles before they hide: 30 seconds a round, three difficulties, a timer bar and a score dialog.
 
 - Store page: https://www.goozz.io/play/bop-the-mole/
+- Preview: https://www.goozz.io/play/og/bop-the-mole.jpg
 - Play: https://www.goozz.io/play/bop-the-mole/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mole.tsx
 - Shelf: Games

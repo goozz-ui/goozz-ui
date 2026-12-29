@@ -3,6 +3,9 @@
 Follow a lion and lioness from the waterhole to the shade of an acacia. Guide them up a branch or onto a rocky ledge, watch fish weave between submerged stones, then bring in the rain and see where the pair take shelter.
 
 - Store page: https://www.goozz.io/play/savanna/
+- Preview: https://www.goozz.io/play/og/savanna.jpg
+- Download offline HTML: https://www.goozz.io/play/assets/savanna/Savanna.html
+- Download 3D model (GLB): https://www.goozz.io/play/assets/savanna/Savanna.glb
 - Launch: https://www.goozz.io/play/savanna/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-savanna.tsx
 - Shelf: Apps
@@ -30,4 +33,4 @@ Parts this one is built from:
 import { GameShell, GameShellStage } from "@goozz-ui/ui";
 ```
 
-Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Use Pond to watch the fish or Rain to send both lions to shelter. The GLB is a static scene.
+Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene.

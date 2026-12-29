@@ -5,6 +5,7 @@ The Pencil material in motion, drawn by the kit's own pencil painter. Served fro
 A 40-second tour of the Pencil material: the three ways components appear (at once, drawn in, drawn in with the pencil), switching material and palette, pressing buttons and toasts. Every piece is the kit's real painter (src/pencil), rendered at 2x from video/ (the GoozzPaper composition). Served from this site, no third party.
 
 - Store page: https://www.goozz.io/play/paper-film/
+- Preview: https://www.goozz.io/play/og/paper-film.jpg
 - Watch: https://www.goozz.io/play/paper-film/
 - About Pencil: https://www.goozz.io/docs/materials/
 - Source: https://github.com/goozz-ui/goozz-ui/tree/main/video/src/paper

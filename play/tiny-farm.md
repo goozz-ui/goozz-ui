@@ -3,6 +3,7 @@
 A small idle farming game built only from Goozz UI: plant, wait, harvest, buy upgrades in a sheet and pick a reward card when you level up.
 
 - Store page: https://www.goozz.io/play/tiny-farm/
+- Preview: https://www.goozz.io/play/og/tiny-farm.jpg
 - Play: https://www.goozz.io/play/tiny-farm/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-farm.tsx
 - Shelf: Games

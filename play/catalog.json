@@ -1,8 +1,7 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, all free and open source. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 16 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
-  "license": "MIT",
   "repository": "https://github.com/goozz-ui/goozz-ui",
   "howTo": "https://www.goozz.io/play/how-to/",
   "note": "Every item is in the goozz-ui repository and on this site. No ratings, download counts or third-party projects are listed.",
@@ -68,6 +67,17 @@
         "Sun, wind and rain that change how the lions behave"
       ],
       "url": "https://www.goozz.io/play/savanna/",
+      "image": "https://www.goozz.io/play/og/savanna.jpg",
+      "downloads": [
+        {
+          "label": "Download offline HTML",
+          "url": "https://www.goozz.io/play/assets/savanna/Savanna.html"
+        },
+        {
+          "label": "Download 3D model (GLB)",
+          "url": "https://www.goozz.io/play/assets/savanna/Savanna.glb"
+        }
+      ],
       "play": {
         "label": "Launch",
         "url": "https://www.goozz.io/play/savanna/play/"
@@ -85,7 +95,7 @@
             "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
           }
         ],
-        "note": "Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Use Pond to watch the fish or Rain to send both lions to shelter. The GLB is a static scene."
+        "note": "Open the HTML in a WebGL 2 browser to play offline. Select Lion or Lioness, then Climb tree or Climb rock. Select Pond and tap near the fish. Switch to Rain to see splashes, wet sand and the lions seeking shelter, then choose Sun to watch the shore dry. The GLB is a static scene."
       }
     },
     {
@@ -109,6 +119,17 @@
         "Dawn and dusk lighting"
       ],
       "url": "https://www.goozz.io/play/guong-nuoc/",
+      "image": "https://www.goozz.io/play/og/guong-nuoc.jpg",
+      "downloads": [
+        {
+          "label": "Download offline HTML",
+          "url": "https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.html"
+        },
+        {
+          "label": "Download 3D model (GLB)",
+          "url": "https://www.goozz.io/play/assets/guong-nuoc/Guong-Nuoc.glb"
+        }
+      ],
       "play": {
         "label": "Launch",
         "url": "https://www.goozz.io/play/guong-nuoc/play/"
@@ -149,6 +170,17 @@
         "Goozz Liquid Glass controls"
       ],
       "url": "https://www.goozz.io/play/ben-gio/",
+      "image": "https://www.goozz.io/play/og/ben-gio.jpg",
+      "downloads": [
+        {
+          "label": "Download offline HTML",
+          "url": "https://www.goozz.io/play/assets/ben-gio/Ben-Gio.html"
+        },
+        {
+          "label": "Download 3D model (GLB)",
+          "url": "https://www.goozz.io/play/assets/ben-gio/Ben-Gio.glb"
+        }
+      ],
       "play": {
         "label": "Launch",
         "url": "https://www.goozz.io/play/ben-gio/play/"
@@ -187,6 +219,7 @@
         "Field notes, a valley map and touch controls"
       ],
       "url": "https://www.goozz.io/play/understory/",
+      "image": "https://www.goozz.io/play/og/understory.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/understory/play/"
@@ -225,6 +258,7 @@
         "Six unlockable Moon Rabbit flavours"
       ],
       "url": "https://www.goozz.io/play/mochi-moon/",
+      "image": "https://www.goozz.io/play/og/mochi-moon.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/mochi-moon/play/"
@@ -263,6 +297,7 @@
         "Drift boosts, jump ramps and three items"
       ],
       "url": "https://www.goozz.io/play/honeyhill/",
+      "image": "https://www.goozz.io/play/og/honeyhill.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/honeyhill/play/"
@@ -301,6 +336,7 @@
         "CPU opponents, lane orders and touch controls"
       ],
       "url": "https://www.goozz.io/play/bloomguard/",
+      "image": "https://www.goozz.io/play/og/bloomguard.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/bloomguard/play/"
@@ -339,6 +375,7 @@
         "Parallax scenery and touch controls"
       ],
       "url": "https://www.goozz.io/play/last-vesper/",
+      "image": "https://www.goozz.io/play/og/last-vesper.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/last-vesper/play/"
@@ -377,6 +414,7 @@
         "Lotus Drops sound and local run records"
       ],
       "url": "https://www.goozz.io/play/duck-siege/",
+      "image": "https://www.goozz.io/play/og/duck-siege.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/duck-siege/play/"
@@ -415,6 +453,7 @@
         "Poster is the video's own thumbnail"
       ],
       "url": "https://www.goozz.io/play/aegon-film/",
+      "image": "https://www.goozz.io/play/og/aegon-film.jpg",
       "play": {
         "label": "Watch",
         "url": "https://www.goozz.io/play/aegon-film/"
@@ -451,6 +490,7 @@
         "A pick-a-reward card when you level up"
       ],
       "url": "https://www.goozz.io/play/tiny-farm/",
+      "image": "https://www.goozz.io/play/og/tiny-farm.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/tiny-farm/play/"
@@ -489,6 +529,7 @@
         "A dialog scores you with stars"
       ],
       "url": "https://www.goozz.io/play/memory-match/",
+      "image": "https://www.goozz.io/play/og/memory-match.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/memory-match/play/"
@@ -527,6 +568,7 @@
         "A timer bar and a score dialog"
       ],
       "url": "https://www.goozz.io/play/bop-the-mole/",
+      "image": "https://www.goozz.io/play/og/bop-the-mole.jpg",
       "play": {
         "label": "Play",
         "url": "https://www.goozz.io/play/bop-the-mole/play/"
@@ -567,6 +609,7 @@
         "Desktop 3D, VR and AR modes"
       ],
       "url": "https://www.goozz.io/play/pump-station/",
+      "image": "https://www.goozz.io/play/og/pump-station.jpg",
       "play": {
         "label": "Launch",
         "url": "https://www.goozz.io/play/pump-station/play/"
@@ -605,6 +648,7 @@
         "Every sound synthesized in code"
       ],
       "url": "https://www.goozz.io/play/launch-film/",
+      "image": "https://www.goozz.io/play/og/launch-film.jpg",
       "play": {
         "label": "Watch",
         "url": "https://www.goozz.io/play/launch-film/"
@@ -640,6 +684,7 @@
         "Switching material and palette"
       ],
       "url": "https://www.goozz.io/play/paper-film/",
+      "image": "https://www.goozz.io/play/og/paper-film.jpg",
       "play": {
         "label": "Watch",
         "url": "https://www.goozz.io/play/paper-film/"

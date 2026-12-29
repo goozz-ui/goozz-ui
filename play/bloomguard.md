@@ -3,6 +3,7 @@
 Pick a hero and lead the blue team across three lanes in Lantern Vale. Push with your minions, defeat enemy heroes and break the red core in a 5v5 battle against bots.
 
 - Store page: https://www.goozz.io/play/bloomguard/
+- Preview: https://www.goozz.io/play/og/bloomguard.jpg
 - Play: https://www.goozz.io/play/bloomguard/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/bloomguard/main.jsx
 - Shelf: Games

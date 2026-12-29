@@ -3,6 +3,7 @@
 Pop a constellation of chewy sweets around a sleepy moon rabbit. Sweep, stretch and follow musical patterns to unlock six flavours.
 
 - Store page: https://www.goozz.io/play/mochi-moon/
+- Preview: https://www.goozz.io/play/og/mochi-moon.jpg
 - Play: https://www.goozz.io/play/mochi-moon/play/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-mochi-moon.tsx
 - Shelf: Games

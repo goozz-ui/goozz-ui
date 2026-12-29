@@ -5,6 +5,7 @@ The launch film, rendered frame by frame from the kit's real CSS. Loads from You
 A 37-second, 1920 by 1080 launch film. Every component on screen is the real kit CSS (public/r/goozz.css), driven frame by frame with Remotion, and every sound is synthesized in code, so there are no samples or music licences. Source: video/ (the GoozzLaunch composition).
 
 - Store page: https://www.goozz.io/play/launch-film/
+- Preview: https://www.goozz.io/play/og/launch-film.jpg
 - Watch: https://www.goozz.io/play/launch-film/
 - Source: https://github.com/goozz-ui/goozz-ui/blob/main/video/src/GoozzLaunch.tsx
 - On YouTube: https://youtu.be/eufvzhyC2jE
