@@ -254,7 +254,7 @@ for (const [slug, name] of [["ben-gio", "Ben-Gio"], ["guong-nuoc", "Guong-Nuoc"]
   for (const { file } of downloads) assert.ok(existsSync(new URL("public" + file, root)), file);
   assert.ok(read(`src/docs/examples/demo-${slug}.tsx`).includes(downloads[0].file));
   assert.match(read("public" + downloads[0].file), /<html lang="en"/);
-  assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : slug === "savanna" ? /Climb tree/ : slug === "orbital-dock" ? /Refuel/ : /Drag the wheel/);
+  assert.match(store.find((e) => e.id === slug).get.note, slug === "ben-gio" ? /Workshop → Objects/ : slug === "savanna" ? /Climb tree/ : slug === "orbital-dock" ? /press Play.*Menu.*Refuel/ : /Drag the wheel/);
 });
 
 test("Play releases are newest first across categories and within the same day", () => {
