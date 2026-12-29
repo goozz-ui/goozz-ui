@@ -1,6 +1,6 @@
 {
   "name": "Goozz Play",
-  "description": "A game-store style showcase of finished things made with Goozz UI: 17 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.",
+  "description": "A game-store style showcase of finished things made with Goozz UI: 18 games, apps and films, free to explore. Play them, collect them, learn how to use Goozz UI yourself.",
   "url": "https://www.goozz.io/play/",
   "repository": "https://github.com/goozz-ui/goozz-ui",
   "howTo": "https://www.goozz.io/play/how-to/",
@@ -27,6 +27,7 @@
       "title": "Apps",
       "description": "Spin a bamboo water wheel, explore a lantern workshop or run a 3D control room in your browser.",
       "items": [
+        "santa-claus-is-coming-to-town",
         "orbital-dock",
         "savanna",
         "guong-nuoc",
@@ -46,6 +47,55 @@
     }
   ],
   "items": [
+    {
+      "id": "santa-claus-is-coming-to-town",
+      "title": "Santa Claus Is Coming to Town",
+      "shelf": "Apps",
+      "tagline": "Six presents under the aurora",
+      "pitch": "Follow Santa’s sleigh into a snowy village and watch six children race to the square for their presents.",
+      "description": "Follow Santa’s sleigh into a snowy village and watch six children race to the square for their presents. Explore the miniature in 3D, turn on the music or replay the night to see who gets the first gift.",
+      "tags": [
+        "3D",
+        "diorama",
+        "Christmas",
+        "Santa",
+        "snow",
+        "offline"
+      ],
+      "inside": [
+        "A sleigh ride over the village",
+        "Six children with different routes each night",
+        "A bell tower and a swing soundtrack",
+        "Free camera and a guided view"
+      ],
+      "url": "https://www.goozz.io/play/santa-claus-is-coming-to-town/",
+      "image": "https://www.goozz.io/play/og/santa-claus-is-coming-to-town.jpg",
+      "downloads": [
+        {
+          "label": "Download offline HTML",
+          "url": "https://www.goozz.io/play/assets/santa-claus-is-coming-to-town/Santa-Claus-Is-Coming-to-Town.html"
+        }
+      ],
+      "play": {
+        "label": "Launch",
+        "url": "https://www.goozz.io/play/santa-claus-is-coming-to-town/play/"
+      },
+      "source": {
+        "path": "src/docs/examples/demo-santa-claus-is-coming-to-town.tsx",
+        "url": "https://github.com/goozz-ui/goozz-ui/blob/main/src/docs/examples/demo-santa-claus-is-coming-to-town.tsx"
+      },
+      "terms": "Free to download. The 3D artwork is separate from the Goozz UI code licence.",
+      "get": {
+        "install": "npm install @goozz-ui/ui",
+        "samples": [
+          {
+            "title": "Parts this one is built from",
+            "code": "import { GameShell, GameShellStage } from \"@goozz-ui/ui\";"
+          }
+        ],
+        "note": "Open the HTML in a WebGL 2 browser. Drag to orbit and pinch or scroll to zoom. Choose Follow to ride with Santa, Sound for the music and Replay for a new delivery order."
+      }
+    },
     {
       "id": "orbital-dock",
       "title": "Orbital Dock · Final Descent",
